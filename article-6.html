@@ -5,37 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>抜け穴は輸出業者のものでもある</title>
 <style>
-:root{--ink:#1a1d21;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f7f5;--card:#fff;--accent:#1f5fa8}
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
-header.site{background:#111827;color:#fff;padding:20px 16px}
-header.site .inner{max-width:860px;margin:0 auto}
-header.site h1{margin:0;font-size:22px;letter-spacing:.02em}
-header.site p{margin:4px 0 0;color:#cbd5e1;font-size:13px}
-main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
-h2.date{font-size:15px;color:var(--muted);border-bottom:2px solid var(--line);padding-bottom:6px;margin:28px 0 12px}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px;text-decoration:none;color:inherit}
-a.card:hover{border-color:var(--accent)}
-a.card h3{margin:0 0 6px;font-size:17px;line-height:1.5}
-a.card .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
-a.card .meta .src{font-weight:700}
-a.card p{margin:0;font-size:14px;color:#374151}
-article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 22px}
-article h1{font-size:22px;line-height:1.5;margin:0 0 8px}
-article .title-en{color:var(--muted);font-size:14px;margin:0 0 12px}
-article .meta{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
-article h2{font-size:18px;margin:28px 0 10px;border-left:4px solid var(--accent);padding-left:10px}
-article h3{font-size:16px;margin:22px 0 8px}
-article h4{font-size:15px;margin:18px 0 6px}
-article p{margin:0 0 14px;font-size:15px}
-article ul,article ol{margin:0 0 14px;padding-left:22px;font-size:15px}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0d2138 0%,#17497e 70%,#1f5fa8 100%);color:#fff;padding:30px 16px 26px}
+header.site .inner{max-width:1060px;margin:0 auto;padding:0 4px}
+header.site h1{margin:0;font-size:28px;font-weight:700;letter-spacing:.03em}
+header.site p{margin:6px 0 0;color:#bcd2ea;font-size:14px;letter-spacing:.04em}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:20px 22px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
 article li{margin-bottom:6px}
-.summary{background:#f3f6fb;border-radius:8px;padding:14px 16px;margin-bottom:8px}
-.summary p{margin:0;font-size:14.5px}
-.keypoints li{font-size:14.5px}
-.back{display:inline-block;margin:0 0 16px;font-size:14px;color:var(--accent);text-decoration:none}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
 .orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
-footer{max-width:860px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card h3{font-size:18px}header.site h1{font-size:24px}}
 </style>
 </head>
 <body>
@@ -44,7 +45,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 <main><article>
 <h1>抜け穴は輸出業者のものでもある</h1>
 <p class="title-en">Loopholes Are for Exporters, Not Just Taxpayers</p>
-<div class="meta"><span style="color:#1f5fa8;font-weight:700">CSIS</span>　2026-11-24　William Alan Reinsch（ウィリアム・A・ラインシュ）　Economics Program</div>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-11-24</span><span>William Alan Reinsch（ウィリアム・A・ラインシュ）</span><span>Economics Program</span></div>
 <h2>要旨</h2>
 <div class="summary"><p>エヌビディアとジェンセン・フアン最高経営責任者（CEO）をめぐる疑惑を受け、トランプ政権が先週、対中AI半導体規制の新規則を暫定最終規則として公表した。バイデン政権末期の規制を正式に廃止するもので、約18カ月間空いていた抜け穴をふさぐ狙いがある。132ページに及ぶ規則の柱は三つだ。第一に、インドネシア、マレーシア、シンガポール、タイ、ブラジルを迂回輸出のリスクが高い国に指定し、これらへの輸出に許可を義務付ける。第二に、中国の顧客に演算能力を貸し出すデータセンターに、低い基準で許可を義務付け、遡及適用する。第三に、中国の設計企業が14ナノメートル以下の製品を台湾のTSMCに製造委託することを禁じる。予備評価では中国の先端半導体へのアクセス制限に大きな効果が見込まれる一方、規制には新たな抜け穴もある。迂回先の国を移される恐れや、米国内のデータセンターが対象外である点などだ。著者は、完璧な規制の起草も執行も極めて難しく、改正が繰り返されるのは避けられないと指摘する。輸出業者は今後の改正を予想すべきだ、と結んでいる。</p></div>
 <h2>重要ポイント</h2>
