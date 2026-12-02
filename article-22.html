@@ -27,6 +27,24 @@ a.card{display:block;position:relative;background:var(--card);border:1px solid v
 .fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
 .fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
 #fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.card-img{display:block;width:calc(100% + 74px);height:180px;object-fit:cover;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0}
+.card-ph{display:flex;align-items:center;width:calc(100% + 74px);height:52px;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0;padding:0 22px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 6px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:13.5px;color:var(--soft)}
+.chip strong{font-size:15px;color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chart-title{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 4px}
+.chart-legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:2px}
+.chart-legend .sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -58,6 +76,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>ドローンと極超音速ミサイルが艦載レーダー設計を変える</h1>
 <p class="title-en">How drones and hypersonic missiles are shaping naval radar design</p>
 <div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>2026-12-02</span><span></span><span>ヨーロッパ</span></div>
+<img class="hero" src="images/22.jpg" alt="ドローンと極超音速ミサイルが艦載レーダー設計を変える">
 <button class="fav-btn fav-btn-text" type="button" data-id="22" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>ドローンと極超音速ミサイルの脅威を受け、艦載レーダーは固定パネル式AESAへ移行が進んでいる。タレスのマルソー氏は、数百本のビームで空域を切れ目なく捉える技術が近づいていると語る。回転式では難しい5秒以上の連続追尾が固定式では可能になり、ドローンと鳥、シースキミングミサイルと波の見分けも精密になる。一方、SMART-L級の600キロメートル超の長距離探知は、固定パネルでは次の10年間の課題だ。</p></div>
@@ -89,6 +108,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p>タレスの長距離早期警戒レーダー「SMART-L」が持つような能力は、固定パネル式レーダーでは「まだ技術的に完全には実現できていない」、とマルソー氏は述べた。SMART-Lは仏伊共同のホライズン級防空フリゲートの中期改修で搭載される。</p>
 <p>SMART-Lは監視モードで600キロメートル超、特殊モードでは1000キロメートル超の探知能力を持つ、とマルソー氏は述べた。固定パネルによる同等の長距離能力は、次の10年の終わりまでに実現すると同氏は見込んでいる。</p>
 <p>「将来、実現する可能性が高い」と同氏は述べた。「われわれは取り組んでいる。どのようにアプローチするか、アイデアはある」。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-18.html"><img src="images/18.jpg" alt="" loading="lazy"><span><span class="rel-t">NATOの新設北極部隊、フィンランド軍と初の合同演習</span><br><span class="rel-m">Defense News　2026-12-01</span></span></a><a class="rel" href="article-17.html"><img src="images/17.jpg" alt="" loading="lazy"><span><span class="rel-t">エストニア、ロシアとの国境を全面閉鎖　破壊工作の連続受け</span><br><span class="rel-m">Defense News　2026-12-01</span></span></a><a class="rel" href="article-13.html"><img src="images/13.jpg" alt="" loading="lazy"><span><span class="rel-t">世界初の防衛銀行が発足　加盟国に猶予、なお大国の参加得られず</span><br><span class="rel-m">Defense News　2026-11-30</span></span></a><a class="rel" href="article-12.html"><img src="images/12.jpg" alt="" loading="lazy"><span><span class="rel-t">ポーランド、AI意思決定支援にパランティア「メイヴン」を採用　約3億ドルで契約</span><br><span class="rel-m">Defense News　2026-11-30</span></span></a></div>
 <p class="orig">原文：<a href="https://www.defensenews.com/global/europe/2026/12/02/how-drones-and-hypersonic-missiles-are-shaping-naval-radar-design/">https://www.defensenews.com/global/europe/2026/12/02/how-drones-and-hypersonic-missiles-are-shaping-naval-radar-design/</a></p>
 </article></main>
 
@@ -107,6 +127,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
       b.setAttribute('aria-pressed',on?'true':'false');
     });
     var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
   }
   var filterOn=false;
   function applyFilter(){
