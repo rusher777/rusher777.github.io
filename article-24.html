@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>なぜ敵はOSINTを盗むのか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:radial-gradient(circle at 88% 50%,rgba(255,255,255,.10) 0 110px,transparent 111px),radial-gradient(circle at 88% 50%,rgba(255,255,255,.05) 0 190px,transparent 191px),linear-gradient(120deg,#0d2138 0%,#17497e 70%,#1f5fa8 100%);color:#fff;padding:30px 16px 26px}
+header.site .inner{max-width:1060px;margin:0 auto;padding:0 4px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header.site .brand{display:flex;align-items:center;gap:16px}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:46px;font-weight:400;letter-spacing:.1em;line-height:1.1}
+header.site .hmeta{text-align:right;font-size:11.5px;letter-spacing:.18em;color:#bcd2ea;line-height:1.9;white-space:nowrap}
+header.site .hmeta strong{display:block;font-size:15px;color:#fff;letter-spacing:.18em}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:block;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:20px 52px 20px 22px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card h3{font-size:18px}header.site h1{font-size:32px}header.site .hmeta{display:none}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>なぜ敵はOSINTを盗むのか</h1>
+<p class="title-en">Why Would an Adversary Steal OSINT?</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-12-02</span><span>ジャスティン・シャーマン（Justin Sherman）</span><span>インテリジェンス・国家安全保障・技術プログラム</span></div>
+<button class="fav-btn fav-btn-text" type="button" data-id="24" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米情報機関のOSINT（オープンソース・インテリジェンス）分析システムが侵害されたとの報道を受け、敵対者がなぜ「公開情報」を盗むのかを六つの理由から解説する論考。収集の手間、隠れた情報源の発掘、加工の専門性、商用データへのアクセス、米国の標的・優先順位の把握、情報源と手法のリバースエンジニアリングが挙げられる。OSINTの価値の再認識と保護策の強化を訴える。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>CIA、国家地理空間情報局（NGA）、国家情報長官室（ODNI）が使うOSINT分析システムが侵害され、中国関与の兆候があるとニューヨーク・タイムズが報道</li><li>公開情報でも収集には手間がかかり、国家のファイアウォールやダークウェブへの対応が必要になる</li><li>加工済みのOSINTを盗めば、米国が投じた専門知識・時間・資源を奪い、分析の見方まで把握できる</li><li>米国政府にのみ販売された商用データも、システム経由で敵対者の手に渡る恐れがある</li><li>検索ログや標的一覧から、米国の情報収集の標的と優先順位が露呈する</li><li>情報源と手法のリバースエンジニアリングにより、中国は自国の防御を固めることができる</li></ul>
+<h2>なぜ敵はOSINTを盗むのか</h2>
+<p>米中央情報局（CIA）、国家地理空間情報局（NGA）、国家情報長官室（ODNI）が運用するオープンソース・インテリジェンス（OSINT）分析システムが侵害されたと、ニューヨーク・タイムズが報じた。「このスパイ機関のオープンソース・システムへのハッキングについて、誰が犯人かは捜査当局にも分かっていない。だが初期の兆候は、中国が関与している可能性を示唆している」と記者らは書いている。</p>
+<p>OSINTは、その名のとおり「オープン」な情報源、すなわち機密でない情報源から得られるものだ。だが、米国の外国敵対者がわざわざOSINTシステムに侵入し、情報やデータを盗もうとした事実は、OSINTが多くの人が考えるよりはるかに価値の高い情報収集の標的であることを示している。実際、中国や他の外国敵対者がOSINTを盗もうとする理由は、少なくとも六つある。</p>
+<ol><li>オープンソース情報とデータの収集には手間がかかる。</li><li>公開されていても実質的に隠れた「掘り出し物」の情報源があり、攻撃に使える。</li><li>未加工のオープンソース情報とデータを加工済みのインテリジェンスに変えるには、専門知識と時間と資源が要る。</li><li>商用データ販売業者のすべてが、敵対者にとってワシントンと同じように利用しやすいわけではない。</li><li>OSINTは、米国の情報収集の標的と優先順位をさらけ出す恐れがある。</li><li>これと密接に関連するが、未加工のオープンソース情報とデータ、そしてできあがったOSINTをリバースエンジニアリングすれば、米国の情報源と手法を把握し、敵対者側の防御を固めることができる。</li></ol>
+<p>ここではOSINTそのものを盗むことに焦点を当てる。だが、付け加えておくべき重要な点がある。米国政府が使ういかなる種類のシステムへのハッキングも、実行犯に他の連携システムへの技術的なアクセスをもたらす可能性があるということだ。そうなれば、盗めるアクセスやデータセットがさらに増える。こうした六つの要因を理解することは、米国が収集したOSINTに対する今後の敵対者の脅威を予測し、その保護策を築くうえで欠かせない。</p>
+<h2>OSINTをめぐる状況</h2>
+<p>米情報機関（インテリジェンス・コミュニティ）は、オープンソース情報を「公開入手可能情報（PAI）」と呼ぶ。PAIの定義は七つの情報区分の一つだ。</p>
+<ol><li>「公衆の消費のために公表または放送された情報」</li><li>「公衆からの求めに応じて入手可能な情報」</li><li>「オンラインその他で公衆が入手できる情報」</li><li>「購読または購入によって公衆が入手できる情報」</li><li>「何気ない観察者が見聞きできる情報（ただし身体的な監視に当たるものは除く）」</li><li>「公開の会合で入手できる情報」</li><li>「公開の場所を訪れ、または公開の行事に出席して観察される情報」</li></ol>
+<p>情報機関の定義は、無料で誰でも見られる情報と、購入できる商用データの両方を含む。そのため、PAIの概念は、一般向けのソーシャルメディア・プラットフォームから位置情報データブローカーまで、多様な情報源をカバーする。国防総省（DOD）のマニュアル5240.01はさらに、「公開入手可能情報には、軍のコミュニティが一般市民には開かれていなくても、そのコミュニティ内の人々が一般的に入手できる情報を含む」としている。PAIに「INT（インテリジェンス）」が加わるとOSINTになる。すなわち、未加工の（オープンソースの）情報やデータを加工・分析し、（オープンソースの）インテリジェンスに変える情報サイクルが加わるのだ。</p>
+<h2>敵対者にとっての（少なくとも）六つの利点</h2>
+<p>表面的に見れば、OSINTは北京のような敵対者には無価値に思えるかもしれない。中国政府は自前のインターネット接続、AIモデル、ウェブスクレイピング・ツール、データ分析能力を持っている。中国の治安機関は、オープンソース情報を自ら収集してインテリジェンスに加工できるはずだ。そう考えれば、結論はそうなる。だが、ニューヨーク・タイムズの報道が正確だとすれば、中国政府のような外国敵対者が、米国の三つの情報機関が使うOSINTシステムにハッキングを仕掛ける理由はいくつかある。</p>
+<p>情報は「オープン」でも、収集には手間がかかる。あるオープンソース、例えば特定の一般向けソーシャルメディア・ウェブサイトやブログは、容易にアクセスできても、大規模に情報を集めるには独特の自動スクレイピング能力が必要になる場合がある。また、他のオープンソースは、国家のファイアウォール（中国を含む）の内側に隠れていたり、特定のスクレイピング対策で守られていたりして、政府がより高度な能力を使わなければ情報やデータにたどり着けない。ダークウェブの情報源も、オープンソース情報収集の手間の一端を示している。収集者はダークウェブに接続し、安全に移動し、対象のサイトやサーバーを知り、慎重を期すなら、ダークウェブから引き出した資料をすべてサイバーセキュリティ上のリスクについて点検しなければならない。外国敵対者が、米国がどのような公開情報源から洞察を収集しうるかを知っていたとしても、OSINTシステムにハッキングすれば、そもそも情報をすべて収集する手間を省ける。</p>
+<p>また、北京や他の敵対者は、OSINTシステムをハッキングすることで、自らの攻撃目的に使える強固なオープンソース情報源を特定できる。インターネットは広大だ。オンラインで意図的に公開された情報源と並んで、開発者や利用者が意図せず無防備なまま放置し、アクセス可能な状態になっているサーバーやサービス、その他の情報源（AIを可能にするシステムを含む）が無数にある。実際、この問題は8月、中国のOSINTの領域で中国自身に影響を及ぼした。アムステルダムを拠点とするサイバーセキュリティ研究者が、中国のある都市が外国人向けの警察データベース「海外人員動態管理プラットフォーム」を無防備なまま放置していたことを発見したのだ。ニューヨーク・タイムズはその後、プラットフォームのスクリーンショットと情報を報じた。米情報機関が使うとされるOSINTシステムへの侵入は、中国の治安機関が自らまだ見つけていない隠れた掘り出し物を特定する助けになりうる。そうなれば、米国に与えられていたはずの情報上の優位、すなわち独自のオープンソースに関する知識とアクセスが、中国が競争条件を均等化するにつれて損なわれる。</p>
+<p>さらに、オープンソース情報をOSINTというインテリジェンス製品に変えるには、専門知識、時間、資源が要る。外国のソーシャルメディア・ウェブサイトからの投稿には言語翻訳が必要になるかもしれない。すべてのデータと情報には、文脈と分析が求められる。ダークウェブ収集に伴う前述のサイバーセキュリティ上のリスクのため、データによってはサイバーセキュリティ上のリスクについて技術的な評価が必要になり、場合によっては、洞察を保持しつつマルウェアやその他の脅威となる能力をサーバー上に残さないための、その後の緩和措置が要る。オープンソースのデータや情報そのものではなく、できあがったOSINTを抜き出せば、中国政府のような敵対者は複数の利点を得られる。未加工のオープンソース情報を自ら加工する手順を省けること、米国がそのシステムの侵害までに投じた専門知識、時間、資源の量を増やし、したがって米国が失うものを増やすこと、そして米国がオープンソース情報の領域で「何を」収集しているかだけでなく、米国の分析官がその情報を「どのように」解釈し、意思決定者のための洞察として提示しているかを中国に見せることだ。できあがったOSINTを盗むことの潜在的な用途は数多い。</p>
+<p>OSINTシステムへの侵入は、公的情報源から無断で取得したデータ（ソーシャルメディア・ウェブサイトからの情報のスクレイピングなど）だけでなく、米国政府にのみ販売されたデータをももたらす可能性がある。データブローカーの巨大な産業が、世界中の人々や建物、軍事施設、車両、機器などに関するデータを収集し、集約し、パッケージ化し、推測し、販売している。重要な、ただし限定的な司法省のプログラムや、2024年に成立した「外国敵対者から米国人のデータを保護する法」により、一部の米データブローカーは、中国を含む懸念のある外国主体に一部の米国データを直接販売することを法律で禁じられている。データブローカー業界は規制が著しく不十分で、深刻な国家安全保障上のリスクをもたらすものの、米国や他の地域（例えば欧州）の商用データ販売業者が、中国の主体には販売しないよう措置を講じている場合もある。米国政府が「OSINT」と呼ぶシステムにハッキングすれば、そのシステムが商用データ販売業者から購入したデータを含んでいる場合、中国政府は、直接入手できないかもしれないデータ、すなわち米政府機関にのみ販売されたものを入手できる。中国に対する米国の情報上の優位は再び損なわれ、米国の国家安全保障を損なう。</p>
+<p>最後に挙げるが、決して軽くないのが、外国敵対者が米情報機関のOSINTシステムにハッキングする理由として、最も懸念される二つだ。</p>
+<p>北京は、OSINTを調べることで、米国の情報収集の標的と優先順位を把握できる。企業がデータベースに「優先中国標的」のような、運用上の安全保障（OPSEC）がお粗末な名称を付けていることを願いたい。企業が幅広いオープンソース情報とデータを収集し、米国政府にプラットフォームで提供している場合、究極の関心の対象となる個人、主体、活動、地域がより分かりにくくなっている可能性もある。それでも、民間OSINTベンダーが、ニューヨーク・タイムズが説明したようなシステムを米国政府に販売しているとすれば、そのシステム内のOSINTのほとんどは、情報機関の利用者が検討を命じられている問題に関するものだろう。標的は中国にある場合もあれば、中国にとって関心のある場所、例えばアジアや中東にある場合もある。ハッキングすれば、そうした標的の一覧が得られるはずだ。システムが、セキュリティ監査などの目的で利用者の検索クエリをアクセス可能なログに保持している場合、中国はそのクエリログを盗み、米国政府の利用者が正確に何を検索しているかについて、さらに深い洞察を得ようとするかもしれない。</p>
+<p>そして中国は、このハッキングや今後の同様のハッキングを、自らの防諜と国家安全保障上の利益を守るため、米国のOSINTの情報源と手法をリバースエンジニアリングするのに利用できるかもしれない。これは、米国の情報収集の標的と優先順位を特定するという問題と密接に関連するが、別の問題だ。例えば、中国政府が、米国政府がある中国のAI企業に関心を持っていること（この仮定における標的）を知ったとしても、米国政府がその企業に関するオープンソース情報とデータを「どのように」「どこから」入手したかを知ることは、また別の問題だ。後者は、国家安全保障の世界では、しばしばはるかに価値が高いとされる。問題となっているOSINTの情報源と手法が中国に関するものであるかぎり、OSINTシステムへのハッキングは、中国政府に、海外からのオープンソース収集に対して中国自身のシステム（政府、企業、その他を問わず）をよりよく防御する方法についての洞察を与えることになりうる。その対応措置には、グレートファイアウォールの設定変更、運用上の安全保障の修正、無防備なサーバーやサービスの保護、さらには中国の治安機関が中国の国家安全保障を守るために必要と判断すれば、逮捕やそれ以上の措置が含まれうる。</p>
+<p>OSINTを盗むことのこうした潜在的な利点の全体を通して、重要なのは、中国には盗んだOSINTやオープンソース資料と組み合わせることのできる他のデータ、情報、インテリジェンスが大量にあるということだ。中国政府は、米国政府、企業、非営利部門のネットワークから膨大な量のデータと情報を盗む、多作なサイバー主体だ。盗んだデータをすべて組み合わせ、購入できる商用データや自ら収集できるオープンソースデータと融合させ、自国の情報・治安機関の中国機密の情報収集と照らし合わせて文脈化し、データ分析とAI能力を使って個人を再特定し、パターンを特定するなど、集計して活用できる。ハッキングは単独では存在しない。ここでは、盗まれたOSINTは中国のデータの山への最新の追加物にすぎない。</p>
+<h2>ではどうするか</h2>
+<p>ハッキングは毎日起きている。だが、連邦捜査局（FBI）、国防総省（DOD）、国土安全保障省（DHS）などで起きた他の最近の侵害に続く、米国政府関連の侵害の報道は、外国敵対者からの脅威に対する米国のサイバーセキュリティとデータセキュリティの強化について、緊急の問いを投げかけている。</p>
+<p>行政府による緩和措置や議会による調査に加えて、敵対者がわざわざシステムにハッキングし、名目上はオープンソースである情報を盗む理由という問いは、さらに二つの課題を付け加える。第一は、国家安全保障コミュニティがOSINTの価値をより深く認識することだ。米情報機関はOSINTをその任務にとって「不可欠」と呼んできた。他の情報収集分野を「可能にし」、独自の情報価値を「提供する」ものだ。だが、外国敵対者はその価値を認識し続け、米国からさらに多くのOSINTを盗もうとするだろう。スクレイピングされたソーシャルメディア・データ、サーバーからの情報、ダークウェブでのデータ漏洩、商用の位置情報データなど、はるかに多くのものが、外国敵対者のサイバー工作員やスパイの標的になる可能性がある。</p>
+<p>第二の課題は、オープンソース情報とデータ、そしてできあがったOSINTを守るための、より強固な保護策を築くことだ。オープンソース情報は定義上、機密ではないため、米国の国家安全保障コミュニティや、その同盟国、パートナーにとって、本質的に多くの利点がある。情報、データ、そしてできあがったインテリジェンスをより容易に配布できること（OSINTの所有者がそう選択すれば）は、その最たる利点だろう。だが、「公開されている」「自由に入手できる」「販売されている」「オープンソースである」ことは、「価値がない」ことを意味しない。高度な敵対国家やその非オープンソースの情報収集能力を相手にしても、そうだ。オープンソースのデータと情報収集をめぐる強固なサイバーセキュリティ要件を課し、プライバシーと市民的自由の保護がOSINTのプロセスに組み込まれるようにし、米国政府とベンダーの間の契約を厳格化することは、敵対的な収集から米国のOSINTをよりよく守るために必要な措置の一部にすぎない。</p>
+<p>オープンソース情報と商用データの世界はすでにここにある。敵対者はそれを知っている。そうした事実に対する米国の優位を守れなければ、米国の安全保障は損なわれるだけだ。</p>
+<hr>
+<p>（ジャスティン・シャーマン：米戦略国際問題研究所（CSIS）インテリジェンス・国家安全保障・技術プログラム非常勤上級アソシエイト）</p>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/why-would-adversary-steal-osint">https://www.csis.org/analysis/why-would-adversary-steal-osint</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
