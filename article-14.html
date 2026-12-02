@@ -19,7 +19,14 @@ header.site .hmeta{text-align:right;font-size:11.5px;letter-spacing:.18em;color:
 header.site .hmeta strong{display:block;font-size:15px;color:#fff;letter-spacing:.18em}
 main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
 h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:20px 22px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+a.card{display:block;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:20px 52px 20px 22px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -51,6 +58,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>米軍、ホルムズ海峡でイランの無人艇を撃破　機雷敷設を阻止</h1>
 <p class="title-en">US blows up Iranian drone in struggle against magnetic mines</p>
 <div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>2026-11-30</span><span></span><span>ニュース</span></div>
+<button class="fav-btn fav-btn-text" type="button" data-id="14" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>米軍機はホルムズ海峡で、イラン革命防衛隊が機雷敷設のため送り込んだイランの無人水上艇（USV）を精密誘導ミサイルで撃破した。米中央軍（CENTCOM）が映像とともに発表した。イランは先週、ホルムズ海峡で機雷により石油タンカー3隻を損傷させたと主張しており、米軍は機雷掃海を進めながら航行の自由の確保に努めている。</p></div>
 <h2>重要ポイント</h2>
@@ -73,5 +81,54 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p>「ホルムズ海峡の主要な通過ルートには機雷がない状態が続いている」。</p>
 <p class="orig">原文：<a href="https://www.defensenews.com/news/2026/11/30/us-blows-up-iranian-drone-in-struggle-against-magnetic-mines/">https://www.defensenews.com/news/2026/11/30/us-blows-up-iranian-drone-in-struggle-against-magnetic-mines/</a></p>
 </article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
 </body>
 </html>
