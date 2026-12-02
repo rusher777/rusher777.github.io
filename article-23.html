@@ -27,6 +27,24 @@ a.card{display:block;position:relative;background:var(--card);border:1px solid v
 .fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
 .fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
 #fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.card-img{display:block;width:calc(100% + 74px);height:180px;object-fit:cover;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0}
+.card-ph{display:flex;align-items:center;width:calc(100% + 74px);height:52px;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0;padding:0 22px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 6px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:13.5px;color:var(--soft)}
+.chip strong{font-size:15px;color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chart-title{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 4px}
+.chart-legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:2px}
+.chart-legend .sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -58,6 +76,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>退役軍人、データセンター建設の波の中で公有地の保護を訴える</h1>
 <p class="title-en">Veterans call for protecting public lands amid data center push</p>
 <div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>2026-12-02</span><span></span><span>ニュース</span></div>
+<img class="hero" src="images/23.jpg" alt="退役軍人、データセンター建設の波の中で公有地の保護を訴える">
 <button class="fav-btn fav-btn-text" type="button" data-id="23" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>退役軍人の日に発足した無党派団体「ベテランズ・フォー・パブリック・ランズ」が、公有地でのデータセンター建設の停止を求めている。内務省にモラトリアムを要請し、新議会の最初の100日以内の法制化を目指す。背景には、ネバダ州で承認された初の公有地データセンターが環境評価の不備で振り出しに戻った事例や、BLMが検討中の12件超の提案がある。中間選挙ではデータセンター建設をめぐる住民投票41件中40件が否決された。</p></div>
@@ -88,6 +107,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p>「フロリダに住んでまだ2年だが、この土地と、そこにすむ野生生物に深くつながっていると感じている。ミサゴ、ハクトウワシ、ワニ、ベニヘラサギ、マナティーがいる。ベテランズ・フォー・パブリック・ランズが、こうした動物たちの生息地をどう守るかに大きな影響を与えてくれることを願っている」。ガラディク氏はそう語った。</p>
 <p>ブキャナン氏は、VFPLへの参加が、退役軍人に制服を着ていたときに感じた国家への奉仕の感覚を取り戻させるとも考えている。</p>
 <p>「苦しんでいる退役軍人を見ると、『自己より奉仕』という感覚を失っている人がいる」。ブキャナン氏はそう語った。「われわれのウェブサイトに来てほしい。参加してほしい。すばらしい使命がある」。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-20.html"><img src="images/20.jpg" alt="" loading="lazy"><span><span class="rel-t">ボーイングのMQ-28「ゴーストバット」、初の爆弾投下試験に成功</span><br><span class="rel-m">Defense News　2026-12-01</span></span></a><a class="rel" href="article-19.html"><img src="images/19.jpg" alt="" loading="lazy"><span><span class="rel-t">米陸軍の新型120ミリ戦車砲弾、生産遅延で不足　監察総監が指摘</span><br><span class="rel-m">Defense News　2026-12-01</span></span></a><a class="rel" href="article-14.html"><img src="images/14.jpg" alt="" loading="lazy"><span><span class="rel-t">米軍、ホルムズ海峡でイランの無人艇を撃破　機雷敷設を阻止</span><br><span class="rel-m">Defense News　2026-11-30</span></span></a><a class="rel" href="article-22.html"><img src="images/22.jpg" alt="" loading="lazy"><span><span class="rel-t">ドローンと極超音速ミサイルが艦載レーダー設計を変える</span><br><span class="rel-m">Defense News　2026-12-02</span></span></a></div>
 <p class="orig">原文：<a href="https://www.defensenews.com/veterans/2026/12/02/veterans-call-for-protecting-public-lands-amid-data-center-push/">https://www.defensenews.com/veterans/2026/12/02/veterans-call-for-protecting-public-lands-amid-data-center-push/</a></p>
 </article></main>
 
@@ -106,6 +126,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
       b.setAttribute('aria-pressed',on?'true':'false');
     });
     var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
   }
   var filterOn=false;
   function applyFilter(){
