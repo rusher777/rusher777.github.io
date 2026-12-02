@@ -27,6 +27,24 @@ a.card{display:block;position:relative;background:var(--card);border:1px solid v
 .fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
 .fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
 #fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.card-img{display:block;width:calc(100% + 74px);height:180px;object-fit:cover;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0}
+.card-ph{display:flex;align-items:center;width:calc(100% + 74px);height:52px;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0;padding:0 22px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 6px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:13.5px;color:var(--soft)}
+.chip strong{font-size:15px;color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chart-title{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 4px}
+.chart-legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:2px}
+.chart-legend .sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -58,6 +76,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>周波数政策とAIリーダーシップ：米国の軍事的優位として</h1>
 <p class="title-en">Spectrum Policy and AI Leadership as U.S. Military Advantage</p>
 <div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-11-23</span><span>Clete Johnson, Sean Spivey, Matt Pearl</span><span>Strategic Technologies Program</span></div>
+<img class="hero" src="images/3.jpg" alt="周波数政策とAIリーダーシップ：米国の軍事的優位として">
 <button class="fav-btn fav-btn-text" type="button" data-id="3" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>本論文は、CSIS戦略技術プログラムの周波数配分と国家安全保障をめぐるシリーズの一編で、商用周波数の配分が将来の米軍および同盟国の軍事作戦・能力にとっていかに重要かを論じる。結論は明快である。周波数政策は商用と国家安全保障のゼロサムの争いではなく、十分な商用周波数の配分こそが信頼できる無線エコシステムとAIを活用した軍事能力の開発・試験・展開を可能にし、より強固な5G（および次世代）無線ネットワークがより強固な戦闘員を生む。2025年7月の「ワーキング・ファミリーズ減税法」は商用無線向けに新たに800MHzの周波数パイプラインを定め、うち500MHzの中帯域の特定を政府に指示した。同年12月の大統領覚書「6Gレースに勝つ」も6G開発における米国の世界的主導を政策とした。堅牢な商用無線エコシステムはイノベーションの好循環を生み、センサーやロボットといった軍事用機器は商用ネットワークを通じてデータと計算資源を共有し、AI技術を物理世界で活用できる。中心的な論点は、サプライチェーンの安全保障は軍事作戦の安全保障そのものだということである。中国のデジタル・シルクロードは中国系企業を他国の通信インフラに根付かせ、信頼できないベンダーが敷設したネットワークは人民解放軍に多層的な作戦上の優位を与える。釜山新港のように、港湾における接続性・自動化・AIの融合は軍事動員と兵站の基盤そのものでもある。さらに5Gは、妨害に脆弱なGPSを補完するPNT（測位・航法・時刻）技術や、電子戦（EW）の能力向上にも寄与する。ウクライナの戦場では周波数管理をめぐる軍拡競争が進行中で、ロシアの妨害に対しウクライナは民間主導のイノベーションで適応している。フィンランドでは商用5Gの専用スライスを用いた3か国にまたがる安全なデータ接続の試験にも成功した。</p></div>
@@ -100,6 +119,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p>将来の戦争の技術的戦場は、敵ではなく米国と同盟国の作戦に最適化されなければならず、米国と同盟国の技術者と周波数管理者には成功に必要な手段を与えなければならない。十分な商用ライセンスによるフルパワーの周波数配分は、大規模な商用イノベーションを生み出し、重要なAIの展開を促進する。周波数政策は、AIを活用した軍事能力を開発、試験、展開できる信頼できる無線エコシステムを構築するのである。要するに、より強固な5G（および次世代）無線ネットワークはより強固な戦闘員を生み、堅牢な商用モバイル無線ネットワーク接続を大規模に促進することは、米国の軍事的優位に資するのである。</p>
 <p><em>クレテ・ジョンソンは、ワシントンD.C.にある戦略国際問題研究所（CSIS）の戦略技術プログラムのシニアフェロー（非常勤）である。C・ショーン・スパイビーは、CSIS戦略技術プログラムのシニアアソシエイト（非常勤）である。マット・パールは、CSIS戦略技術プログラムのディレクターである。</em></p>
 <p><em>本プロジェクトは、CTIAとそのメンバーの支援により可能となった。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-2.html"><img src="images/2.jpg" alt="" loading="lazy"><span><span class="rel-t">宇宙開発競争の勝利にはWRC-27での外交的勝利が必要</span><br><span class="rel-m">CSIS　2026-11-23</span></span></a><a class="rel" href="article-25.html"><img src="images/25.jpg" alt="" loading="lazy"><span><span class="rel-t">金正恩の国賓訪問：中朝は再び共に歩むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-24.html"><img src="images/24.jpg" alt="" loading="lazy"><span><span class="rel-t">なぜ敵はOSINTを盗むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-21.html"><img src="images/21.jpg" alt="" loading="lazy"><span><span class="rel-t">イエメンの行方と新たな戦略の必要性</span><br><span class="rel-m">CSIS　2026-12-01</span></span></a></div>
 <p class="orig">原文：<a href="https://www.csis.org/analysis/spectrum-policy-and-ai-leadership-us-military-advantage">https://www.csis.org/analysis/spectrum-policy-and-ai-leadership-us-military-advantage</a></p>
 </article></main>
 
@@ -118,6 +138,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
       b.setAttribute('aria-pressed',on?'true':'false');
     });
     var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
   }
   var filterOn=false;
   function applyFilter(){
