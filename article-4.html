@@ -27,6 +27,24 @@ a.card{display:block;position:relative;background:var(--card);border:1px solid v
 .fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
 .fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
 #fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.card-img{display:block;width:calc(100% + 74px);height:180px;object-fit:cover;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0}
+.card-ph{display:flex;align-items:center;width:calc(100% + 74px);height:52px;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0;padding:0 22px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 6px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:13.5px;color:var(--soft)}
+.chip strong{font-size:15px;color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chart-title{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 4px}
+.chart-legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:2px}
+.chart-legend .sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -58,6 +76,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>国家安全保障と競争政策：イノベーション、調達、ナショナル・チャンピオン</h1>
 <p class="title-en">National Security and Competition Policy: Innovation, Procurement, and National Champions</p>
 <div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-11-23</span><span>Christopher Gundermann, Philip Luck, Taylar Rajic, Emma Surnow</span><span>Economics Program and Scholl Chair in International Business / Strategic Technologies Program</span></div>
+<img class="hero" src="images/4.jpg" alt="国家安全保障と競争政策：イノベーション、調達、ナショナル・チャンピオン">
 <button class="fav-btn fav-btn-text" type="button" data-id="4" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>経済安全保障が政策課題の中心に浮上するなか、国家が戦略資産として後押しする支配的な国内企業――いわゆる「ナショナル・チャンピオン」をめぐる議論が活発化している。反トラスト（独占禁止）政策を、従来の消費者厚生基準から国家安全保障の枠組みへと転換すべきだという声は左右両陣営から上がっている。左派はビッグテックの市場集中こそ国家安全保障上のリスクだと主張し、右派はビッグテックの分割は中国に戦略的優位を譲ることになると反論する。しかし本ブリーフは、両陣営の主張を裏づける実証的な証拠は現在のところ存在しないと結論づける。1956年と1984年のAT&amp;T訴訟、1990年代の防衛産業の合併の波、ウクライナの分散したドローン産業といった歴史的事例は、いずれも異なる形で「集中が安全保障に資する」という論理に疑問を投げかけている。防衛産業の統合は調達コストを下げず、規模がイノベーションを生むという主張も文献は支持していない。本ブリーフは、国家安全保障を理由とする反トラスト上の主張には高い立証基準――(1)安全保障上の外部性が存在すること、(2)反トラスト上の判断がその安全保障上の帰結に実質的に影響すること――という二つのテストを課すべきだと提言する。その基準を満たさない限り、反トラスト執行は消費者厚生という確立された使命のもとで運用し、安全保障上の懸念には輸出管理、投資審査、調達制度の設計といった、より的確で実績のある政策手段で対処すべきだと論じている。</p></div>
@@ -123,6 +142,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p><em>クリストファー・ガンダーマンは、ワシントンD.C.にある戦略国際問題研究所（CSIS）において、経済プログラムおよび国際ビジネスにおけるショール講座（Economics Program and Scholl Chair in International Business）のフェローである。フィリップ・A・ラックは、CSISの経済プログラムおよび国際ビジネスにおけるショール講座のディレクターである。テイラー・ラジックは、CSISの戦略技術プログラム（Strategic Technologies Program）のアソシエイト・フェローである。エマ・スルノウは、CSISの経済プログラムおよび国際ビジネスにおけるショール講座のインターンであった。</em></p>
 <p><em>本出版物のデータを整理またはフォーマットするためにAIツールが使用された。CSISのアナリストが結果を原データと照合して確認した。</em></p>
 <p><em>本ブリーフはアマゾン（Amazon）からの資金提供により実現した。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-25.html"><img src="images/25.jpg" alt="" loading="lazy"><span><span class="rel-t">金正恩の国賓訪問：中朝は再び共に歩むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-24.html"><img src="images/24.jpg" alt="" loading="lazy"><span><span class="rel-t">なぜ敵はOSINTを盗むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-21.html"><img src="images/21.jpg" alt="" loading="lazy"><span><span class="rel-t">イエメンの行方と新たな戦略の必要性</span><br><span class="rel-m">CSIS　2026-12-01</span></span></a><a class="rel" href="article-15.html"><img src="images/15.jpg" alt="" loading="lazy"><span><span class="rel-t">「修理する権利」問題の解決には一つのレンチではなく道具箱が必要だ</span><br><span class="rel-m">CSIS　2026-11-30</span></span></a></div>
 <p class="orig">原文：<a href="https://www.csis.org/analysis/national-security-and-competition-policy-innovation-procurement-national-champions">https://www.csis.org/analysis/national-security-and-competition-policy-innovation-procurement-national-champions</a></p>
 </article></main>
 
@@ -141,6 +161,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
       b.setAttribute('aria-pressed',on?'true':'false');
     });
     var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
   }
   var filterOn=false;
   function applyFilter(){
