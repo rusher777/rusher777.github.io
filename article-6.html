@@ -27,6 +27,24 @@ a.card{display:block;position:relative;background:var(--card);border:1px solid v
 .fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
 .fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
 #fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.card-img{display:block;width:calc(100% + 74px);height:180px;object-fit:cover;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0}
+.card-ph{display:flex;align-items:center;width:calc(100% + 74px);height:52px;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0;padding:0 22px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 6px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:13.5px;color:var(--soft)}
+.chip strong{font-size:15px;color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chart-title{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 4px}
+.chart-legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:2px}
+.chart-legend .sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -58,6 +76,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>抜け穴は輸出業者のものでもある</h1>
 <p class="title-en">Loopholes Are for Exporters, Not Just Taxpayers</p>
 <div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-11-24</span><span>William Alan Reinsch（ウィリアム・A・ラインシュ）</span><span>Economics Program</span></div>
+<img class="hero" src="images/6.jpg" alt="抜け穴は輸出業者のものでもある">
 <button class="fav-btn fav-btn-text" type="button" data-id="6" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>エヌビディアとジェンセン・フアン最高経営責任者（CEO）をめぐる疑惑を受け、トランプ政権が先週、対中AI半導体規制の新規則を暫定最終規則として公表した。バイデン政権末期の規制を正式に廃止するもので、約18カ月間空いていた抜け穴をふさぐ狙いがある。132ページに及ぶ規則の柱は三つだ。第一に、インドネシア、マレーシア、シンガポール、タイ、ブラジルを迂回輸出のリスクが高い国に指定し、これらへの輸出に許可を義務付ける。第二に、中国の顧客に演算能力を貸し出すデータセンターに、低い基準で許可を義務付け、遡及適用する。第三に、中国の設計企業が14ナノメートル以下の製品を台湾のTSMCに製造委託することを禁じる。予備評価では中国の先端半導体へのアクセス制限に大きな効果が見込まれる一方、規制には新たな抜け穴もある。迂回先の国を移される恐れや、米国内のデータセンターが対象外である点などだ。著者は、完璧な規制の起草も執行も極めて難しく、改正が繰り返されるのは避けられないと指摘する。輸出業者は今後の改正を予想すべきだ、と結んでいる。</p></div>
@@ -73,6 +92,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p>予備的な評価では、これらの措置は中国の先端半導体へのアクセス制限に大きな影響を与え、同国のAI目標達成の取り組みを妨げる可能性が高いとみられている。いくつかの大きな抜け穴はふさがれる。しかし、指摘した通り、新たな抜け穴も生まれる。それは驚くことではない。この分野で完璧な規制を作るのは極めて難しい。常に誤りや漏れがある。政府は自らの過ちを正すため、定期的に修正を出さなければならない。バイデン政権も2022年10月の当初の規制に対し、何度も改訂を重ねた。政府はAIに関する規制をAIに起草させるべきだと言いたくなるが、その話には深入りしない。</p>
 <p>厳密な規制の起草の難しさを上回るのは、その執行の難しさだけだ。この新規制も例外ではない。サプライチェーンを絶えず移し替えるいたちごっこは、昔ながらの戦術であり、今も有効だ。第三国のデータセンターの顧客が中国人かどうか、そうだとすれば何を借りたのかを見極めるのは、執行の第一線にいる米国のハードウエア輸出業者にとっても、米国の取り締まり担当者にとっても、極めて難しいだろう。米国は、米国の法律の下では管轄権があると正しく主張できるかもしれない。規制は、そうでなければ行われたであろう一部の販売を抑止するかもしれない。しかし、必要な半導体をすでに手にし、米国がそれを取り戻せる立場にないことを知っている外国企業は、自らデュー・ディリジェンス（相当の注意）を行おうとは思わないかもしれない。つまりこの規制は、「遅くともやらないよりはまし」という一歩であり、対中輸出管理を強化する方向への一歩だ。いくつかの抜け穴をふさぐが、他の抜け穴を生む。つまり輸出業者は将来の改正を予想すべきだ。</p>
 <p>（著者紹介）ウィリアム・A・ラインシュ氏は、ワシントンの戦略国際問題研究所（CSIS）で経済プログラムおよび国際ビジネス担当ショール・チェアの非常勤シニアアドバイザー兼ショール・チェア名誉教授を務める。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-25.html"><img src="images/25.jpg" alt="" loading="lazy"><span><span class="rel-t">金正恩の国賓訪問：中朝は再び共に歩むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-24.html"><img src="images/24.jpg" alt="" loading="lazy"><span><span class="rel-t">なぜ敵はOSINTを盗むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-21.html"><img src="images/21.jpg" alt="" loading="lazy"><span><span class="rel-t">イエメンの行方と新たな戦略の必要性</span><br><span class="rel-m">CSIS　2026-12-01</span></span></a><a class="rel" href="article-15.html"><img src="images/15.jpg" alt="" loading="lazy"><span><span class="rel-t">「修理する権利」問題の解決には一つのレンチではなく道具箱が必要だ</span><br><span class="rel-m">CSIS　2026-11-30</span></span></a></div>
 <p class="orig">原文：<a href="https://www.csis.org/analysis/loopholes-are-exporters-not-just-taxpayers">https://www.csis.org/analysis/loopholes-are-exporters-not-just-taxpayers</a></p>
 </article></main>
 
@@ -91,6 +111,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
       b.setAttribute('aria-pressed',on?'true':'false');
     });
     var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
   }
   var filterOn=false;
   function applyFilter(){
