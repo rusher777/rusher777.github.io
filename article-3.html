@@ -19,7 +19,14 @@ header.site .hmeta{text-align:right;font-size:11.5px;letter-spacing:.18em;color:
 header.site .hmeta strong{display:block;font-size:15px;color:#fff;letter-spacing:.18em}
 main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
 h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:20px 22px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+a.card{display:block;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:20px 52px 20px 22px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -51,6 +58,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>周波数政策とAIリーダーシップ：米国の軍事的優位として</h1>
 <p class="title-en">Spectrum Policy and AI Leadership as U.S. Military Advantage</p>
 <div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-11-23</span><span>Clete Johnson, Sean Spivey, Matt Pearl</span><span>Strategic Technologies Program</span></div>
+<button class="fav-btn fav-btn-text" type="button" data-id="3" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>本論文は、CSIS戦略技術プログラムの周波数配分と国家安全保障をめぐるシリーズの一編で、商用周波数の配分が将来の米軍および同盟国の軍事作戦・能力にとっていかに重要かを論じる。結論は明快である。周波数政策は商用と国家安全保障のゼロサムの争いではなく、十分な商用周波数の配分こそが信頼できる無線エコシステムとAIを活用した軍事能力の開発・試験・展開を可能にし、より強固な5G（および次世代）無線ネットワークがより強固な戦闘員を生む。2025年7月の「ワーキング・ファミリーズ減税法」は商用無線向けに新たに800MHzの周波数パイプラインを定め、うち500MHzの中帯域の特定を政府に指示した。同年12月の大統領覚書「6Gレースに勝つ」も6G開発における米国の世界的主導を政策とした。堅牢な商用無線エコシステムはイノベーションの好循環を生み、センサーやロボットといった軍事用機器は商用ネットワークを通じてデータと計算資源を共有し、AI技術を物理世界で活用できる。中心的な論点は、サプライチェーンの安全保障は軍事作戦の安全保障そのものだということである。中国のデジタル・シルクロードは中国系企業を他国の通信インフラに根付かせ、信頼できないベンダーが敷設したネットワークは人民解放軍に多層的な作戦上の優位を与える。釜山新港のように、港湾における接続性・自動化・AIの融合は軍事動員と兵站の基盤そのものでもある。さらに5Gは、妨害に脆弱なGPSを補完するPNT（測位・航法・時刻）技術や、電子戦（EW）の能力向上にも寄与する。ウクライナの戦場では周波数管理をめぐる軍拡競争が進行中で、ロシアの妨害に対しウクライナは民間主導のイノベーションで適応している。フィンランドでは商用5Gの専用スライスを用いた3か国にまたがる安全なデータ接続の試験にも成功した。</p></div>
 <h2>重要ポイント</h2>
@@ -94,5 +102,54 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p><em>本プロジェクトは、CTIAとそのメンバーの支援により可能となった。</em></p>
 <p class="orig">原文：<a href="https://www.csis.org/analysis/spectrum-policy-and-ai-leadership-us-military-advantage">https://www.csis.org/analysis/spectrum-policy-and-ai-leadership-us-military-advantage</a></p>
 </article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
 </body>
 </html>
