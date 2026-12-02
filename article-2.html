@@ -19,7 +19,14 @@ header.site .hmeta{text-align:right;font-size:11.5px;letter-spacing:.18em;color:
 header.site .hmeta strong{display:block;font-size:15px;color:#fff;letter-spacing:.18em}
 main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
 h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:20px 22px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+a.card{display:block;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:20px 52px 20px 22px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -51,6 +58,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>宇宙開発競争の勝利にはWRC-27での外交的勝利が必要</h1>
 <p class="title-en">Winning the Space Race Will Require a Diplomatic Victory at WRC-27</p>
 <div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-11-23</span><span>Stephan Lang, Matt Pearl</span><span>Strategic Technologies Program</span></div>
+<button class="fav-btn fav-btn-text" type="button" data-id="2" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>2026年8月、中国企業が米国以外の企業として初めて再使用型ロケットの軟着陸に成功し、宇宙開発競争の構図が大きく変わった。中国はさらに、国際電気通信連合（ITU）に20万機を超える低軌道（LEO）衛星の申請を提出しており、再使用型ロケットによる低コストの打ち上げ能力を手にすれば、衛星コンステレーションを急速に拡大できる。衛星インフラはブロードバンド接続やAIエコシステムの基盤として重要性を増しており、中国がLEOで主導権を握れば、軍事・情報面の能力強化にとどまらず、低所得国への補助金付きブロードバンド提供を通じて「グレート・ファイアウォール」の輸出や情報統制、さらには大規模な諜報・サイバー攻撃能力の拡大につながる恐れがある。米国はスターリンクなど先行者優位を持つが、安泰ではない。本稿は、2027年10月18日〜11月12日に上海で開催されるITUの世界無線通信会議（WRC-27）こそが米国の衛星競争力を左右する分岐点になると論じ、衛星直結型通信（ダイレクト・トゥ・デバイス）の周波数、衛星通信向け新規周波数、「無許可」サービス問題、非静止軌道衛星の電力制限、科学利用の周波数といった主要議題での米国の優先事項を整理する。中国開催という困難（議長は中国当局者、情報セキュリティの課題、中国のソフトパワー行使）を踏まえ、米国は米州地域準備会合（11月30日、ボゴタ）までに全議題の立場を固め、同盟国・中間層諸国への働きかけ、能力構築支援や対外援助を駆使して外交的勝利を収める必要があると結論づけている。</p></div>
 <h2>重要ポイント</h2>
@@ -78,5 +86,54 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p><em>本出版物の草稿の批評にAIツールが使用された。取り入れるフィードバックはCSISの研究者が決定した。</em></p>
 <p class="orig">原文：<a href="https://www.csis.org/analysis/winning-space-race-will-require-diplomatic-victory-wrc-27">https://www.csis.org/analysis/winning-space-race-will-require-diplomatic-victory-wrc-27</a></p>
 </article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
 </body>
 </html>
