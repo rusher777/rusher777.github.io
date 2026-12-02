@@ -27,6 +27,24 @@ a.card{display:block;position:relative;background:var(--card);border:1px solid v
 .fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
 .fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
 #fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.card-img{display:block;width:calc(100% + 74px);height:180px;object-fit:cover;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0}
+.card-ph{display:flex;align-items:center;width:calc(100% + 74px);height:52px;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0;padding:0 22px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 6px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:13.5px;color:var(--soft)}
+.chip strong{font-size:15px;color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chart-title{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 4px}
+.chart-legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:2px}
+.chart-legend .sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -58,6 +76,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>イエメンの行方と新たな戦略の必要性</h1>
 <p class="title-en">Yemen&#x27;s Trajectory and the Need for a New Strategy</p>
 <div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-12-01</span><span>アリソン・マイナー（Allison Minor）</span><span>中東プログラム</span></div>
+<img class="hero" src="images/21.jpg" alt="イエメンの行方と新たな戦略の必要性">
 <button class="fav-btn fav-btn-text" type="button" data-id="21" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>イエメン戦争は膠着を抜け、フーシ派が急速に勢力を拡大している。サウジアラビアとUAEの対立で反フーシ派連合は分裂し、フーシ派はバブ・エル・マンデブ海峡を掌握、アデンに迫った。筆者は今後の展開として、①長期の消耗戦（最も可能性が高い）、②フーシ派の勝利に近い状態（現実味が増している）、③戦争の拡大（最も可能性は低いが影響は最大）の三つを提示し、いずれもフーシ派に有利に働くと分析する。サウジアラビアには軍事的勝利の見込みがなく、フーシ派を打倒する目標を捨て、紅海を含む地域的脅威の封じ込めと抑止に軸足を移す新たな戦略が必要だと提言する。</p></div>
@@ -83,6 +102,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p>サウジアラビアとイエメン国内の反フーシ派連合には、新たな戦略が必要だ。サウジアラビアとこの連合とのパートナーシップは、根本的な失敗の兆しを示している。サウジアラビアがイエメン政府内でキングメーカーを演じようとした試みは、その失敗に拍車をかけた。反フーシ派連合は、サウジアラビアが作り上げたものではない、自らの内省を行う必要がある。フーシ派に反対するさまざまな政治勢力や地域勢力が、フーシ派に対する政治的な選択肢を示す結束した勢力としてまとまることができるかどうかを見極めるためだ。そのためには、これらの勢力がイエメンの将来について新たな考え方を受け入れる必要がある。サヌア解放の夢と、南部人のためだけの南イエメンの夢の双方を捨て去ることだ。</p>
 <p>サウジアラビアは、その役割として、イエメン国内の政治的結果を形作るという目標を手放し、フーシ派がイエメンの大半を支配する可能性が高いことを受け入れる必要がある。フーシ派の支配を正式に認める必要はないが、戦いを続ければフーシ派をさらに勢いづかせ、王国への脅威を深めるだけの段階に、すでに到達しているか、到達しつつある。サウジアラビアは、攻撃作戦から、フーシ派が地域にもたらす脅威を封じ込めることへの転換に向けた、責任ある計画を立てる必要がある。イエメン国内での作戦の影から完全に解放されることで、サウジアラビアは、紅海を含むフーシ派の今後の地域的脅威を抑止することに焦点を当てた国際・地域連合を動員するうえで、ようやくより成功するかもしれない。</p>
 <p>（著者紹介：アリソン・マイナーは、ワシントンD.C.の戦略国際問題研究所（CSIS）中東プログラムの上級フェロー。）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-25.html"><img src="images/25.jpg" alt="" loading="lazy"><span><span class="rel-t">金正恩の国賓訪問：中朝は再び共に歩むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-24.html"><img src="images/24.jpg" alt="" loading="lazy"><span><span class="rel-t">なぜ敵はOSINTを盗むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-15.html"><img src="images/15.jpg" alt="" loading="lazy"><span><span class="rel-t">「修理する権利」問題の解決には一つのレンチではなく道具箱が必要だ</span><br><span class="rel-m">CSIS　2026-11-30</span></span></a><a class="rel" href="article-9.html"><img src="images/9.jpg" alt="" loading="lazy"><span><span class="rel-t">米政府のルコイル資産買収を解説する</span><br><span class="rel-m">CSIS　2026-11-25</span></span></a></div>
 <p class="orig">原文：<a href="https://www.csis.org/analysis/yemens-trajectory-and-need-new-strategy">https://www.csis.org/analysis/yemens-trajectory-and-need-new-strategy</a></p>
 </article></main>
 
@@ -101,6 +121,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
       b.setAttribute('aria-pressed',on?'true':'false');
     });
     var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
   }
   var filterOn=false;
   function applyFilter(){
