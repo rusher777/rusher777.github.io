@@ -27,6 +27,24 @@ a.card{display:block;position:relative;background:var(--card);border:1px solid v
 .fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
 .fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
 #fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.card-img{display:block;width:calc(100% + 74px);height:180px;object-fit:cover;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0}
+.card-ph{display:flex;align-items:center;width:calc(100% + 74px);height:52px;margin:-20px -52px 14px -22px;border-radius:12px 12px 0 0;padding:0 22px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 6px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:13.5px;color:var(--soft)}
+.chip strong{font-size:15px;color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chart-title{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 4px}
+.chart-legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:2px}
+.chart-legend .sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
 a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
 a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
 a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -58,6 +76,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <h1>ブケレの武力誇示はハイチに平和をもたらすか</h1>
 <p class="title-en">Can Bukele&#x27;s Show of Force Bring Peace to Haiti?</p>
 <div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-11-24</span><span>Georges A. Fauriol、Mary Speck</span><span>Americas Program</span></div>
+<img class="hero" src="images/8.jpg" alt="ブケレの武力誇示はハイチに平和をもたらすか">
 <button class="fav-btn fav-btn-text" type="button" data-id="8" data-label="1">☆ お気に入りに追加</button>
 <h2>要旨</h2>
 <div class="summary"><p>エルサルバドルのナジブ・ブケレ大統領は、2026年10月18日にギャングの待ち伏せで消息を絶ったエルサルバドル人航空技術者4人の救出を名目に、ハイチに2,000人を超える部隊を派遣した。これは国連が後援するギャング制圧部隊（GSF）の兵力とほぼ同規模だ。派遣から1カ月が経っても、技術者の安否も派遣の目的も不明なままだが、ブケレ大統領の派手なソーシャルメディア発信と軍事作戦の映像は、ハイチ国民の間で熱狂的な支持を集めている。一方で、GSFの指揮系統の外で活動する外国軍の存在は、民間人の犠牲や責任の所在の不明確さといった混乱のリスクもはらむ。ハイチでは現在、国家警察、ハイチ軍、民間警備会社、GSF、エルサルバドル軍という5種類の治安部隊が、それぞれ異なる指揮系統の下で活動している。国家警察は約1万3,500人の体制で4,000人の増員を進めているが、訓練不足や腐敗、ギャングによる浸透の懸念がある。民間軍事会社ベクタス・グローバルによるドローン攻撃は2,000回を超え、数百人の死者を出している。GSFは2025年9月に創設され、2026年10月時点で6カ国から約2,000人を擁するが、承認された最大5,500人には遠く及ばない。ブケレ大統領がエルサルバドルで成功させた「ブケレ・モデル」は、非常事態の下での司法手続きを欠いた大量投獄だ。殺人率は急落し、受刑者は約11万人、人口の約1.7％に達した。だが、その成功は、強大な行政権、良質な情報、火力の乏しいストリートギャングという条件に支えられていた。ハイチにはこれらの条件は一つもない。暫定政権は弱く、司法は機能せず、刑務所の収容能力は著しく不足し、ギャングは米国から流入する高性能武器を容易に入手している。したがって、ブケレ・モデルをハイチにそのまま移植することはできない。論文は、米国とそのパートナーに対し、ハイチ政府、GSF、エルサルバドル軍の作戦調整と交戦規則の明確化、駐ハイチ大使の速やかな承認、議会による監視の強化、一時保護資格（TPS）終了の見直し、選挙への国際支援の結集を求めている。GSFの任務は2027年3月に更新を迎える。ハイチは見込みのない国ではないが、ギャングを打ち破るだけでなく、再来を防ぐ制度づくりまで踏み込む必要がある、と結論づけている。</p></div>
@@ -104,6 +123,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p>・米国におけるハイチ人の一時保護資格（Temporary Protected Status：TPS）の終了を見直すこと。大量の帰還は、ギャングによる暴力で避難を余儀なくされた約500万人を既に支援するのに苦労しているハイチ政府と人道支援団体への負担を増やす。</p>
 <p>・ハイチの選挙に対する国際的な支援を結集すること。同国の安全保障と統治の危機は、併せて対処しなければならない。ハイチには、信頼できる大統領選、議会選、地方選を通じて選ばれた正統な当局が必要だ。そのためには、ハイチのディアスポラと国際機関を動員する必要がある。米州機構（Organization of American States：OAS）も含まれる。OAS事務総長は選挙準備を含む「ハイチの安定と平和のためのロードマップ」を策定した。政権はまた、解体した民主化支援プログラムを復活させ、選挙の専門知識を持つ職員を再雇用すべきだ。</p>
 <p>（著者紹介）ジョルジュ・A・フォーリオルは、ワシントンD.C.の戦略国際問題研究所（CSIS）米州プログラムのシニア・アソシエイト（非常駐）である。メアリー・スペックもCSIS米州プログラムのシニア・アソシエイト（非常駐）である。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-25.html"><img src="images/25.jpg" alt="" loading="lazy"><span><span class="rel-t">金正恩の国賓訪問：中朝は再び共に歩むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-24.html"><img src="images/24.jpg" alt="" loading="lazy"><span><span class="rel-t">なぜ敵はOSINTを盗むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a><a class="rel" href="article-21.html"><img src="images/21.jpg" alt="" loading="lazy"><span><span class="rel-t">イエメンの行方と新たな戦略の必要性</span><br><span class="rel-m">CSIS　2026-12-01</span></span></a><a class="rel" href="article-15.html"><img src="images/15.jpg" alt="" loading="lazy"><span><span class="rel-t">「修理する権利」問題の解決には一つのレンチではなく道具箱が必要だ</span><br><span class="rel-m">CSIS　2026-11-30</span></span></a></div>
 <p class="orig">原文：<a href="https://www.csis.org/analysis/can-bukeles-show-force-bring-peace-haiti">https://www.csis.org/analysis/can-bukeles-show-force-bring-peace-haiti</a></p>
 </article></main>
 
@@ -122,6 +142,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
       b.setAttribute('aria-pressed',on?'true':'false');
     });
     var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
   }
   var filterOn=false;
   function applyFilter(){
