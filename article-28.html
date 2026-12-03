@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>エストニアはロシアの攻撃を大きな犠牲を払いつつ阻止できる、IISSの図上演習が示す</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>エストニアはロシアの攻撃を大きな犠牲を払いつつ阻止できる、IISSの図上演習が示す</h1>
+<p class="title-en">Estonia would halt Russian attack with heavy losses, IISS wargame finds</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>2026-12-03</span><span></span><span>ニュース</span></div>
+<img class="hero" src="images/28.jpg" alt="エストニアはロシアの攻撃を大きな犠牲を払いつつ阻止できる、IISSの図上演習が示す">
+<button class="fav-btn fav-btn-text" type="button" data-id="28" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>国際戦略研究所（IISS）が実施した図上演習は、2029年のロシアによるエストニア攻撃を想定した。ロシア軍はナルヴァ川を渡河して橋頭堡を築くが、主力は3日間の戦闘で消耗し尽くす。エストニアの防衛線は主要な都市部を一つも奪われず、ロシアの占領地は135平方キロメートルにとどまる。ロシアはドローンで当初は局地的な優勢を確立するが、突破口の拡大にはつながらない。双方とも大きな損害を被るという結論だ。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>2029年7月のロシアによるエストニア攻撃を想定した図上演習で、ロシア軍はナルヴァ川を渡河して橋頭堡を築いたものの、主力は3日間で消耗した。</li><li>エストニアは主要な都市部を一つも奪われず、ロシアの占領地は135平方キロメートル（エストニア領土の0.3％）にとどまった。</li><li>ロシア軍は1日約5000ソーティのドローン出撃を生み出し、攻撃地点ではNATOの約10倍の出撃数で低空空域の優勢を確立した。</li><li>渡河を主導したロシア軍第68自動車化狙撃師団の主力部隊は、最初の24時間で戦闘能力が約20％まで低下した。</li><li>エストニア軍と英国旅団も大きく消耗した。英国旅団は当初の能力の約40％まで低下し、一部の前方部隊は作戦能力の3分の1しか残らなかった。</li><li>演習は、NATOの反応が3か月遅れる一方、米陸軍第5軍団などが米本土から欧州へ展開する想定で実施された。</li></ul>
+<h2>エストニアはロシアの攻撃を大きな犠牲を払いつつ阻止できる、IISSの図上演習が示す</h2>
+<p>パリ発——エストニアは2029年のロシアの攻撃を食い止めることができる。ただし双方とも大きな損害を被る。ロシアはドローン部隊を活用し、当初は北大西洋条約機構（NATO）部隊に対して局地的な優勢を確立する。国際戦略研究所（IISS）が実施した図上演習は、そう結論づけた。</p>
+<p>図上演習では、エストニア北岸の奪取を狙うロシア軍がナルヴァ川を渡河し、橋頭堡を築いた。ただ主力の攻勢は3日間の戦闘で消耗し尽きた。水曜日に公表された報告書で、IISSはそう述べた。エストニアの防衛線はロシアに主要な都市部を一つも奪わせず、72時間の演習終了時点でロシアが占領したのは135平方キロメートルにとどまった。</p>
+<p>西側の一部の情報機関は、ロシアがバルト三国への限定的な侵攻でNATOの結束と決意を試す可能性があると警告してきた。例えば、ロシア国境に面したエストニアの都市ナルヴァを狙う形だ。NATOの部隊は薄く展開しており、予備兵力の移動にもリスクがあるため、ロシアが足場を固める前に兵力を集中させる能力は限られる。研究の執筆者らはそう指摘した。</p>
+<p>「比較的少数の部隊で長い地理的な国境に沿って前方防衛を維持することは、その部隊に脆弱性ともろさをもたらす。あらゆる場所を守らざるを得ないからだ」。図上演習に関する報告書の著者で、IISSの陸上戦担当上級研究員ルーベン・スチュワート氏は、水曜日の説明会でそう述べた。</p>
+<p>同氏は、北大西洋条約機構（NATO）の加盟国領土をすべて守るという誓約について、「ロシア軍が奇襲と主導権を握っている以上、極めて困難だ」と述べた。</p>
+<p>図上演習から得られた知見の一つは、ロシアがエストニアの準備された防衛線を突破できたものの、それを突破口の拡大にはつなげられなかったことだ。理由には、地形の困難さ、NATOの砲兵とドローンによる集中部隊の消耗、ロシア軍がエストニア領内へ深く進むにつれて味方のドローンと砲兵の援護から離れて作戦を強いられたことなどがある。</p>
+<p>9月下旬に実施された図上演習は、2029年7月のロシアの攻撃を想定した。ウクライナでの停戦から1年が経ち、モスクワが軍事装備の生産を維持しつつ部隊を再建したという設定だ。</p>
+<p>演習の狙いはエストニアの防衛を検証することだった。ロシアはエストニアに焦点を絞り、他のNATO部隊を敵に回して紛争に引き込むことを「可能な限り」避ける、とスチュワート氏は述べた。</p>
+<p>「軍事的にも政治的にも、目的はエストニアだけに狙いを定め、NATO内に不和を生み出すことで同盟を分断することだった」</p>
+<p>ロシアがウクライナで培った無人航空システム（UAS）の能力に、部隊の再建と渡河に特化した訓練の期間が加わることで、ロシア軍は一定の優位に立つ。「少なくとも最初の数時間、場合によっては数日間は」とスチュワート氏は述べた。</p>
+<p>この想定では、現在ウクライナで活動するロシアの無人システム部隊をバルト国境に移した。その部隊はエストニアに対して1日約5000ソーティの無人航空機（UAV）出撃を生み出せた。スチュワート氏によれば、これはウクライナのロシア軍が1日に生み出せる数の半分にすぎない。この想定では、攻撃地点におけるドローン出撃数でロシア軍はNATOの約10倍だった。</p>
+<p>「多く思えるかもしれないが、それがロシア軍の生み出せる数だ」とスチュワート氏は述べた。「演習開始時、特に最初の渡河の際、ロシアは低空空域で優位ないし優勢を確立できた。NATOはそれに抗するのが難しかった」</p>
+<p>軍事用語で「エア・リトラル（air littoral）」は通常、地上部隊と航空活動が重なる低高度の空域を指す。</p>
+<p>「ロシアはその領域で、NATOがまだ対抗できる状況にない優位を生み出せる。図上演習で再現された通りだ」とスチュワート氏は述べた。「つまり2029年になっても、ロシアの優位の一部は維持される」</p>
+<p>主催者は演習で、エストニアの実際の軍事計画と戦闘序列を「可能な限り」再現しようとした、とスチュワート氏は述べた。エストニア自体の防衛は、第1独蘭軍団の地域指揮下にある英国主導のNATO戦闘群によって強化されている。</p>
+<p>図上演習はエストニアの防衛専門家と、軍団および統合軍司令部レベルのNATO参加者が実際の任務に近い役割を担って実施された。一方、ロシア側チームには、ロシア軍に関する詳細な知識とウクライナでの最近の経験を持つ専門家が加わった、とIISSは述べた。</p>
+<p>演習では、エストニア国境に約4万人の兵力からなるロシア軍4個師団が展開し、そのうち3個師団がエストニア軍と実際に交戦した。エストニア軍は、独蘭軍団からの予備役旅団を含め、現役兵約2万5000人だった。ただ同国には防衛に投入できる兵力がさらに2万5000〜3万人ある。</p>
+<p>北部の戦線では、図上演習でエストニア軍1個旅団が国境付近でロシア軍自動車化狙撃師団2個と対峙し、さらに1個師団が予備に控えた。一方南部では、エストニア軍第2旅団と、警戒期間中にエストニアへ展開した英国旅団が、ロシア軍第76親衛空挺師団と対峙した。</p>
+<p>演習中の2日間で、北部のロシア軍2個師団はナルヴァ川を渡河し、エストニア北部に約135平方キロメートルの突出部を占領した。これはエストニア領土の0.3％に相当する。ただし大きな消耗を伴った、とスチュワート氏は述べた。</p>
+<p>渡河を主導したロシア軍第68自動車化狙撃師団の主力機動部隊は、最初の24時間で戦闘能力が約20％まで低下した。</p>
+<p>図上演習の準備には、エストニア北部を訪れて地形を調べることも含まれていた。スチュワート氏によれば、沼地、湿地、森林が移動を狭い道路へと誘導し、防衛側を助ける。</p>
+<p>橋頭堡の封じ込めを助けるため、2日目から3日目にかけて北へ移動したエストニア第1歩兵旅団と英国第4軽旅団は、「大きく消耗したが持ちこたえた」。ロシア軍が砲兵とUAVの支援の限界で作戦していたことも一因だ。</p>
+<p>英国旅団は、北への機動中にロシア軍の攻撃で消耗し、当初の能力の約40％まで低下した。一方、ナルヴァ方面に投入された一部のエストニア軍と同盟軍の前方部隊は、3日間の図上演習の後、作戦能力の3分の1しか残らなかった、と報告書は述べている。</p>
+<p>スチュワート氏は、ロシアが今年に入ってナルヴァ川沿いで準備を進めていると指摘した。林道の舗装や、バルト国境沿いの一部集積所における近代的な装甲車両の備蓄の増強などだ。ただロシアの動機については言及を控えた。</p>
+<p>「林道にアスファルトを敷くのは普通のことではない」とスチュワート氏は述べた。「ここ数年、集積所が空になっていくのを見てきたが、今は生産されているより近代的な車両の一部がウクライナではなく、集積所に向けられているのが見える。その一部はまさにこの地域にある」</p>
+<p>この想定では、演習の3日間に核の示威や核攻撃は行われないものとした。</p>
+<p>図上演習はまた、6か月の増強期間を想定した。エストニアはその期間を活用して動員し、バルト防衛線の準備を仕上げ、地雷原を敷設し、一部の橋梁を爆破し、住民を避難させる。</p>
+<p>想定には、NATOの反応が遅れ、対応に3か月を要することも含まれていた。ただ図上演習では、米国が同盟に約束した部隊が米本土から欧州へ展開することも想定した。米陸軍第5軍団がポーランド北部の主作戦地域へ向かうほか、多数の航空戦力と海上戦力も展開する。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-38.html"><img src="images/38.jpg" alt="" loading="lazy"><span><span class="rel-t">米陸軍、民生ブルドーザーの戦闘用転用を検討</span><br><span class="rel-m">Defense News　2026-12-03</span></span></a><a class="rel" href="article-37.html"><img src="images/37.jpg" alt="" loading="lazy"><span><span class="rel-t">米将軍、ガザに和平維持部隊500人派遣の計画概要を説明</span><br><span class="rel-m">Defense News　2026-12-03</span></span></a><a class="rel" href="article-36.html"><img src="images/36.jpg" alt="" loading="lazy"><span><span class="rel-t">米陸軍、技術への傾倒の中で地図とコンパスの基本を磨け　第2騎兵連隊トップが指摘</span><br><span class="rel-m">Defense News　2026-12-03</span></span></a><a class="rel" href="article-35.html"><img src="images/35.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、サイバー防衛の焦点を兵器システムと運用技術へ</span><br><span class="rel-m">Defense News　2026-12-03</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/global/europe/2026/12/03/estonia-would-halt-russian-attack-with-heavy-losses-iiss-wargame-finds/">https://www.defensenews.com/global/europe/2026/12/03/estonia-would-halt-russian-attack-with-heavy-losses-iiss-wargame-finds/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
