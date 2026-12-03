@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>中国のステルス技術、米空軍とどこまで迫ったか――前空軍長官ケンドール氏が語る</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>中国のステルス技術、米空軍とどこまで迫ったか――前空軍長官ケンドール氏が語る</h1>
+<p class="title-en">How China&#x27;s Stealth Technology Stacks Up According To Ex Air Force Secretary Frank Kendall</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>2026-12-03</span><span>Howard Altman</span><span>Air</span></div>
+<img class="hero" src="images/40.jpg" alt="中国のステルス技術、米空軍とどこまで迫ったか――前空軍長官ケンドール氏が語る">
+<button class="fav-btn fav-btn-text" type="button" data-id="40" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>フランク・ケンドール前米空軍長官が、The War Zoneの独占インタビューで中国の軍事航空能力の現状を評価した。米国は依然として技術面で先行しているが、中国は無尾翼の次世代戦闘機J-36やJ-XDS、長射程の空対空ミサイル、協同戦闘機（CCA）、遠隔標的指示や長射程対航空システムなど「全方位の攻勢」で競争力を高めており、米軍にとって手ごわい挑戦になるとの見方を示した。大型ステルス全翼機の意図については「正直に言って戸惑っている」と述べ、H-20ステルス爆撃機については公表情報しか知らないとした。全体として、ステルス単体では米国が優位だが、電子戦なども含めた中国の能力全体は「かなり強力」だと評価した。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>米国はステルス技術やセンサー能力、統合能力でなお中国を上回っているとケンドール氏はみるが、中国も「かなり健闘している」と評価した。</li><li>中国は長射程の空対空ミサイルの開発に力を入れており、戦闘機への給油を担う空中給油機がその脅威にさらされることが米軍の課題になると指摘した。</li><li>J-36やJ-XDSと呼ばれる中国の2機の無尾翼次世代戦闘機は「相応に有能」であり、米軍を脅かす存在になるとの見方を示した。</li><li>中国は自国版の協同戦闘機（CCA）や遠隔標的指示、長射程対航空システムの開発にも積極的で、電子戦も重視している。</li><li>B-2と同規模の大型ステルス全翼機2機については、情報・監視・偵察（ISR）や特定任務での攻撃能力の可能性があるが、その意図は「少し不可解」だと述べた。</li></ul>
+<p>2021年7月から2025年1月まで空軍長官を務めたフランク・ケンドール氏は、在任中、「中国、中国、中国」こそ米国が直面する最大の脅威だと繰り返し訴えた。中国が突き付ける「ペーシング・チャレンジ（米軍が最も重視する競争相手）」に対抗するため、ケンドール氏は在任中、将来の対中戦闘に備えて空軍の態勢を整えるよう推進した。空軍の最高位の文官に就くはるか以前からの同氏の取り組みは、次世代航空優勢（NGAD）計画の誕生につながり、やがて空軍の新型戦闘機F-47へと結実した。協同戦闘機（CCA）計画も、同氏の指導の下で前進した。いま中国は、航空戦力全体にわたりステルス能力を急速に向上させている。では、その水準は米空軍と比べてどうなのか。</p>
+<p>われわれはケンドール氏にその見解を尋ねた。</p>
+<p>近著『リーサル・オートノミー――好むと好まざるとにかかわらず訪れる戦争の未来』の著者であるケンドール氏は今週、The War Zoneの独占インタビューに応じ、幅広いテーマについて語った。この第1回では、中国の軍事航空能力の拡大と、それが米国に突き付ける課題について同氏が評価する。次回以降では、空軍のCCA計画の創設、やがてF-47につながりF/A-XXの参考にもなったXプレーン計画の開発、さらにB-21レイダー・ステルス爆撃機の実現に至った同氏の取り組みなど、さまざまな問題を掘り下げる。</p>
+<p>質問と回答の一部は、わかりやすさを期して軽く編集した。</p>
+<p>［写真キャプション：フランク・ケンドール前空軍長官（写真提供：フランク・ケンドール氏）］</p>
+<p><strong>Q：中国の先進戦闘機計画は目覚ましい進展を遂げている。とりわけ2機の無尾翼次世代戦術機が注目される。いわゆるJ-XDSとJ-36についてどう思うか。米国の第6世代能力との均等性（パリティ）という点で、どこまで来ていると考えるか。</strong></p>
+<p><strong>A：</strong> 全般的に言えば、われわれの技術のほうがより高度だと考える。それは今後も続くだろう。だが、中国は極めて有能なプラットフォームを追求している。われわれほど優れていないかもしれないが、わからない。彼らは米国と競争するためにさまざまな取り組みをしている。中国の立場からすれば、少なくともわれわれとの均等性をある程度得ようとする、あらゆる取り組みを総動員する「フルコート・プレス」のようなものだと思う。だから彼らは追随する。一部の分野ではわれわれと似た設計を採用する一方、異なるやり方をする部分もある。全体として、われわれはおそらく、航空機の生存性に関する一部の機能でも、センサー能力や物事を統合する能力でも先行しているだろう。だが、彼らも相応にうまくやっている。</p>
+<p>［写真キャプション：飛行中の中国のJ-36（中国インターネット経由、Xより）］</p>
+<p>そして、彼らが力を入れている分野の一つに、非常に重要になり得るものがある。空対空ミサイルだ。ますます長射程の空対空能力を獲得しようとしている。対象は幅広い。</p>
+<p>私が長官だった当時、われわれが注力したことの一つに、給油機部隊の精査があった。戦闘機、とりわけ戦闘機に給油するには、戦闘機が向かう場所から数百マイルの合理的な範囲内で給油しなければならないからだ。その任務を遂行中の給油機が長射程の空対空兵器にさらされれば、問題になる。彼らはそうした航空機を狙おうとして、いくつかの取り組みを進めた。</p>
+<p>［埋め込みX投稿：Status-6（@Archer83Able）2026年9月22日：中国・成都の新型第6世代戦闘機J-36が、中国のどこかで着陸のため降下する接写映像。機体には「36011」のシリアルナンバーが確認できる。］</p>
+<p>つまり、言及された設計、つまりその2機の新型機は、相応に有能なものになるだろう。われわれに挑戦してくるだろう。われわれの機体ほど優れていないかもしれない。彼らがより多く生産する可能性もある。だが、彼らは自国版のCCA（協同戦闘機）も追求しているし、遠隔標的指示や長射程対航空システムの極めて積極的な計画も進めている。つまり、全体のパッケージだ。彼らは電子戦もかなり重視している。</p>
+<p>［写真キャプション：中国のGJ-11 UCAV（無人戦闘航空機）は、中国が現在運用する多数のステルス型ドローンの一つにすぎない（中国インターネットより）］</p>
+<p><strong>Q：彼らの非常に大型のステルス全翼機はどうか。いま2機の巨大な航空機が存在する。1機はB-2と同じ大きさだ。これらの航空機の役割をどう見るか。全体的な考えを聞かせてほしい。</strong></p>
+<p><strong>A：</strong> すばらしい質問だ。わからない。もちろん、ISR（情報・監視・偵察）の可能性はある。非常に特定の任務向けに、その航空機に何らかの攻撃能力があるのかもしれない。正直に言って、彼らの意図には少し戸惑っている。なぜそのようなものを追求するのか。</p>
+<p>［写真キャプション：中国の2機の非常に大型のステルス全翼機。飛行試験中。中国人民解放軍空軍（PLAAF）はその存在を認めていない。写真 © 2026 PLANET LABS INC. ALL RIGHTS RESERVED. REPRINTED BY PERMISSION.］</p>
+<p><strong>Q：中国はいつH-20ステルス爆撃機を公開すると思うか。その能力はどのようなものになり、どのような姿になると考えるか。</strong></p>
+<p><strong>A：</strong> わからない。その点についてお伝えできることは何もない。申し訳ない。この分野を離れて数年になるし、情報（インテリジェンス）にも目を通していない。だから、皆さんと同じ公開文書を読んでいるだけだ。</p>
+<p>［写真キャプション：将来の中国H-20ステルス爆撃機（PLAAF/YouTubeの画面キャプチャ）］</p>
+<p><strong>Q：中国のステルス技術の進展全般について、どう評価するか。米国との均等性にどれほど近づいているか。</strong></p>
+<p><strong>A：</strong> 繰り返しになるが、その分野では彼らはわれわれほど高度ではないと思う。だが、時間とともに上達してきたと思う。そして重要なのは、ステルスと他の能力の組み合わせだ。中国の能力全体のパッケージを見ると、かなり強力だ。</p>
+<p>来週に続くこのインタビューの後編で、ケンドール氏は、前述の画期的な米国の航空計画や、兵器システムにおける人工知能（AI）の未来、宇宙分野で増大する中国からの脅威、ステルス技術の優位性の縮小、そしてF-16のような有人戦闘機をドローンに置き換えたいと考える理由について語る。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-42.html"><img src="images/42.jpg" alt="" loading="lazy"><span><span class="rel-t">米空軍の「戦闘ドローン」、初の大規模演習へ　本土を横断しフロリダに到着</span><br><span class="rel-m">The War Zone　2026-12-03</span></span></a><a class="rel" href="article-41.html"><img src="images/41.jpg" alt="" loading="lazy"><span><span class="rel-t">中国の新型軽量ステルス戦闘機、輸出市場を狙う</span><br><span class="rel-m">The War Zone　2026-12-03</span></span></a><a class="rel" href="article-39.html"><img src="images/39.jpg" alt="" loading="lazy"><span><span class="rel-t">トルコのF-35復帰構想、ロシア製S-400処分が依然として鍵</span><br><span class="rel-m">The War Zone　2026-12-03</span></span></a><a class="rel" href="article-43.html"><img src="images/43.jpg" alt="" loading="lazy"><span><span class="rel-t">数十基の対ドローン用レーザーロケットシステム「VAMPIRE」、中東へ</span><br><span class="rel-m">The War Zone　2026-12-03</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/how-chinas-stealth-technology-stacks-up-according-to-ex-air-force-secretary-frank-kendall">https://www.twz.com/air/how-chinas-stealth-technology-stacks-up-according-to-ex-air-force-secretary-frank-kendall</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
