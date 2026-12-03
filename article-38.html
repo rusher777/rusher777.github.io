@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米陸軍、民生ブルドーザーの戦闘用転用を検討</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米陸軍、民生ブルドーザーの戦闘用転用を検討</h1>
+<p class="title-en">US Army looks to transform commercial bulldozers for combat</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>2026-12-03</span><span></span><span>ニュース</span></div>
+<img class="hero" src="images/38.jpg" alt="米陸軍、民生ブルドーザーの戦闘用転用を検討">
+<button class="fav-btn fav-btn-text" type="button" data-id="38" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米陸軍は、中型の民生ブルドーザーを戦闘工兵車両に転用する計画を進めている。ブルドーザーには地雷の爆発に耐えるモジュール式装甲を取り付け、有人運用と遠隔操作の両方に対応させる。ウインチ付きとリッパー付きの2種類を用意し、車体底部の防護や透明装甲などの追加キットも装着できるようにする。求められる性能は、1時間に270立方ヤードの土砂移動、35％の横斜面と60％の縦勾配の登坂、水深30インチの障害通過などで、C-130やC-17輸送機での輸送も可能でなければならない。遠隔操作は「主要な技術的関心事項」と位置づけられ、将来の半自律運用にも対応する電気油圧制御アーキテクチャが求められている。応募の締め切りは12月22日だ。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>米陸軍は中型の民生ブルドーザーを戦闘工兵車両に転用する計画を進めている。</li><li>地雷の爆発に耐えるモジュール式装甲を装着し、有人運用と遠隔操作の両方に対応する。</li><li>ウインチ付きとリッパー付きの2種類を用意し、車体底部・腹部の防護や透明装甲などの追加キットを備える。</li><li>性能要件は、1時間に270立方ヤードの土砂移動、35％の横斜面と60％の縦勾配の登坂、水深30インチの障害通過。</li><li>C-130・C-17輸送機やロールオン・ロールオフ船、重機トレーラーで輸送できる大きさであること。</li><li>遠隔操作は「主要な技術的関心事項」で、電気油圧（EH）制御アーキテクチャによる半自律・遠隔操作への対応が求められる。</li><li>電磁パルスや化学兵器への耐性も必要で、乗員が化学防護服（MOPP）を着用した状態での運用も含まれる。</li></ul>
+<h2>米陸軍、民生ブルドーザーの戦闘用転用を検討</h2>
+<p>米陸軍は、中型の民生ブルドーザーを戦闘工兵車両に転用する計画を進めている。</p>
+<p>ブルドーザーには、地雷の爆発に耐えるモジュール式装甲が取り付けられる。有人での運用と遠隔操作の双方が可能になる。陸軍の新たな公示にそう記されている。応募の締め切りは12月22日だ。</p>
+<p>ブルドーザーは、即席爆発装置（IED）が散在し、市街地や要塞化された地域で戦われる現代の戦場で、重要な軍事資産となっている。特にイスラエル国防軍（IDF）は、キャタピラーD9などのブルドーザーを革新的に活用してきた。無人型のD9「パンダ」もその一つだ。</p>
+<p>陸軍が求めるのは、軍用化して2種類に仕立てられる民生ブルドーザーだ。1つはウインチ付き、もう1つはリッパー付きである。車両には追加キットを装着できることが求められる。車体底部・腹部の爆風と弾道からの防護のためのモジュール式装甲や、操縦席の乗員を守る透明装甲などだ。</p>
+<p>公示によると、ブルドーザーは300フィート（約91メートル）の押し出し距離で、1時間に270立方ヤード（約206立方メートル）の土砂を移動できなければならない。35％の横斜面と60％の縦勾配を「けん引力の喪失や油液の枯渇なしに」登坂できることも求められる。</p>
+<p>特別な準備なしに深さ30インチ（約76センチ）の水障害を通過できなければならない。C-130やC-17輸送機、ロールオン・ロールオフ船、一般的な高速道路用重機トレーラーで輸送できる大きさであることも条件だ。電磁パルス（EMP）や化学兵器への耐性も必要で、乗員が化学防護服（MOPP）を着用した状態での運用も含まれている。</p>
+<p>公示は遠隔操作を「主要な技術的関心事項」と位置づけている。将来の半自律または遠隔操作に対応する「電気油圧（EH）制御アーキテクチャ」を求めている。生産性を最適化し、履帯の滑りを抑えるための自動ブレード負荷制御（例：オートキャリー機能）も含まれる。</p>
+<p>遠隔操作は「堅牢化された低遅延の遠隔操作ステーション（携行型または車載型）と、車載の受信機・アンテナ・作動ハードウェア」によって実現する。高危険地域での離隔運用を想定している。</p>
+<p>契約業者には、こうした車両を製造する能力を示し、民生の技術マニュアルと試験データを提出することが求められている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-37.html"><img src="images/37.jpg" alt="" loading="lazy"><span><span class="rel-t">米将軍、ガザに和平維持部隊500人派遣の計画概要を説明</span><br><span class="rel-m">Defense News　2026-12-03</span></span></a><a class="rel" href="article-36.html"><img src="images/36.jpg" alt="" loading="lazy"><span><span class="rel-t">米陸軍、技術への傾倒の中で地図とコンパスの基本を磨け　第2騎兵連隊トップが指摘</span><br><span class="rel-m">Defense News　2026-12-03</span></span></a><a class="rel" href="article-35.html"><img src="images/35.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、サイバー防衛の焦点を兵器システムと運用技術へ</span><br><span class="rel-m">Defense News　2026-12-03</span></span></a><a class="rel" href="article-34.html"><img src="images/34.jpg" alt="" loading="lazy"><span><span class="rel-t">戦場センサー連携のEU事業、8カ国実地試験を経て前進</span><br><span class="rel-m">Defense News　2026-12-03</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/land/2026/12/03/us-army-looks-to-transform-commercial-bulldozers-for-combat/">https://www.defensenews.com/land/2026/12/03/us-army-looks-to-transform-commercial-bulldozers-for-combat/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
