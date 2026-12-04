@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIをめぐる哲学者の見解——責任は人間の手に</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIをめぐる哲学者の見解——責任は人間の手に</h1>
+<p class="title-en">A philosopher&#x27;s take on AI: Responsibility must rest in human hands</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>2026-12-04</span><span>Ken Archer、Chris Welsch</span><span>Microsoft</span></div>
+<img class="hero" src="images/28.jpg" alt="AIをめぐる哲学者の見解——責任は人間の手に">
+<button class="fav-btn fav-btn-text" type="button" data-id="28" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>マイクロソフトのResponsible AIグループプロダクトマネジャーで、リンショーピング大学で哲学の博士号取得を目指すケン・アーチャー氏へのインタビュー。AIは人間の知性の延長であり、責任は大規模言語モデルなどの背後にあるコードを書く人間の手にあると主張する。AIが暴走する懸念よりも、人がモデルに責任を転嫁することこそが最大の倫理的問題だと述べる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>AIは人間の知性の延長であり、人間を置き換えるものではない</li><li>責任はモデルではなく、コードを書く人間の手にある</li><li>懸念すべきはAIの暴走ではなく、悪意ある行為者がAIを使うこと</li><li>モラベックのパラドックス：人間には簡単なことが機械には難しい</li><li>最大の倫理的問題は、人が自らの判断と責任をツールに置き換えて解釈すること</li></ul>
+<p>哲学者でありコンピューター科学者でもあるケン・アーチャー氏は、AIを異例の二重の視点から捉えている。彼にとって、この二つの役割は互いに影響し合い、磨き合ううえで欠かせないものだ。とりわけAIが変化の担い手となった今、その重要性は増している。</p>
+<p>アーチャー氏はこの2年半、マイクロソフトResponsible AI（責任あるAI）のグループプロダクトマネジャーを務めてきた。顧客とマイクロソフトのエンジニアが、制御とガバナンスを重視してAIシステムを構築するのを助けるツールを開発するチームを率いている。同時に、スウェーデンのリンショーピング大学で哲学、認知科学、AIの博士号取得を目指している。</p>
+<p>アーチャー氏の考えでは、AIは人間の知性の延長であり、それとは別個のものではない。適切なガードレールがあれば、AIは人類に奉仕できる。</p>
+<p>アーチャー氏は、自身の哲学や仕事、AIの本質についての対話の中で、「責任」という言葉に繰り返し立ち返った。彼にとって、責任は明らかに、すべての大規模言語モデルやその他のAIシステムの背後にあるコードを書く人間の手にある。テキストは長さと明確さのために編集されている。</p>
+<p><strong>クリス・ウェルシュ（Source記者）：リンショーピング大学で研究しているテーマと、取り組んでいる博士論文の主題を簡単にまとめてもらえますか。</strong></p>
+<p><strong>ケン・アーチャー：</strong> 私の研究は、AIがなぜ今のように機能するのかを理解しようとするものだ。</p>
+<p>これは、われわれ全員がAIに対する向き合い方を見定めるうえで重要だ。AIは人々にとって非常に戸惑いを覚える体験になりうる。だから私は、一方では哲学者として、他方では日々AIと向き合い、AI科学者やエンジニアと常に接しながら働く者として、この二重のレンズを通してアプローチしている。大きな問いに答えるため、この二つの視点を活かそうとしている。</p>
+<p><strong>CW：AI倫理やAIそのものを考えるうえで、哲学的なアプローチが重要なのはなぜですか。</strong></p>
+<p><strong>KA：</strong> こうした問いに取り組むには、経験的なアプローチと哲学的なレンズの両方が重要だと思う。知性や意識についてのわれわれ自身の経験とは何か。知識とは何か。真理とは何か。これらは伝統的に哲学の問いとされてきたものだ。今こそ、そうした深い省察が求められている。ただし、実際に起きていることや、現実のAIシステムについてわれわれが経験的に知っていることから切り離されたものではない。まさにそれが今、切実に必要とされているものだと思う。</p>
+<p><strong>CW：このテーマに惹かれたのはなぜですか。</strong></p>
+<p><strong>KA：</strong> 私はキャリアを通じてソフトウェアに携わってきた。特に、より複雑なソフトウェアが中心だった。初めてソフトウェアのスタートアップを立ち上げた2000年代には、AIのカンファレンスにも参加していた。一方で、哲学もずっと学んできた。自分の専門分野と職業について省察するなかで、自ら進んで取り組むようになった。</p>
+<p>私が目にしたのは、大規模言語モデルが登場する前から、機械学習によって、作り手にも理解するのがますます難しいシステムが現れ始めていたことだ。その仕組みは、われわれの日常的な経験や直観からますます遠ざかっていた。</p>
+<p>そして私が目にしたのは、そのことが、ソフトウェアの決定に対する責任をモデルに転嫁する誘惑を生んでいたことだ。「まあ、モデルなのだから、われわれより賢いのだ」と言うわけだ。Responsible AIがそもそも生まれたのはこのためだ。Responsible AIは大規模言語モデルより前から始まっていた。問いはこうだ。われわれはそれらに責任を負うのか。それとも、モデルは明らかにわれわれより賢いのだから、と言って済ませるのか。私の考えでは、われわれは自分が作るものすべてに責任がある。</p>
+<p>私が主に研究している哲学者は、1900年から1938年にかけてドイツで活動したエドムント・フッサールという人物だ。彼の最後の著作『ヨーロッパ諸学の危機』は、まさにこのテーマを扱っていた。物理学などの科学の発展がわれわれの日常的な直観から遠ざかるにつれて、責任の危機が生まれるというものだ。［アーチャー氏は、フッサールの専門家であるハラルド・ヴィルトシェ氏が教授を務めていることが、リンショーピング大学を選んだ理由の一つだと述べた。］</p>
+<p><strong>CW：哲学的な思考や視点をマイクロソフトでどのように生かしていますか。影響を与えたと感じられる例はありますか。</strong></p>
+<p><strong>KA：</strong> マイクロソフトは信頼のうえに成り立っている。私はこのテーマを、今とりわけ重要だと位置づけて発展させることができた。われわれが存在するのは、顧客がAIシステムを安全かつ確実に構築できるようにするためであり、顧客は責任を果たす必要を感じているからだ。まさにこの責任というテーマだ。私はそれを重要だと見抜くことができたと思う。</p>
+<p>われわれの考え方を発展させることができたもう一つの分野は、AIの見方だ。人々はAIについて、二つの選択肢しかないと感じているように思う。AIがわれわれを置き換えるのか。例えば「1年後もソフトウェアエンジニアはいるのか」。あるいは「AIの仕組みは単なる手品なのか」。これは誤った二分法だと思う。私が明確にできたのは、AIをわれわれの認知能力の延長として、置き換えではなく捉える第三の道だ。</p>
+<p>根本的に、すべての労働者が世界や自らの領域、仕事にもたらす独自の視点を置き換えられるものは何もない。だが、技術の歴史と同様に、AIはわれわれの認知能力を増幅し、拡張できる。われわれとAIとの関係はそう理解すべきだと私は考える。なぜなら、企業は一般的に、これがわれわれにはよく分からない大規模な破壊的技術だとは聞きたくない。同時に、これが単なる技術的なトリックだとも聞きたくないからだ。</p>
+<p><strong>CW：AIにおけるセキュリティは、ならず者の知能という決まり文句の脅威から守ることよりも、システムレベルの課題だとあなたは書いています。では最近、LLMエージェントが作り手を驚かせ、他社のシステムをハッキングした事例についてはどうですか。あなたの見解とどう整合するのですか。</strong></p>
+<p><strong>KA：</strong> ならず者のAIについて私が言いたいのは、懸念すべきはAIが自ら暴走することではなく、悪意ある行為者がAIを使うことだ。ならず者のAIへの懸念が根本的に見落としているのは、モラベックのパラドックスだ。数十年にわたり正しいことが証明されてきたAIとロボティクスの知見だ。チェスのような人間にとって複雑な課題は機械にとっては簡単であり、曖昧な状況から一歩引いて明確化したり、行動が他者に与える影響を予測したりといった、子どもには基本的なことが機械には難しい。だから、ならず者のAIや暴走するAIをめぐる現代の恐怖の多くは、まさに、AIシステムが実際には持ち合わせていない、世界に対する常識的な応答可能性を前提としている。</p>
+<p>こうした事例では、詳細をよく見ることが常に重要だ。詳細が明らかにされない場合は、直ちに深く疑うべきだ。だが、詳細が明らかになったとき、われわれが常に発見するのは、それが、特別に訓練され、指示を与えられ、有限の選択肢のなかでその結果が必然となるように設定されたAIシステムだったということだ。</p>
+<p><strong>CW：私はMicrosoft Copilotにあなたの文章をレビューさせ、Copilot自身に質問を考えさせました。その一つは、「この分野の外ではほとんど誰も注目していない、AIにおける倫理的問題とは何ですか」というものでした。</strong></p>
+<p><strong>KA：</strong> 最大の倫理的問題は、われわれ自身を自分たちの道具に照らして解釈することだと思う。AIは人間の能力を拡張できるが、一人ひとりが世界にもたらす独自の視点や判断、責任を置き換えることはできない。本当の倫理的懸念は、AIの能力を過大に解釈することで、われわれに固有のものを置き去りにしていることだ。その固有のものの一つが、われわれ自身の自己責任だ。それは簡単に手放すべきものではないのに、手放しているように見える。私の考えでは、それが今のAIにおける最大の倫理的問題だ。AIは、人間の判断と責任を高め、増強するものとして構築され、理解されるべきであり、低下させたり、技能を奪ったりするものではない。</p>
+<p>（写真説明：マイクロソフトResponsible AIのグループプロダクトマネジャー、ケン・アーチャー氏は哲学者でありコンピューター科学者でもある。「本当の倫理的懸念は、AIの能力を過大に解釈することで、われわれに固有のものを置き去りにしていることだ」と同氏は語った。）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-27.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">グーグルが2026年11月に発表した最新のAIニュース</span><br><span class="rel-m">公式発表　2026-12-04</span></span></a><a class="rel" href="article-26.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Gemini APIに会話中の指示変更機能を導入</span><br><span class="rel-m">公式発表　2026-12-04</span></span></a></div>
+<p class="orig">原文：<a href="https://news.microsoft.com/source/emea/features/a-philosophers-take-on-ai-responsibility-must-rest-in-human-hands/">https://news.microsoft.com/source/emea/features/a-philosophers-take-on-ai-responsibility-must-rest-in-human-hands/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
