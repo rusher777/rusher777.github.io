@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>コンバージェンス フェスト：知っておくべき情報まとめ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>コンバージェンス フェスト：知っておくべき情報まとめ</h1>
+<p class="title-en">Convergence Fest: Everything You Need to Know</p>
+<div class="meta"><span class="src" style="background:#c8aa6e">公式パッチノート</span><span>2026-12-04</span><span></span><span>eスポーツ</span></div>
+<img class="hero" src="images/1.jpg" alt="コンバージェンス フェスト：知っておくべき情報まとめ">
+<button class="fav-btn fav-btn-text" type="button" data-id="1" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>12月11日〜13日にラスベガス・コンベンションセンターで開催されるTFT・Riftbound最大の祭典「コンバージェンス フェスト」の公式ガイド。出場者1,024名、優勝賞金15万米ドルのTFT Vegas OpenとRiftbound NA Regional Championshipの2大大会、Prismatic／Luminous両ステージのイベントプログラム、過去最大規模となる30名のアーティストアレイ、コスプレショーケース、公式グッズ、配信スケジュールと3日間のDrops、DJソナによるアフターパーティー「The Encore」まで、現地・視聴の両面の情報を網羅する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>開催は12月11日〜13日、ラスベガス コンベンションセンター North 1・2ホール</li><li>TFT Vegas Openは出場者1,024名、優勝賞金15万米ドルとタクティシャンのベルトをかけたオープンブラケット制LANトーナメント</li><li>Riftbound NA Regional Championshipも同時開催され、World&#x27;s Showcaseへの最後のステップとなる</li><li>PrismaticステージとLuminousステージで開発者トーク、ゲームショー、ショーマッチ、コスプレショーケースなどを実施</li><li>アーティストアレイは過去最大規模の30名</li><li>配信はTwitch・YouTube・Kick・TikTokで実施、日本時間では各日午前4〜5時開始</li><li>3日間すべてでDropsを用意（Day 3は「エース チョンク」リトルレジェンド）</li><li>12月13日にはDJソナによるアフターパーティー「The Encore」をAREA15で開催</li></ul>
+<h2>全文翻訳</h2>
+<p>コンバージェンス フェストの準備はできていますか？12月11日〜13日、ラスベガス コンベンションセンターにて今年最大の祭典を開催します！来場者・出場者全員が楽しめる、盛りだくさんな週末を企画中！2つのメイン大会を行き来したり、アーティストアレイを見てみたり、見事なコスプレを楽しんだり、サイドイベントに参加したり、PRISMATICステージ・LUMINOUSステージイベントに参加したりできます。</p>
+<p>以下に、コンバージェンス フェストについて知っておくべきことのすべてをまとめました！</p>
+<h2>イベント概要</h2>
+<p>日程：12月11日〜13日開催地：ラスベガス コンベンションセンター North 1ホール・North 2ホール</p>
+<h3>コンバージェンス フェスト開催時間</h3>
+<p><strong>12月11日</strong></p>
+<ul><li>出場者・GA+は午前9:00（太平洋時間）から入場可能</li><li>開場：午前10:00（太平洋時間）</li><li>Riftbound NA Regional Championship ラウンド1 午前11:00（太平洋時間）開始</li><li>TFT Vegas Open 1試合目 午後12:00（太平洋時間）開始</li><li>閉場：最終試合終了の30分後</li></ul>
+<p><strong>12月12日</strong></p>
+<ul><li>出場者・GA+は午前9:00（太平洋時間）から入場可能</li><li>開場：午前10:00（太平洋時間）</li><li>Riftbound NA Regional Championship ラウンド7 午前11:00（太平洋時間）開始</li><li>TFT Vegas Open 1試合目 午後12:00（太平洋時間）開始</li><li>閉場：最終試合終了の30分後</li></ul>
+<p><strong>12月13日</strong></p>
+<ul><li>出場者・GA+は午前9:00（太平洋時間）から入場可能</li><li>開場：午前10:00（太平洋時間）</li><li>Riftbound NA Regional Championship 準決勝 午前11:00（太平洋時間）開始</li><li>TFT Vegas Open 1試合目 午後12:00（太平洋時間）開始</li><li>閉場：最終試合終了の30分後</li></ul>
+<h3>パスの受け取り時間</h3>
+<p><strong>出場者</strong></p>
+<ul><li>出場者向け先行チェックイン：12月10日 午後12:00〜午後5:00（太平洋時間）</li><li>当日出場者チェックイン：12月11日 午前7:00（太平洋時間）開始</li><li>TFT Vegas Open Day 1 出場者チェックイン：12月11日</li></ul>
+<p>  - ラウンド1 ヒート1：午前9:00〜午前11:30（太平洋時間）  - ラウンド1 ヒート2・3：午前10:00〜午後1:30（太平洋時間）</p>
+<ul><li>Riftbound NA Regional Championship Day 1 出場者チェックイン：12月11日</li></ul>
+<p>  - メインイベント：午前9:00〜午前11:00（太平洋時間）</p>
+<p><strong>来場者</strong></p>
+<ul><li>チェックイン場所：メイン出入口</li><li>登録手順：Tixr QRコードをスキャン</li><li>先行入場：午前9:00 開始</li><li>一般入場：午前10:00</li></ul>
+<h2>現地での催し</h2>
+<p>動きやすい履き物でご来場の上、水分補給を忘れずに。一度コンベンションセンターに入ったら、もう出たくなくなりますよ！各日、アクティビティや展示、ショーなどが満載です。TFT Vegas OpenにRiftbound NA Regional Championship、イベントプログラムが開催される2つのステージ、コスプレショーケース、アーティストアレイ、サイドイベントなど盛りだくさん！</p>
+<h3>TFT Vegas Open</h3>
+<p>出場者1,024名。3日間。優勝者は、ただ1人。TFT Vegas Openはプリズムツアーがフィーチャーされた大盛り上がりのオープンブラケット制LANトーナメントであり、たった一人の優勝者が15万米ドルの優勝賞金とタクティシャンのベルトを手にします！</p>
+<h3>Riftbound NA Regional Championship</h3>
+<p>NA Regional Championshipでは一流の中の一流プレイヤーたちが集い、未知の新しいメタで互いのスキルを競い合います。Riftboundの競技が正式に開始された初年度の集大成であり、World&#x27;s Showcaseへいたる最後のステップとなるイベントです。</p>
+<h3>イベントプログラム</h3>
+<p>今年最大のTFT・Riftboundイベントとなるこの週末には、全来場者が楽しめるパネルセッション、ショーマッチ、コミュニティー主導のイベントなど豪華な催しが盛りだくさん！イベントスケジュールは、メインステージとなる「Prismaticステージ」と、サイドステージとなる「Luminousステージ」に分かれています。</p>
+<p><strong>Prismaticステージ</strong></p>
+<p>| イベント名 | 日時 | 内容 || --- | --- | --- || 勝つのはどっちだ | 金曜日午後12:45 | ゲームショー：昨年大好評だった企画が再び登場。出場者は、開発陣が作ったとんでもないTFTの盤面を受け取ります。戦闘開始前のスクリーンショット1枚だけが与えられ、「勝つのはどっちだ」という究極の問いを議論します。 || Rip &#x27;n Reroll | 金曜日午後1:20 | ショーマッチ：TFT x Riftboundのマッシュアップイベントで、プレイヤーたちが長期戦スキルを競います。パックを開け、カードにセット19のユニットとアイテムを組み合わせてTFTでトップを目指します。 || ダブル・フォルテ | 金曜日午後3:10 | ショーマッチ：プレイヤーが2v2v2v2で対決し、最後に残ったデュオが勝利します。 || 悩みだらけ | 金曜日午後4:50 | ゲームショー：開発陣はプレイヤーをどのくらい理解しているか？推理戦の幕開けです！ || 4v4 | 金曜日午後5:25 | ショーマッチ：4人のクリエイターからなる2チームが、4対4でスター対決。 || コスプレショーケース | 金曜日午後7:00 | ショーケース：TFTとRiftboundのコスプレコミュニティーによる、独創性と職人技、そして情熱の祭典。 || Beatpellaソングメドレー | 金曜日午後7:40 | パフォーマンス：韓国のビートボックスグループ「Beatpella House」による生パフォーマンス。ライアットゲームズによる2026年の楽曲から、メドレー形式で披露されます。 || マスターマインド | 土曜日午後12:00 | ショーマッチ：8つの盤面を、2人のプレイヤーが1人4面ずつ操作して戦います。最も鋭い頭脳プレイを見せるのは誰だ？ || ランクを当てろ | 土曜日午後1:35 | ゲームショー：出場者たちが、ひらめきと質問だけを頼りに匿名TFTプレイヤーのランクを予想します。 || この構成は何？ | 土曜日午後2:15 | ゲームショー：プレイヤーたちが自らの音感を駆使し、その構成が盤面に並んだときに流れるプリズムツアーの楽曲を頼りに、TFTの構成を当てます。 || Rip &#x27;n Reroll 2 | 土曜日午後3:30 | ショーマッチ：TFT x Riftboundのマッシュアップイベントで、プレイヤーたちが長期戦スキルを競います。パックを開け、カードにセット19のユニットとアイテムを組み合わせてTFTでトップを目指します。 |</p>
+<p><strong>Luminousステージ</strong></p>
+<p>コンバージェンス フェストの醍醐味は、コミュニティーがひとつになること。Luminousステージは、まさにそれを実現するための場所です！TFT Macao Openでのサイドステージをもとにしつつ、そのコンセプトをより大きく発展させました。チームファイト タクティクスとRiftboundの両方で、コミュニティーがつながり、関わるための専用スペースです！</p>
+<p>開催日の週末を通して、TFT・Riftboundの開発陣から直接話を聞いたり質問したり、スペシャルプログラムで楽しんだり、クリエイターと交流したり、同じゲームを愛するファン同士で出会ったりできる機会があります。</p>
+<p><strong>Day 1：12月11日（金）</strong></p>
+<p>| 開始時間 | イベント名 | 内容 || --- | --- | --- || 午前10:30 | 開発者トーク：TFTエンジニアリング | TFTのエンジニアたちと、TFT開発の技術的な面について語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午前11:30 | 開発者トーク：TFTセット開発 | セット19を作り上げた開発陣と、コンセプトから作成まで語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午後12:30 | 開発者トーク：Riftboundデザイン | Riftboundのゲームデザイナー陣と、カード・メカニクス・ゲームプレイの設計について語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午後1:30 | 開発者トーク：TFTセット設計 | TFTのゲームデザイナー陣と、特性・構成・メカニクス・ゲームプレイの設計について語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午後2:30 | Travis Gafford &amp; ストラテジーゲームの戦略 | Travis GaffordがTFT・Riftbound両作の開発陣と対談。ライアットによるストラテジーゲーム作りと、それぞれのタイトルからの学びについて掘り下げます。 || 午後3:30 | 開発者トーク：Riftboundクリエイティブ | Riftboundのクリエイティブチームと、Riftboundのセット制作におけるアート、フレーバーテキスト、クリエイティブワークについて語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午後4:30 | 開発者トーク：TFTイベント・カスタマイズアイテム | TFTのゲームデザイナー陣と、ゲームモードやカスタマイズアイテムの制作について語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午後5:30 | コンバージェンスクイズ（Riftbound &amp; TFT） | 司会のNecritが、Riftbound・TFTのトリビア大会を数ラウンド開催。クリエイターたちが知識自慢の来場者たちと力を合わせて挑む、究極のクイズ対決です。 || 午後6:30 | 交流会：DisguisedToast、BoxBox、その仲間たち | DisguisedToast、BoxBox、およびその仲間たちと交流！ |</p>
+<p><strong>Day 2：12月12日（土）</strong></p>
+<p>| 開始時間 | イベント名 | 内容 || --- | --- | --- || 午前10:30 | 開発者トーク：TFTアート | TFTのアーティストたちと、TFTのクリエイティブ・ビジュアル制作について語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午前11:30 | 開発者トーク：TFTライブバランス調整・最終調整 | TFTのデザイン・プロダクトリーダーたちと、公正で楽しいゲームプレイ実現のための裏方作業について語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午後12:30 | 開発者トーク：Riftboundリーダーシップ | Riftboundのリーダーシップメンバーと、優れたゲーム開発チームの作り方やゲームデザイン、そしてRiftboundの未来に向けたビジョンについて語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午後1:30 | 開発者トーク：TFT Esports | TFT Esportsのリーダーシップメンバーと、競技シーンやトーナメント設計などについて語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午後2:30 | The Rolldown: The Rollies Awards Show | GanglyとCLEのポッドキャスト番組が生のステージにやってきます。 || 午後3:30 | 開発者トーク：TFT音楽 | TFTおよびRiot Games Musicのライアターたちと、ゲーム世界の内外へ音楽を届けることについて語り合えます。後半には来場者とのQ&amp;Aを実施。 || 午後4:30 | GAL &amp; Riftbaddiesのデュオキュー：少数派グループのための場所作りの重要性 | GALとRiftbaddiesが、各コミュニティー誕生の経緯、その重要性、そしてコミュニティーの直接のメンバーでない人でもどうすれば関わり、サポートしていけるかを語り合います。 || 午後5:30 | Liftbound：力を示せ！チャレンジ！ | Riftboundのプレイヤーたちがランダムな運動種目で対決。現実世界で一番強いのは誰だ？ |</p>
+<h3>サイドイベントとプライズウォール</h3>
+<p>サイドイベントの詳細およびプライズウォールのカタログは、以前の発表で確認できます。</p>
+<h3>アーティストアレイ</h3>
+<p>過去最大規模のアーティストアレイ！TFTとRiftboundの多才なコミュニティーアーティスト30名が登場。独特な創作物に触れ、特別な一品を持ち帰る絶好のチャンス。見事なイラストから手作りのグッズ・収集アイテム・一点ものの製作物まで、どんなファンも楽しめるものが揃っています。</p>
+<p>アーティスト：Ahhgela、loltinami、PapayaPann、ao.lily、MADEBYJODS、shengtaki、bekkomi、MAMOBOT、shhcha、Carochan、meltyrice、Stitches by Cris、duetrofl、Moka Mart、Superlens、Fifth Element Pins、NIPS、TAI、gelatincups、notquitekit、timtamart、Glitched Goober、Nüwa、weishi、Hare and Hide Guild、palepinkdots、Wenzuki、jjolee、pandailee、yubunii</p>
+<h3>コスプレショーケース</h3>
+<p>コスプレショーケースは、コミュニティーの皆さんの創造力と職人技の祭典！コンバージェンス フェストの初日に開催され、コスプレイヤーたちがルーンテラ世界のお気に入りキャラクターに扮して登場します。ぜひお見逃しなく！ルーンテラの世界を現実世界に再現する、多才なクリエイターたちを応援しましょう！</p>
+<h2>公式グッズ販売ブース</h2>
+<p>コンバージェンス フェスト限定の公式グッズが登場し、ラスベガスに熱気をお届けします。</p>
+<p>販売商品の一例：</p>
+<ul><li>コンバージェンス フェスト、TFT Vegas Open、Riftboundのアパレル・アクセサリー</li><li>特別版Ionic Sparkカプセル</li><li>TFTプリズムツアーのイベント限定コレクターズエディションのアナログ・レコード盤</li><li>Radiance、Vendetta、UnleashedのBooster Displays</li><li>Radiance Evelynn vs. Seraphine Showdown Decks</li><li>Vendetta Zed vs. Shen Showdown Decks</li><li>Unleashed Vex and Vi Champion Decks</li><li>K/DAクチュールコレクション 最終限定生産</li><li>他にも盛りだくさん！</li></ul>
+<h2>視聴方法</h2>
+<p>お家にいながら、公式配信とミラー配信でコンバージェンス フェストを体験できます！イベント中は毎日ライブ配信を実施します。</p>
+<h3>配信スケジュール</h3>
+<p><strong>Day 1 12月11日</strong></p>
+<ul><li>チームファイト タクティクス：日本時間午前5時（翌日）開始</li><li>Riftbound：日本時間午前4時（翌日）開始</li></ul>
+<p><strong>Day 2 12月12日</strong></p>
+<ul><li>チームファイト タクティクス：日本時間午前5時（翌日）開始</li><li>Riftbound：日本時間午前4時（翌日）開始</li></ul>
+<p><strong>Day 3 12月13日</strong></p>
+<ul><li>チームファイト タクティクス：日本時間午前4時（翌日）開始</li></ul>
+<p>  - Riftbound NA Regional Championship決勝戦が先に配信され、その後にTFT Vegas Open決勝戦が配信されます！</p>
+<ul><li>Riftbound：日本時間午前4時（翌日）開始</li></ul>
+<h3>配信チャンネル</h3>
+<ul><li>Twitch：teamfighttactics、riftbound</li><li>YouTube：@playtftjp、@riftbound</li><li>Kick：teamfighttactics</li><li>TikTok：@teamfighttactics、@riftbound</li></ul>
+<h3>配信出演タレント</h3>
+<p>チームファイト タクティクス出演タレント：@CLE_TFT、@ClementKChu、@Gangly_、@ImpetuousPanda、@meeix_、@nekkra</p>
+<p>Riftbound出演タレント：@RuneclawBarich、@CasanovaCasts、@danieldrakos、@MedicCasts、@Pastrytime、@PVDDR（Riftboundゲームデザイナー）、@SilverfusePlays（Riftboundゲームデザイナー）、@Vriss_（Riftboundゲームデザイナー）</p>
+<h3>ミラー配信者</h3>
+<p>チームファイト タクティクス ミラー配信者：K3Soju、Frodan、Boxbox、TFToddy、Dersin2k、Jupeson、ElDed、Reven、Un33D、Uthenera、乘风儿（Yingjie Zhong）、Em Che、MessiofTFT、GEAR、riri</p>
+<p>Riftboundミラー配信者：PinkWard、Mary Maybe、Grapplr、Snnuy、Katchouze、Nitheal</p>
+<h2>Drops</h2>
+<p>コンバージェンス フェスト配信を見て、限定Dropsをゲット！イベント期間中3日間すべてでDropsを用意しているので、ぜひTwitchかKickからご視聴ください。</p>
+<p>Dropsスケジュール：</p>
+<ul><li>Day 1：「Riftboundする準備はいい」エモート</li><li>Day 2：「盛り上がる瞬間」エモート</li><li>Day 3：「エース チョンク」リトルレジェンド</li></ul>
+<h3>ミラー配信Drops</h3>
+<p>公式ミラー配信者による、限定Twitchエモートドロップが今回も登場します！イベント期間中、パートナー配信者のチャンネルを視聴することで、期間限定エモートを獲得できます。エモートは、配信者ごとに指定された視聴プラットフォームでのみ入手可能です。</p>
+<ul><li>Frodan &amp; K3Soju：「オーオ」エモート</li><li>Boxbox：「泣いちゃう」エモート</li><li>Dersin2K &amp; TFToddy：「ダイスロール」エモート</li><li>Jupeson &amp; ElDed：「まさに悪魔的」エモート</li><li>Reven：「低コルチゾール チョンク」エモート</li><li>Un33d：「水の達人」エモート</li><li>Uthenera：「ムリ」エモート</li><li>Em Che：「オシアがトップ」エモート</li><li>MessiofTFT：「全力で来い」エモート</li><li>GEAR：「まさか」エモート</li><li>Riri：「連勝中」エモート</li></ul>
+<h2>Tactician&#x27;s Gauntlet: Vegas Open</h2>
+<p>Tactician&#x27;s Gauntletに参戦し、視聴しながら戦おう！コンバージェンス フェストの開催中、自宅からオンライントーナメントに参加して限定報酬獲得を目指せます。</p>
+<h2>コンバージェンス フェスト：「The Encore」ラインナップ</h2>
+<p>DJソナによる限定アフターパーティー「The Encore」に参加して、コンバージェンス フェストの熱気そのままに、イベント閉幕をお祝いしましょう！「The Encore」は12月13日、AREA15外側のLot Aにて開催されます。この日には才能あふれるアーティストたちが世界中から駆けつけ、イベントを盛り上げてくれます：@beatpellahouse、@welcome2bishu、@frostchildren、@qwerband_official、@tsunamimusicx、@wearewavedash</p>
+<h2>公式チャンネル</h2>
+<p>最新のコンバージェンス フェストに関するニュースやアップデート情報は、以下の公式チャンネルをフォローしてチェック。</p>
+<ul><li>Twitter：@CompeteTFT、@playriftbound、@RiftboundOP</li><li>Facebook：@playtft、@playriftbound</li><li>Instagram：@teamfighttactics、@competetft、@playriftbound</li><li>YouTube：@playtftJP、@riftbound</li><li>TikTok：@teamfighttactics、@compete_tft、@riftbound</li><li>Twitch：teamfighttactics、riftbound</li></ul>
+<p>（出典：teamfighttactics.leagueoflegends.com 公式ニュース）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-2.html"><img src="images/2.jpg" alt="" loading="lazy"><span><span class="rel-t">チームファイト タクティクス パッチノート 19.1</span><br><span class="rel-m">公式パッチノート　2026-12-02</span></span></a></div>
+<p class="orig">原文：<a href="https://teamfighttactics.leagueoflegends.com/ja-jp/news/esports/convergence-fest-everything-you-need-to-know">https://teamfighttactics.leagueoflegends.com/ja-jp/news/esports/convergence-fest-everything-you-need-to-know</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
