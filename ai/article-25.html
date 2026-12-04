@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>MiniMax M4登場：非エヌビディア製チップに最適化した新たなフロンティアモデル、オープンウェイトも近く公開へ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>MiniMax M4登場：非エヌビディア製チップに最適化した新たなフロンティアモデル、オープンウェイトも近く公開へ</h1>
+<p class="title-en">MiniMax M4 is here: a new frontier model optimized for non-Nvidia chips with open weights to come</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>2026-12-03</span><span>Carl Franzen</span><span>AI</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="25" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>上海のAI企業MiniMaxが、新たな大規模言語モデル「M4」を発表しました。2.74兆パラメーターの混合専門家（MoE）モデルで、公開されたベンチマーク30項目のうち27項目でオープンウェイト勢の最高スコアを記録しました。出力トークン単価は100万トークンあたり3.10ドルと、米国の主要プロプライエタリモデルを大きく下回ります。特筆すべきは、ファーウェイのAscendチップなど非エヌビディア製ハードウエアでも高い性能を発揮する点で、輸出規制下でも最先端モデルを動かせる可能性を示しました。重みとライセンスはまだ公開されておらず、「近く公開する」とされています。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>MiniMaxが新モデルM4を発表。2.74兆パラメーターの混合専門家（MoE）モデルで、オープンウェイトでの提供を予定しているが、当面は有料APIと月額コーディングプランでのみ利用可能</li><li>技術報告書の30の評価のうち27項目でオープンウェイト勢の最高スコア。金融、デスクトップ操作、回路設計などの専門分野でプロプライエタリモデルに匹敵する性能</li><li>出力単価は100万トークンあたり3.10ドル。GPT-6.2 Solの約3分の1、Gemini 4 Neonの約5分の1と、米国の主要モデルを大きく下回る</li><li>独自のMiniMax Sparse Attention 2（MSA2）とMFlashKVにより、KVキャッシュを4分の1に圧縮。ファーウェイAscend 950DT上で1チップあたり毎秒1,589トークンを達成</li><li>重みとライセンスファイルは未公開。MiniMax Community Licenseが適用されれば、年商2,000万ドル超の企業には別途商用ライセンスが必要になるなどの条件が付く可能性がある</li><li>開発者からはハードウエア効率への関心が高い一方、ベンダー提供のベンチマークへの懐疑的な声もある</li></ul>
+<h2>MiniMax M4登場：非エヌビディア製チップに最適化した新たなフロンティアモデル、オープンウェイトも近く公開へ</h2>
+<p>上海に拠点を置くAI企業MiniMaxは3日、大規模言語モデル（LLM）の最新モデル「MiniMax M4」を発表した。M4はオープンウェイトのライセンスで提供する方針だ。ただし当面は、有料のアプリケーション・プログラミング・インターフェース（API）とMiniMaxの月額制コーディングプランでのみ利用できる。</p>
+<p>78ページの技術報告書によると、M4は2.74兆パラメーターの混合専門家（MoE）モデルである。機関投資家向け金融、アナログ回路設計、デスクトップ操作の分野でオープンウェイトのベンチマークを軒並み制した。出力トークンあたりのコストは、米国の主要なAPIの3分の1から12分の1程度だ。</p>
+<p>M4の登場は、世界的なAI競争の転換点にあたる。輸出規制とデータセンターの電力制限が計算資源の予算を圧迫するなか、MiniMaxは、ソフトウエアとハードウエアの深い共同設計により、オープンウェイトモデルを最先端のプロプライエタリシステムに肉薄する水準まで押し上げられることを示した。中国製のアクセラレーター上でもそれが可能だという。</p>
+<h2>企業向けの性能とベンチマーク</h2>
+<p>MiniMaxは、会話だけに最適化するのではなく、複数ステップにわたるツール利用型の企業向けワークフローに合わせてM4を設計した。エージェントが数百ターンにわたって文脈を維持し、自らの作業を検証するような用途を想定している。</p>
+<p>技術報告書に掲載された30の評価のうち、M4は27のベンチマークでオープンウェイト勢の最高スコアを記録した。DeepSeek、Moonshot AI、Zhipu AIの同業モデルを上回り、複数の専門分野ではプロプライエタリモデルに並ぶか、それを上回った。</p>
+<p>| ベンチマーク | 分野 | MiniMax-M4（オープン） | DeepSeek-V4.1-Flash（オープン） | Kimi K3.1 Pro（オープン） | GLM-5.3（オープン） | Claude Opus 5.5（プロプライエタリ） | Gemini 4 Neon（プロプライエタリ） || --- | --- | --- | --- | --- | --- | --- | --- || FrontierCode-AA 2.0 | エージェント型コーディング | 33.0 | 28.2 | 25.5 | 21.6 | 46.9 | 44.4 || SWE-Marathon v1.2 | 長期的なソフトウエア開発 | 44.0 | 39.2 | 29.2 | 32.9 | 72.5 | 58.3 || OSWorld v2.1 (Full) | デスクトップ操作 | 80.0 | 69.3 | 79.6 | — | 81.8 | — || Finance Agent v2 | 金融リサーチ | 66.7 | 61.5 | 62.9 | 65.0 | 67.9 | 68.6 || Frontier Finance | 機関投資家向け金融 | 64.1 | 57.4 | 56.8 | — | 57.2 | 66.6 || Razavi-Bench | アナログチップ設計 | 94.3 | 77.3 | 84.8 | 77.3 | 97.7 | 97.5 |</p>
+<p>標準化された評価と実践的なストレステストの両方で、企業向けの4つの性能が際立っている。</p>
+<p><strong>1. 機関投資家向け金融、デューデリジェンス、保険数理モデリング：</strong> M4は金融・ビジネスのベンチマーク7項目すべてでオープンウェイト勢を制した。Vals.aiのFinance Agent v2で66.7、Banker Tool Benchで75.5、Vals.aiのExcel Modeling Benchmarkで72.8を記録した。Frontier Financeでは64.1で、オープンウェイトのライバルだけでなく、プロプライエタリの主力モデルであるClaude Opus 5.5（57.2）とGPT-6.2 Sol（47.0）も上回り、Gemini 4 Neon（66.6）に次ぐ水準だった。MiniMaxが実務家とともに作ったFinance-Last-Examのストレステストでは、M4は116ファイル、7,877ページのデータルームを読み込み、2時間足らずで1,078行、3,846の数式からなる3表式のレバレッジド・バイアウト（LBO）モデルを数式の誤りゼロで自律的に生成した。カナダの商業自動車保険の元帳（62万1,255行、4億8,550万カナダドルのポートフォリオ）では、24万4,805行のダミー行を除去し、約3時間で25シート、55万7,450行、2万815のライブ数式からなる整合性の取れた保険数理プライシングのワークブックを構築した。</p>
+<p><strong>2. 自律的なデスクトップ操作とオフィス業務の実行：</strong> M4はOSWorld v2.1のフルセットで80.0を記録し、Kimi K3.1 Pro（79.6）とDeepSeek-V4.1-Flash（69.3）を上回り、Claude Opus 5.5（81.8）との差は1.8ポイントにとどまった。Arena.aiのAgent Arena Indexでもオープンウェイトモデルで首位の1194.0を獲得した。MiniMaxは、Linux、macOS、Windowsの仮想デスクトップ上でM4を訓練し、複数のアプリケーションにまたがるグラフィカル・ユーザー・インターフェース（GUI）とコマンドラインのワークフローを実行できるようにした。ただし報告書によると、複数ターンにわたる視覚認識の負荷により、定型業務ではデスクトップエージェントが人間のオペレーターより遅くなる場合があり、Windowsではウィンドウフォーカスの競合が生じることもあるという。</p>
+<p><strong>3. 長期的なソフトウエア開発とセキュリティ監査：</strong> M4はコーディング評価11項目のうち10項目でオープンウェイト勢の首位に立った。Artificial AnalysisのFrontierCode-AA 2.0で33.0、SWE-Marathon v1.2で44.0、ProgramBenchで40.0、Arena.aiのWebDevリーダーボードで1725.0を記録した。AnthropicのClaude Fable 5.2（48.8）とClaude Opus 5.5（46.9）はFrontierCode-AA 2.0で依然として大きなリードを保っているが、M4は自律的なセキュリティ監査で実力を示した。Django、Ruby on Rails、Grafana、Apache httpd、7-Zipを含む10の実運用オープンソースリポジトリに556件の検証済み脆弱性を仕込み、Claude Code内で評価したところ、M4の社内サイバーセキュリティチェックポイントは、指示なしの1回のパスで48.2％、3回のパスで70.9％の欠陥を特定して修正した。</p>
+<p><strong>4. チップ設計と電子設計自動化（EDA）：</strong> M4はAnalog Design Benchで88.7、Razavi-Benchで94.3を記録し、GPT-6.2 Sol（92.7）を上回り、Claude Opus 5.5（97.7）に次ぐ水準だった。実践的なEDAテストでは、EmpyreanのAetherとALPSのアナログツールを自動で操作し、200件のオープンソース回路トポロジーを検証済みの回路図に変換したほか、7ナノメートルのスパースアテンション・アクセラレーター向けにレジスタ転送レベル（RTL）コードを書き、AMD Alveo V80 FPGA上で100MHzのタイミングを達成した。</p>
+<p>企業がクエリごとに計算資源の予算を管理できるよう、M4は推論の強さを5段階（low、medium、high、xhigh、max）で明示的に指定できる仕組みを備えている。lowからmaxに上げると、社内のコーディングタスクでは出力トークンが1.5倍になる代わりに合格率が18.3ポイント上昇し、Frontier Financeでは出力トークンが5.7倍になる代わりに7.4ポイント上昇した。</p>
+<h2>技術アーキテクチャーとキーバリューキャッシュの革新</h2>
+<p>M4の中身は、ネイティブにマルチモーダルな混合専門家（MoE）モデルで、総パラメーター数は2.74兆、トークンあたりの有効パラメーター数は660億、コンテキストウィンドウは100万トークンである。総パラメーター数4,280億、有効パラメーター数230億のMiniMax-M3とM3.1-Flashから大幅に規模が拡大した。</p>
+<p>6億3,100万パラメーターのVision Transformerが、3D回転位置埋め込みと時空間圧縮を用いて、事前学習の段階から画像と動画をネイティブに符号化する。トークン数は画像で4分の1、動画フレームペアで8分の1に削減される。</p>
+<p>中核となるシステム面の革新は、MiniMax Sparse Attention 2（MSA2）とMFlashKVの組み合わせである。</p>
+<p>標準的なモデルのキーバリュー（KV）キャッシュを、10品のコース料理の材料をすべて1枚のまな板に載せようとする料理人にたとえてみよう。高帯域幅メモリ（HBM）がいっぱいになれば、並行処理は滞ってしまう。</p>
+<p>MSA2は、128のクエリヘッドで1つの256次元のKVヘッドを共有することで、トークンあたりのKVキャッシュ使用量を4分の1に圧縮する。さらに、16トークンごとのアテンションブロックをすべて4キロバイトのソリッドステートドライブ（SSD）ページにそろえた。</p>
+<p>2層の先読みインデクサーが、後続の層が必要とするブロックを予測する。これによりMFlashKVは、計算が到達する前に、ローカルまたはネットワーク接続のSSDから冷えた会話履歴を非同期でHBMに流し込むことができる。MiniMaxの第1世代スパースアテンションと比べ、MSA2はFP8のデコードカーネルを8倍、プリフィルを4.48倍に高速化した。</p>
+<p>このメモリアーキテクチャーにより、単一ベンダーのGPUへの依存から脱却できる。ファーウェイのAscend 950DT（HBMは144GB、帯域幅は毎秒4TB、ピーク時のFP4演算性能はエヌビディアGB300の13％）上で、M4は1チップあたり毎秒1,589トークンを達成し、ユーザーへの提供速度は毎秒100トークンとなった。GB300ハードウエア上のより小規模なオープンウェイトモデルに並び、GB200のベースラインを上回った。</p>
+<p>MiniMaxは、アリババT-HeadのZhenwu M890スーパーノード向けにも自社のスタックを最適化している。事後学習では、自動タスク生成器（MSynth）と検証ループ（Mill）を用い、28の分野特化型強化学習エキスパートを並行して訓練したうえで、Multi-Teacher On-Policy Distillation（MOPD）によって統合した。使った計算資源は事前学習の予算のわずか21％だった。</p>
+<h2>API料金と製品の経済性</h2>
+<p>MiniMax M4は、MiniMax Open Platform API、エージェント型ワークスペースのMiniMax Code、Mプランのサブスクリプション（Goは年220ドルから、Scaleは年2,000ドルまで）を通じて直ちに利用できる。MプランにはClaude Code、Codex CLI、Cursor、OpenCodeに対応したAPIキーが付属する。</p>
+<p>APIでは、M4の料金は入力トークン100万件あたり0.80ドル、出力トークン100万件あたり3.10ドル、キャッシュされた入力の読み取りは100万件あたり0.05ドルで、100万トークンのコンテキストウィンドウ全体で一律料金となっている。この価格設定により、M4はアマゾンが新たに投入したオープンウェイトモデルと真っ向から競合し、ライバルのフロンティアAPIを大幅に下回る。</p>
+<p>| モデル | 提供元 | 重み | コンテキストウィンドウ | 標準入力（100万件あたり） | 標準出力（100万件あたり） | キャッシュ読み取り（100万件あたり） || --- | --- | --- | --- | --- | --- | --- || MiniMax-M4 | MiniMax | オープン（予定） | 100万 | 0.80ドル | 3.10ドル | 0.05ドル || MiniMax-M3.1-Flash | MiniMax | オープン | 100万 | 0.15ドル | 0.60ドル | 0.015ドル || Amazon Ergo 1.0 | AWS Bedrock（グローバル） | オープン | 86万9,000 | 1.00ドル | 3.00ドル | 0.03ドル || DeepSeek-V4.1-Flash | DeepSeek | オープン | 100万 | 0.15ドル | 0.60ドル | 0.003ドル || GLM-5.3 | Zhipu AI（Z.ai） | オープン | 100万 | 1.40ドル | 4.40ドル | 0.26ドル || Kimi K3.1 Pro | Moonshot AI | オープン | 100万 | 2.00ドル | 10.00ドル | 0.20ドル || GPT-6.2 Sol | OpenAI | 非公開 | 105万 | 2.00ドル | 10.00ドル | 0.10ドル || Gemini 4 Neon | Google | 非公開 | 100万 | 3.00ドル | 15.00ドル | 0.15ドル || Claude Opus 5.5 | Anthropic | 非公開 | 100万 | 4.00ドル | 20.00ドル | 0.20ドル || Claude Fable 5.2 | Anthropic | 非公開 | 100万 | 8.00ドル | 40.00ドル | 0.20ドル |</p>
+<p>アマゾンのErgo 1.0と比べると、M4は入力で20％安く（0.80ドル対1.00ドル）、出力ではわずか3.3％高い（3.10ドル対3.00ドル）だけだ。総パラメーター数は2.5倍、コンテキストウィンドウもErgoの86万9,000トークンに対し100万トークンと広い。Ergo 1.0は、12月1日にアマゾン・ウェブ・サービス（AWS）が発表した1.1兆パラメーター（有効550億）のオープンウェイト混合専門家（MoE）モデルで、Amazon Bedrockのグローバルなクロスリージョンエンドポイントでは入力100万トークンあたり1.00ドル、出力100万トークンあたり3.00ドル（OpenRouter経由のサードパーティーホストでは0.85ドル／2.65ドル）となっている。</p>
+<p>他のフロンティア級オープンウェイトモデルと比べても、M4はMoonshot AIのKimi K3.1 Pro（MoonshotのAPIでは入力2.00ドル／出力10.00ドル、DeepInfraでは1.90ドル／9.50ドル）を入力で60％、出力で69％下回る。Zhipu AIのGLM-5.3（1.40ドル／4.40ドル）に対しても入力で43％、出力で30％安い。M4よりトークン単価が低いのは、MiniMax-M3.1-Flash（0.15ドル／0.60ドル）やDeepSeek-V4.1-Flash（0.15ドル／0.60ドル）のような軽量なフラッシュモデルだけだ。</p>
+<p>米国のプロプライエタリモデルの主力と比べると、M4の出力単価3.10ドルは、OpenAIのGPT-6.2 Sol（10.00ドル）の3.2分の1、GoogleのGemini 4 Neon（15.00ドル）の4.8分の1、AnthropicのClaude Opus 5.5（20.00ドル）の6.5分の1、Claude Fable 5.2（40.00ドル）の12.9分の1である。</p>
+<h2>オープンウェイトはいつ、どのライセンスで公開されるのか</h2>
+<p>MiniMaxはM4をオープンウェイトのリリースとして打ち出しているが、モデルの重みと正式なライセンスファイルはまだ公開されていない。MiniMaxのXでの発表（「オープンウェイトは後日公開」）も、GitHubリポジトリ（「重みは近日公開予定」）も、具体的な公開日を示していない。</p>
+<p>MiniMaxが、Hugging Face上のMiniMax-M3に適用しているのと同じMiniMax Community LicenseをM4にも適用した場合、企業が導入する際には、MITやApache 2.0のような寛容なオープンソースライセンスとは異なる3つの重要な条件に直面することになる。</p>
+<ul><li><strong>表示義務：</strong> 商用アプリケーションは、ユーザーインターフェース、ウェブサイト、またはドキュメントに「Built with MiniMax」と目に見える形で表示しなければならない。</li><li><strong>商用収益の上限：</strong> 年間収益が2,000万ドルを超える組織は、重みを展開する前にMiniMaxから別途商用ライセンスを取得しなければならない。</li><li><strong>利用用途の制限：</strong> このライセンスは軍事用途と有害な用途を禁じている。</li></ul>
+<p>これに対し、DeepSeekはV4.1-FlashとV4 Proを収益のしきい値のない標準的なMITライセンスで公開している。Moonshot AIはKimi K3.1 Proを改変版MITライセンスで配布し、Zhipu AIはGLM-5.3を展開する大規模なModel-as-a-Service事業者にセキュリティ審査を求めている。</p>
+<h2>初期の反応</h2>
+<p>XとRedditでの初期の反応では、M4のハードウエア効率に対する開発者の強い関心が目立つ一方、独立した検証が本格化するまではベンダーが選んだベンチマークへの懐疑的な見方も示されている。</p>
+<p>Xでは、AIインフラのエンジニアたちが、ファーウェイAscend 950DTチップ上での毎秒100トークンというM4の処理能力を挙げ、SSDを活用したKVオフロードにより、エヌビディアのHBM予算がなくてもフロンティア級のパラメーター数を実現できる証拠だと指摘した。</p>
+<p>開発者フォーラムでは、実務者たちがすぐにコーディングツールの統合と実際のコード品質に注目した。早期アクセスの開始直後、Redditのr/opencodeコミュニティーのユーザーは、発表のスクリーンショットを投稿し、「OpenCodeはいつ対応するのか」と尋ねた。r/cursorでは、開発者たちがネイティブの統合開発環境（IDE）対応について議論し、「CursorがMiniMax M4に対応する可能性はあるのか」と問いかけるとともに、MiniMaxの3Dモデリング、スキーシミュレーター、動画生成のデモには慎重な見方を示した。あるコメント投稿者は、雰囲気をこう要約した。「実際のコードベースで人々が試すまでは、3Dやボクセルのデモは話半分に受け止めるべきだ」。</p>
+<p>結局のところ、MiniMax M4が示唆するのは、際限のないシリコンではなく、むしろ不足こそが次のフロンティアを決定づける触媒になるかもしれないということだ。アーキテクチャーの倹約により、制約のあるハードウエア上でも兆単位のパラメーターを持つ知能が実現できることが証明された。企業やAI業界全体にとって、この変化は力任せの計算能力という堀を崩し、フロンティア級の自律性をハイパースケーラーだけのぜいたく品から、誰もが土台にできるコモディティへと変えていく。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-11.html"><img src="images/11.jpg" alt="" loading="lazy"><span><span class="rel-t">バイブコーディングのスタートアップ、成長の鍵に広告へ注力もスパム拡大の懸念</span><br><span class="rel-m">TechCrunch　2026-12-04</span></span></a><a class="rel" href="article-10.html"><img src="images/10.jpg" alt="" loading="lazy"><span><span class="rel-t">上院でエヌビディアCEOジェンスン・フアン氏の信頼性が大きく揺らぐ</span><br><span class="rel-m">TechCrunch　2026-12-04</span></span></a><a class="rel" href="article-9.html"><img src="images/9.jpg" alt="" loading="lazy"><span><span class="rel-t">フアン氏は議会にうそをついた、起訴すべきだ ウォーレン氏が主張</span><br><span class="rel-m">TechCrunch　2026-12-04</span></span></a><a class="rel" href="article-8.html"><img src="images/8.jpg" alt="" loading="lazy"><span><span class="rel-t">AIで最も重要な指標は、まだ赤信号を灯していない</span><br><span class="rel-m">TechCrunch　2026-12-04</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come">https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
