@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>地上発射も可能な「半額JASSM」巡航ミサイルが公開される</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>地上発射も可能な「半額JASSM」巡航ミサイルが公開される</h1>
+<p class="title-en">Half-Price JASSM Cruise Missile That Can Be Ground-Launched Unveiled</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>2026-12-03</span><span>Joseph Trevithick</span><span>Air</span></div>
+<img class="hero" src="images/50.jpg" alt="地上発射も可能な「半額JASSM」巡航ミサイルが公開される">
+<button class="fav-btn fav-btn-text" type="button" data-id="50" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ロッキード・マーチン社は、巡航ミサイル「JASSM」の低コスト派生型「JASSM ACE」を発表した。単価は現行のJASSM-ER（約300万～350万ドル）の最大で半額となる150万～175万ドル程度で、射程は500海里（900キロメートル）超、弾頭は1000ポンド（450キログラム）級を維持する。まず地上発射型（GL）が売り込まれており、拡張型HIMARS（HIMARS FLEX）から発射できる。低価格化の代償として、安価なシーカーとモーターが採用され、性能はやや低下するとされるが、詳細は未公表だ。イランとの戦争などで高性能弾薬の在庫が枯渇する中、米軍や欧州諸国をはじめとする安価な長距離打撃能力への需要の高まりに応える狙いがある。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>JASSM ACEはJASSMの低コスト派生型で、単価はJASSM-ERの最大で半額（約150万～175万ドル）</li><li>射程500海里（900キロメートル）超、弾頭1000ポンド（450キログラム）級で、地上・空中・水上の各発射形態に対応（まず地上発射型を発表）</li><li>地上発射型は拡張型HIMARS（HIMARS FLEX）と組み合わせて運用でき、1両で少なくとも2発、おそらくは4発を発射できる</li><li>低価格化の代償として安価なシーカーとモーターを採用し、性能はやや低下するが、その程度は未公表</li><li>9月に発表されたモジュール式機体構想「AGM-158 FLEX」を採用した初のミサイル</li><li>欧州での現地組立や国際パートナーとの協業も視野に入れており、欧州諸国の長距離打撃能力取得の動きに対応</li></ul>
+<p>ロッキード・マーチン社は、統合空対地スタンドオフミサイル（JASSM）巡航ミサイルの新派生型を発表した。既存の派生型に比べて最大で50％安くなる可能性があるという。新ミサイル「JASSM ACE」は、地上発射型と空中発射型の両方を用意する計画だが、まず地上発射型の構成で売り込んでいる。</p>
+<p>JASSM ACEは、ロッキード・マーチン社に現れつつある新たな傾向を映している。既存の高性能弾薬の能力をある程度落とす代わりに、価格を下げるという流れだ。その始まりは7月に発表された、パトリオットPAC-3適合能力効果弾（ACE）地対空迎撃ミサイルだった。背景には、安価な弾薬への需要の急増がある。特に米軍は、イランとの戦争での使用や近年の他の危機を受けて、需要が高まっている。</p>
+<p>［写真キャプション：ロッキード・マーチン社がJASSM ACEの発表にあわせて同日公開したコンピューター生成動画からの画面キャプチャー。上の画像は、発射後に切り離されるロケットブースター付きの地上発射型構成を示している。ロッキード・マーチン社提供］</p>
+<p>JASSM ACEは、AGM-158C長距離対艦ミサイル（LRASM）を含む拡張JASSM系列の中で、ロッキード・マーチン社が9月に発表したAGM-158 FLEX構想を採用した初のミサイルでもある。AGM-158は、両端に着脱可能なノーズ部とテール部を備えた、極めてモジュール性の高い機体を中心としている。狙いは、異なる要求に応じてミサイルとその構成部品を容易に組み替えられるようにすることだ。</p>
+<p>ロッキード・マーチン社が同日発表したプレスリリースによれば、「この新型ミサイルは複数の発射プラットフォームで使用できる。地上対地上、空中対地上、地対地だ」。</p>
+<p>これまでに公開された情報を見る限り、下記のコンピューター生成動画も含め、JASSM ACEは外見上、既存のAGM-158系列ミサイルとそっくりだ。同じステルス性の機体と、展開式の主翼と尾翼を備えている。地上発射（GL）型は尾部にロケットブースターを追加し、発射後に切り離される。</p>
+<p>&gt; 👀 JASSMファミリーがさらに大きくなった。&gt;&gt; JASSM ACE GLをご紹介する。長距離打撃ミサイルファミリーの発射能力が、水上と空中から地上も含むものへと広がった。HIMARS FLEXとの統合が、適応性の新たな次元を加える。🚚🚢💥&gt;&gt; — ロッキード・マーチン（@LockheedMartin）、2026年12月3日</p>
+<p>［写真キャプション：既存の空中発射型JASSM系列ミサイルのストック写真。米空軍提供］</p>
+<p>JASSM ACE GLのブースターは、LRASMの水上発射型向けに以前開発されたブースターに比べて、明らかに短い。そのLRASMの派生型は米海軍との協力で、艦上のMk41垂直発射システム（VLS）から試験発射されたが、買い手がついたことは知られていない。</p>
+<p>［写真キャプション：試験中に、艦上のMk41垂直発射システム（VLS）から水上発射型LRASMが発射された。尾部にロケットブースターが取り付けられている。ロッキード・マーチン社提供］</p>
+<p>JASSM ACE GLの射程は500海里（900キロメートル）を超え、弾頭は1000ポンド（450キログラム）級だという。ロッキード・マーチン社による。執筆時点で、空中発射型の仕様は公開されていないようだ。比較の参考として、現行の空中発射型AGM-158B JASSM-ER（JASSM-ER）の最大射程は約520海里（965キロメートル）とされ、こちらも1000ポンド級の弾頭を搭載する。</p>
+<p>［関連動画：The Brand New AGM-158 Extended Range］</p>
+<p>冒頭でも触れた通り、新型JASSM ACEで最も重要なのは価格だ。ロッキード・マーチン社のプレスリリースによれば、このミサイルの単価は「JASSM-ERの最大で半額」だという。</p>
+<p>現在のJASSM-ERの価格は、国防総省の文書のデータに基づけば、約300万～350万ドルだ。ここで注意すべきなのは、この価格帯がAGM-158Bの3つのサブバリアント（B-1、B-2、B-3）と、開発中の改良型AGM-158Dをカバーする平均値だということだ。ロッキード・マーチン社は近年、拡大した「超長射程」のJASSM-XRの開発にも取り組んできた。</p>
+<p>CNBCの同日の報道によれば、ロッキード・マーチン社は「JASSMミサイルのACE型のコストを、最も高価な部品を安価なものに置き換えることで下げ、控えめな性能低下を受け入れた」という。「新型JASSM ACE GLは、より安価なシーカーとモーターを搭載する」。</p>
+<p>ロッキード・マーチン社のミサイル・火器管制部門社長ティム・カヒル氏は同メディアに、「（性能は）まったく同じというわけではないが、価格を下げた分以上に多くの能力が得られる」と語った。</p>
+<p>ロッキード・マーチン社は同日のプレスリリースで、「JASSM ACE GLは、従来のJASSMの空力特性、制御システム、飛行ソフトウェアを活用することで、新規または低コストのサブシステムの開発、試験、配備を加速する。これにより大幅なコスト削減とプラットフォーム統合の加速が可能になる」とも述べた。</p>
+<p>詳細がさらに明らかにならない限り、能力の低下がどれほど「控えめ」なのかを独自に評価するのは難しい。とりわけ、既存のJASSMやLRASMに使われている赤外線画像シーカーは、これらの弾薬の重要な要素だ。その設計上、シーカーは電波妨害の影響を受けない。また、受動式でもある。つまり、標的としていることを敵に知らせるような信号を発しない。こうした特徴とミサイルのステルス設計があいまって、迎撃やその他の対抗手段に対する脆弱性を低減している。</p>
+<p>［関連動画：Long Range Anti-Ship Missile (LRASM)］</p>
+<p>同時に、既存モデルの能力を少なくともある程度維持しながら、単価が150万～175万ドルにとどまるJASSMの派生型の魅力は見逃しがたい。JASSM-ERとJASSM ACEの両派生型を混ぜて取得し、適宜使い分けることで、性能低下を緩和できる可能性もある。JASSM ACEは、現行価格ではJASSMをまったく購入できない顧客にとっては、さらに魅力的かもしれない。</p>
+<p>地上発射型には、コストの低いスタンドオフ打撃能力を配備するのに、適した発射機を保有したり取得したりする必要がないという利点もある。ロッキード・マーチン社は現在、JASSM ACE GLを、同社の非常に人気のあるM142高機動ロケット砲システム（HIMARS）の拡張版と組み合わせて売り込んでいる。6×6戦術トラックに搭載された基本型HIMARSは、227ミリ誘導砲弾ロケットのほか、陸軍戦術ミサイルシステム（ATACMS）と精密打撃ミサイル（PrSM）の短距離弾道ミサイルも発射できる。これらの弾薬はすべて標準化された「ポッド」に収められ、装軌式のM270多連装ロケットシステム（MLRS）とも互換性がある。</p>
+<p>新型のHIMARS FLEXは、車両に一度に搭載できる弾薬の総数を、従来の構成の2倍に増やす。きょう公開された情報によれば、1両のHIMARS FLEXシステムは再装填の前に、少なくとも2発、おそらくは4発のJASSM ACE GLを発射できる。</p>
+<p>［写真キャプション：JASSM ACE GLミサイルを搭載したHIMARS FLEXシステムのコンピューター生成レンダリング。ここでは2発のミサイルのシルエットが見えるが、車両には4つの発射キャニスターが描かれているようにも見える。ロッキード・マーチン社提供］</p>
+<p>きょうのJASSM ACE GL発表プレスリリースが、「このミサイルは、ミサイル計画が国際パートナーと現地の組立ラインを結びつけることで、欧州諸国がロッキード・マーチン社と協働する道を開く。欧州の能力を構築し、同盟国の産業基盤を強化する」と宣言している点にも注目したい。</p>
+<p>これは、欧州諸国、特にNATO加盟国のあいだで、新たな長距離打撃能力の取得をめぐる動きが高まっていることを示している。この地域では、陸上および海上の目標に対する巡航ミサイルや弾道ミサイル、長距離片道攻撃ドローンを購入する国が増えている。多くの場合、ロシアによる潜在的な侵略を抑止することが明確な狙いだ。続いているウクライナでの紛争は、そうした懸念を裏付けるとともに、スタンドオフ打撃能力の価値を浮き彫りにした。特に、それをより安いコストで取得し配備できるなら、なおさらだ。</p>
+<p>似たような傾向は、近年、中東や太平洋でも広がりつつある。ロッキード・マーチン社は、この拡大する市場を取り込もうとする世界の防衛請負業者の中で孤立しているわけではない。JASSM系列の新派生型には、拡張されたファミリーの実戦で証明された実績を活用できるという利点がある。</p>
+<p>冒頭でも触れた通り、JASSM ACEの空中発射型と水上発射型に対する需要は、米国内でも十分にあり得る。既存のJASSMは、今年初めのイランに対する作戦で大量に使用され、それ以前からもスタンドオフ航空攻撃の重要な兵器だった。イランとの戦争、中東の他の紛争、ウクライナへの支援は、いずれも米国の各種高性能弾薬の在庫の深刻な枯渇に寄与してきた。</p>
+<p>&gt; 米空軍のB-52重爆撃機が日曜日、イギリスからイラン攻撃任務のため離陸。数十発のAGM-158 JASSM巡航ミサイルを搭載している。&gt;&gt; — OSINTtechnical（@Osinttechnical）、2026年4月7日</p>
+<p>これを受けて、米軍は在庫を再建するだけでなく、拡大することをますます強く求めている。低コストで生産も速い弾薬への新たな重点が置かれている。既存のJASSMは高価なだけでなく、納入までに何年もかかる。</p>
+<p>これは、米軍がより高性能で高価な弾薬を捨てるという意味ではない。だが、方向性は明らかに、より多様な兵器庫へと向かっている。米軍は、防衛産業基盤の拡大にも多額の投資を行ってきた。中小企業や非伝統的な企業も含まれる。</p>
+<p>米空軍と米海軍も、既存のJASSMとLRASMの取得拡大を進めている。ロッキード・マーチン社も生産能力の拡大に取り組んでいる。だが、そうした計画が実を結ぶには、まだ何年もかかる。老舗の防衛請負業者であるロッキード・マーチン社にとって、JASSM ACEは、既存のAGM-158モデルと、さらに低コストだが能力をさらに絞った新型弾薬の設計との間の空白を埋める手段になり得る。</p>
+<p>執筆者連絡先：joe@twz.com</p>
+<p>［著者について：ジョセフ・トレヴィシック氏はTWZの副編集長で、経験豊富で献身的な同サイトのチームを統括するとともに、防衛と国家安全保障に関する有益で影響力のあるコンテンツを執筆している。ワシントンD.C.地区の中心部に住んでいる。］</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-55.html"><img src="images/55.jpg" alt="" loading="lazy"><span><span class="rel-t">中国の改良型ステルス戦闘機J-20A、珠海でデビュー</span><br><span class="rel-m">The War Zone　2026-12-04</span></span></a><a class="rel" href="article-42.html"><img src="images/42.jpg" alt="" loading="lazy"><span><span class="rel-t">米空軍の「戦闘ドローン」、初の大規模演習へ　本土を横断しフロリダに到着</span><br><span class="rel-m">The War Zone　2026-12-03</span></span></a><a class="rel" href="article-41.html"><img src="images/41.jpg" alt="" loading="lazy"><span><span class="rel-t">中国の新型軽量ステルス戦闘機、輸出市場を狙う</span><br><span class="rel-m">The War Zone　2026-12-03</span></span></a><a class="rel" href="article-40.html"><img src="images/40.jpg" alt="" loading="lazy"><span><span class="rel-t">中国のステルス技術、米空軍とどこまで迫ったか――前空軍長官ケンドール氏が語る</span><br><span class="rel-m">The War Zone　2026-12-03</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/half-price-jassm-cruise-missile-that-can-be-ground-launched-unveiled">https://www.twz.com/air/half-price-jassm-cruise-missile-that-can-be-ground-launched-unveiled</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
