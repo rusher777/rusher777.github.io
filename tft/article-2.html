@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>チームファイト タクティクス パッチノート 19.1</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>チームファイト タクティクス パッチノート 19.1</h1>
+<p class="title-en">Teamfight Tactics Patch 19.1</p>
+<div class="meta"><span class="src" style="background:#c8aa6e">公式パッチノート</span><span>2026-12-02</span><span>Rodger &quot;Riot Prism&quot; Caudill、Katie &quot;Riot Ukime&quot; Guo</span><span>パッチノート</span></div>
+<img class="hero" src="images/2.jpg" alt="チームファイト タクティクス パッチノート 19.1">
+<button class="fav-btn fav-btn-text" type="button" data-id="2" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>セット19「プリズムツアー」開幕のパッチ。94体のチャンピオン、20種類以上の音楽ジャンル、「解除」システムの復活、5つの主要オリジンへのプリズム特性クエスト追加が目玉。Unreal Engine移行への感謝としてトレジャートークンやミシックちびがもらえるプレイヤー感謝ミッション、ピン機能の復活、進行状況を記録する「ツアーコレクション」を実装。レベル7→8のXPコスト変更、ステージ1の素材アイテム廃止、ドラフトラウンドの削除、多数のオーグメントとコアアイテムの調整、新たな開幕時遭遇の追加、202個のカスタマイズアイテムの再追加、多数の不具合修正を含む。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>新セット「プリズムツアー」開幕：94体のチャンピオン、20種類以上の音楽ジャンル、「解除」システム復活</li><li>プリズムティアの特性ブレークポイントに到達できる「プリズム特性クエスト」を5つの主要オリジン（Heartsteel、K/DA、Pentakill、True Damage、Ionic Spark）に追加</li><li>プレイヤー感謝ミッション：セット19で1試合プレイするとトレジャートークン×500、20試合でランダムなミシックちび1体など</li><li>ピン機能が復活、対戦結果画面のアップグレード、進行状況を記録する「ツアーコレクション」を実装</li><li>レベル7→8のXPコストが56→60に、ステージ1のミニオンから素材アイテム1個の報酬を廃止</li><li>コスト2／コスト3のドラフトラウンドを削除、ステージ4以上の「コスト5が多い」ドラフトラウンドの確率を低下</li><li>ブラッドサースター、ブルーバフ、クラウンガード、デスブレード、ラバドン デスキャップなどコアアイテムを大幅調整</li><li>新たな開幕時遭遇（ビートドロップ、プリズムツアー、幸運の宝物、スターの魅力、スーパースター）を追加</li><li>202個のカスタマイズアイテムを再追加、多数の不具合を修正</li></ul>
+<h2>全文翻訳</h2>
+<p>さあ、プリズムツアーが始まります！パッチ19.1で新たなセットが始まり、20種類以上の音楽ジャンルから94体のチャンピオンが登場して、「解除」システムが復活します。新セットの他にも、「プレイヤー感謝ミッション」が登場してトレジャートークンやミシックちびが入手可能になり、ピン機能の復活や、対戦結果画面のアップグレード、セットの進行状況が記録される「ツアーコレクション」も実装されます！</p>
+<p>今回のパッチノートでは、復活したシステムとシステム面の変更についてのみお伝えします。セットに関するより全般的な情報については、プリズムツアー Dev Dropをぜひご覧ください！</p>
+<p>プリズムツアーでは、チーム構成を変更するたびに音楽も変化しますので、音楽と効果音をオンにしておくことをお忘れなく！</p>
+<h2>プレイヤー感謝ミッション</h2>
+<p>Unreal Engineへの移行はスムーズには進みませんでした。皆さんの辛抱強いご対応と支援に感謝いたします。そんな感謝の気持ちを込めて、プリズムツアーの開幕に合わせて、パッチ19.1では、よりプレミアムな報酬を獲得できる一連の簡単なミッションをご用意しました。</p>
+<ul><li>全プレイヤー対象</li></ul>
+<p>  - セット19で1試合プレイすると<strong>トレジャートークンx500</strong>を獲得できます  - セット19で20試合プレイすると、<strong>ランダムなミシックちび1体</strong>を獲得できます    - 具体的には、ミシックちびのみが含まれる新しいバナーで使えるトークンを獲得できます。アンバウンド タクティシャンやミシックのリトルレジェンドは含まれません。</p>
+<ul><li>パッチ18.7より前にミシック以上のタクティシャンまたはアリーナを所有していたプレイヤーは、<strong>ミシックメダル2個</strong>を受け取ります</li><li>パッチ18.7より前にプレステージ タクティシャンを所有していたプレイヤーは、<strong>ちび Ionic Spark ブライアー</strong>を受け取ります！</li></ul>
+<p>さらに、「神秘の森」の期間中に移行処理が完了していなかったため、お気に入りのプレミアムカスタマイズアイテムを使用できなかったプレイヤーがいたことは把握しています。エンジンの移行に伴う複雑さについてより詳しく知りたいプレイヤーは、こちらの記事『「神秘の森」を振り返って』をご覧ください。</p>
+<p><strong>今回のパッチで、カスタマイズアイテムのカタログ全体の99%がUnrealへと移行されました。</strong>しかし、私たちにはまだやるべきことが残っています。残りのミシックアリーナの移行作業を完了させ、すべてのカスタマイズアイテムの見た目や使用感を万全なものにする必要があります。<strong>そのため、「神秘の森」の期間中に有効だった、一時的に「レンタル」されたカスタマイズアイテムは、ほとんどのカテゴリーで無効化されますが、「アリーナ」では引き続き有効なままとします。さらに、「プリズムツアー」開始から数パッチ後、まだ少数残っているミシックアリーナの移行が完了次第、ミシック以上のカスタマイズアイテム所有者を対象にミッションを追加する予定です。</strong></p>
+<ul><li>パッチ18.7より前にミシック以上のタクティシャンまたはアリーナを所有していたすべてのプレイヤーは、追加のミッションで<strong>トレジャートークンx500</strong>を獲得できます。</li><li>また、TFTで特に人気の高かったカスタマイズアイテムを集めた、特別なトレジャーレルムの宝箱「ベストヒット」も同時にリリースされます。今後のパッチでさらなる情報をお届けします！</li></ul>
+<p>プリズムツアーのリリース時に、モバイル版TFTをプレイしているすべてのプレイヤーを対象に、新セットに備えたファイル修復が1回だけ行われます。修復にかかる時間はお使いのデバイスによって異なり、30秒から数分ほどです。修復が終わると、新しいパッチのダウンロードと適用が始まります。</p>
+<p>先日、恒例のセットレビュー記事を公開しました。この記事では、前回のセットデザインにおける成功点と反省点を振り返っています。これらの記事では通常はゲームデザインに焦点を当てていますが、今回はUnreal Engineへの困難な移行において直面し、乗り越えてきた課題についてもかなり詳しくお話しします。</p>
+<h2>ピン機能の復活</h2>
+<p>「ピン」が帰ってくる！スコアボードで誰が「ピン」を送っているか確認できるようになりました。</p>
+<h2>ツアーコレクション</h2>
+<p>「プリズムツアー」の期間中に飾り付けができる、あなただけの部屋「ツアーコレクション」が登場です。お気に入りのバンドの記念品で、セットの進行状況をみんなに自慢しましょう。70種類以上のカスタマイズオプションで、あなたの「推し」に捧げる完璧な部屋を作り上げましょう。</p>
+<h2>解除可能ユニット</h2>
+<p>「解除可能」ユニットの基本ルールは「ロア・アンド・レジェンズ」から変わっていません。このシステムに慣れていない初心者の方や、手早く内容を復習したい方は、このままお読みください！</p>
+<ul><li>「プリズムツアー」では、先に解除しなければショップに出現しないユニットが存在します。</li><li>ユニットごとに解除条件は異なり、特定のユニットにいくつかのアイテムを装備させたり、ボードに配置した特定の特性のユニットのスターの数を増やすといった条件のほか、より複雑で特殊な条件を満たすことで解除されるものもあります。</li><li>ユニットが解除されると、次のリロール時に対象のユニットがショップの右端の枠に確定で出現します。</li><li>解除されたユニットの総数は、同じティアの他ユニットと同じ数になります。5ゴールド以上のユニットは「レジェンダリー」（ショップ内のボーダーが金色）として扱われ、ユニットプールサイズも同じです（レジェンダリーユニットは9体）。</li><li>複数のプレイヤーが同じユニットを解除すると、解除したプレイヤー間で対象のユニットプールが共有されます。</li><li>解除したユニットがボードやベンチに1体も存在しない場合、出現頻度が低下します。そのユニットを購入せず、ボードやベンチに所持していない状態が続くと、そのユニットの出現率は徐々に低下し、最終的には通常の出現率の20%まで下がります。これは、プレイヤーがボードに配置したいユニットがショップに出やすい状態を維持するための仕組みです。試合が進んでから、それまで無視していたユニットをショップで購入した場合、そのユニットは通常どおりの出現率に戻ります。</li><li>「解除可能」ユニットを売却すると通常どおりユニットプールに戻ります。</li><li>ティア4とティア5の解除可能ユニット：このユニットを解除しているプレイヤー数が少ない場合、3体所有するとそれ以降の出現率はプール内の総数に応じて低下します。これは「解除可能」ユニットを★3にする難易度を、通常ユニットを★3にする難易度と概ね同等にするための措置です。ただし、4人のプレイヤーが同一のユニットを解除すると、十分な競合が発生すると見なされ、その出現頻度は通常に戻ります。</li></ul>
+<h2>プリズム特性クエスト</h2>
+<p>主要なオリジン（大規模なバンド／グループ）のうち5つに、プリズムティアの特性ブレークポイントに到達するためのプリズムオーグメントとして、プリズム特性クエストが追加されました。このクエストを達成することでのみ到達可能なプリズムティアの特性ブレークポイントが設定されているのは「Heartsteel」、「K/DA」、「Pentakill」、「True Damage」、「Ionic Spark」の5つです。</p>
+<h2>システム変更</h2>
+<p>ウィスプはセットメカニクスとしてより多くのゴールドを要求するものであったため、前のセットではレベル8に到達するために必要なコストを引き下げていました。このセットでウィスプが廃止されたことを受けて、レベル7から8へのレベルアップに必要なXPを、「神秘の森」以前の数値に戻しました。</p>
+<ul><li>レベル7から8のXPコスト：56 → 60</li></ul>
+<p>ゲーム序盤を力強く始めたいプレイヤーにとって、これらの素材アイテム1個の開幕時の戦闘は不運に感じられるものでした。</p>
+<ul><li>ステージ1のミニオンから素材アイテム1個の報酬を廃止</li></ul>
+<p>コスト2／コスト3のドラフトラウンドはあまりエキサイティングではなかったため、削除しました！</p>
+<ul><li>ステージ2：すべてコスト2のドラフトラウンドを削除</li><li>ステージ3：すべてコスト3のドラフトラウンドを削除</li><li>ステージ4以上：「コスト5が多い」ドラフトラウンドの確率低下</li></ul>
+<p>以前、オーグメントでフィールドにダミーを配置するのが少し強力すぎたため、ダミーに弱体化を行っていました。しかし、現在はバランスが取れたことから、ダミーの体力を元に戻しました。</p>
+<ul><li>体力：550 → 650</li></ul>
+<h2>新たな開幕時遭遇</h2>
+<p>それぞれの試合を盛り上げてくれる、新たな「遭遇」が登場します。「神秘の森」に存在したものの多くがそのまま引き継がれていますが、それらはTFTの基準で比較的に標準的なものなので、新たな遭遇はエキサイティングな方向に振り切りました。「スーパースター」の遭遇は、皆さんにちなんで名付けられたそうですよ…</p>
+<ul><li>ビートドロップ</li></ul>
+<p>  - プレイヤー体力が40になると、強力な戦利品のオーブを獲得する。</p>
+<ul><li>プリズムツアー</li></ul>
+<p>  - このゲームで提示されるオーグメントがすべてプリズムティアになる。コスト1の「プリズムツアー」メンバー3体を獲得する。</p>
+<ul><li>幸運の宝物</li></ul>
+<p>  - 3-5で、全プレイヤーがレディアントの「幸運のアイテムチェスト」1個を獲得する。</p>
+<ul><li>スターの魅力</li></ul>
+<p>  - おすすめアイテムを装備したコスト5のチャンピオンを1体獲得する。このチャンピオンはステージ4-6まで配置できない。</p>
+<ul><li>スーパースター</li></ul>
+<p>  - 2回戦闘するごとに、最初のチャンピオンのコピーをもう1体獲得する。</p>
+<p><strong>復活した遭遇</strong></p>
+<ul><li>オーグメント クレッシェンド</li></ul>
+<p>  - この試合のオーグメントが、「シルバー」、「ゴールド」、「プリズム」になる。</p>
+<ul><li>グウェンの贈り物</li></ul>
+<p>  - 最初の2回のドラフト終了後、グウェンがプレイヤーに素材アイテムを1個と特別なハサミを1個くれる。</p>
+<ul><li>スカトルパーティー</li></ul>
+<p>  - 非対人戦のラウンドが、追加の戦利品をドロップする「スカトルクラブ」に置き換わる。</p>
+<p><strong>削除された遭遇</strong></p>
+<ul><li>遭遇なし</li></ul>
+<p><strong>調整された遭遇</strong></p>
+<ul><li>アイテムの鍛冶場</li></ul>
+<p>  - ステージ3-3で、ランダムな「完成アイテム」2個と「再合成装置」2個を獲得するようになる。</p>
+<p>「コラボ」のような特性が戦利品オーブをドロップするようになったため、PvE以外でドロップするオーブが「ボーナスギフト」と過剰に相性が良くならないように調整しました。</p>
+<p>「ボクシングレッスン」、「前線維持」、「みんなでハグ」などのオーグメントで、召喚ユニット（「インファーナル」など）がボーナスステータスを得られるようになります。これは、複数の召喚ユニットを擁する特性（エルダーウッド）がなくなったことで可能になった調整です。</p>
+<h2>オーグメント調整</h2>
+<ul><li>前借り：ゴールド 22 → 24</li><li>ボーナスギフト：発動確率 25% → 35%。PvE以外のオーブから、追加のオーブがドロップしにくくなりました。これは、パッチ19.2でツールチップが表示されるようになります</li><li>ダブルトラブル：全ステータス 25 → 30</li><li>柔軟性：紋章ごとの体力 30 → 18</li><li>有効活用：ドロップ確率 40% → 45%</li><li>混乱回復装置：ユニットがより早く組み直されるようになりました</li><li>杖鍛冶：1ターンの遅延の後、2つ目のアイテムを付与するようになりました</li><li>剣鍛冶：1ターンの遅延の後、2つ目のアイテムを付与するようになりました</li><li>ソウルの目覚め：最大スタックの確定ダメージ 12% → 10%</li><li>リデンプションの魂：体力回復量 9% → 8%。体力回復時にVFXが正しく再生されるようになりました</li><li>特性ラダー：ブレークポイント10、11、12を削除。9特性の報酬：5コスト2体、2ゴールド → 5コスト3体、20ゴールド、「幸運のアイテムチェスト」。13特性の報酬：8ゴールド、「除去装置」、素材アイテム4個 → レディアント「盗賊のグローブ」、「チャンピオン複製器」、30ゴールド、「除去装置」</li><li>URF：ツールチップを更新し、チャンピオン1体につき1回という制限がないことを明確化しました</li><li>垂直性：攻撃力／魔力 1.5/2.5/4 → 1/2/3.5。防御力 1.5/2/3.5 → 1.5/2/3</li></ul>
+<p>「ボクシングのレッスン」、「前線維持」、「みんなでハグ」が、チャンピオンユニットだけでなく、すべての味方に対して効果を発揮するようになりました。</p>
+<p>以下のオーグメントで、その効果によって付与されるチャンピオンの名前が表示されるようになりました。</p>
+<ul><li>庇護者のお供、強制四配</li></ul>
+<h2>コアアイテム</h2>
+<p>コアアイテムにいくつかの変更を行い、それぞれのアイテムが持つゲームプレイのテーマ性をより深く追求できるようにしました。「ブラッドサースター」がさらに多くのオムニヴァンプを付与するようになり、「ブルーバフ」はほぼマナに特化した性能になりました。「クラウンガード」はより多くのガード（とクラウン）を得て、「ラバドン デスキャップ」と「デスブレード」はあらゆるソースから得た魔力と攻撃力をそれぞれ増加させるようになり（さらなるデスをもたらします）、「巨人の誓い」は増加体力を通してあなたを巨人にしてくれます。「巨人の誓い」に関する追記です。このアイテムはタンク向けの性能となり、「リカーブ ボウ」から派生する防御アイテムとしては最善の選択肢となります。</p>
+<ul><li>アークエンジェル スタッフ：戦闘開始後に装備しても魔力がスタックされることが明確に伝わるよう、ツールチップから「戦闘開始時：」の文言を削除しました</li><li>ブラッドサースター：シールドが発動すると、装備者がさらに15%のオムニヴァンプを獲得するようになりました。攻撃力／魔力：18% → 15%。シールドの体力反映率：30% → 25%</li><li>ブルーバフ：この効果で、あらゆるソースから追加の攻撃力と魔力を獲得することがなくなりました。今後は戦闘開始時にマナが10増加します。マナ自動回復：5 → 6</li><li>クラウンガード：シールドが消滅しても追加魔力は付与されなくなりました。体力：100 → 150。あらゆる回復効果とシールド効果が20%増加するようになりました。魔力：20 → 10。シールドの体力反映率：25% → 20%</li><li>デスブレード：攻撃力：55% → 60%。ダメージ増加が付与されなくなりました。あらゆるソースから攻撃力が15%増加するようになりました</li><li>イーブンシュラウド：アイテムを装備しているかどうかにかかわらず、戦闘開始時から防御力増加の持続時間がカウントされるようになりました</li><li>アイオニック スパーク：体力：250 → 350</li><li>プロテクターの誓い：戦闘開始時にのみ戦闘開始時のマナを付与するようになり、戦闘中に装備しても付与されなくなりました</li><li>クイックシルバー：アイテムを装備しているかどうかにかかわらず、戦闘開始時からアンストッパブルの持続時間がカウントされるようになりました</li><li>ラバドン デスキャップ：魔力：55% → 60%。ダメージ増加が付与されなくなりました。あらゆるソースから魔力が15%増加するようになりました</li><li>ショウジンの矛：攻撃力／魔力：15% → 18%</li><li>巨人の誓い：最大スタック時に10%のダメージ増加効果を付与しなくなりました。増加体力が15%増加しました</li><li>レディアント アークエンジェル スタッフ：戦闘開始後に装備しても魔力がスタックされることが明確に伝わるよう、ツールチップから「戦闘開始時：」の文言を削除しました</li><li>レディアント ブラッドサースター：シールドが発動すると、装備者はさらに30%のオムニヴァンプを獲得するようになりました。攻撃力／魔力：40% → 30%。シールドの体力反映率：60% → 50%</li><li>レディアント ブルーバフ：この効果で、あらゆるソースから追加の攻撃力と魔力を獲得することがなくなりました。戦闘開始時にマナが20増加するようになりました。攻撃力／魔力：25% → 40%。マナ自動回復：10 → 12</li><li>レディアント クラウンガード：シールドが消滅しても追加魔力は付与されなくなりました。あらゆるソースから回復効果とシールド効果が50%増加するようになりました。魔力：40 → 10。物理防御：40 → 20。シールドの体力反映率：50% → 30%</li><li>レディアント デスブレード：ダメージ増加が付与されなくなりました。あらゆるソースから攻撃力が30%増加するようになりました</li><li>レディアント イーブンシュラウド：アイテムを装備しているかどうかにかかわらず、戦闘開始時から防御力増加の持続時間がカウントされるようになりました</li><li>レディアント アイオニック スパーク：体力：500 → 700</li><li>レディアント プロテクターの誓い：戦闘開始時にのみ戦闘開始時のマナを付与するようになり、戦闘中に装備しても付与されなくなりました</li><li>レディアント クイックシルバー：アイテムを装備しているかどうかにかかわらず、戦闘開始時からアンストッパブルの持続時間がカウントされるようになりました</li><li>レディアント ラバドン デスキャップ：ダメージ増加が付与されなくなりました。あらゆるソースから魔力が30%増加するようになりました。魔力：100 → 115</li><li>レディアント ショウジンの矛：攻撃力／魔力：18% → 35%</li><li>レディアント 巨人の誓い：最大スタック時に20%のダメージ増加効果を付与しなくなりました。増加体力が30%増加しました</li></ul>
+<h2>アーティファクトアイテム</h2>
+<ul><li>復帰：帽子ジュース、デス ディファイアンス</li><li>枯死の宝石：継続ダメージ効果に対してのみ、内部クールダウンが発生するようになりました。「魔法ダメージを与えると、対象の魔法防御を3低下させる。魔法防御が0の場合は、代わりに装備者のマナが増加する。継続ダメージ効果は同じ敵には0.5秒に1回しか発動しない。」</li><li>不滅の協定：戦闘の途中で装備した場合でも、協定が結ばれることがより明確に分かるように、ツールチップの記述を調整しました</li><li>超越のタリスマン：タイマーはアイテムを装備している間のみカウントが進み、ベンチにいる間は超越のカウントは進まなくなりました</li><li>ヴォイド ガントレット：戦闘の途中で装備した場合でも、初期体力値が保持されることがより明確に分かるように、ツールチップの記述を調整しました</li><li>ゾーニャの遡時計：「無敵」状態に加えて、装備者を「アンストッパブル」状態にするようになりました</li></ul>
+<h2>その他</h2>
+<ul><li>Androidデバイスにおいて、戦闘ラウンド中に発生するコマ落ちを解消するため、様々なパフォーマンス改善を行いました</li><li>サードパーティー オーバーレイ：現在、ゲームプレイ中に起動している特定のサードパーティー オーバーレイとの競合が原因で、ごく一部のプレイヤーにクラッシュが発生する可能性がある問題を調査中です</li><li>カスタマイズアイテム プレビュー：パッチ19.1ではアリーナのイントロのプレビューは利用できません。パッチ19.2で復旧予定です</li></ul>
+<h2>不具合修正</h2>
+<p>このパッチで修正される不具合の内容は引き続きこちらに掲載されますが、今回のパッチ、次回のパッチ、そしてそれ以降のパッチにおける広範な不具合修正の状況や利便性向上の改善、カスタマイズアイテムの移行状況の詳細については、ぜひFollow the Fix（FTF）ウェブサイトをご覧ください。</p>
+<ul><li>スタン、進路妨害、または「盗賊のグローブ」のアイテム回収から戻った後に、チャンピオンが動かなくなる不具合を修正しました</li><li>唯一生存中の敵が対象指定不可状態になった際、チャンピオンがベンチの方を向かなくなりました</li><li>「レディアント ガンブレード」が意図された通りのマナ自動回復を付与するようになりました</li><li>アイテム装備時のVFXは、いずれかの軍に所属しているユニットに対してのみ再生されます</li><li>複数の「ストライカー フレイル」が正しいダメージ増加を付与するようになりました</li><li>「フォビドゥン アイドル」を複数所持した際に、意図された通りに効果が発動するようになりました</li><li>「不屈」の引き寄せ効果に「不発保護」システムが用意され、特定の状況で失敗することがなくなりました</li><li>「クイックシルバー」と「レディアント クイックシルバー」はベンチでは適用されなくなりました</li><li>「シーカーアームガード」で、ゲームプレイに関わらないチャンピオンはスタックを獲得しなくなりました</li><li>「レディアント ブランブル ベスト」の最大体力に応じた追加効果は加算でスタックします</li><li>「ヘクステック ガンブレード」のミサイルと回復のビジュアルを改善しました</li><li>金のタマゴ：PvE戦での勝利で、それ以前のプレイヤーとの戦闘に関わらず、進行度が2進むようになりました</li><li>投資戦略 I/II：増加体力は、割合最大体力の補正効果と正しく相互作用するようになりました</li><li>金に飢えし者：偵察関連のコイン回収と、タクティシャンのサイズの一貫性に関する不具合を修正しました</li><li>金ピカの鋼：耐久力が意図された通りに乗算で適用されるようになりました</li><li>逆転劇：攻撃速度が加算でスタックし、ツールチップには現在の値が表示されるようになりました</li><li>待つ価値あり：獲得したチャンピオンが表示されます</li><li>デッドリアー ブレード／もっと怖いキャップ：機能およびアイテムのカウンターを修正しました</li><li>誤クリックを防ぐため、オーグメントアーマリーの表示時間をラウンドいっぱいに延長しました</li><li>ベンチにいる間は「ライトシールドのクレスト」が機能しなくなりました</li><li>「ライトシールドのクレスト」のアイコンが正しく表示されるようになりました</li><li>「遭遇」と「トッカー」のテキストが正しくフェードアウトするようになりました</li><li>「トッカーの試練」でレジェンダリーとは言えないパフォーマンスにもかかわらず、レジェンダリーと表示されなくなりました</li><li>経験値バーが「オーバーフロー」して、ピクセルが不正確に表示されることがなくなりました</li><li>連勝／連敗ツールチップの英文の誤字を修正しました</li><li>ボードに戻る際のミサイルが、倒されたユニットに対して表示されなくなりました</li><li>「トッカーの試練」で準備フェーズから出発するまでの時間が大幅に短縮されました</li><li>「遭遇」のテキストがフェードアウトするようになりました</li><li>チャンピオン詳細、ドラフトラウンド詳細、特性詳細のVFXで発生していたZファイティング（ドラフトラウンドでのちらつきの軽減）を修正しました</li><li>「未来の鍛冶場」の誤字を修正しました</li><li>「入れ子の金床」で、ベンチがいっぱいの状態でオーブの上を通過すると、その後ベンチに空きを作っても素材アイテムの金床を受け取れないことがあった不具合を修正しました</li><li>ダブルアップのロビーにいるプレイヤーが奇数の場合、「不明なエラーが発生しました」というメッセージが表示されないようになりました。代わりに、プレイヤー数のキュー制限メッセージが表示されます</li><li>トッカーの試練のテキストがフェードアウトするようになりました</li><li>「逆転劇」、「早期教育」、「金ピカの鋼」、「ラインナップ」、「ソウルの目覚め」、「バロンの巣」、「デッドリアー ブレード」、「もっと怖いキャップ」、「鋼の心」、「魔法のダイス（体力）」、「俺だけレベルアップ」におけるコピーチームの不具合を修正</li><li>「生涯ブロンズ I」、「生涯ブロンズ II」、「素材ビュッフェ」、「エクスペディション」、「ツイてる気分」、「ゴールドの運命」、「有効活用 I」、「ワン、ツー、ファイブ！」、「パンドラのアイテム I」、「パンドラのアイテム II」、「パンドラのアイテム II+」、「パンドラのアイテム II」、「パンドラのアイテム III」、「窃盗」、「確約された守護」、「シルバーの運命+」、「シルバーの運命」、「瞬身護法」、「甘いおやつ」、「ステータスマシマシ」、「ステータス超マシマシ」の抜けていたスペースを削除しました</li><li>ステージ2でドロップしたものの、ステージ3で回収されたボーナスギフトのオーブ（またはステージ2のオーブから連鎖的にドロップしたもの）から、ステージ3の戦利品ではなくステージ2の戦利品がドロップするようになりました</li><li>「アイテム除去装置」を使用しようとしたチャンピオンに削除可能なアイテムがない場合、専用のエラーメッセージが表示されるようになりました</li><li>「パンドラのベンチ」などのマスターワークアップグレードを開いている間にチャンピオンが完全に倒された場合、そのマスターワークアップグレードが手元に戻ってくるようになりました</li><li>「パンドラのベンチ」のボードビジュアルエフェクトが、自分のボードでも表示されるようになりました</li><li>「不屈」は、装備者が0.25秒以上通常攻撃の対象にしているチャンピオンのみを引き寄せるようになりました</li><li>「不屈」は、引き寄せが中断されたり、対象が装備者の通常攻撃の射程外に移動した場合、少ししてから再度チャンピオンを引き寄せようとするようになりました</li><li>ドラフトラウンド中にベンチにいるユニットに「再合成装置」や「除去装置」が使用できなかった不具合を修正しました</li><li>「デス ディファイアンス」が、装備者に正しい量のダメージを与えるようになりました</li><li>ゲーム終了時にアイテムを装備できないことを知らせるメッセージが表示されなくなりました</li><li>アイテムがどこかからベンチに移動する際、その飛翔時間中の最初の3分の2はクリック（ヒットテスト）できないようになりました。これはユニットを移動させているときに、誤って再度クリックしてしまうのを防ぐためです</li><li>チャンピオンのツールチップのフッターに表示される4桁以上のパーセンテージで、コンマが表示されなくなりました</li><li>オーグメントをリロールしても、テキストの改行が不正確にならなくなりました</li><li>チームプランナーを開いた直後に、チャンピオンのスロットが1フレームだけ白く点滅しなくなりました</li><li>特性が発動していない場合、発動中の特性数UIが表示されなくなりました</li><li>クラフト不能およびクラフト可能な紋章は、お互いに再合成できるようになりました</li><li>PC版チームプランナーのスクロールがより速く、スムーズになりました</li><li>「アダプティブ ヘルム」とオーグメント「確約された守護」によるマナ自動回復の効果が、加算ではなく正しく乗算で計算されるようになりました</li><li>アーマリーが即座に閉じられるのではなく、正しく折りたたまれるようになりました</li><li>「細断」と「分解」のビジュアルエフェクトが6秒経過しても消えなくなりました</li><li>「レディアント ストライカー フレイル」で手が極端に青くならなくなりました</li><li>「ここがセンター」のオーグメントバフが、稀な状況下で解除されなくなりました</li><li>「ちょっとだけ魔法のダイス」と「魔法のダイス」の「巨大化」の報酬が、ユニットを再配置しなくても毎ラウンド、プレイヤーのチームに正しく適用されるようになりました</li><li>「ちょっとだけ魔法のダイス」と「魔法のダイス」の「巨大化」の報酬が、コピーチームのボードに正しく影響を与えるようになりました</li><li>戦闘中にアイテムを装備すると「垂直性」が一時的に機能しなくなる不具合を修正しました</li><li>「クリック＆ドラッグ」の設定が「ヘクステック」に近くなり、少し使いやすくなりました</li><li>戦闘開始時に「ソウルの目覚め」のスタックが最大になることがある不具合を修正しました</li><li>「コンパニオン作成」で、稀な状況において★2チャンピオン1体が手に入ることがなくなりました</li><li>「庇護者のお供」に、対象となったチャンピオンの名前が表示されるようになりました</li><li>「宅配チャンピオン」のツールチップのフォーマットを修正しました</li><li>「デュオキュー」で同じ素材アイテムが2つ正しく付与されるようになりました</li><li>対戦結果画面に演出を追加し、視認性を向上させました</li><li>チャンピオンのドラフトリングが消えたり、ちらついたりしなくなりました</li><li>戦闘ラウンド中にコピーチームのチャンピオン数が正しく表示されない問題を修正しました</li></ul>
+<h2>カスタマイズアイテムの再追加</h2>
+<p>202個のカスタマイズアイテムがこのパッチで再追加されます。</p>
+<ul><li>リトルレジェンド（167）：アフターバーナー フェンロア、全知のフンドゥン、アーケード ライトチャージャー、アーケード スクリブル、Arcane リオ、アズール インクテイル パドルマー、バトルドッグ ナイフパップ、バトルキャスト ナイフパップ、みつばちブラブル、みつばちシルキー、黒き霧のライトチャージャー、燃える星フューリーホーン、花咲くフンドゥン、ブラブル、青い髪リオ、ブルーベアリー・タピオカベア、タピオカベア、ブランブルバック チップ、バブルガムレーサー ライトチャージャー、聡明なるバーノ、ケミテック ピクシマンダー、チップ、料理の達人バーノ、盟約の魔女フェンロア、深紅の徒スクリブル、クロワッサン ポップテール、クリスタル ライトチャージャー、ダークスター チップ、ダークスター ルミエ、ダークスター ポップテール、ダークフライト プランシー、ダークスパーク インクテイル パドルマー、秩序の光フェンロア、夜明けの星フンドゥン、聖なる泉フンドゥン、DJ グルゥプ、小籠包スプライト、古の賢樹シルキー、エンバー インクテイル パドルマー、エバーフロスト プランシー、祭りの炎メリスマ、未来将軍バーノ、ファイアボーン グルゥプ、ファイヤーライト リオ、ファイヤーライト スクリブル、ファイアブレス バーノ、忘れられし者ニンブルフット、フルーティートゥーティー ピクシマンダー、フルーティートゥーティー ポップテール、ゲイルボーン インクテイル パドルマー、紳士ノクテロ、氷河のチップ、神なる王フェンロア、黄金のカスタード グルゥプ、グルーヴィー ライトチャージャー、ハートブレイク ミルクシェイク ムーミュラス、愛の狩人ハムレット、愛の高鳴りカッピー、あったかスープ グルゥプ、天界の翡翠メリスマ、ヘクステック グルゥプ、ヘクステック ライトチャージャー、ヘクステック ピクシマンダー、荒野のライトチャージャー、荒野のスクリブル、ミツバチ グルゥプ、ミツバチ ピクシマンダー、ホットロッド ライトチャージャー、不滅の旅路ライトチャージャー、墨影ライトチャージャー、ヒスイのプランシー、ヒスイのスネック、K/DA ALL OUT ライトチャージャー、K/DA POP/STARS ライトチャージャー、カート＝サイ、カット＝サイ、均衡の守人ニンブルフット、騎士フェンロア、鯉プランシー、クラーケン カート＝サイ、ランタン ライトチャージャー、ランタン プランシー、ランタン スネック、レオパード ポップテール、ライトチャージャー、獅子舞ポグルス、瑠璃プランシー、蓮の舞い手メリスマ、蓮の花プランシー、幸運の兎メリスマ、ルミエ、抹茶タピオカベア、抹茶カッピー、メカパイロット バーノ、メカチップ、ラプターの群れ、キノコ スネック、神話創生ライトチャージャー、ネメシス ニンブルフット、混沌の闇ニンブルフット、パジャマガーディアン ルミエ、桃色グルゥプ、ペトリサイト カット＝サイ、ピザタイム グルゥプ、プールパーティ スクリブル、ポップテール、磁器グルゥプ、磁器ライトチャージャー、磁器メリスマ、磁器プランシー、磁器スネック、PROJECT:Burno、PROJECT:Knife Pup、パルスファイア ナイフパップ、パルスファイア ライトチャージャー、レイジウィング プランシー、ラプター、浄罪者リオ、芳香なる赤のハムレット、錦鯉スターマウ、リオ、王族プランシー、スクラッチ、山海絵巻伝ライトチャージャー、柴犬ナイフハウンド、シマー ブラブル、ゆらめくピクシマンダー、ゆらめくリオ、小エビ グルゥプ、シルキー、ソーシャライト ニクシー、ソーダ ブラブル、スペースグルーヴ ブラブル、スペースグルーヴ バーノ、スペースグルーヴ ルミエ、精霊の花祭りアカナ ライトチャージャー、精霊の花祭りカンメイ ライトチャージャー、まだら模様のピクシマンダー、スターガーディアン ノクテロ、スターガーディアン スネック、スターガーディアン トッカー、スターネメシス フューリーホーン、スターネメシス フンドゥン、スターネメシス ノクテロ、星を追う者フューリーホーン、悲運の星フューリーホーン、悲運の星フンドゥン、ステラコーン ライトチャージャー、シュガーラッシュ チップ、シュガーラッシュ砲撃ミニオン、シュガーコーン バーノ、シュガーコーン カット＝サイ、シュガーコーン ライトチャージャー、シュガーコーン ポップテール、夏祭りブラブル、スーパー ノクテロ、スイートハート ルミエ、テラ インクテイル パドルマー、タイガー ハムレット、タイガーミルク タピオカベア、オオハシ ラプター、トワイライトスター フンドゥン、吸血鬼ルミエ、森緑のニンブルフット、冬の祝福シルケン、ウーリベル、無重力砲撃ミニオン</li><li>スタンダード ブーム（22）：ドラムコンボ、ブラックホール、デマーシアの正義、ディスコ ドロップ、神の眼、ハイドロブラスト、ライトガンレーザー、ノクサスの破城鎚、ノクサスの挨拶、ペイントネーターV65、肉球ライトニング、称えられし太陽の円盤、リアリティー リフト、ルーンサージ、出航！、シャッタードハート、水切り石、ソウルパワー、ソウルサイフォン、こてんぱん、ツタスラム、未確認飛行フレンド</li><li>レジェンダリー アリーナ（1）：ウィスカーのミュータントラボ</li><li>ミシック アリーナ（12）：チョンクのチルゾーン、ラストドロップの思い出、ヴォラクヌンの戦場、黄金龍の摩天楼、ル・カフェ・ド・パリ、モンスターアタック！、夢の摩天楼、隠された村、ソウルトーナメント アリーナ、ユーミのルーミー・ズーミーランド、ペングの7周年記念パーティー、Everything Goes On</li></ul>
+<p>（出典：teamfighttactics.leagueoflegends.com 公式パッチノート）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-1.html"><img src="images/1.jpg" alt="" loading="lazy"><span><span class="rel-t">コンバージェンス フェスト：知っておくべき情報まとめ</span><br><span class="rel-m">公式パッチノート　2026-12-04</span></span></a></div>
+<p class="orig">原文：<a href="https://teamfighttactics.leagueoflegends.com/ja-jp/news/game-updates/teamfight-tactics-patch-19-1">https://teamfighttactics.leagueoflegends.com/ja-jp/news/game-updates/teamfight-tactics-patch-19-1</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
