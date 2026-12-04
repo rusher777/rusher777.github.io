@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Zocdocのトップ、ウェブサイトなき世界に備える</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Zocdocのトップ、ウェブサイトなき世界に備える</h1>
+<p class="title-en">The head of Zocdoc is preparing for a world without websites</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>2026-12-04</span><span>Nilay Patel</span><span>ポッドキャスト</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="24" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>The Vergeのポッドキャスト「Decoder」で、司会のNilay Patel氏が医療予約サービスZocdocの最高経営責任者（CEO）Oliver Kharraz氏にインタビューしました。テーマは、AIエージェントが医師の予約を代行する時代に、Zocdocがどう備えるかです。Kharraz氏によれば、エージェント経由の予約は9月初め以降、およそ12日ごとに倍増しています。収録当日には、MetaのMuseとの統合も発表されました。Zocdocはサイトに「Welcome, agents（エージェントの皆さん、ようこそ）」と掲げ、エージェントを積極的に迎え入れています。医療の予約は、保険の適用や自己負担額、医師の空き状況など、誤れば数千ドルの損失につながる複雑な取引であり、決定論的に正しく処理できることと、医師が実在することの検証こそがZocdocの価値だとKharraz氏は語ります。同社はゼネラルマネージャー（GM）構造に移行し、マーケットプレイス事業とCare Accessインフラを分けて運営し、医療のあらゆる「正面玄関」を開くことを目指しています。患者が電話をかけてから医師に診てもらえるまで平均31日かかる一方、医師の在庫の28％が直前キャンセルなどで無駄になっているという課題も示されました。ブランドが消費者の目に触れなくなる未来にも備え、水道のように意識されずに使われるインフラ層になることが成功だと述べています。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>エージェント経由の予約は9月初め以降、およそ12日ごとに倍増している。規模はまだ小さいが、指数関数的な伸びが続いている。</li><li>収録当日、ZocdocはMetaのMuseとの統合を発表し、AIエージェント経由で直接予約できるようになった。</li><li>医療の予約は保険適用や自己負担額、空き状況など複雑な取引であり、決定論的に正しく処理できることと医師の実在の検証がZocdocの価値の核である。</li><li>エージェントは利用者の受託者（fiduciary）でなければならず、検証された情報に基づき最良の決定をする必要がある。</li><li>Zocdocはゼネラルマネージャー（GM）構造に移行し、マーケットプレイス事業とCare Accessインフラを分けて運営している。</li><li>患者が電話をかけてから医師に診てもらえるまで平均31日かかり、医師の在庫の28％が無駄になっている。</li><li>ブランドが消費者の目に触れなくなる未来に備え、水道のように意識されずに使われるインフラ層になることを目指している。</li><li>医師側の反応は前向きで、直前キャンセル枠の活用など、医師の時間という希少な資源をより良く使える点が評価されている。</li></ul>
+<h2>導入</h2>
+<p>Patelは、1年余り前にKharrazと話したときのことを振り返る。そのときKharrazは、AIエージェントがZocdocを迂回して医師と直接予約することについて、心配していないと述べていた。Patelはその会話を「DoorDash Problem」と呼んできた。誰もが結局はデータベースになってしまう、という問題だ。Kharrazは今やエージェントに完全に賛成している。Zocdocのサイトには「Welcome, agents」という標識がある。「Welcome Agents」という公開書簡も出している。ちょうどこの日、ZocdocはMetaのMuseとの統合を発表した。AIエージェント経由で直接予約できるようになったのだ。Kharrazによれば、Zocdocのエージェント経由の予約は9月以降、おおむね12日ごとに倍増している。ただし全体に占める割合はまだ小さい。Patelは、巨大な医療システムやプライベートエクイティ（PE）企業が、エージェント向けの独自の入口を作ってZocdocのビジネスモデルを切り崩さないのか、という点も追及したいと述べる。中心にあるのは信頼と検証だ。インタビューは長さと分かりやすさのために軽く編集されている。</p>
+<h2>1．1年前からの変化</h2>
+<p>Patelが問う。前回はAIがZocdocのようなプラットフォームを迂回する話だった。Kharrazは今や全面的に賛成で、サイトには「Welcome, agents」とある。何が起きているのか。</p>
+<p>Kharrazは答える。1年で大きく変わった。1年前、Zocdocは主に来訪型のウェブサイトだった。人が来て医師を見つけ、予約する場所だった。医療のインフラはすでに作っていた。登録医師は200,000人、対応する保険プランは10,000件を地図化していた。ただ、その医療アクセスのインフラを第三者に開く話は始まったばかりだった。今は完全にその段階にある。健康保険会社、消費者向けウェブサイト、AIエージェントがZocdocと連携している。エージェントを歓迎する公開書簡も出し、利用は大きく伸びている。9月初め以降、エージェントの利用は12日ごとに倍増している。1年前は、エージェントが医師の予約をするかどうかが仮説だった。今は毎日起きている。</p>
+<p>Patelが問う。12日ごと倍増か。2件からか、2,000件からか。率は印象的だが、数はどうなのか。</p>
+<p>Kharrazは答える。数はまだ小さい。Uberが発表した例とは違う。Uberは直近の四半期に、ハロウィーン週のUber Eats注文でわずか4人が利用したと発表した。Zocdocはこの会話が始まって以降、エージェント経由で予約した人はおそらく4人をはるかに上回る。桁違いに多いが、全体の規模に比べればまだ小さい。ただ、指数関数的な動きが続けば、すぐに非常に大きくなる。いずれ頭打ちになるとは思うが、今のところそうなっていない。</p>
+<h2>2．どのエージェントが使われているか</h2>
+<p>Patelが問う。どのエージェントが予約しているのか。Instinctか、Museか、Geminiか。提携しているものもあれば、自由に使われているものもある。</p>
+<p>Kharrazは答える。すべてがある程度の量がある。医療は、消費者がエージェントに助けを求める利用場面の15〜30％を占める、とエージェント側との会話で聞いている。医療の取引は複雑だ。自分の問題に合った正しい医師か、保険の対象内か、都合の良い時間に空いているか。多くの調整が必要で、まさに消費者がエージェントに委ねたい管理的な側面だ。</p>
+<h2>3．「やってみればいい」という姿勢と、取引の複雑さ・信頼</h2>
+<p>PatelはKharrazの姿勢を「go ahead and try（やってみればいい）」と要約してきた。Zocdocを作るのは非常に難しい。競合を作ろうとしても、結局はZocdocのデータベース、サービス、接続にお金を払って利用することになる、という主張だった。今は消費者向けアプリがなくなるかもしれないが、データ、関係性、システムへの理解が価値になる、という理解でよいか。</p>
+<p>Kharrazは答える。価値は大きい。まず取引そのものが医療では極めて複雑だ。サンドイッチを注文して届かなければ、もう1つ注文すればよい。しかし、保険が適用されない医師を予約してしまえば、数千ドルを失う可能性がある。だから、その取引が確実に正しく行われることが重要だ。Zocdocは、その複雑な取引をエージェントにとって決定論的（deterministic）に機能させる。エージェントが利用者のために正しいことをしたと確信できるようにするのだ。他の方法では、エージェントはそれが分からない。さらに信頼の要素が極めて重要で、両面の信頼がある。一方では、エージェント側は、Zocdocの医師が実際に実在することを知っている。消費者の医療情報を狙うために作られた偽のウェブサイトではない。医療情報はダークネットで極めて価値が高い。もう一方では、医師側は、エージェントが何百件も予約を入れて時間を無視し、組織を混乱させることはないと知っている。だから、Zocdocのような取引プラットフォームには、エージェント経済においても長く続く価値がある。</p>
+<h2>4．エージェントに向くもの・向かないもの</h2>
+<p>Patelが問う。医師の予約は、特に米国の消費者にとって歴史的に楽しい経験ではない。保険の適用範囲を理解するのも難しい。AIに「保険が何をカバーするか、どの医師がそれを受け入れるか、データベースを突き合わせて教えてほしい」と頼むのは適している。一方、AirbnbのBrian Cheskyは、人は家の写真を見ることを楽しみたいので、すべてを自動化してほしくはない、と述べている。買い物や娯楽など、エージェントに向くものと向かないものの幅がある。Zocdocはそのどこに位置するのか。</p>
+<p>Kharrazは答える。医療は複雑で、本来受けたい予防検診なども手間がかかるため先延ばしにしてしまう。エージェントがその摩擦を取り除けば、検診が増え、がん治療が減る可能性がある。一方で、人生には楽しんで行うことが多くある。誰も生活そのものをエージェントに任せて「眠らせて、死ぬ直前に起こしてほしい」とは思わない。買い物を楽しみ、物に触れ、匂いを嗅ぎ、食べることもある。患者がエージェントに委ねたいと望む場合は、Zocdocはそれに応える。管理的な負担を取り除き、エージェントが完了できるようにする。それは消費者の選択であり、Zocdocはそれを後押しすべきだ。</p>
+<h2>5．Museの登場と、どのプラットフォームが伸びているか</h2>
+<p>Patelが問う。MetaがMuseを立ち上げたときに利用が増えたか。Museは初めて本当に良い消費者向けエージェントだと思うが。</p>
+<p>Kharrazは答える。全体的に利用は増えている。時が来た考えだ。まだ小さいが、伸びが速い。エージェントが存在することで自分のビジネスがより価値を持つのか、それとも縮小するのかを考えるべきだ。</p>
+<p>Patelは製品の現状にこだわる。OpenClawは消費者向け製品ではない。すべての予約がOpenClaw経由だと言われても、サンフランシスコの人々には意味があっても、それ以上ではない。Geminiとの提携経由だと言われても、Geminiをそのように使っているという話は最も多い部類だ。どこから来ていて、どこで成長しているのか。Muse以外に消費者向けエージェント製品はほとんど存在しないのではないか。</p>
+<p>Kharrazは答える。Instinctとの提携があり、確かに利用はある。Instinctはまだ小さいが、非常に速く成長している。エージェントが消費者にとって重要なことを実際に実行できるようにすると、利用が増える。提携先からは、医療は最も関心の高い分野の一つだと聞いている。エージェントが利用者のために物事を成し遂げる「執事（chief of staff）」として競うようになれば、実行に優れたプラットフォームがより重要になる。</p>
+<p>Patelが問う。12日ごとの倍増で、Uberの4人ではないことは分かった。誰が、どこで、どのプラットフォームで使っているのか。</p>
+<p>Kharrazは答える。思っているより多くのプラットフォームがある。扉を開ければ、彼らはやって来て見つけてくれる。今後、さらに多くの提携を発表する予定で、すべてが成長している。利用者に良く仕えることが鍵だ。</p>
+<h2>6．エージェントの経済と受託者の問題</h2>
+<p>Patelが問う。MetaのMuseの収益化の話は、消費者との利害の不一致につながるように感じる。Metaは、需要を小売業者に届け、小売業者が取引の一部を支払う、という計画だ。それは消費者とは関係がない。執事（butler）がいて、小売業者が執事に賄賂を渡して自分の店から買わせることができれば、執事は腐敗する。経済はどうあるべきか。</p>
+<p>Kharrazは答える。最終的には、エージェントは利用者の受託者（fiduciary）でなければならない。利用者に最大の利益をもたらさないものを差し込むエージェントは、人々に拒否される。10の製品や10人の医師から選ぶ場合、エージェントは最良の決定をしなければならない。そのためには第三者によって検証された情報が必要だ。そうでなければ、主張をそのまま信じることになる。「これらの統計は実際に正しく、この医師が最も早く診てくれる」といった確認に価値がある。その取引には価値があり、消費者余剰を大きく生み出すと同時に、エージェントが決定に必要なデータの背後にブランドを置くプラットフォームの価値も残る。</p>
+<p>Patelが問う。つまり、Zocdocが価値の大部分を提供している。医師の情報、保険会社の情報があり、多くの場合、医師の予約システムに直接統合されている。フロントエンドのインターフェースを手放し、エージェントがモデル・コンテキスト・プロトコル（MCP）などで話しかけてくるようにして、その価値に対して支払いを受けるのか。InstinctやGeminiに「Zocdocに接続したければお金を払ってほしい」と言うのか。</p>
+<p>Kharrazは答える。引き続き医師から支払いを受ける。消費者向けの目的地サイトだったときからあるモデルで、エージェント経済でも続く。Museなどが最終的にどう持続可能なビジネスにするかは、彼らが見つけなければならない。消費者がそれを気に入っているようなので、経済モデルは時間をかけて見つかるだろう。</p>
+<h2>7．検証と偽サイトのリスク</h2>
+<p>Patelが問う。エージェントは別のデータベースをいくらでも立ち上げ、複数の情報源に素早く行くことができる。だから医師が支払う料金は下がるのではないか。家具の例を挙げる。改装を終えて家具を買いたいと思い、エージェントに、すでに店頭に展示されていてすぐに届く家具を探させた。エージェントはイタリアの店を見つけ、すぐに発送できた。クレジットカードだったので安心できた。しかし将来は、エージェントがやり取りする偽の家具店のウェブサイトを作ることが非常に儲かるようになるかもしれない。エージェントが世界中でクレジットカードを使い、お金が出ていき、テーブルが届かない。だから、誰かが検証しなければならない。「これは実際の家具店で、誰かがそこへ行き、実際にテーブルがある」と。</p>
+<p>Kharrazは答える。その通りだ。現実の世界で起きていることを指すデータベースでは、誰かがそのデータベースが正確だという信頼を作らなければならない。検証は無料ではなく、そのために人々に支払う必要がある。</p>
+<p>Patelは述べる。だからこそ、人の移動や物を扱う企業は、デジタルなものを動かす企業よりもエージェントの未来に自信があるように見える。Amazonでさえ、エージェントを締め出し、多くのサービスのフロントエンドのエージェントになろうとしている。Amazonは、サードパーティ・ロジスティクス（3PL）システムから世界中に大量の無名の汎用製品を発送している。USBケーブルを買う場合、Amazonから来てもWalmartから来ても気にしない。Zocdocとは交換可能性が違う。</p>
+<p>Kharrazは答える。物理的な世界で何かを手に入れることが何を意味するかは、一般に過小評価されている。予約され、届けられ、検証されることには、非常に多くの自由度がある。私たちは、すべてのものが1日ほどで玄関に届くことを期待している。食べ物は熱々の状態で届くことを期待している。それは実際には非常に難しい。医師についても、うまくいかない方法はたくさんある。エージェントが学習段階で冷めた食べ物を届けたり、注文が2週間後や全く届かなかったり、保険対象外として請求する医師を予約したりするようなエージェントを、誰が使うだろうか。</p>
+<h2>8．断片化と集約、信頼の経済学</h2>
+<p>Patelが問う。妹は皮膚科医で、Zocdocとの関係は良い面も悪い面もある。Google検索との関係に似て、上がったり下がったりする。エージェントは多くの情報源に行けるので、皮膚科医が独自の予約情報源を作ったり、眼科医やシカゴの医師たちがそうしたりする世界も考えられる。人間が必要とする大きな集約の価値は、もはや重要ではないのではないか。</p>
+<p>Kharrazは答える。検証のステップは依然として必要だ。断片化すればするほど、コストは高くなる。信頼を提供する範囲で、集約が小さいほど信頼は安くなる。失うものが最も多い主体を自然に信頼する。1つのウェブサイトを作るだけなら、医療情報を入手してダークネットで売るために作られたものかもしれない。しかし、100,000件を集約すれば、失うものが大きい。だからこそ、すべての医師が実在し、常に良い体験ができることを確認する仕組みに投資する。長く信頼に投資してきたブランドを持つ大きな集約者と組むことは、消費者にとっても得るものが多い。</p>
+<h2>9．社内メモと意思決定の枠組み</h2>
+<p>Patelが問う。Kharrazは経営陣に「The AI Agents Are Coming Faster Than You Think」というタイトルのメモを送った。何がきっかけだったのか。モデル・コンテキスト・プロトコル（MCP）サーバーを開いて、様子を見ていたら、そこを調べる動きが見えたのか。</p>
+<p>Kharrazは答える。何かが日単位の頻度で倍増するのを見たときだ。Zocdocの利用状況を観察していた。ウェブ上の動きもあり、Claudeがサイトをクリックして回るような部分にも開かれていた。9月に「指標が動いている。エージェントという第三の利用者層のために準備する時だ」と分かった。</p>
+<p>Patelが問う。意思決定の枠組みはどうか。1年前に聞いた3つの枠組みは今も同じか。</p>
+<p>Kharrazは答える。変わっていない。第1は「正しい人をバスに乗せる」ことだ。最初から最後まで責任を持てる人材だ。創業者モード（founder mode）は信じていない。会社の規模を制限するからだ。ただし、最上級のチームを選ぶときだけは創業者モードになる。第2はリスクテイクだ。組織は本質的にリスク回避的になる。リスクを引き受け、うまくいかなかったら自分が責めを負う。うまくいったら、それはチームのアイデアだったとして、成功の光を浴びてもらう。第3は、パックがどこへ行くかを見極めることだ。メモを書いて変化に備える。早くても、間違っているのではなく、ただ早いだけだ。変化の速度を測り、大きくなってから準備しようとすると、ルールを作る側ではなく、ルールに従う側になってしまう。</p>
+<h2>10．組織再編：マーケットプレイスとCare Accessインフラ</h2>
+<p>Patelが問う。パックが向かう先へ滑っていくという大きな決断だ。会社をエージェント中心に再編する。創業者モードが嫌いだというが、Brian Cheskyは創業者モードを、会社のすべての機能が自分に集約されることだと説明する。Kharrazは部門構造のようだ。</p>
+<p>Kharrazは答える。ゼネラルマネージャー（GM）構造に移行した。マーケットプレイス事業にはGMがいる。さらに、Care Accessインフラへ拡大する中で、それには独自の注意と独自の目標が必要だと分かり、そこにもGMを置き、独自のリソースを与えた。歩きながらガムを噛む、つまり両方を同時に進めるためだ。</p>
+<p>Patelが問う。マーケットプレイスは、ほとんどの人が今日のZocdocとして考えるものだ。ウェブサイトに行き、医師を見つけ、医師が裏側でそのウェブサイトへのアクセス料を払い、予約し、レビューを残すかもしれない。一方、Care Accessインフラは、さまざまなプレイヤーが集まり、AI主導で医師と患者をマッチングするものだ。それは大きな一歩で、実質的にエンタープライズソフトウェア企業になる。なぜGMを分けたのか。</p>
+<p>Kharrazは答える。ある時点で、自分は医療への「正面玄関（front door）」になろうとしていた、と気づいた。20年近くかけて作り、消費者に愛される世界有数の体験を作った。しかし医療は、1つの正面玄関を作って皆がそこから入る建物のようなものではない。医療はむしろ都市のようなものだ。人々はそこを歩き回り、時に緊急に何かが必要で、そこに扉が必要だ。時に急性の重い病気で一番の専門医に会いたいし、時に慢性の病気で長期的に合う医師が必要だ。それを反映するには、多くの異なる正面玄関があることを認める必要がある。会社の目的を、1番の正面玄関になることだけから、医療のすべての正面玄関が開くことを可能にすることへと再定義した。それがCare Accessインフラだ。健康保険会社は会員のためにこれを好み、業界プレイヤー、消費者向けウェブサイト、そして今はエージェントが利用している。必ずしも最初にZocdocを思い浮かべるわけではない場面でも、ニーズが生じるからだ。</p>
+<h2>11．API・iframeとの違い、MCPと委任</h2>
+<p>Patelが問う。以前のインターネット時代の例えとして、ウェブサイトがAPIを呼び、Zocdocのリストをiframeで表示し、ボタンを押して、仲介料を取る、というものがある。AIによって何が違うのか。直接対応させられるのではないか。</p>
+<p>Kharrazは答える。直接対応させられる。興味深いのは委任の部分だ。人間の体はAIによって変わらない。医師に会う必要は依然としてある。AIは働き方を大きく変える。AI同士がモデル・コンテキスト・プロトコル（MCP）のような方法で通信し、エージェント同士の通信も増えて、より良いマッチングが可能になる。生活がより専門化し、AIによって注意力が無料になるにつれて、注意力を引き受けて自分に最も合うものを見つけてくれる信頼できるパートナーの役割は、むしろ重要になる。決定が単純になればなるほど、複製しやすくなる。決定が微妙で、細部が多くなればなるほど、サービスはより価値があり、信頼される必要がある。AIは消費者にとって非常に価値がある一方で、Zocdocには、（A）エージェントを通じて表明された具体的なニーズに合わせてマッチングすること、（B）常に信頼の層を維持すること、というより大きな負担がかかる。</p>
+<p>Patelが問う。信頼の層について、ブランドやユーザー体験と結びつけて話してきたが、実装の面で聞きたい。過去4年間で、多くのサービス企業がAPIを開いてプロバイダーになる決断をした。ZocdocはAIやエージェントが現れるまでそれをしなかった。標準的な決定論的APIや、支払いと引き換えにアクセスを増やすことでは不十分だったのに、この技術の何が、その一歩を踏み出させたのか。</p>
+<p>Kharrazは答える。実は、AIがまだごく初期の段階のときに、すでにそれを行っていた。その決断はAIの文脈で素晴らしい決断だったが、AIがなくても行っていただろう。使命は患者に力を与えることであり、患者が医療を求めてノックする場所がどこであれ、力を与える必要があるからだ。</p>
+<h2>12．ビジネスモデル</h2>
+<p>Patelが問う。医師への需要を増やす経済が、医師を喜ばせ、より多くの医師を獲得するのに役立つか。</p>
+<p>Kharrazは答える。価値は、患者が必要なときに医師に会えるようにすることから来る。</p>
+<p>Patelが問う。しかし、お金は医師から来る。</p>
+<p>Kharrazは答える。お金は医師から来る。場合によってはパートナーからも来る。</p>
+<h2>13．AIの脆さと決定論的な層</h2>
+<p>Patelが問う。AIエージェントについて考えると、多くのAPIをモデル・コンテキスト・プロトコル（MCP）に置き換えているだけではないか。AIは標準的な決定論的APIのエンドポイントよりも脆さが少ない。APIは、片方を変えるともう片方が壊れる、という形で統合を止めてしまうことが多かった。AIは多くのデータベースと話し、より速く突き合わせることができる。ただ、脆さは依然としてある。Patel自身が使ったすべてのエージェントは、6か月前のメールを見つけて、それが自分の人生で最も重要な事実だと決めつけ、Geminiにそのメールを手放させることができない。医療の文脈では、USBケーブルを買う場合よりもリスクが高い。その脆さをどう管理するのか。</p>
+<p>Kharrazは答える。保険が何か、医師に診てもらえる資格があるか、自己負担額はいくらか、医師は実際に空いているか、その医師は実際にその症状を診るか、といったことを確実に知るための決定論的な層がある。そこには20年のインフラがあり、AIが推測したり、メールを見たりすることはない。もう1つの問題は、そうした決定論的なものとどう接続するかだ。AIには、パートナーが必ずしも次のバージョンのAPIに移行しなくても、提供するサービスを更新し、より具体化する能力がある。システム同士の相互作用の進歩の速度は加速し、最終的には消費者に利益をもたらす。</p>
+<h2>14．社内の生産性と採用</h2>
+<p>Patelが問う。会社を再編し、大きな投資をして、多くのものを発明しなければならない。従来のマーケットプレイスからリソースを移したのか。</p>
+<p>Kharrazは答える。並行して、社内でAIを使うことによる生産性の大幅な向上が見られた。能力が劇的に増え、その能力の一部を新しいことに使っている。</p>
+<p>Patelが問う。つまり、ソフトウェアエンジニアがエージェントを使って、以前より多くのコードを書いている、ということか。</p>
+<p>Kharrazは答える。まさにその通りで、少しだけ多いのではなく、劇的に多い。プログラミングはもはやボトルネックではなく、無限の解決策の空間にAIを導く人間が依然として必要だ。だからこそ、皆が生産的になったにもかかわらず、採用も行っている。より速く、より多くの進歩を遂げたいからだ。</p>
+<p>Patelが問う。Care Accessネットワーク側か、マーケットプレイス側か。</p>
+<p>Kharrazは答える。両方だ。米国の医療危機の解決に取り組みたい人は、ぜひ応募してほしい。</p>
+<h2>15．イノベーターのジレンマと、ウェブサイトがなくなる未来</h2>
+<p>Patelが問う。これはイノベーターのジレンマや創造的破壊の繰り返しのように見える。大きなマーケットプレイスを持ち、それを守ろうとして、皆に自分の正面玄関を通らせることもできた。エージェントをすべてブロックすることもできた。そうではなく、Care Accessネットワークを別に設け、自分自身を破壊することで破壊を避けようとしている。消費者向けのフロントエンドがなくなり、ウェブサイトもアプリもなく、すべてがCare Accessネットワークを使うエージェントになる、というタイムラインは頭にあるのか。</p>
+<p>Kharrazは答える。マーケットプレイスは依然として非常に速く成長してほしい。摩擦の多い電話など、古いやり方の破壊はまだまだある。エージェント経済の採用曲線はある。現在は12日ごとに倍増しているが、それがどれだけ続くかは誰にも分からない。ケーブルテレビの加入者がまだいるように、エージェントを決して採用しない人もいるだろう。だから、ファーストパーティの体験とエージェントの利用の間には、常にバランスがある。使命は特定のやり方にしがみつくことではなく、患者に力を与えることだ。患者が必要とするものが最優先で、患者が勝てば皆が勝つ。</p>
+<p>Patelが問う。頭の中で計算している。12日ごとに倍増し続ければ、5〜7年後には地球上の誰もがZocdocで医師を予約することしかしていないことになる。</p>
+<p>Kharrazは答える。実際にはそれより短い。9か月後には人口の半分になり、9か月と12日後には100％になる。だから、明らかにその前にどこかで減速しなければならない。これは採用曲線の性質だ。ほとんどの採用曲線は指数関数的ではない。初期段階でさえ指数関数的に見えることは、重要なデータだ。指数関数的な変化は、非常に大きくなるまでは非常に小さく感じられる。チェス盤の話で、最初のマスに米1粒、2番目に2粒、3番目に4粒、と求めたら、チェス盤の2列目の終わりまでには、地球上に存在する米よりも多くを求めることになった、という話がある。そこが直感に反する部分で、注意を払いすぎることはない。変化に備えておくほうがはるかに良い立場だ。</p>
+<h2>16．ブランドが消費者に見えなくなる未来</h2>
+<p>Patelが問う。信頼について多く話してきた。エージェントの未来の約束として、信頼する必要があるのは自分のエージェントだけかもしれない。Zocdocの存在を知る必要すらないかもしれない。</p>
+<p>Kharrazは答える。それは可能だ。</p>
+<p>Patelが問う。ブランドが消費者に提示されるものとして現れない場合、どうやって信頼を築くのか。</p>
+<p>Kharrazは問い返す。エージェントは誰を信頼すべきかをどうやって知るのか。エージェントは、任せた仕事を確実にこなすブランドに委ねたい。消費者のエージェントに対する認識は、そのエージェントが信頼できるブランドを選ぶかどうかに依存する。だから、信頼を築くことは、ある意味でさらに拡張可能だ。ユーザーを失う方法は、うまくいかない体験を作ることだ。エージェントには、利用者にうまくいかない体験を与えることで失うものがあるブランドと組む、あらゆるインセンティブがある。だから信頼は未来の重要な通貨になる。物事をしているふりをすることが、とても簡単になるからだ。</p>
+<p>Patelが具体的に考える。Museに医師を探すよう頼み、「予約しました」と返ってきて、「Zocdoc経由」とは言われない。予約は本物で、医師がいて、請求と保険は自動化されている。素晴らしい体験で、Zocdocが関わっていたことを知らないかもしれない。</p>
+<p>Kharrazは答える。その通りだ。</p>
+<p>Patelが問う。同業者の議論では、「Walmartで買いました」「Airbnbで予約しました」とブランドを表示し、インターフェースの一部を表示して、信頼をブランドに結びつける、というものがある。ブランドを消費者の体験の前に置く必要があると考えているか。</p>
+<p>Kharrazは答える。そうすることはできるし、そうしたい理由も当然ある。ただ、厳密に必要だとは思わない。Museは「Zocdoc経由で予約したらうまくいった。別のもので試したらうまくいかなかった」と分かる。次に利用者が医師の予約を求めたとき、何を使うか。「Zocdocに戻らなければならない。うまくいったからだ」と。エージェントは利用者とは別物ではなく、利用者の延長だ。信頼できるブランドに注意を払い、そのプラットフォームで取引を実行するだけだ。</p>
+<p>Patelが問う。ブランドの従来の概念では、スーパーボウルの広告や地下鉄の看板などで、Zocdocが存在し、ロゴや色があり、医師が必要なときにそのロゴを思い出すようにする。エージェントの世界では、Gemini Tasksに地下鉄の看板を見せることはない。</p>
+<p>Kharrazは答える。旅行代理店がいた時代を思い出してほしい。ホテルなどのサービス提供者は、旅行代理店を五つ星ホテルに連れて行き、実際に素晴らしいホテルだと示して、顧客をそのホテルに予約するよう促した。非常に高価な方法で信頼を作っていた。エージェントも同じ立場だ。任せた仕事をそのプラットフォームがきちんとやることを知る必要がある。</p>
+<p>Patelが問う。ただ、旅行代理店は人間だ。コンピューターと人間は違う、というのが自分の前提だ。ホテルが人間の旅行代理店を休暇に連れて行き、ホテルが存在することを証明するのと、エージェントが「他のエージェントと話し合って、このサービスは予約成功率が高い」と言うのは違う。後者はサービスレベル合意（SLA）で、別の種類の企業レベルのものだ。</p>
+<p>Kharrazは答える。ブランドは何のためにあるのか。利用者がそのサービスを使えば良いものになると分かるためだ。エージェントはより定量的に評価するだろうが、それでも「このサービスはこういう働きをする。うまくいくサービスを使おう」と記録する。だから、ブランドは物語の一部だったものから、どれだけ消費者余剰を生み出せるかで定義されるものに変わる可能性がある。消費者としては、すべてのサービスが「利用する人々のためにより多くの価値をどう生み出せるか」だけを考えることを望む。Zocdocでは、最高の予約体験を提供し、完全にシームレスで摩擦のないものにしたい。水道の水のように、仕組みを知らなくても、蛇口を開ければ水が出る、という状態を目指している。医療でも同じことをしたい。摩擦を取り除くことに執拗に取り組み、エージェントは利用者に素晴らしい体験を提供したいので、Zocdocに報いてくれる。</p>
+<p>Patelは水の比喩をもう少し引く。家に引っ越したとき、水道の契約は妻がした。先日、妻が不在で自分が支払わなければならず、水道会社の名前すら知らないことに気づいた。お金を払っているのに、名前を知らなかった。Zocdocがそのように無名になる未来に備えているか。</p>
+<p>Kharrazは答える。人々が、アクセスがかつて難しかったことをかすかにしか覚えていない未来を考えている。StripeやShopifyが、電子商取引がかつて難しかったことを人々に忘れさせたように、Zocdocはアクセスをどこにでもあり、簡単に使えるものにするインフラ層になりたい。それが成功だ。水道会社の名前を忘れても、水の使用量が減るわけではないのと同じで、報いは続く。</p>
+<h2>17．医師の反応</h2>
+<p>Patelが問う。医師はどう感じているか。医師は中核の顧客層で、支払っているサービスの仕組みが大きく変わる可能性がある。</p>
+<p>Kharrazは答える。「Welcome agents」を出して以降、いくつかの会話があり、すべて「どうすればこれに参加できるか。こうしたツールを使いたい消費者を助けるために何をすべきか」という内容だった。医師はこれを受け入れるだろう。医師は予約やマーケティングの仕事をしているのではなく、患者を治療する仕事をしているからだ。直前のキャンセルや無断キャンセル、再予約された時間枠といった、直前の在庫を、そうでなければ1か月待たなければならない人々が利用できるようにすれば、極めて価値がある。社会的に見ても、医師の時間という希少な資源をより良く使うことになる。</p>
+<h2>18．PE企業・大規模医療システムとの関係、31日と28％</h2>
+<p>Patelが問う。医療システムは独立した事業の集まりではなく、PEによる買収でまとめたものが多く、独自の予約・管理システムを作り、規模の経済を得ようとする。彼らとどう接するのか。医師を直接雇用する巨大な病院システムも、料金を払わずに自分たちのひどいポータルに押し込もうとする。</p>
+<p>Kharrazは答える。医療システムは非常に階層化されており、独立した医師もまだ多い。大規模な医療グループもある。PEのパートナーは、Zocdocを試し、すぐに全体のやり方の一部にする傾向がある。「追加するすべての医師は、メールアカウントとZocdocのアカウントを取得する」という形だ。医療は基本的に固定費の事業で、家賃、受付スタッフ、機器、医師の給与を支払う。医師の稼働率が78％しかなければ、理論上の能力の22％を無駄にしていることになる。Zocdocの相対的な費用と、稼働率の向上や患者の待ち時間の短縮を比べれば、勝負にならない。これが成長してきた大きな理由だ。</p>
+<p>Patelが問う。集約理論（Ben Thompson）では、大きな集約者の競争の軸は優れたユーザー体験だ。Googleはウェブを移動するよりも優れた体験だったから需要を集約した。Zocdocも同じだ。PE企業は独自のひどいポータルを作ることもできるが、皆がZocdocを使いたがるので、Zocdocに増分を払う。彼らが医師の予約データベースを持ち、100％の稼働率を目指し、モデル・コンテキスト・プロトコル（MCP）を立ち上げ、インターフェースデザイナーを1人も雇わずに済むとしたら、集約者としての競争の性質は根本的に変わらないか。彼らは病院システムや医師の診療所の所有者として、信頼の軸になり、検証可能性を提供できる。</p>
+<p>Kharrazは答える。1つのステップが抜けている。エージェントはそのMCPを信頼する必要がある。利益志向の主体のインセンティブは何か。患者を呼び込むことだけを気にし、どれだけ待たせるかは気にしないかもしれない。二重予約をしたり、物事をしているふりをしたり、保険を受け入れると言いながら実際には受け入れなかったりする。エージェントは、直接行くことで自分の評判を危険にさらすことになる。</p>
+<p>Patelが問う。Kharrazの主張は、エージェントはプライベートエクイティを信用しなくなる、ということだ。</p>
+<p>Kharrazは答える。エージェントは、患者の生活の多くの部分を管理しようとするため、表面が非常に広くなる。あらゆる側面について信頼の層を作ろうとすれば、あまりに狭くなり、そうしない他のエージェントに負けてしまう。だから、今日素晴らしいサービスを提供していれば、エージェントの時代にはさらに価値が高まる。</p>
+<p>Kharrazは別の場面で核心的な数値を示す。患者が電話をかけ始めてから医師に診てもらえるまで、平均で31日かかる。一方、医師の稼働率を測ると、事前にはすべて予約で埋まっているように見えるが、直前のキャンセルや無断キャンセルなどがあり、実際の稼働では在庫の28％が無駄になっている。31日待って、10倍のコストがかかる救急外来に行く可能性があり、28％の能力が無駄になる、という社会的な損失がある。最も近い比較は1960年代の航空業界の搭乗率だ。インターネットによって今では飛行機は95％以上満席で飛んでいる。しかし、医師の前に1時間座ることは、飛行機の座席に1時間座ることよりも実際にははるかに高価なのに、私たちは能力の3分の1を無駄にしている。それは社会として続けるべきではない。Zocdocという医療アクセスのインフラ層が、その問題を解決するために利用できる。</p>
+<h2>19．米国の医療政策、Medicare補助金、AIへの反発</h2>
+<p>Patelが問う。Medicareの補助金は来年失効し、ブルーウェーブがあり、民主党が多数派の議会が何らかの対応をすると予想される。Zocdocはどう反応するのか。</p>
+<p>Kharrazは答える。消費者から見た医療の根本的な問題はあまり変わらない。プライマリケアの医師に会うだけでもすでに31日かかる。患者としての自分の問題を解決することが、自分の取り組むべき問題だ。誰がワシントンで権力を握っていても関係ない。患者の問題解決にレーザーのように集中している。どんなシナリオでも関連性を保つ。</p>
+<p>Patelが問う。金利が上がったり、来年に連邦・州の補助金が崩壊したりしたら、ビジネスにどう影響するか。</p>
+<p>Kharrazは答える。あまり影響しないと思う。消費者、患者は引き続き医療を必要とし、Zocdocは引き続きその医療につなぐ手助けをする。</p>
+<p>Patelが問う。議員と話をしたか。AIに対する大きな混乱と反発の時代にいる。計算資源に制約はあるか。</p>
+<p>Kharrazは答える。それは自分より給与の高い人々に任せている。AIはたくさん使っており、引き続き利用できると期待している。もし変われば、立場を変える。AIから得られる生産性があり、ルールをどう形作るかは社会としての問題で、政策立案者の決定だ。</p>
+<h2>20．スマートフォンがなくなる未来と、次に来るもの</h2>
+<p>Patelが問う。インターフェースの話の先には、携帯電話がなくなり、皆がMuseのたまごっちのようなものと話す未来がある。TikTokで医療情報を得たり、ChatGPTで医療情報を話したりしている。スマートフォンが実際に消える未来はあるか。</p>
+<p>Kharrazは答える。情報はいろいろな形を取ることができるが、情報は医療ではない。医師が実際にケアを提供する。私たちには体がある。仲介はない。「今のところは」と付け加える。自分は皆が体を持っていることを楽しんでいる。良いステーキが食べられるのは現実の世界だけだ。体がある期間の問題を解決している。変わったら、また話し合おう。</p>
+<p>Patelが問う。Zocdocの次は何か。何に注目すべきか。</p>
+<p>Kharrazは答える。より多くの問題を解決し、医療アクセスをより摩擦のないものにすることに注目してほしい。医療を求めてノックするかもしれないすべての扉を開き、確実に開くようにすることが目標だ。</p>
+<p>Patelが礼を述べる。いつも深い話に付き合ってくれてありがとう。</p>
+<p>Kharrazも礼を述べる。こちらこそありがとう、と締めくくる。</p>
+<p>※本記事はポッドキャスト「Decoder」のエピソードの全文トランスクリプト（約9,000語）の内容を、話題ごとに詳しく日本語化したものである。逐語訳ではなく、会話の内容を漏れなく伝えることを目的としている。インタビューは長さと分かりやすさのために軽く編集されている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-17.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">本日のVergecast：AI業界が「もうやめてくれ」と懇願している</span><br><span class="rel-m">The Verge　2026-12-03</span></span></a><a class="rel" href="article-23.html"><img src="images/23.jpg" alt="" loading="lazy"><span><span class="rel-t">Google、AIとの「共創」でゲームを作る新ツールを発表</span><br><span class="rel-m">The Verge　2026-12-04</span></span></a><a class="rel" href="article-22.html"><img src="images/22.jpg" alt="" loading="lazy"><span><span class="rel-t">シリコンバレーよ、これがお前の王なのか</span><br><span class="rel-m">The Verge　2026-12-04</span></span></a><a class="rel" href="article-21.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">OpenAI、気候汚染めぐり人権申立てを受ける</span><br><span class="rel-m">The Verge　2026-12-04</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/podcast/1047236/zocdoc-ceo-oliver-kharraz-healthcare-ai-agents-doctors-medical-web-apps">https://www.theverge.com/podcast/1047236/zocdoc-ceo-oliver-kharraz-healthcare-ai-agents-doctors-medical-web-apps</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
