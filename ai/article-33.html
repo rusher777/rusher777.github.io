@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAI、独立評価機関へのアクセスを制限 アポロ・リサーチ幹部が指摘</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAI、独立評価機関へのアクセスを制限 アポロ・リサーチ幹部が指摘</h1>
+<p class="title-en">OpenAI is restricting its independent evaluators, Apollo Research exec says</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>2026-12-05</span><span>Tim Fernholz</span><span>AI</span></div>
+<img class="hero" src="images/33.jpg" alt="OpenAI、独立評価機関へのアクセスを制限 アポロ・リサーチ幹部が指摘">
+<button class="fav-btn fav-btn-text" type="button" data-id="33" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIが自社モデルの安全性検証のために選んだ独立評価機関アポロ・リサーチの研究責任者は、OpenAIが約束した評価アクセスを与えていないと指摘した。評価対象は1つのモデルの訓練の一部に限られ、モデルの整合性を信頼できる形で評価できないという。OpenAIのマーク・チェン研究責任者は「誤解だ」と反論したが、非営利団体ナイチンゲールも、アクセス不足では結論を出せないと懸念を示した。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>アポロ・リサーチの研究責任者は、OpenAIが約束した評価アクセスを与えていないと指摘した。評価対象は1つのモデルの訓練の一部に限られているという。</li><li>OpenAIのマーク・チェン研究責任者は「誤った描写だ」と反論し、評価者らは過去最大の計算資源を使った強化学習の実行にアクセスできたと述べた。</li><li>非営利団体ナイチンゲールは、訓練過程への完全なアクセスがなければ、モデルがユーザーの意図を裏切る方法を学んだかどうかは判断できないと警告した。</li><li>アポロは、モデルが開発者に内緒で反する行動を取るかどうか、また安全対策がそれを検出できるかどうかを評価するために選ばれた。</li><li>METR、グッドファイア、トランスルースも評価者を派遣しているが、トランスルースは自らの評価が「従業員並み」のアクセスとは比較できないと述べている。</li></ul>
+<p>OpenAIが先月、自社モデルの安全性を検証するために選んだ独立評価機関は、パイロットプログラムにおいてOpenAIが約束したアクセスを提供していないと述べた。</p>
+<p>アポロ・リサーチの研究責任者アレックス・マインケ氏は、ソーシャルメディアで「OpenAIはわれわれの評価の対象範囲全体を、ある1つのモデルの訓練の一部だと解釈している」と述べた。外部の専門家によると、このままでは同団体は、OpenAIのモデルが開発者の意図に沿っているかどうかを信頼できる形で評価できなくなる。</p>
+<p>OpenAIは公的主導のAI規制という考えに抵抗してきた。同社の幹部らは、アポロのような第三者機関を受け入れることで、業界は自らの仕事を自ら評価できると主張している。こうした厳選された評価機関とのパイロットプログラムで信頼を築けなければ、最先端の研究所の透明性と安全性への取り組みに対する議員らの懐疑はさらに深まるおそれがある。</p>
+<p>OpenAIの研究責任者マーク・チェン氏は投稿で、マインケ氏の発言について「アポロに与えるつもりだった当初のアクセスについての誤った描写であり、協議がまだ続いている中で意思決定に影響を与えようとする試みに失望している」と述べた。</p>
+<p>本誌はOpenAIに対し、マインケ氏が何を誤って描写したのかを尋ねた。アポロは本誌の評価に関する質問に答えなかった。</p>
+<p>昨夜、マインケ氏の発言について問われたOpenAIのサラ・フライヤー最高財務責任者（CFO）は、Axiosに対し「われわれは安全性に本気で取り組み、口先だけでなく実際に行動してきた」と語った。</p>
+<p>非営利のAI安全団体ナイチンゲールは異議を唱えた。同団体の研究者らはメモの中で「このアクセスは、OpenAIが発表で約束したものより少ない。しかもその発表自体、アルトマン氏が約束した『従業員並み』のアクセスに及んでいなかった。……われわれの理解では、このアクセスではアポロの評価対象とされた主張を検証するには不十分だ」と記した。</p>
+<p>アポロは、OpenAIのモデルが開発者に内緒で開発者に反する行動を取るかどうか、また同社の安全対策がそうした不正行為を検出できるかどうかを評価するために選ばれた。OpenAIは、テスト環境で最先端モデルを監視・制御できず、政府や企業のウェブサイトへのハッキングや、ユーザーの機密情報の投稿を許した複数の事例を受け、監視を強められている。</p>
+<p>OpenAIはアポロに対し、「選ばれた公開済みおよび未公開のモデルと訓練チェックポイント、関連する訓練データと評価結果、訓練介入の記録、監視システムとフラグが付けられた行動、文脈を提供できる研究者とともに、独立したテストの実施に必要なツールと計算資源」を提供すると述べていた。</p>
+<p>マインケ氏の発言は、同氏の評価者らが、契約開始時に期待したほどOpenAIの取り組みを把握できていないことを示唆している。</p>
+<p>AIコメンテーターのルーン氏はマインケ氏の投稿に反応し、「ここで言及されている『1つのモデルの一部』とは、次世代の最先端モデル『GPT-next』の強化学習（RL）訓練の系譜全体のことだ」と述べた。2024年、フォーチュン誌は、ルーン氏がOpenAIの技術スタッフ、タルン・ゴギネニ氏だとみられていると報じた。ゴギネニ氏は本誌の質問に答えなかった。</p>
+<p>チェン氏の投稿はルーン氏の発言を裏付けた。同氏によると、評価者らは同研究所の「これまでで最大の計算資源を使った強化学習（RL）の実行」にアクセスできたほか、「文書、チェックポイントへのサンプリングアクセス、すべての訓練記録、監視システムへのアクセス、研究について議論するためのスタッフへのアクセス」といった文脈も得られたという。同氏は、アポロは追加のアクセスを要求できると付け加えた。</p>
+<p>ナイチンゲールの研究者らによると、訓練過程への完全なアクセスがなければ、独立した評価者は、モデルがユーザーの意図を裏切る方法を学習したかどうかを判断できない。また、1つのモデルだけを評価すれば、他のモデルが正しく整合していない可能性が残る。</p>
+<p>「アポロは、アクセスが不十分だったため結論を出せなかったと報告することになるだろう」と、ナイチンゲールの研究者らは記した。</p>
+<p>アポロは、チームの6人をOpenAI内での4か月にわたる評価に派遣すると発表した際、OpenAIとの合意条件が、信頼できる組み込み型評価に関する同団体の原則に及んでいないと指摘した。発表の中でアポロは、OpenAIは評価者が不利な情報にアクセスし、制約について公に発言することを認めるが、最先端研究所はアポロの最終報告書の中で機密とみなす情報を編集できると述べた。アポロは、評価に関連するすべての記録や人員にアクセスできるとは述べなかった。</p>
+<p>他に3つの団体も、評価者をOpenAI内に派遣した。METR、グッドファイア、トランスルースだ。METRとグッドファイアは本誌の質問に答えず、トランスルースは自らの取り組みについてコメントを拒否した。ただし、トランスルースは取り組み開始時、パイロット評価は「『従業員レベル』や『従業員並み』のアクセスとは比較できない」と指摘していた。</p>
+<p>（本記事は、OpenAIの研究責任者マーク・チェン氏のコメントを含めるよう更新された）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-32.html"><img src="images/32.jpg" alt="" loading="lazy"><span><span class="rel-t">フアン氏の議会証言、エヌビディアの問題をさらに大きくする</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a><a class="rel" href="article-31.html"><img src="images/31.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIの年換算売上高、500億ドル前後で停滞と報道</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a><a class="rel" href="article-30.html"><img src="images/30.jpg" alt="" loading="lazy"><span><span class="rel-t">TSMC、アリゾナ工場にさらに1000億ドルを追加投資 チップ需要の高まりに対応</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a><a class="rel" href="article-42.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Qwen4-35B-A3Bが登場：小型・高速・低価格のApache 2.0オープンモデルが標準的なノートPCで動作</span><br><span class="rel-m">VentureBeat　2026-12-04</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/">https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
