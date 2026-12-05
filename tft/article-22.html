@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ケイ＝サンテ レベル7リロールガイド：K/DA10の穴場構成</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ケイ＝サンテ レベル7リロールガイド：K/DA10の穴場構成</h1>
+<p class="title-en">[19.1] Kai&#x27;Sante Lv. 7 Reroll Guide</p>
+<div class="meta"><span class="src" style="background:#ff4500">Reddit</span><span>2026-12-05</span><span>u/IntelRaven（r/CompetitiveTFT）</span><span>構成ガイド</span></div>
+<img class="hero" src="images/22.jpg" alt="ケイ＝サンテ レベル7リロールガイド：K/DA10の穴場構成">
+<button class="fav-btn fav-btn-text" type="button" data-id="22" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>競技志向のプレイヤーが投稿したケイ＝サンテのリロール構成ガイド。K/DA10・ボディガード4を軸に、サミラとイブリンの早期アンロックで序盤を稼ぎ、レベル7でケイ＝サンテ、イブリン、カイ＝サの星3を狙う。誰も使っていない穴場構成だと投稿者は主張する。コメント欄ではケイ＝サンテの競合の激しさと3コストの星3の難しさが指摘された。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>K/DA10・ボディガード4・クラシカル2・レネゲード2・トリックショット2のレベル7リロール構成</li><li>サミラとイブリンの早期アンロックで序盤を稼ぎ、連勝を狙う</li><li>レベル6ではほとんどロールせず、3-5でレベル7に上げて深くロールする</li><li>レベル8・9の完成形はムンドとアカリ（K/DA形態）の追加</li><li>ケイ＝サンテは競合が激しく、弓アイテムを大量に必要とするため無理に狙わないこと</li></ul>
+<h2>全文翻訳</h2>
+<h2>投稿の翻訳</h2>
+<p><strong>盤面：K/DA10、ボディガード4、クラシカル2、レネゲード2、トリックショット2、ハートスティール1、マネージャー1/2。ユニット：イブリン、ケイ＝サンテ、ナサス、リリア、レオナ、カイ＝サ、サミラ。</strong></p>
+<p>みんな、この構成を誰も使っていないようだが、かなり強いと確信している。ケイ＝サンテは今とても競合が激しいので、使う場面をよく見極めてほしい。レオナにアイテムを付けるのもためらわないでほしい。</p>
+<h3>なぜ強いと思うのか</h3>
+<p>サミラとイブリンのアンロックで序盤をごまかせる。</p>
+<p>（セット16のノクサスで、ルブランを序盤に早出ししていたやり方を思い浮かべてほしい）</p>
+<p>4コストが1体だけの、安定したレベル7盤面。ほかのボディガードと入れ替えられる。</p>
+<p>余ったリソースがあれば、上限は高い。</p>
+<p>バードリロール、マルザハールリロール、ヴィエゴリロール、ドレイヴンリロール、セナリロールがはびこる環境で、カイ＝サとイブリンはほとんど競合がいない。</p>
+<h3>序盤</h3>
+<p>目指すべき場面はこうだ。イブリンをごまかして出すには、右側の3体のうち1体が必要だ。よいアイテムは、イブリン用の正義の手やナッシャーの牙、カイ＝サ用の弓をたくさん集めることだ。</p>
+<p>1-4では、条件を満たすユニットにアイテムを2つ付けてサミラをアンロックする。多くの場合ナサスだが、クラシカル、レネゲード、トリックショットのユニットならどれでもよい。</p>
+<p>次に2-1では、盤面にK/DAかレネゲードのユニットを3体そろえてイブリンをアンロックする。</p>
+<p>ここからは相手をスカウトし、イブリンの「背後にテレポートする」パッシブを使って、ステージ2をできる限りごまかす。レベル7リロール盤面の弱点は序盤の弱さだが、レネゲード2体を早期にアンロックすることでこの問題はかなり解決する。できる限り連勝を狙ってほしい。</p>
+<p>また、リリアのコピーを序盤に売らないようにしてほしい。経済のためでもだめだ。リリアが星1のままだと、K/DAのしきい値を満たすのがとても苦しくなる。</p>
+<h3>中盤</h3>
+<p>レベル6では（ほとんど）ロールしない。通常は3-5まで待ってレベル7に上がり、ロビーのペースに遅れているなら3-5で深くロールし、ステージ4半ばまで安定させる。目指す盤面はこうだ。</p>
+<p>レオナをほかのボディガードと入れ替える必要があっても、気にしなくてよい。</p>
+<p>ステージ4からステージ5序盤にかけては、この盤面の星3をできる限り完成させる。</p>
+<p>最後の星3を狙ってロール中にムンドを見かけたら、確保しておいてほしい。</p>
+<h3>上限を上げる</h3>
+<p>レベル8・9：ムンドとアカリが、この盤面の上限を上げる方法だ。</p>
+<p>ムンドは、レベル8では引けるかどうか運次第だが、よりよい追加ユニットなので見逃さないでほしい。カイ＝サはここではマネージャーヘックスにいるが、イブリンのほうが強いキャリーになっている場合は、イブリンをそこに入れてもよい。イブリンはすぐにテレポートするからだ。ただ、スカウトして、イブリンをそこに置くのが無謀かどうかを確認してほしい。</p>
+<p>レベル8でムンドが引けなかった場合の代替案：イブリンとカイ＝サの両方を星3にし、レオナとリリアを星2にできていれば、K/DAのユニットをもう1体星2にすることでアカリ（K/DA形態）をアンロックできる。この段階では多くの場合アーリだ。</p>
+<p>ムンド＞アカリ</p>
+<h3>オーグメント</h3>
+<ul><li>ランニングワイルド（Running Wild。アイテムが3つ未満の、最も強いK/DAユニット2体におすすめのアイテムを付与する）</li><li>チャンピオン複製器（小）に関わるもの</li><li>序盤に経験値以外で経済を得られるもの</li><li>リロールに関わるもの</li><li>素のAP・ADオーグメント</li></ul>
+<h3>この構成を使った証拠</h3>
+<p>そう、1試合はノーマルゲームだった。訴えてくれてかまわない。</p>
+<p>今は誰もこの構成を使っていない。だから今がチャンスだ。存分に試してほしい。</p>
+<h2>コメントの翻訳</h2>
+<p><strong>u/NoPlanPuddle：</strong>「この構成の強さについてはコメントできないが、とてもよく書かれたガイドだ」</p>
+<p><strong>u/IntelRaven（投稿者）：</strong>「ありがとう」</p>
+<p><strong>u/Shitty_Wingman：</strong>「プレースメントで試してみるよ。がんばってくる」</p>
+<p><strong>u/IntelRaven（投稿者）：</strong>「がんばって。アイテム依存がとても強い（弓が無限に必要）から、合う場面でなければ無理に狙わないで」</p>
+<p><strong>u/Sad-Story7069：</strong>「ケイ＝サンテは今、競合が激しすぎると思う。それに、なぜかこのセットは3コストのロールがとても悪く感じる」</p>
+<p><strong>u/IntelRaven（投稿者）：</strong>「確かに無理に狙う構成ではない。リソースを多く使う構成（理想は3コスト3体すべて星3）で、アイテム依存も強い（クラーケン＋レッドバフ＋ラストウィスパー＋ナッシャーの牙＝弓が無限に必要）からだ。ケイ＝サンテから大きく離れているなら、飛ばしても問題ないと思う。レオナは十分に優秀なタンクだし、後からムンドも加わる。場面とゴールド、複製がそろっていれば、とても強いと感じる。序盤は強く、3-2と3-3、4-3から4-6以外はかなり安定している（セットが固まれば、4-2あたりに落ち着くと思う）」</p>
+<p><strong>u/woodtier92：</strong>「すばらしいガイドだ」</p>
+<p><strong>u/IntelRaven（投稿者）：</strong>「ありがとう」</p>
+<p><strong>u/ipppppi：</strong>「アッシュ・ルル構成の、もっと高価な版に感じる。ケイ＝サンテの星3はとても難しそうだ」</p>
+<p><strong>u/IntelRaven（投稿者）：</strong>「高価な分だけ上限は高いと信じてほしい」</p>
+<p><strong>u/Fantasy Trash：</strong>「K/DAとハイパーポップのリロール構成以外、ほぼすべての構成に彼が入っているので、とても難しい」</p>
+<p><strong>u/LeYellowMamba：</strong>「メインのタンクがケイ＝サンテという時点で、自分には合わない」</p>
+<p><strong>u/IntelRaven（投稿者）：</strong>「引くだけだよ」</p>
+<p><strong>u/Nervous_Committee809：</strong>「投稿は暗記した。もう消していいよ（試したら2位だった）」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-40.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">アイオニックスパーク・ジンクス構成ガイド：アイオニックスパーク3のスタンダード</span><br><span class="rel-m">MetaTFT　2026-12-05</span></span></a><a class="rel" href="article-39.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">トリックショット・ドレイヴン（ブラウム）構成ガイド：レベル7リロールのブラウム星3</span><br><span class="rel-m">MetaTFT　2026-12-05</span></span></a><a class="rel" href="article-37.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">グーフェン・ザヤ構成ガイド：ファスト9で目指すヘブンスケール3</span><br><span class="rel-m">MetaTFT　2026-12-05</span></span></a><a class="rel" href="article-36.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">トリックショット・ドレイヴン構成ガイド：レベル7リロールのドレイヴン星3</span><br><span class="rel-m">MetaTFT　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://www.reddit.com/r/CompetitiveTFT/comments/1ycyf0i/191_kaisante_lv_7_reroll_guide/">https://www.reddit.com/r/CompetitiveTFT/comments/1ycyf0i/191_kaisante_lv_7_reroll_guide/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
