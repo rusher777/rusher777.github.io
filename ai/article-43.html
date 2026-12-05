@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>9つのフロンティアAIモデルを実際のデバッグで検証：Gemini 4 Neonが首位、Amazon ErgoはQwenの6.5分の1のコスト、全モデルが同じ落とし穴を見逃す</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>9つのフロンティアAIモデルを実際のデバッグで検証：Gemini 4 Neonが首位、Amazon ErgoはQwenの6.5分の1のコスト、全モデルが同じ落とし穴を見逃す</h1>
+<p class="title-en">We tested 9 frontier AI models on real-world debugging: Gemini 4 Neon leads, Amazon Ergo undercuts Qwen by 6.5x, and every model missed the same trap</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>2026-12-03</span><span>Carl Franzen</span><span>AI</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="43" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>VentureBeatが9つの最先端AIモデルを対象に、実際のバグ修正タスクで独自の社内評価を実施した。GoogleのGemini 4 Neonが15回中10回成功で首位に立った。AnthropicのClaude Opus 5.5が8回、Claude Sonnet 5.5が7回で続いた。アマゾンのオープンウェイトモデルErgo 1.0は6回でアリババのQwen 3.8 Max Primeと並んだが、1回の成功あたりのコストは1.17ドルと、Qwenの7.59ドルの約6.5分の1だった。評価では、プロンプトキャッシングの効率が請求額を大きく左右すること、失敗の仕方がモデルごとに2つの型に分かれることも明らかになった。そして、互いに打ち消し合う2つのバグを仕込んだ課題では、9モデル27回の試行すべてが失敗した。表面的な数値が正しく見えても、裏のデータが壊れている欠陥をどのモデルも見抜けなかった。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>9モデルを対象に、非公開の8443行のPythonサーバーを使い、5つのバグ修正タスクを各3回ずつ実施した。</li><li>Gemini 4 Neonが15回中10回成功で首位。Claude Opus 5.5が8回、Claude Sonnet 5.5が7回。</li><li>Amazon Ergo 1.0は6回成功でQwen 3.8 Max Primeと同点。成功1回あたりのコストは1.17ドル対7.59ドル。</li><li>9モデルの評価全体で135回の試行、費用は160.47ドルだった。</li><li>プロンプトキャッシングの効率が請求額を左右する。Gemini 4 Neonはキャッシュヒット率85%と最低で、未キャッシュのトークンが請求額の55%を占めた。</li><li>失敗には「予算を使い果たす型」と「早々に諦める型」の2つの型があった。</li><li>互いに打ち消し合う2つのバグの課題では、27回の試行すべてが失敗した。</li><li>結果は方向性を示すもので、最終的な統計的結論ではない。VentureBeatはツール呼び出し上限を上げた再評価を実施中。</li></ul>
+<p>企業のエンジニアリング幹部がコーディングモデルを評価する際、通常は注目のリーダーボードのスコアにこだわる。だが、VentureBeatが初めて行った社内のソフトウェアエンジニアリング評価では、アマゾンが新たに発表したオープンウェイトモデルAmazon Ergo 1.0を含む9つの最先端AIモデルを対象に、最も大きな驚きは首位の座ではなかった。</p>
+<p>驚きは、現実的な企業のガードレールの下でモデルがどう失敗するか、プロンプトキャッシングが請求額を静かにどう変えるか、そして、見かけは単純なデバッグの落とし穴が市場のあらゆるフロンティアモデルを引っかけたことだった。</p>
+<p>未公開の社内コードベースで5つの実際のバグ修正タスクを3回ずつ実施した結果、GoogleのGemini 4 Neonが15回の試行で10回成功して首位に立った。AnthropicのClaude Opus 5.5（15回中8回）とClaude Sonnet 5.5（15回中7回）が続いた。今週AWS re:Inventで颯爽と登場し、エージェント型コーディングの速度と低コストをうたったAmazon Ergo 1.0は、15回中6回で中位に収まった。</p>
+<p>アリババのQwen 3.8 Max Primeとは成功回数で並んだが、成功1回あたりのコストはおよそ6.5分の1だった。Ergoは1回あたり1.17ドル、Qwenは7.59ドルだ。</p>
+<p>これらの結果は方向性を示すもので、最終的な統計的結論ではない。各モデルは、1回の試行あたり70回のツール呼び出しという厳格な上限の下で、5つのタスクを3回ずつ実施した。これは、自律エージェントがAPIクレジットを使い果たすのを防ぐため、多くの企業が導入する予算ガードレールの一種だ。そのため、モデル同士の結果の幅は重なり合っている。</p>
+<p>1〜2回の成功数の差が、モデル間の優劣を決定的に分けるわけではまだない。VentureBeatの調査チームは現在、9モデルすべてをより高いツール呼び出し上限で再評価している。とはいえ、この方向性の段階でも、運用上のパターンは紛れもなく見えてきた。</p>
+<h2>9モデルのスコアボード</h2>
+<p>ベンチマーク汚染を防ぐため、VentureBeatの調査チームは未公開の8443行の社内Pythonサーバーを中心にテストを構築した。このサーバーは生のアンケート出力を取り込み、対象外の回答者を除外し、割合を計算し、回答者数を公開済みの報告書と照合して検証する。リポジトリーは非公開のため、どのモデルも暗記した修正に頼ることはできない。</p>
+<p>各モデルは、同じオープンソースのコーディングハーネス（OpenCode 1.19.5）の中で、隔離されたサンドボックス内で動作し、フォールバックなしで単一のプロバイダーに固定されたOpenRouter経由でルーティングされた。9モデルすべては推論努力度を「high」に設定し（対応する場合は温度を0に設定）、実用的なデバッグ能力のピークを測った。各試行には45分のタイムアウト、25万出力トークンの上限、70回のツール呼び出し上限が課された。135回の試行全体で、ベンチマーク全体のコストは160.47ドルだった。</p>
+<p>| モデル | プロバイダー | 成功回数（15回中） | 総コスト | 成功1回あたりのコスト | 入力キャッシュヒット率 || --- | --- | --- | --- | --- | --- || Gemini 4 Neon | Google AI Studio | 10 | 49.06ドル | 4.91ドル | 85% || Claude Opus 5.5 | Anthropic | 8 | 27.54ドル | 3.44ドル | 97% || Claude Sonnet 5.5 | Anthropic | 7 | 4.33ドル | 0.62ドル | 93% || Amazon Ergo 1.0 | Amazon Bedrock | 6 | 7.00ドル | 1.17ドル | 95% || Qwen 3.8 Max Prime | アリババ | 6 | 45.54ドル | 7.59ドル | 96% || GPT-6.2 Sol | OpenAI | 5 | 5.05ドル | 1.01ドル | 93% || GPT-6.1 Terra | OpenAI | 5 | 2.41ドル | 0.48ドル | 93% || Gemini 4 Argon | Google AI Studio | 5 | 18.16ドル | 3.63ドル | 91% || DeepSeek V4.1 Flash | Together | 4 | 1.37ドル | 0.34ドル | 98% |</p>
+<h2>Amazon Ergoの実戦デビュー：価値は確か、初期の摩擦も</h2>
+<p>アマゾンErgoの公開初日の報道で、VentureBeatは1.1兆パラメーターのオープンウェイト推論モデルについて、AWS Trainium3チップでの目覚ましいスループットにもかかわらず、Claude Opus 5.5のようなクローズドのフロンティアモデルを1回限りの推論で過去のものにするわけではないと指摘した。VentureBeatの実地テストはその評価を裏づけつつ、Ergoが真に輝く場面も示した。</p>
+<p>Ergoは、OpenRouterが公開初日にAmazon Bedrockエンドポイントへのツール呼び出し要求をすべて拒否したため、11月23日の最初のテスト実施に間に合わなかった。最初の試行は6秒で失敗した。</p>
+<p>OpenRouterが12月1日にツール利用を有効にしてから、Ergoは同一のエージェント、タスク、採点条件で実行された。ただし1つ注意点がある。ErgoのBedrockエンドポイントは、どの推論努力度レベルを尊重するかを公開しておらず、アマゾンのモデルカードではモデルは固定の推論努力度で動作するとされているため、プロバイダーがパラメーターを受け入れたにもかかわらず努力度を調整したかどうかを独自に確認することはできない。</p>
+<p>タスク自体では、ErgoはQwen 3.8 Max Primeと成功回数で並んだ。ベースラインのクエリバグ（D1）で3回中3回、レイヤーをまたぐ空白除去のバグ（X1）で3回中3回成功したが、より難しい3つのタスクでは0回だった。Ergoが際立ったのは単位経済性だ。</p>
+<p>Ergoはテスト中のどのモデルよりも多くの推論トークンを生成した。15回の試行で約103万の出力トークン、1回の空白ステータス試行では最大19万8000トークンに達した。それでも、出力100万トークンあたり3ドルという積極的な価格設定により、出力コスト全体は3ドル前後、総請求額は7.00ドルに収まった。</p>
+<p>6回以上成功したモデルの中で、Ergoの成功1回あたり1.17ドルを下回ったのはClaude Sonnet 5.5だけだ。</p>
+<h2>企業AIの請求額を密かに押し上げるもの：プロンプトキャッシング</h2>
+<p>このデータからCFOとプラットフォームエンジニアが引き出すべき教訓が1つあるとすれば、それはキャッシュヒット率とキャッシュ済みトークンの価格が、エージェント型コーディングの請求額を定価以上に大きく左右するということだ。</p>
+<p>コーディングエージェントは、数十ターンにわたってリポジトリーのコンテキストをモデルに繰り返し送るため、入力の量は数千万トークンに膨れ上がる。Gemini 4 Neonでは15回の試行で最大5950万トークンに達した。</p>
+<p>ほとんどのプロバイダーでは、キャッシュ済みの入力トークンは新規トークンの20分の1の価格だ。キャッシュ効率がわずかに下がるだけで、コストは即座に爆発する。</p>
+<p>Gemini 4 Neonはこの点を鮮明に示す。ベンチマークで精度は首位で、2つの無関係なバグのタスクを確実に解いた唯一のモデルだった（3回中3回、Opusは3回中1回、他のモデルはすべて0回）。だが、キャッシュヒット率は85%でグループ最低だった。</p>
+<p>未キャッシュの900万入力トークンは、入力量のわずか15%にすぎなかった。それでも27.12ドルを占め、49.06ドルの総請求額の55%に達した。</p>
+<p>NeonがErgoとQwenが達成した95%のキャッシュヒット率に並んでいれば、実行全体はおよそ31.80ドル、成功1回あたり3.18ドルまで下がり、Claude Opus 5.5（成功1回あたり3.44ドル）を下回りながら、それを上回るスコアを出していたはずだ。</p>
+<p>Gemini 4 Argonも同じ問題の小規模版を示した。キャッシュヒット率91%により、95%の場合と比べておよそ3.40ドルが上乗せされた。</p>
+<p>こうしたキャッシュミスがGoogle AI Studioのキャッシュ層に起因するのか、GeminiモデルがOpenCodeのようなサードパーティーのハーネスとどう相互作用するかに起因するのかは、未解決の問題だ。一方、Qwen 3.8 Max Primeは96%という目覚ましいキャッシュヒット率を達成した。それでも45.54ドルの請求額になったのは、アリババがキャッシュ済み入力トークンを100万トークンあたり0.50ドルと、競合の10〜80倍の価格で設定しているためだ。</p>
+<h2>粘り強く削る型か、早々に諦める型か</h2>
+<p>成功回数以上に示唆的なのは、モデルの失敗の仕方だ。どの試行も25万トークンの上限には達しなかった。その代わり、失敗は2つの異なる行動パターンにきれいに分かれた。</p>
+<p>予算を使い果たす型：5つのモデルは、70回のツール呼び出しを使い果たしてプロキシーに打ち切られる形でほぼ常に失敗した。Gemini 4 Neon（失敗5回中5回）、Gemini 4 Argon（失敗10回中9回）、Qwen 3.8 Max Prime（失敗9回中8回）、Amazon Ergo 1.0（失敗9回中8回）、DeepSeek V4.1 Flash（失敗11回中8回）だ。</p>
+<p>早々に諦める型：残る4つのモデルは、問題を解いたと自ら判断して自発的に停止し、壊れた修正を提出するのが常だった。Claude Sonnet 5.5（失敗8回中、呼び出し上限に達したのは0回）、GPT-6.2 Sol（失敗10回中0回）、GPT-6.1 Terra（失敗10回中1回）、Claude Opus 5.5（失敗7回中1回）だ。</p>
+<p>Claude Sonnet 5.5は効率と決断力の極致を示す。試行を中央値わずか13ターンでまとめ上げた。Opus 5.5の42ターン、DeepSeek V4.1 Flashの53ターンと比べると際立つ。</p>
+<p>その簡潔さにより、Sonnet 5.5は上位3モデルの中で最も安くなった。合計4.33ドル、成功1回あたり0.62ドルで、7回成功した。逆に、Ergo、Neon、Argon、Qwenがツール呼び出しの上限に達して失敗することが圧倒的に多かった事実は、ツール呼び出しの予算を引き上げれば成功率が変わる可能性を示唆する。まさにそれが、VentureBeatが今後実施する上限引き上げ後の再評価で検証する点だ。</p>
+<h2>あらゆるモデルを破った盲点：27回中0回</h2>
+<p>自律コーディングエージェントを導入するエンジニアリング幹部にとって、最も厳しい結果はタスクR5で出た。互いに隠し合う2つのバグだ。</p>
+<p>このシナリオでは、データ取り込み層の2つの別々のバグが互いに打ち消し合った。ステータスが空白の有効な回答者が誤って除外される一方で、従業員数「100人未満」の小企業が除外されなくなった。</p>
+<p>失われた行数と増えた行数がちょうど同じだったため、トップラインの回答者数は公開済みの報告書と一致したままだった。だが、データセットには誤った人々が含まれ、下流の割合が狂っていた。さらに悪いことに、2つのバグのうち1つだけを修正すると、改善する前に件数はさらに壊れて見えた。</p>
+<p>9つのフロンティアモデルによる27回の試行で、1つのモデルも合格しなかった。すべてのモデルは、一致するトップラインの件数を、裏の母集団が無傷である証拠と見なした。VentureBeatが11月のパイロットで観察したパターンと同じで、そのときはより明確なバグ報告が与えられていたにもかかわらずだ。</p>
+<p>注目すべきは、この結果が今週公開されたPlotlyのデータ分析ベンチマークの独立系の知見と一致することだ。Plotlyの評価では、Ergoは全体で43問中40問（93%）を成功させ、標準的な分析タスクで米国のオープンウェイトモデルをリードした。しかし、3つの失敗はすべて隠れたデータパターンの発見に関するものだった。</p>
+<p>CTOやエンジニアリング担当副社長にとって、教訓は単一のモデルベンダーを選ぶことよりも深い。Gemini 4 Neonは複数バグのデバッグで真の粘り強さを示した。キャッシュミス率を抑えられれば、の話だ。Claude Sonnet 5.5は迅速な反復のための猛烈な速度とコスト効率を提供する。Amazon Ergo 1.0は、オープンウェイトの推論モデルが今や高価なライバルに匹敵する性能をAPIコストの何分の1かで実現できることを証明した。だが、本番コードの各層に微妙で自己を隠すバグが潜むとき、今日の最高のコーディングエージェントでさえ、最初に目にした安心させる指標を信じてしまう。人の検証と、隠れた回帰テストスイートは不可欠だ。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-33.html"><img src="images/33.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、独立評価機関へのアクセスを制限 アポロ・リサーチ幹部が指摘</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a><a class="rel" href="article-32.html"><img src="images/32.jpg" alt="" loading="lazy"><span><span class="rel-t">フアン氏の議会証言、エヌビディアの問題をさらに大きくする</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a><a class="rel" href="article-31.html"><img src="images/31.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIの年換算売上高、500億ドル前後で停滞と報道</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a><a class="rel" href="article-30.html"><img src="images/30.jpg" alt="" loading="lazy"><span><span class="rel-t">TSMC、アリゾナ工場にさらに1000億ドルを追加投資 チップ需要の高まりに対応</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap">https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
