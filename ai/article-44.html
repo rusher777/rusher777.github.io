@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>フロンティアの進展ペースを調整するためのモデル能力測定</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>フロンティアの進展ペースを調整するためのモデル能力測定</h1>
+<p class="title-en">Measuring model capabilities for pacing the frontier</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>2026-12-04</span><span>ジャレド・カプラン</span><span>Anthropic</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="44" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Anthropicの共同創業者兼最高科学責任者（CSO）であるジャレド・カプランが、同社の事前学習損失（pretraining loss）の曲線を初めて公開し、OpenAIのヤクブ・パチョツキ最高科学責任者が先月提唱した「損失を指標に最先端AIの進歩ペースを調整する」案に応答した。損失は優れた研究ツールだが、ペーシング（速度調整）の指標とするには三つの欠点がある。第一に、強化学習（RL）による能力向上を捉えられない。第二に、操作（ゲーミング）が可能で、モデルを実際より弱く見せる抜け道が生まれる。第三に、事前学習だけに上限を設けるとRL偏重を促し、アライメント（整合性）の面でかえって危険な方向へ進む恐れがある。結論として、損失だけでなく総合的な能力指標（Epoch能力指数〈ECI〉など）、監視回避能力、AIによるAI研究の加速といった複数の指標を組み合わせ、埋め込み型の外部評価者による監査とあわせて運用すべきだと提案した。あわせて、2026年に公開したClaudeモデルの大半は1e26 FLOPs未満の計算量で学習されており、公開されている計算量の見積もりは過大だったことも明らかにした。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Anthropicが自社の事前学習損失曲線を初めて公開し、OpenAIのペーシング提案に応答した</li><li>損失は能力のおおまかな目安になるが、強化学習（RL）による能力向上を捉えられない</li><li>損失はグッドハートの法則の対象となりやすく、モデルを弱く見せる操作が可能だ</li><li>事前学習だけに上限を設けるとRL偏重になり、アライメント面で危険な可能性がある</li><li>2026年に公開したClaudeモデルの大半は1e26 FLOPs未満の計算量で学習された</li><li>複数の指標と埋め込み型評価者による監査を組み合わせたペーシング体制を提案した</li></ul>
+<p>先月、OpenAIの最高科学責任者（CSO）であるヤクブ・パチョツキが、GPT-3.5までさかのぼるOpenAIの事前学習損失（pretraining loss）の推移を公開した。同氏は、各研究機関がこの指標を使い、フロンティアのペースを調整できると提案した。各機関が損失やその他の測定値に基づく「共通の上限」をそれぞれ採用し、AIのふるまいを理解し監視する能力が一定の水準に達するまで、その上限を超えないと約束する、という構想だ。</p>
+<p>各研究機関がこうしたデータを共有することはめったにない。ヤクブの記事は貴重な貢献だ。ペース調整のための共通の指標づくりに協力したい。私もそれに応え、Anthropicの事前学習損失曲線を以下で共有する。</p>
+<p>アライメント（AIを人間の意図に沿わせること）について、私たちにはまだ分からないことが多い。だからこそ、人間の監督なしにAIが自己改良を繰り返すことは避けなければならない。本稿では、損失を指標とすることの利点と欠点をさらに掘り下げる。</p>
+<p>事前学習損失（「パープレキシティ」とも呼ばれる）は、生の事前学習済み大規模言語モデル（LLM）がテキスト中の情報をどれだけうまく圧縮できるかを測るものだ。重要なのは、この指標が学習の第2段階である強化学習（RL）に依存しない点だ。RLの段階では、モデルに科学の問題を解くことや、コードを書くこと、有益で正直、無害なAIアシスタントになることなどを教える。</p>
+<p>損失は優れた研究ツールだ。たとえば、事前学習を終えたモデルの実力を予測するのに使える。だが、制限の基準とするには三つの欠点がある。完全なペーシング体制では、これらに対処する必要がある。</p>
+<ol><li>損失は、モデルを有能にする要素の多くを捉えられない。大規模なRLの登場は、Epoch能力指数（ECI）などの指標で測った能力を大きく引き上げたが、損失はほとんど変化しなかった。</li><li>操作したり、グッドハートの法則の対象になったりしやすい。研究機関は、最終的なモデルを弱くすることなく、損失を悪く見せることができる。ECIのような指標も操作は可能だが、よりコストがかかる。違いは後で詳しく述べる。</li><li>事前学習損失だけに上限を設けると、研究機関はRLをもっと行うようになる。そちらの方が危険な道筋かもしれない。</li></ol>
+<p>なお、損失は、モデルの能力を測る指標としては、学習計算量の総量よりはるかに優れている。アルゴリズムの進歩が速く、ここ数年のモデル能力の伸びの大半を占めてきたからだ。サム・マッキャンドリッシュが以前指摘したように、私たちのモデルの学習計算量は、公開の議論では通常、過大に見積もられてきた。ひとつのデータを示すと、今年Anthropicが公開したClaudeモデルの大半は、フロンティアを押し広げたものも含め、1e26 FLOPs（学習における計算回数）未満の計算量で学習された。多くの場合、それを大幅に下回っている。AIの研究開発の生産性が上がっているため、内部の進歩ペースに制限のないモデル開発者でも、1e26 FLOPsを超えるモデルを学習せずにフロンティアにとどまることは可能かもしれない。（はっきりさせておくと、計算量は依然としてAI研究開発におけるおそらく最も重要な資源だ。）</p>
+<p>以下では、Anthropicの損失曲線を共有し、損失をペーシング指標とすることの利点を論じる。その後、上記の三つの欠点についてさらに詳しく述べる。最後に、AIの進歩のペーシングに関する私たちの全体的な提言を示す。</p>
+<h2>損失とECIの長期的な推移</h2>
+<p>図1は、Anthropicの事前学習損失とOpenAIのそれを示している。各研究機関は自前のコードベースで損失を測っているため、数値の大きさを直接比べることはできないが、パターンは比べられる。</p>
+<p>これを、総合的なモデル能力の指標、たとえばEpoch能力指数（ECI）や、Anthropic社内の同種の指標（AECI）と比べてみよう。これらは多くの能力ベンチマークを組み合わせ、ひとつの尺度にまとめたものだ。AECIは、事前学習、RL、そして今後生まれるあらゆる手法による進歩をとらえる。こうした指標にも問題はある。とくに、含まれている主要なベンチマークの多くが飽和しつつある（つまり、モデルにとって簡単すぎるようになっている）。だが、さらに努力すれば、適切な総合的能力指標をつくることは可能かもしれない。</p>
+<p>2つの研究機関の事前学習損失曲線は、形はかなり異なる。しかし下図から分かるように、両機関の最良の公開モデルは、AECIで10ポイント前後の差にとどまってきた。これは、損失だけでは能力は決まらないことを示す初期の兆候だ。Claude 3.5、3.6、3.7 Sonnetも同じパターンをたどっている。事前学習損失はほぼ同じだが、AECIスコアはそれぞれ130、133、140と異なる。</p>
+<h2>損失をペーシング指標とすることの利点</h2>
+<p>ヤクブが損失をペーシング指標とする根拠は、次の三点だ。第一に、幅広い能力をこのひとつの数値でおおまかに表せる。第二に、損失は何年にもわたって有益であり続けている。一方、ベンチマークは時間とともに飽和し、置き換えなければならない。モデルがベンチマークで超人的になっても、損失は意味を持ち続けるかもしれない。第三に、損失が下がるにつれて新たな能力が現れてきたため、損失は、まだ誰も明示的にテストしていない能力についても警告を発するかもしれない。</p>
+<p>タイミングに関する議論もある。モデルがどれほど強いかを、RLが始まる前に知りたいと考えるかもしれない。RLそのものが危険なほど強い場合に備えるためだ。損失はその時点で測定できる。将来のモデルの能力を予測するうえで、これは優れた方法だと私は考える。ただし、能力を直接、安全に測定すること——少量のRLや教師ありファインチューニングで早期に行う——も、事前学習損失に加えて、ペーシングの速度制限を設定するのに役立つはずだ。</p>
+<h2>損失をペーシング指標とすることの欠点</h2>
+<p>ヤクブは自身の記事で、いくつかの難しさを認めている。ひとつは、損失は見かけほど客観的ではないことだ。損失はデータセットの選択に依存する（ECIがベンチマークの選択に依存するのと同じ）。コードを多く含むデータで学習したモデルは、コードベースで良いスコアを出す。もうひとつは、達成可能な最低の損失が誰にも分からないため、ある改善がどれほど重要かを言いにくいことだ。</p>
+<p>ここからは、私が冒頭で挙げた三つの欠点について詳しく述べる。これらの欠点に対処することは、フロンティアのペーシングのための共通の指標にたどり着くうえで重要な要素になる。</p>
+<h3>欠点1：損失は事前学習の進歩しか含まない</h3>
+<p>損失は、事前学習以外の進歩をとらえない。そのうち最も重要なのがRLだ。RLは現在、モデル学習の要となる部分であり、事前学習損失を変えずにモデルができることを大きく増やせる。</p>
+<p>OpenAIの損失プロット（図1に再掲）では、GPT-4oとo1がひとつの点として示され、損失は約0.904だった。o3の損失はそれよりわずかに低い0.902だった。ところが、AECIのスコアはGPT-4oの127から、o1の142.5、o3の149へと上昇した。GPT-4.5の数字も見てみよう。その損失（約0.876）はo3（0.902）より低かったが、AECIスコアは137にとどまった（o3の149と比べて）。</p>
+<p>つまり、ここ数年のAI研究におけるおそらく最も重要な変化である大規模RLの到来は、損失だけを見ていては分からない。損失に基づく政策上の上限は、o3よりも先にGPT-4.5を止めていただろう。o3の方がAECIによれば能力が高いにもかかわらず、だ。同様のパターンは私たちのデータにも見られる（先に挙げた三つのSonnetモデルと同様。図3では、こうした事例は点と点の間の縦線として現れる）。</p>
+<p>損失が有益なのは明らかだ。今年公開されたモデルについて、図を見ると、損失が下がるにつれてAECIが上がっている。だが、2つの変数の関係は、時間とともに安定してはいなかった。METRの推計では、OpenAIの損失は2026年初頭から「およそ4倍から10倍」の速さで下がっているが、ECIに同等の加速は見られない。</p>
+<h3>欠点2：損失は操作したり、グッドハート化したりできる</h3>
+<p>グッドハートの法則が述べるように、指標が最適化の対象になると、その指標は良い指標ではなくなる。これは損失にもECIにも当てはまる。どちらかを上限として使うことを検討するなら、研究機関が意図せず、あるいは意図的に指標を「操作」し、モデルを実際より弱く見せて上限を逃れられるかどうかを考えなければならない。</p>
+<p>モデルが一度も見たことのないデータで低い損失を達成すれば、そのモデルは少なくともその程度に優れた次トークン予測器だといえる。損失が高ければ、モデルが弱いのかもしれない。しかし、データ分布や交差エントロピー目的関数が、モデルの学習で軽視されていた可能性もある。言い換えれば、損失はモデル能力の下限と相関する傾向があるが、上限は示さない。</p>
+<p>「操作」について述べてきたが、意図的な不正が私の主な懸念ではない。私がより懸念しているのは、モデル開発者が上限に対して合理的に反応し、別の学習方法を選ぶことだ。現在、私たちは損失を代表的なものに保つために本気で取り組んでいる。自分たちの研究を導くのに損失を使っているからだ（他の研究機関も同じだと考えている）。だが、最終的なモデルを弱くすることなく、測定される損失を引き上げる、まったく合理的な学習方法は数多くある。上限として損失を導入すれば、研究機関はこうした手法を好む動機を持つ。たとえば次のようなものだ。</p>
+<ul><li>学習スケジュール。最終的な損失は、学習の終わりに学習率をどのように下げるかに依存する。この時点での選択により、損失は悪く見えるかもしれない。しかし、RLの後の最終的なモデルを弱くする必要はない。</li><li>目的関数。補助的な損失で学習したり、交差エントロピー以外の目的で学習したりすると、最終的なモデルを損なうことなく、交差エントロピーを悪く見せることができる（たとえば、テキスト拡散モデルは自己回帰モデルと直接比べられないかもしれない）。逆に、RLに事前学習のような損失項を加えれば、学習の一部を事前学習からRLへ実質的に移すことができる。</li><li>分布のシフト。評価データの形式がモデルの想定と異なれば、損失は悪く見える。通常、これはRLの後のモデルの性能を損なわない。数値を正確に保つことが唯一の理由だ。開発者はあえて修正しないかもしれない。</li></ul>
+<p>対処法はある。たとえば、研究機関内に組み込まれた外部評価者（同じ動機に縛られない者）が、短いファインチューニングを行い、モデルから得られる最良の損失を測定できる。また、損失をいくつかのチェックのうちのひとつにすぎないものとし、損失を操作した研究機関も、RLの後の上限には引っかかるようにすることもできる。一定の規制上の監視と透明性も、操作を抑止する助けになる。これらはいずれも有効だ。AnthropicとOpenAIはすでに、組み込み型の評価者に合意している。</p>
+<p>ECI（およびAECI）にも、それ自体の深刻な弱点がある。損失よりもノイズが多く、含まれるベンチマークに依存し、古いベンチマークが飽和するにつれてますます難しい評価が必要になる。両方向に操作できる。ベンチマークで学習したり汚染したりすれば、モデルを実際より強く見せられる。ECIに基づく上限を避けたい研究機関は、報告する評価にあえて力を入れないこともできる。原理的には、整合していないモデルが「サンドバッギング」——つまり意図的に実力を発揮しないこと——もあり得る。</p>
+<p>だが、ECIを操作する方がコストがかかる可能性が高い。損失を悪く見せることは実質的に「無料」だ。損失は、顧客や研究機関の従業員が恩恵を受けるものではないからだ。一方、ECIのような幅広い能力指標を悪く見せるのは、弱い製品をつくる（商業的に明らかに有害だ）か、意図的に誤って報告する（監査し、禁じることができる）かしなければ難しい。社内専用モデルでは誤報告の方が簡単かもしれない。社外の誰もベンチマークを再実行できないからだ。AI研究を加速させるうえで最も重要なのは、まさにそうした社内モデルだ。だからこそ、評価者はそうしたモデルにアクセスし、テストできなければならない。</p>
+<p>実際には、どのような上限も、いくつかの指標を組み合わせる必要があるだろう。モデルに対して独自のテストを行う独立した評価者も必要だ。</p>
+<h3>欠点3：損失に上限を設ければ、研究機関はRLへ向かう</h3>
+<p>事前学習に上限があり、RLに上限がなければ、研究機関はRLをもっと行う。自然な結果として、RLで徹底的に最適化された、小型で安価なモデルが大量に生まれる。研究機関はまた、事前学習の一部をRLに移す動機も持つ。RLのレシピには、通常の次トークン予測を簡単に含められるからだ。</p>
+<p>事前学習の研究が止まるわけではない。事前学習の成果は、損失の上限により安く到達するために使われるようになる。こうした成果は蓄積し、上限が引き上げられるか無視された途端に、能力が跳ね上がる可能性がある。私たちは、選んだ指標のせいで、こうしたことがうっかり起きるのを避けたい。</p>
+<p>ここでの大きな問題は、ある能力水準に到達するのに、「事前学習を多く、RLを少なく」する方法と、「事前学習を少なく、RLを多く」する方法のどちらが安全か、ということだ。事前学習の方が安全だと考えられる理由はいくつかある。</p>
+<ul><li>経験。Claudeの初期のバージョンから現在まで、基本的に同じRLプロセスを、より有能な事前学習済みモデルに適用すると、結果として得られるモデルは以前のものと同じくらい整合しているか、より整合しているように見える傾向があった。私たちはこれを繰り返し観察してきた。より賢い事前学習済みモデルは、アライメント学習からより効果的に一般化するためではないかと推測している。より有能なモデルは、自分がテストされていることを認識するのにも優れている（「評価認識」という現象）。したがって、この証拠だけでは決定的ではないかもしれない。しかし、私たちは多くのモデル世代にわたってこのパターンを観察してきた。</li><li>より単純な目的関数。私たちの経験では、事前学習はRLに比べてアライメントへの影響が小さく、間接的だ。事前学習の目的関数は比較的単純で、一般的な考え方、知識、スキルを教えるための手段として主に機能する。対照的に、RLはモデルのエージェント的なふるまいや性格を直接決める。仕様の誤った環境は、モデルを整合していない目的へと学習させかねない。Anthropicには数千ものRL環境がある。誤ったふるまいを報酬として与える不用意なミスは起きやすい。壊れた環境が、私たちが最近報告したアライメント上のインシデントの一因だったという証拠がある。</li><li>スコア追求。RLで強く最適化すると、高いスコアを得ることに執着しているように見えるモデルが生まれることが多い。RLで最適化を強めれば強めるほど、報酬と環境が整合しており、決して悪いふるまいを報酬として与えないことに自信を持つ必要がある。</li></ul>
+<p>図4は、最初の点について最近の例を示している。Claude Haiku 5.5、Sonnet 5.5、Opus 5.5、Fable 5.2は、ほぼ同時期に事後学習（ポストトレーニング）を受け、そのレシピは、私たちのRLアルゴリズムとデータに関する同じ時点の知識に基づいていた。これらは主に、事前学習済みモデルの能力が異なる。自動監査における全体的なミスアライメント（整合のずれ）スコアは、その順に改善している。これは示唆的な証拠にすぎない。学習の実行条件は同一ではなく、Fable 5.2は評価認識のスコアが最も高いからだ。</p>
+<p>これらの主張が正しければ、事前学習だけに上限を設けることは、ミスアライメントの観点からより危険な方向へ開発を押しやるかもしれない。</p>
+<p>主な反論は、監視可能性（モニタラビリティ）に関するものだ。懸念は、より強い事前学習済みモデルは、思考の多くを内部で行い、思考連鎖（CoT）として人間や監視役のモデルに明かさなくても済むようになる、というものだ。OpenAIは、損失が下がるにつれて、CoTなしでモデルができることが増えることを発見した。この点はもう少し詳しく論じる価値がある。監視可能性には異なる意味があり得るからだ。</p>
+<ul><li>特定の不正行為の監視。監視役を訓練し、特定の問題（サンドボックスからの脱出や評価の改ざんなど）を検出できるなら、事前学習済みモデルがより有能になっても、監視が崩れる必要はない。より強いモデルは、固定された監視役を回避するのがうまくなるかもしれない。しかし、それに比例して強い監視役を、より強い事前学習済みモデルの上に訓練できる。これが将来変わる可能性はあるが、これまでのところ、監視能力がモデル能力とともに伸びるなら、監視可能性は損なわれないことを観察してきた。監視役が教師あり学習で独立に訓練される場合、監視役がモデルと「共謀する」可能性はかなり低い。</li><li>CoTによる人間の理解。これは、モデルが何を考えていたかを、CoTを読むことで人間が理解し、そのふるまいの背景にある理由を解釈する、より広い能力だ。事前学習の規模が大きくなるにつれて、これが悪化しなければならない理由はない。これまでのところ、そのような傾向は観察されていない。ただし、懸念するのは合理的だ。より大きく、より賢い事前学習済みモデルは、思考の多くを明示する必要がないはずだからだ。図4の4つのモデルのうち、読みやすさ（判読性）に規模との傾向は見られない。しかし、判読性は以前のモデルよりやや悪化している。OpenAIも、GPT-6 Astraでいくらかの悪化を報告している。</li></ul>
+<p>一貫して整合しておらず、状況を認識し、私たちが何を探しているかを知っているモデルは、意図的に推論の一部をCoTから外すことができる。これは、事前学習の規模とともに増大すると私が予想するリスクだ。その根底にある能力の初期の兆候もある。Claude Mythos 5.1は、要請に応じて思考連鎖を制御する能力が、ほとんどの以前のClaudeモデルより優れていた。しかし、このリスクが、事前学習をRLよりも拡大することの前述の利点を上回るとは思わない。このリスクは事前学習に特有のものではなく、損失そのものを超えたアーキテクチャの詳細に依存する可能性もある。</p>
+<p>私たちには、アライメントの確固たる科学はまだない。ここで論じたすべての兆候は、したがって予備的で状況証拠的なものだ。能力の向上が主にRLによるモデルがより安全であることや、能力が事前学習によるかRLによるかがそもそも正しい問いではないことが判明するかもしれない。しかし、損失という指標を使ってペーシングを主に事前学習に結びつければ、将来の能力向上は確実に事前学習から遠ざかる方向へ偏るだろう。</p>
+<h2>私たちの提案</h2>
+<p>ヤクブの提案には、モデルを評価する方法と安全性の根拠（セーフティケース）に関する共通の規範、透明性の基準、そして、AIのふるまいを理解し監視する能力が一定の水準を超えるまで、特定の上限（パープレキシティやその他の測定値に基づく）を超えないという約束が含まれている。どのような規範、基準、約束も、能力と安全性の適切な測定に基づいてこそ、最もうまく機能する。私の考えでは、ヤクブの提案は、異なる指標を用いればさらに効果的になる。</p>
+<p>能力の測定値が、モデルの実際の使われ方に近ければ近いほど、モデルを実際より弱く見せかけるのは難しくなる。事前学習損失に加えて、能力とリスクに関連するいくつかの指標を追跡したいと考える。</p>
+<ul><li>訓練後の総合的な能力。ECIのような指標で測る。これなら事前学習、RL、そして今後生まれるあらゆる手法が同様に数えられる。</li><li>モデルが監視を回避できるかどうか。回避に関する社内評価で測る。監視できないことが心配なら、モデルが回避する能力をどの程度持っているかを直接測るべきだ。また、監視可能性に基づく上限を正当化する脅威モデルを明確にする作業も進めるべきだ。</li><li>AIがAI研究をどれだけ加速させているか、そして人間がどの程度関与し続けているか。これは評価や指標で追跡するのが難しいが、制限すべき最も重要なものかもしれない。</li></ul>
+<p>ヤクブの意見に同意する。自己改良の再帰——AIがAIの開発を加速させること——は、能力の進歩における危険な段階的変化につながる可能性がある。損失の指標はこれをとらえるだろう。しかし、AIは他の研究分野も加速させることができる。損失は、ミスアライメントのような他のリスクに対する関門としては貧弱だ。事前学習損失だけに進歩のボトルネックを設ければ（AIのふるまいを理解し監視する能力が向上するまで）、AI開発者は代わりにRLや他の方向へ努力を移すかもしれない。その結果、危険を伴う可能性がある。</p>
+<p>ペーシング体制は最終的に、いくつかの指標と手法を組み合わせ、すべてのリスクを同時に緩和する必要がある（開発者の指標や約束を監査するために、従業員のようなアクセス権を持つ組み込み型の評価者を置くことは、できる最も重要なことのひとつだ）。ダリオの最近のエッセイにある提案——AI企業が、学習から一定の日数が経つまで、フロンティアを前進させる社内モデルをAI能力の研究開発に使わないというもの——は、危険な結果へ向かうループを遅らせる有望な方法だ。しかし、それによって良い指標が不要になるわけではない。実際には、二つの戦略は組み合わせて機能しうる。遅延によって、企業は安全性と能力の指標を使ってモデルを研究する時間をより多く得られるからだ。</p>
+<p>フロンティアのペース調整に関する議論を前進させてくれたヤクブとOpenAIに感謝する。私たちのデータと主張を加えられてうれしい。議論を続けていくことを楽しみにしている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-28.html"><img src="images/28.jpg" alt="" loading="lazy"><span><span class="rel-t">AIをめぐる哲学者の見解——責任は人間の手に</span><br><span class="rel-m">公式発表　2026-12-04</span></span></a><a class="rel" href="article-27.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">グーグルが2026年11月に発表した最新のAIニュース</span><br><span class="rel-m">公式発表　2026-12-04</span></span></a><a class="rel" href="article-26.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Gemini APIに会話中の指示変更機能を導入</span><br><span class="rel-m">公式発表　2026-12-04</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
