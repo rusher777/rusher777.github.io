@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Qwen4-35B-A3Bが登場：小型・高速・低価格のApache 2.0オープンモデルが標準的なノートPCで動作</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Qwen4-35B-A3Bが登場：小型・高速・低価格のApache 2.0オープンモデルが標準的なノートPCで動作</h1>
+<p class="title-en">Qwen4-35B-A3B stuns: a small, fast, cheap Apache 2.0 open weights model that can run locally on standard laptops</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>2026-12-04</span><span>Carl Franzen</span><span>AI</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="42" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>アリババはQwen4シリーズ初のオープンウェイトモデル「Qwen4-35B-A3B」を公開した。テキスト・画像・動画を理解するマルチモーダルモデルで、100万トークンのコンテキストウィンドウを持ちながら、1トークンあたりに使うのは30億パラメーターのみ。Apache 2.0ライセンスの下で提供される。圧縮版なら18〜25GB程度のメモリで動作し、標準的なノートPCでも動く。独立系ベンチマークでは同規模のモデルを上回る性能を示し、1タスクあたりのコストは0.55ドルと、従来の小型モデル（Qwen3.8-27B）の6分の1以下。データセキュリティとクラウド費用の上昇に悩む企業にとって、自社内で動かせるプライベートAIの選択肢が大きく広がった。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Qwen4-35B-A3BはQwen4シリーズ初のオープンウェイトモデル。Apache 2.0ライセンスで公開された。</li><li>350億パラメーターのうち1トークンあたりに使うのは30億。100万トークンのコンテキストウィンドウを持つ。</li><li>圧縮版は18〜25GB程度のメモリで動作し、24GBのMacBook Airや32GBの中位WindowsノートPCで動く。</li><li>Artificial Analysisのインテリジェンス指数で25を記録。同規模のモデルを5ポイント上回った。</li><li>Qwen CloudのAPI価格は入力100万トークンあたり0.06ドル、出力0.36ドル。1タスクあたりのコストは0.55ドル。</li><li>総パラメーター数は568億2000万で、200億のnグラム埋め込みテーブルと20億のマルチトークン予測ヘッドを含む。</li><li>オープンウェイトではあるが、学習データは非公開のため完全なオープンソースではない。</li></ul>
+<p>アリババはQwen4-35B-A3BをHugging FaceとModelScopeで公開した。第4世代ファミリーで初のオープンウェイトモデルで、許容度の高いApache 2.0ライセンスの下で提供される。</p>
+<p>11月中旬に登場した非公開の最上位モデルQwen4-Maxに続くこのモデルは、テキスト・画像・動画をネイティブに理解し、100万トークンのコンテキストウィンドウを備える。スパースな混合エキスパート（Mixture-of-Experts、MoE）設計で、1トークンあたりに使うパラメーターはわずか30億だ。</p>
+<p>Xでの公式発表で、アリババのQwenチームはQwen4-35B-A3Bについて「高密度のQwen3.8-27Bを上回り、Qwen3.8-Flash-Nextとほぼ同等の性能を約3分の1の規模で実現する」「量子化すれば1基のGPUで動作する」と述べた。</p>
+<p>独立系のArtificial Analysisによる検証も、効率の高さを裏づける。Qwen4-35B-A3Bは現在、総パラメーター数でもアクティブパラメーター数でもパレートフロンティア（最適な効率の境界）に位置する。Artificial Analysisインテリジェンス指数では、総パラメーター数1500億未満、アクティブパラメーター数50億未満のモデルで最も高いスコアを記録し、1タスクあたりの平均コストは0.55ドルだった。</p>
+<p>消費者と企業にとって何より重要なのは、Qwen4-35B-A3Bが1つのタスクで使うニューラルネットワークはごく一部にとどまり、参照データの多くを高価な作業用メモリではなくパソコンの標準ドライブに置くため、日常的なビジネス用ハードウェアで動作することだ。</p>
+<p>Unslothの導入ガイドとMLQ.aiによる初期のハードウェア検証によると、圧縮版のモデルは18GBから25GB程度のメモリで動作する。標準的な24GBのApple MacBook AirやMacBook Pro、あるいは32GBメモリの中位WindowsノートPCでローカルに動かせるほど小さい。</p>
+<p>日常的に使ううえで、より速く快適な動作と長めの文書への対応を求めるチームなら、NVIDIA RTX 4090のような市販のコンシューマー向けグラフィックスカードを搭載したデスクトップPC、AMD Ryzen AI搭載のビジネス用ノートPC、あるいは32GBから36GBのMacBook Proが1台あれば十分だ。</p>
+<p>このコンパクトさにより、自社内でプライベートAIを動かすコストと複雑さは、同等の性能を持つ大型モデルと比べて大幅に下がる。すでにXのユーザーからは、従来はクラウドの大規模モデルにしかできなかった高品質な3Dシミュレーションの設計といったタスクでの性能に驚きの声が上がっている。</p>
+<p>アリババの大型モデルQwen3.8-Flash-Nextは、独立系の知能ベンチマークでわずかに上回る程度で、コーディングや自動化のテストではQwen4-35B-A3Bにむしろ劣る部分もあるにもかかわらず、4〜5倍のメモリを必要とする。そのため企業は128GBの高性能ワークステーションや専用のデータセンター向けグラフィックスカード、複数チップのサーバーラックを使わざるを得なかった。</p>
+<p>データセキュリティとクラウドAI費用の上昇との板挟みにある企業幹部にとって、Qwen4-35B-A3Bはプライベートで自社内に置く自動化を、大規模なデータセンター投資から、チームがすでに持つノートPCやデスクトップPCで直接動くソフトウェアへと変える。</p>
+<p>24GBのMacBook AirでQwen4-35B-A3Bが動く様子は、契約書の読み取りや請求書の監査、コードの作成を消費者向けノートPCで完全にオフラインで行う様子を示す動画で確認できる。</p>
+<h2>テクノロジー：570億パラメーターのスパースエンジンの中身</h2>
+<p>名前は「35B」だが、Qwen4-35B-A3Bはディスク上で568億2000万の総パラメーターを持つ。量子化していないBF16形式のセーフテンサーズでは約113.68GBになる。</p>
+<p>中核の言語モデルは350億パラメーターで、256のエキスパートに分かれている。1つのトークンに対して発火するのは、8つのルーテッドエキスパートと1つの共有エキスパート（合計30億パラメーター）のみだ。</p>
+<p>残りの220億パラメーターは、2つの追加モジュールによるものだ。200億パラメーターのnグラム埋め込みテーブル（第2層に1000万のバイグラムとトライグラムを格納）と、複数ステップにわたって学習した20億パラメーターのマルチトークン予測（Multi-Token Prediction、MTP）ヘッドである。</p>
+<p>nグラムテーブルは、アクセラレーターの計算負荷を増やさずに事実性と構造の品質を高める。ローカル導入ではGPUのVRAMを圧迫せずSSDに置くことができる。一方、MTPモジュールはネイティブの投機的デコーディングを可能にし、トークン生成を高速化する。</p>
+<p>100万トークン（1,048,576トークン）のネイティブコンテキストウィンドウを、メモリを爆発させずに維持するため、アリババは40層のハイブリッドアテンション構成を採用した。モデルの10の繰り返しブロックはそれぞれ、3つのゲーテッド・デルタネット（Gated DeltaNet）線形アテンション層と1つのQwenスパースアテンション層を組み合わせ、4分岐のゲーテッド残差接続でつないでいる。</p>
+<p>線形アテンションは、長いシーケンスでもキー・バリュー（Key-Value、KV）キャッシュの使用量を大幅に抑える。一方、定期的なスパースアテンションは、数百ページのコードやPDF、1時間に及ぶ動画の中でも鋭い想起を保つ。</p>
+<p>開発者は推論の深さを調整するreasoning_effortパラメーター（xhigh、デフォルトのhigh、low、off）でモデルの熟考度合いを上下でき、複数ターンのエージェントループではpreserve_thinkingの切り替えも可能だ。アリババは、複雑なエージェントタスクでは内部推論に最大262,144トークン、最終出力に131,072トークンを割り当てるよう推奨している。モデルカードでは、複数ステップのワークフローで推論の深さを下げると、浅い分析が失敗や再試行を招き、かえって逆効果になる場合があると注意している。</p>
+<h2>製品・価格・導入の現状</h2>
+<p>アリババはQwen4-35B-A3Bを、超低コストのマネージドAPIであると同時に、ローカルやソブリン（自国管理）インフラ向けの主力モデルとして位置づけている。</p>
+<p>Qwen Cloudでは、このモデルはID「qwen4-35b-a3b」で提供され、入力100万トークンあたり0.06ドル、出力100万トークンあたり0.36ドルだ。</p>
+<p>コンテキストキャッシングにより繰り返し入力のコストは95%下がり、暗黙のキャッシュヒットと明示的なキャッシュ読み取りはどちらも100万トークンあたり0.003ドルになる。明示的なキャッシュ作成は、5分間の保存で100万トークンあたり0.075ドル、1時間で0.12ドルだ。Artificial Analysisが算出したブレンド料金は、キャッシュヒット・入力・出力の標準比率7:2:1の下で100万トークンあたり0.0501ドルである。</p>
+<p>マネージドAPIはOpenAI、DashScope、Anthropic互換のSDKに対応し、関数呼び出し、構造化JSON出力、プレフィックス補完、code_interpreter、web_search、web_extractor、pdf_parsing、画像検索といった組み込みツールなどの本番機能を備える。開発者はOpenRouterやModelScopeのAPI-Inferenceサービスを通じてサーバーレスエンドポイントにもアクセスできる。</p>
+<p>セルフホスティングでは、エコシステム統合が公開初日から整った。本番チームはvLLM、SGLang、TokenSpeed、Hugging Face Transformersを使って重みをサーブできる。ローカルの開発者は、llama.cpp、Ollama、Unsloth Dynamic GGUFs、LM Studio、Apple Silicon向けのmlx-vlm、LiteRT-LM向けの公式GGUFビルドをすぐに利用できた。AMDもRyzen AI Max PCとRadeon GPU向けの初日対応を発表した。</p>
+<p>量子化とコンテキスト長によって、ローカルの使用量は大幅に縮む。LM Studioですぐに使えるビルドは約22GBのメモリで動作する。OrcaRouterのローカル導入分析によると、3ビットのUnsloth Dynamic GGUFは、nグラム埋め込みテーブルをSSDにオフロードすることで、短いコンテキストなら18GBに収まる。</p>
+<h2>比較分析：オープンウェイトのライバルと比べてどうか</h2>
+<p>Artificial Analysisインテリジェンス指数v5.0.2（エージェント、コーディング、知識労働、科学分野の9つのベンチマークを合成したもの）で、Qwen4-35B-A3Bはxhighの推論設定で25を記録した。</p>
+<p>Artificial AnalysisがXで指摘したように、これはThinking Machines LabのInkling 2 Mini（20）、Nanbeige4.3-33B（20）、アリババ自身の高密度モデルQwen3.8-27B（20）など同規模のモデルを5ポイント上回る。はるかに大きいInclusionAIのLing-3.2-air（総パラメーター数1240億、アクティブ55億、23）をも上回り、Google DeepMindのGemma 4 26B A4B（アクティブ38億、4）を大きく引き離す。</p>
+<p>このパラメーター規模でQwen4-35B-A3Bを上回る次のオープンウェイトモデルは、アリババの1760億パラメーターのQwen3.8-Flash-Next（28）だ。</p>
+<p>| モデル | 開発元 | 総／アクティブパラメーター数 | コンテキストウィンドウ | ライセンス | AAインテリジェンス指数 | API価格（入力／出力、100万トークンあたり） | 1タスクあたりのコスト（AA） || --- | --- | --- | --- | --- | --- | --- | --- || Qwen4-35B-A3B（xhigh） | アリババ | 570億*／30億 | 100万（AAでは98万4000） | Apache 2.0 | 25 | 0.06ドル／0.36ドル | 0.55ドル || Inkling 2 Mini | Thinking Machines Lab | 264億／34億（実効54億） | 51万2000 | Apache 2.0 | 20 | 0.08〜0.12ドル／0.35〜0.50ドル | 0.59ドル || Qwen3.8-27B（xhigh） | アリババ | 270億／270億（高密度） | 25万6000 | Apache 2.0 | 20 | — | 3.53ドル || Qwen3.8-Flash-Next | アリババ | 1760億**／60億 | 26万2000〜100万 | Qwen Community 1.0 | 28 | 0.15ドル／0.45ドル（推定） | 0.57ドル || Ling-3.2-air | InclusionAI | 1240億／55億 | 25万6000 | MIT | 23 | 0.50ドル／1.00ドル（サードパーティー） | — || Gemma 4 26B A4B | Google DeepMind | 252億／38億 | 25万6000 | Apache 2.0 | 4 | 0.05〜0.15ドル／0.17〜0.60ドル | — |</p>
+<p>*35B MoE＋20B nグラム埋め込み＋2B MTP。**125B MoE＋51B nグラム埋め込み。</p>
+<p>アリババの従来の高密度小型モデルと比べた経済性の飛躍は鮮明だ。Qwen4-35B-A3Bはインテリジェンス指数の1タスクあたり0.55ドルで、Qwen3.8-27Bの3.53ドルの6分の1以下だ。エージェントや科学分野の評価では大きく伸び、Terminal-Bench 4.1では16ポイント上昇して21.2%、CritPt v2物理ベンチマークでは10ポイント上昇して13.5%になった。HLE-Diamondだけが実質的な後退で、4ポイント下がって11.1%だった。</p>
+<p>11月20日に登場したInkling 2 Mini（ループ型トランスフォーマーのMoE設計を採用し、サードパーティーAPIでは入力100万トークンあたり0.08〜0.10ドル、出力0.35〜0.40ドル）との比較では、Qwen4-35B-A3Bはインテリジェンス指数で5ポイント多く、コンテキストウィンドウは2倍、ネイティブの動画入力も備え、1タスクあたりは4セント安い（0.55ドル対0.59ドル）。</p>
+<p>Inkling 2 Miniには速度面の優位性が残る。Artificial Analysisの評価では1タスクあたり平均9分で、Qwen4-35B-A3Bの15.6分（アリババクラウドで1秒あたり219トークン、最初の回答トークンまで17.75秒）を上回る。</p>
+<p>大型モデルとの比較では、様相は微妙だ。アリババの12ベンチマーク公開スイート（Artificial AnalysisとMercor APEX-Agentsリーダーボードの独立系結果を含む）では、Qwen4-35B-A3Bは10のテストでQwen3.8-27Bを上回り、Chartographyでは引き分け（27.8）、GPQAでのみ劣る（86.9対89.2）。</p>
+<p>さらに目を引くのは、3倍の規模を持つQwen3.8-Flash-NextをDeepSWE v1.1（61.8対58.7）、NL2Repo（51.7対48.1）、AutomationBench-AA（57.9対55.9）、HealthBench Professional（47.4対34.8）、Chartography（27.8対24.6）、VideoIndex（52.9対51.4）で上回ることだ。一方でFrontierCode-AA 2.0（16.1対27.1）、Terminal-Bench 4.1（21.2対24.2）、AA-Briefcase v1.1（1,486対1,567 Elo）、GPQA（86.9対91.7）ではFlash-Nextに及ばない。</p>
+<p>サードパーティーのLing-3.2-airの価格（入力0.50ドル／出力1.00ドル）と比べると、Qwen4-35B-A3Bは賢く、はるかに安い。</p>
+<p>ただし、明確なトレードオフもある。Qwen4-35B-A3Bは著しく冗長だ。インテリジェンス指数の評価で1億7500万の出力トークンを生成し、同規模クラスで最下位（16モデル中16位）となり、中央値の9590万を大きく上回った。専門的な医療の長文脈推論（MLCR-AAで5.6%）や生の事実想起（AA-Omniscience v1.1で18.93%の正答率）にも苦戦する。ただし、非ハルシネーション率（幻覚を出さない割合）は79.56%と高く、推測ででっち上げるよりも答えを控えることが多い。</p>
+<p>それでも、アクティブ30億パラメーターのモデルとして印象的ではあるが、Claude Fable 5.2（65）、Gemini 4 Neon（62）、アリババ自身のQwen4-Max（43）といったクローズドのフロンティアシステムには依然として大きく及ばない。</p>
+<h2>ライセンスとオープンウェイトの現実</h2>
+<p>企業の法務・セキュリティチームにとって、Qwen4-35B-A3Bの最大の話題はライセンスかもしれない。</p>
+<p>アリババは重みをApache 2.0の下で公開した。ソフトウェアで最も許容度の高い標準のひとつだ。派生作品を同じ条件で再配布するよう求めるGPLのようなコピーレフト・ライセンスや、月間アクティブユーザー数の上限や競合する商用サービスを制限する独自の「コミュニティー」ライセンスとは異なり、Apache 2.0では、帰属表示と明示的な特許許諾という最小限の条件のもと、組織がモデルをダウンロードし、ファインチューニングし、蒸留し、独自の商用製品内に導入できる。</p>
+<p>ただし技術的には、Qwen4-35B-A3Bはオープンソース・イニシアチブ（Open Source Initiative、OSI）の厳密な定義における完全なオープンソースではなく、オープンウェイトだ。アリババはモデルの重み、アーキテクチャーのコード、参照用のトークナイザーを公開しているが、事前学習と事後学習のデータセットは非公開のままだ。</p>
+<p>そのため、Qwen4-35B-A3BはArtificial Analysisのオープン性指数で100点中39点にとどまる。Mistral Large 4やInkling 2 Smallと同点で、データパイプラインを大幅に開示するNVIDIAのNemotron 3.5 Super VL（83）には及ばない。</p>
+<p>それでも、Apache 2.0への回帰は、Qwenのライセンスをめぐる紆余曲折の1年を経た歓迎すべき原点回帰だ。アリババは2026年3月のQwen3.5-9Bや同年8月のQwen3.8-27Bといった小型のオープンモデルをApache 2.0で出荷し、ファイアウォールの内側で重みを検査しセルフホストする必要のある企業開発者の支持を得た。対照的に、Qwen3.8-Flash-NextはQwen Community License 1.0で出荷され、商用マネージドサービスやワークアシスタントに関する条件が法務レビューを必要とした。さらにその後、CohereのテストでQwen3.8-Flash-Nextの導入が中国への「電話連絡（フォーンホーム）」を試みたことが発覚し、企業のセキュリティー上の精査を招いた。一方、アリババの最上位モデルQwen3.8-Maxは当初オープンウェイトのライセンス問題を未回答のままにし、Qwen4-Maxは今もクローズドのAPI専用提供にとどまっている。</p>
+<p>Qwen4-35B-A3BをApache 2.0で公開することで、アリババは商用ライセンスの障壁を取り除いた。データの国内保管やテレメトリーを懸念する欧米企業に対し、重みを監査し、モデルを完全にエアギャップ（隔離）したソブリン・インフラで動かす法的・技術的な自由を与える。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-33.html"><img src="images/33.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、独立評価機関へのアクセスを制限 アポロ・リサーチ幹部が指摘</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a><a class="rel" href="article-32.html"><img src="images/32.jpg" alt="" loading="lazy"><span><span class="rel-t">フアン氏の議会証言、エヌビディアの問題をさらに大きくする</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a><a class="rel" href="article-31.html"><img src="images/31.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIの年換算売上高、500億ドル前後で停滞と報道</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a><a class="rel" href="article-30.html"><img src="images/30.jpg" alt="" loading="lazy"><span><span class="rel-t">TSMC、アリゾナ工場にさらに1000億ドルを追加投資 チップ需要の高まりに対応</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops">https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
