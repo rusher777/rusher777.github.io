@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AI動画は今や現実を再構成できる――何が本物か、見分けはますます難しく</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AI動画は今や現実を再構成できる――何が本物か、見分けはますます難しく</h1>
+<p class="title-en">AI video can now reframe reality, making it harder than ever to tell what’s real</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>2026-12-04</span><span>Bo Moore</span><span>検証レポート</span></div>
+<img class="hero" src="images/41.jpg" alt="AI動画は今や現実を再構成できる――何が本物か、見分けはますます難しく">
+<button class="fav-btn fav-btn-text" type="button" data-id="41" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>実際の映像を土台に、生成AIで新しいカメラアングルを作り出す「再構成」技術が登場し、完全に本物でも完全に偽物でもない動画が生まれています。ヒッグスフィールドとシーダンス、ワールド・ラブズのアトラス、リード夫妻のボリュメトリック撮影という三つの手法を筆者が試し、調べた検証レポートです。いずれも本物らしく見えますが、生成AIが空白を埋める手法では細部の誤りや整合性の欠如が残ります。一方、生成AIを使わないリード夫妻の手法は最も真実に近く、撮影後の視点変更も可能です。AMDがワールド・ラブズを82億ドルで買収するなど、この分野への投資も進んでいます。やがて問いは「本物か」ではなく「どれだけ本物か」になる、と筆者は結んでいます。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>実際の映像を土台に生成AIで新しいカメラアングルを作る「再構成」技術が登場し、完全に本物でも完全に偽物でもない動画が生まれている</li><li>ヒッグスフィールドとシーダンスは1本の動画や写真から新しいアングルを生成できるが、見えない部分はAIが幻覚で補うため、細部の文字化けや場面間の不整合が残る</li><li>ワールド・ラブズのアトラスは4台のiPhoneで撮影した静止画像から3Dシーンを構築し、動画を一時停止してカメラが周囲を飛び回るバレットタイム風ショットを作れる</li><li>リード夫妻の「メデューサ」は9台のiPhoneとガウススプラッティングでボリュメトリック動画を撮影し、生成AIを使わずに撮影後の視点変更を可能にした最も真実に近い手法だ</li><li>AMDはワールド・ラブズを82億ドルで買収した。本物らしく見えるAI動画が大量に流通すれば、プロパガンダに悪用される恐れがある</li><li>やがて問いは「この動画は本物か」ではなく「どれだけ本物か」になる</li></ul>
+<h2>AI動画は今や現実を再構成できる――何が本物か、見分けはますます難しく</h2>
+<h2>導入</h2>
+<p>AIが生成した動画は本物ではない。だが、実際の映像から始まり、本物の人々を映しながら、偽のカメラアングルから見せられたら、どう感じるだろうか。</p>
+<p>2026年現在、これは仮の話ではない。最新の動画ツールは、現実の世界で撮影した実際の映像を土台として、作り出す動画の基盤にできる。その結果、完全に本物でも、完全にAIの偽物でもないものが生まれる。iPhoneを1台持った1人の人間が、三脚に立てた自撮り動画をAI動画プラットフォームに取り込み、カメラを一度も動かすことなく、複数のカメラアングルや空撮ショットまで生成できる時代になった。</p>
+<p>良い面でも悪い面でも、こうした動画は、テキストプロンプトだけから生成したものより、はるかに本物らしく感じられる。</p>
+<h2>時間を止めるカメラ</h2>
+<p>スマートフォンを2台以上使えば、さらに時間を遅らせることもできる。映画『マトリックス』で有名な、弾丸をよけて飛び蹴りする場面のように、本来は120台のカメラを必要とした撮影だ。ドミノタワーが倒れる場面や、スイカが歩道で爆発する場面など、面白くて複雑な動きのスローモーション動画を撮ったことがあるだろうか。その動きを一時停止し、近づいたり、下から見上げたり、横から眺めたり、360度回り込んだりしながら、飛び回るカメラを操ることができると想像してほしい。その後、再び動きを再開させるのだ。</p>
+<p>こうした動画は、出来事が実際に起きたとおりに捉え、生成AIは1台のカメラでは見えなかった部分を補うためだけに使ったのだとしたら、それは現実だろうか。答えは明らかに「違う」。何十年も「ハリウッドの魔法」の一部だった高度な視覚効果と、さして変わらない。しかし、そうした再構成の技術を1つ試し、さらに2つを調べた結果、こうした作品の本質はそれほど単純ではないと考えるようになった。</p>
+<h2>本物らしさの危うさ</h2>
+<p>こうしたツールが身近になれば、「魔法のような」動画編集機能に人々を夢中にさせる大きな機会が、テック企業にはある。AMDは、こうした新しいツールの一部を手がける企業の1つであるワールド・ラブズ（World Labs）を、82億ドルで買収したばかりだ。完全に本物とは言えない動画がインターネットにあふれる未来は、想像に難くない。もしそうなれば、本物の顔や本物の細部が、違いを見分けるのをさらに難しくするだろう。</p>
+<p>やがて問いは「この動画は本物か」ではなく、「どれだけ本物か」になるかもしれない。答えは、作者の芸術的ビジョンと同じくらい、作者が使ったツールによって左右される場合もある。すべての技術が、空白を埋めるために生成AIを必要とするわけではない。</p>
+<h2>居酒屋のラーメン動画</h2>
+<p>カメラは、ある男性が日本の居酒屋でラーメンを食べる場面から始まる。湯気の立つ麺が箸から垂れるアップ、ラーメンカウンターの後ろからのワイドショット、隣に座る男性の横からのショット、厨房で働く料理人を後ろから捉えたショットへと、素早く切り替わっていく。最後は、湯気の立つ丼から見上げるようなタイトショットで終わる。まるでカメラがスープにわずかに沈んでいるかのようだ。</p>
+<p>そうしたカメラアングルのうち本物は1つだけだと、AIインフルエンサーは主張する。「これはすべて、正面から撮った1本の動画から作られた。シーダンス（Seedance）に1つのプロンプトを与えただけで、ほかのすべてのアングルが作られたのだ」</p>
+<h2>ヒッグスフィールドとシーダンス</h2>
+<p>ヒッグスフィールド（Higgsfield）は、シーダンスを含む複数のAIモデルを内包した、AI動画制作プラットフォーム全体である。初期のテストでは、現実を十分に与えれば、本物そっくりの結果を実際に生み出せた。ほかのほとんどの生成AIツールと同様、ヒッグスフィールドはテキストプロンプトで操作する。生成してほしい内容を記述する。ただし、追加のコントロールや入力オプションが重ねられている。粗い棒人間（スティックフィギュア）の絵から写真、短い動画まで、さまざまなものを提供できる。</p>
+<p>私はまず、スマートフォンで撮影した1本の動画クリップから始め、AIエディターに、後方右側の新しいアングルからその映像を撮り直すよう頼んだ。最初の数回は、はっきりとAIらしく感じられた。手の動きや話し方はうまく再現できたが、空白を埋めた部分には、生成AIの特徴がすべて表れていた。背後の本やポスターの文字が文字化けする、といった具合だ。</p>
+<p>問題は細部だけではない。ヒッグスフィールドは、見えないものは何でも幻覚で補わなければならない。上記のラーメン店の動画を注意深く見れば、1つのショットにだけ現れる3人目の客がいることに気づくだろう。あるアングルでは厨房がバーの横にあり、別のアングルではバーの真後ろにあることにも気づくかもしれない。ラーメン動画は、すべてのアングルが1つのプロンプトから生まれたと主張するが、互いに整合していないように見える。</p>
+<p>現実をもうひとさじ加えれば、幻覚で補う量は減る。別の角度から撮った自宅リビングの写真を1枚追加したところ、モデルが元の映像を「新しい」シーンに再構成する能力に感心した。背景の細部はおおむね正確だった。ズームインして確認すれば、細かい文字がまだ文字化けして見えることはあるが。私を知っている人なら、私の部屋を訪れたことがある人でも、だませるのではないかと思う。</p>
+<p>結局、参照としてどれだけ現実を投入しても、新しいカメラアングルを作るたびに「生成」ボタンを押さなければならなかった。その時点でAIモデルが、私の望むものを推測した。選択のいくつかは間違っていた。実際には静止していたのに、別の部屋から歩いて入ってくるようにされたり、存在しないデスクの前に置かれたりした。</p>
+<p>最終的な製品はおおむね本物に見えたが、本物ではなかった。AIはほかにもさまざまな方法で操作できたはずだ。私のデジタルマリオネットに、別の動作をさせたり、別のことを言わせたり、まったく別の場所でそうさせたりすることも、同じくらい簡単にできたはずだ。</p>
+<h2>ワールド・ラブズのアトラス</h2>
+<p>カメラが増えれば、埋めるべき空白は少なくなるのだろうか。AMDがワールド・ラブズを買収する数週間前、同社はアトラス（Atlas）という「次世代のオムニモデル」を発表した。さまざまな「空間知能」タスクを実行できるという。その1つは、動画をフリーズさせてバレットタイム（弾丸時間）のようなショットを作るもので、ウォシャウスキー姉妹よりもはるかに単純なカメラ構成で実現する。</p>
+<p>ワールド・ラブズのサンプル動画の1つは、ストロベリーレモネードらしい液体が入った瓶を持つ男性のワイドショットから始まる。男性が前に大きく踏み込み、瓶から液体を勢いよくスローモーションで投げ出すと、動画は完全に停止する。カメラは、空中に静止した液体とイチゴの弧を描く流れの周りや下を回り込む。まるで小さなドローンの背中にカメラを載せたかのように、アクションの周りを飛び回る。</p>
+<p>かつては複雑で精密に調整され、間違いなく高価なマルチカメラアレイを必要とした撮影だ。ここでは、iPhoneが4台で済んだ。（液体が飛び散る周りをカメラが回るにつれ、それぞれのiPhoneが見える。）</p>
+<p>アトラスは、静止画像から3Dシーンを構築する。1枚の写真からでも、実際のフレームの外側の景色を生成できる。アウトペインティング（outpainting）と似ている。しかしアトラスは、静止した2D写真の中の物体の奥行きも推定できる。カメラからどれだけ離れているかを3Dで想像し、「深度マップ」として保存するのだ。</p>
+<p>参照画像の間に重なりがあれば、アトラスは共通の形状と深度情報を使って、物事を照合し、つなぎ合わせることができる。いくつかの小さな写真からパノラマ写真を作るのと、ある程度似ている。しかし、参照ビューの間に空白があれば、アトラスは外挿する。「豊富な世界の知識」から引き出して、空白を埋める「妥当な方法」を想像するのだ。4台のiPhoneを円形に配置し、それぞれが同じ被写体の重なる角度を捉えれば、アトラスはその間にあるあらゆる追加のカメラアングルを呼び出すことができる。</p>
+<p>多くの現代のビデオゲームは、説得力のある動きを見せるために必要な「現実」の量を減らすため、同様の技術を使っている。エヌビディアのDLSS（ディープラーニング・スーパーサンプリング、DLSS）やAMDのFSR（フィデリティエフエックス・スーパー・レゾリューション、FSR）などは、AIを使って既存のフレームの間に新しいフレームを推定・生成し、ゲームが実際よりも滑らかに動いているように見せることができる。</p>
+<p>違いは、アトラスがはるかに大きな空白、すなわちまったく異なるカメラアングルの間を外挿できることだ。60フレーム毎秒以上の速度で目に飛び込んでくるビデオゲームのグラフィックスの間の、わずかな違いではない。</p>
+<p>しかし、アトラスは動画を作ることができても、シーダンスやヒッグスフィールドのように、既存の動画全体を「再構成」できるようには見えない。同社のドキュメントによると、動画ではなく各カメラの静止画像をアップロードし、同期した瞬間に各カメラから1枚ずつ画像を書き出すことで、ある瞬間を凍結させることができる。結果として生まれる動画は、1台のカメラによる元の映像から始まり、選んだ瞬間でアクションを一時停止し、カメラが選んだ経路に沿って飛び回る間、動きを止め、次に2台目のカメラの映像を再開する。</p>
+<p>ワールド・ラブズはまた、生成されたビューでは人間の顔、関節のある被写体、細部が変化する可能性があると警告している。空中に静止した液体の複雑な形状や、倒れるドミノタワーは、カメラが周りをズームするにつれて、印象的なほど写真のようにリアルに見える。しかし、よく見ると、カメラが動くにつれて対象物がわずかにずれたり、小さな細部が文字化けして見えたりするような、小さな誤りに気づく。</p>
+<p>ヒッグスフィールドの再構成と同様、こうした凍結した瞬間はトリックを露呈する。しかし、私はこの種の再構成に対しては、はるかに寛容である。忠実度が高く、始まりと終わりが真に本物の動画であるため、ワールド・ラブズは幻想を現実に根ざしたものに保っている。</p>
+<h2>リード夫妻のボリュメトリック撮影</h2>
+<p>空白を埋めるという点で、生成AIがスペクトルの一端だとすれば、もう一端はボリュメトリック・ビデオキャプチャ、すなわち三次元空間の完全な記録である。最近のアップル（Apple）のイベントで、リード夫妻として知られる映画監督デュオ、ウィル・リードとエド・リード（Will and Ed Reid）は、ボリュメトリック動画の撮影・処理の新しい技術を披露した。</p>
+<p>ダンサーが複雑な一連の動きを披露する。体を回転させながら、髪や衣装が動きとともにひらめく。カメラはズームインとズームアウトを繰り返し、ダンサーが動くにつれて角度を調整しながら、アクションは速くなったり、ゆっくりと這うように遅くなったりする。ロボットアームが超高速でカメラを動かし、滑らかな動きを記録する有名なレッドカーペットのグランボット（Glambot）カメラを思い出す。しかし、1つの事前に決められたカメラ経路ではなく、リード夫妻は撮影後に何度でもカメラアングルを調整できる。</p>
+<p>リード夫妻のワークフローは、3D写真家のハリー・ネルダー（Harry Nelder）とVFXアーティストのチャーリー・ケンプ（Charlie Kemp）とともに開発したもので、「メデューサ（Medusa）」と呼ぶ9台のiPhoneのリグを使い、さまざまな重なる角度からシーンを撮影する。その後、ソフトウェアで映像を再構築し、「4D」ガウススプラッティング（Gaussian splatting）を生み出す。</p>
+<p>ガウススプラッティングは、少数の画像や動画から3Dシーンを再構築する技術である。シーンを3Dメッシュとして描画するフォトグラメトリ（photogrammetry）とは異なり、ガウススプラッティングは、位置、色、不透明度などのパラメータを持つ、数十万もの小さな塊（ブロブ）、すなわち「スプラット」として描画する。</p>
+<p>「私たちは内部で、それを一種のデジタル点描画法と呼んできた」と、ウィル・リードは私に語る。「ジョルジュ・スーラ（Georges Seurat）が絵を描いていたとき、キャンバスには何千何万もの小さな絵の具の点が描かれ、近くで見ると点に見える。点描画法だ。しかし、後ろに下がって広いショットとして見ると、川辺の人々のようなシーン全体が見える。ガウススプラッティングは、ある意味でその最先端のデジタル版だ。写真で捉えたシーンを、何百万もの小さなデータポイントと色とぼかしの値として再表現するもので、広いショットとして見ると、写真のようにリアルな画像を表すのだ」</p>
+<p>リード夫妻のワークフローはこの考えを発展させたものだが、第4の次元、すなわち時間を組み込んでいる。重なるカメラ映像でシーンを捉え、すべてをゲンロック（genlock）で正確に同期させることで、各スプラットに速度の値も与えることができる。カメラからのすべてはダビンチ・リゾルブ（DaVinci Resolve）に取り込まれ、画像シーケンスとして書き出され、次に彼らが「アトラス」と呼ぶカスタムソフトウェアに送られる。ワールド・ラブズのアトラスとは混同しないでほしい。このソフトウェアは、各フレームをポイントクラウドに変換し、機械学習を使ってすべてをつなぎ合わせる。</p>
+<p>その結果は、ほかの高度なガウススプラットと同様、自由に視点を変えられる、写真のようにリアルなビデオゲームの世界のようだ。ただし、元の9台のカメラが捉えたおおむね120度の視野の範囲内にとどまる限りにおいてである。</p>
+<p>「画像が重ならなければ、その間にあるものは分からない」と、リードは言う。「空白を生成したり埋めたりはしていない」。つまり、彼らのカスタムソフトウェアは3D再構築に機械学習を使っているが、生成AIは関与していない。「私たちはほかのカメラと同じように、ハードウェアによる制約を受ける。だが、すべてが同じシーンを指しているなら、120度の視点が得られる」と彼は言う。</p>
+<p>リード夫妻のワークフローは、生成AIのアプローチよりも確かにはるかに多くの入力データを必要とする。9台のカメラが毎秒60フレームで撮影すれば、10秒のクリップで5400フレームになる。しかし、その結果は最も真実に近いものでもある。メデューサのリグは、シンプルな三脚に立てた数台のスマートフォンよりも複雑だが、グランボットの巨大なロボットアームや、かつての120台のカメラによるバレットタイム用リグよりも、はるかにコンパクトで、持ち運びやすく、利用しやすい。</p>
+<p>リード夫妻はすでに、このリグとソフトウェアをナイキ（Nike）のコマーシャル撮影に使っている。複数のメデューサでコンサートやスポーツイベントのようなライブパフォーマンスを撮影し、その映像を仮想現実（VR）で移動できる3Dシーンに構築する未来を想像している。</p>
+<h2>信頼の行方</h2>
+<p>映画館に入って、キアヌ・リーブス（Keanu Reeves）が実際に弾丸をよけられないことを理解するのは、1つのことだ。しかし、実際の映像を取り込んでいるため本物らしく見えるAI生成動画が、簡単に制作され、広く配信されるようになると、フィードに流れてくるものを信頼するのははるかに難しくなる。AIモデルが現実を模倣する能力を高めるにつれて、AI動画はますます目立たずにすり抜け、現実を偽造し、プロパガンダを広める人々を力づけるようになる。</p>
+<p>AIによる再構成のすべてが悪用されるわけではない。リード夫妻のワークフローのように、生成AIをまったく使わない方法もある。こうした技術は、高度で映画的な映画製作を民主化するかもしれない。少なくとも、あからさまなAIスロップ（AI slop）に不快感を覚える人々にとって、こうした動画をそれほど不快に感じさせないものにするかもしれない。</p>
+<p>それでも、これらの企業の一部は、デジタルマリオネットの操作を喜んで許すだろうと私は思う。核心は、糸を引く人を信頼するかどうかだ。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-19.html"><img src="images/19.jpg" alt="" loading="lazy"><span><span class="rel-t">私のAI買い物エージェントはブラックフライデーで失敗した</span><br><span class="rel-m">The Verge　2026-12-04</span></span></a><a class="rel" href="article-40.html"><img src="images/40.jpg" alt="" loading="lazy"><span><span class="rel-t">トランプ大統領、フアンCEO支持を揺るがす──それとも</span><br><span class="rel-m">The Verge　2026-12-05</span></span></a><a class="rel" href="article-38.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">マイクロソフト、CopilotのAIアプリ作成ツール「Copilot Code」をWindows Insider向けに提供開始</span><br><span class="rel-m">The Verge　2026-12-05</span></span></a><a class="rel" href="article-37.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">中国とつながりのあるハッカー、AIを使ってFBIとCIAを攻撃した可能性 米紙報道</span><br><span class="rel-m">The Verge　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat">https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
