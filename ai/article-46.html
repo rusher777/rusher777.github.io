@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ジェンスン・フアン氏は「覚えていない」</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ジェンスン・フアン氏は「覚えていない」</h1>
+<p class="title-en">Jensen Huang does not recall</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>2026-12-06</span><span>Anthony Ha</span><span>AI</span></div>
+<img class="hero" src="images/46.jpg" alt="ジェンスン・フアン氏は「覚えていない」">
+<button class="fav-btn fav-btn-text" type="button" data-id="46" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>エヌビディアのジェンスン・フアン最高経営責任者（CEO）は、下院外交委員会との非公開証言で「覚えていない」と138回、「分からない」と122回述べたことが、委員会の声明と公開された議事録で明らかになった。ブライアン・マスト委員長はフアン氏を「意図的な盲目」だと批判した。フアン氏はアリス・フアン氏との不倫関係を認めた一方、セキュリティ・クリアランスやメガスピードの審査資料、接触の日付など基本的な質問には繰り返し記憶にないと答えた。マスト氏とジョン・ムーレナー氏は、年末までに輸出管理法案を可決するよう議会に求めている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>フアンCEOは下院外交委員会の非公開証言で「覚えていない」と138回、「分からない」と122回述べた。</li><li>マスト委員長はフアン氏を「意図的な盲目」だと批判し、議事録の全文が公開された。</li><li>セキュリティ・クリアランスの保有状況やメガスピードの審査資料について、フアン氏は繰り返し記憶にないと答えた。</li><li>アリス・フアン氏との不倫関係は認めたが、接触の日付については「覚えていません」を繰り返した。</li><li>中国の情報機関との関係については、彼女が工作員やスパイだと思ったことはないと否定した。</li><li>委員会メンバーが苛立ちを募らせる場面もあり、「記憶障害があるのですか」という質問も出た。</li><li>マスト氏とムーレナー氏は、年末までの輸出管理法案の可決を求めた。</li></ul>
+<p>エヌビディアのジェンスン・フアン最高経営責任者（CEO）は、下院外交委員会との非公開証言で「覚えていない」と138回、「分からない」と122回述べた。委員会の新たな声明によると、そうだという。</p>
+<p>火曜日のフアン氏の証言の後、委員会のブライアン・マスト委員長（共和党）は、窮地にある同経営者を「意図的な盲目」だと批判した。基本的な質問をされても、繰り返し無知を主張したという。今や、議事録の全文が公開され、一般の人々が自分で読めるようになった。</p>
+<p>あるやり取りでは、下院の中国共産党に関する特別委員会の委員長を務めるジョン・ムーレナー氏（共和党）が、フアン氏に国家安全保障上のクリアランス（機密情報へのアクセス資格）を保有しているか尋ねた。フアン氏は「時々、議員」と答えた。</p>
+<p>マスト氏が、フアン氏が保有する具体的なクリアランスについて尋ねると、同経営者は「確かではありません、議員」と述べた。マスト氏は続いて具体的なクリアランスのレベルを挙げた。フアン氏はそのたびに、「分かりません」「詳しくありません」「覚えていません」と答えた。</p>
+<p>同様に、フアン氏がメガスピードについて尋ねられたときもそうだった。メガスピードではアリス・フアン氏が幹部を務めていた。フアン氏は、シンガポールのチップ企業をクラウドアクセスの提携先として承認する前に、エヌビディアが標準的な「顧客審査」を行ったと述べた。だが、実際に審査資料を見たかどうかを追及されると、繰り返し「覚えている限りでは、いいえ」と答えた。</p>
+<p>ジェンスン・フアン氏とアリス・フアン氏との関係についての質問もあった。（マスト氏が「あなたはアリス・フアン氏と会った以上のことをした」と述べると、フアン氏の弁護士ジョシュア・レヴィ氏が口を挟んだ。「口調を適切にしていただきたい」。マスト氏は「適切だ」と答えた。）</p>
+<p>同CEOは、アリス・フアン氏と不倫関係にあったこと、そしてその時期に政府のセキュリティ・クリアランスを保有していた可能性が高いことを認めた。だが、アリス・フアン氏との接触の日付を尋ねられると、繰り返し「覚えていません」と述べた。</p>
+<p>フアン氏は、より具体的な答えもした。「アリス・フアン氏が中国の情報機関と連絡を取っていたという報道」について追及されたときだ。同氏はこう主張した。「彼女が中国の情報機関の工作員やスパイだと思ったことは一度もない。米国政府の誰からも、防御的ブリーフィングを受けたことはない」。</p>
+<p>軽く墨消しされた、印刷のみの形式ですら、議事録は委員会メンバーがフアン氏の答えにうんざりしていったことを示唆している。ある場面では、レヴィ氏がフアン氏は「質問に応えようとしている」と述べた。マスト氏は答えた。「明らかに応えていない。だが、いい試みだ」。</p>
+<p>その後、質問者の1人（身元は墨消しされているように見える）が、フアン氏が証言の前にメガスピードに関するエヌビディアの業務記録を確認したかどうか尋ねた。フアン氏は、今やおなじみの「覚えている限りでは、いいえ」と答えた。</p>
+<p>質問：数週間前に我々が要請した、今まさに行われているこの面談の準備として、メガスピードに関する業務記録を確認したかどうか、覚えていないのですか。</p>
+<p>回答：そうは思いません。</p>
+<p>質問：フアンさん、あなたには記憶障害があるのですか。</p>
+<p>別の場面では、フアン氏は「今日の証言について、ホワイトハウスから何らかの指示を受けたか」と尋ねられ、「絶対にない」と答えた。だが、レヴィ氏は後にこう述べた。「情報を開示しないよう、ホワイトハウス法律顧問室から指示を受けたことはない。ホワイトハウス法律顧問室から指針を示すメールを受け取り、その指針を持っている」。</p>
+<p>議事録に関する声明の中で、マスト氏とムーレナー氏は、フアン氏の「我が国の安全保障における自らの役割に対する意図的な盲目」への批判を繰り返した。</p>
+<p>両氏はこう述べた。「フアン氏の才知を疑う者はいない。だが、同氏は中国のスパイ活動の現実的な脅威と、悪意ある手に渡った場合に同氏のチップが米国にもたらしうる危険を理解する必要がある。我々は引き続き同氏に責任を問う。議会は年末までに輸出管理法案を可決しなければならない」。</p>
+<p>火曜日の下院証言の後、フアン氏は木曜日に上院銀行・住宅・都市問題委員会にも出席した。そこでは、両党の上院議員が繰り返し同氏の信頼性と信用性を攻撃した。エヌビディアは今週、規制当局への提出も遅らせた。フアン氏の不倫関係や他の幹部の行動を調査する時間がさらに必要だと述べた。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-48.html"><img src="images/48.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとアンソロピック、新たに見つかった暗号技術の脆弱性は「差し迫った脅威ではない」と発表</span><br><span class="rel-m">TechCrunch　2026-12-06</span></span></a><a class="rel" href="article-47.html"><img src="images/47.jpg" alt="" loading="lazy"><span><span class="rel-t">ユーチューブ、「完全にAI」の楽曲を購読料分配の対象から外すと発表</span><br><span class="rel-m">TechCrunch　2026-12-06</span></span></a><a class="rel" href="article-52.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">自信満々の誤答1つで社員はAIから離れる　VCがそのリスクを前提にClaude連携を構築した方法</span><br><span class="rel-m">VentureBeat　2026-12-05</span></span></a><a class="rel" href="article-45.html"><img src="images/45.jpg" alt="" loading="lazy"><span><span class="rel-t">エヌビディア、SECへの新提出文書で経営陣の責任を指摘 フアン氏めぐる調査続く</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/">https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
