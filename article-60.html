@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>大半の人は間違っている。次のドローン戦争に勝つのは官僚制である。本気で言っている</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>大半の人は間違っている。次のドローン戦争に勝つのは官僚制である。本気で言っている</h1>
+<p class="title-en">Most of You Are Wrong: Bureaucracy Will Win Us the Next Drone War. Seriously.</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>2026-12-03</span><span>Dustin Thomas and Jason Kaneshiro</span><span>Cogs of War</span></div>
+<img class="hero" src="images/60.jpg" alt="大半の人は間違っている。次のドローン戦争に勝つのは官僚制である。本気で言っている">
+<button class="fav-btn fav-btn-text" type="button" data-id="60" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米軍ドローンの課題は製造格差だけではない。部品と供給者への信頼を、進化する設計の速度に合わせて確立することである。国防契約管理局のブルーリストは、明確で予測可能な基準、システムと評価の分解による証拠の再利用、共有情報の継続的更新という三原則で官僚制を再設計し、信頼の確立を速めている。部品単位で検証すれば同一部品の再評価を避けられ、新規参入も促される。次のドローン戦争では、戦いながら製造し、製造しながら適応し、信頼を遅らせずに築く必要がある。その両方を可能にするのは、適応のために設計された官僚制である。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>官僚制は組織の規模拡大を可能にする規則と手続きであり、問題はその適応速度にある。</li><li>ブルーリストは、明確な基準、評価の分解と証拠の再利用、共有情報の継続的更新という三原則で信頼を速く確立する。</li><li>ブルーリスト引き継ぎ後、システム追加の速度は3倍になったが、手作業の評価は規模拡大の壁になる。</li><li>部品単位で信頼を検証すれば、同一部品の評価を繰り返さずに済み、新規参入も容易になる。</li><li>信頼のモジュール化は耐空性や兵器の安全性など他の評価にも応用でき、機関間で証拠を共有できる。</li><li>基準は企業の投資先を誘導する。ただし準拠費用が高くなれば既存供給者の保護につながる危険もある。</li><li>評価者の増員だけでは足りず、再利用可能な証拠とAIツールで評価作業そのものを減らす必要がある。</li></ul>
+<p>米軍ドローンの現状を考えるとき、人々は製造格差を埋めることに目を向けがちである。そして、その格差を埋める障害を考えるとき、規制、官僚制、サプライチェーンを指摘することも珍しくない。官僚制は本質的に、組織が規模を拡大できるようにする規則と手続きの集合である。もちろん問題は、国防総省の官僚制が、それが監督する技術、脅威、製造システムと同じ速度で適応できないことである。ドローン製造（とりわけ迅速対応型の製造）の速度が加速するにつれ、ドローンの部品と供給者への信頼を確立することが、ますます重要な時間的制約になっている。急速に進化するドローンを生産するために、相互に結びついた産業システムとサプライチェーンを保護し、検証することに焦点を当てた新しいモデルが必要である。</p>
+<p>それが、国防契約管理局（DCMA）のブルーリストでわれわれが構築しようとしているものである。われわれの経験は、官僚制は再設計し、モジュール化できることを示している。次の三つの原則に従えば、信頼は速く動くシステムに追いつくことができる。明確で予測可能な基準の確立。既存の証拠を作り直すのではなく再利用できるよう、システムと評価を分解すること。そして、システムが変化する中で組織が信頼データを発見し再利用できるよう、共有され継続的に更新される情報の維持である。</p>
+<p>これらの原則を実践に移すには、共有のデジタル基盤と分散した評価能力が必要である。検証済みのプラットフォーム、部品、評価、基準が、利用者、購入者、検査者によって継続的に更新され再利用されることを可能にするためである。われわれは今、その基盤を構築している。人員の比例的な増加なしに信頼を規模拡大することが目標である。</p>
+<h2>より速い手続きの構築</h2>
+<p>2年前、ブルーリストの一員は革新チームの一員だった。そのチームは、軍のチームが新たな作戦上の製造要求にどれだけ速く応答できるかを示そうとした。War on the Rocksの記事「Print. Crash. Reprint（印刷し、墜落させ、再印刷する）」で、われわれはチームが24時間以内にドローンを物理的に設計し、製造し、飛行させることができた一方、試験場でドローンを飛ばす承認を得る官僚的手続きが物事を遅らせた経緯を記録した。これらの煩雑な手続きは、数年にわたる長い取得周期を経る兵器システムに信頼を組み込むために設計されたものである。週単位や月単位の周期で進化し、絶え間ない実験を現実的にするほど安価なドローン設計のためではない。</p>
+<p>その記事の数カ月後、ピート・ヘグセス国防長官の覚書「ドローン優位の解放（Unleashing Drone Dominance）」は、ドローン生産の急速な規模拡大を求め、ブルーリストを国防革新局（DIU）からわれわれのチームへ移管し、それを規模拡大する任務を与えた。過去の経験は、官僚的手続きが技術に追いつくには遅すぎること、そして手続きを全面的に再設計しなければならないことをわれわれに教えた。</p>
+<p>各軍はすでに、戦術的末端における製造（Fabrication at the Tactical Edge）の何らかの形を実験している。これは、ドローンと部品の分散製造を、単なる維持機能ではなく作戦能力として扱う構想である。組織全体の議論は今、「製造できるか」から「製造したものをどう信頼するか」へ移りつつある。そこにブルーリスト・チームが当てはまる。ドローン運用者を念頭に規則を再構築し、信頼が速度と規模をもって確立できるようにすることがわれわれの目標である。</p>
+<p>われわれの方法は機能している。ブルーリストを引き継いで以来、システムが追加される速度を3倍にしながら、そのサプライチェーンのより深い評価も行っている。だが、その作業の多くは今なお証拠の手作業による収集と審査を必要とする。無人システム、部品、構成の数が増えるにつれ（ドローン優位プログラムのガントレット競技や、国内ドローン部品製造に対する最近の8億2,000万ドルの条件付き融資確約を考えよ）、これらの手作業の手続きは規模拡大が難しくなる。</p>
+<p>軍の部隊が新たな任務のためにドローンを必要とする場面を想像してほしい。製造業者が設計し納入するのを待つ代わりに、部隊はすでにブルーリストにある部品の在庫を保持し、それらを中心に航空機を設計し、現場で組み立てる。部隊は依然として適用される飛行・運用要件に従う必要があるが、それらの部品についてすでに完了したサプライチェーン評価を繰り返すべきではない。</p>
+<p>部隊がブルーリストにない部品を必要とする場合はどうか。最近の政策変更により、指揮官は指定された条件の下で特定の小型ドローンと部品を購入し試験するより大きな権限を与えられている。これにより、それらの新しい部品が並行して評価される間、実験を進めることができる。そして承認されれば、その部品は同じ評価を繰り返すことなく他のドローン設計に使用できる。</p>
+<h2>すでに存在するもの</h2>
+<p>ブルーリストは、国防総省、米政府、産業界のパートナーのために、準拠した無人システムと部品を集約する参照ポータルである。その意図は、無人部品がより大きなシステムの一部になる前に信頼を生み出し、データが敵に流れることを防ぎ、潜在的な紛争の間も戦時のサプライチェーンが利用可能であり続けることへのある程度の保証を持つことである。</p>
+<p>ブルーリストの候補システムは、何かが対象国から来ていないかを判断するための物理的な分解と検査に加え、サプライチェーン評価、業者の外国所有・支配・影響の評価、基本的なサイバー衛生評価を受ける。これらの評価は独立しており、確立された基準に従う。そのため製造業者は何が期待されるかを知り、評価者は何を見るべきかを知る（これまでの物理的検査は、製造業者のサプライチェーン提出物における不正確さと欠落を明らかにしてきた）。各評価は異なる問いに答え、異なる組織によって、異なる時期に実施でき、異なる速度で更新できる。</p>
+<p>ブルーリストは、その視野をシステムとプラットフォームの検証から、部品の検証へも拡大する過程にある。これは、二つの異なる業者が検証のためにドローンを提出し、二つのプラットフォームの間で部品の半分が同一である場合、まったく同じ部品について同一の評価を行う必要がなくなることを意味する。これには、すべての分解から得られたすべての情報を集めて単一のサイトに統合し、リストを拡大することが伴う。</p>
+<p>この共有デジタルプラットフォームはまもなく、業者、認定評価者、セキュリティ組織、政府の意思決定者を、すべて同じ情報で結びつける。認定評価者は最終的に、部品、副部品、チップがすでに評価されているかを確認し、作業の重複を避けられるようになる。さらに、プラットフォームのすべての部品が「ブルー」であれば、認定評価者は業者の外国所有・支配・影響、運用ソフトウェア、その他のシステムレベルの要素を評価することになる。</p>
+<p>もちろん、信頼できる部品のデータベースは、新しい供給者が素早く参入できる場合にのみ有用である。調達要件への準拠は、外国製部品を信頼できる部品に置き換えることを要求することでドローン製造の費用を上げるかもしれない。だがブルーリストは、信頼できる部品を見つけやすくし、製造業者が既存の評価を再利用できるようにすることで、信頼できる代替品を見つけ、準拠を証明する費用を下げる助けになる。</p>
+<p>われわれは、ブルーリストで評価できる新興企業と技術を発見するために、一部はその目的で「Game of Drones（ドローンのゲーム）」を創設した。評価は政府、個々の製造業者、協力する企業によって資金提供されうる。部品供給者は、単一の評価を通じて市場に参入できるべきである。</p>
+<p>信頼をモジュール的に扱うこの概念は、他の評価にも適用できる。ソフトウェアの更新は、モーターや飛行制御装置の出所についてすでに知っていることを無効にすることなく、別のサイバー評価を必要とするかもしれない。企業の所有権の変更は、別の外国所有・支配・影響の審査を必要とするかもしれないが、ドローンを再び分解する必要はない。われわれの目標は、変化したもの、または期限切れになったものだけを再試験することである。信頼と準拠は、新しいプラットフォームが登場するたびに信頼を繰り返し再構築するのではなく、実用上最も低いレベルで確立されるべきである。</p>
+<p>その含意は、ブルーリストが評価する信頼の種類をはるかに超えて広がる。耐空性、バッテリーの安全性、兵器の安全性など、他の種類の信頼にも適用できる。連邦航空局（FAA）、連邦捜査局（FBI）、エネルギー省のようにドローンのリスクを評価する異なる組織は、依然として独自の認証決定を行うことができる。だが、ブルーリストのような関連する外部の証拠を再利用できるべきである。これを機能させるには、一つの巨大なデータベースは必要ない。むしろ、異なるデータベースが通信し情報を共有できるようにする、共有されたデータ基準とインターフェースの集合が必要である。</p>
+<p>われわれは、部品と供給者が変化し、古い設計が時代遅れになる中でも、もう一つの巨大な官僚制を作ることなく、古い評価への信頼を維持する方法を探っている。定期的な見直し、製造業者の報告、AIによる追跡、的を絞った監視はすべて役割を持ちうるが、それぞれに費用がかかる。したがって、安定したままである必要があるものと、適応を許せるものとを区別する必要がある。基準とインターフェースは、可能な限り明確で予測可能である必要がある。証拠、評価方法、実施は、技術に追いつくためにより速く変化できる。そして基準自体が変化しなければならず、それらの変化は、産業界が対応できるほど透明で慎重であるべきである。</p>
+<p>従来の軍事要件を追加することは、しばしば安価な商業システムを高価な軍事取得プログラムに変えてしまう。それは適応的戦闘と、戦術的末端における製造の背後にある概念に真っ向から反する。</p>
+<h2>備蓄のためではなく、規模拡大のために構築する</h2>
+<p>米軍は、より多くのドローン生産を、より速く必要としている。だから、それらを戦場に投入するために大きなサプライチェーンリスクを受け入れる誘惑は理解できる。だが、潜在的な敵の部品を中心に生産を規模拡大するだけではなく、明日のための回復力のある安全な産業基盤を真に育てる戦略的決定を下していることを確実にする必要がある。</p>
+<p>ドローン優位プログラムは、基準が単に準拠を確立するのではなく、企業がどこに投資するかに影響を与えうることを示している。そのサプライチェーンの枠組みは、四つの段階にわたって調達要件を段階的に厳しくし、製造業者が生産を拡大しながら、より信頼できる部品と供給者を増やす時間を与える。基準は事前に公表されており、企業は将来のガントレットで競争するために必要となるサプライチェーンに投資できる。</p>
+<p>これが機能するのは、官僚制と工場の双方に内在する性質のためである。両者は製品とサービスを規模拡大することに本当に長けている。同期し、認証し、専門化し、そして最も重要なことに標準化する。迅速に規模拡大するには、広く理解された標準的な規則の集合が必要である。明確な規則と共通の基準は不確実性を減らし、並行した統合を加速する。製造業者であれ、評価者であれ、セキュリティ専門家、運用者、取得担当官であれ同じである。</p>
+<p>だが、これらの同じ強みは硬化し、組織（あるいはそれに対処する誰も）が適応することを難しくし、既存の供給者を保護し、競争を阻害する。官僚制は最終的に、創設された使命を達成することよりも、自らの手続きを保持することに関心を持つようになる。ブルーリストもこれらのリスクと無縁ではなく、われわれはそれらを避けようとしている。準拠を証明することが高価すぎるか遅すぎる場合、特に小規模企業にとって、ブルーリストは新しい供給者を奨励するのではなく、意図せず既存の供給者を保護する可能性がある。</p>
+<p>われわれは、国防総省のサイバーセキュリティ成熟度モデル認証（CMMC）プログラムで同様の課題を見てきた。われわれはその実施を支援している。準拠を示す費用は、小規模事業者が競争する余裕があるかどうかへの懸念を高めている。われわれはその経験から学ぼうとしており、そのチームの専門知識をブルーリストの取り組みに持ち込んでいる。</p>
+<h2>評価の加速</h2>
+<p>ガントレットだけでも、評価に対する相当な需要を生み出し、利用可能な認定評価者の能力の多くを消費している。われわれの認定評価者は当初、国防革新局の競争的公募を通じて選定され、製造業者と直接契約する。われわれはその価格を設定せず、能力と競争を高めるために評価者の数を拡大しようとしている。その能力の拡大には投資が必要だが、評価者は需要が続くという確信なしに投資することに躊躇する。われわれは評価者のプールを拡大しようとしているが、将来の評価者も、必要な人員と能力に投資することを正当化するために、より明確で長期的な需要のシグナルを必要としている。</p>
+<p>だが、評価者を追加するだけでも十分ではない。彼らが繰り返さなければならない作業の量も減らす必要がある。そこに、モジュール的な信頼と、デジタル基盤を通じて評価者の間で共有される再利用可能な証拠が極めて重要になる。これはわれわれが始めた手続きだが、さらなる作業が必要である。国防総省はサプライチェーン評価のためのAIツールも探っており、われわれはその作業を支えるためにデータの共有を始めた。これらのツールはすでにサプライチェーンの分析を助けているが、その調査結果は依然として検証を必要とする。物理的な分解データをより多く集めるにつれ、それらを使ってツールを改善し検証でき、将来の評価を加速し費用を下げることができる。</p>
+<p>仕事量が増えるたびに評価者を雇うことなく、より多くのシステム、より多くの部品、より多くの構成を評価できるようにする必要がある。そしてこれは空中のドローンで止まるべきではない。地上、水上、水中の無人システムは、しばしば同様の部品と供給者を使用する。</p>
+<h2>妥当性の速度での信頼</h2>
+<p>われわれの以前の実験は、新しいドローンを数時間で製造できることを教えてくれた。だが、速く製造することは、それを信頼できなければあまり意味がないことも教えてくれた。次の戦争はその両方を要求する。われわれは戦いながら製造し、製造しながら適応し、どちらも遅らせることなく信頼を確立する必要がある。今日われわれが構築するサプライチェーンが、戦争に直面したときにそれを続けられるかを決める。それには共通の基準、分散した作業、並行した継続的な評価、そして技術が変化するたびに作り直すのではなく再利用できる証拠が必要である。</p>
+<p>それが官僚制のように聞こえるなら、それは官僚制だからである。だが、この形態の官僚制は最初から適応のために設計されている。透明な基準は産業界の投資を可能にする。再利用可能な証拠は新しい設計をより速く進めることを可能にする。分散した並行評価は、信頼が生産とともに規模拡大し、最新のボトルネックになるのではなくなることを可能にする。</p>
+<p>信頼は速度を可能にする。基準は規模を可能にする。次のドローン戦争には、その両方を行う官僚制が必要である。</p>
+<p>ダスティン・「ウィズ」・トーマス大佐は、国防契約管理局の特別プログラム司令部の司令官である。以前は国防契約管理局の無人システム実験司令部を指揮し、そこで国防総省のブルーリスト・プログラムを率いた。Game of Dronesを創設し、以前は無人航空機の迅速な設計、製造、飛行を示す取り組みであるブラック・フェニックスを率いた。その仕事は、防衛革新、適応的製造、新興技術の配備加速に焦点を当てている。</p>
+<p>ジェイソン・カネシロ氏は、ブルーリストを支援する国防契約管理局の広報専門家である。退役軍人省ニュージャージー医療システム、国防兵站局部隊支援、米陸軍戦闘能力開発司令部兵器センターでも広報職を務め、米陸軍予備役の兵卒広報専門家も務めた。</p>
+<p>表明された見解は著者自身のものであり、国防総省、空軍省、国防契約管理局の見解を必ずしも反映するものではない。</p>
+<p>※編集方針として、War on the Rocksは、米議会の法律によって名称が変更されない限り、米国防総省に異なる名称を用いない。</p>
+<p>画像：アイリン・ヘルナンデス中尉（DVIDS経由）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-61.html"><img src="images/61.jpg" alt="" loading="lazy"><span><span class="rel-t">米国のAIを停滞させずに、中国製ITインフラを段階的に排除する方法</span><br><span class="rel-m">War on the Rocks　2026-12-02</span></span></a><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">ヘグセス国防長官の戦争大学改革、その根拠は示されていない</span><br><span class="rel-m">War on the Rocks　2026-12-04</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/cogs-of-war/most-of-you-are-wrong-bureaucracy-will-win-us-the-next-drone-war-seriously/">https://warontherocks.com/cogs-of-war/most-of-you-are-wrong-bureaucracy-will-win-us-the-next-drone-war-seriously/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
