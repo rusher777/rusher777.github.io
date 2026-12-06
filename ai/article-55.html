@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Google Labsの「Pillowfort」で2D・3Dゲームを作成</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Google Labsの「Pillowfort」で2D・3Dゲームを作成</h1>
+<p class="title-en">Create 2D and 3D games with Google Labs&#x27; Pillowfort</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>2026-12-04</span><span>Elliott Breece</span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="55" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Google Labsは、2D・3Dゲームを制作・リミックス・共有できる実験的キャンバス「Pillowfort」を公開した。Gemini 4モデルファミリーで構築され、計画やスケッチから始め、キャンバス上で直接変更を指示し、リンク共有やZIP書き出しができる。ustwo studiosやplaiなどのパートナーと初期テスターのフィードバックを取り入れた。まず米国、インド、日本など7カ国で18歳以上を対象に展開し、その他の地域は待機リスト制とする。今後数カ月以内にPlaygroundへの直接公開も可能になる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Gemini 4基盤のゲーム制作キャンバスPillowfortを公開した</li><li>スケッチやアセットのアップロード、キャンバス上での直接指示に対応する</li><li>リンク共有によるリミックスとZIP書き出しができる</li><li>米国、インド、日本など7カ国で18歳以上へ展開を開始した</li><li>今後数カ月以内にPlaygroundへの直接公開が可能になる</li></ul>
+<p>Pillowfortは、Google Labsの実験的なキャンバスである。プレイ可能な2D・3Dゲームの構築、反復改良、書き出しができる。</p>
+<p>本日、Google Labsの新しい実験的ゲーム制作キャンバス「Pillowfort」を紹介する。2D・3Dゲームの制作、試行錯誤、リミックス、共有のためのものだ。</p>
+<p>ゲーム制作者の働き方は多様である。そのためGoogleとパートナーは、複数の面からAIゲーム制作を前進させるべく協力している。Googleの実験プラットフォームPlaygroundでは、テキストプロンプトでカスタムゲームを構築できる。コーディングは不要だ。さらにUnity Sparkのクローズドベータでは、プロ水準の2D・3Dの仕組みとUnityランタイムを備えたゲームを、Playgroundへ直接持ち込める。</p>
+<p>Gemini 4モデルファミリーで構築されたPillowfortは、人工知能（AI）とのハンズオンな共創のために設計されている。アイデア、アップロードしたスケッチ、他のゲームのリミックスから始められるウェブベースのゲーム制作キャンバスだ。Pillowfortは、繰り返しの多いセットアップ、コード、アセット生成を引き受けることで、制作者が主導権を握り続けられるようにする。制作者は仕組み、ペース、美術、感触に集中できる。</p>
+<h2>ゲーム開発者とともに構築した</h2>
+<p>われわれは当初から、ゲーム制作者と直接提携してきた。ustwo studiosやplaiといったスタジオに加え、独立系ゲーム制作者や初期テスターのコミュニティーが、Pillowfortでオリジナルゲームを構築し、何がうまくいくかを記録してきた。</p>
+<p>そのフィードバックが、本日公開する内容を形作った。</p>
+<ul><li><strong>計画、自分の美術作品、あるいはその両方から始める：</strong>コンセプト、仕組み、プレイヤー、視覚スタイルに関するいくつかのガイド付き質問から始めることも、手描きのスケッチやカスタムアセットを最初からアップロードすることもできる。アップロードしたものがモデルの学習に使われることはない。</li><li><strong>チャットだけでなく、キャンバス上で直接変更を指示する：</strong>ライブゲームを一時停止し、画面上に直接丸を描いたり、スケッチしたり、コメントをピン留めしたりして、調整したい箇所を示せる。会話形式の編集と組み合わせられる。</li><li><strong>自分の作品をリミックスし、他の人にもリミックスさせる：</strong>ホストされたリンクを共有すれば、他の人がブラウザでプレイしたり、自分のアイデアへ編集可能なコピーをリミックスしたりできる。プロジェクト全体をZIPファイルとして書き出し、自分の手でさらに進めることもできる。</li><li><strong>近日公開――Playgroundへの公開：</strong>今後数カ月以内に、ゲームをGoogleのPlaygroundへ直接公開できるようになる。</li></ul>
+<h2>ショーケースゲームをプレイし、リミックスする</h2>
+<p>Pillowfortは、スタジオパートナーと初期テスターによる厳選ゲームショーケースとともに公開する。どのゲームにもブラウザですぐ入り、動作を確認し、リミックスを押して自分の編集可能なコピーをフォークできる。</p>
+<h2>Pillowfortを試し、われわれとともに構築する</h2>
+<p>PillowfortはGoogle Labsの初期の実験であり、あらゆる立場の制作者コミュニティーとともに、開かれた形で構築している。本日から、Pillowfortはまず米国、インド、日本、メキシコ、ナイジェリア、パキスタン、フィリピンで18歳以上の利用者へ展開し、その他の地域では待機リスト制とする。</p>
+<p>labs.google/pillowfortで試し、Google LabsのDiscordに参加して、構築したものを共有し、リミックスを交換し、次にほしいツールを伝えてほしい。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-54.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">MedGemma 2を発表：医療向けの最も先進的なオープンモデル</span><br><span class="rel-m">公式発表　2026-12-04</span></span></a><a class="rel" href="article-27.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">グーグルが2026年11月に発表した最新のAIニュース</span><br><span class="rel-m">公式発表　2026-12-04</span></span></a><a class="rel" href="article-26.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Gemini APIに会話中の指示変更機能を導入</span><br><span class="rel-m">公式発表　2026-12-04</span></span></a><a class="rel" href="article-53.html"><img src="images/53.jpg" alt="" loading="lazy"><span><span class="rel-t">暗号技術の最近の進展に関するOpenAIとAnthropicの共同声明</span><br><span class="rel-m">公式発表　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/">https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
