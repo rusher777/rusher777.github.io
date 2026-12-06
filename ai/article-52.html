@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>自信満々の誤答1つで社員はAIから離れる　VCがそのリスクを前提にClaude連携を構築した方法</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>自信満々の誤答1つで社員はAIから離れる　VCがそのリスクを前提にClaude連携を構築した方法</h1>
+<p class="title-en">One confidently wrong answer can drive employees away from AI. Here’s how a VC firm built its Claude integration around that risk</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>2026-12-05</span><span>Patrick Blumenthal</span><span>AI</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="52" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ベンチャーキャピタルのドレイパー・アソシエーツは、CRMや共有ドライブ、面談記録、市場データなど自社の知識基盤をMCPサーバー経由でClaudeにつなぎ、投資チーム全員が日常的に使うシステムを構築した。筆者は、定着を決めたのは検索の精度ではなく、間違えたときに利用者が根拠を確認できる設計だったと主張する。すべての記録に情報源、記録ID、リンク、取得時刻を付け、回答前に参照先の実在をサーバー側で検証する「引用の契約」を課した。加えて数カ月間は読み取り専用とし、書き込みを認めた後もプレビューと明示的確認、書き込み専用トークン、全書き込みのログを義務づけた。その結果、投資メモ向けの競合調査は半日から数分に短縮され、利用者は最初の1週間を超えて使い続けた。信頼こそが機能であり、検索は配管にすぎないというのが結論である。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>企業の57％がAIエージェントの自信満々な誤答を目にしたことがあるというVentureBeat調査（101社）が議論の出発点である。</li><li>ドレイパー・アソシエーツは、1万5000件超の連絡先、4900件の共同投資家、1900件の面談記録などをMCPサーバー経由でClaudeにつないだ。</li><li>平均的な正確さよりも、間違えたときに利用者が行動前に見抜けることが重要だと筆者は主張する。</li><li>出典のない回答はバグとする「引用の契約」を、モデル任せにせずサーバー側で強制した。</li><li>数カ月間読み取り専用とし、書き込み追加時もプレビュー、明示的確認、書き込み専用トークン、ログ記録を義務づけた。</li><li>投資メモ向け競合調査は半日から数分に短縮され、定着の要因は検索性能ではなく信頼だったと結論づけた。</li></ul>
+<h2>自信満々の誤答1つで社員はAIから離れる　VCがそのリスクを前提にClaude連携を構築した方法</h2>
+<p>リード画像：CleoPtolemy、Midjourneyで作成。</p>
+<p>企業の57％が、人工知能（AI）エージェントが自信満々に間違える場面を目にしたことがある。VentureBeatが今年、101社を対象に行った調査で明らかになった。実際の数字はもっと高いと筆者は推測する。問題になる誤答は、誰も報告しないからだ。誰かが質問し、自信に満ちた回答を受け取り、それに基づいて行動し、後になって間違いに気づき、静かにツールを使うのをやめる。チケットは発行されず、事後検証も行われない。ツールはただ使われなくなる。</p>
+<p>筆者はこの問題に、少し変わった立場から直面している。ベンチャーキャピタル（VC）の投資家であり、ここ数カ月、AIを自社が知るあらゆる情報につないできた。デモではない。パートナーが起業家との面談に入る前に使う記録だ。その経験で、何が本当に難しい問題なのかという考えが変わった。</p>
+<h2>つないだもの</h2>
+<p>ドレイパー・アソシエーツは、400社を超える企業に23億ドルの資金を運用している。その背後には1万5000件を超える連絡先、4900件の共同投資家、1900件の面談記録がある。それらは顧客関係管理（CRM）システム、共有ドライブ、文字起こしされた面談に分散し、まだ会ったことのない企業についてはライセンス契約した市場データセットもある。筆者はそれらすべてを、モデル・コンテキスト・プロトコル（MCP）サーバーを通じてClaudeにつないだ。MCPは、自社システム上でモデルがツールを呼び出せるようにするオープンな標準である。投資チーム全員が毎日使っている。「前回この企業と何を話したか」と聞けば、電話が始まる前に回答が返ってくる。</p>
+<p>それを動かすまでに数週間かかった。人々に使い続けてもらうのは別の問題であり、検索の質とは何の関係もなかった。</p>
+<p>写真：パトリック・ブルーメンタール／ドレイパー・アソシエーツ提供。Claudeの中で「ブーム・スーパーソニックについて概要を教えて」との依頼に答えるドレイパー・ブレイン。</p>
+<h2>最初の1週間がすべてを決める</h2>
+<p>このシステムの利用者はパートナーとプリンシパルである。文書は読まず、バグ報告もしない。電話の前に一度試す。正しければ、もう一度試す。自信満々に一度でも間違えれば、5つのタブを開く元のやり方に戻り、理由は言わない。1カ月後に、誰も使っていないことに気づく。</p>
+<p>したがって設計上の問いは、決して「どれだけ正確にできるか」ではなかった。平均的な正確さは利用者には見えない。問いはこうである。間違えたとき、行動に移す前に、その人が間違いだと見抜けるか。それはモデルの性質ではなく、回答の性質である。あらゆる主張には、その根拠となった記録が伴わなければならず、利用者はクリックして確認できなければならない。</p>
+<p>筆者は2つ目のユースケースを追加する前に、それをコードベースのルールにした。出典のない回答はバグである。</p>
+<h2>引用の契約</h2>
+<p>そのルールは、実際には次のような形になる。自社の情報源からシステムに入るすべての記録には、引用が付いてくる。情報源のシステム、記録ID、リンク、取得時刻である。ツールは、そのように届いた記録だけから回答するよう作られている。回答が返る前にチェックが走り、すべての参照が、その呼び出しでサーバーが実際に取得した記録を指していることを確認する。主張を記録に結びつけられない場合、その主張は落とされるか、不確実だと表示される。</p>
+<p>重要な言葉は「契約」である。これは、モデルに何かが届く前にサーバー側で強制される。最後にモデル任せにはしない。引用をモデルに任せれば、ほとんどの場合は引用を出す。しかし出さないときこそ、まさに引用が必要だったときである。</p>
+<p>正直な限界が1つある。チェックが走るのは、サーバーが返すものに対してである。その上にモデルが書く文は、そうするよう指示しているからルールに従う。その部分を強制する方法はまだ見つかっていない。チームにはそう伝えてあり、彼らはそれでよいと考えている。すべての回答の背後にある記録がワンクリック先にあり、彼らが実際に見るからである。</p>
+<h2>読み取り専用にし、変更前にはプレビューを示す</h2>
+<p>2つ目のルールは、正確さではなく権限に関するものだった。数カ月の間、このシステムはすべてを読み取ることができたが、何も変更できなかった。人々が幻覚（ハルシネーション）と呼ぶ失敗の多くは、実はそうではない。エージェントが、誰も許可していないことを行うのである。小さな会社では、誰も許可していないこととは、通常、CRMへの静かな書き込みである。</p>
+<p>チームが書き込みを求めたとき、筆者は3つの制約付きでそれを追加した。すべての書き込みは、何が変わるのかを正確にプレビュー表示し、明示的な確認を伴って依頼が戻ってくるまで何も書き込まれない。書き込みには、記録を一覧できない別の書き込み専用トークンを使う。漏れたキーで記録を追加・編集できても、読み取ることはできない。そしてすべての書き込みはログテーブルに記録される。最初の悪い書き込みは事後検証の対象となり、その記録がほしくなるからである。</p>
+<p>どれも高度な仕組みではない。それが要点である。最も安価な権限の境界である読み取り専用が、どんなモデル更新よりも多くの信頼を買った。</p>
+<h2>得られたもの</h2>
+<p>得られたのは利用の定着であり、それは唯一意味のある方法で測られた。人々は最初の1週間、電話の前に使い、使い続けた。投資メモのために競合状況を把握する作業は、半日の調査から数分になった。パートナーは会議に向かう途中の電話から質問する。</p>
+<p>それがどこから来たのか、正確に述べたい。より良い検索からではない。埋め込み（エンベディング）、再ランキング、ベクトルストアは、今日のツールなら1週間の作業であり、十数社のベンダーが同じ構成を売っている。定着は、チームがシステムの作り話を一度も見つけなかったこと、そして、もし作り話をすれば見抜けると知っていたことから来た。信頼こそが機能であり、検索は配管だった。</p>
+<h2>これから作る人へ</h2>
+<p>最初のツールを作る前に引用のルールを書き、データが入る場所で強制すること。使う人々がそれ以上を求めるまで読み取り専用のままにし、求められたときはプレビューを示して「はい」と言わせること。初日からすべての書き込みを記録すること。</p>
+<p>より多くの企業がモデルを自社の非公開データにつなぐにつれ、調査の数字は上がり続けるだろう。最初の1週間を生き残るツールは、間違えたときに、回答がその根拠の出どころを語るツールである。</p>
+<p>パトリック・ブルーメンタール氏は、ドレイパー・アソシエーツのスイス人ベンチャーキャピタリストである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-48.html"><img src="images/48.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとアンソロピック、新たに見つかった暗号技術の脆弱性は「差し迫った脅威ではない」と発表</span><br><span class="rel-m">TechCrunch　2026-12-06</span></span></a><a class="rel" href="article-47.html"><img src="images/47.jpg" alt="" loading="lazy"><span><span class="rel-t">ユーチューブ、「完全にAI」の楽曲を購読料分配の対象から外すと発表</span><br><span class="rel-m">TechCrunch　2026-12-06</span></span></a><a class="rel" href="article-46.html"><img src="images/46.jpg" alt="" loading="lazy"><span><span class="rel-t">ジェンスン・フアン氏は「覚えていない」</span><br><span class="rel-m">TechCrunch　2026-12-06</span></span></a><a class="rel" href="article-45.html"><img src="images/45.jpg" alt="" loading="lazy"><span><span class="rel-t">エヌビディア、SECへの新提出文書で経営陣の責任を指摘 フアン氏めぐる調査続く</span><br><span class="rel-m">TechCrunch　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/orchestration/one-confidently-wrong-answer-can-drive-employees-away-from-ai-heres-how-a-vc-firm-built-its-claude-integration-around-that-risk">https://venturebeat.com/orchestration/one-confidently-wrong-answer-can-drive-employees-away-from-ai-heres-how-a-vc-firm-built-its-claude-integration-around-that-risk</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
