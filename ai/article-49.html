@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ロボットの訓練方法、OdysseyのCEOオリバー・キャメロンに聞く</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ロボットの訓練方法、OdysseyのCEOオリバー・キャメロンに聞く</h1>
+<p class="title-en">How to train your robot, with Odyssey CEO Oliver Cameron</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>2026-12-06</span><span>Nilay Patel</span><span>インタビュー・ロボティクス</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="49" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OdysseyのCEOオリバー・キャメロンが、自動運転車とロボットの作り方そのものが間違っていたと主張し、動画で訓練したAIワールドモデルで現実をシミュレーションし、その中でロボットを訓練する手法を語りました。人間が実体験から運転を学ぶように、汎用的な物理知能には広い学習が必要だといいます。対談では、ワールドモデルと大規模言語モデルの違い、訓練データと強化学習、安全性とアライメント、推論コスト、中国との競争、5年後のコンピュータ像まで幅広く議論されています。約7,000語のインタビュー書き起こしの内容を、話題ごとに詳しく日本語化しました。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>OdysseyのCEOオリバー・キャメロンは、自動運転車とロボットの作り方そのものが間違っていたと主張する</li><li>動画で訓練したAIワールドモデルで現実をシミュレーションし、その中でロボットを訓練するのがOdysseyの手法である</li><li>ワールドモデルは動画のピクセルから学び次のフレームを予測する。現在のモデルOdyssey-3は140億パラメータで、ランプを点けるタスクの推論コストは約20セントと見積もられる</li><li>訓練データはインターネット上のスキル動画と「物理AIデータ企業」のマーケットプレイスから得ており、データはライセンスを受けている</li><li>推論コストは下がり続け、ローカル実行とクラウド接続の両方が進む。家庭内ロボットでは接続の死角でも機能することと信頼が不可欠である</li><li>真の試金石は家庭内のヒューマノイドであり、ロボットは予想より早く経済に入ってくるという</li></ul>
+<h2>ロボットの訓練方法、OdysseyのCEOオリバー・キャメロンに聞く</h2>
+<p>元自動運転業界の幹部は、私たちはロボットの作り方を間違えてきたと考え、動画で訓練されたAIがそれを直せると主張する。</p>
+<p>今日のDecoderは、AWS re:Inventカンファレンスで収録した公開収録である。ゲストはOdysseyの最高経営責任者（CEO）オリバー・キャメロン。OdysseyはAIワールドモデルを作る企業である。</p>
+<p>キャメロンは長年、自動運転車に携わってきた。彼は、業界は間違った道を進んでしまったと考えており、さらには汎用ロボットの作り方そのものが間違っていたと考えている。その秘密は、世界をシミュレーションし、そのシミュレーションの中でロボットを訓練することにある。パテルはこれを「ロボットが学ぶためのビデオゲーム」と表現する。しかし、ほとんどのビデオゲームのエンジンは物理法則が正確ではない。キャメロンの考えでは、動画で訓練されたAIのワールドモデルを作り、現実を正確にシミュレーションできれば、その中でロボットを訓練できる。これがロボット爆発を解き放つ秘密になり得るし、ワールドモデルの市場は巨大になり得る。</p>
+<p>パテルは、このようにロボットを作ることが何を意味するのかについても、多くの疑問を持っていた。『ターミネーター』的なシナリオだけでなく、特に家庭用ロボットに関する、より日常的な安全性とアライメント（人間の価値観との整合）の懸念がある。</p>
+<p>パテルはまた、これらのロボットの計算処理がどこに置かれるのか、他にどのような技術が必要になるのか、自動運転車は存在すべきなのか（キャメロンにはその点について見解がある）、そして中国との競争についても知りたかった。</p>
+<p>キャメロンはそのすべてを深く掘り下げることに前向きだった。最後は、将来コンピュータがどのような姿になるのかについて話し合った。パテルはこれを「古典的なDecoderらしい話題」と評している。</p>
+<p>始める前に案内がある。YouTubeでDecoderを購読してほしい。新しいエピソードは毎週月曜日と木曜日に公開される。</p>
+<p>では、Odyssey CEOのオリバー・キャメロンである。始めよう。</p>
+<p>※このインタビューは、長さと分かりやすさのために軽く編集されている（原文の編集注記）。以下、約7,000語の書き起こしの内容を、話題ごとに詳しく日本語化する。書き起こしの中盤にはThe Verge購読者向けの広告なしDecoderの案内が挿入されているが、インタビュー内容ではないため、ここでは扱わない。</p>
+<h3>ロボットはいつ仕事を奪うのか</h3>
+<p>パテルは最初の質問として「ロボットはいつ私たちの仕事をすべて奪うのか」と尋ねた。キャメロンは、時期を特定するのは難しいと答えた。自動運転車の業界では、日付を口にして多くのトラブルを招いた。ただし見方の一つとして、ロボットは人々が予想するよりも早く経済に入ってくる。自動運転車はすでに一部の運転の仕事を奪い始めており、それは加速していくという。</p>
+<h3>キャメロンの経歴と、大規模言語モデルの進歩との比較</h3>
+<p>パテルが「あなたは自動運転車の出身で、Cruiseにいたのか」と確認すると、キャメロンはCruiseのプロダクト担当副社長だったと答えた。</p>
+<p>パテルは、大規模言語モデル（LLM）が「まだら」な能力から、コーディングや数学での魔法のような瞬間へ進んだ経緯と比較した。キャメロンは、依然としてまだらで何でもできるわけではないが、可能性が見える地点に到達した、という趣旨で応じた。</p>
+<h3>ワールドモデルをどう評価すべきか</h3>
+<p>パテルは、任意のロボットを制御できるワールドモデルを、LLMの知能とどう比較して評価すべきかと問うた。キャメロンは、後知恵で言えば、私たちは自動運転車の作り方をずっと間違えてきたし、議論の余地はあるが、長年にわたりすべてのロボットの作り方を間違えてきた、と答えた。人々を責めるつもりはなく、当時はAIの能力が異なっていたという。</p>
+<h3>人間の運転との類推</h3>
+<p>キャメロンは、人間はどう運転を学ぶかと問いかけた。人間は成長し、17年間の人生経験を経て、親の車で練習し、運転免許試験を受ける。それでも世界中のどこでも、どんな車にも乗って運転できる。人間はルールを教え込まれるのではなく、実体験から学ぶ。自動運転車を作るなら、実体験から学び、どこでもどんな車でも運転できる知能を作るべきである。これまでのロボティクスと物理AIのほとんどは狭く、制約が多かった。汎用的な物理知能には、より広いアプローチが必要だという主張である。</p>
+<h3>Odysseyの使命と創業の経緯</h3>
+<p>パテルがOdysseyの使命を説明するよう求めると、キャメロンは、使命は「世界について学び、世界をより良くすること」だと答えた。私たちが存在する世界、愛する人々、社会について学ぶことであり、世界をよく理解することが素晴らしい使命になるという。</p>
+<p>創業の経緯として、当初はインタラクティブな動画生成のアイデアから始まった。「月へ飛ぶ猫」のようなプロンプトを入力すると、探索できるビデオゲームのような動画が得られるというものだ。これらは今でいう初期の狭いワールドモデルだった。モデルの能力を高めていくうちに、その内部に、LLMが持つ汎用知能のような汎用的な物理知能が存在することに気づいた。現在のモデルはOdyssey-3である。</p>
+<h3>ワールドモデルとは何か</h3>
+<p>パテルは、LLMはインターネット上の大量のテキストから学び、次のトークンを予測するのに対し、ワールドモデルは何を学ぶのかと問うた。キャメロンは、ワールドモデルは動画、すなわち時間経過に伴うピクセルから学び、次のフレームを予測すると説明した。ボトルの例を挙げる。ボトルを押し倒す動画があれば、モデルはフレームごとに何が変化したかを分析し、その変化のパターンを学ぶ。その後、将来のフレームをシミュレーションできる。これを使ってロボットを訓練する。例えばヒューマノイドがガラスのコップを持ち上げたい場合、ワールドモデルがその結果をシミュレーションし、ロボットはシミュレーションの中で試行錯誤して学ぶ。物理知能とは、世界を理解し、世界がどう変化するかを理解し、どう行動すべきかを理解する知能であるという。</p>
+<h3>Odyssey-3の訓練とデータ</h3>
+<p>パテルは、ワールドモデルを3世代訓練してきたこと、現在Odyssey-3であることを確認し、訓練の様子、データセットの入手先、計算量について問うた。キャメロンは、データはインターネット上のスキル動画に加え、「物理AIデータ企業」のマーケットプレイスから得ていると答えた。パテルが「物理AIデータ企業とは何か」と尋ねると、キャメロンは、奇妙な用語だが、過去1年でほぼ新しい産業として生まれたもので、工場のライン作業員が一人称視点で作業を記録するような動画を収集する企業群だと説明した。パテルはこれを実体験との比較で捉え、食洗機の片付けが嫌いだという自身の実体験の例を冗談交じりに挙げた。</p>
+<h3>LLMの発展経路との比較と脆弱性</h3>
+<p>パテルは、LLMは次のトークン予測から始まり脆弱だったと指摘した。Bingがニューヨーク・タイムズ紙面でケビン・ルースに言い寄った出来事を、個人的に重要な瞬間として挙げる。その後、強化学習を行い、エージェントを作るためのハーネスを構築した。ワールドモデルも同じ経路をたどるのか。自動車における強化学習は安全ドライバーだったという指摘も添えた。</p>
+<p>キャメロンは、両者はまったく異なる技術的経路だと答えた。自動運転車は安全が極めて重要で、決定的ではないにせよ、より予測可能なシステムである。一方、言語モデルはエンドツーエンドのシステムであり、テキストを入力すると大きなモデルがテキストを出力する。ワールドモデルもエンドツーエンドである。パテルが「今後6か月以内にワールドモデルにも推論の等価物が現れるのか、ワールドモデルは推論すべきなのか」と問うと、キャメロンは、すでに中間・事後訓練の強化学習をモデルに実装していると答えた。</p>
+<h3>ワールドモデルにおける強化学習</h3>
+<p>パテルが「ロボットが倒れたら、それを報酬にするようなものか」と問うと、キャメロンは、完全にはそうではないと答えた。現実世界からのフィードバックループを持つ興味深い研究経路は確かにある。ロボットがタスクを試み、成功と失敗に応じて報酬が与えられる。モデルに正しい報酬を促す方法が重要である。例として、モデルがテキストの想像が苦手な場合でも、テキストをより良く想像することへの報酬にさらすことで改善するという説明があった。</p>
+<h3>AI安全性の議論と「neuralese」</h3>
+<p>パテルは、AI安全性をめぐる終わりのない議論に触れた。Anthropicのダリオ・アモデイが減速を訴えるブログ記事を発表したことについて、パテルは「彼はGoogleが先行するたびにそうする」と冗談を言った。Microsoft AIのCEOムスタファ・スレイマンはDecoderに何度も出演しており、「制御が今最も重要であり、モデルにneuralese（人間には理解できない内部言語）で話させるべきではない」と言うだろうと、パテルは紹介した。</p>
+<p>キャメロンは、ワールドモデルが何をするよう訓練されているかと、言語モデルが何をするよう訓練されているかを知ることが重要だと答えた。運転や音楽演奏のような「フロー状態」の例を挙げる。考えなくても自然にできる認知的タスクがある一方で、「止まって、考えよ」と言わなければならないタスクもある。ワールドモデルの訓練目的は言語モデルとは異なるので、必ずしも言語で推論させるべきではない。物理知能は直感的でフロー的なものであるという。</p>
+<h3>『ターミネーター』シナリオの危険性</h3>
+<p>パテルは、物理的であるがゆえに『ターミネーター』シナリオの危険性ははるかに高いと言った。物理的に顕在化し得るし、データセンターを切ればすべて消えるわけではない。キャメロンは、物理システムの安全性に関する研究は、非常に重要で必要な新しいフロンティアだと応じた。</p>
+<h3>会社規模と組織</h3>
+<p>パテルがOdysseyの人数を尋ねると、キャメロンは80人強だと答えた。パテルはAIラボの組織構造は奇妙だと指摘し、「1人の人間と50のエージェント、もう1人の人間」という構図を挙げた。キャメロンは笑いながら、それはまさに起きていることだと認め、最近「従業員としてのエージェント」というメモを書いたと明かした。フロンティア研究は非常に長い時間軸で、斬新な手法に取り組むものである。80人のうち研究チームの内訳は、3つの領域におおむね均等に分かれているという。</p>
+<p>人材競争についてパテルが「ロボットに取り組めることだけが魅力なのか」と問うと、キャメロンはそうではないと答えた。物理知能企業の爆発的な増加があり、ロボットに取り組める場所は多くなる。Odysseyはそのための実績を提供してきたという。</p>
+<h3>意思決定</h3>
+<p>パテルは、最先端で多くの意思決定を迫られる中での決め方を尋ねた。「AIに聞く」という冗談も交えた。キャメロンは、キャリアの初期にはすべての意思決定が存亡に関わるものに感じられたが、次第にそうではなくなったと答えた。社内のモットーの一つとして、間違えることは構わないが、同じ間違いを繰り返してはならないという考え方を紹介した。</p>
+<h3>研究と製品化、計算資源とデータの経済学</h3>
+<p>パテルは、興味深い研究タスクをどう製品につなげるのかと問うた。OpenAIのMicrosoftとの100億ドルの資金調達について、あまり報じられていない側面として、単に計算資源を買っていたわけではない点に触れた。キャメロンは、小規模な実験を大量に行い、大規模なクラスターで人々があらゆる種類の実験を実行していると答えた。小規模実験で有効なものを大規模な訓練に拡大する。</p>
+<p>データが高価になっている点について、パテルは初期モデルではデータが安価だったと指摘した。キャメロンは、資本主義が働いていると答えた。大手ラボがデータを必要とし、それを供給するエコシステムが台頭する。今日購入するデータの多くはかなり高価だが、エコシステムが成長すれば安くなる。データのリクエストについては、3社のデータ企業にメールすれば、翌日には「編み物をする人々の動画」のような依頼データの収集を始めるという例を挙げた。パテルが「『グランド・セフト・オートVI』の動画が欲しいと言って、入手方法は知りたくないという、もっともらしい否認なのか」と冗談を言うと、キャメロンは否定し、データはライセンスを受けており、データ企業は同意やプライバシーなど多くの面で規則に従わなければならないと答えた。</p>
+<h3>推論コストとオープンウェイト</h3>
+<p>パテルは、ワールドモデルが発展するにつれて経済性がどうなるかに関心を示した。キャメロンは、推論コストは下がり続け、ほとんど何も払わなくてよくなる方向だと答えた。オープンウェイトのモデルは安価に実行でき、推論をローカルで実行できることがそれを可能にする。オープンウェイトのワールドモデルは今日すでに存在し、デバイス上で実行できるものもある。</p>
+<p>パテルが「ワールドモデルは常にローカルでなければならないのか」と問うと、キャメロンは否定し、ローカルにもできるが、ますますクラウドになると答えた。ロボットの「脳」がクラウドに接続される形である。</p>
+<h3>IKEAの家具の例、遅延と接続</h3>
+<p>パテルは、ヒューマノイドが部屋に入り、IKEAの家具が10点ほどある場面を思い描いた。モデルはどこに置かれ、推論はどこで行われるのか。クラウドへ送信する際の遅延が問題になる。中国との5G競争に勝ったかどうかは未解決の問題だという点にも触れた。</p>
+<p>キャメロンは、消費者が想像する製品を実現するには多くの付随技術が必要だと応じた。長年ロボットに取り組んできた人々と話すと、特定のタスクをこなせるロボットはあるが、汎用的な物理知能との間にはギャップがある。家庭内には接続の死角があり、そのような状況でもロボットが機能する必要があるという。</p>
+<h3>家庭内ロボットとアライメント</h3>
+<p>パテルは、そこから『ターミネーター』シナリオの「ジョン・コナーを探せ」までは一跳びだと指摘した。キャメロンは、それは真剣な問題であり、アライメントの問題だと答えた。「仕事を探して遂行せよ」というような指示の解釈が重要になる。家庭内では接続の死角がある一方で、家庭用ロボットには信頼が不可欠であるという。</p>
+<h3>モデルと物理ロボットの接続</h3>
+<p>パテルが、構築しているモデルとロボットの物理的実体との接続を尋ねると、キャメロンは、現在のモデルはfew-shot（少数の例から学ぶ方式）であり、ロボットの視点や身体の例をモデルに提供する必要があると答えた。ロボットアーム、ヒューマノイド、自動運転車などでこれを行ってきた。one-shotは、ロボットの視点の例を1つだけ示すことを意味する。zero-shot、すなわち新しい身体を例なしで制御できるようになるためには、モデルが多様な物理的身体から学んでいる必要がある。ロボット上には制御システムがあり、「脳」がその制御システムに指示を出す構造である。</p>
+<p>パテルは、映画『フォーチュン・クッキー』（Freaky Friday）のような身体交換の例を持ち出した。現在のモデルは記憶や検索拡張生成（RAG）によって学習を偽装しており、次のトークン予測の本質的な脆弱性がある。ワールドモデルは実際に学ばなければならない。キャメロンは、両手にグリッパーを付けられても人間はすぐに使い方を覚えるという例を挙げ、AIのほとんどのことはデータとスケールで解決できると述べた。十分な数の身体の例があればよいという主張である。</p>
+<h3>研究室での印象的な瞬間：ランプのタスク</h3>
+<p>パテルが、研究室やプロトタイプで印象的だった瞬間を尋ねると、キャメロンは最近の例として、ランプを点けるタスクを挙げた。2つのロボットグリッパーがランプを操作し、その動きは人間が考えずに物を操る様子に不気味なほど似ていた。このモデルは140億パラメータのワールドモデルであり、ワールドモデルとしてはかなり大きい。訓練には多額の研究開発費と資金がかかる。そのタスクの推論コストはおそらく20セント程度だろうと、キャメロンは見積もった。パテルは「8歳の娘にランプを差し込むよう頼んだら20セント以上請求される」と冗談を言い、キャメロンも笑って同意した。</p>
+<h3>経済性の最終到達点</h3>
+<p>パテルは、最終的な経済性が魅力的だと言った。キャメロンは、まず知能で妥協してはならないと答えた。産業用ロボットは反復タスクを安価にこなせるが狭い範囲に限られる。汎用知能を先に実現し、訓練のたびに効率が向上してコストが下がっていく循環があるという。</p>
+<h3>汎用人工知能と再帰的自己改善</h3>
+<p>パテルは、大手ラボのリーダーたちが「汎用人工知能（AGI）はすでにここにある」と気軽に言うことに触れた。キャメロンは、彼らが再帰的自己改善（RSI）に引き込まれているためだと説明した。モデルがモデルを改善するループである。Odyssey版の再帰ループは、ロボットを作れるロボットである。ロボット作りが得意なモデルを訓練し、そのロボットがさらにロボットを作る。</p>
+<p>パテルはサンフランシスコの自動運転車の例を持ち出した。超知能は驚異的だが、現実の体験との間にはギャップがある。ニューヨークでは試験中のWaymoに対する人々の反応は神経質である。キャメロンは、超知能とワールドモデルに関するブログ記事を書いたこと、言語だけでは不十分だという考えに触れた。DeepMindのデミス・ハサビスも、言語におけるワールドモデルの必要性について長く語ってきた。データ企業や強化学習環境企業は「Slackの使い方」のようなタスクを大量に生産している。ワールドモデルは究極の強化学習環境と見ることができる。言語モデルをワールドモデルのシミュレーションの中に置いて訓練できる。人間の類推で言えば、物理的直感を担うワールドモデルと、推論を担う言語は共存するという主張である。</p>
+<h3>身体交換映画と、ロボットに話しかけることの安全性</h3>
+<p>パテルは『フォーチュン・クッキー』と『フェイス/オフ』を持ち出し、ロボットに話しかけて自分の身体やタスクを学ばせることの安全性への影響は計り知れないと指摘した。物理的領域では、言語モデルのような監視可能性が同じ形では成り立たない可能性がある。キャメロンは、これは人間の価値観と人間の安全へのアライメントの問題だと答えた。</p>
+<p>パテルが「価値観を注入するアライメントは機能するのか」と問うと、キャメロンは、今日の言語モデルが安全策を施されている程度には機能すると答えた。パテルが「奇妙な、安全策を除去されたオープンウェイトモデルを入手できる」と指摘し、キャメロンは、物理知能ではロボット自体に冗長性が必要だと応じた。各ロボットに物理的な制約があり、危険な動作を防ぐ仕組みが必要である。安全策は言語モデル企業が行った一つのことではなく、一連のシステムであるという。</p>
+<h3>重いロボットが家庭にあること</h3>
+<p>パテルは、ヒューマノイドは重く、家庭内で大きな質量が動き回ると指摘した。ペットや子どもに倒れかかる可能性は現実の問題である。キャメロンは、それは主にロボット自体の問題だと答えた。ロボットはいつでも電源を失いうるため、バランスや力の制限といったハードウェア側の安全性はロボット製造者の責任である。GPTやClaudeを使う場合とは異なり、物理的次元が加わるという。</p>
+<h3>中国</h3>
+<p>パテルは、2026年にAIについて語るなら中国に触れないわけにはいかないと言った。ロボットはすべて中国製で、アクチュエータ産業だけでも支配的である。フロンティアAIラボと同じ対中競争の圧力を感じるかと問うた。キャメロンは、特に過去6か月で、アメリカおよび西側のロボット製造の本格的な台頭が見られると答えた。カメラを備えた物理的な存在が家庭内にあることは、プライバシーや安全保障の観点から問題になり得るという議論も交わされた。</p>
+<h3>5年後のコンピュータ</h3>
+<p>パテルは、コンピュータがどのような姿になるかを描きたいと言った。The Vergeは「コンピュータは電話になる」という考えの上に成り立ってきた。デスクトップからスマートフォンへ進んだ。キャメロンは、5年後のコンピュータがどうなるかは分からないと答えつつ、ホロデッキに近いものだと述べた。有用で、インタラクティブで、美しく、刺激的な世界をシミュレーションできるという考えである。機械は物理世界に存在し、これは『ウォーリー』のようなディストピアではない。メタバースもその一つの版だった。私たちが作るもの次第であり、素晴らしいものにできる。高速にコードを書くこと自体は、むしろ『ターミネーター』的だとキャメロンは述べた。想像できるあらゆるもののコードを高速化できるからである。ワールドモデルが理にかなうのは、私たちの感覚入力が世界そのものであり、ワールドモデルが学ぶのもそれだからだという。</p>
+<h3>ソフトウェア・ブレイン</h3>
+<p>パテルは自身の「ソフトウェア・ブレイン」という概念を持ち出した。GoogleのCEOスンダー・ピチャイが「ウェブは一連のデータベースにすぎない」と言い、フロントエンドを取り除けるという考えを示したことへの言及がある。人類をオンラインのデータベースの集合に縮小すると、多くのものが平坦化されて失われる。ワールドモデルはデジタルシミュレーションの中で次の状態をシミュレーションし、適切な順序でボタンを押す。それがデジタル世界に影響を与える方法になる。コンピュータはどこに存在し、私たちはどの抽象化のレベルでコンピュータを操作するのかという問いである。</p>
+<p>キャメロンは、自分は世界最大のAppleファンであり、スティーブ・ジョブズとMacworldやWWDCに憧れて育ったと明かした。今日のソフトウェアは遅く感じられる。AI生成デザインの痕跡である小さな大文字表記や「001」「002」のような兆候は、次第に解消されていくだろう。SFで描かれる瞬時のソフトウェアの体験に近づいていくという。</p>
+<h3>締め：いつロボットを使えるのか</h3>
+<p>パテルの最後の質問は「あなたのワールドモデルで動くロボットをいつ使えるのか」だった。キャメロンは「今すぐ使える。オフィスに来れば、ロボットが興味深いタスクをしているのを見られる」と答えた。ランプを差し込むロボットや20セントという推論コストをめぐる冗談が交わされ、パテルは「コイン式ランプマシンを作るべきだ。25セントなら小さな利益が出る」と提案し、キャメロンも良いアイデアだと応じた。</p>
+<p>パテルは、自動運転車について全員に聞いてきた質問のロボット版を尋ねた。かつては「ハンドルのない車をいつ見られるのか」だった。キャメロンは、真の試金石は家庭内のヒューマノイドであり、信頼と知能、そしてそれらすべてがそろうことが必要だと答えた。具体的な年数は示されていない。</p>
+<p>パテルは「そのロボットが欲しいので、約束を守ってもらう」と言い、キャメロンは「ぜひそうしてほしい」と応じた。パテルがDecoderへの出演に感謝し、キャメロンも感謝を述べた。</p>
+<p>質問やコメントはdecoder@theverge.comへ送ってほしい。すべてのメールを読んでいるという案内が、書き起こしの末尾に掲載されている。その後に「Decoder with Nilay Patel」という見出しで、The Vergeのポッドキャストである旨の紹介がある。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-51.html"><img src="images/51.jpg" alt="" loading="lazy"><span><span class="rel-t">ブルックリンのアートスペース、Palantirのホリデーパーティー開催で反発受け謝罪</span><br><span class="rel-m">The Verge　2026-12-06</span></span></a><a class="rel" href="article-50.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">OpenAIとAnthropic、インターネット暗号の「弱点」を発見</span><br><span class="rel-m">The Verge　2026-12-06</span></span></a><a class="rel" href="article-40.html"><img src="images/40.jpg" alt="" loading="lazy"><span><span class="rel-t">トランプ大統領、フアンCEO支持を揺るがす──それとも</span><br><span class="rel-m">The Verge　2026-12-05</span></span></a><a class="rel" href="article-38.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">マイクロソフト、CopilotのAIアプリ作成ツール「Copilot Code」をWindows Insider向けに提供開始</span><br><span class="rel-m">The Verge　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation">https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
