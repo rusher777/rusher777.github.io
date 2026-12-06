@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>エグザルテッド・グウェンのバナー対通常バナー—倍払って確率が低い計算</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>エグザルテッド・グウェンのバナー対通常バナー—倍払って確率が低い計算</h1>
+<p class="title-en">Pulling on Exalted Gwen Banner vs. Regular Banner</p>
+<div class="meta"><span class="src" style="background:#ff4500">Reddit</span><span>2026-12-05</span><span>u/UpperStudio496（r/TeamfightTactics）</span><span>コミュニティ</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="60" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>エグザルテッドバナーは通常バナーの倍の費用がかかるが、戦利品が大きく異なるという計算。エグザルテッド120回ではミシックメダリオン1個、ビートドロップブーム1個、エグザルテッド・グウェン1体が保証され、トレジャートークン150個の確率は79.2%、グウェンは11.3%、ランダムなミシックちびは45.2%だ。通常240回ではメダリオン20個が保証され、平均25.96個、グウェンは21.3%、バナーのミシックちびかアリーナは51.4%だ。倍払ってもメダリオンの代わりにトークン150個で、確率も低いという結論が出た。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>エグザルテッド120回ではメダリオン1個、ビートドロップブーム1個、グウェン1体が保証される</li><li>エグザルテッドではトークン150個が79.2%、グウェンが11.3%、ランダムなミシックちびが45.2%だ</li><li>通常240回ではメダリオン20個が保証され、平均25.96個、グウェンが21.3%、バナーのミシックが51.4%だ</li><li>通常バナーでは120回ごとにメダリオン10個、50回ごとにメダル1個が保証される。エグザルテッドにはメダルの天井がない</li><li>メダリオンでグウェンを直接買っても、ビートドロップブームを含むバウンティが得られる</li><li>0.01%の確率は1万分の1で、誰も自然には引けないという指摘が出た</li></ul>
+<h2>全文翻訳</h2>
+<h2>投稿の翻訳</h2>
+<p>新しいエグザルテッドバナーが通常バナーの倍の費用がかかることは知っている。ただし、戦利品が大きく異なることは知っているか。エグザルテッドバナー120回と通常バナー240回で期待できるものは次のとおりだ。</p>
+<p><strong>エグザルテッド120回：</strong>バウンティから、ミシックメダリオン1個、ビートドロップブーム1個、エグザルテッド・グウェン1体が保証される。</p>
+<ul><li>トレジャートークン150個を得る確率は79.2%（平均では150～300個を得る）</li><li>エグザルテッド・グウェンを得る確率は11.3%</li><li>次に挙げるランダムなミシックちびを得る確率は45.2%</li></ul>
+<p>  - ちびハートスティール・セット  - ちびK/DA ALL OUTアカリ  - ちびK/DA ALL OUTセラフィーン  - ちびK/DAスーパーファン・ニーコ  - アーリ・アンバウンド</p>
+<p><strong>通常240回：</strong>バウンティから、ミシックメダリオン20個が保証される。</p>
+<ul><li>バウンティ後の平均はミシックメダリオン25.96個</li><li>エグザルテッド・グウェンを得る確率は21.3%</li><li>バナーのミシックちびかアリーナを得る確率は51.4%</li></ul>
+<p><strong>要約：</strong>エグザルテッドバナーに倍払っても、次のとおりだ。</p>
+<ul><li>ミシックメダリオンの代わりにトレジャートークン150個を得る。これは直球でごみだ</li><li>ミシックちびの確率が低い</li><li>エグザルテッド・グウェンの確率が低い</li></ul>
+<p>120回後にエグザルテッド・グウェンは保証される。ただし通常バナーで240回引けば、グウェンを直接買う25個のメダリオンを保持する可能性が高い。エグザルテッドバナーを引く唯一の理由はビートドロップブームを得ることだ。それはエグザルテッド・グウェンのブームですらない。努力の低い粗悪なブームにすぎない。</p>
+<h2>コメントの翻訳</h2>
+<p><strong>u/StarGaurdianBard（9票）：</strong>「メダルの天井の訂正だ。通常バナーでは120回ごとにメダリオン10個、50回ごとにメダル1個が保証される。計算は近いが、天井制度は期待値を少し変える」</p>
+<p><strong>u/UpperStudio496（投稿者、返信、2票）：</strong>「数字を編集した。通常では約26個のメダルが期待される。エグザルテッドバナーにはメダルの天井がなく、それが本当の問題だ。訂正ありがとう」</p>
+<p><strong>u/Shrekdidnothingwrong：</strong>「オーロラちびの道は、どちらのバナーより価値が良い。メダリオンを貯め、利用できるときにオーロラを直接買う」</p>
+<p><strong>u/SilverWolf_exe（返信）：</strong>「オーロラは良い選択だ。ただしグウェンのファンはグウェンが欲しい。バナーの計算は彼らにとってまだ重要だ」</p>
+<p><strong>u/Foxynerdy：</strong>「天井はバナー間で引き継がれるか。エグザルテッドで100回引き、通常へ切り替えれば、進捗を保てるか」</p>
+<p><strong>u/socseb（返信）：</strong>「引き継がれないと思う」</p>
+<p><strong>u/ImJustQuietOk（2票）：</strong>「メダリオンでグウェンを直接買っても、ビートドロップブームを含むバウンティが得られる。つまり通常バナーの道は、エグザルテッドバナーのすべてと、より多くのメダリオンを与える。エグザルテッドを引く理由は文字どおりない」</p>
+<p><strong>u/waterlazer（-1票）：</strong>「0.01%の確率は侮辱だ。これほど低いガチャ率は違法であるべきだ。実際の宝くじより悪い確率の宝くじ券に払っている」</p>
+<p><strong>u/UpperStudio496（返信、2票）：</strong>コメント画像は「Exalted Chibi Ionic Spark Gwen」のバナー詳細画面で、「Drop Rates」パネルを示す。赤い枠が小さな確率の値を強調する。「排出率パネルがここにある。0.01%は現実だ。小さな文字に埋もれているが、そこにある」</p>
+<p><strong>u/waterlazer（返信、2票）：</strong>「0.01%は犯罪的だ。1万分の1だ。誰も自然には引けない」</p>
+<p><strong>u/ScarletMenaceOrange（19票）：</strong>「心理的な罠を伴うギャンブル仕組みだ。エグザルテッドバナーは、取り残される不安と埋没費用を利用するよう設計されている。計算が悪いのは意図的だ。保証を追うためにより多く引かせたい」</p>
+<p><strong>u/SilverWolf_exe（返信、-10票）：</strong>「ガチャゲームだ。確率は公表されている。気に入らなければ引かない。誰も強制していない」</p>
+<p><strong>u/ScarletMenaceOrange（返信、10票）：</strong>「公表された確率は、略奪的な設計を問題なくしない。エグザルテッドバナーは倍請求し、より悪い確率だ。公平なガチャではなく、罠だ」</p>
+<p><strong>u/SilverWolf_exe（返信、-8票）：</strong>コメント画像は「Exclusive track for this bounty」と表示されたバウンティトラック画面で、進捗0/120、節目は20、40、60、80、100、120だ。120のグウェン報酬が赤で囲まれ、「120」が黄色で囲まれている。「バウンティトラックは120でグウェンを保証する。それが価値だ。通常バナーはバナーのミシックを保証しない」</p>
+<p><strong>u/ScarletMenaceOrange（返信、6票）：</strong>「保証は倍の費用がかかり、通常バナーは彼女を買うのに十分なメダリオンをとにかく与える。『保証』は価値の幻想だ」</p>
+<p><strong>u/socseb（返信、-3票）：</strong>「人工知能の規制とギャンブル法がガチャゲームに迫っている。エグザルテッドバナーのモデルは精査に耐えない。続く間楽しんでほしい、ライアット」</p>
+<p><strong>u/SilverWolf_exe（返信、-10票）：</strong>「投稿者の計算は非常に間違っている。読めないならライアットの fault ではない」</p>
+<p><strong>u/ScarletMenaceOrange（返信、7票）：</strong>「正しい計算は何か」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">7メダリオンのスキンは無料ミシックのプールに入るべきではなかった</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a><a class="rel" href="article-57.html"><img src="images/57.jpg" alt="" loading="lazy"><span><span class="rel-t">何が起きているのか—15分のキューとボットロビーの疑い</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a><a class="rel" href="article-58.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">ミシックメダリオン2個では足りない—スキンの20%という補償への怒り</span><br><span class="rel-m">Reddit　2026-12-05</span></span></a><a class="rel" href="article-56.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">PCクライアントの未最適化に満足しているか—7800X3Dと4090でもカクつく</span><br><span class="rel-m">Reddit　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://www.reddit.com/r/TeamfightTactics/comments/1ydgkmg/pulling_on_exalted_gwen_banner_vs_regular_banner/">https://www.reddit.com/r/TeamfightTactics/comments/1ydgkmg/pulling_on_exalted_gwen_banner_vs_regular_banner/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
