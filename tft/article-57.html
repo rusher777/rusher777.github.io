@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>何が起きているのか—15分のキューとボットロビーの疑い</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>何が起きているのか—15分のキューとボットロビーの疑い</h1>
+<p class="title-en">What is happening to me? - 15m queue times and potential bot lobbies?</p>
+<div class="meta"><span class="src" style="background:#ff4500">Reddit</span><span>2026-12-06</span><span>u/godsilla94（r/TeamfightTactics）</span><span>コミュニティ</span></div>
+<img class="hero" src="images/57.jpg" alt="何が起きているのか—15分のキューとボットロビーの疑い">
+<button class="fav-btn fav-btn-text" type="button" data-id="57" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>セット19開始以来、ランク試合が奇妙だという報告。キューは10分以上かかり、試合は衝撃的に簡単で、6試合中3試合は体力100の勝利だった。誰も入力せず、エモートせず、真剣にプレイせず、「プレイヤー」は同じプロフィール画像を共有し、レベル6を超えないという。コメント欄では、ノーマルにはボットが3～5体いるがランクにはいないという指摘に対し、投稿者はランクだと反論した。シャドウバンのような懲罰キューではないかという見方も出たが、投稿者は名誉ランク最大で処罰を受けたことはなく、ライアットサポートへチケットを開いたと述べた。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>キューは10分以上かかり、推定14分50秒の画面も示された。試合は6試合中3試合が体力100の勝利だった</li><li>対戦相手は入力もエモートもせず、同じプロフィール画像を共有し、レベル6を超えない</li><li>試合履歴にはランク1位が6回連続し、スコアは103、102、113、119、129、100だった</li><li>ノーマルにはボットが3～5体いるがランクにはいないという指摘に、投稿者はランクの試合だと反論した</li><li>ライアット自身のボットがキュー時間の長いロビーを埋めるのではないかという見方も出た</li><li>懲罰キューではないかという見方に対し、投稿者は名誉最大で処罰歴がなく、サポートへチケットを開いたと述べた</li></ul>
+<h2>全文翻訳</h2>
+<h2>投稿の翻訳</h2>
+<p>皆さんこんにちは。セット19をプレイし始めて以来、ランク試合が奇妙だ。すべてのキューは10分以上かかる。試合は衝撃的に簡単だ（6試合中3試合は体力100の勝利）。誰も入力せず、エモートせず、真剣にプレイしない。気が狂いそうに感じる。「プレイヤー」は同じプロフィール画像を共有し、レベル6を超えない。</p>
+<p>何が起きているか考えがある人はいるか。</p>
+<p>どんな入力もありがたい。</p>
+<p>画像1は試合後の順位だ。1位GG Report Freddy（ちびオフィス・アアトロックス）、2位Uncut（ニクシー）、3位Toposoyz（フェイ・ハッシュテイル）、4位Jorei（ケムタンク・スプライト）、5位Insta Bae（フェンロア）、6位MisoHappy（ハードヒッター・メリスマ）、7位ZaveeX（ラッキー・アストロニャン）、8位kaarsboe（サンボーン・プロテクター）だ。</p>
+<p>画像2は試合履歴だ。ランク1位が6回連続し、スコアは103、102、113、119、129、100だ。時刻には「5分前」「1時間前 34:50・6-3」「2時間前 37:51・6-3」「2日前 25:54・6-5」「2日前 33:43・6-3」が含まれる。</p>
+<p>画像3はキュータイマーだ。経過「0:02」、推定「14:50」、円形のキャンセルボタンがある。</p>
+<h2>コメントの翻訳</h2>
+<p><strong>u/SilverWolf_exe（8票）：</strong>「ノーマルをプレイしているか。私もいくつかプレイした。すべてのノーマル試合にはボットが3～5体いる。異常だ。ランクにはボットはいない」</p>
+<p><strong>u/godsilla94（投稿者、返信、6票）：</strong>「ランクだ。試合を示すMetaTFTリンクがここにある。ボットロビーのランク試合だ」</p>
+<p><strong>u/Spifffyy（返信、3票）：</strong>「異常だ。ランクのボットは大きな問題になる。ボットだと確信しているか。単に下手なプレイヤーではないか」</p>
+<p><strong>u/SilverWolf_exe（返信、2票）：</strong>「おそらくライアット自身のボットだ。キュー時間が長いときにロビーを埋める。ただしリムーバーはなく、試合全体をプレイする」</p>
+<p><strong>u/godsilla94（返信、3票）：</strong>「エモートせず、入力せず、同じ構成をプレイする。ボットでなければ、生きている最もロボット的な人間だ」</p>
+<p><strong>u/Portable_Solar_ZA（2票）：</strong>「ドータのシャドウバンに相当するものかもしれない。正確な用語は思い出せない。友人がスマーフ行為で最下層に入れられ、キューが15分になりボットロビーになった。懲罰キューだ」</p>
+<p><strong>u/godsilla94（返信、3票）：</strong>「名誉は最大で、処罰を受けたことはない。ライアットサポートへチケットを開いた。これは起きるべきではない」</p>
+<p><strong>u/TheRealMrTrueX（2票）：</strong>「敗者キューか懲罰キューのように見える」</p>
+<p><strong>u/godsilla94（返信、1票）：</strong>「理由が分からない。何も間違っていない。アカウントはきれいだ」</p>
+<p><strong>u/CountCola：</strong>「序盤にこれらのボットとのランク試合が数試合あった。ただしロビーに4体以下だった。1試合に7体は異常だ」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">7メダリオンのスキンは無料ミシックのプールに入るべきではなかった</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a><a class="rel" href="article-60.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">エグザルテッド・グウェンのバナー対通常バナー—倍払って確率が低い計算</span><br><span class="rel-m">Reddit　2026-12-05</span></span></a><a class="rel" href="article-58.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">ミシックメダリオン2個では足りない—スキンの20%という補償への怒り</span><br><span class="rel-m">Reddit　2026-12-05</span></span></a><a class="rel" href="article-56.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">PCクライアントの未最適化に満足しているか—7800X3Dと4090でもカクつく</span><br><span class="rel-m">Reddit　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://www.reddit.com/r/TeamfightTactics/comments/1ydltgu/what_is_happening_to_me_15m_queue_times_and/">https://www.reddit.com/r/TeamfightTactics/comments/1ydltgu/what_is_happening_to_me_15m_queue_times_and/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
