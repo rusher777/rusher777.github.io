@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>12月5日の競技議論まとめ：ソナのマナ問題、ハートスティールの弱さ、最も健全な開幕環境か</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>12月5日の競技議論まとめ：ソナのマナ問題、ハートスティールの弱さ、最も健全な開幕環境か</h1>
+<p class="title-en">December 05, 2026 Daily Discussion Thread</p>
+<div class="meta"><span class="src" style="background:#ff4500">Reddit</span><span>2026-12-05</span><span>u/AutoModerator（r/CompetitiveTFT）</span><span>メタ分析</span></div>
+<img class="hero" src="images/44.jpg" alt="12月5日の競技議論まとめ：ソナのマナ問題、ハートスティールの弱さ、最も健全な開幕環境か">
+<button class="fav-btn fav-btn-text" type="button" data-id="44" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>r/CompetitiveTFTの12月5日の日次議論スレッド。48コメントから、セット19序盤の環境をめぐる主要な話題をまとめた。7コストのソナはブルーバフかアダプティブヘルムなしではスキルを1回も使えないという不満、ハートスティールはヒット難度の割に最弱級のプリズマティックだという指摘、グーフェンの不安定さ、ティーモとタリーヤの組み立て、焼灼・シュレッド・サンダーの有無、ユーミ・タリーヤの可能性、グレイヴス・ヴェインの氾濫などが議論された。一方で、今までで最も健全な開幕環境だという評価も出た。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>ソナはブルーバフかアダプティブヘルムなしではスキルを使えず、星2の7コストが長時間戦闘で1回も発動しなかったという報告がある</li><li>ハートスティールはヒット難度の割に弱く、クエスト取得は逆フォース・オブ・ネイチャーのようだという指摘がある</li><li>グーフェンはステージ3でザヤを引くことに縛られ、ウーコンは中程度のタンク、リー・シンは弱いADキャリーだと評価された</li><li>焼灼はアニーとツイステッド・フェイト、シュレッドはマルザハール、サンダーを持つチャンピオンはいない</li><li>アーリ・アルーンがレベル8で唯一の魔力ラインのため、魔力序盤の連敗はつらい。ユーミ・タリーヤにはビーチポップのエンブレムが必要だ</li><li>グレイヴス・ヴェイン・ジャガーノートは毎試合少なくとも2人おり、平均順位3位、プレイ率0.90で最もプレイされる構成だという指摘がある</li><li>アンロック4・5コストの出現率は、4人がアンロックすると通常に戻る。回避策はない</li></ul>
+<h2>全文翻訳</h2>
+<h2>スレッドについて</h2>
+<p>r/CompetitiveTFTの2026年12月5日の日次議論スレッドだ。競技TFTに関する一般的な議論のためのスレッドで、簡単な質問、環境構成やそうでない構成の性能、ランク上げの助言などを扱う。建設的でない不満は週次愚痴スレッドへ回す決まりだ。バグ報告はバグメガスレッドや公式TFT Discordへ送るよう案内される。構成集の情報源として、Robinsongz、MetaTFTのSologesang、STheHeroの構成が挙げられる。セット19の情報源として、MetaTFT、Mobalytics、Tactics.tools、Blitz、TFT Academy、DataTFTなどが挙げられる。以下は、48コメントのうち実質的な環境議論の翻訳だ。</p>
+<h2>コメントの翻訳</h2>
+<p><strong>u/Ge1ster（5票）：</strong>「ブルーバフかアダプティブヘルムなしでは、ソナがスキルを1回も使えないのが気に入らない。ゲームで最も難しいアンロック条件の1つを持つ7コストが、その正確な2アイテムに縛られるべきではない。攻撃できないため、グインソーやレッドバフのような攻撃速度アイテムとは相性が悪く、ショウジンとも相性が悪い。星2の7コスト・ソナが長時間戦闘で1回も発動しなかったのは、今セットで最悪の気分だった。特性切り替えの仕組みは好きだ。ただしマナの得方はひどすぎる」</p>
+<p><strong>u/Pootate（4票）：</strong>「私の意見では、とても良い開幕パッチだ。ただしジャズ以外にも本当の問題がある。</p>
+<p>ハートスティールは本当に物足りない。ヒット難度の割に、見た中で最弱級のプリズマティックかもしれない。クエストを取るのは逆フォース・オブ・ネイチャーのオーグメントのようだ。</p>
+<p>グーフェンの大ファンだ。ただしプレイは不安定だ。問題は、ロビーのペースに追いつくためにステージ3でザヤを引くことに縛られることだ。その先に何があるか。中程度のタンクのウーコンか。中程度の魔力ユーティリティで5コストのゼファーか。ひどいADキャリーのリーか。真剣に、この男はひどい。ヴァイやスミーチより彼にアイテムを持たせるのは時間の無駄だと感じる。</p>
+<p>高コストADキャリーについて言えば、スミーチ、ヴァイ、グレイヴスと、ほかのすべての近接キャリーの差は昼と夜だ。異常だ。</p>
+<p>ADではないが、ロックもひどい。</p>
+<p>とにかく、私はジャズ・ペンタキルを20試合中20試合プレイする」</p>
+<p><strong>u/Eren_Tarius（3票）：</strong>「ティーモとタリーヤはどう組み立てるか。ほかの5コストに比べて物足りなく感じる。（これらの5コストがうまくいっているなら、私の無知を許して、プレイ方法を教えてほしい）」</p>
+<p><strong>u/Ediiii（返信、4票）：</strong>「タリーヤはただの魔力キャリーだ。星2になるまではそれほど良いユニットではない。5コストには大きな要求だ。ティーモも似ている。本当に輝くには星2が必要だ。どちらも副キャリーや縦軸の一部としては問題ない。ただし星1で中心に組み立てる主キャリーではない」</p>
+<p><strong>u/Lethur1（返信、0票）：</strong>「実際、ティーモ1は少なくともジグス3より良い。ただし、ティーモを得るまでセラフィーン3にキャリーしてもらう必要はある。得ればかなり強い」</p>
+<p><strong>u/Eren_Tarius（返信、0票）：</strong>「なぜハイパーポップでセラフィーンをプレイするのか」</p>
+<p><strong>u/Lethur1（返信、3票）：</strong>「追加の経済を生み、星3の報酬が良い。その上、ハイパーポップは星3を4体そろえやすく、最終形態に到達できる。最終形態ではゲームで最良のユーティリティ付与者で、ユーティリティアイテムだけでも多くのダメージを与える」</p>
+<p><strong>u/Raikariaa（返信、1票）：</strong>「トリスターナは大半の場面でティーモより良いキャリーだ。ティーモは準備が多すぎ、ダメージが安定しない。トリスターナは通常攻撃してダメージを与えるだけだ。ティーモは楽しいが、今は競技的ではない」</p>
+<p><strong>u/shinymuuma（3票）：</strong>「簡単な質問だ。今セット、焼灼、シュレッド、サンダーを持つチャンピオンはいるか」</p>
+<p><strong>u/ThaRod444（返信、6票）：</strong>「アニーに焼灼、マルザハールにシュレッドがある。サンダーを持つチャンピオンはいない」</p>
+<p><strong>u/Ediiii（返信、3票）：</strong>「ツイステッド・フェイトにも焼灼がある。最も近いユニットがパッシブのレッドバフを得る」</p>
+<p><strong>u/shinymuuma（返信、2票）：</strong>「最も近いユニットだけか」</p>
+<p><strong>u/Ediiii（返信、2票）：</strong>「そうだ。ヴェインや、ほかの最良の焼灼付与者の近くに配置することを確認する」</p>
+<p><strong>u/Fluffy-Limit-6710（返信、2票）：</strong>「ツイステッド・フェイトの焼灼は、戦闘開始時に彼に最も近いユニットに適用される。配置が非常に重要だ。キャリーの隣に置けば、キャリーが焼灼を得る。孤立していれば、最も近いタンクに行く」</p>
+<p><strong>u/Interesting-Eagle316（5票）：</strong>「このセットが良いかどうか決められない。楽しい試合もあれば、最初から勝ち目がなかったように感じるほどひどい試合もある。同じ感覚の人はいるか」</p>
+<p><strong>u/Maximum_Web_9827（返信、6票）：</strong>「非常に予測可能で退屈なセットに感じる。独特で面白い試合はまだ1つもない。毎試合同じに感じる。構成を引くか死ぬかだ。アンロックは少し変化を加えるが、十分ではない」</p>
+<p><strong>u/Interesting-Eagle316（返信、1票）：</strong>「後衛アクセスのコイントスが私を悩ませる。キャリーがランダムなアサシンに消され、何もできない試合がある。相手に同じことをする試合もある。技術より運に感じることがある」</p>
+<p><strong>u/DriezuValdovas（返信、3票）：</strong>「広い特性のジャズ盤面をプレイしていなければ、もっと工夫できると感じる。ジャズ盤面は強いが、自分でプレイする。ジャズ以外の盤面には決定が多い」</p>
+<p><strong>u/penguinkirby（返信、1票）：</strong>「スミーチが特性8から9へ行くのは大きな跳ね上がりだ。特性8のスミーチと特性9のスミーチの差は昼と夜だ。ゲーム全体が、その追加の特性1つを引くことを中心に回る」</p>
+<p><strong>u/Mapolion（返信、2票）：</strong>「言いたいことは分かる。ただし悪い試合では、自分が悪くプレイしているのを確かに感じる」</p>
+<p><strong>u/Stargazer_I（返信、-2票）：</strong>「セットは問題ない。人々は学ぶ必要があるだけだ。魔力序盤からアーリへ行くのは強い。開幕パッチとしてはバランスが実際にかなり良い。不満は主に、新しい仕組みをまだ理解していない人々からだ。1週間与えれば環境は落ち着く」</p>
+<p><strong>u/Isrozzis（3票）：</strong>「今までで最も健全な開幕環境の1つに違いない。確かに外れ値はある。ただし全体として、合理的な状況からはほぼ何でもうまくいく」</p>
+<p><strong>u/PatternKlutzy6437（返信、-1票）：</strong>「健全に見えるかもしれない。私は逆だと思う。このセットはブルーザーが不足している。ブラッドサースター、ステラック、タイタンズのビルドが良いのは、極めて限られたチャンピオンのプールだけだ。魔術師はアイデンティティの危機にある。もはや最良アイテムを探さず、シュレッドと焼灼の上に持っているものを主にスラムする。ADと攻撃速度のチャンピオンも極めて限られている。</p>
+<p>大半の時間、毎試合同じアイテムを探し、ほかを避けている。</p>
+<p>回復とシールドのインフレも笑える。</p>
+<p>災害級の材料でバランスを工夫する幸運を祈る」</p>
+<p><strong>u/CGWOLFE（返信、2票）：</strong>「回復とシールドのインフレも笑える。クラウンガードの変更で、死にアイテムを持たせないため、すべてのタンクに回復やシールドを与えることにしたようだ。非常に奇妙な設計空間に置かれた」</p>
+<p><strong>u/the_mexican_menace（返信）：</strong>「良いブルーザーは多いと感じる。グレイヴスは本当に良い。スミーチとパイクも本当に良く、多くの構成に入る。ヴィエゴとブライアーのリロール近接構成、ヒーローオーグメントのレネクトン、ジャックス、キヤナもかなりまともだ」</p>
+<p><strong>u/Zeviex（3票）：</strong>「ハートスティールがこれほど悪いまま放置された理由が分からない。プリズマティック・デスティニーからウィー・スティック・トゥゲザー・ハートスティールまで試合全体でテンポを取り、盤面を引いたのに、完全に血を流して負けた」</p>
+<p><strong>u/CGWOLFE（返信）：</strong>「誰をキャリーしていたか。アフェリオスを中心にプレイしなければならない。星1アフェリオスは、ほかのどのハートスティールキャリーより上だ」</p>
+<p><strong>u/Lethur1（1票）：</strong>「ユーミ・タリーヤに別のキャリー選択肢として大きな可能性があると思う。理論構築をしたい。</p>
+<p>PBEでジャズ・ユーミのようなものをプレイした覚えがある。正確な盤面は思い出せない。組み立てを試みた盤面は、レベル8で特性7しか得られない。</p>
+<p>アンコール4の考えも試した。スレッシュかヴラッドでクラシカルを入れられる考えだ。レベル8でクラシカルをアンロックし、レベル9で5コストで上限を高める可能性が高い。ユーミ・タリーヤの核は、両方を星2にできれば本当に強い」</p>
+<p><strong>u/pentamache（返信、1票）：</strong>「ジャガーノート6のタリーヤ＋ユーミは実際にかなり良い。ジャガーノート前衛がユーミの加速時間を稼ぎ、タリーヤが掃除する。ダイヤモンドでプレイしていて、うまくいっている」</p>
+<p><strong>u/akubai：</strong>「アーリ・アルーン盤面がレベル8で唯一の魔力ラインであるため、魔力序盤の連敗はかなりつらい。ヴラッドを中心にプレイするのは、レベル9へ行くのに十分健康な場合だけ機能する。ユーミ・タリーヤにはビーチポップのエンブレムが必要だ。</p>
+<p>そうでなければ、環境は最初のパッチとしては堅実だと思う。アンロックによる大きなユニットプールは本当に良い。ひどい3人競合の試合がはるかに少なくなる」</p>
+<p><strong>u/J_Stroke98（1票）：</strong>「毎試合、グレイヴス・ヴェイン・ジャガーノート盤面が少なくとも2つある。信じられないほど強く、得やすいように感じる。特定のアイテムは不要だ。グレイヴスとヴェインのためにロールすればトップ4だ」</p>
+<p><strong>u/blushtran（返信、1票）：</strong>「グレイヴス・ヴェイン・ジャガーノートは今どこにでもいる。ゲームで最も競合する構成だ。自分だけがプレイすればトップ2、競合すれば6位だ。コイントスだ」</p>
+<p><strong>u/J_Stroke98（返信、2票）：</strong>「統計も裏付けている。平均順位3位、プレイ率0.90だ。今ゲームで最もプレイされる構成で、それでも機能している。それほど強い」</p>
+<p><strong>u/CaptainCutie22（1票）：</strong>「4コストと5コストのアンロックユニットの確率が通常に戻る特定のレベルがあるか知っている人はいるか。パッチノートにはこうある。『4コストと5コストのアンロックユニットについては、アンロックしたプレイヤーが少ない場合、3体保持した後の出現率は下がる。これは、星3にすることが、競合できる通常ユニットを星3にすることとほぼ同等になるようにするためだ。なお、4人のプレイヤーがそのユニットをアンロックすると、十分に競合できるため、重み（頻度）は通常に戻る』。制限を回避する方法が見つからない」</p>
+<p><strong>u/Lunaedge（返信、1票）：</strong>「回避策はない。仕組みがそうなっているだけだ。4人がアンロックすると確率は通常化する。それ以前は下がった確率と戦う。誰も競合できない間に1人のプレイヤーがアンロックを星3にするのを防ぐ設計だ」</p>
+<p><strong>u/CGWOLFE（1票）：</strong>「ペンタキルのプリズマティックに奇妙なことが起きていると感じる。持つたびにヨリックが倒せなくなる。プリズマティック特性は今、ほかのプリズマティックよりはるかに強い」</p>
+<p><strong>u/Plafonnier：</strong>「クラシカルは、ヴラッドで非常に高く上限を高められるため、どのレベル8構成よりはるかに良いと感じる。レベル9のクラシカル盤面は今、ゲームで最強の盤面の1つだ」</p>
+<p><strong>u/Powerful_Decision_61：</strong>「ベルトのプリズマティック（トリプルウォーモグ）で体力ほぼ9000の星2セットを持っていた。ハートスティール特性3で通常攻撃ごとに約500回復していた。気持ち悪かった。セットは正しいアイテムがあれば実際に正当なキャリーだ」</p>
+<p><strong>u/lil_froggy（1票）：</strong>「チートコードオーグメントは今、実際に異常だ。ステージ4の無料4コストは、盤面を引けば試合に勝つ。提示されるたびに取っていて、裏切られたことはない」</p>
+<p><strong>u/SlainL9（2票）：</strong>「Macだけか、それとも新エンジンでアクションの副ホットキーが追加されていないのか。以前はXを使って移動でき、マウスなしで手根管症候群の危険なくプレイできた。今、再割り当てすると右クリックが完全に役に立たなくなる。キーを押さずにユニットをドラッグできない」</p>
+<p><strong>u/lifeisntawind（返信、2票）：</strong>「おそらくMacの問題だ。ピンとエモートはまだ壊れていて、聞こえるが見たり使ったりできない」</p>
+<p><strong>u/2345678913（1票）：</strong>「配置試合を終え、1位4回、2位1回だった。今シーズンはゴールド4から始める。私のMMRはおそらくゴールドより高い。毎試合異なる構成をプレイした。このセットは今のところ良く見える」</p>
+<p><strong>u/RCM94：</strong>「ダブルアップのザヤは今、実際に壊れている。パートナーの盤面との相乗効果でザヤがトラックのように当たる。友人とデュオしていて、8試合連続で勝っている」</p>
+<p><strong>u/PlantMajestic7878（返信）：</strong>「ダブルアップ全体が今、ザヤの差だ。チームにザヤがいなければ大きな不利だ。ダブルアップのバランスはソロより常に悪い」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-38.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">パッチ19.1bティア変動（12月5日）：ケイルがSからAへ、ゼリがAからBへ</span><br><span class="rel-m">MetaTFT　2026-12-05</span></span></a><a class="rel" href="article-26.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">セット19序盤はリロール環境か—4・5コストのザヤ構成で5位に終わった体験から</span><br><span class="rel-m">Reddit　2026-12-05</span></span></a><a class="rel" href="article-19.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">パッチ19.1bメタ分析：Sティア3構成とリロール環境の行方</span><br><span class="rel-m">MetaTFT　2026-12-04</span></span></a><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">7メダリオンのスキンは無料ミシックのプールに入るべきではなかった</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a></div>
+<p class="orig">原文：<a href="https://www.reddit.com/r/CompetitiveTactics/comments/1ydalkn/december_05_2026_daily_discussion_thread/">https://www.reddit.com/r/CompetitiveTactics/comments/1ydalkn/december_05_2026_daily_discussion_thread/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
