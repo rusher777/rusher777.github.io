@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ミシックメダリオン2個では足りない—スキンの20%という補償への怒り</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ミシックメダリオン2個では足りない—スキンの20%という補償への怒り</h1>
+<p class="title-en">Two Mythic Medallions is not enough.</p>
+<div class="meta"><span class="src" style="background:#ff4500">Reddit</span><span>2026-12-05</span><span>u/CaptainThePirate（r/TeamfightTactics）</span><span>コミュニティ</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="58" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ミシックメダリオン2個の補償への不満。通常のミシックスキンは10個、ブームと盤面は2～3個、クジラから搾取するスキンは約25個だという。支援し、金を払い、投資した人々がスキンの20%の価値しかないと言われていると投稿者は訴えた。5個なら平手打ちに感じず、10個なら公平に感じるが、2個は謝罪ではなく悪い冗談だという。コメント欄では、使えないアリーナ、返金か任意のアイテム選択、使えないミシックごとの補償、2個さえ受け取っていない人がいることなどが語られ、344票、87コメントを集めた。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>通常のミシックスキンは10個、ブームと盤面は2～3個、クジラ向けスキンは約25個だ</li><li>2個はスキンの20%で、5個なら平手打ちに感じず、10個なら公平に感じるという</li><li>使えないアリーナが多く、無料で使えるはずのアリーナも使えないという報告がある</li><li>受け入れ可能な謝罪は返金か、任意のアイテムを恒久的に選ぶことだという声が157票を集めた</li><li>使えないミシックの数にかかわらず同じ補償で、最大の支援者を罰するという指摘がある</li><li>2個さえ受け取っていない人もおり、ブラッドムーンのアリーナもまだ利用できない</li></ul>
+<h2>全文翻訳</h2>
+<h2>投稿の翻訳</h2>
+<p>「通常」のミシックスキンは10個だ。ブームと盤面は2個か3個だ。クジラから搾取するために設計されたスキンは約25個だ。</p>
+<p>ライアットは、支援し、金を払い、良いものを得て、このゲームに本当に投資した人々が、スキンの20%の価値しかないと言っている。何か月も経ち、多くのアイテムがまだそこにない後でだ。</p>
+<p>侮辱に感じる。5個なら平手打ちに感じなかった。10個なら公平に感じ、状況に納得できた。何か月も前に払ってまだ利用できないスキンの代わりにスキンになるからだ。</p>
+<p>2個か。それは謝罪ではない。悪い冗談だ。「二度と金を渡さない」という領域だ。</p>
+<h2>コメントの翻訳</h2>
+<p><strong>u/ConfidentFrosting474（167票）：</strong>「今もすべてのアリーナが使えるわけではないため、より多くのメダリオンを得るべきだ。追記：無料で使わせてくれているアリーナの1つも今使えないことに気づいた」</p>
+<p>コメント画像は、紫の枠に囲まれた暗い四角のアリーナのサムネイルだ。紫の四つ星が上部中央に光り、金のコインのアイコンが下部中央にある。返信によればブラッドムーンをテーマにしたアリーナだ。</p>
+<p><strong>u/Low-Piccolo-5059（返信、23票）：</strong>「ボンボンビストロのアリーナもまだ壊れている。機能しないアリーナへの無料アクセスを与えた。補償は冗談だ」</p>
+<p><strong>u/awaken471（返信、12票）：</strong>「『Everything goes on』アリーナに不具合がある。読み込むとゲームが落ちる。本当にテストしなかった」</p>
+<p><strong>u/socseb（返信）：</strong>「性能遅延が、一部のアリーナがまだ戻っていない理由だ。新エンジンは最適化作業なしに旧アリーナ資産を扱えない」</p>
+<p><strong>u/BigCornRat（返信、9票）：</strong>「画像にあるのはブラッドムーン・ナイトパレードだ。移行以来使えない。美しいアリーナで、完全に壊れている」</p>
+<p><strong>u/eggnogui（返信）：</strong>「所有するアリーナの半分が使えない。アクセスできない内容に払い、2個のメダリオンを得た」</p>
+<p><strong>u/dimizar（返信）：</strong>「アリーナの状況は移行の最悪の部分だ。スキンは大半が機能するが、アリーナは混乱している」</p>
+<p><strong>u/socseb（返信）：</strong>「取り組んでいるが、時期は不明だ。更新なしに何か月も待っている」</p>
+<p><strong>u/PlagueTongue（157票）：</strong>「受け入れ可能な謝罪は返金か、任意のアイテムを恒久的に選ぶことだけだ。貪欲な振る舞いを擁護する人々は気持ち悪い」</p>
+<p><strong>u/Vagottszemu（返信、-103票）：</strong>「30以上のミシックへの一時的アクセスを無料で得ている。寛大だ。メダリオンはその上のボーナスだ。人々はこれについて権利を主張しすぎる」</p>
+<p><strong>u/PlippyShimmy（返信、2票）：</strong>「一時的アクセスは所有ではない。恒久的なアイテムに払った。これの擁護は不可解だ」</p>
+<p><strong>u/Low-Piccolo-5059（返信、22票）：</strong>画像の文字は「数十億ドルの会社を放っておいてほしい」だ。「これを入力したときの気分だ」</p>
+<p><strong>u/SilverWolf_exe（返信、10票）：</strong>「壊れた有料内容について数十億ドルの会社を擁護するのは異常だ。アイテムを買った。壊れている。適切に補償してほしい」</p>
+<p><strong>u/Vagottszemu（返信、0票）：</strong>「擁護していない。現実的だ。すべてへの一時的アクセスは2個のメダリオンより価値がある。計算は合う」</p>
+<p><strong>u/Healthy_Brother_8033（返信）：</strong>「一時的アクセスが終わると計算は合わない。そのとき私たちは何も持たず、彼らは私たちの金を持つ」</p>
+<p><strong>u/Sad-Barracuda-4407（返信）：</strong>「しばらく見た中で最も票が下がったコメントだ。何かを物語るはずだ」</p>
+<p><strong>u/BigCornRat（返信）：</strong>「壊れた有料内容についてライアットを擁護することを想像する。私にはできない」</p>
+<p><strong>u/ConfidentFrosting474（返信、17票）：</strong>「壊れたアリーナへの一時的アクセスは寛大ではない。侮辱だ」</p>
+<p><strong>u/okayaux6d（返信、25票）：</strong>「スキンごとに1個が公平だ。壊れたミシックを10個所有すれば10個得るべきだ。定額2個が問題だ」</p>
+<p><strong>u/Plenty_Razzmatazz122（返信）：</strong>「失った量にかかわらず定額補償であることが本当の侮辱だ。クジラも無課金も同じ2個を得る」</p>
+<p><strong>u/kamilzdm（14票）：</strong>「ランダム補償で20試合し、ちびスターガーディアン・ルルを得た。補償もランダムだ。良いものを得る人もいれば、ごみを得る人もいる。謝罪までガチャだ」</p>
+<p><strong>u/Low-Piccolo-5059（返信、5票）：</strong>「ガチャの中のガチャだ。謝罪にランダム性がある。作り話のようだ」</p>
+<p><strong>u/engelslmao（71票）：</strong>「チル・チョンクのステージは使えない。この一時的アクセスのたわごとより10個の返却を選ぶ。内容を返すか返金してほしい」</p>
+<p><strong>u/undergirltemmie（返信、19票）：</strong>「新エンジンでちびの目が消える。ちびが取り憑かれたように見える。コスメティクスの問題はアリーナを超える」</p>
+<p><strong>u/ywe120（返信）：</strong>「ちびの描画は複数の方法で壊れている。目、アニメーション、効果だ。移行はコスメティクス全体を壊した」</p>
+<p><strong>u/JubJub87（返信、1票）：</strong>「ちびの目もなくなった。不気味だ。コスメティクスを直すか補償してほしい」</p>
+<p><strong>u/StarGaurdianBard（返信、1票）：</strong>「ちびの問題は知られている。修正に取り組んでいるが、時期は数か月だ」</p>
+<p><strong>u/StarGaurdianBard（返信、1票）：</strong>「ライアットによれば内容の99%が戻っている。欠けている1%は明らかに、私が所有するすべてだ」</p>
+<p><strong>u/Sonidista84（返信、8票）：</strong>「内容が『戻っている』ときでも質が欠けている。機能するアリーナは以前より悪く見える。解像度が低く、効果が欠けている」</p>
+<p><strong>u/PollutionOnly（返信）：</strong>「ボンボンビストロ、ファーストスター・ラメント、スニップスニップ・スパイアにはすべて沈む問題がある。ユニットが盤面に沈む。何か月も経つ」</p>
+<p><strong>u/runningwithknife（返信）：</strong>「沈む問題は、それらのアリーナで試合をプレイできなくする。ユニットがどこにいるか分からない」</p>
+<p><strong>u/awaken471（返信）：</strong>「アリーナの不具合はゲームを壊すもので、コスメティクスだけではない。沈むユニットはゲームプレイに影響する」</p>
+<p><strong>u/Scribblord（返信）：</strong>「それらのアリーナを完全に避ける。使えない有料内容だ」</p>
+<p><strong>u/dafucking（返信、1票）：</strong>「ライアットは『2個のメダリオンだ、不満を言うのをやめろ』と言った。大胆さだ」</p>
+<p><strong>u/Maqya（12票）：</strong>「これで前セットをやめた。2個は戻るのに十分ではない。信頼は消えた」</p>
+<p><strong>u/socseb（返信）：</strong>「多くの人が移行でやめた。補償は戻すはずだったが、逆のことをしている」</p>
+<p><strong>u/Active_Wear8539（44票）：</strong>「使えないミシックの数にかかわらず同じ補償だ。使えないミシックごとに2個が公平だ。定額補償は最大の支援者を罰する」</p>
+<p><strong>u/Interesting-Set-623（24票）：</strong>「私たちの何人かは、その2個さえ得ていない。ブラッドムーンのアリーナもまだ利用できない」</p>
+<p><strong>u/Notagingerman（8票）：</strong>「2個さえ得ていない」</p>
+<p><strong>u/okayaux6d（17票）：</strong>「アイテムごとの補償が唯一公平な制度だ。壊れたアイテムを数え、アイテムごとに補償する。複雑ではない」</p>
+<p><strong>u/Prestigious_Ear6205（返信、7票）：</strong>「そのとおりだ。定額は怠惰だ。誰が何を所有するか正確に知っている。相応に補償する」</p>
+<p><strong>u/miikatenkula07（返信、1票）：</strong>「データベースは存在する。望めば明日、アイテムごとの補償ができる」</p>
+<p><strong>u/Prestigious_Ear6205（11票）：</strong>「謝罪としてのガチャ引きは無神経だ。選んだ特定のアイテムを失った。ランダム補償は選んだアイテムの代わりにならない」</p>
+<p><strong>u/Low-Piccolo-5059（15票）：</strong>「支出をやめた。信頼は壊れている。プレイするが、適切に直すまで払わない」</p>
+<p><strong>u/awaken471（返信、10票）：</strong>「同じだ。コスメティクスが機能するまで財布は閉じている。金で投票する」</p>
+<p><strong>u/Low-Piccolo-5059（返信、8票）：</strong>「悲しい点は、使いたいことだ。ゲームを愛する。ただし購入が機能すると信頼できない」</p>
+<p><strong>u/awaken471（返信、3票）：</strong>「それが悲劇だ。ゲームは良く、ビジネスの慣行が人々を遠ざけている」</p>
+<p><strong>u/socseb（返信、1票）：</strong>「支出ボイコットは現実だ。知る複数の人が買うのをやめた」</p>
+<p><strong>u/Low-Piccolo-5059（返信、3票）：</strong>「十分な人が支出をやめれば、直さなければならない。金が語る」</p>
+<p><strong>u/socseb（返信、1票）：</strong>「すでに語っている。人々が不満を言ったため補償が存在する。圧力を保つ」</p>
+<p><strong>u/SpiritualAd5948（3票）：</strong>「メダリオンは侮辱だが、一時的アクセスは実際に良い。両方が真であり得る。補償はより良くあるべきで、アクセスは良い身振りだ」</p>
+<p><strong>u/fjaoaoaoao（2票）：</strong>「独特なミシックの提案だ。補償として所有していないミシックを1つ選ばせてほしい。本当の謝罪に感じる」</p>
+<p><strong>u/hiiamblueboy（2票）：</strong>「盤面が今、オーブを隠す。ラックスのデマーシアの白昼夢アリーナはオーブ表示を覆う。ゴールドオーブが見えない。ゲームプレイに影響する」</p>
+<p><strong>u/socseb（返信）：</strong>「オーブの視認性は複数のアリーナで知られた問題だ。新エンジンの描画が画面要素を覆う」</p>
+<p><strong>u/awaken471（2票）：</strong>「何か月もの壊れた内容に2個だ。計算は合わない。10個なら公平、5個なら受け入れ可能、2個は冗談だ」</p>
+<p><strong>u/BubblnToil（1票）：</strong>「アリーナを返してほしいだけだ。メダリオンは保ち、内容を直す」</p>
+<p><strong>u/polarfang21（1票）：</strong>「アイテムごとの補償だ。それだけだ。それが修正だ。ほかはすべて雑音だ」</p>
+<p><strong>u/benjimanly（-2票）：</strong>「補償は問題ない。すべてへの一時的アクセスとメダリオンは寛大だ。人々は大半が機能した移行に過剰反応している」</p>
+<p><strong>u/CakeOfW（返信）：</strong>「補償の量ではなく、メッセージを送ることだ」</p>
+<p><strong>u/Scribblord：</strong>「メッセージは、私たちの金が重要でないことだ。それが2個の言うことだ」</p>
+<p><strong>u/Ringanel：</strong>「音楽同期のためにアリーナを買った。機能しない。メダリオンはその損失を覆わない」</p>
+<p><strong>u/Triple_Ma：</strong>「2個はスキンの20%だ。アリーナの100%を失った。計算は侮辱だ」</p>
+<p><strong>u/Morganahri：</strong>「補償の時期は量と同じくらい悪い。2個のために何か月も待つ」</p>
+<p><strong>u/eggnogui：</strong>「確認するすべてのアリーナが壊れている。『無料アクセス』のアリーナも壊れている。何で補償されているのか」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">7メダリオンのスキンは無料ミシックのプールに入るべきではなかった</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a><a class="rel" href="article-57.html"><img src="images/57.jpg" alt="" loading="lazy"><span><span class="rel-t">何が起きているのか—15分のキューとボットロビーの疑い</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a><a class="rel" href="article-60.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">エグザルテッド・グウェンのバナー対通常バナー—倍払って確率が低い計算</span><br><span class="rel-m">Reddit　2026-12-05</span></span></a><a class="rel" href="article-56.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">PCクライアントの未最適化に満足しているか—7800X3Dと4090でもカクつく</span><br><span class="rel-m">Reddit　2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://www.reddit.com/r/TeamfightTactics/comments/1yd5jgw/two_mythic_medallions_is_not_enough/">https://www.reddit.com/r/TeamfightTactics/comments/1yd5jgw/two_mythic_medallions_is_not_enough/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
