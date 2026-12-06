@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ロシアからの切り離し：中ロの結託に対する同盟国の対応を調整する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ロシアからの切り離し：中ロの結託に対する同盟国の対応を調整する</h1>
+<p class="title-en">Decoupling from Russia: Coordinating Allied Responses to Sino-Russian Collusion</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>2026-12-03</span><span>Shoichi Itoh</span><span>Japan Chair</span></div>
+<img class="hero" src="images/72.jpg" alt="ロシアからの切り離し：中ロの結託に対する同盟国の対応を調整する">
+<button class="fav-btn fav-btn-text" type="button" data-id="72" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>中ロ協力の強化により日本の安全保障環境が悪化する中、米国、日本、欧州のパートナーは中国とロシアを単一の課題として扱い、対応を調整すべきだと主張する論考である。限られた資源を分散させるのではなく、より脆弱なロシアにまず対処し、天然ガスと原子力からの切り離しを加速すべきだとする。日本については、2030年代初めに満了するサハリン2の長期契約を更新しないことや、中東欧のガス・原子力インフラへの支援を求める。あわせて、北極圏におけるロシアの戦略的優位を低下させ、中ロの共同の企てに大西洋・太平洋両面から対抗すべきだと提言する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>中ロの共同哨戒・演習やプーチン大統領の北方領土訪問など、日本の安全保障環境は悪化している</li><li>中国とロシアは別々の問題として扱えず、単一の課題として対応を調整すべきである</li><li>より脆弱なロシアにまず対処し、その軍事的野心をくじくことが戦略的に賢明である</li><li>ロシアの天然ガスと原子力からの切り離しを進め、日本は2030年代初めに満了するサハリン2の長期契約を更新すべきではない</li><li>EUのソビエト起源原子炉19基（うち17基が中東欧）の脱ロシア化には日米協力と小型モジュール炉の活用が有効である</li><li>北極圏におけるロシアの戦略的優位を低下させ、中ロの共同の企てに大西洋・太平洋両面から対抗すべきである</li><li>日本がロシアに強硬になれば、欧州は中国抑止へより多くの資源を回せる</li></ul>
+<h2>ロシアからの切り離し：中ロの結託に対する同盟国の対応を調整する</h2>
+<p>ここ数か月、中ロ協力の強化とロシアの一連の行動により、日本の安全保障環境は悪化している。6月、中国とロシアは日本海、東シナ海、西太平洋で11回目となる共同戦略哨戒飛行を実施した。7月には両国の海軍艦艇が日本の周囲を航行し、日本の排他的経済水域（EEZ）内で実弾射撃訓練を行った。8月、日本の防衛省は、中国とロシアが日本の周囲の海空域で、個別にも共同でも、武力の誇示を強めていると警告した。同月、ロシアのプーチン大統領は、これまでで最も深刻な日本への挑発を行った。第二次世界大戦末期にロシアが占拠を始めて以来、ロシアでは南クリルと呼ばれる北方領土の4島のうち最大の島への、史上初の訪問である。10月には、『北海道新聞』の日本人特派員が、スパイ容疑でロシア連邦保安庁（FSB）に逮捕され、モスクワの悪名高いレフォルトヴォ刑務所に送られた。多くの者は、この動きが日本を威嚇し、ウクライナ支援を思いとどまらせるためのものだったとみている。</p>
+<p>日本はロシアに対して経済制裁を課してきたが、米国や欧州連合（EU）が課した水準まで制裁を強めるかどうかについては、決断をためらってきた。その一因は、ロシアへの融和的アプローチが中国に対する日本のヘッジを強め得るという期待にあった。しかし、日本の希望的観測は、日本との緊張を高めることを含め、ロシアが中国を支援することを抑止しなかった。さらに、中国は60年近く北方領土を日本の領土と認めてきたにもかかわらず、最近、ロシアの主張を支持する立場に転じた。中ロ協力の度合いが高まる中、両国を二つの別々の問題として扱ったり、互いに牽制させたりすることは、もはや成り立たない。代わりに、対応を効果的に調整するため、単一の問題として扱わなければならない。今後、米国、日本、欧州のパートナーは、ロシアの天然ガスと原子力からの切り離しを進め、北極圏におけるロシアの戦略的優位を低下させる措置を取るべきである。</p>
+<h4>戦略的調整へ</h4>
+<p>中ロの結託は戦略的調整と、日本とそのパートナー間の協調強化を必要とする。だが、優先順位の相違が課題である。日本は中国をロシアより差し迫った脅威とみているのに対し、欧州諸国はロシアをより大きく、より直接的な地政学的脅威とみなしている。ロシアは、ウクライナだけでなく欧州全域で、破壊工作、ハイブリッド攻撃、軍事的挑発を強めてきた。だが、中ロのパートナーシップが事態を複雑にしている。中国は、戦争を長引かせ、米国の注意を台湾からそらすことを望み、ウクライナにおけるロシアの作戦を経済的・軍事的に支援している。</p>
+<p>西側の戦略的資源を、ロシアと中国の間で場当たり的に分散させることは、コストがかかり、時間がかかり、さらには非効率である。両国とも西側内部に不和をまこうとしている。二つの脅威は結びついている。したがって、この二正面作戦に直面しては、より脆弱な側、すなわちロシアにまず対処する方が戦略的に賢明である。西側は、経済安全保障を強化するため中国に対するデリスキングの共同努力を最大化し続けなければならない。だが、中国は世界市場と各分野のサプライチェーンに大きな存在感を持つため、中国からの切り離しは経済的・技術的により困難である。したがって、この二つの大国の間にくさびを打ち込むという漠然とした希望にしがみつくのではなく、日本とそのパートナーは、ロシアの結託がもはや問題でなくなれば中国に対処する備えがより整うことを理解した上で、ロシアの軍事的野心をくじくことに焦点を当てるべきである。</p>
+<p>ロシアの経済が自滅へ向かっているため、ウクライナ戦争を継続するロシアの能力を弱めることが、中ロの結託に対処する理想的な第一歩である。戦争がいつ終わるかにかかわらず、ロシア経済が近い将来、以前の状態に戻る可能性は低い。民間部門の活力への深刻な打撃、すなわち資産の国有化、戦争による数十万人の死傷者がもたらした深刻な労働力不足、そしてプーチン体制による外国資本の収奪がもたらした西側投資家の信頼喪失があるからである。ロシアの経済力をさらに損なうため、西側のパートナーは、天然ガスと原子力を含め、ロシアのエネルギーからの切り離しにあらゆる努力を払うことができるし、払うべきである。</p>
+<h4>ロシアのガスからの切り離し</h4>
+<p>ロシア経済は石油とガスに大きく依存しており、両者は輸出総額の半分以上を占める。2026年10月時点で、ロシアの原油、パイプラインガス、液化天然ガス（LNG）の輸出に占める中国の割合は、それぞれ50％、32％、26％であった。ロシアを待ち受ける将来の国際エネルギー市場は、ウクライナ侵攻前にロシアが恩恵を受けた市場とは劇的に異なるものになるだろう。</p>
+<p>西側諸国は、エネルギー輸入の「脱ロシア化」へ徐々に進んでいる。EUは、ロシアのパイプラインガスへの輸入依存を2021年の40％から2025年の6％へ大幅に低下させることに成功した。2026年1月、EUはロシア産LNGとパイプラインガスの短期購入を禁止する規則を正式に採択し、それぞれ4月と6月中旬に発効した。さらにEUは、エネルギー価格の高騰による経済的苦痛を代償としてでも、2027年末までにロシアからのガス輸入の長期契約を段階的に廃止することになっている。</p>
+<p>EUのロシアへのエネルギー依存脱却の動きで最も打撃を受けた地域である中東欧（CEE）におけるガス供給インフラの拡張と高度化は、EUの長期的なエネルギー安全保障のために米国産LNG供給の増大する可能性を効果的に織り込む上で、緊急の課題である。これには、北のバルト海から南のアドリア海と黒海へ延びるガスパイプラインの輸送能力の増強と、それらのパイプライン間の相互接続の強化が含まれる。日本は、CEE地域におけるエネルギー分野を含む経済的連結性の発展を目指す三海イニシアチブとの2024年のパートナーシップを強化することを約束した。CEE地域のガス供給インフラ改善に対する日本の積極的な財政支援は、西側の結束の表明としても役立つだろう。</p>
+<p>日本が欧州のパートナーに、インド太平洋における中国の脅威に対抗するより積極的な役割を求める以上、東京は逆にロシアに対してより強硬な姿勢を取らなければならない。日本は現在、LNG輸入の9％をロシアのサハリン2から調達している。2025年、サハリン2プロジェクトで生産されたLNGの約60％が日本へ輸出され、その大部分は長期契約に基づくものだった。日本は、2030年代初めに満了する予定のそれらの契約を更新すべきではない。日本のロシア産LNG購入は現在、依然として米国の対ロシア制裁の適用除外を受けている。東京はこれについて説明しなければならない。遵守は面倒で費用がかかるとはいえ、物理的には可能だからである。だが、国際LNG市場で直ちに代替先を求めればスポットLNG価格の急騰を引き起こし、欧州のパートナーを含む他の買い手に損害を与える可能性が高いため、この問題には慎重なアプローチが必要である。</p>
+<p>ロシアと中国の間にくさびを打ち込むことは不可能である。ロシアの中国への経済依存は不可逆的になった。ロシアはすでに、石油・ガス輸出の主要な仕向け先として中国への依存を加速させている。ロシアは軍事能力を維持するため中国の経済的・技術的関与にますます頼る可能性が高いが、欧州諸国、日本、米国にとって切り離しやすいのはロシアの方である。</p>
+<h4>原子力部門の脱ソビエト化</h4>
+<p>EUのREPowerEUロードマップに法的に拘束力のある目標として示されたロシア産石油・ガス供給の段階的廃止に比べ、ロシアからのEUの原子力独立の達成はより複雑であった。現在、EUにはソビエト起源の原子炉が合計19基あり、そのうち17基がCEEに存在する。それらの非西側型原子炉の大半は依然として、ウラン濃縮・転換サービスや一部の交換部品、原子炉保守サービスを含め、ロシア起源の核燃料を調達している。これは短期的には課題であるが、政治的支援と必要な財政的関与が提供されれば、今後数年以内にそれらをロシアの影響から解放することは可能である。</p>
+<p>原子力産業が切っても切れない関係にある米国と日本には、EUの原子力市場からロシアの牙を抜く努力を強化するために協力する機会がある。米国は、小型モジュール炉（SMR）の展開の可能性を含め、CEEの原子力環境の強化に取り組んできた。SMRの商業化を加速するには、新市場の開拓が不可欠である。必要な初期投資を行うための前提条件であり、CEE地域はその理想的な場所である。米国、日本、韓国の間で7月に合意されたSMR導入に関する三国間協力の枠組みは、インド太平洋に焦点を当てていたとはいえ、すでにその範囲内にあるCEE地域でもさらに推進されるべきである。</p>
+<h4>北極圏戦域における新たな脅威</h4>
+<p>ロシアは西側から切り離されれば中国へより傾くため、米国、日本、欧州諸国は同時に、モスクワが北京に提供し得る重要な資産、すなわち北極圏におけるロシアの戦略的優位を低下させなければならない。ロシアは、とりわけウクライナ戦争の勃発以来、「北極シルクロード」の建設を目指し、中国の関与加速に熱心であり、北極点を越えて西側に対して共同で軍事的圧力を及ぼそうとしている。さらに、ロシアの原子力砕氷船艦隊は米国を上回り、中国初の原子力砕氷船の登場も差し迫っている。</p>
+<p>北大西洋では、コラ半島を拠点とするロシアの北方艦隊が、北大西洋条約機構（NATO）に対する攻撃的な行動を強めている。同時に、ウラジオストクに司令部を置き、カムチャツカ半島に原子力潜水艦基地を持つロシアの太平洋艦隊は、中国海軍と協力し、アラスカ周辺海域を含め、北太平洋における日米同盟への挑発を強めている。</p>
+<p>米当局者は、北極圏におけるロシアと中国の挑発の激化を指摘してきた。7月、中国は第16次北極探検を開始した。アリューシャン列島とベーリング海峡を通過してアラスカ沖のチュクチ海へ向かった、砕氷研究船4隻が参加した。船は国際水域を航行したが、米国に事前に通知しなかった。ロシアの北極圏インフラ強化と中国の増大する軍事的野心の間には、相乗関係がある。</p>
+<p>日本と欧州諸国はこれらの挑発に対応してきた。日本初の北極圏研究船「みらいII」は、2029年に北極海を横断航行する計画である。EUは新たな北極圏戦略を発表し、NATOは2月、北極圏と高緯度北方における中ロの戦略的結びつきに対する集団的抑止を強化するため、「アークティック・セントリー」を開始した。NATOはまた、オーストラリア、日本、韓国、ニュージーランドを含むインド太平洋のパートナーとの協力に向けても動き始めた。5月、米国、カナダ、北欧諸国は、北極圏における中国とロシアに対する抑止強化の重要性を確認した。10月、ワシントンは東京、ソウルとの三国間北極パートナーシップの推進にも合意した。西側は、北極圏における中ロ共同の企てという新たな脅威に立ち向かうため、大西洋横断と太平洋横断の両方の観点から戦略的結束を示さなければならない。</p>
+<h4>結論</h4>
+<p>米国、日本、欧州諸国は、中ロの膨張に対応して戦略を調整すべきである。限られた資源を中国とロシアの間で分散させるのではなく、西側は、これらの敵対者が切り離せないことを認め、二つのうちより脆弱なロシアからの切り離しを加速すべきである。ロシアの天然ガスと原子力への依存を低下させることは、欧州諸国の強靱性を高め、ロシアの経済力を弱めるだろう。加えて、北極圏における戦略的動向への注意を高めることは、日本、米国、そしてそのパートナーの共通の利益を守る助けになるだろう。</p>
+<p>日本は、ロシアに対してより強硬な姿勢を取ることで、この過程で役割を果たすことができる。日本がロシアの地政学的野心を抑える関与を強めれば、欧州は逆に、中国を抑止するためにより多くの戦略的資源を配分できる。この戦略的調整は、米国、日本、欧州の利益の整合を改善し、共通の脅威に対応するために資源をより効果的に調整できるようにするだろう。</p>
+<p><em>伊藤庄一（Shoichi Itoh）は、ワシントンの戦略国際問題研究所（CSIS）日本チェアの非常勤研究員である。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-70.html"><img src="images/70.jpg" alt="" loading="lazy"><span><span class="rel-t">金正恩はなぜトランプ氏のもとへ駆け戻るのか</span><br><span class="rel-m">CSIS　2026-12-06</span></span></a><a class="rel" href="article-71.html"><img src="images/71.jpg" alt="" loading="lazy"><span><span class="rel-t">岐路に立つイスラエル：ガディ・アイゼンコット率いる政府に何を期待すべきか</span><br><span class="rel-m">CSIS　2026-12-03</span></span></a><a class="rel" href="article-44.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">核の意思決定におけるAI：ベンチマークの必要性</span><br><span class="rel-m">CSIS　2026-12-03</span></span></a><a class="rel" href="article-25.html"><img src="images/25.jpg" alt="" loading="lazy"><span><span class="rel-t">金正恩の国賓訪問：中朝は再び共に歩むのか</span><br><span class="rel-m">CSIS　2026-12-02</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/decoupling-russia-coordinating-allied-responses-sino-russian-collusion">https://www.csis.org/analysis/decoupling-russia-coordinating-allied-responses-sino-russian-collusion</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
