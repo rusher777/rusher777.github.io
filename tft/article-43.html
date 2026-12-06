@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>セット19の連敗スタートから何を狙うか—テンポ環境で安定する盤面の選び方</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>セット19の連敗スタートから何を狙うか—テンポ環境で安定する盤面の選び方</h1>
+<p class="title-en">What to play from lose streak opener in set 19?</p>
+<div class="meta"><span class="src" style="background:#ff4500">Reddit</span><span>2026-12-05</span><span>u/ResourceNumber2207（r/CompetitiveTFT）</span><span>構成・Tips</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="43" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>セット19で連敗スタートから安定した盤面へ移れないという相談。コメント欄では、環境はほぼ常にテンポと強い序盤を優遇すると指摘された。魔力アイテムならアーリ、攻撃アイテムならヴェインが軸になる。連敗スタートの特徴は体力約70、カルーセルの優先権、3-1までに約8ゴールドの連敗収入だと整理され、2コストリロール、3コストリロール、3-5のアンロック4コスト、最強4コスト構成という4つの選択肢が示された。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>環境はほぼ常にテンポと強い序盤を優遇する。連敗するなら、アイテムと競合状況でアーリかヴェインを選ぶ</li><li>ヴェインはレベル9が不要で、体力が低いときはレベル8で全額ロールして順位を守れる</li><li>連敗スタートはステージ2終了時に体力約70、カルーセルの優先権、3-1までに約8ゴールドを得る</li><li>選択肢は2コストリロール（3-1）、3コストリロール（3-2）、3-5アンロック4コスト（3-3でレベル7）、最強4コスト構成（4-2で勝負）の4つだ</li><li>具体例はラックス・アニー、キヤナ・グラガス・イブリン、ドレイヴン・カイ＝サ、ヴェイン4ジャガーノート、ジャズ・ジンクス、ジャズ・ケイル、コレオグラファー・アーリだ</li><li>セット序盤はバランスが不安定で、経済が王様になる。壊れた構成を引くことが最も重要だ</li></ul>
+<h2>全文翻訳</h2>
+<h2>投稿の翻訳</h2>
+<p>質問は題名のとおりだ。今セット、連敗スタートに本当に苦労している。狙える安定した盤面、安定感のある盤面が見つからない。環境はテンポと強い序盤を大きく優遇しているように感じる。多くの盤面はかなり高価に感じる。</p>
+<h2>コメントの翻訳</h2>
+<p><strong>u/aspects1（29票）：</strong>「環境はほぼ常にテンポと強い序盤を優遇する。魔力アイテムならアーリ、攻撃アイテムならヴェインを狙うと言う。ヴェインの良い点は、レベル9が不要なことだ。体力が低いなら、レベル8に留まって毎ターン0ゴールドまでロールし、強化して順位を守ろうとできる」</p>
+<p><strong>u/ttvjackedcameraguy（返信、6票）：</strong>「そのとおりだ。特にヴェインでは、カルーセルでツイステッド・フェイトを取り、フォー・オブ・ア・カインドのためにロールして追いつける。序盤にコラボやハイパーポップを加えて経済を得ることもできる」</p>
+<p><strong>u/AirLeaf（12票）：</strong>「少し誘導的な質問だ。このパッチやこのセットを超えて使える答えをするために、別の場所から始める。</p>
+<p>連敗スタートとは、強い1コストリロールの角度がないことだ。『盤面が弱いから連敗している』ではなく、『盤面が弱く、1コストリロールのラインがないから連敗している』になる。では、連敗スタートの特徴は何か。</p>
+<ol><li>ステージ2の大半のラウンドに負ける可能性が高く、ステージ2は体力約70で終える。</li><li>カルーセルの優先権がある。望む素材アイテムをほぼ確実に得られる。</li><li>3-1までに連敗で約8ゴールドを得る。利子で通常はそれ以上になる。</li></ol>
+<p>これは何を意味するか。アイテムと経済への主導権は大きい。ただし体力は低く、明確なラインはない。では、どんな場面があり、選択肢は何か。</p>
+<p>a) 3-1（または3-2）で2コストリロールへロールする。主導権を使って、競合のない角度を強制する。可能なライン（競合の有無は自分で判断する）は、ラックス・アニー・プロディジー、キヤナ・グラガス・イブリンのリロールだ。</p>
+<p>b) 3-2（または3-3）で3コストリロールへロールする。可能なラインは、ドレイヴン・カイ＝サ（イリビーツ4）、ドレイヴン・ヴィエゴだ。</p>
+<p>c) 3-5で確定のアンロック4コストを得る。3-3までにレベル7へ上げ、アンロック4コストに頼る盤面のためにロールできる。これは一般に最も魅力的な選択肢だ。強い4コストキャリーへ向けてプレイでき、4コストを見つける時間があると分かるからだ。可能なラインは、ヴェイン4ジャガーノート、ジャズ・ジンクス、ジャズ・ケイルだ。</p>
+<p>d) 最強の4コスト構成でプレイする。10連敗や11連敗になってもよい。4-2で勝負し、安定するのに十分な引きを期待する必要がある。この場面では、ハイロールしない限り6位を狙ってプレイしている。可能なラインは、コレオグラファー・アーリ（メル版かアルーン版）だ。アイテムがあるなら、一般にこれが最良の角度だ。</p>
+<p>セット序盤は通常、あまりバランスが取れていないことを覚えておいてほしい。つまり経済が王様だ。序盤は壊れた構成を引くことが最も重要になる。セットが進むにつれて、自分の状況を知り、ライン選択を正しく判断することがより重要になる」</p>
+<p><strong>u/Darkstar1141（返信、1票）：</strong>「良い助言だ。少し質問がある。言及したラックス・アニーの盤面は何か。2コストリロールで思い浮かぶのはジャックス、アッシュ、レナータ、エズリアルだ。同じくらい可能だとは言わない。ただ、ラックスよりそちらをよく見る」</p>
+<p><strong>u/ClarifyingAsura（返信、1票）：</strong>「ラックスをリロールする人は見たことがない。試合でも統計でも見たアニーリロールのラインは、アッシュをキャリーとしてリロールするものだ」</p>
+<p><strong>u/AirLeaf（返信）：</strong>「レベル6盤面だ。レベル8でプロディジー5をプレイし、マルザハールのコピーを保持して、星3にできるか判断する（別のマルザハールプレイヤーがいるか、アーリ・アルーンプレイヤーが何人いるかにもよる）。できなければ、アルーンを副キャリーにする。レベル8でシヴァーナを入れることもできる。タンクアイテムが余れば副タンクにする。運が良ければナッシャーをアンロックして1位を狙うこともできる。</p>
+<p>ティアからプレイするのは勧めない。悪く感じずに倒せるのは1体だけだからだ。バロンを引かなければ上限はそれほど高くない。ゴールド以上の統計では非常に良く機能していた。ただしプラチナ以上のサンプル数は限られている」</p>
+<p>コメント画像は、レベル6盤面のMetaTFTチームビルダーのスクリーンショットだ。特性パネルには、コンポーザー1、プロディジー3、アイオニックスパーク3、アーケイニスト2、ジャガーノート2、フロントマン2、ロック1/3、トゥルーダメージ1/3と表示される。盤面は、アイテム3個のアニーが前衛にいる。後列にはエリス、スウェイン、エコー、マルザハール、アイテム3個のラックスがいる。</p>
+<p><strong>u/Kriee（3票）：</strong>「そのとおりだ。序盤のトゥルーダメージや良い連敗オーグメントがなければ、連敗で十分な価値を得るのに苦労する。</p>
+<p>早く安定する必要があり、やや貧しいため、4コストキャリーとタンクのレベル8盤面を見たい。ゴールドをロールし、強化されたユニットを得る。1つか2つの余分な選択肢を保持すれば、一部のラインで引く確率を上げられる。</p>
+<p>連敗中に考えるアンロックは、スレッシュ、ヤスオ、ザック、ヴェインだ。かなり強い選択肢になり得る。イリビーツとハートスティールは差し込みに優れる。</p>
+<p>一般に、連敗プレイは勧めない。ステージ2で5連敗し、ステージ3で立て直す。代わりに経済オーグメントを取り、勝敗を交えて体力を保つ」</p>
+<p><strong>u/Narudatsu（3票）：</strong>「トゥルーダメージBサイドの10連敗を試した人はいるか。回収はかなり弱く感じる」</p>
+<p><strong>u/QuasarBuster（返信、2票）：</strong>「完璧な連敗でも、回収は少なくとも1段階分、力不足だ」</p>
+<p><strong>u/Living_Dealer_9325（返信、1票）：</strong>「コーヴェンのようにプレイする必要があると感じる。ステージ2で連敗し、ステージ3で勝とうとする」</p>
+<p><strong>u/PhloxInvar（2票）：</strong>「アーリかヴェイン、つまり順位をだまし取れる構成だ。あるいは、現時点で実力以上に戦える2コストリロールで、キヤナかジャックスだ（後者はセラフィーンが必要な場合がある。負けると予見でき、ゴールドがあるなら可能だ）」</p>
+<p><strong>u/terci4（2票）：</strong>「一般に、パッチで最強の構成をプレイしなければならない。だからおそらくアーリだ」</p>
+<p><strong>u/No-Yesterday-4065（1票）：</strong>「ヴェインでトップ4だ」</p>
+<p><strong>u/markhamjerry（1票）：</strong>「ほかの人と同意見だ。ヴェインとアーリがおそらくラインだ。競合の少なさとアイテムの質の組み合わせが最も良い方を選ぶ。何もない状況から3コストリロールへは行かない。3コストリロールのラインは、序盤のコピーや3-2のSティアオーグメントの機会など、見分けるのが非常に明らかだと一般に信じているからだ。弱い序盤と悪いスラムを見分けたら、2-1の経済オーグメントを取るよう努めるべきだ。アイテムの質と最良アイテムを強く意識する。これは自分で制御できる唯一のことだ。そうでなければ、序盤の犠牲がトップ4に滑り込むのに十分だと祈るだけだ。ときには6位だと認めながらだ。8位は毎日避ける」</p>
+<p><strong>u/CathyKelleyGuy（1票）：</strong>「ヴェインは本当に良い角度だと感じている。連敗でザックのアンロックを得て、安定してトップ4に入れるヴェイン・ジャガーノート盤面をプレイできる。アーリ・アルーンも良い。ただし構成には多くの特定のパーツが必要だ。連敗しているなら、それらすべてを見つける体力がないかもしれない。ヴェインの方がはるかに寛容だ」</p>
+<p><strong>u/Drikkink（1票）：</strong>「今、連敗はつらい。テンポプレイヤーが強く、盤面の跳ね上がり（ジンクス、ヴェイン、スレッシュ、ザック）が強力で、安定する前に出血しすぎる。今の最良の連敗ラインは、K/DAリロール、ハイパーポップ、レナータ、キヤナのようだ。基本的に、3-2か3-5で強く跳ね上がり、ステージ3で連勝できるものだ」</p>
+<p><strong>u/Stargazer_I（-1票）：</strong>「8位を受け入れるか、Cパッチを待つかだ。連敗はこのパッチでは死んでいる。テンポが高すぎ、盤面が高価すぎる。4コストアンロックをハイロールしなければ死ぬだけだ」</p>
+<p><strong>u/FunTone3353（0票）：</strong>「アーリがおそらく最良の角度だ。ただし、どちらの版をプレイするか注意が必要だ。アルーン版は強いが、より多くのパーツが必要だ。メル版は引きやすいが上限は低い。また、ダブルストリークとガーゴイルのガレンは、アーリ盤面の本当に良い前衛だ。レオナ、ガレン、シヴァーナ、ムンドはすべて良い選択肢だ。アーリにマナアイテムとジュエルドガントレットを持たせることを確認する」</p>
+<p><strong>u/Aggravating-Bad-3413（-1票）：</strong>「連敗からレベル8構成が答えだとは思わない。体力が低すぎ、貧しすぎて、完全な4コスト盤面のためにロールできない。ヴィエゴ、ドレイヴン、マルザハールのような3コストリロールラインの方が良い。早く跳ね上がり、引くコストが低いからだ。3-2でキャリーを星3にし、ステージ3で連勝して体力を回復できる」</p>
+<p><strong>u/vinceftw（返信、1票）：</strong>「連敗からの3コストリロールは罠だ。3-2で星3を引かなければ死ぬ。連敗経済で3-2までに3コスト9体を引く確率は良くない。レベル8構成の方が安定する。星2だけでよいからだ」</p>
+<p><strong>u/Aggravating-Bad-3413（返信、1票）：</strong>「3-2で星3を引く必要はない。近づけばよい。星2の3コスト盤面はステージ3に勝つのに十分強い。4-1で星3を完成できる。それが3コストリロールの要点だ。4コスト盤面より早く跳ね上がる」</p>
+<p><strong>u/vinceftw（返信、1票）：</strong>「星3の3コストなしで3位になる。その星3はロール代を含めず27ゴールドかかる。機能する場合もある。ただし私の経験では、通常は機能しない」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-47.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">低ランクで強制すべき構成は—アーリ・アルーンとヴェイン・グレイヴスが標準のファスト8</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">7メダリオンのスキンは無料ミシックのプールに入るべきではなかった</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a><a class="rel" href="article-57.html"><img src="images/57.jpg" alt="" loading="lazy"><span><span class="rel-t">何が起きているのか—15分のキューとボットロビーの疑い</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a><a class="rel" href="article-49.html"><img src="images/49.jpg" alt="" loading="lazy"><span><span class="rel-t">1位の盤面にどう勝つか—特性をそろえるだけでは足りない理由を初心者へ説明</span><br><span class="rel-m">Reddit　2026-12-06</span></span></a></div>
+<p class="orig">原文：<a href="https://www.reddit.com/r/CompetitiveTFT/comments/1ydegkv/what_to_play_from_lose_streak_opener_in_set_19/">https://www.reddit.com/r/CompetitiveTFT/comments/1ydegkv/what_to_play_from_lose_streak_opener_in_set_19/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
