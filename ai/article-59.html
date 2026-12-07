@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>パングラムCEO、自社のAI検出は「絶対ではない」 過信しないよう訴え</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>パングラムCEO、自社のAI検出は「絶対ではない」 過信しないよう訴え</h1>
+<p class="title-en">Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-07</span><span>原文 2026-12-07</span><span>Anthony Ha</span><span>AI</span></div>
+<img class="hero" src="images/59.jpg" alt="パングラムCEO、自社のAI検出は「絶対ではない」 過信しないよう訴え">
+<button class="fav-btn fav-btn-text" type="button" data-id="59" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>人工知能（AI）生成文の検出ツールを提供するパングラムのマックス・スペロ最高経営責任者（CEO）は、自社の検出を「絶対に正確」とみなすのは誤りだと訴えた。AIを一切使わずに書かれた文は「100%人間」と判定できると強い自信を示す一方、AIと人間の文が混ざる「混在テキスト」では改善の余地が大きいと認めた。発言は、著名プログラマーのエリック・S・レイモンド氏がパングラムを「詐欺」と批判したことへの反論だ。パングラムはサブスタックなどに採用され、AI執筆の標準的な判定手段になりつつあるが、その精度をめぐる論争は激しさを増している。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>スペロCEOは、パングラムの検出を絶対視しないよう訴えた。</li><li>AIを一切使わない文は「100%人間」と判定できると自信を示した。</li><li>AIと人間の文が混ざる「混在テキスト」は最大の改善課題だと認めた。</li><li>発言は、レイモンド氏がパングラムを「詐欺」と批判したことへの反論だ。</li><li>ケイン賞受賞作がAI判定された事例では、委員会の調査で作者の潔白が証明された。</li></ul>
+<p>パングラム（Pangram）のマックス・スペロ最高経営責任者（CEO）でさえ、同社の人工知能（AI）検出ツールを「絶対に正確」と扱うのは誤りだと考えている。</p>
+<p>「多くの人が、パングラムは完全に正確だと思っているようです。信頼はありがたいのですが、常にデータを見るのが最善だと思います」。スペロ氏はXにそう書いた。</p>
+<p>実際、同社は「AIを一切使わずに書かれた場合、その文を100%人間と判定できる」と強い自信を持っていると主張した。だがスペロ氏は、パングラムの判定がそれほど信頼できない場合もあると述べた。一つには、AIが全面的に生成した文に、常に100%AIという判定が出るとは限らない。</p>
+<p>そして「混在テキスト」については、改善の余地が大きいと述べた。混在テキストとは、AIが書いた文と人間が書いた文がさまざまな形で組み合わさったものだ。例えば、AIが下書きし、人間が編集した文がこれに当たる。</p>
+<p>（私は、自分のテッククランチの記事が「混在テキスト」に当たるのではないかと心配した。私の記事はAIを一切使わずに取材し、書いている。だが、AIが書いた可能性のあるテクノロジー企業の投稿を引用することが多い。参考までに、パングラムはこの記事を「100%人間が書いた」と判定した。）</p>
+<p>「ツイッターにお願いしたいのは、パングラムが絶対だと装わないことです。誤りは起こりえます」。スペロ氏はそう述べた。「混在テキストが、現在の最大の注力分野です。改善に取り組んでいます。パングラムが間違えたと感じる事例があれば、聞かせてください。改善につなげます」。</p>
+<p>スペロ氏の投稿は、プログラマーで『伽藍とバザール』の著者エリック・S・レイモンド氏のコメントへの返信だった。レイモンド氏はパングラムを「詐欺」と断じた。「単に周辺部で無能なのではない。役に立たない代物だ」と付け加えた。</p>
+<p>レイモンド氏は、ブログ「レスワン」に投稿を書いていたようだ。レスワンは投稿をパングラムで選別している。パングラムは、その投稿の「一部」がAIによって書かれた可能性があると示唆した。レイモンド氏の説明では、それは誤りだ。ただし同氏は、記事を書く前に「ソル6.2と調査のための会話をした」ことは認めた。その結果得られた箇条書きを直接使ってはいないが、「大まかに並行する内容」があったかもしれないという。</p>
+<p>レイモンド氏への返信で、スペロ氏はこう示唆した。これはパングラムが「箇条書きの中にAIの兆候を見つけ、文書中のAIの量を過大評価した」事例かもしれない。言い換えれば、スペロ氏が改善に取り組んでいると述べた混在テキストの事例に当たる可能性がある。</p>
+<p>パングラムの精度をめぐる論争は、より一般的になり、賭け金も高くなっている。同社がAI執筆の標準的な判定手段として、ますます使われるようになっているためだ。例えば、サブスタックは今夏、パングラムとの連携を発表した。（パングラムはまた、アンドリーセン・ホロウィッツが主導する5000万ドルの新たな資金調達も発表した。）</p>
+<p>一方、文学界は複数のAIスキャンダルに直面してきた。著者がAIを使った可能性が出版社や代理人に発覚し、小説が出版取り下げになった事例がある。AIが書いたとみられる小説賞の受賞作もある。（ジャーナリストのブライアン・マーチャント氏は、こうしたスキャンダルの一部は、技術そのものよりも「委員会と文学賞産業複合体」について多くを語っている可能性があると示唆した。）</p>
+<p>ある事例では、パングラムがケイン賞受賞作の「ほぼ」全体をAI生成と判定した。賞の委員会は、ジンバブエの作家シンバラシェ・クンディゼザ氏の執筆過程を包括的に調査し、AIを使っていないと認定した。その後クンディゼザ氏は、AI検出の判定が「新たな形の門番となり、文学における特定の声の周縁化の継続」になりうると示唆した。</p>
+<p>同様に、ケニアの作家マーカス・オラン氏は最近、こう論じた。英国連邦の教育で身につけた正式な英語が、AI執筆の兆候としてますます扱われているように感じる、と。</p>
+<p>「大英帝国が作った教室は、特定の書き方を教え、私たちを条件づけます」。オラン氏はそう書いた。「機械はその書き方を学びます。一部は私たちが教えたものです。次に、その機械を捕まえるための二つ目の機械が作られます。しばしば、私たちに叩き込まれたまさにその特徴に印をつけるのです」。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-58.html"><img src="images/58.jpg" alt="" loading="lazy"><span><span class="rel-t">ブランシュ司法長官、エヌビディアの犯罪行為は見当たらないと表明</span><br><span class="rel-m">TechCrunch　登録 2026-12-07</span></span></a><a class="rel" href="article-57.html"><img src="images/57.jpg" alt="" loading="lazy"><span><span class="rel-t">米人気番組SNL、フアン氏の上院公聴会を風刺 「超党派の痛烈な追及」を笑いに</span><br><span class="rel-m">TechCrunch　登録 2026-12-07</span></span></a><a class="rel" href="article-56.html"><img src="images/56.jpg" alt="" loading="lazy"><span><span class="rel-t">バイブコーディングのエニシング、企業評価1億ドル到達から1年でAIアプリ構築サービスを終了へ</span><br><span class="rel-m">TechCrunch　登録 2026-12-07</span></span></a><a class="rel" href="article-52.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">自信満々の誤答1つで社員はAIから離れる　VCがそのリスクを前提にClaude連携を構築した方法</span><br><span class="rel-m">VentureBeat　登録 2026-12-06</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/">https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
