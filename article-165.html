@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米陸軍マルチドメイン・タスクフォースの長距離到達能力とは</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米陸軍マルチドメイン・タスクフォースの長距離到達能力とは</h1>
+<p class="title-en">The long reach of the US Army’s Multi-Domain Task Forces, explained</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-08</span><span>原文 2026-12-07</span><span></span><span>Asia Pacific</span></div>
+<img class="hero" src="images/165.jpg" alt="米陸軍マルチドメイン・タスクフォースの長距離到達能力とは">
+<button class="fav-btn fav-btn-text" type="button" data-id="165" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米陸軍のマルチドメイン・タスクフォース（MDTF）は、タイフォン中距離能力（MRC）など長距離精密火力を連携させ、インド太平洋での前方プレゼンスを維持している。タイフォンはフィリピンに30か月超連続して前方展開しており、九州でも演習に合わせて展開された。中国が反発する一方、小泉進次郎防衛相は、米軍の迅速な展開能力と日米の対応力・相互運用性を高めると述べている。MDTFは現在4個あり、2MDTFを除く3個がインド太平洋を対象とする。1MDTFと第7歩兵師団の統合で編成された7ID（MDC-P）の下、全領域のセンサー情報と各種兵器を連携させ、第一列島線のチョークポイントを攻撃可能な状態に置く運用が示されている。分散作戦、シグネチャー（被探知性）の抑制、人目につく場所への溶け込み、統合防空・ミサイル防衛の組み込み、AIの活用が課題として挙げられている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>タイフォンMRCはトマホークとSM-6を発射できる。フィリピンでの演習「バリカタン」でトマホークが、オーストラリアでの演習「タリスマン・セーバー2025」でSM-6が発射された</li><li>タイフォンはフィリピンに30か月超連続して前方展開しており、九州でも演習に合わせて展開された。中国は反発し、小泉進次郎防衛相は米軍の迅速な展開能力と日米の対応力・相互運用性を高めると述べている</li><li>MDTFは現在4個あり、ドイツで編成された2MDTFを除く3個がインド太平洋を対象としている。1MDTFと第7歩兵師団の統合で編成された7ID（MDC-P）は約1万2,000人規模である</li><li>MDTFは全領域のセンサー情報に基づいて行動し、極超音速飛翔体、タイフォンMRC、HIMARS、航空・海上ドローンなどと連携する。NMESISなど他軍種の資産で増強され、第一列島線のチョークポイントを攻撃可能な状態に置く</li><li>イランに対する「エピック・フューリー」作戦とウクライナ戦争の教訓の一つとして、陸上から海上目標を打撃する能力が挙げられている。分散作戦、シグネチャーの抑制、人目につく場所への溶け込み、統合防空・ミサイル防衛の組み込み、AIの活用が課題として挙げられている</li></ul>
+<h2>米陸軍マルチドメイン・タスクフォースの長距離到達能力とは</h2>
+<p>ニュージーランド・クライストチャーチ発――ロシアと中国は、長距離トマホークとSM-6ミサイルを陸上目標や艦船目標に対して発射できるタイフォン中距離能力（Mid-Range Capability: MRC）のような米陸軍の打撃装備が地域に所在することにいら立ちを示している。</p>
+<p>例えば中国外交部の郭嘉昆報道官は昨年、「中国は関連の問題について繰り返し重大な懸念を表明してきた。米国がタイフォン中距離能力ミサイルシステムをアジア諸国に配備することに、中国は一貫して反対している」と警告した。</p>
+<p>米陸軍のマルチドメイン・タスクフォース（Multi-Domain Task Forces: MDTF）は、タイフォンの能力を示してきた。米陸軍は5月5日、フィリピンでの演習「バリカタン」でトマホークを発射し、それ以前にオーストラリアでの演習「タリスマン・セーバー2025」でSM-6ミサイルを発射した。</p>
+<p>現在、インド太平洋地域にタイフォン・システムが正確にいくつ所在するかは明らかでない。標準的なシステムは発射機4基、砲兵中隊作戦センター、再装填機能で構成される。ただしDefense Newsが把握するところでは、日本とフィリピンの両国に所在している。</p>
+<p>2026年10月12日にワシントンで開かれたブリーフィングで、第7歩兵師団（マルチドメイン・コマンド―太平洋）、略称7ID（MDC-P）の師団長バーナード・ハリントン少将は、タイフォンについてこう述べた。「タイフォンはフィリピン政府とフィリピン軍の要請を受けてフィリピンに持ち込まれた。我々の共通の利益に基づき、そのシステムは30か月超連続して前方プレゼンスを維持している」。</p>
+<p>米陸軍は今年後半、演習「バリアント・シールド」と「オリエント・シールド」のため、日本南部の九州にもう1つのMRCシステムを展開した。北京は辛辣に批判し、こうした配備は「加速する日本の再軍事化のもう一つの例だ」と述べた。</p>
+<p>これに対し小泉進次郎防衛相は、「こうした装備を自衛隊施設に一時的に配備し、共同訓練を繰り返し実施することは、米軍の迅速な展開能力を高めるだけでなく、日米共同の対応力と相互運用性も向上させる」と述べた。</p>
+<p>中国人民解放軍（People&#x27;s Liberation Army: PLA）は、世界最大級で最も多様な弾道・巡航ミサイル戦力の一つを保有している。その多くは台湾や地域内の米軍基地を目標としている。</p>
+<h3>持続するプレゼンス</h3>
+<p>MDTFは、米陸軍太平洋（U.S. Army Pacific: USARPAC）が掲げる「ready forward（前方即応）」戦略の目に見える表れとして位置付けられている。これらのタスクフォースは、敵の接近阻止・領域拒否（A2/AD）網を妨害するため、長距離精密火力を同期させるよう編成されている。</p>
+<p>PLAは、米軍とその同盟国を妨害するため、長距離打撃、サイバー戦、電子戦といった能力の開発に取り組んできた。MDTFにより、米陸軍は深部を探知し、深部を打撃し、目標を電磁的に孤立させることができる。</p>
+<p>こうした部隊は現在4個ある。米軍は2017年にルイス・マッコード統合基地で1MDTFを編成した。2MDTFは2021年にドイツで、3MDTFは2022年にハワイで編成され、4MDTFは今年10月8日にコロラド州フォート・カーソンで編成された。</p>
+<p>注目すべきは、2MDTFを除く3個がインド太平洋地域を対象としていることだ。</p>
+<p>調整と防護を強化するため、1MDTFは2026年6月18日に、ストライカー旅団2個を持つ第7歩兵師団と統合した。この統合により、少将が指揮し約1万2,000人規模の7ID（MDC-P）が、USARPACの下に編成された。さらに4MDTFは、戦術・作戦面で同師団に配属されている。</p>
+<p>ハリントン少将はDefense Newsに、指揮する部隊の作戦テンポは高く、毎年アジア太平洋地域と米国各地で約25回の演習に参加していると語った。</p>
+<p>ハリントン少将は「以前は演習に行き、その演習を実施し、演習が終わればすべてを撤収して結局は本拠地へ戻ることになっていた」と語った。しかし今は、日本やフィリピンといった同盟国の協力により、「私が相対的優位と呼ぶ位置では、同盟国やパートナーの側で、より持続的な関係とプレゼンスが生まれている」と述べた。</p>
+<h3>チョークポイントを押さえる</h3>
+<p>ハリントン少将は、MDTFは「クロスドメイン接触層（cross-domain contact layer）」を通じて運用され、全領域のセンサー情報に基づいて行動すると説明した。MDTFは、極超音速飛翔体、タイフォンMRC、高機動ロケット砲システム（High Mobility Artillery Rocket System: HIMARS）、航空・海上ドローンといった多様な兵器と連携する。米海兵隊の海軍・海兵隊遠征対艦阻止システム（Navy Marine Expeditionary Ship Interdiction System: NMESIS）対艦ミサイル発射機など他軍種の資産で増強され、第一列島線沿いのチョークポイントを攻撃可能な状態に置く。</p>
+<p>ハリントン少将は、イランに対する「エピック・フューリー」作戦や長期化しているウクライナ戦争から多くの教訓が取り入れられたと述べた。その一つは陸上から海上目標を打撃する能力で、太平洋での紛争にも関わる。</p>
+<p>ハリントン少将はこう問いかけた。「どう分散作戦を行うか。敵が我々を標的にしてくることが分かっている地域で、どう作戦するか。我々のシグネチャーをどう抑えるか。人目につく場所に溶け込むにはどうするか。そして同時に、部隊を守るため、それらの統合防空・ミサイル防衛システムの一部をどう組み込むか」。</p>
+<p>人工知能（AI）もその一環である。ハリントン少将は「必要となり得る速度と規模で処理するには、データと情報が多すぎて、人間の幕僚では処理しきれない」と述べた。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-68.html"><img src="images/68.jpg" alt="" loading="lazy"><span><span class="rel-t">中国人民解放軍、隔年開催の珠海航空ショーで兵器展示を大幅に拡大</span><br><span class="rel-m">Defense News　登録 2026-12-07</span></span></a><a class="rel" href="article-167.html"><img src="images/167.jpg" alt="" loading="lazy"><span><span class="rel-t">英国海軍、空母からノースロップの戦闘ドローン「タロン」を飛行させる計画</span><br><span class="rel-m">Defense News　登録 2026-12-08</span></span></a><a class="rel" href="article-166.html"><img src="images/166.jpg" alt="" loading="lazy"><span><span class="rel-t">米陸軍幹部、NATO東方防衛の原動力となる独自の「データ基盤」を求める</span><br><span class="rel-m">Defense News　登録 2026-12-08</span></span></a><a class="rel" href="article-164.html"><img src="images/164.jpg" alt="" loading="lazy"><span><span class="rel-t">世界の兵器産業の売上高、2025年に過去最高　SIPRIが報告</span><br><span class="rel-m">Defense News　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/global/asia-pacific/2026/12/07/the-long-reach-of-the-us-armys-multi-domain-task-forces-explained/">https://www.defensenews.com/global/asia-pacific/2026/12/07/the-long-reach-of-the-us-armys-multi-domain-task-forces-explained/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
