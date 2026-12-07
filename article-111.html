@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>世界における日米同盟</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>世界における日米同盟</h1>
+<p class="title-en">The US-Japan Alliance in the World</p>
+<div class="meta"><span class="src" style="background:#8c2f4a">特集：辰巳由紀</span><span>2025-03-27</span><span>辰巳由紀（編集者注）／Haruka Satake（本文）</span><span>コラム／Stimson Center</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="111" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>本稿は論集「Views from the Next Generation」の一編であり、辰巳由紀は編集者として編集者注を執筆した。本文エッセイの執筆者はHaruka Satakeである。本文は、人工知能（AI）・宇宙・サイバーセキュリティなどの新興分野、経済安全保障、欧州や中東・アフリカとの連携を通じて世界的に広がる日米同盟を描く。課題として、優先順位のずれ、日本の役割拡大の限界、経済摩擦、米国政策の不確実性を挙げ、新興分野での協力深化、対話型枠組みの前進、透明な戦略的コミュニケーションを提言する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>辰巳由紀は本論集の編集者であり、本文エッセイの執筆者はHaruka Satakeである。</li><li>新興分野（人工知能、宇宙、サイバーセキュリティ）と経済安全保障が日米協力の新たな推進力である。</li><li>日米同盟は北大西洋条約機構（NATO）、欧州連合（EU）、中東、アフリカとの連携へ広がっている。</li><li>課題は、優先順位のずれ、日本の役割拡大の限界、経済摩擦、米国政策の不確実性である。</li><li>提言は、新興分野での協力深化、対話型地域枠組みの前進、透明な戦略的コミュニケーションである。</li></ul>
+<p>原題：The US-Japan Alliance in the World／掲載元：Stimson Center／公開日：2025年3月27日</p>
+<p>【掲載情報】本稿は論集「Views from the Next Generation」の一編である。辰巳由紀は同論集の編集者であり、本稿冒頭の編集者注（Editor&#x27;s Note）を執筆した。本文エッセイの執筆者はHaruka Satakeであり、辰巳由紀ではない。本項目は、辰巳由紀の編集者注と本文エッセイの双方を要約したダイジェストである。</p>
+<p>【編集者注（辰巳由紀）の要旨】スティムソン・センター日本部は2013年以来、在米日本大使館と共同で論集「Views from the Next Generation」を刊行している。同論集は、日米同盟の将来にとって重要な課題について、日本の新進政策専門家が寄稿するエッセイ集である。ワシントンと東京の双方で新たな指導体制が発足し、2025年は同盟にとって重要な年となる。同盟は65周年を迎え、第二次世界大戦終結から80年の節目でもある。スティムソンは2024年1月から3月にかけて、次世代の専門家3名を招き、同盟の長期的な健全性にとって重要な課題について論評を寄稿してもらった。課題は、世界的な文脈における日米同盟の役割、日本および日米関係に対する米議会の視点、在日米軍と自衛隊の指揮統制（C2）体制と連携をめぐる二国間協議の三つである。</p>
+<p>【本文エッセイの要旨（Haruka Satake）】冷戦終結後、日米同盟は変化する地政学環境に適応しながら進化してきた。1990年代に同盟の重要性がアジア太平洋地域の平和と繁栄の「礎石」として再確認されて以来、二国間同盟は範囲と深さを拡大し続け、その努力は今日も続いている。</p>
+<p>近年、技術進歩が日米協力をますます推進している。特に人工知能（AI）、宇宙、サイバーセキュリティを含む新興技術の分野である。日本政府がこれらの技術への防衛予算投資を増やす中、両国は民生・防衛両分野への応用を視野に共同研究開発の拡大を目指している。宇宙分野では、米航空宇宙局（NASA）と宇宙航空研究開発機構（JAXA）が衛星展開と宇宙状況認識で協力を深め、科学的進歩と、対衛星能力に関連するリスクへの対処を通じた地域の安全保障の双方に寄与している。サイバーセキュリティ協力も強化され、両国は脅威情報を共有し、連携した対応体制を強化し、各分野の重要インフラの強靱性を高めている。</p>
+<p>新興分野と並び、経済安全保障も日米同盟でますます重要になっている。両分野は密接に関連し、共同の取り組みは抑止の強化、革新主導の経済成長の推進、技術進歩がインド太平洋地域全体の経済的繁栄に資することの確保を目指す。特に東京とワシントンは、重要物資と半導体の供給源の多様化によるサプライチェーンの強靱性強化に協力を集中させている。インド太平洋経済枠組み（IPEF）のような枠組みを通じ、日米は透明性、持続可能性、革新性の高い基準を反映した包摂的な貿易・投資ルールの形成も進めている。さらに両同盟国は、共通の経済・安全保障上の課題に対処し地域の安定と繁栄に寄与するため、新興分野における共同研究開発を含む技術協力を強化している。</p>
+<p>日米同盟のもう一つの展開は、インド太平洋地域内外の外交的関与において、他のパートナーとのより広い協力と深い連携を追求することである。大西洋とインド太平洋における米国の同盟国間の連結性の高まりを浮き彫りにする形で、北大西洋条約機構（NATO）と欧州連合（EU）が日米同盟の主要なパートナー機関となっている。特に、日本のNATOへの関与の拡大に加え、日本はEUとの協力を強化し、日EUデジタルパートナーシップ対話や米EU共同サイバーセキュリティ協力などを通じ、デジタル推進とサイバーセキュリティ分野を促進している。これらの展開は、技術とサイバーセキュリティの課題に関する世界的な協力の拡大を示す。</p>
+<p>同盟国と志を同じくするパートナーのネットワークの外では、中東の安定が日米同盟にとって重要な共通利益である。中東は世界のエネルギー供給網で重要な役割を果たすからである。日本は中東の石油・ガスに大きく依存するため、日米はサウジアラビアやアラブ首長国連邦（UAE）のような主要産油国との連携を共同で強化し、地域からの安定したエネルギー供給を確保してきた。ガザ・イスラエル紛争を含む地域紛争の中、米国と日本は地域の安定維持に向けた外交努力も支持している。地域の混乱が世界経済とエネルギー安全保障に直接影響し得ることを認識しているからである。</p>
+<p>さらに、エネルギー安全保障におけるアフリカの重要性の高まりを踏まえ、アフリカのエネルギーインフラ強化を支援することは、インド太平洋地域内外の安定と経済的強靱性を促進するという日米のより広い戦略と合致する。アフリカ開発会議（TICAD）のような手段を通じアフリカの経済開発支援を主導してきた長い歴史を持つ日本は、民間部門のアフリカ投資を促してきた。米国を含む世界市場への天然ガス供給国としてモザンビークの役割を高めることを目指す三井物産の液化天然ガス（LNG）開発事業がその例である。一方、米国は第一期トランプ政権で「プロスパー・アフリカ」構想を立ち上げ、アフリカのエネルギー部門への投資拡大、天然ガス輸出の促進、アフリカにおけるエネルギーアクセスの向上に焦点を当てている。日米はこれらの取り組みを別々に追求してきたが、両国の共通利益と、互いに補完し合える可能性を示している。</p>
+<p>防衛・安全保障協力は引き続き日米同盟の基盤である。2022年以来、日本は国家安全保障戦略（NSS）、国家防衛戦略（NDS）、防衛力整備計画の発表を受けて防衛能力を強化しつつ、エスカレーション防止と地域の安定促進のため、対話と多国間協力の推進にも並行して重点を置いている。実際、日米同盟を基盤とする三か国・小多国間の協力枠組みは、インド太平洋地域の志を同じくするパートナーとの課題別協力を推進する手段として機能してきた。最も成功しているものには、日米豪、日米印、日米英、日米韓の三か国枠組みがある。最近では日米比三か国枠組みも新たな枠組みとして台頭しつつあり、南シナ海で中国がより攻撃的な措置を取ることを抑止する東南アジアの取り組みを支援するという、日米共通の持続的関与の利益に資する可能性がある。これらの努力は、日米首脳級の四か国枠組み（Quad）や東南アジア諸国連合（ASEAN）主導の枠組みのような地域プラットフォームを通じた日米のより広い関与を補完する。これらの枠組みはインド太平洋全域の透明性、能力構築、危機管理に焦点を当てる。</p>
+<p>課題は四つある。第一に、地域・世界の安全保障課題への対応における円滑な連携の確保の難しさである。両国は広い戦略目標を共有するが、当面の安全保障上の優先順位は常に一致するとは限らない。例えば日本は、北朝鮮、台湾海峡有事、インド太平洋における地域抑止など、自国領土に近い脅威に大きく焦点を当て続けている。一方、米国はロシアのウクライナ戦争やガザの危機を含む世界の紛争に深く関与しており、より差し迫った戦略的注意を必要としている。この焦点の相違は両国の政策連携に溝を生み、同盟が地域と世界の同時並行的な安全保障課題に統一的な指導力を示すことを難しくし得る。</p>
+<p>第二に、日本がはるかに大きな地域安全保障の役割を担うことへの期待の高まりは、同盟がまだ十分に解決していない大きな負担をもたらす。2022年12月の国家安全保障戦略採択後も、日本は防衛費を大幅に増やし防衛能力を強化することに固く関与し続けている。しかし、日本が現実にどこまで貢献できるかについては疑問が残る。特に集団安全保障作戦、情報共有、危機時の防衛連携に関してである。さらに、集団的自衛権の行使が厳しく制限される憲法第9条の現行解釈に由来する日本の憲法上の制約は、日本が自国領土の即時周辺を超えて力を投射する能力を引き続き複雑にする。日本がこれらの法的・制度的制限を切り抜ける中、米国は同盟国に過度な負担をかけたり日本国内の反発を生んだりしないよう、期待を慎重に調整すべきである。これらの曖昧さの解決は、同盟の信頼性と実効性の強化にとって重要である。</p>
+<p>第三に、両国間の経済摩擦は同盟の長期的な結束を損ない得る別の課題をもたらす。両国はサプライチェーンの強靱性、産業安全保障、経済的威圧の緩和を含む経済安全保障協力をますます重視してきたが、注目すべき政策の相違も生じている。例えば米国は現在、日本の自動車と技術製品の輸入に2.5％の関税を課しており、東京で経済的混乱への懸念を引き起こしている。さらに、中国とのデカップリングへのアプローチの違いが、経済戦略における微妙な不整合を露呈している。米国が中国に対してより対決的な経済政策を採用する一方、日本は経済的つながりと戦略的競争のバランスを取りながら、より慎重なアプローチを維持してきた。経済政策に関する明確な合意がなければ、日米同盟は二国間協力を弱め得る経済的緊張に寄与するリスクを負う。</p>
+<p>最後に、第二期トランプ政権下の世界の課題に関する米国政策の将来への不確実性の高まりは、世界的課題に関する日米の政策連携の維持に課題をもたらし得る。例えば、ルビオ国務長官の対外援助削減の発表、米国国際開発庁（USAID）の閉鎖決定、開発援助管理の国務省への統合を受け、両国が開発援助の優先順位をどう連携し続けるかは流動的である。</p>
+<p>政策提言は三つある。第一に、サイバーセキュリティを含む新興分野での協力をさらに深めることである。日米同盟は、インド太平洋とグローバル・サウスにおける技術・サイバーセキュリティ能力を強化し、地域の安定をさらに高め、デジタル脅威に対抗する独自の機会を持つ。これを達成するため、両国は他国がサイバー防衛を改善し責任ある人工知能の利用を促進することを支援する、人工知能・サイバーセキュリティ共同基金を設立できる。さらに米国と日本は、国連宇宙空間平和利用委員会（COPUOS）のようなプラットフォームを通じ、宇宙ガバナンス協力を強化できる。宇宙技術を海洋安全保障、災害対応、接続性の取り組みと整合させることは、両国の安全保障と地域インフラの双方を強化する。このアプローチは日米同盟の地位を強化しつつ、パートナー諸国が技術的強靱性を改善できるよう後押しし、より安全で革新的で相互接続された世界秩序を創る。</p>
+<p>第二に、対話に基づく地域・制度的枠組みをさらに前進させることである。地政学的不確実性の高まりに直面し、日米同盟は四か国枠組みや東南アジア諸国連合主導のプラットフォームのような対話に基づく地域枠組みを優先すべきである。これらの枠組みは相互理解と信頼の醸成にとって鍵であり、サイバー脅威、保健危機、気候変動を含む伝統的・新興の安全保障課題の双方に対処する。対話主導のアプローチは大きな二国間利益をもたらす。日本にとって、これは気候行動やデジタル革新のような非軍事分野で主導する機会を提供する。米国にとって、対話主導のアプローチは世界的な指導力と多国間外交への関与を強化する。対話に焦点を当てることで、両国は韓国、インド、東南アジア諸国連合のような地域パートナーとの関係を強化し、より大きな地域協力を育み、インフラ、災害対応、サイバーセキュリティのような分野での共同事業の機会を創ることができる。このアプローチは、より安全で統合され経済的に強靱なインド太平洋に寄与し、米国と日本の双方に利益をもたらす。</p>
+<p>第三に、同盟管理における透明な戦略的コミュニケーションと関与を促進することである。両国がトランプ政権と石破政権を含む政治的移行を切り抜ける中、制度的継続性の維持と変化する政治的文脈への適応は、安定し信頼できる同盟の維持にとって重要になる。これには、日米安全保障協議委員会（2+2）のような定期的なハイレベル対話の維持、三か国・多国間協力枠組みの維持、同盟管理が短期的な政治的計算ではなく長期的な戦略目標に導かれることの確保が含まれる。現トランプ政権は相互主義と「アメリカ第一」を外交政策の核心原則として強調してきた。ルビオ氏の言葉によれば、これは1月の承認公聴会で述べられたように、ある外交政策アプローチが米国をより強く、より安全に、あるいはより豊かにするかどうかという問いで米国のすべての外交政策課題を見るアプローチである。日本がより広い戦略的利益を守りながら、これらの優先課題に響くメッセージを練ることは不可欠である。同時に日本は、日米同盟が地域の安定の維持、経済的繁栄の育成、新興分野での協力推進において米国の国益をどう前進させるかを示し続けなければならない。</p>
+<p>【原文】https://www.stimson.org/2025/the-us-japan-alliance-in-the-world/</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-95.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">トランプ大統領の青信号――東京は日本製鉄の取引を再現できるか</span><br><span class="rel-m">特集：辰巳由紀　2025-06-04</span></span></a><a class="rel" href="article-115.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">ジョセフ・ナイ・ジュニアを偲んで――日米同盟のもう一人の守護者</span><br><span class="rel-m">特集：辰巳由紀　2025-05-13</span></span></a><a class="rel" href="article-113.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">リチャード・アーミテージ氏を偲ぶ。師、同盟者、日米同盟の擁護者</span><br><span class="rel-m">特集：辰巳由紀　2025-04-21</span></span></a><a class="rel" href="article-96.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">未来への回帰か。北極における戦略的競争の激化が日米同盟に意味するもの</span><br><span class="rel-m">特集：辰巳由紀　2025-04-04</span></span></a></div>
+<p class="orig">原文：<a href="https://www.stimson.org/2025/the-us-japan-alliance-in-the-world/">https://www.stimson.org/2025/the-us-japan-alliance-in-the-world/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
