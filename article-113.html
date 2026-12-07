@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>リチャード・アーミテージ氏を偲ぶ。師、同盟者、日米同盟の擁護者</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>リチャード・アーミテージ氏を偲ぶ。師、同盟者、日米同盟の擁護者</h1>
+<p class="title-en">Remembering Richard Armitage: Mentor, Ally and Champion of the U.S.-Japan Alliance</p>
+<div class="meta"><span class="src" style="background:#8c2f4a">特集：辰巳由紀</span><span>2025-04-21</span><span>辰巳由紀</span><span>コラム／Stimson Center</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="113" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>筆者は、2025年4月に死去したリチャード・アーミテージ元国務副長官を追悼する。在米日本大使館勤務時代、藤崎一郎大使の紹介で同氏にキャリア相談をした経験を振り返り、その率直な助言が自らの道を支えたと述べる。アーミテージ氏はナイ氏と超党派研究グループを共同設立し、日米同盟の将来像を示し続けた。関税交渉の困難な時期に、同氏の遺産を引き継ぎ同盟を強固にすることが私たちの責務だと筆者は結ぶ。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>アーミテージ氏はベトナム戦争の退役軍人で、2001年に国務副長官を務めた。</li><li>筆者は大使館勤務時代、藤崎一郎大使の紹介で同氏にキャリア相談をした。</li><li>「容易ではないが、諦めるな」という助言が筆者の歩みを支えた。</li><li>同氏はジョセフ・ナイ氏と超党派研究グループを共同設立し、2024年にも提言を発表した。</li><li>同盟の基盤は共通の目的、共通の価値、相互尊重、人間関係の力である。</li></ul>
+<p>原題：Remembering Richard Armitage: Mentor, Ally and Champion of the U.S.-Japan Alliance／掲載元：Stimson Center／公開日：2025年4月21日</p>
+<p>4月14日、世界はリチャード・L・アーミテージ元国務副長官の死去を知った。アーミテージ氏は米海軍兵学校の卒業生で、3回の戦闘任務を務めたベトナム戦争の退役軍人だった。2001年に国務副長官として公務の頂点に達する前、同氏は共和党政権でいくつかの重要な役職を務めた。東アジア・太平洋担当国防次官補代理（1981〜83年）、国際安全保障担当国防次官補（1983〜1989年）、フィリピン軍事基地協定に関する大統領特別交渉官などである。湾岸戦争時にはヨルダン国王への特使も務めた。</p>
+<p>ワシントンでは、同氏は物議を醸した「プレーム事件」の中心人物として記憶されている。2003年の漏洩スキャンダルであり、イラクが大量破壊兵器（WMD）計画のためにニジェールからウラン購入を企てたとの主張を調査する米中央情報局（CIA）の秘密任務に関する、ロバート・ノバック氏のコラムに端を発した。</p>
+<p>しかし、強固で互恵的で永続的な日米同盟を支えるために東京とワシントンで働く私たちにとって、同氏は守護天使だった。同氏の死去により、私たちは偉大な思想的指導者と師を失った。</p>
+<p>同氏の死を悼む者の中に、私もいる。1996年から1999年の間、私はワシントンの日本大使館で政務担当の専門調査員を務めた。2000年秋に任期が終わりに近づく中、私は当時政務公使で私の上司だった藤崎一郎大使と、将来について腹を割って話し合った。私は、シンクタンクで働きたいと思ってワシントンに来たと伝えた。大使は躊躇なく自らの執務室からアーミテージ氏に電話し、私が何者かを説明し、会ってもらえるか尋ねた。</p>
+<p>答えはイエスだったに違いない。その電話の後まもなく、私はアーミテージ・インターナショナル社の待合室で緊張しながら座っていた。私が通訳した会合で日本の政治家が同氏に敬意を示すのを見て、同氏がどれほど影響力のある人物かを知っていた。同氏はいつも親切で、握手を差し伸べ、「よくやった」と言ってくれた。しかし今回は違った。私はキャリアの助言を求めていた。</p>
+<p>いつものように、同氏は率直だった。単刀直入に、政府経験が限られ軍事的背景のない若い日本人女性が、なぜワシントンにとどまって政治・軍事アナリストとして働きたいのかと尋ねた。</p>
+<p>私は、日米両国が関係をどう管理してきたかに常に魅了されてきたと答えた。同盟は政府関係者が築く個人的関係に支えられていることを理解するようになった。両側の多くの人々と関係を築く幸運に恵まれ、政府がどう機能するかについての根本的な理解をもって日米同盟問題に取り組める研究者・書き手になりたいと伝えた。同氏は紹介について考えると言いながら、自分でも探し続けるよう励ました。容易ではないが、諦めるなと言った。</p>
+<p>私はその助言に従った。25年後、私はスティムソンで自らのプログラムを率いている。あの最初の面会の後、同氏が国務副長官になるまで、私は同氏を訪ね続けた。その後、私は距離を置いた。今では後悔している。同氏から学べることはもっとたくさんあった。同氏の楽観主義、忍耐力、そして米国がアジア政策を正しくするためには日本との関係を正しくしなければならないという揺るぎない信念は、今も私を鼓舞する。</p>
+<p>アーミテージ氏は、日米同盟の課題を考えるうえでも同じ「できる、しなければならない」という精神を持ち込んだ。米国の同盟国との関係は党派の境界を超えなければならないという信念に基づき、同氏はジョセフ・S・ナイ・ジュニア氏と超党派の研究グループを共同設立した。ナイ氏はクリントン政権で国家情報会議議長と国際安全保障担当国防次官補を務めた。同グループは、日米同盟とインド太平洋におけるその役割に関する将来志向の報告書を定期的に発表した。2024年に発表された最新版も、東京とワシントンの双方への具体的な提言という伝統を続けた。</p>
+<p>日米両国が関税交渉の困難な時期に入り、世界における米国の役割がますます精査される中、同氏の模範に導かれた私たちが、その遺産を引き継ぎ同盟をより強固にすることは私たちの責務である。ワシントンと東京の多くの人々が同氏とはるかに親密な関係を持っていた。カート・キャンベル元国務副長官、マイク・グリーン元国家安全保障会議アジア上級部長、ビクター・チャ元国家安全保障会議アジア部長、ランディ・シュライバー元国防次官補などである。しかし、同氏が人生に触れた人々は数え切れないほどいる。私はその一人であることを光栄に思う。</p>
+<p>アーミテージ氏の永続的な遺産を振り返るにあたり、私たちは、同氏の日米同盟のビジョンが、共通の目的、共通の価値、相互尊重、そして人間関係が外交を前進させる力への信念に関するものであったことを思い起こさなければならない。同氏の模範は、アナリスト、政府関係者、同盟国である私たち全員に、大胆に考え、確信を持って行動し、平和と繁栄を支える関係に投資するよう挑戦する。同氏が擁護した同盟は、私たちが同氏の定めた基準に応えて生きることを選ぶなら、良い手に委ねられている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-95.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">トランプ大統領の青信号――東京は日本製鉄の取引を再現できるか</span><br><span class="rel-m">特集：辰巳由紀　2025-06-04</span></span></a><a class="rel" href="article-115.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">ジョセフ・ナイ・ジュニアを偲んで――日米同盟のもう一人の守護者</span><br><span class="rel-m">特集：辰巳由紀　2025-05-13</span></span></a><a class="rel" href="article-96.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">未来への回帰か。北極における戦略的競争の激化が日米同盟に意味するもの</span><br><span class="rel-m">特集：辰巳由紀　2025-04-04</span></span></a><a class="rel" href="article-114.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">提唱者と錨。議会とインド太平洋における日米関係の将来</span><br><span class="rel-m">特集：辰巳由紀　2025-04-02</span></span></a></div>
+<p class="orig">原文：<a href="https://www.stimson.org/2025/remembering-richard-armitage/">https://www.stimson.org/2025/remembering-richard-armitage/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
