@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ボーイングがF/A-XXを制した理由――海軍作戦部長が語る</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ボーイングがF/A-XXを制した理由――海軍作戦部長が語る</h1>
+<p class="title-en">Why Boeing Won F/A-XX According To The Chief Of Naval Operations</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-08</span><span>原文 2026-12-07</span><span>Hope Hodge Seck, Tyler Rogoway</span><span>Air</span></div>
+<img class="hero" src="images/168.jpg" alt="ボーイングがF/A-XXを制した理由――海軍作戦部長が語る">
+<button class="fav-btn fav-btn-text" type="button" data-id="168" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>海軍作戦部長のダリル・コードル大将は、F/A-XX第6世代海軍戦闘機の選定でボーイングがノースロップ・グラマンを上回った理由を、代替案分析と最適化の結果だと説明した。両案とも優れていたが、特性の異なる案を比較した結果、ボーイング案が海軍にとって最善の進め方と判断されたという。コードル大将は、F-47など複数の契約を抱えるボーイングの納入能力への懸念について、同社が戦争省・海軍・政権側のチームを、需要の競合解消と納期・予算どおりの納入ができると見事に説得したと述べ、その主張が事実となるよう担保するのが今後の仕事だとした。コードル大将は、F/A-XXと空軍のF-47は同一企業による設計思想の共有から、コックピットや兵器、ステルス技術など基本技術に共通点を持ち、飛行時には似て見えるだろうと見ている。ただし艦載機であるF/A-XXは、通常はテールフックや頑丈な降着装置、折りたたみ翼などを備えることになる。コードル大将は、F/A-XXの重要性を、飛行時間の消費が進むF-18と、需要の高さゆえ納入・整備・技術更新に困難を抱えるF-35、遅れているF/A-XX決定が重なり航空戦力上の大きなリスクが生じている点に求めた。F/A-XX決定の遅れにより、F-18とF/A-XXの橋渡しとなるはずだったF-35は新たな重要性を帯びている。コードル大将は、海軍の次世代航空団がF/A-XXに大きく依存することになるとしている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>F/A-XX選定ではボーイングとノースロップ・グラマンの両案が優れていたが、代替案分析と最適化の結果、ボーイングが上回ったとコードル海軍作戦部長は説明した。</li><li>複数契約を抱えるボーイングの受注過多への懸念に対し、同社は戦争省・海軍・政権側のチームを、需要の競合解消と納期・予算どおりの納入ができると見事に説得したとコードル大将は述べた。</li><li>F/A-XXとF-47はボーイングの一つの設計思想を共有するため、コックピット、運用できる兵器、ステルス技術、無線機など基本技術に共通点があるとコードル大将は述べた。</li><li>艦載機であるF/A-XXは、通常、テールフック、頑丈な降着装置、格納庫収容に適した折りたたみ翼など、空母運用に伴う装備を備えることになる。</li><li>F-18の飛行時間消費とF-35の納入・整備・技術更新の困難、F/A-XX決定の遅れが重なり、航空戦力上の大きなリスクが生じているとコードル大将は述べた。F/A-XX決定の遅れにより、F-18とF/A-XXの橋渡しとなるはずだったF-35は新たな重要性を帯び、海軍の次世代航空団はF/A-XXに大きく依存することになる。</li></ul>
+<h2>ボーイングがF/A-XXを制した理由――海軍作戦部長が語る</h2>
+<p>レーガン国家防衛フォーラムの取材で現地入りしている『ザ・ウォー・ゾーン』（The War Zone、TWZ）のホープ・ホッジ・セック記者は、海軍作戦部長（Chief of Naval Operations、CNO）のダリル・コードル大将への独占インタビューを行った。そのやり取りでコードル大将は、<a href="https://www.twz.com/category/fa-xx">F/A-XX第6世代海軍戦闘機計画</a>に関するTWZの質問に答えた。質問には、ボーイングが選ばれた理由、同じくボーイングが開発している米空軍（United States Air Force、USAF）のF-47とF/A-XXがどう異なるか、そしてF/A-XXがそもそもなぜこれほど重要なのかが含まれていた。</p>
+<p><em>引用は分かりやすさのため軽く編集した。</em></p>
+<h2>なぜノースロップ・グラマンではなくボーイングが選ばれたのか</h2>
+<p>コードル大将：</p>
+<p>設計について言えば、それらの機体のステルス性がなぜ重要なのかをめぐり、この会話の機密区分をはるかに超える特性の話にすぐなってしまう。ボーイングとノースロップ・グラマンはいずれも、実に素晴らしい設計案を示した。見た目も特性も異なる案だった。そこでチームが両案の代替案分析を行い、海軍にとって最善の進め方を真剣に検討し、最適化に向けた詳細な作業を重ねた。その結果、今回はボーイングが上回った。そういうことだ。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/FAXX-copy.jpg?strip=all&amp;quality=85&amp;w=1024">ノースロップ・グラマンのF/A-XXコンセプト動画の画面キャプチャ。（ノースロップ・グラマン）</a></p>
+<p>ノースロップ・グラマンのF/A-XXコンセプト動画の画面キャプチャ。（ノースロップ・グラマン）</p>
+<p>ボーイングはF-47の契約に加え、われわれと進める他の事業もある。そのため、同社が受注過多になるのではないかという懸念があった。同社は、戦争省（Department of War）と海軍、政権側のチームを、すべての契約を通じた需要の競合を解消したうえで空軍と海軍の次世代機を納期どおり、工程どおり、予算どおりに納入できると見事に説得した、と私は考える。今や、その主張が事実となるよう担保することがわれわれの仕事である。</p>
+<h2>海軍のF/A-XXは空軍のF-47にどこまで似るのか</h2>
+<p>コードル大将：</p>
+<p>ボーイングのようにステルス機を設計する企業では、地上から離陸する場合でも空母から離陸する場合でも、機体の多くの特性が似たものになる、と見るのが妥当である。同じ機体ではないが、技術面での共通点は確かにある。コックピット、両機が運用できる兵器、ステルス技術、無線機といった、高性能機に組み込まれる基本技術全般に共通点がある。一つの企業である。同社は一つの設計思想を持っており、それが両機の設計に共通して生かされることになる。そして、それが両機を担うことの利点になる、と私は考える。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/boeing_fa-xx_concept_-_hd-copy.jpg?strip=all&amp;quality=85&amp;w=1024">ボーイングのF/A-XXコンセプトアート。（ボーイング）</a></p>
+<p>ボーイングのF/A-XXコンセプトアート。（ボーイング）</p>
+<p>F/A-XXの方は空母に着艦しなければならない。通常、それに伴ってテールフックを備えることになる。頑丈な降着装置も備えることになる。格納庫に多くの機体を収容できる翼も備えることになる。したがって通常、翼を折りたたむ何らかの仕組みが見られるだろう。ただ、機密に触れることなく言えば、両機が飛行しているところを見れば、似て見えるだろう、と私は考える。</p>
+<h2>なぜF/A-XXがこれほど重要なのか</h2>
+<p>コードル大将：</p>
+<p>まず伝えておきたいのは、契約に至ったことを大いに喜んでいるということだ。私は承認公聴会のとき以来、海軍が次世代航空団を必要としていることを公式に述べてきた。その航空団は今や、このF/A-XXという第6世代ステルス機に大きく依存することになる。</p>
+<p>なぜ必要かといえば、誰もが見落とすべきではないのは、F-18、すなわち「ライノ」がわれわれの主力機であり続けてきたことである。ライノは依然として非常に有効だが、われわれは飛行を重ねており、他のあらゆるものと同様、寿命には限りがある。われわれはF-35を戦力に組み入れている。海兵隊も、海軍も、空軍も、国際パートナーも同様に導入している。そのF-35への需要シグナルはかなり高いため、納入は困難に直面してきた。整備も困難に直面してきた。F-35の技術更新も困難に直面してきた。したがって、これらの面では改善が必要である……F-18が消耗し、われわれがその飛行時間を多く消費し、F-35がわれわれの望む速さで戦力に加わらず、F/A-XXの決定が遅れていることは、私にとって航空戦力上の大きなリスクである。もともとの構想では、F-35がF-18とF/A-XXの橋渡しとなるはずだったからである。今ではF-35は、F/A-XX決定の遅れにより、私にとって新たな重要性を持つようになっている。</p>
+<p>いわば、これらすべての機体がなぜ重要で、私がそれらをどう管理しなければならないのかについての考え方である。</p>
+<p><em>F/A-XXに関する考えを聞かせてくださった海軍作戦部長に感謝したい。</em></p>
+<p><em>編集者への連絡先：Tyler@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-173.html"><img src="images/173.jpg" alt="" loading="lazy"><span><span class="rel-t">台湾を奪取できるという中国の自信が高まっていると、米太平洋司令官が警告</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-172.html"><img src="images/172.jpg" alt="" loading="lazy"><span><span class="rel-t">無人機と巡航ミサイルを撃ち落とすため、戦闘機に機関砲自動交戦ソフトウェアを搭載せよ</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-170.html"><img src="images/170.jpg" alt="" loading="lazy"><span><span class="rel-t">VTOL「戦闘機」ドローンX-BAT、初飛行が近づく</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-169.html"><img src="images/169.jpg" alt="" loading="lazy"><span><span class="rel-t">かつてA-10を擁護した上院議員、退役させる時期が来たかもしれないと発言</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/why-boeing-won-f-a-xx-according-to-the-chief-of-naval-operations">https://www.twz.com/air/why-boeing-won-f-a-xx-according-to-the-chief-of-naval-operations</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
