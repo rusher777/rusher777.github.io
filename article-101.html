@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>トランプ氏勝利――インド太平洋地域は耐えられるか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>トランプ氏勝利――インド太平洋地域は耐えられるか</h1>
+<p class="title-en">Trump Wins—Can the Indo-Pacific Region Withstand?</p>
+<div class="meta"><span class="src" style="background:#8c2f4a">特集：辰巳由紀</span><span>2024-11-06</span><span>辰巳由紀</span><span>コラム／Stimson Center</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="101" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>トランプ氏は2024年の米大統領選に勝利し、132年ぶりに一度落選しながら政権に返り咲いた大統領となった。バイデン政権は過去4年間、AUKUSやクアッド、日米豪、日米韓、日米印、日米比などのミニラテラルを通じて同盟国間の連携を準同盟の水準にまで制度化してきた。インド太平洋の同盟国は、これらのパートナーシップがトランプ政権2.0の「米国第一」の4年間に耐えられるかを考え始めている。中国への硬化した姿勢は継続性が期待できる数少ない分野である。しかし日本は、防衛費増額や在日米軍駐留経費負担の増額、対中サプライチェーン切り離しの圧力に直面する。しかも2016年と異なり、安倍晋三氏のような指導者なしに臨むことになる。同盟国はパートナーシップへの主体性を引き受ける集団的努力を強化する必要がある。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>トランプ氏は132年ぶりに一度落選しながら政権に返り咲いた大統領となった。選挙は米国経済と国境安全保障が焦点だったが、影響は国境を超えて及ぶ。</li><li>バイデン政権はAUKUSやクアッド、日米豪、日米韓、日米印、日米比などのミニラテラルを通じて同盟国間の連携を準同盟の水準にまで制度化した。</li><li>中国への硬化したアプローチはバイデン政権からトランプ政権へ継続性が期待できる数少ない分野であり、トランプ氏は中国輸入品への60％関税を語っている。</li><li>日本は防衛能力強化と防衛費増額の継続、在日米軍駐留経費負担の増額圧力、米国への雇用創出投資やサプライチェーンの対中切り離し圧力に直面する。</li><li>2016年と異なり、日本はトランプ氏と個人的信頼関係を築ける安倍晋三氏のような指導者なしにトランプ政権2.0に直面する。</li><li>インド太平洋の同盟国・パートナーは、バイデン政権下で築かれたパートナーシップへの主体性を引き受ける集団的努力を強化する必要がある。</li></ul>
+<p>原題：Trump Wins—Can the Indo-Pacific Region Withstand?／掲載元：Stimson Center／公開日：2024年11月6日</p>
+<p>ドナルド・J・トランプ氏が勝利した。132年ぶりに、トランプ氏は一度落選しながら政権に返り咲いた大統領となった。選挙は圧倒的に米国経済の状態と国境の安全保障に焦点を当てたものであったが、この選挙結果の影響は米国の国境をはるかに超えて及ぶ。世界中の米国の同盟国は、ドナルド・トランプ氏の外交・安全保障政策に対する「米国第一」のアプローチに再びどう対応するかを考えなければならない。</p>
+<p>インド太平洋地域も例外ではない。過去4年間、バイデン政権は世界中の米国の同盟国の連合を慎重に編み上げてきた。とりわけ、オーストラリア・英国・米国（AUKUS）や日米豪印戦略対話（クアッド）といった取り組みを通じて、バイデン政権は米国の同盟国間の地域横断的なパートナーシップの構築で前進した。加えて、日米豪、日米韓、日米印、そして最近では日米比を含むインド太平洋地域の多くのミニラテラル（小多国間枠組み）への投資に注力するバイデン政権の努力は、これらの関係を準同盟の水準にまで制度化する結果となった。今日、米国選挙の翌日、日本を含むインド太平洋の同盟国が、トランプ政権2.0の「米国第一」のアプローチのさらに4年間に耐えられるほどこれらのパートナーシップが強靱かどうかを考え始めていることは疑いない。</p>
+<p>インド太平洋は、トランプ氏の2期目の間、欧州よりもうまくいくかもしれないと主張する者もいるだろう。これは、中国に対する硬化したアプローチが、バイデン政権からトランプ政権への継続性を期待できる数少ない政策分野の一つである可能性があるためである。実際、トランプ氏はすでに中国からの輸入品に60％の関税を課す見通しについて語っている。トランプ氏は、バイデン氏やハリス氏と同様に、先端技術における21世紀の中国との競争に米国が勝利すると主張した。</p>
+<p>それでも、インド太平洋の同盟国は、望むものに注意すべきである。例えば日本は、自らの防衛能力の強化と防衛費の増額という現在の道を少なくとも維持するよう、米国から圧力を受けることを確かに予想できる。在日米軍の駐留経費負担（思いやり予算）の更新をめぐる交渉は、トランプ政権下でははるかに困難になる可能性が高い。トランプ政権は、在日米軍駐留の財政負担をより多く分担するよう東京に圧力をかけることが予想されるからである。トランプ氏の下で、東京は米国に雇用を生む投資をより多くもたらし、自らのサプライチェーンを中国の影響からより安全にするよう、より大きな圧力にも直面する可能性が高い。これにより、米国の堅固な同盟国として積極的な役割を果たすことと、中国を完全に疎外しないこととの微妙なバランスを取ることが、東京にとって極めて困難になる。そして2016年とは異なり、日本は安倍晋三氏のような指導者なしにトランプ政権2.0に直面する。トランプ氏と個人的な信頼関係を築くことのできる、強くカリスマ性のある指導者である。</p>
+<p>他の国々も、インドという可能な例外を除き――ナレンドラ・モディ首相もトランプ氏と個人的な関係を築くことに成功したことで知られていた――すべて東京と同様の見通しを共有している。インド太平洋地域の米国の同盟国とパートナーは、バイデン政権の4年間に築かれたパートナーシップへの主体性を引き受ける集団的努力を強化する必要がある。これらの既存の関係が、さらに4年間の「米国第一」の衝撃を吸収できるようにするためである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-95.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">トランプ大統領の青信号――東京は日本製鉄の取引を再現できるか</span><br><span class="rel-m">特集：辰巳由紀　2025-06-04</span></span></a><a class="rel" href="article-115.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">ジョセフ・ナイ・ジュニアを偲んで――日米同盟のもう一人の守護者</span><br><span class="rel-m">特集：辰巳由紀　2025-05-13</span></span></a><a class="rel" href="article-113.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">リチャード・アーミテージ氏を偲ぶ。師、同盟者、日米同盟の擁護者</span><br><span class="rel-m">特集：辰巳由紀　2025-04-21</span></span></a><a class="rel" href="article-96.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">未来への回帰か。北極における戦略的競争の激化が日米同盟に意味するもの</span><br><span class="rel-m">特集：辰巳由紀　2025-04-04</span></span></a></div>
+<p class="orig">原文：<a href="https://www.stimson.org/2024/trump-wins-can-the-indo-pacific-region-withstand/">https://www.stimson.org/2024/trump-wins-can-the-indo-pacific-region-withstand/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
