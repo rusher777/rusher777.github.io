@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>日本の核のジレンマを緩和する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>日本の核のジレンマを緩和する</h1>
+<p class="title-en">Mitigating Japan&#x27;s Nuclear Dilemma</p>
+<div class="meta"><span class="src" style="background:#8c2f4a">特集：辰巳由紀</span><span>2024-05-07</span><span>秋山信将（著者）／辰巳由紀（シリーズ編集・Editor&#x27;s Note執筆）</span><span>コラム／Stimson Center</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="132" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Stimson Centerのシリーズ「Views from the Next Generation」2024年版のエッセイで、著者は秋山信将、辰巳由紀はシリーズ編集とEditor&#x27;s Noteを担当した。秋山は、日本の核政策が佐藤栄作首相の四つの柱、すなわち非核三原則、核軍縮外交、米国の拡大核抑止への依存、原子力の平和利用に支えられてきたと説明する。日本は二つの核のジレンマに直面する。核燃料サイクルの追求が他国に拡散リスクと映ることと、「核兵器のない世界」を掲げながら米国の拡大核抑止に依存することである。2022年3月の産経・FNN調査では約85％が核共有の議論を支持し、2023年1月のオンライン調査では70％が核軍縮推進と核兵器禁止条約（TPNW）参加を支持した。秋山は、拒否的抑止と懲罰的抑止を統合した抑止態勢の構築と、米国の拡大核抑止の信頼性維持が不可欠だと論じる。中国は現在、米国との軍備管理交渉に関心がないため、日本は米中間の戦略的安定の過程に地域の当事者として関与すべきだと提言する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>辰巳由紀の役割はシリーズ編集とEditor&#x27;s Note執筆であり、エッセイ本文の著者は秋山信将である</li><li>日本の核政策は非核三原則、核軍縮外交、米国の拡大核抑止、原子力平和利用の四つの柱に支えられてきた</li><li>二つのジレンマは核燃料サイクルへの拡散懸念と、核廃絶の理想と拡大核抑止依存の矛盾である</li><li>2022年3月の産経・FNN調査で約85％が核共有の議論を支持し、2023年1月の調査で70％が核軍縮推進とTPNW参加を支持した</li><li>日本がTPNWに参加すれば米国の拡大核抑止を放棄することになる</li><li>拒否的抑止と懲罰的抑止を統合した態勢構築と、米中軍備管理への日本の関与が提言される</li></ul>
+<p>【掲載情報】原題：Mitigating Japan&#x27;s Nuclear Dilemma／掲載元：Stimson Center「Views from the Next Generation」2024年版／公開日：2024年5月7日／著者：秋山信将／辰巳由紀はシリーズ編集およびEditor&#x27;s Note執筆を担当。</p>
+<p>【要旨】Editor&#x27;s Note（辰巳由紀執筆）は、Stimson Center日本プログラムが2013年以来、在米日本大使館と協力して刊行シリーズ「Views from the Next Generation」を続けてきた経緯を説明する。2022年12月の戦略文書改定など日本の安全保障政策形成の劇的な展開を受け、近年のシリーズは日本の主要な政策専門家の分析紹介に焦点を移した。2024年1〜3月には4人の著名な専門家が招かれ、2022年国家安全保障戦略で東京の優先課題と特定された4つの主要問題、すなわち国際秩序における日本の役割のビジョン、同盟とパートナーシップ、核軍縮対抑止、経済安全保障について論じた。</p>
+<p>エッセイ本文（秋山信将執筆）は、日本の核政策が1960年代に形成され、当時の佐藤栄作首相が示した四つの基本的な柱に支えられて今日に至ると説明する。第一に、日本は核兵器の非保有・非生産・非持ち込みを誓う非核三原則を採用し堅持してきた。第二に、外交では核兵器不拡散条約（NPT）に基づく核不拡散体制の維持を通じた核軍縮を主張してきた。第三に、周辺からの脅威に対する安全保障の不可欠な要素として米国の拡大核抑止に依存してきた。第四に、原子力の研究・開発・利用は原子力基本法により平和目的に限られる。これらの四つの柱は、広島・長崎の原爆のトラウマ的経験、近隣核保有国からの安全保障上の脅威、そして日本の対外エネルギー供給依存が90％を超えることによるエネルギー安全保障上の懸念という三つの主要因によって形作られた。</p>
+<p>この政策の結果、日本は二つの核のジレンマに直面する。第一のジレンマは、核不拡散と核軍縮を強く支持する政策を推進しながら、日本がエネルギー安全保障を高めるために核燃料サイクルを追求してきたことであり、これにより他国は日本自体を拡散リスクと見るようになった。第二のジレンマは、核軍縮と「核兵器のない世界」の理想の実現を推進しながら、日本が自国の安全保障上の脅威に対処するために米国の拡大核抑止に依存していることである。</p>
+<p>2022年2月にロシアのウクライナ侵攻が始まって以来、日本では米国との「核共有」の追求の必要性について活発な議論が起きている。産経新聞とフジニュースネットワーク（FNN）が2022年3月に共同実施した世論調査によれば、回答者の約85％が核共有の議論（追求ではなく）を支持した。この結果は比較的保守的な報道機関による調査であるため割り引いて考える必要があるが、それでも米国の拡大核抑止の信頼性への疑念が高まっていることを示唆する。同時に、中国と北朝鮮が核能力を急速に増強する中で高まる核リスクに直面し、日本国民が日米同盟へのより強いコミットメントを求めていることも示す。</p>
+<p>一方、戦略環境が悪化し核リスクが高まる中でも、核軍縮に対する日本の世論は依然として強い。2023年1月に実施されたオンライン調査（報告書は近刊）では、70％が核軍縮推進の考えを支持し、70％が核兵器禁止条約（TPNW）への日本の参加を支持した。ただしこの支持の時期はさまざまである。</p>
+<p>日本政府はTPNWの究極目標を共有するものの、核保有国の不参加を理由に条約に参加しておらず、TPNW締約国会議にオブザーバーとしてすら参加していない。日本がTPNWに参加すれば、米国からの拡大核抑止を放棄することになる。そうした状況下で同盟が存続したとしても、米国が日本の代わりに核兵器で報復することが法的にできなくなるため、米国が集団的自衛権を行使する手段は著しく制約され、自国軍と自国をさらに危険にさらす可能性がある。</p>
+<p>TPNW会議への日本のオブザーバー参加から生じうる同盟におけるもう一つの分断は、核のない世界を追求し続ける日本が、核軍縮を主張したい欲求と、米国との同盟を強化したい熱意の間で対立に陥る可能性があることである。自衛隊と米軍の協力深化に伴い東京とワシントンの同盟が近づくにつれ、核のない世界を主張する一方で自国の安全保障のために米国の拡大核抑止に依存し続けることを、東京がどう説明するかは難しくなる。</p>
+<p>しかし日本国民にとって、核兵器使用への心理的ハードルは高い。例えば前述のオンライン調査によれば、回答者の約半数は日本への攻撃の際に米国が通常兵力で報復することを期待し、核報復は非軍事的支援手段に次ぐ第三の選択肢である。言い換えれば、核兵器の実際の使用には躊躇しながらも、抑止のための核兵器の必要性は認識している。</p>
+<p>ロシアのウクライナ戦争における真意の曖昧さにもかかわらず、国際社会は複数の指標により核兵器使用の閾値が低下したと認識している。これには緊張の高まりの中での核運用可能なミサイル動員を伴う演習の実施や、ウクライナの大量破壊兵器（WMD）開発と核テロリズムのリスクに関する虚偽情報の流布が含まれる。核兵器使用の閾値低下というこの認識は、東アジア諸国の政策議論に影響し、地域における核リスクの高まりを想起させた。これらの国々は核能力、運用政策、ドクトリンについて著しく透明性が低く、核兵器取得への政治的野心も示している。日本における核共有議論の高まりと韓国における核オプションへの支持は、東アジアにおける核脅威の量的・質的上昇と進行中のウクライナ戦争の相乗効果の結果そのものである。この状況は、核兵器使用の閾値が低下したという認識の高まりを招き、同盟コミットメントと核保有国による安全保障の保証への懐疑を生んだ。</p>
+<p>東アジアでは、この懐疑が台湾や朝鮮半島での有事リスクの高まりへの懸念を生む。これは地域紛争のリスクが核兵器の強い影響下にあることを示唆する。言い換えれば、陸・海・空領域での通常戦闘に加え、東アジアの紛争には、精密打撃能力を高めた弾道ミサイルと巡航ミサイルによる大規模ミサイル攻撃、準軍事・情報戦・偽旗作戦を含むハイブリッド戦争、宇宙・サイバー・電磁領域、非対称兵器を用いた無人資産攻撃が、核兵器の長い影の下で実施される可能性がある。</p>
+<p>こうした戦略環境では、日本が米国その他のパートナー諸国と統合した形で、拒否的抑止と強靱性による能力とコスト賦課措置、および懲罰的抑止を組み合わせた抑止態勢を構築し、軍事行動で戦略目標を達成することは不可能だと潜在的敵対者に認識させることが不可欠である。この文脈で、米国が拡大核抑止の信頼性を維持することが不可欠である。</p>
+<p>同時に日本は、核リスクが高い水準にとどまる状況をどう改善するかも検討する必要がある。すなわち、地域の安全保障ダイナミクスにおける核リスクと核の顕在性を低減するため、中国と北朝鮮に戦略対話を通じて、将来は軍備管理を通じてどう関与するかである。</p>
+<p>中国は現在、米国との軍備管理交渉に関心がなく、唯一の前向きなシグナルは人工知能（AI）の影響に関する対話に合意したことである。いわゆる「戦略的安定」を定義することは容易ではない。米中戦略関係には核資産、戦略目標、ドクトリン、地域安全保障への関与の性格において多くの非対称性があるからである。中国のいわゆる核心的利益は台湾など地域安全保障と密接に関連するため、戦略レベルの米中安定と地域レベルの安定の両立は不可欠な要素である。戦略レベルと地域レベルのこうした絡み合いにより、日本は米中軍備管理の状態に関する日米間の対話と調整を深める努力をすることが求められる。</p>
+<p>1980年代、米国とソ連が中距離核戦力（INF）条約の交渉合意に至る過程にあった際、日本はアジアにおける核リスクの高まりを米国に認識させ、いわゆる「ゼロ・ゼロ」オプションへのインプットを提供した。米中間に戦略的安定の過程が生まれるなら、日本がINF交渉時よりも地域の戦略環境の当事者としてその過程に関与することが不可欠である。</p>
+<p>著者の秋山信将博士は、一橋大学大学院法学研究科国際・公共政策大学院院長・国際関係論教授であり、日本国際問題研究所の客員研究員でもある。以前は在ウィーン国際機関日本政府代表部公使参事官を務め、2016年4月から2018年3月まで外務省に出向して核セキュリティ担当大使特別補佐官を務めた。</p>
+<p>【要点】</p>
+<ul><li>辰巳由紀はシリーズ編集とEditor&#x27;s Noteを担当し、本文著者は秋山信将である。</li><li>日本の核政策は非核三原則、核軍縮外交、米国の拡大核抑止、原子力平和利用の四つの柱に支えられてきた。</li><li>日本は核燃料サイクルへの拡散懸念と、核廃絶の理想と拡大核抑止依存の矛盾という二つのジレンマに直面する。</li><li>2022年3月の調査で約85％が核共有の議論を支持し、2023年1月の調査で70％が核軍縮推進とTPNW参加を支持した。</li><li>日本がTPNWに参加すれば米国の拡大核抑止を放棄することになり、同盟の運用が著しく制約される。</li><li>拒否的抑止と懲罰的抑止を統合した態勢構築、米国の拡大核抑止の信頼性維持、米中軍備管理への日本の関与が提言される。</li></ul>
+<p>【原文】https://www.stimson.org/2024/mitigating-japans-nuclear-dilemma/</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-95.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">トランプ大統領の青信号――東京は日本製鉄の取引を再現できるか</span><br><span class="rel-m">特集：辰巳由紀　2025-06-04</span></span></a><a class="rel" href="article-115.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">ジョセフ・ナイ・ジュニアを偲んで――日米同盟のもう一人の守護者</span><br><span class="rel-m">特集：辰巳由紀　2025-05-13</span></span></a><a class="rel" href="article-113.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">リチャード・アーミテージ氏を偲ぶ。師、同盟者、日米同盟の擁護者</span><br><span class="rel-m">特集：辰巳由紀　2025-04-21</span></span></a><a class="rel" href="article-96.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">未来への回帰か。北極における戦略的競争の激化が日米同盟に意味するもの</span><br><span class="rel-m">特集：辰巳由紀　2025-04-04</span></span></a></div>
+<p class="orig">原文：<a href="https://www.stimson.org/2024/mitigating-japans-nuclear-dilemma/">https://www.stimson.org/2024/mitigating-japans-nuclear-dilemma/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
