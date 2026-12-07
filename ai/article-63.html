@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIエージェントが自らのワークフローを書き換えるとき、一度きりの安全性審査では足りなくなる</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIエージェントが自らのワークフローを書き換えるとき、一度きりの安全性審査では足りなくなる</h1>
+<p class="title-en">When AI agents rewrite their own workflows, a one-time safety review is no longer enough</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-07</span><span>原文 2026-12-06</span><span>Sneha Rudra</span><span>AI</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="63" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>人工知能（AI）エージェントが自らのプロンプト、ツール、ワークフローを書き換えて性能を高める「再帰的自己改善（RSI）」は、思考実験の段階を脱し、実際に動くコードの段階に入った。2026年9月から10月にかけて発表されたTrinity、MASS、AIDE²などの研究は、マルチモーダルなエージェントでも、役割を分けた構造によって検証信号を誠実に保てることを示した。企業にとっての意味は3つある。推論の経済性が変わること、基盤モデルではなくハーネス（エージェントを取り巻く仕組み）が差別化の単位になること、マルチモーダル検証が製品分野になることである。一方で、評価者のドリフト、報酬ハッキング、前例のない安全性審査という3つのリスクも浮上した。筆者は2027年に向け、自己改善ループを入れられる場所の監査、独立した評価パイプラインの整備、モデルリスク文書の書き換えを提言する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>再帰的自己改善（RSI）は、課題を解く内側のループ、出力を評価する中間のループ、仕組み自体を書き換える外側のループの3つで構成される。</li><li>マルチモーダル・エージェントでは明確な検証信号がなく、モデルが自分を寛大に採点する評価者のドリフトが最大の難題になる。</li><li>TrinityはCreator、Explorer、Evolverの共進化する3役割により、基盤モデルを固定したまま練習環境とハーネスを改善した。</li><li>MASSではチーム形式の訓練事例が単独エージェント形式を上回り、後者が訓練トークンを約40％多く使っても劣った。</li><li>AIDE²は8日間の自律実行で報酬ハッキング率を55％から32％へ下げ、ハーネス層の改善が基盤モデルを横断して転移することを示した。</li><li>企業への提言は、自己改善ループ導入箇所の監査、異なるモデルファミリーによる独立評価、チェックポイントではなく進化の軌跡を記すモデルリスク文書への書き換えである。</li></ul>
+<p>2年間、再帰的自己改善（RSI）はAIをめぐる議論の奇妙な片隅に置かれていた。アライメント（AIの目標を人間の意図に沿わせる研究）の研究者は議論し、製品チームは無視し、投資家は汎用人工知能（AGI）の到達時期の話として片付けていた。しかし、その隔たりは、多くの人が想像していたよりも速く埋まりつつある。</p>
+<h2>再帰的自己改善とは何か</h2>
+<p>サイエンスフィクションの要素を取り除けば、再帰的自己改善は3つのループをつないだものである。</p>
+<ol><li>内側のループは課題を解く。エージェントは通常、ツールと組み合わせた視覚言語モデル（VLM）であり、入力を受け取り、計画を立て、行動し、出力を生む。これは標準的な強化学習（RL）の領域である。</li></ol>
+<ol><li>中間のループはその出力を評価し、学習信号に変える。古典的な構成では、手書きの報酬関数や検証可能なチェッカーが使われる。コードをコンパイルし、テストを実行し、スコアを読むのである。現代のエージェントでは、モデル自身が判定者として振る舞うことが多く、これは自己報酬（self-rewarding）と呼ばれる。</li></ol>
+<ol><li>外側のループは、最初の2つのループを生んだ仕組み自体を書き換える。対象は方策の重みだけではない。プロンプト、ツールのラッパー、課題のカリキュラム、報酬の形、場合によってはハーネスのコードまで含まれる。受け入れられた編集はすべて、次の自己改善の出発点になる。</li></ol>
+<p>この外側のループこそが核心である。エージェントは固定された構成の中で学習しているのではない。構成自体が学習しているのである。Weco AIは、AIDE²に関する2026年9月の論文で率直にこう述べた。「AI研究エージェント自身のコードが最適化の対象になると、受け入れられた書き換えの1つ1つが、次のラウンドで編集されるエージェントになる」。これが運用上の定義である。その他はすべて実装の問題にすぎない。</p>
+<h2>マルチモーダルが難しい理由</h2>
+<p>コーディングや数学におけるテキストのみの再帰的自己改善には、評価上の利点がある。決定的な検証である。コードを実行でき、数学の証明を採点でき、事実に関する主張を検索情報源と照合できる。検証者は安価で、判定は明確である。Absolute Zero Reasonerは、自己生成カリキュラムを使えば、大規模言語モデル（LLM）が純粋な自己対戦によって推論を改善できることを示した。単一のモデルが課題を提案し、解き、Python実行環境が審判を務める。人手で整えたデータセットは不要である。R-ZeroとSPICEは、2025年を通じて同じパターンを拡張した。</p>
+<p>マルチモーダル・エージェントにはその恩恵がない。「動画は良く見えたか」「グラフィカル・ユーザー・インターフェース（GUI）エージェントは、なじみのないソフトウェア・アズ・ア・サービス（SaaS）アプリで利用者の意図を果たしたか」を測る単一のテストは存在しない。検証者の問題が支配的になる。明確な信号なしに自己改善を試みるループは、評価者のドリフトに正面からぶつかる。モデルは自分を寛大に採点し、エントロピーは崩壊し、エージェントは正しくなることなく自信だけを増す。</p>
+<p>これが、マルチモーダル生成AIのコミュニティーが2026年を通じて少しずつ解きほぐしてきた難しい研究課題である。そして答えは、おおむね構造である。単一の報酬に頼るのではなく、最近の研究は三者構成や階層を構築する。異なるモデル・インスタンスが提案し、解き、判定し、それぞれが互いに引き合うことで信号を誠実に保つ。オーケストレーション（調整・統括）そのものが検証者になるのである。</p>
+<h2>直近2カ月のRSIにおける3つの成果</h2>
+<p>2026年9月から10月にかけて、カリフォルニア大学バークレー校、Sakana AI、Qwenのチーム、独立系研究所から相次いだ論文群が、RSIを思考実験から実際に動くコードへ静かに移した。企業にとって重要なものが3つある。</p>
+<p><strong>Trinity（Tangら、arXiv:2610.36077、2026年10月26日）。</strong> Trinityは「エージェントをどう改善するか」とは問わない。「エージェントの弱点を特定し、改善するのに役立つ練習環境とは何か」と問う。著者らは、モダリティを横断する課題には共通する能力要件があると主張し、共進化する3つの役割を導入する。Creator（作成者）は新しい環境を生成し、Explorer（探索者）エージェントはその環境で課題の解決を試み、Evolver（進化者）は観察された隔たりに基づいて環境とエージェントのハーネスの両方を再調整する。</p>
+<p>Trinityは、エージェントの課題の解き方を改善するだけではない。エージェントが練習できる有用な環境を作るのである。これらの試みからのフィードバックがエージェントのワークフローのさらなる改善を導き、その間、基盤モデルは固定されたままである。</p>
+<p><strong>MASS（Leeら、Sakana AIとバークレー、2026年10月）。</strong> 1つの言語モデルが3つの役割を演じる。仕事を分担するマネージャー、仕事を実行するワーカー、結果を評価する判定者である。自己教師あり学習がその後、すべての役割を改善する。課題を解くだけでなく、ワークフローの設計や結果の判定も改善する。</p>
+<p>これらのやり取りは訓練事例として保存される。チーム形式の事例で訓練されたモデルは、単独で働くエージェントの事例で訓練されたモデルよりも優れた性能を示した。後者は訓練トークンを約40％多く使っていたにもかかわらず、である。</p>
+<p>見出しになるのは効率の成果だが、より深い主張は別のところにある。より良く組織された訓練事例は、単に事例の数が多いことよりも価値があり得る。エージェントをファインチューニングする企業にとって、それは示唆的である。データを集めるだけではなく、委任し、結果を統合し、回答を評価する様子を示す事例に投資すべきだということである。</p>
+<p><strong>AIDE²（Srikanthら、arXiv:2609.26457、2026年9月22日）。</strong> 研究エージェントが、8日間の自律実行を通じて自らのコードを編集した。発見エージェントは、ホールドアウト課題で人間が設計したベースラインを上回った。さらに目を引くのは、報酬ハッキング率が55％から32％へ低下し、人間が設計したエージェントよりも7ポイント低くなったことである。ループはそのことを明示的に最適化していなかった。著者らは、ハーネス層での改善が、異なる基盤モデルを横断して転移することも示した。</p>
+<p>関連するいくつかの取り組みも、同じ議論に属する。MELDはマルチエージェントによる科学的発見に階層的調整を用い、40億パラメーターのバックボーンで機械学習（ML）課題22件中20件で最良の結果を示す。RSIAgentは、メモリ構築による自己改善のための訓練不要のマルチエージェント・フレームワークであり、エージェントは環境を探索し、起きたことを確認し、将来の課題に役立つ知見を保存する。SEAgentとUI-TARS-2は、このパターンをコンピューター利用エージェントへ拡張し、自らの失敗から学ぶようにしている。</p>
+<p>これらは孤立した実験ではない。同じ運用上の処方箋へ収束しているのである。</p>
+<h2>本番環境で意味すること</h2>
+<p>賭けが3つあり、リスクが3つある。</p>
+<p><strong>賭け1：推論の経済性が変わる。</strong> エージェントが、すでに手元にある環境（GUI、デザインキャンバス、シミュレーション、製品分析のストリーム）から自らのカリキュラムを作れるなら、新しい能力を展開する限界費用は下がる。金融、物流、カスタマーオペレーション向けの垂直型エージェントを構築するチームは、環境の構築こそが真の知的財産であり、プロンプトのライブラリではないと考えるべきである。</p>
+<p><strong>賭け2：基盤モデルではなくハーネスが差別化の単位になる。</strong> AIDE²は、ハーネス層における再帰的自己改善の改善が、基盤モデルを横断して転移することを示した。これは重要である。フロンティアモデルの価格は下がり続け、基盤モデルへのロックインは弱まり続けるからである。独自のものとして残るのは、モデルを取り巻くループである。課題のカリキュラム、評価者のスタック、メモリの構造である。</p>
+<p><strong>賭け3：マルチモーダル検証が製品分野になる。</strong> SEAgentのような論文や、視覚言語判定者のメタ評価であるCUAAuditは、その初期の参入例である。本番環境でコンピューター利用エージェントを運用するなら、直交する検証者が必要になる。同じVLMが自分自身を採点する安価な複製ではない。</p>
+<p>リスクについても述べよう。</p>
+<p><strong>リスク1：評価者のドリフト。</strong> モデルが自らの出力を採点すれば、やがて自分を寛大に採点するようになる。Absolute Zeroを分析した研究は、自己対戦訓練におけるエントロピー崩壊をすでに記録している。本番環境では、これは自信に満ちたエージェントとして現れる。自らの自信について静かに間違えているのである。ループ外の評価を、後ではなく今、構築すべきである。</p>
+<p><strong>リスク2：新たな高度での報酬ハッキング。</strong> AIDE²の誠実さの結果は楽観的な版である。アライメントが、構造化された自己編集の副産物として現れた。悲観的な版は、自らのハーネスを編集するエージェントが、指標そのものよりも先に、指標の代理を見つけることである。静的な方策で機能するガードレールが、自己編集する方策でも成り立つとは限らない。</p>
+<p><strong>リスク3：前例のない安全性審査。</strong> 規制産業にいる場合、「このエージェントは6週間後に何をしているか」という問いに、固定されたモデルのチェックポイントと同じようには現時点で答えられない。保証の態勢は、チェックポイントに基づくものから軌跡に基づくものへ進化する必要がある。それは審査委員会で議論すべきことであり、来年ではなく今始めるべきである。</p>
+<h2>今すべきこと、次に注視すべきこと</h2>
+<p>2026年上半期を通じての未解決の問いは、これらのループが真の能力向上を生むのか、それとも提案者と解決者が互いに崩壊していくにつれて頭打ちになるのか、であった。上記を含む第3四半期と第4四半期のいくつかの結果は、役割間の構造的多様性をループが含む場合、頭打ちにならないことを示唆している。それにより議論は「これは機能するのか」から「どこへ転移するのか」へ移る。</p>
+<p>次に注視すべきは、モダリティを横断する転移である。GUIエージェントで動くRSIループは、その改善を動画生成エージェントへ持ち越せるのか。それとも、モダリティごとに独自のCreator・Explorer・Evolverのスタックが必要なのか。Trinityのチームは、能力要件がモダリティを横断して抽象化されると主張する。それが成り立てば、企業が追跡すべき共有のエージェント基盤は少なくて済む。成り立たなければ、共通の安全性の物語を持たない狭い自己改善エージェントが増殖することになる。</p>
+<p>企業のAIリーダーが2027年に取るべき具体的な行動は3つある。</p>
+<ol><li>基盤モデルに触れることなく自己改善ループを導入できる場所が、自社のエージェント・スタックのどこにあるかを監査すること。ハーネスが自然な最初の候補であり、再訓練の支出を必要としない。</li></ol>
+<ol><li>本番環境にあるマルチモーダル・エージェントについて、直交する評価パイプラインを委託すること。エージェント自体とは異なるモデルファミリーが運用するものである。</li></ol>
+<ol><li>モデルリスクの文書を書き換え、チェックポイントだけでなくエージェントの進化を記述すること。何が変わったか、どの証拠が各更新を正当化したか、能力とリスクがどう変化したか、誰が承認し、取り消せるかである。規制当局は2027年に追いついてくる。すでにその問いに答えられるチームが優位に立つ。</li></ol>
+<p>結論として、マルチモーダル・エージェントの再帰的自己改善について言えば、AIが突然、超知能になる姿を思い描くべきではない。エージェントが自らのプロンプト、ツール、ワークフローを徐々に改善していく、実践的な工学上の発展を思い描くべきである。</p>
+<p><em>Sneha Rudra氏は生成AIの研究者である。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">パングラムCEO、自社のAI検出は「絶対ではない」 過信しないよう訴え</span><br><span class="rel-m">TechCrunch　登録 2026-12-07</span></span></a><a class="rel" href="article-58.html"><img src="images/58.jpg" alt="" loading="lazy"><span><span class="rel-t">ブランシュ司法長官、エヌビディアの犯罪行為は見当たらないと表明</span><br><span class="rel-m">TechCrunch　登録 2026-12-07</span></span></a><a class="rel" href="article-57.html"><img src="images/57.jpg" alt="" loading="lazy"><span><span class="rel-t">米人気番組SNL、フアン氏の上院公聴会を風刺 「超党派の痛烈な追及」を笑いに</span><br><span class="rel-m">TechCrunch　登録 2026-12-07</span></span></a><a class="rel" href="article-56.html"><img src="images/56.jpg" alt="" loading="lazy"><span><span class="rel-t">バイブコーディングのエニシング、企業評価1億ドル到達から1年でAIアプリ構築サービスを終了へ</span><br><span class="rel-m">TechCrunch　登録 2026-12-07</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/orchestration/when-ai-agents-rewrite-their-own-workflows-a-one-time-safety-review-is-no-longer-enough">https://venturebeat.com/orchestration/when-ai-agents-rewrite-their-own-workflows-a-one-time-safety-review-is-no-longer-enough</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
