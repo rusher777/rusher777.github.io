@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>敵対から同盟へ：日米同盟の進化</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>敵対から同盟へ：日米同盟の進化</h1>
+<p class="title-en">Adversaries to Allies: The Evolution of the U.S.-Japan Alliance</p>
+<div class="meta"><span class="src" style="background:#8c2f4a">特集：辰巳由紀</span><span>2025-10-27</span><span>辰巳由紀</span><span>書籍・章／インド太平洋安全保障研究所報告書『Enduring Legacies』</span></div>
+<img class="hero" src="images/121.jpg" alt="敵対から同盟へ：日米同盟の進化">
+<button class="fav-btn fav-btn-text" type="button" data-id="121" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>日米同盟は1951年以来、日本がインド太平洋における民主的価値と共通利益の推進者として自らを再定義する基盤となってきた。同盟は1990年代（湾岸戦争、北朝鮮核危機、沖縄米兵暴行事件）と2001年（9・11テロ攻撃）の二度のストレス試験を乗り越え、その都度役割を再定義してきた。現在の第三のストレス試験は米国の国内政治に起因し、「アメリカ・ファースト」の関税圧力と負担増要求が、米国のコミットメントの持続可能性への東京の信頼を損なっている。日本国内の政治的脆弱性と「CRINKs」枢軸の台頭が重なるなか、安倍晋三氏が2016年に打ち出した「自由で開かれたインド太平洋」構想こそが、両国が協力してこの試練を克服するための不可欠な枠組みであると論じる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>1951年の日米安保条約以来、同盟は日本が民主的価値と共通利益の推進者として自らを再定義する基盤となってきた。</li><li>第一のストレス試験（1990年代）：湾岸戦争、北朝鮮核危機、沖縄米兵暴行事件を受け、1996年の共同宣言で同盟は「平和、繁栄及び安全の礎」と再定義された。</li><li>第二のストレス試験（2001年）：9・11テロ攻撃を受け、自衛隊の国際的な人道・復興支援への参加が可能となった。</li><li>現在の第三のストレス試験は米国の国内政治に起因する。「アメリカ・ファースト」の関税圧力と負担増要求が、米国のコミットメントへの東京の信頼を損なっている。</li><li>日本は弱い政治指導力、安定多数の欠如、人口減少という国内の脆弱性を抱える一方、「CRINKs」枢軸の台頭など国際環境も複雑化している。</li><li>安倍晋三氏が2016年に打ち出した「自由で開かれたインド太平洋（FOIP）」構想が、ストレス試験を克服するための不可欠な枠組みである。</li></ul>
+<p>原題：Adversaries to Allies: The Evolution of the U.S.-Japan Alliance（インド太平洋安全保障研究所報告書『Enduring Legacies: World War II and the Indo-Pacific』第II部、11〜13ページ、2025年10月27日公表）</p>
+<p>2016年12月27日、安倍晋三首相（当時）は真珠湾を訪れ、バラク・オバマ大統領（当時）と並んで演説した。日米両国が戦火を交えた相手から同盟国へと変貌を遂げたことを、力強く示す瞬間であった。安倍氏は次のように述べた。「同盟は、日本と米国の人々の間の深い友情の結晶であり、両国が手を携えて未来を切り開いていくことの証明であります」（注1）。</p>
+<p>1951年の日米安全保障条約締結以来、日米同盟は、日本がインド太平洋地域における民主的価値と共通の利益の推進者として自らを再定義するうえで、極めて重要な役割を果たしてきた。とはいえ、この同盟関係は平坦な道のりではなかった。同盟は時折、さまざまな外的要因によって深刻なストレス試験を受けてきた。</p>
+<p>第一のストレス試験は1990年代に生じた。冷戦終結後、1991年の湾岸戦争と1992年の北朝鮮核危機は、両国に同盟の価値と日米の軍事的役割分担の見直しを促した。さらに1995年の沖縄における米兵による少女暴行事件は、日本の世論を激怒させた。日米両政府は、1996年に「日米安全保障共同宣言――21世紀に向けての同盟」を発表することで同盟関係を再調整し、同盟を「アジア太平洋地域の平和、繁栄及び安全の礎」と位置づけ、同時に沖縄の基地負担軽減に取り組むことに合意した（注2）。</p>
+<p>第二のストレス試験は2001年9月11日に起きた。1941年12月7日の真珠湾攻撃以来となる米本土への攻撃である。9・11のテロ攻撃は、ワシントンと東京に、米国本土の外で同盟が担う役割を拡大することの意義を再評価させることとなった。これにより、日本の自衛隊は、国際的な人道・復興支援の枠組みとして、米国主導の多国籍連合に参加することが可能となった。</p>
+<p>第三のストレス試験は現在進行中であり、米国の国内政治によって引き起こされている。ドナルド・トランプ政権の「アメリカ・ファースト」の姿勢は、とりわけ貿易と防衛の両面で、長年の同盟国に新たな要求を突きつけている。特に、同盟国への関税賦課の脅しは、米国の対外政策と安全保障上のコミットメントの持続可能性について、疑問を提起している。トランプ政権の高官が日米同盟の重要性を公言する一方で、米国が同盟国に高額の関税を課すと繰り返し脅すことが、東京で米国への信頼をさらに損なっている。米国が同盟国・パートナーに「フリーライド（ただ乗り）」の代償として負担増を求めることは、米国が今なお日本をインド太平洋地域の不可欠な安全保障パートナーとみなしているのかという、東京の不安を募らせている。</p>
+<p>米国との同盟関係をめぐる不確実性と不安が日本で高まるなか、日本は国内政治の弱体化という時期に直面している。政治指導力の弱さ、安定した議会多数派の欠如、そして人口減少は、国の活力の喪失、すなわち一部の専門家が「1955年体制の弱体化」と呼ぶ現象につながっている。これは、政権与党・自由民主党が、日本社会と経済が機能する枠組みを安定した形で提供することに失敗している状態である（注3）。</p>
+<p>日本が国内で政治的・社会的・経済的課題に直面し、米国への信頼が損なわれるなかで、国際情勢はさらに複雑化している。いわゆる「CRINKs（中国、ロシア、イラン、北朝鮮）」枢軸の出現、2025年8月30日の上海協力機構（SCO）首脳会議（注4）、そして最近北京で行われた勝利記念の軍事パレードは、権威主義体制の国々が、米国と日本のような民主主義国にとって挑戦となる、新たな戦略的パートナーシップを形成しつつあることを示している。</p>
+<p>このストレス試験は日米同盟にとって決定的な瞬間であり、両国が協力してこれを克服しなければならない。2016年に安倍首相が打ち出した「自由で開かれたインド太平洋（FOIP）」構想は、インド太平洋地域における民主主義とルールに基づく秩序への関与を拡大し、持続可能な開発のための多国間経済協力を深化させるうえで、不可欠な枠組みとして引き続き機能する。</p>
+<p>このストレス試験の克服は、日本が第二次世界大戦後に確立し、インド太平洋地域に安定をもたらしてきた民主的統治の制度への揺るぎない信念を再確認することにもつながるはずである。</p>
+<h3>注</h3>
+<p>注1：外務省「安倍総理大臣とオバマ米国大統領による真珠湾における演説」2016年12月27日。注2：外務省「日米安全保障共同宣言――21世紀に向けての同盟」1996年4月17日。注3：Brad Glosserman, &quot;Japan&#x27;s 1955 System Is in Its Death Throes,&quot; The Japan Times, May 27, 2025。注4：Yaroslav Trofimov and Austin Ramzy, &quot;China and India Join Russia and Iran in a Show of Defiance Against U.S.,&quot; The Wall Street Journal, September 1, 2025。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-79.html"><img src="images/79.jpg" alt="" loading="lazy"><span><span class="rel-t">特集：辰巳由紀 ― 日米同盟と日本の安全保障を読み解く主要著作59件</span><br><span class="rel-m">特集：辰巳由紀　2026-12-07</span></span></a><a class="rel" href="article-80.html"><img src="images/80.jpg" alt="" loading="lazy"><span><span class="rel-t">日本は過去最大の防衛予算を最適化できるか</span><br><span class="rel-m">特集：辰巳由紀　2026-10-05</span></span></a><a class="rel" href="article-81.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">沖縄は新しい知事を選んだ</span><br><span class="rel-m">特集：辰巳由紀　2026-09-16</span></span></a><a class="rel" href="article-117.html"><img src="images/117.jpg" alt="" loading="lazy"><span><span class="rel-t">米中首脳が会談 日本のインド太平洋戦略加速も</span><br><span class="rel-m">特集：辰巳由紀　2026-05-14</span></span></a></div>
+<p class="orig">原文：<a href="https://indopacificsecurity.org/2025/10/27/part-ii-forged-in-fire-the-indo-pacific-reimagined/">https://indopacificsecurity.org/2025/10/27/part-ii-forged-in-fire-the-indo-pacific-reimagined/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
