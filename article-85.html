@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>高市首相の大勝負：解散・総選挙は報われるか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>高市首相の大勝負：解散・総選挙は報われるか</h1>
+<p class="title-en">Takaichi&#x27;s Big Election Gamble: Will It Pay Off?</p>
+<div class="meta"><span class="src" style="background:#8c2f4a">特集：辰巳由紀</span><span>2026-01-20</span><span>辰巳由紀</span><span>寄稿・オピニオン／The Diplomat</span></div>
+<img class="hero" src="images/85.jpg" alt="高市首相の大勝負：解散・総選挙は報われるか">
+<button class="fav-btn fav-btn-text" type="button" data-id="85" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>高市首相は1月19日に衆議院解散を宣言し、2月8日に選挙が行われる。新年早々の解散は1992年以来まれで、自民党が公明党なしで選挙に臨むのは四半世紀ぶりである。公明党と立憲民主党の「中道改革連合」は長年対立してきた両党の合流であり、勢いを生むかは不透明だ。一方、高市首相の支持率は平均70％を超え、若年層では90％を超える。191議席の僅差多数で統治する彼女にとって、人気を自民党への支持に転換できれば公明党離脱の穴を補える。2005年の小泉郵政解散が前例であり、失敗すれば退陣を免れないハイリスクな賭けである。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>高市首相は1月19日に衆院解散を宣言し、2月8日に選挙が行われる。新年早々の解散は1992年以来まれである</li><li>自民党が公明党なしで選挙に臨むのは四半世紀ぶりで、動員力の喪失への不安が党内に広がる</li><li>公明党と立憲民主党の「中道改革連合」は、長年対立してきた両党の合流であり、勢いを生むかは不透明である</li><li>高市首相の支持率は平均70％超、18〜29歳では90％超と高く、人気を自民党への支持に転換できるかが鍵となる</li><li>自民党は191議席と僅差の多数で統治しており、解散はより安定した多数を得るための合理的な賭けでもある</li><li>2005年の小泉郵政解散が前例であり、失敗すれば退陣と自民党弱体化の責任を負う</li></ul>
+<p>原題：Takaichi&#x27;s Big Election Gamble: Will It Pay Off?／掲載元：The Diplomat／2026年1月20日</p>
+<p>これは高市首相にとってハイリスクな賭けである。しかし、このような解散・総選挙は前例がないわけではない。</p>
+<p>1月19日、高市早苗首相は記者会見で、国会が1月23日に召集される際に衆議院を解散し、選挙を行うと宣言した。選挙は2月8日に予定されている。</p>
+<p>戦後日本では、新年早々に選挙を行うことはまれである。国会は新会期の最初の数か月に次年度予算の成立に集中する必要があるからだ。日本の首相が最後にそうした決定をしたのは1992年だった。このため高市首相の決定はいっそう驚きであり、自民党内の多くの人を不意打ちした。</p>
+<p>当然ながら、彼女はすでに党内から批判を受けている。何しろ、自民党が長年の連立パートナーである公明党なしで選挙に臨むのは四半世紀ぶりだからである。仏教団体である創価学会に支えられた公明党は、選挙日に票を動員する能力で長く知られてきた。選挙では、自民・公明連合は、自民党候補者が脆弱なところでは公明党が候補者を立てない取り決めを持っていた。代わりに、公明党は支持者を動員して自民党候補者に投票させ、比例代表リストの候補者への投票を通じて政党としての支持獲得に集中した。したがって、自民党内では連立パートナーとして公明党を失うことの影響について大きな不安がある。</p>
+<p>この不安は、公明党と、2016年に民主党が分裂した際に生まれた左派政党である立憲民主党との合流によってさらに深まったようである。「中道改革連合」と名付けられた新党は、立憲民主党の野田佳彦元首相と公明党の斉藤鉄夫前代表が共同代表を務め、成長を支える新しい経済モデル、現実的な外交・防衛政策、包摂的な社会、持続可能な社会保障の構築、政治改革を綱領に掲げて臨む意向である。野田氏が述べたように、この党は日本が右寄りの政策選択に走るのを防ぐため「中道勢力を結集する」ことを目指す。</p>
+<p>政党の合流は複雑で時間がかかる。とりわけ、過去25年間にわたって競い合い、激しく批判し合ってきた場合にはなおさらである。何しろ、立憲民主党と公明党は過去20年以上、議場の反対側にいた。さらに、合流の決定は公明党と立憲民主党の多くの人にとって驚きだったようである。すでに立憲民主党と公明党の元党員の中には不満がくすぶっており、新党に参加しないと誓う者もいる。他の政党もこの動きを、真に統一する綱領が「反高市」だけである「便宜結婚」と批判した。</p>
+<p>言い換えれば、立憲・公明の合流が新党に興奮や新たな勢いを生むかどうかは未解決の問題である。こうした展開のため、2月選挙の見通しはまったく予測不能である。</p>
+<p>どれほど批判を受けようとも、高市首相には確実に味方するものが一つある。彼女の人気である。世論調査での支持率は依然高く、各種調査で平均70％を超えている。とりわけ、高市首相は自民党の前任者たちとは異なり、18〜29歳の有権者から圧倒的な支持を得ており、その90％以上が彼女を支持している。</p>
+<p>高市首相は日本維新の会との新たな連立によって多数を形成できたとはいえ、依然として僅差の多数で統治している。自民党は465議席の衆議院で191議席しか保持しておらず、単独過半数には遠く及ばない。2024年選挙で石破政権下で壊滅的な敗北を喫したためである。高市首相が2026年に意欲的な立法課題を実現しようとする中、現在の人気を生かして解散・総選挙を行い、自民・維新連合により快適な多数をもたらすことを望むのは合理的である。彼女が自らの人気を来る選挙戦での自民党への支持に転換し、若年有権者を投票所へ向かわせることができれば、公明党の離脱で失った票を補って余りある良い機会がある。</p>
+<p>確かに、これは高市首相にとってハイリスクな賭けである。しかし、このような解散・総選挙は前例がないわけではない。2005年8月、当時の小泉純一郎首相は、郵政民営化への自党内の強い抵抗に直面し、その信任を強化しようとして解散・総選挙を行った。高い世論支持に乗って、彼は選挙を「改革への賛否の選択」と位置づけ、国民に自らの政策目標の周りに結集するよう求めた。興味深いことに、高市首相は当時、小泉氏の決定を有権者に問うことを支持し、有権者は政治指導者を一連の政策目標と結びつけられるべきだと述べた。小泉氏は2005年選挙で勝利し、自民党は衆議院で296議席を獲得した。</p>
+<p>小泉氏と同様に、記者会見で高市首相は来る選挙を「日本の将来を選ぶ選挙」と定義した。彼女は有権者に、「私、高市早苗か、野田氏、斉藤氏、あるいは反対側の誰か」のどちらに指導者になってほしいか選ぶよう挑んだ。</p>
+<p>成功すれば、高市首相は自らの政策課題を推し進めることを可能にする明確な多数という形で、国民からの新たな信任を得て現れるだろう。しかし失敗すれば、彼女は退陣し、自民党の権力保持をさらに弱めたと非難されるだろう。</p>
+<p>彼女の賭けの結果は3週間で分かる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-80.html"><img src="images/80.jpg" alt="" loading="lazy"><span><span class="rel-t">日本は過去最大の防衛予算を最適化できるか</span><br><span class="rel-m">特集：辰巳由紀　2026-10-05</span></span></a><a class="rel" href="article-82.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">中東への「忘れられた」派遣</span><br><span class="rel-m">特集：辰巳由紀　2026-05-02</span></span></a><a class="rel" href="article-83.html"><img src="images/83.jpg" alt="" loading="lazy"><span><span class="rel-t">日米首脳会談：高市首相の不可能な任務</span><br><span class="rel-m">特集：辰巳由紀　2026-03-18</span></span></a><a class="rel" href="article-84.html"><img src="images/84.jpg" alt="" loading="lazy"><span><span class="rel-t">高市首相は勝利した。次は何か</span><br><span class="rel-m">特集：辰巳由紀　2026-02-11</span></span></a></div>
+<p class="orig">原文：<a href="https://thediplomat.com/2026/01/takaichis-big-election-gamble-will-it-pay-off/">https://thediplomat.com/2026/01/takaichis-big-election-gamble-will-it-pay-off/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
