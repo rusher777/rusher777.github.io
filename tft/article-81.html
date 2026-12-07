@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>コンバージェンス・フェストのショーマッチ発表：リップ・アンド・リロール、ダブル・フォルテ、4v4、マスターマインド</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>コンバージェンス・フェストのショーマッチ発表：リップ・アンド・リロール、ダブル・フォルテ、4v4、マスターマインド</h1>
+<p class="title-en">ConvergenceFest showmatches revealed: Rip &#x27;n Reroll, Double Forte, Ultimate 4v4 and Mastermind</p>
+<div class="meta"><span class="src" style="background:#1d9bf0">X</span><span>登録 2026-12-07</span><span>原文 2026-12-05</span><span>Teamfight Tactics（@TFT、X）／Bryce Blum（@esportslaw）／Mortdog（@Mortdog）</span><span>eスポーツ</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="81" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>公式@TFTがコンバージェンス・フェストのマップ、スケジュールと4つのショーマッチを発表した。リフトバウンドと組み合わせるリップ・アンド・リロール、ダブルアップのダブル・フォルテ、スター対決のアルティメット4v4、Frodan対esportslawのマスターマインドが、12月11日から12日に行われる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>コンバージェンス・フェストは12月11日から13日にラスベガス・コンベンションセンターで開かれる。</li><li>ショーマッチはリップ・アンド・リロール、ダブル・フォルテ、アルティメット4v4、マスターマインドの4つである。</li><li>マスターマインドはFrodanとesportslawが8盤面を4つずつ操作して対戦する。</li><li>中心大会は1,024人出場のTFTベガス・オープンで、優勝賞金は15万米ドルである。</li></ul>
+<h2>概要</h2>
+<p>12月11日から13日にラスベガスで開かれるコンバージェンス・フェストについて、公式@TFTが12月4日から5日にかけて、会場マップとスケジュール、4つのショーマッチを発表した。ショーマッチは、TFTとカードゲーム「リフトバウンド」を組み合わせた「リップ・アンド・リロール」、ダブルアップの「ダブル・フォルテ」、スター対決の「アルティメット4v4」、8盤面を2人で操作する「マスターマインド」である。</p>
+<h2>元ポストの全文翻訳</h2>
+<h3>告知とマップ、スケジュール</h3>
+<p>&gt; #ConvergenceFestの準備をしよう。12月11日から13日まで、ラスベガス・コンベンションセンターで、今年最大の祭典の中心に立つ。&gt;&gt; #ConvergenceFestのマップとスケジュールが公開された。ルートを計画しよう。&gt;&gt; #ConvergenceFestの全スケジュールはこちら：riot.com/CFEYNTK</p>
+<p>添付画像には、会場マップと日別スケジュールのポスターが示されている。</p>
+<h3>リップ・アンド・リロール（12月11日）</h3>
+<p>&gt; #ConvergenceFestのショーマッチが公開された。&gt;&gt; TFTにカードゲームの味付けが加わる。TFTとリフトバウンドの対決である。参加者は、techzztft、Nezumivy、Shaunzpro、TFT Bro、feryfer_gg、Honglian、robinsongz、catawin18である。&gt;&gt; 12月11日のリップ・アンド・リロールで対戦する。</p>
+<p>ポスターでは、開始時刻は12月11日12時（太平洋時間）とされている。リフトバウンドのパックを開け、引いたカードとセット19のユニットやアイテムを組み合わせて戦う形式である。</p>
+<h3>ダブル・フォルテ（12月11日）</h3>
+<p>&gt; デュエットモード開始。&gt;&gt; TFToddy、Danielsmarconn、BoxBox、Sajam、Xiguachaotian、Yu Lijun、Huckle、dunizuniが、12月11日の#ConvergenceFestで、最後の2人組を決める2v2v2v2のダブルアップ戦を行う。</p>
+<p>ポスターでは、開始時刻は12月11日15時10分（太平洋時間）とされている。日本公式アカウント@PlayTFTJPも同じ内容を投稿した。</p>
+<h3>アルティメット4v4（12月11日）</h3>
+<p>&gt; official_QWER、DisguisedToast、scarra、BaboAbe、Sydeonとともに、12月11日の#ConvergenceFestでスターぞろいの対決に参加しよう。</p>
+<p>このポストはいいね157件を集めた。ポスターでは、開始時刻は12月11日17時25分（太平洋時間）とされている。</p>
+<h3>マスターマインド（12月12日）</h3>
+<p>&gt; 8つの盤面を、2人のプレイヤーが4つずつ操作する。最も大きな頭脳戦を見せるのは誰か。&gt;&gt; 12月12日の#ConvergenceFestで、Frodanとesportslawのマスターマインドを見よう。</p>
+<p>ポスターでは、開始時刻は12月12日12時（太平洋時間）とされている。</p>
+<h2>コミュニティの反応</h2>
+<p>マスターマインドの対戦者であるBryce Blum（@esportslaw）は、公式ポストを引用してこう投稿した。</p>
+<p>&gt; これは見逃せない。本物のアンダードッグの物語である。Kiyoonが基本的な足し算に挑むような、k3sojuが頭全体をカメラの枠に収め続けるような、Dishsoapがトップ4を避けようとするような物語である。&gt;&gt; このセットを200試合プレイしたプレイヤーと、2,000試合プレイしたプレイヤーが対戦し、双方が4つの盤面を操作したら、どちらに優位があるのか。</p>
+<p>モートドッグはこの投稿に、こう返信した。</p>
+<p>&gt; 軽い服装で来ること。走ることが多い。</p>
+<h2>大会の位置づけ</h2>
+<p>コンバージェンス・フェストの中心は、1,024人が出場するTFTベガス・オープンのオープン予選大会である。優勝賞金は15万米ドルで、勝者はタクティシャンズ・ベルトを手にする。リフトバウンドの北米地域選手権も同じ会場で開かれる。ショーマッチは、競技大会の合間にTFTとリフトバウンドの両コミュニティをつなぐ企画として配置されている。</p>
+<h2>元ポスト</h2>
+<ul><li>告知：https://x.com/TFT/status/2128519630155133263</li><li>マップとスケジュール：https://x.com/TFT/status/2128534733512454480</li><li>全スケジュール：https://x.com/TFT/status/2128534733843747164</li><li>リップ・アンド・リロール：https://x.com/TFT/status/2128866938176651665</li><li>ダブル・フォルテ：https://x.com/TFT/status/2128866938604437566</li><li>アルティメット4v4：https://x.com/TFT/status/2128866939095171361</li><li>マスターマインド：https://x.com/TFT/status/2128866939585937663</li><li>esportslawの引用ポスト：https://x.com/esportslaw/status/2128893636700209662</li><li>モートドッグの返信：https://x.com/Mortdog/status/2128925578011292055</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-1.html"><img src="images/1.jpg" alt="" loading="lazy"><span><span class="rel-t">コンバージェンス フェスト：知っておくべき情報まとめ</span><br><span class="rel-m">公式パッチノート　登録 2026-12-04</span></span></a><a class="rel" href="article-84.html"><div class="rel-ph" style="background:#1d9bf0">X</div><span><span class="rel-t">史上初のTFT表彰式「ザ・ロリーズ」発表：2026年の名場面をコミュニティが決める</span><br><span class="rel-m">X　登録 2026-12-07</span></span></a><a class="rel" href="article-83.html"><div class="rel-ph" style="background:#1d9bf0">X</div><span><span class="rel-t">「PC版TFTのエンジンは不具合だらけ」—プロでも理解できない場面を動画で訴える投稿</span><br><span class="rel-m">X　登録 2026-12-07</span></span></a><a class="rel" href="article-82.html"><img src="images/82.jpg" alt="" loading="lazy"><span><span class="rel-t">エグザルテッド・ちびアイオニックスパーク・グウェン発表：メダリオン25個、新階層の第1弾</span><br><span class="rel-m">X　登録 2026-12-07</span></span></a></div>
+<p class="orig">原文：<a href="https://x.com/TFT/status/2128866938176651665">https://x.com/TFT/status/2128866938176651665</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
