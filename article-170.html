@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>VTOL「戦闘機」ドローンX-BAT、初飛行が近づく</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>VTOL「戦闘機」ドローンX-BAT、初飛行が近づく</h1>
+<p class="title-en">X-BAT VTOL “Fighter” Drone Nears First Flight</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-08</span><span>原文 2026-12-07</span><span>Thomas Newdick, Hope Hodge Seck</span><span>Air</span></div>
+<img class="hero" src="images/170.jpg" alt="VTOL「戦闘機」ドローンX-BAT、初飛行が近づく">
+<button class="fav-btn fav-btn-text" type="button" data-id="170" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Shield AIは、垂直離着陸（VTOL）型のジェット推進ステルス「戦闘機」ドローンX-BATの飛行試験開始に向け、カンザス州の試験施設で動力装置を始動させた。同社は初期の係留試験を経て、2027年2月から3月の時期に非係留飛行へ進む見通しを示している。初期試験では極めて小さな飛行エンベロープから始め、安全性と機体の保全を優先しながら段階的に範囲を広げ、設計上の前提を検証し、飛行特性を把握する。X-BATはF110エンジンと軸対称推力偏向排気ノズル（AVEN）を組み合わせ、通常の滑走路なしに戦闘機並みの戦闘能力を提供することを目指す。Shield AIは2029年に早期運用能力を達成し、同年に量産拡大を開始する目標を掲げる。米海軍はRunway Independent Maritime Expeditionary Strike（滑走路に依存しない海洋遠征打撃、RIMES）の取り組みを通じて主要なスポンサーとなっており、部隊編成や訓練、装備、最初に配備され得る場所に関する検討もすでに進んでいる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Shield AIはカンザス州の試験施設でX-BATの動力装置を始動させ、初飛行キャンペーンに向けた最終準備を進めている。非係留飛行への移行は2027年2月から3月の時期が見込まれている。</li><li>初期試験は係留運用から始まり、極めて小さな飛行エンベロープを段階的に拡大する。目的は設計上の前提の検証と飛行特性の把握、必要な修正点の特定にある。</li><li>X-BATはF110エンジンとAVENを組み合わせ、垂直離着陸（VTOL）から前方飛行への移行のためにエンジン推力を方向づける能力が構想の中核であり、最も重要な技術的課題の一つである。</li><li>Shield AIは2027年と2028年の大半を異なる構成の機体の建造と試験に費やし、2029年に早期運用能力の達成と量産拡大の開始を目指している。</li><li>米海軍はRIMESを通じて主要なスポンサーであり、部隊編成、訓練、装備、最初に配備され得る場所に関する議論にすでに関与している。</li><li>トレーラー式の発進・回収システムは、陸上の分散拠点や十分な大きさの艦船からの運用を可能にすることを意図している。ツェンは、最近の戦闘作戦が、通常の滑走路インフラなしに運用できる能力の重要性を強めたと主張している。</li></ul>
+<h2>VTOL「戦闘機」ドローンX-BAT、初飛行が近づく</h2>
+<p>Shield AIは、<a href="https://www.twz.com/air/x-bat-autonomous-vtol-fighter-looks-dramatically-different">ジェット推進のステルス「戦闘機」ドローンX-BAT</a>の飛行試験開始に向けた準備を進めている。同社は、初期の係留運用から2027年2月または3月の非係留飛行へ進む見通しを示している。今後数カ月は、この野心的な航空機が<a href="https://www.twz.com/air/could-the-x-bat-stealth-fighter-drone-change-the-air-combat-game">その中核的な約束</a>、すなわち通常の滑走路も搭乗するパイロットも必要とせずに戦闘機並みの戦闘能力を提供できるかどうかを見極めるうえで重要になる。</p>
+<p>Reagan National Defense Forum 2026（レーガン国家防衛フォーラム2026）の合間に、Shield AIの共同創業者で社長の<a href="https://www.twz.com/air/the-revolution-of-ai-enabled-autonomous-piloting-with-shield-ais-brandon-tseng">Brandon Tseng（ブランドン・ツェン）</a>は<em>TWZ</em>に対し、同社がカンザス州の試験施設で、初飛行キャンペーンに向けた最終準備の一環として<a href="https://www.twz.com/air/the-rise-of-x-bat">X-BATの独自の動力装置</a>を始動させたと語った。一方、この野心的な航空機の初飛行の日程は<a href="https://www.twz.com/news-features/navy-doubles-down-on-x-bat-vtol-fighter-drone-development">すでに遅れている</a>。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/top-down-view-x-bat-001.webp?strip=all&amp;quality=85&amp;w=1024">X-BAT 001、Shield AIが建造を計画する実物大試作機2機のうちの1機目。Shield AI</a></p>
+<p>X-BAT 001、Shield AIが建造を計画する実物大試作機2機のうちの1機目。<em>Shield AI</em></p>
+<p>「今週、カンザスでエンジンを始動させた」とツェンは述べた。</p>
+<p>初期試験の重点は、航空機の設計上の前提を検証し、飛行特性を把握し、プログラムがより要求の厳しい実証へ進む前に加える必要のある変更を特定することにある。機体の形状は、構想段階からロールアウトまでの間にすでに大きく変化している。その詳細は<a href="https://www.twz.com/news-features/x-bat-vtol-fighter-drone-prototype-unveiled">こちらで読むことができる</a>。</p>
+<p>「何よりもまず、成功を期待している。そして、そこから学びたい」とツェンは説明した。</p>
+<p>「この飛行試験を通じて、ソフトウェア面で修正したい点が出てくる。ハードウェア面でも修正したい点が出てくるかもしれない」。</p>
+<p>カンザス州にあるX-Forge 2試験施設のレンダリング画像。<em>Shield AI</em></p>
+<p>反復的な開発は新しい航空機を就役させるうえで想定される過程の一部であるとツェンは強調し、その例として<a href="https://www.twz.com/space/owning-spacexs-starship-rockets-could-be-in-department-of-defenses-future">SpaceXのStarship（スターシップ）</a>開発プログラムを挙げた。</p>
+<p>「実際の飛行試験を踏まえてX-BATが改変を重ねていくのを見ることになる。それは良いことだ。すべては、より正しい答えに近づいていくことだ」。</p>
+<h2>初期の飛行は小さな範囲から始まる</h2>
+<p>初期キャンペーンの主要な目標の一つは、X-BATの飛行エンベロープ（飛行可能範囲）を確立し、段階的に拡大することである。</p>
+<p>新しい航空機では、この過程は厳密に管理された試験から始まり、許容される飛行運用の範囲を次第に広げていく。</p>
+<p>「新しい航空機では、非常に、非常に小さな飛行エンベロープから始めるからだ」とツェンは述べた。「第一に安全性への配慮がある。第二に、実際の機体を失いたくない」。</p>
+<p>彼は、初期の飛行がどれほど慎重になり得るかを、冗談めかして語った。</p>
+<p>「最初の飛行では、地上2インチの高さを飛べればうれしい。そうだろう？　そして次に地上6インチの高さを飛び、そこから進んでいく」。</p>
+<p>初期試験は係留運用から始まり、その後、非係留飛行へ進む。ツェンは、この手法には歴史的な前例があり、1950年代の実験機<a href="https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/195753/ryan-x-13-vertijet/">Ryan X-13</a>プログラムも係留試験から始まったと述べた。</p>
+<p>Ryan X-13 Vertijet Docking（ドッキング映像）</p>
+<p>Shield AIは現在、2027年2月から3月の時期に非係留飛行試験へ移行する見通しを示している。</p>
+<p>同社は、より困難な運用に挑む前に性能と制御システムへの信頼を高めながら、飛行エンベロープ内の試験を段階的に進めていく。</p>
+<p>この設計は、<a href="https://www.twz.com/air/trump-set-to-clear-critical-f110-turbofan-engine-sale-for-turkeys-kaan-fighter">General Electric（ゼネラル・エレクトリック）のF110</a>エンジンに、1990年代のF-16プログラム向けに元々開発された推力偏向システムである<a href="https://www.twz.com/air/x-bat-autonomous-vtol-fighter-looks-dramatically-different">Axisymmetric Vectoring Exhaust Nozzle（軸対称推力偏向排気ノズル、AVEN）</a>を組み合わせて使用する。垂直離着陸（vertical takeoff and landing、VTOL）から前方飛行への移行のためにエンジン推力を方向づけ、着陸時にその逆を行う能力は、この航空機の構想の中心であり、最も重要な技術的課題の一つである。</p>
+<p>F-16 MATV（Multi-Axis Thrust-Vectoring、多軸推力偏向）、1990年代初頭の軸対称推力偏向。</p>
+<p>Shield AIはまた、はるかに小型のV-BATドローンでの経験、特に誘導・航法・制御（guidance, navigation, and control）に関する経験も活用している。</p>
+<p>ツェンは、初期の3カ月間のキャンペーンで同社が何回の飛行を実施する見込みかについて、具体的に述べることを避けた。</p>
+<p>「何がうまくいき、何がうまくいかないかによる」と彼は述べた。「3月に、何回の飛行だったかをお伝えしよう」。</p>
+<p>海軍は少なくとも試験の一部に人員を立ち会わせる予定であるが、ツェンは、その代表者がすべての飛行に立ち会うとは見込んでいなかった。</p>
+<h2>初飛行の次に来るもの？</h2>
+<p>初期キャンペーンは、はるかに長期にわたる開発の始まりに過ぎない。同社は飛行試験データを収集した後、追加の機体を建造してさらなる試験を行う前に、航空機に変更を加えることを見込んでいる。</p>
+<p>「飛行試験データを得て、必要な修正に取りかかる。修正は出てくる」とツェンは述べた。</p>
+<p>同社は、航空機の能力が拡大されるにつれてハードウェアとソフトウェアの両方を変更しながら、2027年と2028年の大半をX-BATの異なる構成の建造と試験に費やす見通しである。</p>
+<p>X-BAT 001。</p>
+<p>「量産体制へ移行していく中で、X-BATのソフトウェアやハードウェアの異なるバリエーションを建造し、飛行試験を行い、機体でできる限りのことを行っていく」と彼は説明した。</p>
+<p>Shield AIが明言する野心的な目標は、2029年に早期運用能力を達成し、同年に量産の拡大を開始することである。</p>
+<p>「我々の目標は、2029年に早期運用能力を達成し、2029年に量産の拡大を開始することである」とツェンは述べた。</p>
+<p>これは野心的な日程である。特に、この航空機を特徴づけるVTOL能力は、非係留飛行ではまだ実証されていないからである。したがって、初期の飛行エンベロープの拡大がどれほど順調に進むかは、同社がより長期的な日程を維持できるかどうかを示す重要な指標になる。</p>
+<h2>海軍はすでにX-BATの運用方法に取り組んでいる</h2>
+<p>直近の焦点は航空機を飛行させることであるが、Shield AIは、X-BATが最終的にどのように運用されるかについても海軍と取り組んでいる。</p>
+<p>ツェンは、海軍がRunway Independent Maritime Expeditionary Strike（滑走路に依存しない海洋遠征打撃、RIMES）の取り組みを通じて<a href="https://www.twz.com/news-features/navy-doubles-down-on-x-bat-vtol-fighter-drone-development">この航空機の主要なスポンサー</a>であり、すでに部隊編成、訓練、装備、そして航空機が最初にどこへ配備され得るかに関する検討に加わっていると述べた。</p>
+<p>「製品は解決策の33パーセントである」とツェンは述べ、航空機を開発することは、それを有効な軍事能力へ変えることの一部に過ぎないと強調した。</p>
+<p>「軍関係者が言うように、軍には『人員を配置し、訓練し、装備する』必要があり、製品を実際に戦闘遂行能力へ変えるには非常に大きな作業が伴う」。</p>
+<p>Will The X-BAT Stealth Fighter Drone Change The Air Combat Game?（X-BATステルス戦闘機ドローンは空戦のあり方を変えるだろうか）</p>
+<p>海軍は、自律型戦闘航空機については、通常の戦闘機とは異なる訓練上の課題に直面する。</p>
+<p>「結局のところ自律型であるため、機体を実際に操縦する場合に行うようなパイロットとしての技術訓練をすべて受ける必要はない」とツェンは述べた。</p>
+<p>代わりに、彼は、航空機を戦術的・作戦的にどのように運用するかを理解することに重点が置かれると見込んでいる。</p>
+<p>「それはむしろ戦闘での運用方法であり、戦闘機パイロットはその運用の仕方を心得ている」。</p>
+<p>彼は、X-BATの運用が、利用者の観点から最終的には比較的単純になり得ると示唆した。</p>
+<p>「文字どおりボタンを押すのと同じくらい単純であるべきだ」と彼は述べる一方で、空中給油やその他の機能を含め、依然として人による操作や関与が必要になることを認めた。</p>
+<p>「しかし、飛行機の操縦を学ぶために2年間パイロット訓練を受け、F/A-18の操縦を学ぶために飛行隊でさらに2年間を費やすことはない。訓練期間は年単位ではなく週単位で測られる」。</p>
+<p>ツェンは現在、海軍がX-BAT運用者のためにまったく新しい軍事専門職種（military occupational specialty、MOS）を設けるとは見込んでいない。代わりに、初期の人員は既存の航空職域から来ると見込んでいる。</p>
+<p>彼は、<a href="https://www.twz.com/air/pocket-fleet-of-mq-1-predators-still-serving-navy-test-community">MQ-1 Predator</a>（プレデター）や<a href="https://www.twz.com/air/usaf-wants-mq-9-reaper-successor-at-a-fraction-of-the-cost-at-10m-each">MQ-9 Reaper</a>（リーパー）ドローンの運用へ移行したヘリコプターパイロットを、参考になり得るモデルとして挙げた。</p>
+<p>第2海兵航空団第14海兵航空群の海兵無人航空機訓練飛行隊2（Marine Unmanned Aerial Vehicle Training Squadron 2、VMUT-2）のMQ-9A Reaperパイロットである、バージニア州出身のMadison Schickel（マディソン・シッケル）米海兵隊大尉が、2026年10月5日、ノースカロライナ州の海兵隊航空基地チェリー・ポイント（Marine Corps Air Station Cherry Point）で飛行運用を行っている。VMUT-2は海兵隊のMQ-9A Reaperのフリート・リプレースメント飛行隊（Fleet Replacement Squadron）として、MQ-9のパイロットとセンサー・オペレーターをそれぞれの軍事専門職種で訓練することを主な任務とする。<em>米海兵隊写真、撮影：ミア・シーモア伍長</em></p>
+<p>「彼らが近いうちに新しいMOSを作るとは思わない」と彼は述べた。</p>
+<p>米空軍の<a href="https://www.twz.com/category/collaborative-combat-aircraft">Collaborative Combat Aircraft</a>（協調戦闘機、CCA）の取り組みも、有用な前例を提供し得る。Shield AIはそのプログラムにソフトウェア面で関与しており、ツェンは、Air Combat Command（航空戦闘コマンド）が、<a href="https://www.twz.com/air/usaf-fighter-drones-fly-cross-country-to-their-first-large-scale-exercise">それらの航空機の運用方法を具体化することに深く関与</a>していると述べた。</p>
+<h2>海軍が滑走路を必要としない戦闘機を望む理由</h2>
+<p>X-BATは、戦闘航空機が通常の滑走路や大規模な固定航空基地に依存しなくて済むべきだという構想の下で開発されている。</p>
+<p>そのトレーラー式の発進・回収システムは、航空機が陸上の分散した場所や、十分な大きさの艦船上で運用できるようにすることを意図している。これは、通常の空母運用に伴うインフラを必要とせずに、強襲揚陸艦や遠征洋上基地から、さらには貨物船や中型水上戦闘艦からも、海軍に<a href="https://www.twz.com/news-features/navy-doubles-down-on-x-bat-vtol-fighter-drone-development">追加の戦闘航空能力</a>を提供し得る。</p>
+<p>陸上と海上におけるX-BATの配備のさまざまな選択肢を示した図。<em>Shield AI</em></p>
+<p>航空機の内部兵器庫は大きな搭載能力を提供することを意図しており、翼の外部ハードポイントは追加の柔軟性を提供する。<a href="https://www.twz.com/sponsored-content/shield-ais-hivemind-demonstrates-collaborative-autonomy-in-firejet-drones-flight-test">Shield AIのHivemind</a>自律ソフトウェアは人工知能（artificial intelligence、AI）パイロットを提供することになり、オープンアーキテクチャのミッションシステムの手法は、異なるセンサー、兵器、その他の能力に対応することを意図している。</p>
+<p>ツェンは、最近の戦闘作戦が、X-BATのような航空機の運用上の根拠、特に通常の滑走路インフラなしに運用できる能力を強めたと主張した。</p>
+<p>彼は<a href="https://www.twz.com/air/all-the-weapons-a-single-navy-fighter-squadron-launched-during-operation-epic-fury">Operation Epic Fury</a>（エピック・フューリー作戦）を挙げ、従来型航空基地の脆弱性がますます重要な考慮事項になっていると主張した。</p>
+<p>&gt; 滑走路がなくても問題はない。&gt;&gt; Shield AIと@GE_Aerospaceは、垂直飛行への重要な関門をちょうど突破し、X-BAT用のAxisymmetric Vectoring Exhaust Nozzle（軸対称推力偏向排気ノズル、AVEN）のエンジン点火試験を完了した。&gt;&gt; 両社の技術者は、AVENをGE Aerospaceの…へ統合した。 <a href="https://t.co/OxV3y3sRKB">pic.twitter.com/OxV3y3sRKB</a>&gt;&gt; — Shield (@shieldaitech) 2026年7月20日</p>
+<p>「これは批判ではない。軍はOperation Epic Furyで素晴らしい仕事をした」と彼は主張した。</p>
+<p>しかしツェンは、<a href="https://www.twz.com/air/operation-epic-fury-u-s-aircraft-losses-visualized">数十億ドル相当の航空機</a>と滑走路関連インフラが失われたり影響を受けたりし、脆弱な運用場所からの航空機の移転を余儀なくしたと指摘した。</p>
+<p>「滑走路を必要としない航空機を持つという考えは、信じられないほど強力である。AIが操縦する航空機も同様である」。</p>
+<p>彼はまた、航空機から人間のパイロットを取り除くことにより、戦闘で飛行士を失うことの政治的・戦略的帰結を減らすという重要な利点も見いだしている。</p>
+<p>「最悪の事態は国民の意志である。これは戦争の重要な一部である」とツェンは述べ、パイロットを失ったり捕獲されたりすることが米国民に与える影響に言及した。</p>
+<p>「誰もパイロットが捕獲されたり殺されたりするのを見たくない」。</p>
+<p>「誰もパイロットが捕獲されたり殺されたりするのを見たくない」。イランの国営メディアが公表した写真は、今年4月にイラン上空で撃墜されたF-15Eの垂直尾翼を示している。この事例では、2名の搭乗員が複雑なマルチドメイン作戦で救出された。<em>イラン国営メディア</em></p>
+<p>彼は、これが自律型戦闘航空機を支持する議論の重要な一部であり、そのより明白な戦術的・作戦的利点と並ぶものであると考えている。</p>
+<p>「それらは戦術的に重要である。戦略的な戦場でも重要である。しかし政治的な戦場では、誰もパイロットが捕獲されたり殺されたりするのを見たくない」。</p>
+<p>ツェンは、各軍種はこれらの考慮事項を理解しており、それらは潜在的な顧客との会話にすでに反映されていると述べた。</p>
+<p>「各軍種はそれを100パーセント理解している」と彼は述べた。</p>
+<p>しかし当面、Shield AIの直近の優先事項は、X-BATの最初の飛行キャンペーンを完了させることである。初期の係留試験、飛行エンベロープの段階的な拡大、そして最終的には非係留運用へ移行することは、この航空機の野心的なVTOL構想がどれほどよく機能するかを示す最初の実際の指標を提供する。</p>
+<p>同社は、2029年の早期運用能力と量産拡大を目標としている。その段階に到達するには、今後2年間にわたる極めて要求の厳しい飛行試験、設計の反復、さらなる開発の連続が必要であり、新たな課題が浮上する余地も大きい。</p>
+<p>ツェンが述べたように、初期の飛行の目的は、単にX-BATを飛ばすことではなく、次の飛行をより良くするために十分に学ぶことである。</p>
+<p><em>著者への連絡先：thomas@thewarzone.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-173.html"><img src="images/173.jpg" alt="" loading="lazy"><span><span class="rel-t">台湾を奪取できるという中国の自信が高まっていると、米太平洋司令官が警告</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-172.html"><img src="images/172.jpg" alt="" loading="lazy"><span><span class="rel-t">無人機と巡航ミサイルを撃ち落とすため、戦闘機に機関砲自動交戦ソフトウェアを搭載せよ</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-169.html"><img src="images/169.jpg" alt="" loading="lazy"><span><span class="rel-t">かつてA-10を擁護した上院議員、退役させる時期が来たかもしれないと発言</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-168.html"><img src="images/168.jpg" alt="" loading="lazy"><span><span class="rel-t">ボーイングがF/A-XXを制した理由――海軍作戦部長が語る</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/x-bat-vtol-fighter-drone-nears-first-flight">https://www.twz.com/air/x-bat-vtol-fighter-drone-nears-first-flight</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
