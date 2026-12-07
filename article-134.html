@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>経済的威圧との闘い：日本にとっての機会と課題</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>経済的威圧との闘い：日本にとっての機会と課題</h1>
+<p class="title-en">Fight Against Economic Coercion: Opportunities and Challenges for Japan</p>
+<div class="meta"><span class="src" style="background:#8c2f4a">特集：辰巳由紀</span><span>2024-04-09</span><span>塩尻孝二郎（著者）／辰巳由紀（シリーズ編集・Editor&#x27;s Note執筆）</span><span>コラム／Stimson Center</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="134" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Stimson Centerのシリーズ「Views from the Next Generation」2024年版のエッセイで、著者は塩尻孝二郎、辰巳由紀はシリーズ編集とEditor&#x27;s Noteを担当した。塩尻は、経済的威圧を「経済的依存関係の武器化の試み」と定義し、G7とEUの定義を紹介する。中国による威圧的措置は過去10年で100件超が確認され、日本は2010年9月の尖閣諸島沖衝突事件後のレアアース輸出停止という初期の標的となった。対応策として抑止理論の拒否的抑止と懲罰的抑止の二つのアプローチを論じ、拒否的抑止を第一の手段としつつ、懲罰的措置の協力習慣も築くべきだと主張する。日本は2022年5月の経済安全保障推進法を軸に、戦略的自律性、戦略的不可欠性、自由で開かれた国際秩序の推進を原則とする政府全体のアプローチを構築し、2023年のG7議長国として経済安全保障に関する初の首脳声明を主導した。課題として、米大統領選による経済ナショナリズムの高まりと、日本の最大貿易相手国である中国との関係維持へのヘッジ誘因を挙げる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>辰巳由紀の役割はシリーズ編集とEditor&#x27;s Note執筆であり、エッセイ本文の著者は塩尻孝二郎である</li><li>経済的威圧は「経済的依存関係の武器化の試み」と定義され、中国の措置は過去10年で100件超が確認された</li><li>日本は2010年9月のレアアース輸出停止という初期の威圧事例の標的となった</li><li>対応は拒否的抑止を第一とし、懲罰的措置の協力・意思疎通の習慣も築くべきだと主張する</li><li>日本は経済安全保障推進法（2022年5月）を軸に政府全体のアプローチを構築した</li><li>課題は米大統領選による経済ナショナリズムと、中国との貿易関係維持へのヘッジ誘因である</li></ul>
+<p>【掲載情報】原題：Fight Against Economic Coercion: Opportunities and Challenges for Japan／掲載元：Stimson Center「Views from the Next Generation」2024年版／公開日：2024年4月9日／著者：塩尻孝二郎／辰巳由紀はシリーズ編集およびEditor&#x27;s Note執筆を担当。</p>
+<p>【要旨】Editor&#x27;s Note（辰巳由紀執筆）は、Stimson Center日本プログラムが2013年以来、在米日本大使館と協力して刊行シリーズ「Views from the Next Generation」を続けてきた経緯を説明する。2022年12月の戦略文書改定など日本の安全保障政策形成の劇的な展開を受け、近年のシリーズは日本の主要な政策専門家の分析紹介に焦点を移した。2024年1〜3月には4人の著名な専門家が招かれ、2022年国家安全保障戦略で東京の優先課題と特定された4つの主要問題、すなわち国際秩序における日本の役割のビジョン、同盟とパートナーシップ、核軍縮対抑止、経済安全保障について論じた。</p>
+<p>エッセイ本文（塩尻孝二郎執筆）は、過去10年、「経済的威圧」という概念、すなわち懲罰的経済手段を外交政策の道具として活用する慣行が注目を集めてきたと論じる。「経済的威圧」は根本的に政治的用語であり、文脈により異なる定義がされる。例えばG7は「経済的威圧」を「経済的脆弱性と依存関係を悪用し、G7メンバーと世界中のパートナーの対外・国内政策と立場を損なうことを目指す事案」と定義する。EUはこの用語を「第三国がEUまたは加盟国に特定の選択を迫るため、EUまたは加盟国に対する貿易・投資に影響する措置を適用し、または適用すると脅す状況」と定義する。これは、標的国家に服従と同調を強いることで「経済的依存関係を武器化する試み」と要約できる。経済的威圧は、威圧的措置がしばしば超法規的であり、貿易政策と直接関係のない政治的成果を標的とする点で、伝統的な報復的貿易政策措置とも異なる。</p>
+<p>こうした試みは古くも新しくもある。威圧的措置が経済的国家運営のよく記録された要素であるという意味で古い。同時に、現在の傾向は新しく懸念すべき要素も示す。第一に、過去の経済的威圧の横行時代は、世界貿易機関（WTO）と現在のルールに基づく国際秩序の基盤に先立つものが大部分であった。この意味で「経済的威圧」は国際的な法の支配への攻撃であり、地球規模の安全保障と安定を損なうリスクを最終的に伴う、現状を一方的に変更しようとする試みの一部でもある。第二に、経済的威圧の事例は時間とともに増加しており、特に中華人民共和国（中国）が主導している。メルカトル中国研究所（MERICS）とオーストラリア戦略政策研究所（ASPI）の報告によれば、過去10年で中国の威圧的措置として100件超の事例が特定されている。</p>
+<p>日本はこれらの事例の最も初期の標的の一つであった。2010年9月7日、中国漁船が東シナ海で海上保安庁の巡視船2隻と衝突し、中国人船長が日本の当局に拘束された。中日間の緊張が高まる中、中国の税関当局は中国から日本へのいわゆるレアアース（希土類元素）の出荷を停止した。これは政治的成果を追求するために不透明で威圧的な経済手段を用いた明確な例である。他の例には、2012年のフィリピンに対するバナナとパイナップルの輸入禁止、2017年と2020年のオーストラリアに対するワインその他の輸入停止・遅延、EU単一市場を損なう恐れもあった2021年のリトアニア輸出への税関封鎖が含まれる。</p>
+<p>現代の経済的威圧の新しさの第三の要素は、それが起きている文脈である。物品、人、思想の国際的流れは人類文明の事実であったが、現代世界における商業の移動速度と複雑な現代サプライチェーン内の複雑な相互依存は歴史上前例がない。その結果、この新システムにおける経済的威圧の波及効果はこれまで以上に予測困難であり、意図しない負の結果のリスクは極めて高い。特に新興・途上経済にとってそうである。</p>
+<p>経済的威圧への対抗策を考える際、経済的威圧が戦術レベルでどう使われるかを分析することから始めるのが有用である。威圧的経済措置は非公式な方法で展開され、目標が曖昧なことが多い。通常はより小さな経済と、サプライチェーンで非対称的優位が認識される分野を標的とする。経済的威圧が特定の譲歩につながることはまれで、マクロ経済的効果も限定的だとする説得力ある主張をする学者もいるが、こうした分析はしばしば「沈黙の証拠」という重大な問題を見落とす。すなわち、報復を招く恐れから特定の行動方針を追求しないという国や企業による決定、いわゆる「萎縮効果」である。これが、自由貿易原則と法の支配の擁護に焦点を当て、威圧的措置に場当たり的に対応することが、特に小規模経済の保護において不十分なアプローチとなりうる一つの理由である。</p>
+<p>では、威圧的措置にどう効果的に対応できるか。抑止理論は拒否と懲罰という二つの可能なアプローチを示唆する。拒否的抑止は、行動が成功する可能性が低いことを確保し、それにより侵略者にその行動は追求する価値がないと説得することで抑止を達成しようとする。経済的威圧の文脈では、拒否的抑止を促進する政策には、経済的威圧を行う国家との貿易における非対称的依存の特定と低減、同盟国・パートナーとの経済関係の深化、影響を受ける物品・サービスの購入補助や増加を通じて経済的威圧の標的を支援する制度的仕組みの創設が含まれうる。</p>
+<p>これに対し懲罰的抑止は、攻撃が起きれば厳しい罰則を科すと脅すことで攻撃的行動を抑止し、懲罰への恐れを通じて行動のコストを引き上げようとする。報復措置には、威圧的措置の脅威や初期兆候への対応として、そうした行動を非難する共同声明の発出、新規・追加関税の賦課、旅行・観光制限の導入、特定輸出の全面禁止が含まれうる。こうした取り決めの抑止的可能性を高めるため、北大西洋条約第5条に含まれる集団的自衛規定に類似した、何らかの「経済的集団的自衛」を想定することすら可能である。</p>
+<p>抑止を発展させるこれらの努力、特に懲罰的抑止は、リスクを伴わないわけではなく、緊張のエスカレーションとさまざまな意図しない結果を招きうる。私の見解では、これは米国、日本、同盟国にとって拒否的抑止への重点が第一の手段であるべきだが、懲罰的措置の展開に関する協力と意思疎通の習慣を築くことも優先事項であるべきことを示唆する。抑止の主要要素は、防衛措置の賦課と懲罰的報復の脅威に関する信頼性を明確に伝え維持することである。そうする中で、エスカレーションをまず抑止するためのエスカレーション優位の達成に向けた継続的努力も必要であり、同時に撤退と緊張緩和の道も残す。この文脈で、米国、日本、その他の国々がこれらの困難な目標を達成するために協力の努力を加速させていることは心強い。ただし、なすべきことはまだ多く残っている。</p>
+<p>自由で開かれた経済と貿易の促進へのコミットメントに照らし、日本は経済的威圧に対抗するいくつかの措置を取ってきた。前述のように、日本は2010年9月に経済的威圧の危険に関する初期の警鐘を受けた。1か月後、日本政府はレアアース鉱物のサプライチェーンの強靱性を高める政策パッケージを実施した。パッケージには、レアアース供給網の多様化、レアアース使用を減らす技術の開発と促進、重要鉱物の備蓄を確保するためのレアアース備蓄などの努力が含まれた。日本の中国レアアースへの依存は依然として比較的高いが、2010年の事件以前よりは大幅に低下している。</p>
+<p>この事例と、その後の威圧事例や新型コロナウイルス感染症（COVID-19）パンデミック中のサプライチェーンショックは、当時の日本経済と国際経済関係の構造に内在する重大な脆弱性を浮き彫りにした。これを受け、日本の政治家と官僚は、平和、安全保障、経済的繁栄などの国益保護をよりよく支える経済構造の実現を目指し、「経済安全保障」推進政策の発展と実施を始めた。</p>
+<p>これまでに発展してきた日本の戦略の主要な特徴は、戦略的自律性、戦略的不可欠性、自由で開かれた国際秩序の推進といういくつかの核心原則を伴う、経済安全保障への政府全体のアプローチである。この戦略は2022年5月に成立した経済安全保障推進法に根ざし、重要物資の安定供給確保の枠組み、基幹インフラサービスの安定的提供確保の制度、先端重要技術の開発強化の枠組みを含む4つの柱で構成される。日本政府はまた、戦略産業を促進する相当の追加措置を制定し、重要な日本技術をよりよく保護し、志を同じくする諸国とのより深く強固な技術協力を可能にすることを目指すセキュリティ・クリアランス制度の発展過程にある。</p>
+<p>日本はまた、志を同じくする諸国の間で経済安全保障と経済的威圧反対に関する国際的コンセンサスを築くリーダーとしても台頭してきた。最も顕著なのは、経済安全保障と経済的強靱性に関する初の首脳声明を生んだ2023年のG7議長国年である。この努力は深い日米協力に根ざし、経済安全保障は2023年5月の日米首脳会談と2023年11月の経済版「2+2」（経済政策協議委員会、EPCC）を含む関与を貫く主要テーマとなった。経済安全保障と経済的威圧の話題は、4月の岸田首相の公式訪問でも間違いなく議論され、日米パートナーシップをさらに深める肥沃な土壌となる。</p>
+<p>両国が経済的威圧に反対する原則で一致していても、将来の威圧的努力を抑止する実践的成功を見つけることは困難な取り組みであり続ける。第一に、今後の米大統領選は米国で経済ナショナリズムの感情を煽り、日本のような緊密な同盟国とでさえ戦略的経済協力の余地を狭め、その結果、主要な経済安全保障イニシアチブの継続性に関する東京の懸念を生んでいる。第二に、日本は国際経済関係においてヘッジする一定の誘因に直面している。最も顕著なのは、日本の最大貿易相手国であり続ける中国との強い関係の維持である。これらの分断的感情は11月に向けて強まる可能性が高く、米国、日本、パートナー間の協力を損なおうとする主体に煽られる可能性すらある。</p>
+<p>最後に、信頼でき自動的な報復措置を通じて経済的威圧を抑止する国際的に調整されたプログラムを築くには、米国、日本、パートナーが拘束力のあるルールとコスト分担の取り決めを受け入れることが必要になる。これら全ては、協力促進の初期努力が、具体的な勝利を達成できる分野で小さく始める場合に最も成功する可能性が高いことを示唆する。それはより緊密な協力への足がかりとなりうる。大西洋と太平洋の両側の関係主体は、困難な政治的瞬間に、堅固な対話と信頼構築を続けなければならない。一方、意図しないエスカレーションを防ぎ、潜在的協力の基盤を見つけるため、党派を越えた建設的意思疎通がこれまで以上に重要である。</p>
+<p>著者の塩尻孝二郎博士は、ウィルソン・センターのインド太平洋プログラムにおける国際交流基金フェローであり、ジョンズ・ホプキンス大学ポール・H・ニッツェ高等国際問題研究大学院（SAIS）の客員研究員・非常勤講師、東京大学大学院法学政治学研究科の客員准教授でもある。外務省在職中（2009〜2019年）には、駐米大使首席補佐官や経済局経済政策課のG8/G20首脳会議事務局などの職を歴任した。</p>
+<p>【要点】</p>
+<ul><li>辰巳由紀はシリーズ編集とEditor&#x27;s Noteを担当し、本文著者は塩尻孝二郎である。</li><li>経済的威圧は経済的依存関係の武器化であり、中国の措置は過去10年で100件超が確認された。</li><li>日本は2010年9月のレアアース輸出停止の標的となり、供給網多様化などの政策パッケージで対応した。</li><li>対応は拒否的抑止を第一とし、懲罰的措置の協力習慣も築くべきである。</li><li>日本は経済安全保障推進法を軸に政府全体のアプローチを構築し、2023年G7で首脳声明を主導した。</li><li>課題は米大統領選による経済ナショナリズムと、中国との貿易関係維持へのヘッジ誘因である。</li></ul>
+<p>【原文】https://www.stimson.org/2024/fight-against-economic-coercion-for-japan/</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-95.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">トランプ大統領の青信号――東京は日本製鉄の取引を再現できるか</span><br><span class="rel-m">特集：辰巳由紀　2025-06-04</span></span></a><a class="rel" href="article-115.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">ジョセフ・ナイ・ジュニアを偲んで――日米同盟のもう一人の守護者</span><br><span class="rel-m">特集：辰巳由紀　2025-05-13</span></span></a><a class="rel" href="article-113.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">リチャード・アーミテージ氏を偲ぶ。師、同盟者、日米同盟の擁護者</span><br><span class="rel-m">特集：辰巳由紀　2025-04-21</span></span></a><a class="rel" href="article-96.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">未来への回帰か。北極における戦略的競争の激化が日米同盟に意味するもの</span><br><span class="rel-m">特集：辰巳由紀　2025-04-04</span></span></a></div>
+<p class="orig">原文：<a href="https://www.stimson.org/2024/fight-against-economic-coercion-for-japan/">https://www.stimson.org/2024/fight-against-economic-coercion-for-japan/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
