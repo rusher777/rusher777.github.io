@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>平時の抑止――深化する日本のNATO協力</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>平時の抑止――深化する日本のNATO協力</h1>
+<p class="title-en">Deterrence in Peacetime—Japan&#x27;s Deepening Cooperation with NATO</p>
+<div class="meta"><span class="src" style="background:#8c2f4a">特集：辰巳由紀</span><span>2024-07-12</span><span>辰巳由紀</span><span>コラム／Stimson Center</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="104" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>岸田文雄首相は2024年7月、北大西洋条約機構（NATO）創設75周年首脳会議にインド太平洋の4か国（IP4）の一員として出席した。NATOは今回初めて、中国の安全保障上の脅威を自らの問題として首脳宣言で明記した。これは「今日のウクライナは明日の東アジアかもしれない」と訴えてきた岸田首相の働きかけが結実したものである。ただし、インド太平洋で危機が生じた際にNATOが実際に果たせる役割は限られる。それでも、サイバー、偽情報対策、技術といった共通の越境的脅威での協力は、平時の相互補完的な抑止を築くうえで大きな意味を持つ。同盟国間の協力の制度化は、2024年以降の米国の指導力の不確実性に対する「安全網」にもなり得る。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>岸田首相は2024年7月のNATO首脳会議にIP4（日豪NZ韓）の一員として出席し、NATO・IP4首脳会合やIP4首脳会合、欧州首脳との二国間会談を行った。</li><li>ワシントン首脳宣言は、中国の野心と強圧的政策が同盟の利益・安全保障・価値観への挑戦であると明記し、北京をロシアのウクライナ戦争の「決定的な支援者」と断じた。</li><li>NATOがインド太平洋の危機で果たせる役割は限られ、IP4諸国がウクライナ支援で行っている直接支援や信託基金への財政貢献が、地域が期待できる上限に近い。</li><li>サイバー、偽情報対策、技術といった共通の越境的脅威での協力は、IP4とNATO双方の集団的能力を高める。</li><li>欧州とインド太平洋の同盟国間の協力の制度化は、米国の指導力の予測不可能性や多国間制度からの離脱懸念に対する安全網になり得る。</li></ul>
+<p>原題：Deterrence in Peacetime—Japan&#x27;s Deepening Cooperation with NATO／掲載元：Stimson Center／公開日：2024年7月12日</p>
+<p>日本の岸田文雄首相は今年2度目のワシントン訪問を果たした。北大西洋条約機構（NATO）創設75周年の首脳会議に出席するためである。岸田首相は、インド太平洋における米国の重要な同盟国4か国、通称「IP4」の一員として参加した。豪州、ニュージーランド、韓国（大韓民国）の首脳も同席した。短い滞在の間、岸田首相は目まぐるしい日程をこなした。NATOとIP4の首脳会合、IP4首脳だけの会合、そして欧州の首脳たちとの数多くの二国間会談である。</p>
+<p>今週の首脳会議は、ロシアのウクライナに対する戦争が長引く中で開かれた。ロシアと北朝鮮の「武器と食料・技術の交換」ともいうべき接近も形をなしつつある。NATO首脳会議で、中国からの安全保障上の脅威が「自らの問題」として首脳たちに議論されたのは今回が初めてである。NATOの歴史上初めて、ワシントン首脳宣言は次のように明記した。「中華人民共和国の公言する野心と強圧的な政策は、われわれの利益、安全保障、価値観への挑戦を続けている。ロシアと中華人民共和国の戦略的パートナーシップの深化と、ルールに基づく国際秩序を弱体化させ作り変えようとする互いに補強し合う試みは、深い懸念の原因である」。宣言は北京を、ロシアのウクライナに対する戦争の「決定的な支援者（decisive enabler）」とも断じた。</p>
+<p>東京の視点から見れば、この首脳会議は、欧州とインド太平洋における米国のパートナー同士の戦略的利益の収斂を追求してきた岸田首相の努力の集大成であった。ロシア・ウクライナ戦争の開始以来、岸田首相はインド太平洋地域の国々に対し、「今日のウクライナは明日の東アジアかもしれない」という合言葉で働きかけてきた。ロシアのウクライナ侵攻を自らの安全保障上の懸念として捉えるよう促し、ウクライナ支援を支えるためである。中国がもたらす安全保障上の課題の重大さをNATOが公に認めたことで、その努力は円を描いて結実した。</p>
+<p>もっとも、将来インド太平洋で危機が生じた際にNATOが実際に発揮できる影響力は限られるだろう。IP4諸国がウクライナ支援で行っていること――ウクライナへの二国間の直接支援と、信託基金への財政貢献を通じたNATO経由の支援――が、有事にインド太平洋地域がNATOから期待できる上限に近いと考えられる。</p>
+<p>それでも、NATOとIP4が協力して、相互に補強し合う平時の抑止を築き維持できる分野は多い。合同演習の機会を広げる継続的な取り組みに加え、協力分野として特定されているサイバー、偽情報対策、技術は、いずれも共通の越境的脅威である。これらの分野での備えを高めることは、IP4パートナーシップとNATO同盟全体の集団的能力を高めるうえで大きな意味を持つ。</p>
+<p>米国の同盟国はいずれも、2024年以降の米国の指導力の安定性について懸念を共有している。この現実を踏まえれば、欧州とインド太平洋の米国同盟国間の協力を制度化することは「安全網」としても機能し得る。米国の指導力の予測不可能性に備え、さらには米国がNATOのような多国間制度から将来離脱するのではないかという高まる懸念にも備えることができるからである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-95.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">トランプ大統領の青信号――東京は日本製鉄の取引を再現できるか</span><br><span class="rel-m">特集：辰巳由紀　2025-06-04</span></span></a><a class="rel" href="article-115.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">ジョセフ・ナイ・ジュニアを偲んで――日米同盟のもう一人の守護者</span><br><span class="rel-m">特集：辰巳由紀　2025-05-13</span></span></a><a class="rel" href="article-113.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">リチャード・アーミテージ氏を偲ぶ。師、同盟者、日米同盟の擁護者</span><br><span class="rel-m">特集：辰巳由紀　2025-04-21</span></span></a><a class="rel" href="article-96.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">未来への回帰か。北極における戦略的競争の激化が日米同盟に意味するもの</span><br><span class="rel-m">特集：辰巳由紀　2025-04-04</span></span></a></div>
+<p class="orig">原文：<a href="https://www.stimson.org/2024/deterrence-in-peacetime-japans-deepening-cooperation-with-nato/">https://www.stimson.org/2024/deterrence-in-peacetime-japans-deepening-cooperation-with-nato/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
