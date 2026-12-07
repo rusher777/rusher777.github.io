@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>盤面のために無茶なロールを続けて破産してしまう—ロールを止める判断とゴールドの下限</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>盤面のために無茶なロールを続けて破産してしまう—ロールを止める判断とゴールドの下限</h1>
+<p class="title-en">I keep going broke donkey rolling for my board, help</p>
+<div class="meta"><span class="src" style="background:#ff4500">Reddit</span><span>登録 2026-12-07</span><span>原文 2026-12-05</span><span>u/SirG4L0（r/TeamfightTactics）</span><span>Tips</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="103" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ファスト8で重要なユニットが1～2コピー足りず、ロールし続けて0ゴールドまで使い果たしてしまうという相談。投稿者はレベル8で盤面の大半を引いても主キャリーか主タンクが星2にならず、ステージ全体ロールしても現れないことが多いという。コメント欄では、レベル8ではショップ枠の30%だけが4コストで各10コピーしかないため、誰かが3コピー保持していればステージ全体を燃やしても見えないという数学的説明が出た。キャリーと主タンクの星2で安定させ、20ゴールドのような下限で止めてレベルを上げるか方向転換すべきだという助言が出た。重要でないユニットの星2を急がず、ロールは遅らせる方が良い、レベル8に60ゴールド以上で到達すれば数回ロールして安定させ経済を残せるという助言も出た。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>ファスト8で重要なユニットが1～2コピー足りず、0ゴールドまでロールしてしまうという相談である</li><li>レベル8ではショップ枠の30%だけが4コストで、各10コピーしかない</li><li>誰かがキャリーを3コピー保持していれば、ステージ全体を燃やしても見えないことがある</li><li>キャリーと主タンクの星2で安定させ、20ゴールドのような下限で止めるべきだという助言が出た</li><li>重要でないユニットの星2を急がず、必要なユニットのためにゴールドを残すべきだという指摘が出た</li><li>レベル8に60ゴールド以上で到達すれば、安定させて経済を残せるという助言が出た</li><li>ロールしない判断を学ぶことが最大の改善だという声が出た</li></ul>
+<p>r/TeamfightTacticsのスレッドである。投稿者はu/SirG4L0で、2026年12月5日に公開された。支持は8票、コメントは7件である。</p>
+<h2>投稿本文</h2>
+<p>私に起こり続ける状況があり、適切に対処する方法が分からないため多くの試合に負けていると感じる。</p>
+<p>通常ファスト8かファスト9をプレイするため、より一般的なシナリオであるファスト8に焦点を当てる。</p>
+<p>ジンクス、ヴェイン、ジンのような標準的な4コスト構成をプレイしているとする。レベル8に到達し、ロールダウンを始め、盤面の大半を引くが、本当に重要なユニットが1体足りない。主キャリーか主タンクであり得る。</p>
+<p>苛立たしい部分は、そのユニットを星2にアップグレードするのに1～2コピー足りないことが多く、何回ロールしても現れないことだ。ステージ全体より長くロールしても見つからない。</p>
+<p>誰か他の人が競合しているかもしれないし、誰も同じ構成をプレイしていないかもしれない。どちらにせよ、ユニットは現れないだけだ。</p>
+<p>次のショップがついに最後のコピーをくれるかもしれないと思い、ロールし続ける。しかし現れない。気づく前に、0ゴールドまでロールしてしまう。</p>
+<p>そして今、ひどい状況にいる。</p>
+<ul><li>重要な星2ユニットが足りないため盤面は依然弱い</li><li>回復する経済が残っていない</li><li>より強いユニットを加えるために快適にレベルを上げられない</li><li>現れることを拒否するユニットを見つけようとする間に体力を失っている</li></ul>
+<p>これはかなり頻繁に起こり、同じ間違いを繰り返していると感じる。</p>
+<p>この状況にどうアプローチするか。</p>
+<p>ロールを止めて、そのアップグレードを引けないかもしれないことを受け入れる時期をどう決めるか。</p>
+<p>下回ることを拒否する特定のゴールドの閾値を設定するか。一時的な代替で妥協するか、盤面を変えるか、1コピー足りない場合はロールし続けるか。</p>
+<p>特に、経験豊富なプレイヤーがリアルタイムでこの状況をどう評価するか理解したい。ロールを止める時期を知ることが本当に苦労していることだと感じるからだ。</p>
+<h2>コメント欄の主な反応</h2>
+<p><strong>u/S7ageNinja（5票、編集済み）</strong>：経済オーグメントをどのくらいの頻度で選び、何ラウンドでレベル8に上げてロールするか。</p>
+<p><strong>u/SirG4L0（2票、投稿者）</strong>：実は経済オーグメントをかなり頻繁に選ぶ。ファスト8とファスト9のプレイが本当に好きで、リロール構成のファンでは特にないため、経済オーグメントが通常の選択だ。</p>
+<p>理想的には2-1と4-2で経済オーグメントを取り、3-2では通常アイテムオーグメントか戦闘オーグメントを探す。</p>
+<p>レベル上げについては、通常試合に応じて4-1か4-2頃にレベル8に到達する。一般的にかなり深くロールするのに十分なゴールドがあり、試合の約70%で盤面を完全に引けると思う。</p>
+<p>問題は、通常盤面の大半を引くが、重要なユニットが1～2体足りないことだ。そして、あと1コピーだけ必要だと思いロールし続け、最終的にゴールドが尽きる。</p>
+<p>これは単に意思決定の悪さの問題で、単純な答えは「ロールを止めよ」なのか、ゴールドの閾値を設定したり、アップグレードを諦める時期を知ったり、ユニットが現れない場合の予備計画を持ったりする、より体系的なアプローチ方法があるのかを理解しようとしているのだと思う。</p>
+<p><strong>u/b1acha（1票）</strong>：多くは数学だ。レベル8ではショップ枠の30%だけが4コストで、各10コピーしかないため、誰かがあなたのキャリーを3コピー保持していれば、ステージ全体を燃やしても見えない。キャリーと主タンクの星2で安定させ、20ゴールドのような下限で止めてレベルを上げるか方向転換する。コストごとのプールサイズと、すでに外に出たコピーを入力するロール計算機があるショップ確率ページを確認してほしい。</p>
+<p><strong>u/AkumaLuck（3票）</strong>：心に留めるべきことがいくつかある。</p>
+<ul><li>十分なゴールドなしに早くロールするよう自分を強制するより、遅くロールする方が良い</li><li>4-2で経済オーグメントを取りたくなくても、体力が高く上限盤面を狙えるがユニットを引く必要がある場合は取らなければならないことがある。時に必要な悪だ</li><li>重要なユニットを特定し、アイテムを持たせる計画がない限り重要でないユニットのアップグレードを急がない。これにより必要なユニットのためにロールするゴールドが多く残る</li><li>ロールを止められる時期を理解する。通常ファスト8盤面では、主タンクと主キャリーの星2を引くことがロールを止められる時期だ。時に両方をすぐにはできず、一方のために0ゴールドまで下げる必要がある。どちらを選ぶかはアイテム、体力、盤面状態による</li><li>使える他のユニットの選択肢に開かれているが、確信を持つ。後悔するかもしれないものにゴールドを無駄にしたくない。良い理由がある場合を除く</li></ul>
+<p>最終的には、盤面の強さ、引く必要のある重要なユニット、その周りで経済をどう管理するかを理解することに帰着する。</p>
+<p><strong>u/Blackstab1337（2票）</strong>：重要なユニットを特定し、アイテムを持たせる計画がない限り重要でないユニットのアップグレードを急がない。これにより必要なユニットのためにロールするゴールドが多く残る。</p>
+<p>これはおそらく私を捕まえる。主タンクとキャリー以外の全てを星2にし、それらがステージ4全体で1～2コピーのままだと誓うからだ。</p>
+<p><strong>u/Feverbrew（2票）</strong>：ファスト8と9の構成では早すぎるロールダウンをしやすいと思う。特に新しいプレイヤーとしては。できる最大のことは、重要なときに実際にロールできるよう、できるだけ50ゴールドを保持しながら作れる最強盤面をプレイすることだ。30ゴールドのようなものでレベル8に到達すれば、0までロールするよう強制され、それでも外すと感じる。しかし60以上で到達すれば、数回ロールし、少し安定させ、次のラウンドに再び行く経済を残せる。</p>
+<p>もちろん、使える体力の量や目標盤面が競合されるかどうかなど、文脈は大いに重要だ。しかしロールしない時期を学ぶことが、おそらくできる最大の改善だ。役立てば幸いだ。</p>
+<p><strong>u/No-Bowl-4607（1票）</strong>：正直、直截な答えを得るには変数が多すぎる。まともな答えは、中心点はロールする価値のあるユニット（主キャリーやタンク）があるかどうかと、そのコピーがプールの外にいくつあるかだ。他の2人があなたのキャリーを保持していれば、無茶なロールをして望むより、全く別のものへ方向転換する方が良いかもしれない。</p>
+<p>また、特に盤面が体力をあまり失わないほど安定していれば、ロールから1ラウンド休んで経済のためにプレイできることを忘れないでほしい。できる最悪のことは、4-1でパニックロールして0にし、回復する方法がなくなることだ。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-128.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">連敗は今本当に悪いのか—出血して安定する前に死ぬ、テンポ環境での連敗の難しさ</span><br><span class="rel-m">Reddit　登録 2026-12-07</span></span></a><a class="rel" href="article-125.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">さらなる助言—下位4位で終わり続ける理由、偵察と経済、終盤の配置</span><br><span class="rel-m">Reddit　登録 2026-12-07</span></span></a><a class="rel" href="article-123.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">初心者だが、アイテム配置を最大化したか—ペンタキル・ジャガーノートに敗れた2位盤面への助言</span><br><span class="rel-m">Reddit　登録 2026-12-07</span></span></a><a class="rel" href="article-118.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">スミーチのアンロック—条件を満たしたのに発動しない混乱と、明確なフィードバックを求める声</span><br><span class="rel-m">Reddit　登録 2026-12-07</span></span></a></div>
+<p class="orig">原文：<a href="https://www.reddit.com/r/TeamfightTactics/comments/1ycum72/i_keep_going_broke_donkey_rolling_for_my_board/">https://www.reddit.com/r/TeamfightTactics/comments/1ycum72/i_keep_going_broke_donkey_rolling_for_my_board/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
