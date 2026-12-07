@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>無人機と巡航ミサイルを撃ち落とすため、戦闘機に機関砲自動交戦ソフトウェアを搭載せよ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>無人機と巡航ミサイルを撃ち落とすため、戦闘機に機関砲自動交戦ソフトウェアを搭載せよ</h1>
+<p class="title-en">Give Fighter Aircraft Automatic Gun Engagement Software To Shoot Down Drones And Cruise Missiles</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-08</span><span>原文 2026-12-07</span><span>Tyler Rogoway</span><span>Air</span></div>
+<img class="hero" src="images/172.jpg" alt="無人機と巡航ミサイルを撃ち落とすため、戦闘機に機関砲自動交戦ソフトウェアを搭載せよ">
+<button class="fav-btn fav-btn-text" type="button" data-id="172" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>レーザー誘導ロケットを搭載した戦闘機は、一方向攻撃（OWA）無人機や安価な巡航ミサイルへの航空機による対処手段として、最も持続可能な解決策であることが証明されている。ただし、ロケットは1発当たり数万ドルかかり、大きな制約もある。機関砲交戦はコスト面で有利になり得るが、パイロットが手動で、低速で場合により低高度を飛ぶ小さな目標を狙う現行の方式は、目標や地面への衝突、弾頭の爆発半径内に入ること、地上への被害、視認困難といった危険を伴い、効率面の懸念も残る。</p><p>本稿は、現代の戦闘機がすでに備えるアクティブ電子走査アレイ（AESA）レーダーや照準ポッドの高精度な目標データを活用し、機関砲交戦をソフトウェアで自動化することを提案する。あらかじめ設定した交戦プロファイルをパイロットが選択し、パイロットが監視する中で戦闘機が自動実行すれば、最小限の弾薬で高精度に、安全かつ迅速に交戦でき、交戦コストを数百ドルから数千ドル程度に抑えられる可能性がある。米空軍のDEATH CLAW実験には前例があり、この概念はF-16、F/A-18、F-15などに適応できるほか、ミサイル搭載量が限られレーザー誘導ロケットを搭載できないF-35Aにも大きな利点があり、ミサイル不足の中で機関砲に頼るウクライナのF-16の安全性と効率を高める可能性もある。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>レーザー誘導ロケットを搭載した戦闘機は、航空機による対処手段として最も持続可能な解決策であることが証明されているが、ロケットは1発当たり数万ドルかかり、大きな制約もある。</li><li>手動の機関砲交戦は、戦闘機の飛行包絡線の低速側の限界に近い速度で、場合により低高度を飛ぶ小さな目標を狙うため、無人機や地面への衝突、弾頭の爆発半径内に入ること、地上への被害、視認困難などの危険を伴う。</li><li>アクティブ電子走査アレイ（AESA）レーダーと照準ポッドはすでに高精度な目標航跡と識別・テレメトリを提供でき、不足しているのはハードウェアではなくソフトウェアである。</li><li>あらかじめ設定された機関砲交戦プロファイルを戦闘機が自動実行し、パイロットが全過程を監視していつでも射撃進入を中止できる方式により、最小限の弾薬で高精度に、安全かつ迅速に交戦し、コストを数百ドルから数千ドル程度に抑えられる可能性がある。</li><li>米空軍のDEATH CLAW実験は自動機関砲照準の前例であり、この概念はF-16、F/A-18、F-15などに適応できるほか、F-35Aにも大きな利点があり、ウクライナのF-16の安全性と効率を高める可能性がある。</li></ul>
+<h2>無人機と巡航ミサイルを撃ち落とすため、戦闘機に機関砲自動交戦ソフトウェアを搭載せよ</h2>
+<p>世界の防衛産業は、一方向攻撃（one-way attack：OWA）無人機や安価な巡航ミサイルを撃ち落とす、より低コストの手段の開発に全力を挙げている。航空機による対処では、<a href="https://www.twz.com/air/drone-killing-apkws-laser-guided-rockets-eyed-for-eurofighter-typhoon">レーザー誘導ロケット</a>を搭載した戦闘機が<a href="https://www.twz.com/air/laser-guided-rockets-now-primary-anti-drone-weapon-for-usaf-jets-in-middle-east">最も持続可能な解決策であることが証明されている</a>。とはいえ、ロケットは1発当たり数万ドルかかり、大きな制約もある。パイロットによる機関砲交戦も選択肢の一つだが、<a href="https://www.twz.com/air/f-15e-pilot-recounts-having-to-switch-to-guns-after-missiles-ran-dry-during-iranian-drone-barrage">見た目以上に難しく、実際の危険も伴う</a>。敵の目標が波状に押し寄せる場面では、効率面の懸念も残る。それでも、こうした目標に対して機関砲を安全かつ確実に、しかも迅速に使えれば大きな利点となるだろう。ハードポイントを占有することなく、戦闘機が対無人機戦で使える弾薬の搭載量をさらに増やすことにもなるからである。</p>
+<p>では、低速で安定した飛行をする無人機や巡航ミサイルに対する機関砲交戦を、完全に自動化してはどうだろうか。</p>
+<p>戦闘機の機関砲の操作を機上コンピュータに委ねる発想自体は新しいものではない。しかし、脅威の様相は過去5年間で劇的に変化した。</p>
+<p>現在、OWA無人機を機関砲で撃ち落とすことは、<a href="https://www.twz.com/air/ukrainian-f-16s-had-only-a-handful-of-sidewinder-missiles-available-report">以前から説明してきた</a>ように、最後の手段となることが多い。これは、パイロットが、爆風・破片弾頭を搭載し、三次元空間を飛ぶ比較的小さな物体を狙わなければならないためである。通常は戦闘機の飛行包絡線の低速側の限界に近い低速度で飛び、低高度を飛ぶこともある。機関砲射撃進入の最中に無人機に衝突してしまう可能性は大きく、場合によっては地面に衝突しかねない。弾頭が爆発する時点でその爆発半径内に入っていることも大きな懸念である。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/GettyImages-2291425436.jpg?strip=all&amp;quality=85&amp;w=1024">HESAシャヘド136一方向攻撃無人機。ロシアにおける呼称はゲラン2である。2026年8月24日、ポーランドのワルシャワにある城広場で、ウクライナ独立35周年を記念する祝典の際に展示された。イラン設計のこの無人機は、進行中の戦争でウクライナに対して使用された兵器の象徴として展示されている。（写真：Marek Antoni Iwanczuk／NurPhoto、Getty Images経由）</a></p>
+<p>イラン設計のシャヘド136一方向攻撃無人機（ロシアでの呼称はゲラン2）。2026年8月24日、ポーランドのワルシャワの城広場で開かれたウクライナ独立35周年を記念する祝典の際に、進行中の戦争でウクライナに対して使われた兵器の象徴として展示された。（写真：Marek Antoni Iwanczuk／NurPhoto）Marek Antoni Iwańczuk</p>
+<p>加えて、目標に命中させるまでにかなりの弾数を要することもある。パイロットは、それらの弾がどこに着弾するかも考慮しなければならない。弾自体が小型の爆発弾頭そのものであることも多い。弾は地表に衝突して爆発するまで何マイルも飛行することがあり、不運にも進路上にあったものを損傷させたり破壊したりすることもある。偏向角が小さい射撃では、特にこの問題が当てはまる。</p>
+<p>視認性も問題になる。大気の状態によっては、機関砲射撃進入の最中に標的の無人機を視認すること自体が大きな問題になり得る。夜間に機関砲でこうした目標と交戦する場合、困難さと危険はまったく別の次元になる。</p>
+<p>こうした特殊な交戦の訓練を定期的に行えば助けになる。しかし、それは多用途戦闘機のパイロットに求められる他の多くの任務のための訓練時間を奪うことにもなる。上述した危険の多くは、訓練においても同様に存在する。</p>
+<p>動画：F16 DogFight Hud Video</p>
+<p>こうした事情こそが、回避反応を示さない空中目標に対する機関砲攻撃の自動化に非常に大きな価値がある理由である。</p>
+<p>現代の戦闘機はすでに先進的なセンサーを備えている。アクティブ電子走査アレイ（active electronically scanned array：AESA）レーダーを搭載する機体もある。AESAレーダーは、小型でシグネチャの低い物体に対しても、特に近距離では非常に精密な目標航跡を提供できる。照準ポッドは確実な目視識別を提供できるだけでなく、短距離では高品質な目標のテレメトリ（遠隔測定データ）も提供できる。両者を組み合わせれば、目標データの質はさらに高まる。</p>
+<p>これらのセンサーは、OWA無人機や安価な巡航ミサイルを探知し、分類し、目標として捕捉するために使われる。長年にわたり、レーダー誘導ミサイルは、高い確率でそれらを撃破できることから、比較的安価な無人機に対して<a href="https://www.twz.com/43022/saudis-cleared-to-buy-hundreds-more-amraam-missiles-theyve-been-using-to-shoot-down-drones">しばしば用いられてきた</a>。赤外線誘導ミサイルも使われたが、結果はまちまちであった。安価な無人機に対して非常に高価なミサイルを使う運用は今日でも続いている。だが、現在選ばれている兵器はレーザー誘導ロケットである。理由は、戦闘機が多数のロケットを搭載できることと、およそ50万ドル以上かかるミサイルの代わりに誘導ロケットを発射する経済性にある。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/F15E-APKWS-centcom-copy-copy.jpg?strip=all&amp;quality=85">中東でAPKWSレーザー誘導ロケットを搭載したF-15E</a></p>
+<p>中東で先進精密打撃兵器システム（Advanced Precision Kill Weapon System：APKWS）レーザー誘導ロケットを搭載したF-15E。（米中央軍（CENTCOM））</p>
+<p>無人機に対するレーザー誘導ロケット交戦では、まずレーダーで目標を探知し、照準ポッドをその目標の位置にスレーブ（連動）させることが多い。そこからポッドにより確実な識別と、レーザービームによる目標指示（レーザー照射）が可能になる。ロケットは目標から反射したレーザーエネルギーに誘導される。目標の傍らを通過して近接信管が作動した時点か、目標に直接命中した時点で、爆風・破片弾頭が爆発する。この一連の手順は1機でも行えるが、2機で分担することもある。1機が目標にレーザーを照射し、もう1機がロケットで攻撃するのである。いずれにせよ、同じセンサーは、航空機が同じ目標に対して迅速で安全な機関砲射撃進入を行うために必要なデータを提供するためにも使える。</p>
+<p>&gt; 映像は、ウクライナのF-16AM多用途戦闘機がAPKWSレーザー誘導ロケットを用いてロシアのゲラン2無人機を撃ち落とす様子を示している。動画は機体の照準ポッドの映像として記録された。&gt;&gt; APKWSは標準的なハイドラ70無誘導ロケットの改良型で、レーザー… <a href="https://t.co/6KlU3BTbJ7">pic.twitter.com/6KlU3BTbJ7</a>&gt;&gt; — OSINTWarfare（@OSINTWarfare）2026年2月17日</p>
+<p>機関砲交戦に自動化を用いることは、視界が悪化した場合でも、レーダーが自動機関砲攻撃に必要なテレメトリを提供できるようになることも意味する。照準ポッドは悪天候では十分に機能しない。特に目標へのレーザー照射が必要な場合にはそうである。</p>
+<p>要するに、ハードウェアはすべて揃っている。ここで論じているのはソフトウェアによる解決策である。</p>
+<p>私が提案するのは、航空機のコンピュータにプログラムできる、少数のあらかじめ設定された機関砲交戦プロファイルである。この方式では、パイロットが交戦の展開、迅速な対応の必要性、その地域の地上の状況や大気の状態に基づいてプロファイルを選択する。センサーが目標をロックオンし、攻撃モードが選択されれば、戦闘機はそのプロファイルを自動実行し、最小限の弾薬で高精度に、安全性を最大限に確保して目標と交戦する。これにより衝突の可能性は大幅に低下する。コンピュータは、射撃機を無人機やミサイルの弾頭が爆発した場合の爆発半径の外に保つため、機関砲の交戦包絡線の限界でのみ発射する。</p>
+<p>ここで留意すべきは、パイロットが交戦を監視し、いつでも射撃進入を中止できる完全な制御権を持つことである。人間が全過程を監視する体制（man on the loop）である。</p>
+<p><a href="https://www.twz.com/5197/watch-a-computer-save-this-g-stricken-f-16-pilot-from-certain-death">自動地上衝突回避システム</a>（Automatic Ground Collision Avoidance System）を備えた航空機については、自動機関砲射撃進入が複雑な地形に近づかないようプログラムすることもできる。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/sadfaf.jpg?strip=all&amp;quality=85&amp;w=1024">試験中に25mm機関砲ポッドで射撃するF-35B</a></p>
+<p>試験中に25mm機関砲ポッドで射撃するF-35B。（海軍航空システム司令部（NAVAIR））</p>
+<p>この単純明快な自動化により、機関砲は、米国および同盟国の航空部隊にとって、こうした脅威を撃ち落とすための主要な兵器となり、優先的に用いられる兵器にさえなる可能性がある。</p>
+<p>機関砲への依存度を高めれば、交戦コストを数万ドルや<a href="https://www.twz.com/32277/here-is-what-each-of-the-pentagons-air-launched-missiles-and-bombs-actually-cost">数十万ドル</a>ではなく、数百ドルあるいは数千ドルに抑え、あらゆる条件下で最大限迅速に交戦できる。これらの要因が非常に重要であるのは、襲撃時には多くの目標と可能な限り迅速に交戦する必要があるからである。OWA無人機を大群で運用することは、防衛側を圧倒するための重要な戦術である。だからこそ、速度が肝要である。さらに、機関砲は少なくとも、戦闘機のミサイルとロケットがすべて尽きた場合には、より有効な兵器となる。追加の兵装ステーションを占有したり、より多くの兵器を搭載するために外部燃料を犠牲にしたりすることなく、戦闘機が1回の出撃で交戦できる無人機の数を増やすことができる。</p>
+<p>空中での機関砲交戦を自動化するという考え方は<a href="https://airandspace.si.edu/collection-objects/northrop-p-61c-black-widow/nasm_A19510044000">第二次世界大戦にまで遡る</a>。冷戦期には、特に大型爆撃機を迎撃することに関しては、決して縁遠い概念ではなかった。数十年にわたり、これをより現代的な戦闘機に適用しようとする計画が存在してきた。21世紀に入ってからもこの分野の研究開発が行われてきたが、実験段階にとどまってきた。OWA無人機と安価な巡航ミサイルは、こうした能力に対する作戦上の必要性を大きく変えた。</p>
+<p>したがって、産業界はここで述べる概念について、完全にゼロから始めるわけではない。例えば、米空軍はロッキード・マーティンのスカンクワークスなどと協力し、比較的最近、DEATH CLAWと呼ばれるプロジェクトの一環として類似の概念を実験してきた。</p>
+<p>Digitally Enhanced Aiming Through Control Law（制御則を用いたデジタル強化照準）の略であるこの取り組みは、少なくとも2017年まで遡る。</p>
+<p>「戦術航空機における飛行制御と兵器運用機能を統合する以前の試み（戦術データ・システム（Tactical Data System）および統合飛行・火器管制（Integrated Flight and Fire Control）計画）から生まれ、米空軍テストパイロット学校（USAF TPS）のスタッフは、有望な技術を実戦能力へ移行させるための計画を立案した」と、Defense Acquisition Magazineの<a href="https://www.waru.edu/library/damag/november-december2019/quest-rapid-acquisition">2019年の記事</a>は述べている。「DEATH CLAWには3つの目的があった。(1)飛行中に機関砲を自動照準するDEATH CLAWシステムの能力を実証すること、(2)空中目標ならびに移動する地上目標と静止した地上目標を用いて、人間とシステムの性能を比較すること、(3)システムをブロック30およびブロック40／50のF-16戦闘機へ移行させるための計画を特定することである」。</p>
+<p>2017年から2018年にかけて、米空軍テストパイロット学校とそのパートナーは、大幅に改修された複座のF-16Dバイパー試験機を用いて、DEATH CLAWのための飛行試験を合計12回実施した。当時、同機はNF-16Dと呼ばれていた。その後、X-62Aに再指定された。これは<a href="https://www.twz.com/air/x-62a-toting-infrared-search-and-track-pod-used-its-ai-brain-to-autonomously-intercept-an-enemy-t-38">可変安定性飛行シミュレータ試験機（Variable Stability In-Flight Simulator Test Aircraft：VISTA）</a>の名でも知られる。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/ezgif-54a0f9997b5eda8e.gif?strip=all&amp;quality=85">自動格闘戦演習を実施するX-62</a></p>
+<p>X-62は自動格闘戦演習を実施してきた。（Shield AI提供）</p>
+<p>その後も、<a href="https://www.defensedaily.com/usaf-finishes-flight-tests-of-f-16-autonomous-gun-system/air-force/">空軍研究所</a>（Air Force Research Laboratory：AFRL）と<a href="https://www.linkedin.com/feed/update/urn:li:activity:6899441393320755200/">国防高等研究計画局</a>（Defense Advanced Research Projects Agency：DARPA）の支援の下で、DEATH CLAWの追加飛行試験が少なくとも一部実施された。2010年代後半には、現役部隊および空軍州兵のF-16でその能力を実用化する話があった。しかし、その後それらの計画がどう進んだかは不明である。TWZは追加の詳細を問い合わせた。</p>
+<p>確かに分かっているのは、DEATH CLAWの中核概念が、機関砲の精度を向上させるためにF-16のオートパイロットに組み込まれた飛行制御則を活用するものであったことである。その結果は、さらなる開発を進めるに足る成功を収めた。これとは別に、X-62Aは、<a href="https://www.twz.com/air/next-big-challenge-for-ai-dogfighting-is-keeping-track-of-enemies-up-close">人工知能（AI）による格闘戦</a>や<a href="https://www.twz.com/air/x-62a-toting-infrared-search-and-track-pod-used-its-ai-brain-to-autonomously-intercept-an-enemy-t-38">自動空中迎撃能力</a>を含む、先進的な自律能力を開発するうえで極めて重要な試験基盤となっている。</p>
+<p>こうしたAI技術をこの任務にも転用できる可能性はあるが、必要になる可能性は低い。ここで論じていることは、激しく機動する相手との本格的で動的な格闘戦よりも、はるかに単純だからである。</p>
+<p>動画：AlphaDogfight Trials Final Event</p>
+<p>この概念の利点は、F-16、F/A-18、F-15など、米国で広く運用される戦闘機の多くに適応できることである。これらの機種を運用するすべての国に、ますます貴重な空対空ミサイルの供給に<a href="https://www.twz.com/air/missile-shortage-has-now-hit-ukrainian-f-16-force">大きな圧力をかける</a>ことなく、無人機を迎撃する新たな方法を与える。</p>
+<p>ウクライナはその必要性を示す顕著な例である。<a href="https://www.twz.com/air/missile-shortage-has-now-hit-ukrainian-f-16-force">ミサイルの不足のために</a>、同国のF-16は特に、ロシアのOWA無人機に対して機関砲を主たる兵器として使うことに頼ってきた。ウクライナ側はそれに非常に長けてきた。改めて言えば、これは豊富な戦闘経験を要し、危険を伴い、理想からは程遠い。しかし、それが欠かせないものとなっている。自動機関砲交戦ソフトウェアにより、ウクライナ側はこれらの目標に対してF-16のM61をはるかに安全かつ効率的に使えるようになる。米空軍と中東における米国の同盟国についても同じことが言える。いずれも、イランから無人機と巡航ミサイルによる新たな大規模一斉攻撃が起こる可能性に直面し続けている。</p>
+<p>F-35Aにとって、この能力は特に大いに役立つだろう。その空対空ミサイルの搭載量は限られており、レーザー誘導ロケットを搭載できない。機関砲にOWA無人機を撃ち落とすうえで主要な役割を担わせることは、非常に有益だろう。AIM-120先進中距離空対空ミサイル（Advanced Medium-Range Air-to-Air Missile：AMRAAM）の価格ではなく25mm弾薬の価格で数個の目標を撃破できるようにすることだけでも非常に価値があり、1回の出撃でミサイル搭載量で可能な数よりも多くの目標を撃ち落とせるようにすることも同様に価値があるだろう。そのデジタル基盤により、ソフトウェア更新の開発と搭載も比較的容易になる可能性がある。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/F35-gun.jpg?strip=all&amp;quality=85&amp;w=1024">第388戦闘航空団第4戦闘飛行隊のパイロットたちは、訓練における対地射撃でF-35Aの25mm機関砲を発射した最初の実戦部隊であった。2機編隊は8月13日、ユタ試験・訓練場で2組の地上目標に射撃した。機関砲への弾薬装填と発射は、第388および第419戦闘航空団の空軍兵士がまだ実証していなかった数少ない能力の一つであった。F-35Aの内蔵機関砲により、同機は空中の敵に対してステルス性を維持しながら地上目標をより正確に射撃でき、パイロットにより大きな戦術的柔軟性を与える。（米空軍写真：Todd Cromar）</a></p>
+<p>第388戦闘航空団第4戦闘飛行隊は、訓練における対地射撃でF-35Aの25mm機関砲を発射した最初の実戦部隊であった。（米空軍写真：Todd Cromar）Todd Cromar</p>
+<p>ここで示した取り組みはまた、防衛産業の首脳陣が述べていることとまさに一致する。すなわち、将来のプラットフォームにのみ焦点を当てるのではなく、たとえ小さな形であっても、現在就役中の航空機の有効性と能力を迅速に高めることである。</p>
+<p>この週末、ロッキード・マーティンの最高経営責任者（CEO）ジム・タイクレットは、TWZが出席したシミバレーで開かれたレーガン防衛フォーラムで次のように述べた。</p>
+<p>「そうです。現在、我々にはF-22、F-16、F-18、F-15、F-35があり、それらは素晴らしい航空機です。将来は、第6世代の航空機となるF-47も保有するでしょう。それはそれで素晴らしいことですが、F-47が世界各地の飛行隊に配備されるまでの間、航空優勢任務を3か月から6か月ごとにどう改善できるでしょうか。ソフトウェアを改善することです。コックピットにアプリを追加することです。衛星と航空機と地上局をネットワークでつなぐことです。そうしたことです。そして、航空機や衛星、製品の技術ロードマップに加え、任務技術ロードマップも構築することです」。</p>
+<p>以上が私の主張である。これは非常に厄介な問題に対する、極めて実用的で真に低コストな解決策であるように思われる。米国と多くの同盟国が恩恵を受けられるものでもある。</p>
+<p>また、「機関砲に切り替え！」や「ガンズ、ガンズ、ガンズ」と叫ぶのは、格好よく聞こえるのではないだろうか。</p>
+<p>著者への連絡先：Tyler@twz.com</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-173.html"><img src="images/173.jpg" alt="" loading="lazy"><span><span class="rel-t">台湾を奪取できるという中国の自信が高まっていると、米太平洋司令官が警告</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-170.html"><img src="images/170.jpg" alt="" loading="lazy"><span><span class="rel-t">VTOL「戦闘機」ドローンX-BAT、初飛行が近づく</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-169.html"><img src="images/169.jpg" alt="" loading="lazy"><span><span class="rel-t">かつてA-10を擁護した上院議員、退役させる時期が来たかもしれないと発言</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-168.html"><img src="images/168.jpg" alt="" loading="lazy"><span><span class="rel-t">ボーイングがF/A-XXを制した理由――海軍作戦部長が語る</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/give-fighter-aircraft-automatic-gun-engagement-software-to-shoot-down-drones-and-cruise-missiles">https://www.twz.com/air/give-fighter-aircraft-automatic-gun-engagement-software-to-shoot-down-drones-and-cruise-missiles</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
