@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>提唱者と錨。議会とインド太平洋における日米関係の将来</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>提唱者と錨。議会とインド太平洋における日米関係の将来</h1>
+<p class="title-en">The Advocate and the Anchor: Congress and the Future of the U.S.-Japan in the Indo-Pacific</p>
+<div class="meta"><span class="src" style="background:#8c2f4a">特集：辰巳由紀</span><span>2025-04-02</span><span>辰巳由紀（編集者注）／Mizumi Dutcher（本文）</span><span>コラム／Stimson Center</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="114" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>本稿は論集「Views from the Next Generation」の一編であり、辰巳由紀は編集者として編集者注を執筆した。本文エッセイの執筆者はMizumi Dutcherである。本文は、同盟への日本世論の支持が95％である一方、アメリカ人の43％が世界情勢から距離を置くべきだと考える認識の溝を指摘する。対外援助の凍結や米国国際開発庁（USAID）廃止で米国の関与が縮小する中、議会外交が同盟の安定化勢力となり得るとし、日米立法関与の制度化、日米議会作業部会の創設、超党派代表団の拡大を提言する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>辰巳由紀は本論集の編集者であり、本文エッセイの執筆者はMizumi Dutcherである。</li><li>同盟強化を支持する日本人は95％である一方、世界情勢から距離を置くべきだと考えるアメリカ人は43％に上る。</li><li>対外援助プログラムの83％終了と米国国際開発庁（USAID）廃止は、地域の真空を生むリスクがある。</li><li>1968年以来の日米議員交流は350を超える超党派代表団を数え、議会外交の基盤である。</li><li>提言は、立法関与の制度化、日米議会作業部会の創設、超党派代表団の拡大である。</li></ul>
+<p>原題：The Advocate and the Anchor: Congress and the Future of the U.S.-Japan in the Indo-Pacific／掲載元：Stimson Center／公開日：2025年4月2日</p>
+<p>【掲載情報】本稿は論集「Views from the Next Generation」の一編である。辰巳由紀は同論集の編集者であり、本稿冒頭の編集者注（Editor&#x27;s Note）を執筆した。本文エッセイの執筆者はMizumi Dutcherであり、辰巳由紀ではない。本項目は、辰巳由紀の編集者注と本文エッセイの双方を要約したダイジェストである。</p>
+<p>【編集者注（辰巳由紀）の要旨】スティムソン・センター日本部は2013年以来、在米日本大使館と共同で論集「Views from the Next Generation」を刊行している。同論集は、日米同盟の将来にとって重要な課題について、日本の新進政策専門家が寄稿するエッセイ集である。ワシントンと東京の双方で新たな指導体制が発足し、2025年は同盟にとって重要な年となる。同盟は65周年を迎え、第二次世界大戦終結から80年の節目でもある。スティムソンは2024年1月から3月にかけて、次世代の専門家3名を招き、同盟の長期的な健全性にとって重要な課題について論評を寄稿してもらった。課題は、世界的な文脈における日米同盟の役割、日本および日米関係に対する米議会の視点、在日米軍と自衛隊の指揮統制（C2）体制と連携をめぐる二国間協議の三つである。</p>
+<p>【本文エッセイの要旨（Mizumi Dutcher）】日米安全保障同盟は長らく両国の外交政策の礎石であり、地域の安定を確保する重要な仕組みとして機能してきた。しかし、両国の最近の世論調査は、地域における同盟の役割に関する認識の乖離の拡大を示唆する。</p>
+<p>内閣府が実施した最近の世論調査では、日本の回答者の95％が、日米同盟の強化がアジア太平洋地域の平和と安定にとって重要だと考えている。対照的に、シカゴ世界問題評議会の調査では、アメリカ人の43％が米国は世界情勢から「距離を置く」べきだと考えている。これは過去30年間で最も高い水準の一つである。</p>
+<p>両国間のこの認識の溝は時間とともに広がってきた。同盟への日本の世論の支持が10年以上にわたり一貫して90％を超える一方、世界からの関与縮小を支持するアメリカ人の割合は2018年の29％から今日の43％へ急増した。アメリカ人のこの内向き傾向は、政府の政策決定にますます反映されている。ドナルド・トランプ大統領は最近の議会演説で外交政策にほとんど時間を割かず、アジア外交への言及はなかった。関税を通じて中国に対抗する意図を繰り返し表明してきたものの、構造的な安全保障上の懸念に対処する包括的な戦略はまだ示していない。</p>
+<p>一方、中国に対する米議会の姿勢に変化の兆しがある。過去には対中政策は超党派の合意が得られた数少ない分野の一つだったが、意見の相違が表面化し、特に現在上院と下院の双方を支配する共和党内で顕著になっている。一部は中国を抑止するため日米同盟を強化すべきだと主張する一方、他の者はより実務的で、現在の米国の中国抑止能力に懐疑的であり、欧州における米国の同盟は見直し、あるいは削減すべきで、膨大な資源をインド太平洋地域に集中させるべきだと主張する。後者の集団は、米国の外交的関与の制限と「アメリカ第一」のレトリックに関するより広い主張と一致する。</p>
+<p>米国の対中政策に明確な方向性が欠ける中、トランプ大統領は、米国国際開発庁（USAID）が実施するすべての米国の対外援助の凍結と、すべての対外援助プログラムの全面的見直しを命じる大統領令に署名し、地域の安定にさらなる不確実性を吹き込んだ。3月10日、マルコ・ルビオ国務長官は、対外援助プログラムの83％が終了し、残りのプログラムは国務省の下に移管されると発表した。これにより米国国際開発庁は廃止される。ただし、この決定は米連邦地方裁判所の判事によって争われている。これは米国の世界的な関与の大幅な縮小を意味する。日本は、地域における米国の関与の縮小が真空を生み、中国がそれを利用してインド太平洋における戦略的影響力を急速に拡大するリスクを懸念している。</p>
+<p>米国の外交政策がかつてないほど予測不可能に見える時、議会外交は日本を含む米国の同盟国を安心させるうえで新たな重要性を帯びてきた。政権が交代するたびに外交政策が劇的に変わり得る行政府と異なり、議会は一定の安定性を提供する。議会外交政策委員会と議会軍事委員会の古参議員は、世界政策の形成に10年以上の経験を持つことが多く、米国の国際的関与に一貫性をもたらす制度的知識を持つ。主要な同盟国との立法関係を強化することで、議会は不確実な時代の安定化勢力として機能し、アメリカの約束が強固であり続けることを確保できる。</p>
+<p>幸い、日米の立法関係には強固な基盤がある。日本と米国の議員間の二国間交流は1968年に始まり、50年以上続いており、両国間の最も長く続く外交的関与の一つとなっている。新型コロナウイルス感染症のパンデミックによる短い中断を除き、これらの交流は活発であり続け、これまでに350を超える超党派代表団が日本を訪問している。</p>
+<p>この長年の取り組みの主要な参加者には、第一期トランプ政権で駐日米国大使を務めたビル・ハガティ上院議員（共和党、テネシー州）、軍事委員会即応性小委員会委員長のダン・サリバン上院議員（共和党、アラスカ州）、議会日本研究グループ（CSGJ）のメンバーであるダイアナ・デゲット下院議員（民主党、コロラド州）、下院外交委員会東アジア・太平洋小委員会の筆頭委員であるアミ・ベラ下院議員（民主党、カリフォルニア州）が含まれる。</p>
+<p>これらの訪問は、安全保障、サプライチェーンの安定性、情報共有といった課題に関する対話の前進に不可欠であり、政権交代を超えた外交の継続性を強化する。地域の課題に直接取り組む日本の議員や官僚と関わることで、超党派の議会代表団は米国の政策形成に資する貴重な直接的知見を得る。これらの旅行の長期的な性質は、議員間のより緊密な関与を育み、ワシントンの政治環境ではしばしば得られない形で超党派協力を強化する。</p>
+<p>異文化交流の範囲は、元議員協会（FMC）、笹川平和財団米国（SPFUSA）、日本国際交流センター（JCIE）、モーリーン・アンド・マイク・マンスフィールド財団のような団体が実施する、議員と議会高級スタッフ向けの交流プログラムを通じて拡大している。近年、議会間関与はますます活発化し、日米関係を超えてより広い地域協力を含むようになっている。</p>
+<p>議会関与は、例えば2023年に開始された重要な日米韓三か国首脳会談を強化するうえで特に適している。参加する三首脳すべての交代により不確実性に直面しているからである。地域への超党派の米議員代表団は、三か国対話の継続を助けることができる。日米友好基金が運営する旗艦プログラムの一つは、効果的な立法外交の好例である。同プログラムは日本、米国、韓国の議員を年に2回集め、三か国対話の重要な場となっている。このような場の数を増やすことは、米国がインド太平洋同盟の格子状ネットワークを強化する助けとなる。これは、米国国際開発庁の閉鎖によって悪化したソフトパワーの溝を埋める鍵である。</p>
+<p>米国主導の多国間外交における議会関与の最近の事例は他にも多い。昨年、例えば、上下両院の超党派参加による四か国枠組み（Quad）に関する議会コーカスが設立された。さらに下院は、米国、インド、オーストラリア、日本という四か国間の人的交流を促進し、経済協力や地政学的リスクといった重要な課題に関する議会訪問と議論を容易にすることで、四か国間の人的交流の促進を目指す法案「四か国枠組み強化法」を可決した。地域外交の継続性を確保するため、立法関与はますます重要になっている。このような小多国間枠組みへの議会の支持は、地域の安定への米国の関与を強化する。</p>
+<p>課題は、米国の新政権が国際的関与の根本的な再評価を行っていることである。1月の議会公聴会で、マルコ・ルビオ国務長官はこの転換を明確にし、「アメリカ第一」政策への政権の関与を再確認した。「結局のところ、トランプ大統領の下では、米国国務省の最優先課題は米国である」と同長官は述べた。「アメリカの納税者の金は米国の利益を前進させるためにのみ使われるべきであり、すべての1セントがその真摯さと実効性について精査されるべきである。」</p>
+<p>この視点は、同盟が米国の戦略的資産として機能するという戦後の合意からの離脱を示す。代わりに、そのようなパートナーシップが米国に過度な財政的・安全保障的負担を課すという認識が高まっている。これはトランプ大統領が頻繁に表明する見解である。</p>
+<p>この撤退をさらに進める形で、国務省は、1946年にJ・ウィリアム・フルブライト上院議員によって設立され、世界的な学術協力と外交を育んできたフルブライト・プログラムを含む、主要な国際交流プログラムへの資金提供を一時凍結した。同プログラムは、ノーベル賞受賞者4名と日本の元首相4名を含む6,700人の日本人学生の米国留学を促進してきた。この決定は12,500人を超えるアメリカ人学生に直接影響し、国家安全保障、経済的繁栄、将来の米国の指導力への歴史的に貴重な投資を断ち切る。</p>
+<p>議会は膨大な権力、すなわち予算の権力、監督の権力、外交政策に影響を与える権力を持つ。効果的に使われれば、これらの道具は米国の約束が安定し戦略的であり続けることを確保し、議会が行政府の拙速な行動を抑制できるようにする。</p>
+<p>しかし課題がある。議会は、インド太平洋地域を含む主要な優先課題について超党派の合意が存在する場合にのみ行動できる。その合意は自然に生まれるものではなく、育まれなければならない。このため、両党の議員に対する日本の関与はかつてないほど重要である。議会との関係強化は、米国と日本が戦略的整合性を確保するために重要である。</p>
+<p>効果的な戦略の一つは、日本の指導部からの直接の訴えであった。2015年、安倍晋三首相は議会で演説し、ルールに基づく海洋秩序の維持の必要性を強調した。2024年、岸田文雄首相は自由で開かれたインド太平洋への日本の関与を再確認し、米国と地域の安全保障負担をより多く分担することを約束した。</p>
+<p>このような注目度の高い演説は影響力があるが、長期的な影響を確保するためには持続的な関与で補完されなければならない。元議員協会、日本国際交流センター、マンスフィールド財団などが主導する既存の交流枠組みは、対話の育成に重要な役割を果たす。しかし、一部の議会会合や訪日は、持続的な関与につながらない一回限りの行事になるリスクがある。さらなる強化と改善が緊急に必要である。</p>
+<p>政策提言は三つある。第一に、政策の安定性のために日米立法関与を制度化することである。長期的な日米立法協力を強化するため、米議会は既存の交流プログラムを制度化する立法権限を活用し、議員間の構造化された定期的な対話を確保すべきである。非公式で場当たり的な訪問から公式化された制度へ移行することで、この取り組みは政治的移行や政権交代を通じて持続的な関与を保証する。</p>
+<p>第二に、戦略的対話のための日米議会作業部会を創設することである。日米関係をさらに強化するため、議会日本研究グループのような既存の取り組みの基盤の上に、新たな日米議会作業部会を設立すべきである。議会日本研究グループは、米上下両院の古参議員間の超党派関与の育成に成功してきた。この新たな作業部会は、両国の外交・軍事委員会の主要メンバーを集めることで協力を強化する。同部会は、台湾有事の可能性、北朝鮮の核脅威、中国への統一的政策アプローチを含む、地域の安全保障課題に関する戦略的対話に焦点を当てる。これにより、両国の外交政策の方向性に関する共通理解が確保される。</p>
+<p>第三に、超党派協力と外交政策の継続性を強化することである。議会は予算権限を活用し、地政学的課題の高まりに応じて超党派の議会代表団（CODEL）とスタッフ代表団（STAFFDEL）を維持するだけでなく拡大すべきである。日本、韓国、フィリピン、オーストラリアのような主要な同盟国との米議員の直接関与の強化は、米国政府の対外援助事業の閉鎖によって生じたソフトパワーの真空を埋める鍵である。外交的利益を超えて、超党派代表団は議員に地域の安全保障力学に関する共通理解を提供し、政治的分断の克服に不可欠な超党派協力を育む。</p>
+<p>【原文】https://www.stimson.org/2025/the-advocate-and-the-anchor-congress-and-the-future-of-the-u-s-japan-in-the-indo-pacific/</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-95.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">トランプ大統領の青信号――東京は日本製鉄の取引を再現できるか</span><br><span class="rel-m">特集：辰巳由紀　2025-06-04</span></span></a><a class="rel" href="article-115.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">ジョセフ・ナイ・ジュニアを偲んで――日米同盟のもう一人の守護者</span><br><span class="rel-m">特集：辰巳由紀　2025-05-13</span></span></a><a class="rel" href="article-113.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">リチャード・アーミテージ氏を偲ぶ。師、同盟者、日米同盟の擁護者</span><br><span class="rel-m">特集：辰巳由紀　2025-04-21</span></span></a><a class="rel" href="article-96.html"><div class="rel-ph" style="background:#8c2f4a">特集：辰巳由紀</div><span><span class="rel-t">未来への回帰か。北極における戦略的競争の激化が日米同盟に意味するもの</span><br><span class="rel-m">特集：辰巳由紀　2025-04-04</span></span></a></div>
+<p class="orig">原文：<a href="https://www.stimson.org/2025/the-advocate-and-the-anchor-congress-and-the-future-of-the-u-s-japan-in-the-indo-pacific/">https://www.stimson.org/2025/the-advocate-and-the-anchor-congress-and-the-future-of-the-u-s-japan-in-the-indo-pacific/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
