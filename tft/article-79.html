@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>19.1bリロールガイド集：サミーラ、グーフェン、レナータ（トップ4率68.8%）、ジグスの回し方</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>19.1bリロールガイド集：サミーラ、グーフェン、レナータ（トップ4率68.8%）、ジグスの回し方</h1>
+<p class="title-en">Reroll guides for 19.1b: Samira, Gu Feng level 8, Renata hard-force and Ziggs Hyperpop</p>
+<div class="meta"><span class="src" style="background:#1d9bf0">X</span><span>登録 2026-12-07</span><span>原文 2026-12-05</span><span>TFTtomus（@TFTtomus、X）／TFT Ken（@TFT_Ken、X）</span><span>構成ガイド</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="79" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>19.1bのリロール構成ガイドがXで相次いだ。サミーラ・リロール、グーフェン・レベル8リロール（トップ4率58.0%）、レナータ強制構成（同68.8%）、ジグス・ハイパーポップ・リロール（同56.8%）が公開され、レベルを上げる時期と星3完成の設計がそれぞれ示された。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>サミーラ・リロールは19.1Bで最良のリロール構成の1つとされ、いいね278件を集めた。</li><li>レナータ・リロールはレベル6でレナータとナサスを星3にし、トップ4率68.8%と投稿された。</li><li>グーフェン・レベル8リロールはファスト8の盤面を保ちながらスローロールし、トップ4率58.0%だった。</li><li>ジグス・ハイパーポップ・リロールはレベル8でルルとセラフィーンにつなぎ、トップ4率56.8%だった。</li></ul>
+<h2>概要</h2>
+<p>19.1bのリロール構成をめぐり、Xでは具体的なガイドが相次いだ。TFTtomusのサミーラ・リロールはいいね278件を集めた。TFT Kenは、グーフェンのレベル8リロール、レナータの強制構成、ジグス・ハイパーポップ・リロールを立て続けに公開した。いずれも、シルバー以上のライブ19.1bにおけるトップ4率が添えられている。</p>
+<h2>元ポストの全文翻訳</h2>
+<h3>サミーラ・リロール（TFTtomus、12月5日）</h3>
+<p>&gt; サミーラ・リロールは、パッチ19.1Bで最良のリロール構成の1つである。#TFT</p>
+<p>添付画像では、サミーラにインフィニティ・エッジ、ジャスティスハンド、ラストウィスパーを持たせた盤面と配置が示されている。ユニットにはバード、キヤナ、ツイステッド・フェイト、グレイヴス、パイク、ヴェイン、スレッシュなどが並び、特性にはレネゲードなどが含まれる。</p>
+<h3>グーフェン・レベル8リロール（TFT Ken、12月5日）</h3>
+<p>&gt; グーフェン・レベル8リロールを公開した。&gt;&gt; グーフェン・レベル8リロールは、新セットで私の新しいお気に入りである。レベルアップでより強い盤面を保ちながら、グーフェンのためにスローロールするファスト8の前衛構成として回している。トップ4率は58.0%だった（ライブ19.1b、シルバー以上）。</p>
+<p>添付画像では、4-1と4-5でレベル8とする進行と、盤面、アンロック条件が示されている。TFT Kenは12月5日に「公開時のお気に入りを更新した」とも投稿し、グーフェン・レベル8リロールがトップ4率58.0%のまま残っていると伝えた。</p>
+<h3>レナータ強制構成（TFT Ken、12月5日）</h3>
+<p>&gt; レナータ強制構成の詳細ガイドを公開した。&gt;&gt; 新セットでは、このラインをナサス中心に組み立てる。レベル6でスローロールしてレナータとナサスを星3にし、その後レベル7に上げてボディガード6にする。レナータ・リロールのトップ4率は68.8%だった（ライブ19.1b、シルバー以上）。</p>
+<p>添付画像では、3-2でレベル6、4-7でレベル7とする進行と、アニー、ティバーズ、ケネンのアンロックが示されている。</p>
+<h3>ジグス・ハイパーポップ・リロール（TFT Ken、12月6日）</h3>
+<p>&gt; ジグス・ハイパーポップ・リロールを公開した。&gt;&gt; ジグス・ハイパーポップ・リロールは、プリズマティック・ツアー序盤に私が新セットを回している方法である。ジグスを中心とする4コストの核として回し、レベル8まで上げてルルとセラフィーンを見つける。トップ4率は56.8%だった（ライブ19.1b、シルバー以上）。</p>
+<p>添付画像では、4-1でレベル8、5-1でレベル9とする進行と、コブコ、トリスターナ、ルル、ティーモのアンロックが示されている。</p>
+<h2>読みどころ</h2>
+<p>4つのガイドは、回し方の型がそれぞれ異なる。サミーラはアイテムを持たせたキャリーの完成を急ぐ型である。グーフェンはレベル8の盤面の強さを保ちながらスローロールする型である。レナータはレベル6で2体の星3をそろえ、ボディガード6で固める型である。ジグスはレベル8まで上げてルルとセラフィーンにつなぐ型である。トップ4率の数値は投稿者の集計であり、レナータの68.8%が最も高い。リロール一辺倒ではなく、レベルを上げる時期の設計が勝敗を分けている。</p>
+<h2>元ポスト</h2>
+<ul><li>サミーラ・リロール：https://x.com/TFTtomus/status/2128980165061497135</li><li>グーフェン・レベル8リロール：https://x.com/TFT_Ken/status/2128928941411066123</li><li>レナータ強制構成：https://x.com/TFT_Ken/status/2128877066045026375</li><li>公開時のお気に入り更新：https://x.com/TFT_Ken/status/2129030333865558196</li><li>ジグス・ハイパーポップ・リロール：https://x.com/TFT_Ken/status/2129422026179756369</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-116.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">ファスト10ソナの回し方—レベル10でソナ星2を引き、攻撃系ステータスを魔力へ変換する</span><br><span class="rel-m">Reddit　登録 2026-12-07</span></span></a><a class="rel" href="article-95.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">トリックショット・ヴェイン（レル）構成ガイド：ファスト9でレルとスミーチを加える</span><br><span class="rel-m">MetaTFT　登録 2026-12-07</span></span></a><a class="rel" href="article-94.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">ロック・ヴェイン構成ガイド：ロック7のファスト8、ヴェインの別系統</span><br><span class="rel-m">MetaTFT　登録 2026-12-07</span></span></a><a class="rel" href="article-93.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">イルビーツ・ドレイヴン構成ガイド：イルビーツ4のレベル7リロール</span><br><span class="rel-m">MetaTFT　登録 2026-12-07</span></span></a></div>
+<p class="orig">原文：<a href="https://x.com/TFTtomus/status/2128980165061497135">https://x.com/TFTtomus/status/2128980165061497135</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
