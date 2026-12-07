@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>パッチ19.1bティア変動（12月7日）：Sティアはクラシカル・スレッシュのみ、K/DAがAへ降格</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>パッチ19.1bティア変動（12月7日）：Sティアはクラシカル・スレッシュのみ、K/DAがAへ降格</h1>
+<p class="title-en">TFT Set 19 Patch 19.1b Tier Changes — Dec 7, 2026: Classical Thresh Alone in S, K/DA Drops to A</p>
+<div class="meta"><span class="src" style="background:#4a6fa5">MetaTFT</span><span>登録 2026-12-07</span><span>原文 2026-12-07</span><span>MetaTFT</span><span>メタ分析</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="85" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>パッチ19.1bの12月7日時点のティア一覧。Sティアはクラシカル・スレッシュの1構成だけになった。旧K/DAニーコはK/DAグラガスと改名してAティアへ降格した。レネゲード・キヤナとジャズ・ジンクスがBからAへ昇格し、プロディジー・マルザハールがAからBへ降格した。新規にボディガード・ジャックスなど17構成が加わり、全体は36構成に拡大した。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Sティアはクラシカル・スレッシュ（旧クラシカル・ジン）の1構成のみ。平均順位4.24、勝率15.2%</li><li>K/DAニーコはK/DAグラガスに改名し、SからAへ降格（平均順位4.35、勝率18.2%）</li><li>レネゲード・キヤナ（4.41）とジャズ・ジンクス（4.44）がBからAへ昇格</li><li>プロディジー・マルザハールがAからBへ、トリックショット・ドレイヴン（ブラウム）とグーフェン・ザヤがBからCへ降格</li><li>新規17構成（ヒーローオーグメント型3構成を含む）。ペンタキル・ケイルとビーチポップ・ザックは単独行から消えた</li><li>集計対象はランク戦、パッチ19.1b、直近3日、プラチナ以上で164万6120件</li></ul>
+<h2>Sティアは1構成だけになった</h2>
+<p>12月7日朝のティア一覧で、Sティアはクラシカル・スレッシュの1構成だけとなった。平均順位は4.24、ピック率は0.87、勝率は15.2%、トップ4率は54.3%である。12月5日時点ではクラシカル・ジンとK/DAニーコの2構成がSティアだった。クラシカル・ジンはクラシカル・スレッシュと改名した。ジンは今もメインキャリーであり、スレッシュがタンクとして構成名に立った。</p>
+<h2>降格した構成</h2>
+<p>K/DAニーコはK/DAグラガスと改名し、SティアからAティアへ降格した。平均順位は4.35、ピック率は0.41、勝率は18.2%、トップ4率は52.5%である。ニーコ星3は今も中心のキャリーであり、グラガス星3がタンクとして構成名に立った。</p>
+<p>プロディジー・マルザハールはAティアからBティアへ降格した。平均順位は4.50、ピック率は0.16、勝率は11.7%、トップ4率は49.5%である。トリックショット・ドレイヴン（ブラウム）はBティアからCティアへ降格した。平均順位は4.76、勝率は12.3%、トップ4率は44.1%である。グーフェン・ザヤもBティアからCティアへ降格した。平均順位は4.77、勝率は13.5%、トップ4率は43.3%である。</p>
+<h2>昇格した構成</h2>
+<p>レネゲード・キヤナはBティアからAティアへ昇格した。平均順位は4.41、ピック率は0.20、勝率は11.3%、トップ4率は52.2%である。レベル6リロールでキヤナ、イブリン、グラガス、エコーを星3にする。キヤナには夜の刃、正義の手、正義の手を持たせる。イブリンにはナッシャーの牙、ラバドン・デスキャップ、ストライカーのフレイルを持たせる。</p>
+<p>ジャズ・ジンクスもBティアからAティアへ昇格した。平均順位は4.44、ピック率は0.54、勝率は9.7%、トップ4率は51.5%である。ファスト8でジンクスを主軸にし、ジャズ3とアイオニックスパーク3を組む。ジンクスにはグインソーのレイジブレード、インフィニティエッジ、スレイヤーの紋章を持たせる。</p>
+<p>R&amp;Bオーロラはレネゲード・オーロラと改名し、Aティアに残った。平均順位は4.44、ピック率は0.15、勝率は10.7%、トップ4率は52.9%である。オーロラがキャリーのまま、レネゲード、ロック、ジャズを重視する形になった。</p>
+<h2>Aティアの顔ぶれ</h2>
+<p>通常表示のAティアは12構成である。コレオグラファー・アーリ（平均順位4.26、勝率12.7%、トップ4率55.1%）、ハイパーポップ・コブコ（4.28、18.3%、53.2%）、スイフトストライカー・ケイル（4.29、10.5%、54.6%）、ジャガーノート・アッシュ（4.32、8.1%、55.5%）、ジャガーノート・ヴェイン（4.32、9.1%、55.3%）、トリックショット・ヴェイン（4.35、9.7%、54.5%）、K/DAグラガス（4.35、18.2%、52.5%）、スレイヤー・ヴィエゴ（4.40、10.9%、51.7%）、レネゲード・キヤナ（4.41、11.3%、52.2%）、ジャズ・ジンクス（4.44、9.7%、51.5%）、レネゲード・オーロラ（4.44、10.7%、52.9%）、コレオグラファー・アーリ（メル）（4.49、15.7%、48.7%）である。</p>
+<p>特殊条件の構成を表示すると、ヒーローオーグメント型の3構成がAティアに加わる。スイフトストライカー・レネクトン（平均順位4.25、勝率6.8%、トップ4率56.4%）、K/DAリリア（4.35、13.3%、53.1%）、ハートスティール・セット（4.36、7.6%、53.6%）である。いずれも特定のヒーローオーグメントを引いたときだけ成立する。</p>
+<h2>Bティアと新規構成</h2>
+<p>Bティアは8構成である。プロディジー・マルザハール（4.50）、トリックショット・ドレイヴン（4.56、勝率12.8%、トップ4率49.0%）、ボディガード・ジャックス（4.62、11.5%、48.0%）、イルビーツ・ドレイヴン（4.63、13.3%、47.4%）、アイオニックスパーク・ジンクス（4.66、11.0%、45.8%）、スイフトストライカー・ゼリ（4.67、18.8%、45.3%）、ロック・ヴェイン（4.72、6.2%、45.6%）、トリックショット・ヴェイン（レル）（4.74、13.4%、43.8%）である。このうちボディガード・ジャックス、イルビーツ・ドレイヴン、ロック・ヴェイン、トリックショット・ヴェイン（レル）の4構成が新規である。</p>
+<p>スイフトストライカー・ゼリは勝率18.8%と高いが、トップ4率は45.3%と低く、1位か下位かに分かれやすい傾向が続く。</p>
+<h2>C・Dティアの新規構成</h2>
+<p>Cティアは10構成、Dティアは2構成である。Cティアには、トリックショット・ドレイヴン（ブラウム）（4.76）、レネゲード・グレイヴス（4.77、勝率10.2%、トップ4率45.2%）、グーフェン・ザヤ（4.77）、K/DAアーリ（4.81、10.9%、43.8%）、ジャズ・バード（4.84、10.4%、44.1%）、ジャガーノート・カーサス（4.86、7.5%、44.2%）、K/DAドレイヴン（4.88、11.1%、42.7%）、グーフェン・ザヤ（ウーコン）（4.95、10.5%、40.9%）、スレイヤー・ヨネ（4.97、4.8%、42.8%）、ビーチポップ・グレイヴス（4.99、5.9%、40.8%）が入る。Dティアはロック・ヴェイン（スウェイン）（5.05、5.6%、40.1%）とトゥルーダメージ・ヤスオ（5.08、10.7%、38.5%）である。</p>
+<p>レネゲード・グレイヴスはグレイヴスとオーロラを軸に、ザック、パイク、ヴァイ、ヨリック、イブリン、サミーラ、タリックで組む。K/DAアーリはK/DA15を軸に、アーリ、レオナ、イブリン、アカリ、カイ＝サ、グラガス、リリア、ニーコで組む。ジャズ・バードはバード星3とアムム星3を軸にするレベル7型である。ジャガーノート・カーサスはカーサス星3にアークエンジェルスタッフ2つとヘクステック・ガンブレードを持たせるレベル6型である。K/DAドレイヴンはドレイヴン星3とカイ＝サ星3を軸にするレベル7型である。グーフェン・ザヤ（ウーコン）はザヤとウーコンに天の祈りの巻物を持たせるファスト9型である。スレイヤー・ヨネはヨネとヤスオを軸にするファスト8型である。ビーチポップ・グレイヴスはグレイヴスとオーロラを軸に、ザック、シヴァーナ、タリーヤ、アニー、レネクトン、ゾーイで組む。ロック・ヴェイン（スウェイン）はヴェインとスウェインを軸にする。トゥルーダメージ・ヤスオはヤスオ、アカリ、ヨネを軸にするファスト9型である。いずれも平均順位が4.76以下であり、現時点では下位の選択肢である。</p>
+<h2>消えた構成と全体像</h2>
+<p>ペンタキル・ケイルとビーチポップ・ザックは単独の行から消えた。ペンタキル3はスイフトストライカー・ケイルのレベル9盤面に残る。ビーチポップはジャガーノート・アッシュの盤面と、新規のビーチポップ・グレイヴスに残る。ザックはヴェイン系やアッシュ系の柔軟なタンクとして使われている。</p>
+<p>12月7日時点のティア一覧は、特殊条件の構成を含めてSティア1構成、Aティア15構成、Bティア8構成、Cティア10構成、Dティア2構成の計36構成である。通常表示では33構成である。パッチ19.2はまだなく、19.1bが最新である。集計対象はランク戦、パッチ19.1b、直近3日、プラチナ以上で、分析された構成は164万6120件である。Sティアが1構成に絞られる一方、Aティア以下では入れ替わりと細分化が進んでいる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-126.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">このセットは本当にバランスが取れていると感じるか—K/DAとスレッシュの外れ値と、7コストの弱さ</span><br><span class="rel-m">Reddit　登録 2026-12-07</span></span></a><a class="rel" href="article-78.html"><div class="rel-ph" style="background:#1d9bf0">X</div><span><span class="rel-t">19.1B上位5構成：ジン・クラシカルが平均3.71で首位、アーリとセラフィーンが続く</span><br><span class="rel-m">X　登録 2026-12-07</span></span></a><a class="rel" href="article-64.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">12月6日の競技議論まとめ：ジャズ最強説が続き、ケイ＝サンテリロールとアンロックの深みが評価される</span><br><span class="rel-m">Reddit　登録 2026-12-07</span></span></a><a class="rel" href="article-63.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">12月4日の競技議論まとめ：ハートスティールの評価が割れ、ジャズ最強説と環境のバランス論が並ぶ</span><br><span class="rel-m">Reddit　登録 2026-12-07</span></span></a></div>
+<p class="orig">原文：<a href="https://www.metatft.com/comps#tier-changes-2026-12-07">https://www.metatft.com/comps#tier-changes-2026-12-07</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
