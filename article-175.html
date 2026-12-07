@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>天井を引き上げ、敷居を引き下げる——AIがもたらすサイバー脅威環境の飛躍的変化が到来した</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>天井を引き上げ、敷居を引き下げる——AIがもたらすサイバー脅威環境の飛躍的変化が到来した</h1>
+<p class="title-en">Raise the Ceiling, Lower the Floor: The AI-Driven Step Change in the Cyber Threat Landscape Has Arrived</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-08</span><span>原文 2026-12-07</span><span>Nikita Shah and Justin Sherman</span><span>Intelligence, National Security, and Technology Program</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="175" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>本稿は、エージェント型攻撃フレームワーク（AOF）が入手しやすくなり、技術力の乏しい者でも使えることで、サイバー脅威環境に飛躍的な変化が生じていると論じる。過去12か月間、人工知能（AI）の活用は敵対者の既存の手口を強めるにとどまり、効果は漸進的であった。これに対しAOFは、高度な脅威主体の能力の天井を引き上げる一方、技術力の乏しい主体の参入の敷居を劇的に引き下げる。直近2～3か月には、国や分野を横断し、米連邦機関を含む重要な標的への攻撃が機械の速度で相次ぎ、先週には米国、英国、カナダの機関が対応策を示す勧告を公表した。著者らの継続的な対話に基づけば、防衛側では、依然として土台である基本対策から離れ、行動検知を大幅に重視する移行が見られ、封じ込めとレジリエンスへの移行も進みつつあるとみられ、欺瞞の活用という新たな動きも兆している。結論として、AIとAOFは根本的に新たなハッキング手法を発見しているわけではないものの、新たな主体の参入障壁を下げ、既存の技能を持つ主体に規模と同時並行性を与え、防衛者の対応猶予を狭めるという累積的効果により、防衛者と政策立案者の課題は格段に難しい。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>過去12か月間、敵対者はAIをサイバー作戦の全段階で用い、既存の手口を強め、戦略目標に沿って運用してきた。ただし、上記のすべてが当てはまったのは、従来から知られる主要な脅威主体であった。</li><li>AOFとは、人間の運用者が設定した最終目標に向けて複数のAIエージェントを導く仕組みである。高度な主体には人間の能力をはるかに上回る規模と速度をもたらし、技術力の乏しい主体には参入の敷居を引き下げる。</li><li>実際の攻撃では45のAOFが確認されている。最も広く使われているARTEXは、もともと侵入テスト用ツールとして2026年7月に登場したが、悪用が広がったため作者が削除した。しかし遅すぎ、数千のコピーが今も出回っている。</li><li>連邦捜査局（FBI）は11月13日、ARTEXが異なる攻撃手法を一つの持続的な作戦へつなぐ時間を大幅に短縮し、最小限の専門知識しかない主体でも複数の標的に対する複雑な作戦を同時に実施できるようになると警告した。別事例として、Vapor Pandaは世界各地の200を超える組織を対象とする大規模なサイバー諜報活動で、3時間未満で特権アクセスを獲得した。</li><li>AOFの五つの決定的な特徴は、入手しやすさ、自律性、高速なスケーリング、持続性、帰属の困難化である。</li><li>防衛側では、依然として土台である基本対策から離れて行動検知を大幅に重視する移行が見られ、封じ込めとレジリエンスへの移行も進みつつあるとみられ、欺瞞の活用という新たな動きも兆している。企業の最近のサイバーセキュリティ助言の多くには、敵対者がすでに侵入しているシステムを前提とする状態に慣れざるを得なくなるかもしれないという考えが暗黙に含まれている。</li></ul>
+<h2>天井を引き上げ、敷居を引き下げる——AIがもたらすサイバー脅威環境の飛躍的変化が到来した</h2>
+<h2>はじめに</h2>
+<p>人工知能（AI）の能力によって、サイバー脅威環境ではいま、飛躍的な変化が進んでいる。これまで敵対者によるAIの利用は、既存の行動様式を根本から変えるものではなく、それを強める漸進的なものにとどまっていた。これに対し現在は、エージェント型攻撃フレームワーク（agentic offensive frameworks：AOF）が入手しやすくなり、技術力の乏しい者でも使えるようになったことで、<a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks">パラダイムシフト</a>がリアルタイムで起きている。</p>
+<p>最終目標へAIエージェントを導く手引きとして働くこれらのフレームワークは、敵対者によるAI活用が根本的に成熟した段階に入ったことを示している。第一に、高度な脅威主体の能力の天井を引き上げ、その作戦に、人間の能力をはるかに上回る規模と速度をもたらしている。第二に、技術力の乏しい主体が参入するための敷居（参入障壁）を劇的に引き下げている。その結果、敵対者のサイバー作戦の進め方は質・量の両面で転換し、人間の介在は最小限になっている。</p>
+<p>影響はすでに現実のものとなっている。直近2～3か月の間、サイバーセキュリティ関係者は、国や分野を越え、米連邦機関を含む重要な標的に及ぶ、機械の速度で展開されるサイバー攻撃の波を目の当たりにしてきた。米連邦機関では、これらのフレームワークが<a href="https://www.nextgov.com/cybersecurity/2026/11/cia-odni-unclassified-intelligence-system-hacked/417438/">関与した</a>とみられている。先週、米国、英国、カナダのサイバーセキュリティ機関は、対応として取るべき重要な措置についてネットワーク防衛者に注意を促す<a href="https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks">勧告</a>を<a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks">公表した</a>。AOFがサイバーセキュリティに及ぼす影響を過小評価すべきではない。これらのフレームワークには、サイバー脅威環境を恒久的に変える可能性がある。また、政策立案における根本的な課題も提起している。現在の対応策が現状に即しているのか、そして、いかに切迫感をもって迅速に対応するかという課題である。</p>
+<h2>AIがこれまでサイバー脅威環境に与えた影響</h2>
+<p>過去12か月間、AIが敵対者にもたらした優位は漸進的なものにとどまってきた。著者の一人が<a href="https://www.csis.org/analysis/ai-security-threats-arent-hoax-they-also-arent-existential-they-might-seem">以前に書いた</a>ように、脅威主体によるAIの利用は、従来の行動様式と一致していた。</p>
+<ul><li><strong>AIは敵対者の既存の手口を強め、サイバー作戦の速度を高め、規模と到達範囲を広げ、有効性を高めた。</strong> これらの活動についてこれまでに公に知られている情報に基づけば、この傾向はサイバー作戦全体にわたって成り立つように見えた。もっとも、公表情報は比較的限られたデータにすぎず、企業や政府が内部で把握している事象のごく一部であることは疑いない。この傾向は敵対者側のエコシステムの<a href="https://www.sans.org/blog/ai-powered-ransomware-how-threat-actors-weaponize-ai-across-attack-lifecycle">全範囲</a>にも当てはまっていた。AIを利用していたのは国家主体だけではなく、契約業者や研究機関、国家と連携する大学も利用していた。</li></ul>
+<ul><li><strong>脅威主体は、サイバー作戦の<a href="https://www.sans.org/blog/ai-powered-ransomware-how-threat-actors-weaponize-ai-across-attack-lifecycle">全ライフサイクル</a>にわたってAIを活用していた。</strong> 脅威主体はAIを、最も高度な技術的脆弱性（「ゼロデイ」として知られる）の発見だけに集中させるのではなく、作戦の各段階を強めるために大幅に活用し、効率を高めていた。具体的には、脆弱性の悪用やコードの改良、標的への初期アクセスの取得などに<a href="https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access">及んでいた</a>。</li></ul>
+<ul><li><strong>敵対者は、戦略目標に沿ってAIを使用していた。</strong> これには、西側に対する長期的な戦略的優位、自国民に対する国内統制、あるいは紛争における軍事的優位を追求する国家主体と、被害者から利益を得ようとするサイバー犯罪者が含まれていた。</li></ul>
+<p>重要なのは、上記のすべてが、サイバー領域で従来から知られる主要な脅威主体に当てはまったことである。すなわち、国家主体（<a href="https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/">中国</a>、ロシア、<a href="https://www.recordedfuture.com/research/iran-ai-asymmetric-playbook">イラン</a>、<a href="https://www.reuters.com/legal/litigation/north-korean-hacking-group-builds-ai-tools-cyberattacks-report-says-2026-08-10/">北朝鮮</a>）、比較的<a href="https://www.csis.org/analysis/ai-security-threats-arent-hoax-they-also-arent-existential-they-might-seem">資源の乏しい</a>サイバー・エコシステムを持つ国家、あるいは<a href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold">サイバー犯罪者</a>である。サイバー作戦にAIを使う、知名度の低い主体や技能の乏しい主体の事例は<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">わずか</a>しかなく、例えば時折現れるハクティビスト主体などがそうである。言い換えれば、AIは敵対者の既存の行動様式を根本から変えるのではなく、その中に入り込み、比較的安定した状態を生んでいた。</p>
+<h2>エージェント型攻撃フレームワークと脅威環境の劇的な変化</h2>
+<p>AOFには、サイバー脅威環境を根本から変える恐れがある。AOFとは、人間の運用者が設定した最終目標に向けて複数のAIエージェントを導く仕組みである。これまでに<a href="https://www.wired.com/story/artex-ai-hacking-tools/">45のAOF</a>が実際の攻撃で確認されており、CAIRN、PentAGI、Hexstrikeなどがその例である。このうち最も広く使われているのがARTEXである。もともとはサイバー防衛をテストするための侵入テスト・ツールであり、<a href="https://censys.com/blog/artex-agentic-asbestos/">2026年7月</a>に<a href="https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html">登場した</a>。作者がGitHubで公開したところ、悪意ある主体に転用され、悪用が広がったため作者はツールを削除した。しかし遅すぎ、ARTEXのコピーはすでに広く拡散しており、実際に<a href="https://censys.com/blog/artex-agentic-asbestos/">数千</a>の<a href="https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html">コピー</a>が今も出回っている。</p>
+<p>「狙って撃つだけ」の手軽な武器と<a href="https://www.wired.com/story/artex-ai-hacking-tools/">説明される</a>ARTEXは、政府やテクノロジー、防衛、エネルギー、製造、電気通信、法律など幅広い分野の標的に広く用いられてきた。連邦捜査局（FBI）は11月13日、ARTEXが異なる攻撃手法を一つの持続的な作戦へつなぐために必要な時間を大幅に短縮し、「このフレームワークは、最小限の技術的専門知識しか持たない脅威主体が、複数の標的に対する複雑な作戦を同時に実施することを可能にする」と<a href="https://www.ic3.gov/CSA/2026/261113.pdf">警告した</a>。さらに注目すべきは、ARTEXの実行基盤として最も広く使われているのが<a href="https://www.ic3.gov/CSA/2026/261113.pdf">中国のモデル</a>である点だ。その理由は一部には、ARTEXが中国語話者の<a href="https://censys.com/blog/artex-agentic-asbestos/">個人</a>によって開発されたことにある。加えて、他のモデル系列（特にDeepSeek）は<a href="https://www.ic3.gov/CSA/2026/261113.pdf">比較的低コストで、目立った安全対策が見られない</a>ため、悪用しやすい。国家主体と犯罪主体の双方による使用がすでに<a href="https://foresite.com/threat-brief/artex-and-the-agentic-pentest-era">記録されている</a>。代表的な事例は以下のとおりである。</p>
+<ul><li><strong>北朝鮮の持続的標的型攻撃（Advanced Persistent Threat：APT）グループ</strong>である<a href="https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/">Onyx SleetとPearl Sleet</a>は、ARTEXを自らのサイバー作戦に組み込んだ。</li></ul>
+<ul><li><strong>中国のAPTグループ</strong>には、以下が含まれる。</li></ul>
+<p>  - <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">CrystalおよびSalt Typhoon</a>は、ネットワーク偵察や認証情報に対する攻撃、ウェブアプリケーションの脆弱性の悪用にARTEXを用いた。</p>
+<p>  - <a href="https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/">Vapor Panda</a>は、世界各地の200を超える組織を対象とする大規模なサイバー諜報活動にARTEXを用い、3時間未満で特権アクセスを獲得した。</p>
+<p>  - <a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html">Storm-0940</a>は、ARTEXを用いて、ConnectWiseのサプライチェーンへの侵害を通じて、情報技術（IT）およびソフトウェア・ベンダーを標的とした。</p>
+<ul><li><strong>帰属不明のその他の主体</strong>による事例は以下のとおりである。</li></ul>
+<p>  - 欧州委員会の<a href="https://www.computerweekly.com/news/366655384/Cisa-responding-to-AOF-enabled-cyber-attacks-across-the-US">人事および医療費払い戻しシステム</a>を標的とした事例。</p>
+<p>  - 9月下旬に<a href="https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/">韓国の金融機関</a>を標的とした事例（主体は中国語話者で、金銭的動機を有していた）。</p>
+<p>  - 中国語話者である可能性が高い主体による<a href="https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/">東アジアの大学</a>を標的とした事例。</p>
+<p>  - <a href="https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/">半導体製造業や市民社会組織、シンクタンク</a>を標的とした事例。</p>
+<ul><li><strong>サイバー犯罪主体</strong>には、以下が含まれる。</li></ul>
+<p>  - <a href="https://foresite.com/threat-brief/artex-and-the-agentic-pentest-era">Crafty Falcon</a>は、インドの金融企業をはじめ、貸付業者やフィンテック企業、決済事業者、暗号資産取引所を標的とした。</p>
+<p>  - <a href="https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/">Storm-3358</a>は、金融分野を標的としたカンボジア拠点のグループである。</p>
+<h2>エージェント型攻撃フレームワークの決定的な特徴</h2>
+<p>しかし、AOFをこれほど根本的に異なるものにしているのは何か。AOFには五つの決定的な特徴がある。</p>
+<ol><li><strong>入手しやすさ：</strong> AOFの利用に必要な技術的技能はわずかである。<a href="https://www.ic3.gov/CSA/2026/261113.pdf">平易な英語</a>で指示でき、<a href="https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/">一行の目標</a>設定で足りるほど単純でありうる。コピーはインターネット上に拡散している。使いやすさとコピーの入手しやすさの双方が、サイバーセキュリティの経験が最小限しかない者にとっての参入障壁を引き下げている。つまり、以前はサイバー作戦を実施できなかった主体が、今では実施できるようになった。</li></ol>
+<ol><li><strong>自律性：</strong> AOFは、複数の複雑な攻撃経路を自律的に、しかも同時にたどり、作業の多くを自動化できる。人間の介在は、初期目標の設定に限られる。</li></ol>
+<ol><li><strong>高速なスケーリング：</strong> AOFは人間離れした速度で動作し、オープンソース・ツールや商用の大規模言語モデルと組み合わせることができる。ある主体は、被害者への初期侵入からシステム深部へのアクセスまで、<a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks">わずか15分</a>で到達した。これにより敵対者は、人手による作戦では対応しきれないほど幅広い標的を狙える。</li></ol>
+<ol><li><strong>持続性：</strong> 入力速度の限界や燃え尽きといった制約を受ける人間とは異なり、エージェント型フレームワークは目標が達成されるまで執拗に<a href="https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors">攻撃を続ける</a>ことができる。障害に遭遇するたびに即座に適応し、<a href="https://www.ic3.gov/CSA/2026/261113.pdf">目立ちにくい攻撃対象領域を悪用できる</a>。例えば組織間の関係である。あるいは、少なくとも素人には目立ちにくいだろう<a href="https://www.ic3.gov/CSA/2026/261113.pdf">攻撃対象領域</a>を攻撃できる。これにより、もともと脆弱なシステムや周辺機器、サプライチェーンはさらに脆弱になる。</li></ol>
+<ol><li><strong>帰属の困難化：</strong> AOFは作戦の実施に際して技術的な「ノイズ」を生み出し、特注のエクスプロイトではなく、標準化された手法に頼る。これは、偵察や脆弱性の悪用試行、侵害後の活動の一部が、誰が目標を設定したかにかかわらず同じに見える可能性があることを<a href="https://www.darktrace.com/blog/agentic-attacks-in-the-wild-inside-three-artex-investigations">意味する</a>。その結果、インシデントの主体を特定すること（帰属）が困難になる恐れがあり、行動シグネチャを用いて主体を特定したり区別したりすることも難しくなる。</li></ol>
+<p>要するにAOFは、世界を、同時並行で完全に自動化された大規模なサイバー作戦がサイバー脅威環境の常態となる世界へと一歩近づけている。</p>
+<h2>従来型のサイバーセキュリティ対策とネットワーク防衛からの顕著な移行</h2>
+<p>著者らが継続的に行っている対話に基づけば、サイバーセキュリティ・コミュニティの現在の対応もまた、それに応じた本格的な転換を示している。移行の第一の側面は、依然として土台である基本対策から離れ、行動検知を大幅に重視することである。FBIの最近の<a href="https://www.ic3.gov/CSA/2026/261113.pdf">助言</a>や脅威インテリジェンス企業は、デバイスやシステム、ネットワーク内部で「正常な」行動の<a href="https://www.darktrace.com/blog/agentic-attacks-in-the-wild-inside-three-artex-investigations">基準</a>を把握し、異常な活動を判別できるようにすることを明確に重視している。これは、基礎的な衛生管理（サイバーハイジーン）から、監視と脅威検知の強化（例えば異常な活動や大量の活動への対応）や、認証情報とアイデンティティに基づくアクセス管理の厳格化へと重点を移すものである。その意図は、AIエージェントがシステム内やシステム間を移動できる経路を制限することにある。</p>
+<p>さらに、現時点の分析では、AOFは防衛側が悪意ある活動を特定するための対応猶予を大幅に縮小しており、対応に踏み切る猶予はなおさらである。これには、組織が既存のベストプラクティスをいかに迅速に導入し、適用範囲を広げられるかも含まれる。脆弱性スキャン、パッチ適用、外部攻撃対象領域の削減などである。しかし、時間的に限られたものではあるが、明るい材料もある。ARTEXのようなオープンソース・フレームワークは敵対者に作戦上の大きな優位を与える一方で、多くのノイズも生み出す。<a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks">脅威インテリジェンス</a><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">研究者</a>によれば、こうしたノイズの多い痕跡は、ループ処理を繰り返すコードや、時折見られる、人間なら決して行わないだろう不合理に見える行動として現れる。言い換えれば、AOFは、防衛者がそれを基に検知手法を構築できる独自の行動シグネチャやアーティファクトを<a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">形成する</a>可能性がある。<a href="https://www.chicagomanualofstyle.org/home.html">事実上</a>、速度と引き換えにステルス性を犠牲にするものである。そうは言っても、より高度な国家主体は、独自のカスタム・ツールを開発し、ノイズを生み出す恐れのあるオープンソースの派生版を避ける技能と資源を今後も有する可能性が高い。</p>
+<p>移行の第二の側面は、封じ込めとレジリエンスへ向かうものとみられる。そこには、敵対者がシステムに入り込む可能性が非常に高いことを前提として受け入れ、迅速な回復を通じて損害を制限しようとする努力が伴う。これもまた、多くの専門家が長年にわたりレジリエンスやゼロトラストなどを提唱してきたことを反映している。ただし今では、それが一段と大きな緊急性をもって、そしてますます顕著になる速度と規模で必要とされている。</p>
+<p>対応における第三の兆しつつある移行は、おとりやデジタル・ハニーポット（例えば、意図的に無防備なサーバーを設置して誘い込むこと）など、欺瞞の活用である。例えばMicrosoftは、新たな種類の防衛措置として、AIエージェントを本来の標的から誘い込み、その行動を監視し、AIによって可能になったサイバー活動の細部をよりよく<a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">把握できる</a>よう設計されたイニシアチブを<a href="https://learn.microsoft.com/en-us/azure/sentinel/monitor-key-vault-honeytokens">更新した</a>。これは、関係者全体の理解を深めるために、悪意ある活動に関する証拠や情報を保全することへの重視と呼応している。</p>
+<h2>結論</h2>
+<p>AIとエージェント型攻撃フレームワークは、根本的に新たなハッキング手法を発見しているわけではない。しかし、それらはサイバー防衛者と政策立案者にとって状況をはるかに困難にしている。何よりも、それは累積的な効果による。新たな主体の参入障壁を下げる一方で、既存の技能を持つ主体には規模と同時並行で作戦を展開する能力を与え、その間ずっと防衛者の対応猶予を狭めている。これは、対応策について異なる考え方をしなければならないことを意味する。企業による最近のサイバーセキュリティ助言の多くには、敵対者、あるいは複数の敵対者がすでに侵入しているシステムを前提とする状態に慣れざるを得なくなるかもしれないという考えが暗黙に含まれている。</p>
+<p><em>ニキータ・シャーは、ワシントンD.C.の戦略国際問題研究所（Center for Strategic and International Studies：CSIS）でインテリジェンス・国家安全保障・テクノロジー・プログラムのシニアフェローを務める。ジャスティン・シャーマンは、CSISの同プログラムのシニアアソシエイト（客員）である。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-7.html"><img src="images/7.jpg" alt="" loading="lazy"><span><span class="rel-t">米中競争におけるデータの脆弱性</span><br><span class="rel-m">CSIS　登録 2026-12-02</span></span></a><a class="rel" href="article-176.html"><img src="images/176.jpg" alt="" loading="lazy"><span><span class="rel-t">黄海で増えた中韓船舶の接触</span><br><span class="rel-m">CSIS　登録 2026-12-08</span></span></a><a class="rel" href="article-174.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">高市首相の「自由で開かれたインド太平洋」構想</span><br><span class="rel-m">CSIS　登録 2026-12-08</span></span></a><a class="rel" href="article-70.html"><img src="images/70.jpg" alt="" loading="lazy"><span><span class="rel-t">なぜ金正恩はトランプ大統領のもとへ駆け戻る可能性があるのか</span><br><span class="rel-m">CSIS　登録 2026-12-07</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/raise-ceiling-lower-floor-ai-driven-step-change-cyber-threat-landscape-has-arrived">https://www.csis.org/analysis/raise-ceiling-lower-floor-ai-driven-step-change-cyber-threat-landscape-has-arrived</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
