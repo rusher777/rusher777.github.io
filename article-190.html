@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2年を経て：6つの図表で見るシリアの移行</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2年を経て：6つの図表で見るシリアの移行</h1>
+<p class="title-en">Two Years On: Syria&#x27;s Transition in Six Charts</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span>Kira Nygren, Douglas Comstock, Mona Yacoubian, and Will Todman</span><span>Middle East Program</span></div>
+<img class="hero" src="images/190.jpg" alt="2年を経て：6つの図表で見るシリアの移行">
+<button class="fav-btn fav-btn-text" type="button" data-id="190" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>バシャール・アル＝アサドが打倒された2024年12月8日から2年を経たシリアの移行を、6つの図表で検証するコメンタリーである。アフマド・アル＝シャラア大統領の暫定政府は、国際制裁の解除と精力的な外交により国際社会への再統合を進め、2026年1月の軍事攻勢とシリア民主軍との統合合意が後押しして政府支配下の領土割合を2025年11月の約68パーセントから2026年11月の96パーセントへ拡大した。一方で、南部では政府支配の及ばない地域が残り、部族間・共同体間の衝突やイスラエルの侵入が続く。新人民議会はイドリブを拠点とした旧反体制派ネットワークの影響が強く、新議会に代表性があると考える回答者は14パーセント、政府の決定に影響を及ぼすと見込む者は10パーセントにとどまる。経済面ではモバイル通信速度や建設資材輸入が回復の兆しを示すが、地域・所得階層間の格差は大きく、燃料値上げ後の抗議行動に表れ、世論調査では民主的統治への支持が広がる一方で国の進路への懸念も高まっている。著者らは、残り3年余りの移行期間に持続的安定を実現するには、権力の輪の拡大、制度構築、経済格差の最小化、武力行使の独占、移行期正義と人権保障による国民の信頼構築が必要であり、米政府は大使館再開を急ぎ、連邦議会とトランプ政権は投資を促す方策を検討すべきだと主張する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>政府支配下のシリア領土の割合は、2026年1月の軍事攻勢とクルド人主導のシリア民主軍との統合合意が後押しし、2025年11月の約68パーセントから2026年11月には96パーセントへ拡大した。ただし南部では政府支配の及ばない地域が残り、北東部では統合の速度と条件をめぐる緊張が続いている。</li><li>シャラア大統領は1年目に21回、2年目に14回の公式な国際訪問を行い、16か国を訪問した。これは、2011年から2022年の間、外国訪問がロシアとイランに限られていたアサド時代の外交的孤立とは大きく異なる。</li><li>新人民議会では、議員の69パーセントが以前シリア北西部またはトルコを拠点としており、その69パーセントのうち33パーセントが革命派としての軍事的経歴を持つ。2026年6月のダマスカス、ダマスカス郊外県、ホムスでの世論調査では、新議会に代表性があると考える回答者は14パーセント、政府の決定に影響を及ぼすだろうと見込む者は10パーセントにとどまった。</li><li>2024年末から2025年末にかけて人口加重平均のモバイルダウンロード速度は51パーセント上昇したが、ダマスカスでは平均速度が2倍以上になった一方、もともと接続環境が最も弱かったハサカ県、ラッカ県、スワイダー県では改善が限られ、ハサカ県とラッカ県では速度テスト活動が全国の87パーセント増とは対照的にそれぞれ52パーセント減、32パーセント減となった。2026年9月の燃料値上げ後には、アサド失脚以来最も広範な抗議行動が北東部で発生した。</li><li>世界銀行はシリア再建費用を2,160億ドル（2024年GDPのほぼ10倍）と推定する。2024年から2025年にかけて建設資材輸入は大幅に増えたが、建物単位当たりの復興費用は紛争前の水準の2.1～2.3倍と推定され、シリア人の3分の2が下位中所得国基準の貧困ラインを下回って生活するなかで、回復の速度は社会経済的集団によって大きく異なる。</li><li>全国世論調査では、民主主義を他の統治形態より支持する割合が2025年から2026年にかけて16パーセンテージポイント上昇した。一方、ダマスカス、ダマスカス郊外県、ホムスの3県を対象とした局地調査では、2026年4月から6月にかけてシリアが誤った方向に進んでいると考える割合が16パーセンテージポイント上昇し、同年6月に安全だと感じる回答者は高所得地域で75パーセントに対し低所得地域では8パーセントにとどまった。</li><li>著者らは、想定された移行期間の残り3年余りで持続的安定を実現するには、権力の輪をイドリブのエリート層の外へ広げ、制度構築、経済格差の最小化、武力行使の独占、移行期正義と人権保障を進める必要があると主張する。あわせて、米政府はダマスカスの大使館再開を急ぎ、連邦議会とトランプ政権は民間主導の回復を最大限に引き出すためシリアへの米国投資を促す方策を検討すべきだと提言する。</li></ul>
+<p>2024年12月8日にバシャール・アル＝アサドが打倒されてから2年がたち、シリアの暫定政府は、国際制裁の解除を実現したことを含め、国際社会への再統合と領土支配を固めるうえで重要な前進を遂げてきた。</p>
+<p>それでも、同国の移行は依然として極めて脆弱である。膨大な復興需要、不均一な経済回復、限られた政治参加の機会、そして外部勢力による侵入が続いていることは、シリアの長期的安定にとって引き続き重大な課題となっている。</p>
+<p>以下の6つの図表は、変化しつつあるシリアの情勢を総括し、主要な機会と課題を浮き彫りにする。シリアが持続的な回復を果たせるかどうかは、復興の取り組みを加速し経済格差に対処することのみならず、国民の信頼を築き、シリア国民が自国の将来について意味のある発言権を持つための仕組みをつくることにもかかっている。</p>
+<h2>1．暫定政府の下でシリアの領土的分断は縮小した</h2>
+<p>アフマド・アル＝シャラア大統領の下で、シリア政府は2年間で領土の統一回復に向けて大きな進展を遂げた。とりわけ、2026年1月の<a href="https://www.undp.org/sites/g/files/zskgke326/files/2026-01/undp-sy-nes_flash_update_27.01.26.pdf">軍事攻勢</a>と、それに続くクルド人主導のシリア民主軍（Syrian Democratic Forces、SDF）との<a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10430/">統合合意</a>が後押しし、政府支配下にあるシリア領土の割合は2025年11月の約68パーセントから2026年11月には96パーセントへと拡大した。</p>
+<p>しかし、さまざまな課題が残っている。シリア南部の相当部分は依然として政府支配の及ばないままである。新しく統合されたシリア北東部では、統合の速度と条件をめぐる緊張が続いており、同地域を完全に国家の権威の下に置く作業は難しくなっている。</p>
+<p>2025年には、3月の<a href="https://www.ohchr.org/en/press-briefing-notes/2025/03/syria-distressing-scale-violence-coastal-areas">沿岸部</a>と7月の<a href="https://www.ohchr.org/en/press-releases/2026/03/un-syria-commission-releases-report-july-massacres-and-other-grave">スワイダー</a>で起きた共同体間暴力は、同年にシリアで記録された暴力による死者全体の約<a href="https://www.syriaweekly.com/p/syria-weekly-data-update-october">40パーセント</a>を占めた。2026年には宗派間暴力の大きな事件は発生しなかったものの、より局地的な暴力は続いている。部族間・共同体間の衝突は2026年7月と8月の武力衝突全体のほぼ<a href="https://acleddata.com/expert-comment/why-tribalism-rising-post-assad-syria">半数</a>を占め、同年第1四半期の<a href="https://acleddata.com/expert-comment/why-tribalism-rising-post-assad-syria">8パーセント</a>未満から増えた。外部の軍事介入もシリアの領土主権を損ない続けており、イスラエルは2026年10月の最初の12日間だけで地上侵入を<a href="https://acleddata.com/expert-comment/what-do-israeli-activities-southern-syria-reveal-ahead-israeli-elections">45回</a>行った。</p>
+<h2>2．シャラア大統領の積極的な外交攻勢</h2>
+<p>シャラア大統領は広範な外国訪問日程をこなし、1年目に21回、2年目に14回の公式な国際訪問を行った。これは、内戦中にバシャール・アル＝アサドが直面した外交的孤立とは大きく異なる。2011年から2022年の間、アサドの外国訪問はロシアとイランという2つの同盟国に限られていた。2022年のアブダビ訪問は、2023年のシリアのアラブ連盟復帰に<a href="https://www.reuters.com/world/middle-east/arab-league-set-readmit-syria-relations-with-assad-normalise-2023-05-07/">先立つ</a>もので、外交関与の限定的な拡大を示し、その後の訪問も湾岸アラブ諸国と中国に限られていた。これに対し、シャラアは16か国を訪問しており、トルコへ6回、カタールへ5回、米国へ3回訪れている。</p>
+<p>とりわけ外交的意義の大きい訪問もあった。シャラア大統領の中東外への最初の訪問先はフランスであり、同国ではその6か月前に、裁判所が人道に対する罪でアサドに対する国際逮捕状を<a href="https://www.lemonde.fr/en/international/article/2023/11/16/french-arrest-warrant-for-bachar-al-assad-rewards-patient-work-by-syrian-activists_6260934_4.html">発付</a>していた。カイロで開かれた自身初の多国間首脳会議では、シャラアはその出席の趣旨について「パレスチナに関するアラブ首脳会議に出席するためだけではなく、アラブ諸国、とりわけエジプトとの兄弟的関係の新たな章を始めるという私の願いを表明するためでもある」と<a href="https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=541854">述べた</a>。</p>
+<h2>3．新議会における旧反体制派ネットワーク</h2>
+<p>シャラア大統領の政治的基盤であるイドリブ勢は、新政府で不釣り合いなほどの影響力を持つようになった。アサドが打倒された後、シリア北西部のイドリブから数千人の地方政府職員がダマスカスに大挙して移り、各省庁で職に就いた。イドリブ出身の他の者たちは、公式の肩書きや所管を持たないまま影響力を行使し、「<a href="https://www.csis.org/analysis/syrias-promise-and-challenges-one-year-after-assads-fall">影の政府</a>」として活動している。</p>
+<p>シリアの新しい人民議会の構成は、形成途上にある制度における政治的代表性の限界を示している。2024年12月にアサドを打倒した反体制派勢力の連合は、イドリブに主要な拠点を置いていたハヤート・タフリール・アル＝シャーム（Hayat Tahrir al-Sham、HTS）が主導した。旧反体制派の政治・軍事ネットワークの影響力は新議会に反映されており、議員の69パーセントは以前シリア北西部またはトルコを拠点としており、その69パーセントのうち33パーセントが革命派としての軍事的経歴を持つ。</p>
+<p>代表性の限定への懸念に加え、シリアの暫定憲法は大統領にきわめて広い権限を与えており、それが議員が政府の決定に影響を及ぼす能力を制限している。2026年6月にダマスカス、ダマスカス郊外県、ホムスで実施された世論調査は、新議会の弱さを<a href="https://www.syriaintransition.com/en/home/syriapoll/syria-poll-june-2026">浮き彫りにした</a>。新議会に代表性があると考える回答者はわずか14パーセントであり、政府の決定に影響を及ぼすだろうと見込む者もわずか10パーセントであった。</p>
+<h2>4．シリアの不均一なデジタル回復が示すより広範な経済格差</h2>
+<p>インターネット接続の改善は、シリアの経済回復の不均一な速度と地理的分布をうかがい知る手がかりとなる。高速化し、普及が進んだインターネット接続は、経済活動の増加を反映すると同時に、それを促進する。</p>
+<p>2024年末から2025年末にかけて、シリアの人口加重平均のモバイルダウンロード速度は51パーセント上昇した。速度テストを行ったモバイル端末（重複を除く）の数は同期間に2倍以上に増えており、アサド後の時代におけるインターネット利用の広がりを示唆している。しかし、改善には県ごとにばらつきがある。シリアで新たに設立された企業の推定<a href="https://carnegieendowment.org/middle-east/diwan/2025/10/syria-needs-a-reconstruction-plan">80パーセント</a>が集中するダマスカスでは、平均モバイルダウンロード速度が2倍以上になった。しかし、もともと接続環境が最も弱かった3県――ハサカ県、ラッカ県、スワイダー県――では、改善は著しく限定的であった。モバイル速度テストの活動は、全国では87パーセント増えたのに対し、ハサカ県では52パーセント減、ラッカ県では32パーセント減となっており、地理的格差をさらに示している。</p>
+<p>経済的圧力が高まるなかでの不均一な回復は、民衆の抗議行動につながり得る。政府が2026年9月に燃料価格を引き上げた際、その影響は回復が遅れている地域で特に顕著であった。その後、アサド失脚以来最も広範な抗議行動がシリア北東部で<a href="https://acleddata.com/expert-comment/what-behind-syrias-fuel-price-protests">発生し</a>、これらの地域格差がもたらす政治的リスクを示した。投資、雇用機会、公共サービスをより公平に分配することは、移行に対する国民のより広範な支持を得て、持続的な安定の基盤を築くうえで不可欠となる。</p>
+<h2>5．2025年はシリア復興の転換点となった</h2>
+<p>世界銀行は、シリア再建の費用を2,160億ドルと<a href="https://documents1.worldbank.org/curated/en/099102025095540101/pdf/P510947-f30bd5f6-78d5-4712-9f1e-a558b5c8ba75.pdf">推定</a>しており、これはシリアの2024年の国内総生産（GDP）のほぼ<a href="https://apnews.com/article/syria-world-bank-civil-war-rebuilding-costs-234a2e6727670650f79ebd8a8d447f5f">10倍</a>に相当する。復興需要はアレッポ（642億9,000万ドル）、ダマスカス郊外県（463億8,000万ドル）、ホムス（243億ドル）で特に大きく、これらの県が受けた甚大な被害を反映している。国連開発計画（UNDP）は、シリアのインフラの半分が破壊されるか機能不全に陥ったと<a href="https://www.undp.org/sites/g/files/zskgke326/files/2025-02/undp-sy-seia-final-24022025_compressed.pdf">推定</a>している。また、2024年12月以降、避難したシリア人の約380万人が出身地域に<a href="https://www.unicef.org/media/185401/file/UNICEF-Syrian-Arab-Republic-Humanitarian-Situation-Report-No.3.pdf.pdf">帰還</a>している。こうしたなかで、住宅と不可欠なサービスの再建は、経済活動の活性化と長期的安定にとって決定的に重要である。</p>
+<p>建設資材の輸入増加は、復興活動の初期の兆しを示している。2024年から2025年にかけて、主要な建設資材6品目の輸入は大幅に増えた。板ガラスは300パーセント超、セメント生産の主要原料であるクリンカーは200パーセント超、セラミックタイルは130パーセント超増加した。セメントと鉄筋の輸入もそれぞれ79パーセントと58パーセント増えた。注目すべきことに、クリンカー、鉄筋、セラミックタイルの輸入は2010年の水準を上回っており、紛争後の再建資材需要の著しい回復を示唆している。</p>
+<p>それでも、復興活動はシリア全土で均一ではない。インフレや人件費・治安費用の上昇などの要因により、建物単位当たりの復興費用は紛争前の水準の<a href="https://documents1.worldbank.org/curated/en/099102025095540101/pdf/P510947-f30bd5f6-78d5-4712-9f1e-a558b5c8ba75.pdf">2.1～2.3倍</a>と推定されている。シリア人の3分の2が下位中所得国基準の貧困ラインを下回って<a href="https://www.worldbank.org/en/news/press-release/2025/07/07/new-world-bank-report-highlights-syria-s-economic-challenges-and-recovery-prospects-for-2025">生活</a>しているなかで、回復の速度は社会経済的集団によって大きく異なる。</p>
+<h2>6．政治的移行と回復の見通しに対するシリア国民の複雑な見方</h2>
+<p>シリアの暫定政府は国際的支援の確保において大きな前進を遂げてきたが、同国の移行を持続できるかどうかは、国内の支持を得られるかにかかっている。</p>
+<p>全国世論調査は民主的統治への支持の拡大を示唆しており、他の統治形態よりも民主主義を支持するシリア人の割合は2025年から2026年にかけて16パーセンテージポイント上昇した。しかし、ダマスカス、ダマスカス郊外県、ホムスにおけるより局地的な世論調査は、同国の進路に対する懸念の高まりと、移行の経験におけるかなりの格差を浮き彫りにしている。イランとの戦争の影響が波及して生活費が上がった2026年4月から6月にかけての<a href="https://scpr-syria.org/publications2/bulletins/monthly-bulletin-of-consumer-prices-and-inflation-in-syria-issue-no-6-june-2026/">期間</a>に、シリアが誤った方向に進んでいると考える回答者の割合は16パーセンテージポイント上昇した。</p>
+<p>移行の経験は社会経済的階層によっても大きく異なった。2026年6月には、高所得地域の回答者の75パーセントが安全だと感じていると答えたのに対し、低所得地域ではわずか8パーセントであった。法の支配に対する認識や公共サービスへの満足度においても、同様に顕著な格差が現れた。</p>
+<p>民主的統治への支持の拡大は心強いものである。しかし、国内の支持を持続させるには、シャラア政権が、アサド後のシリアを形作り続けている経済的・安全保障上の課題に対処しつつ、政治的包摂を求める国民の声に応えることが求められる。</p>
+<h2>結論</h2>
+<p>2年を経て、シリアは依然として重大な岐路にある。シャラア政権の成果が最も顕著に現れているのは外交と領土の分野である。シリアの国際社会への再統合と、その分断がほぼ解消されたことは、経済回復に対するいくつかの主要な障壁を取り除き、国家の領土支配を拡大した。しかし、想定された移行期間の<a href="https://www.refworld.org/legal/legislation/natlegbod/2025/150231">残り</a>は3年余りである。これらの成果を持続的な安定へと転換するには、政府が国内のより複雑な課題に目を向けなければならない。</p>
+<p>したがって、シリア社会の幅広い基盤からの支持を確保することは、シリアの移行の次の段階の成功にとって決定的に重要となる。権力の輪をイドリブのエリート層の外へ広げ、権力の個人化よりも制度構築を優先することは、権威主義への回帰を防ぐ助けとなる。シリアの経済回復における格差を最小限に抑えることも、この取り組みに不可欠である。同様に、国内・国外のいずれの主体に対しても武力行使の独占を確立することは、多様なシリア国民の安全を確保することになる。政府がこうした課題に対処できるかどうかは依然として不確実であり、特にイランとの戦争の地域的波及が既存の経済的圧力を悪化させているなかではなおさらである。最終的には、移行期正義を推進し、市民的自由と人権を守り、経済的公平性を進めることが、シリアの継続する課題を乗り越えるために必要な国民の信頼の基盤を築くうえで根本的に重要となる。</p>
+<p>制裁を解除しシリアとの関係を正常化するというトランプ政権の大胆な決定は、シャラア政権の成功の土台となった。しかし、米政府はシリア政府の移行の取り組みへの支援を引き続き優先しなければならない。ダマスカスの米国大使館の再開を急ぐことは、重要な次の一手である。連邦議会とトランプ政権は、民間主導の回復の可能性を最大限に引き出すため、シリアへの米国の投資を促す方策も検討すべきである。</p>
+<p><em>キラ・ニグレンは、ワシントンD.C.の戦略国際問題研究所（CSIS）中東プログラムのプログラム・マネージャー兼リサーチ・アソシエイトである。ダグラス・コムストックは、CSISのドラコプロスiDeasラボの衛星画像分析およびオープンソース・インテリジェンス担当フェローである。モナ・ヤクービアンは、CSIS中東プログラムのディレクター兼シニア・アドバイザーである。ウィル・トッドマンは、地政学・外交政策部門の首席補佐官（チーフ・オブ・スタッフ）であり、CSIS中東プログラムのシニア・フェローである。</em></p>
+<p><em>著者らは、貴重なデザイン支援に対してサビーナ・ハングに感謝する。</em></p>
+<h2>訳注</h2>
+<ul><li>本稿は「6つの図表」を柱とするコメンタリーであるが、図表自体は画像・埋め込み形式で掲載されており、図表内のデータラベル、軸目盛り、凡例等の細部はテキストとして取得できなかった。本文の叙述には図表の主要な数値が含まれており、本訳はそれらをすべて訳出した。図表にのみ現れる数値が存在する場合は本訳に含まれていない。</li><li>原文中の参照リンクのうち2件（「緊張」をめぐるWashington Postの記事、およびアサドの2022年アブダビ訪問に関するBBCの記事）は、リンク先ドメインが取得遮断対象のためURLを特定できなかった。そのため訳文ではリンクを付さず、リンク先の媒体名のみ本注記に記録する。その他の参照リンクはすべて原文のURLを保持した。</li><li>著者紹介文中の研究所名は、原文では「Dracopoulols iDeas Lab」と表記されている（通常は「Dracopoulos」）。訳文では通常の綴りに基づき「ドラコプロスiDeasラボ」と音写した。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-71.html"><img src="images/71.jpg" alt="" loading="lazy"><span><span class="rel-t">岐路に立つイスラエル：ガディ・アイゼンコット率いる政府に何が期待できるか</span><br><span class="rel-m">CSIS　登録 2026-12-07</span></span></a><a class="rel" href="article-176.html"><img src="images/176.jpg" alt="" loading="lazy"><span><span class="rel-t">黄海で増えた中韓船舶の接触</span><br><span class="rel-m">CSIS　登録 2026-12-08</span></span></a><a class="rel" href="article-175.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">天井を引き上げ、敷居を引き下げる——AIがもたらすサイバー脅威環境の飛躍的変化が到来した</span><br><span class="rel-m">CSIS　登録 2026-12-08</span></span></a><a class="rel" href="article-174.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">高市首相の「自由で開かれたインド太平洋」構想</span><br><span class="rel-m">CSIS　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/two-years-syrias-transition-six-charts">https://www.csis.org/analysis/two-years-syrias-transition-six-charts</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
