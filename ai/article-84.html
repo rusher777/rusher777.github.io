@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2026年の暗号大危機——何が起き、どう対応すべきか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2026年の暗号大危機——何が起き、どう対応すべきか</h1>
+<p class="title-en">The Great Cryptography Crisis of 2026: what&#x27;s happening and what should you do about it?</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-08</span><span>原文 2026-12-03</span><span>Carl Franzen</span><span>AIセキュリティ</span></div>
+<img class="hero" src="images/84.jpg" alt="2026年の暗号大危機——何が起き、どう対応すべきか">
+<button class="fav-btn fav-btn-text" type="button" data-id="84" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>公開の記録では、配備済みのインターネット暗号を実際に破る手法が公開の場で実証された例は確認されていない。ところが米国のフロンティアAI企業が、現在使われている一部の暗号を弱める数学的発見を非公開で当局に伝えたことを受け、連邦当局は耐量子暗号への移行を急ぐよう呼びかけ、クラウドフレアは全社的な耐量子対応の期限を2029年から2027年へ前倒しした。本稿はまず暗号化と認証の違いを整理し、RSA-2048、楕円曲線、ML-KEM（モジュール格子ベース鍵カプセル化機構）の仕組みを解説する。次に週末の噂から連邦政府の警告、大手テクノロジー企業の共同声明に至る経緯をたどる。そのうえで、クラウドフレアのグローバルエッジに到達する人によるブラウザ接続の73%が耐量子暗号化で保護されている一方、バックエンドやウェブ以外のプロトコルは取り残されているという「エッジの幻想」を指摘し、個人向けの4つの予防策と、企業が30〜90日以内および2027年に取るべき具体策を示す。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>公開の記録では、配備済みのインターネット暗号を実際に破る手法が公開の場で実証された例は確認されていない。オンラインバンキングや暗号化メッセージングが崩壊したわけではない。</li><li>国家サイバー長官室（ONCD）、国家安全保障局（NSA）、サイバーセキュリティ・インフラセキュリティ庁（CISA）によれば、フロンティアAI企業は現在使われている一部の暗号を弱める数学的発見を非公開で当局に伝えた。ただし当局は、それらの進展が今日差し迫った広範な脅威をもたらすものではないと評価している。</li><li>クラウドフレアは耐量子対応の期限を2029年から2027年へ丸2年前倒しし、重要なベンダーにも同じスケジュールで耐量子セキュリティへの対応を義務付けると発表した。</li><li>暗号化は「今収穫して後で解読する」遡及的な窃取にさらされるが、認証はリアルタイムで起こる。この違いが移行の緊急度を左右している。</li><li>クラウドフレア・レーダーによれば、クラウドフレアのグローバルエッジに到達する人によるブラウザ接続の73%が耐量子暗号化で保護されている。しかしバックエンドのオリジンサーバの80%超は古典的楕円曲線のままであり、ウェブ以外の企業プロトコルの99%超はまだ移行していない。</li><li>企業は30〜90日以内にX25519MLKEM768を有効にし、P-256、X25519、Ed25519、BLS12-381など256ビット楕円曲線への依存を優先的に監査すべきである。</li><li>2027年に向けた措置として、OpenSSH 10.6への移行とハイブリッド鍵ssh-mldsa44-ed25519の採用、内部認証局のML-DSA（モジュール格子ベースデジタル署名標準、FIPS 204）への移行、ACMEによる証明書管理の自動化、調達におけるFIPS 203/204/205対応の義務付けが挙げられている。</li></ul>
+<h2>2026年の暗号大危機——何が起き、どう対応すべきか</h2>
+<p>過去1週間、インターネットセキュリティの基盤そのものを揺るがす異例の事態が連鎖した。人工知能（AI）がオンラインバンキングを守る暗号を破ったという噂が、ソーシャルメディアで急速に拡散した。米国の国家安全保障機関は、フロンティアAI研究所が新たな数学的発見を非公開で当局に伝えたことを受け、デジタルインフラの刷新を緊急に呼びかけた。</p>
+<p>AI大手のアンソロピック（Anthropic）、オープンAI（OpenAI）、グーグル（Google）、マイクロソフト（Microsoft）を含む世界最大級のテクノロジー企業8社は、インターネット全体で暗号化のアップグレードを加速させると約束する、異例なほど簡潔な2文の共同声明を発表した。クラウドフレア（Cloudflare）の最高経営責任者（CEO）はXで、経営幹部に対してこの脅威を無視したり過小評価したりしないよう警告した。</p>
+<p>最高技術責任者（CTO）、最高情報セキュリティ責任者（CISO）、非技術系の経営幹部のいずれにとっても、相反するシグナルは読み解くことが難しく、それを踏まえて行動することはさらに難しかった。そのシグナルは即時行動を促す一方で、広範な緊急事態は存在しないとも主張していた。</p>
+<p>しかし筆者はXやウェブ全体で最新の情報を調べ、ジェミニ・ネオン（Gemini Neon）の有益な説明も得た。そのうえで、個人と企業が何を知るべきか、今後どう進めるべきかを含め、現状についての筆者なりの最善の理解を共有しようと努めた。</p>
+<h2>経営幹部への結論——慌てるな。ただし2030年の期限を2027年に前倒しせよ</h2>
+<p>公開の記録が確認するのは、AI研究所、研究者、政府機関のいずれも、配備済みのインターネット暗号を実際に破る手法を、公開の場で実証していないということである。オンラインバンキング、企業のクラウドアプリケーション、暗号化メッセージングが一夜にして崩壊したわけではない。個人のウェブ利用者が資金を移したり、特殊なセキュリティツールを導入したりする必要もない。</p>
+<p>それでも、セキュリティ関係者の警戒感は本物である。国家サイバー長官室（Office of the National Cyber Director、ONCD）、国家安全保障局（National Security Agency、NSA）、サイバーセキュリティ・インフラセキュリティ庁（Cybersecurity and Infrastructure Security Agency、CISA）の共同声明によれば、米国のフロンティアAI企業は最近、現在使われている一部の暗号を弱める数学的発見を当局に伝えた。当局は、これらの進展が今日差し迫った広範な脅威をもたらすものではないと評価している。ただし、それらの進展は、長らく予期されてきた誤り耐性量子コンピュータの到来と並んで、AI駆動の第2の時計を加える。</p>
+<p>コインベース（Coinbase）の暗号責任者イェフダ・リンデル（Yehuda Lindell）がXで要約したとおり、組織は「慌てて逃げるシナリオ」にはいない。「今日から働き、動き出すシナリオ」にいる。</p>
+<p>長年、企業の技術指導者は耐量子暗号を遠い将来のコンプライアンス対応として扱ってきた。耐量子暗号とは、量子コンピュータと高度な暗号解読の双方に耐えるよう設計された新世代の数学的な錠前であり、目標期限は2030年または2035年とされてきた。そのスケジュールは今、崩れた。</p>
+<p>連邦政府の勧告を受けて、クラウドフレアは全社的な耐量子対応の期限を2029年から2027年へ丸2年前倒しした。重要なベンダーに対しても、同じスケジュールで耐量子セキュリティへの対応を義務付けると発表した。</p>
+<p>今、予算とエンジニアリングの判断を賢明に下すためには、経営指導者が3点を明確に把握する必要がある。すなわち、今日のインターネットの錠前はどう機能するのか、AIと量子コンピューティングはなぜ異なる形でそれを脅かすのか、そしてどこにまず焦点を当てるべきか、という3点である。</p>
+<h2>インターネットの錠前はどう機能するか——なぜ2種類のセキュリティが衝突しているのか</h2>
+<p>企業のポータルにログインしたり、送金したり、暗号化されたウェブサイトを訪問したりするたびに、ブラウザは並行して働く2つの異なる暗号処理に依存している。<strong>暗号化</strong>と<strong>認証</strong>である。この違いを理解すれば、現代のウェブがどう機能するかも、セキュリティチームがなぜ突然奔走しているかも説明できる。</p>
+<h3>公開される南京錠と秘密鍵（RSA-2048と楕円曲線）</h3>
+<p>数十人のスパイが見張る混雑した空港ターミナルで、同僚のボブに機密の契約書を送りたいと想像してほしい。契約書をブリーフケースに入れて施錠する場合、通常は事前に物理的な鍵をボブに手渡さなければならない。その際、スパイに鍵を複製される機会を与えてしまう。</p>
+<p>現代のインターネットセキュリティは、この問題を<strong>非対称暗号（公開鍵暗号）</strong>で解決する。鍵は1つではなく、数学的に結び付いた2つを用いる。</p>
+<p><strong>開いた南京錠（公開鍵）：</strong> ボブは開いた状態の同じ南京錠を何百万個も作り、求める者には誰にでも配る。送り手は契約書を箱に入れ、ボブの公開南京錠を閉めて、ターミナルを横切って送る。一度閉めてしまえば、送り手本人ですら開け直すことはできない。</p>
+<p><strong>唯一の金属鍵（秘密鍵）：</strong> ボブは、自分の南京錠の複製すべてを開けられる秘密鍵を1つだけポケットに持つ。銀行のウェブサイトに接続する顧客は全員、銀行が公開したまったく同じ公開南京錠を使う。銀行のサーバは、それに対応する唯一の秘密鍵を守る。なお、すべてのウェブサイトは独自の独立した鍵ペアを生成する。インターネット全体を開けられるマスターキーは存在しない。</p>
+<p>数十年にわたり、ウェブで好まれてきた数学的な南京錠はRSA-2048である。名称は発明者のロン・リベスト（Ron Rivest）、アディ・シャミア（Adi Shamir）、レナード・アデルマン（Leonard Adleman）に由来する。これと並んで、より高速で新しい方式群である楕円曲線暗号（Elliptic Curve Cryptography、ECC）があり、P-256、X25519、Ed25519として知られる曲線を含む。</p>
+<p>RSAは素数から南京錠を構築する。</p>
+<p>巨大な308桁の素数を2つ掛け合わせることは、コンピュータには1秒の何分の一かで済む。結果として、617桁（2,048ビット）の巨大な数値からなる公開鍵が生まれる。</p>
+<p>逆向きに進むこと、すなわち617桁の積だけを手に、それを生み出した2つの隠れた素因数を見つける作業は、2つのバケツの特注塗料を混ぜ合わせた後で、元の色に戻すようスパイに求めるようなものである。</p>
+<p>AIコーディング支援で構築された大規模なグラフィックス処理装置（GPU）クラスタを用いても、公に因数分解された最大のRSA数は896ビット（270桁）である。同じ古典的手法をRSA-2048に拡大するには、およそ1.2兆GPU年の計算が必要になる。</p>
+<h3>双方向トンネルの仕組み——鍵が盗まれたら何が起きるか</h3>
+<p>公開鍵暗号の演算は、共通鍵暗号（対称鍵暗号）よりも数千倍遅い。そのためブラウザは、ウェブページ全体や動画ストリームをRSAや楕円曲線で暗号化しない。</p>
+<p>代わりにインターネットは、接続の冒頭の数ミリ秒、すなわちトランスポート層セキュリティ（TLS）ハンドシェイクにおいて<strong>ハイブリッド暗号化</strong>を用いる。</p>
+<ol><li>ブラウザは公開鍵の南京錠を用いて、ウェブサイトの身元を検証する。</li></ol>
+<ol><li>両者はその安全なハンドシェイクを用いて、一時的で使い捨ての共有パスワード、すなわちAES-256のような共通鍵セッション鍵に合意する。</li></ol>
+<ol><li>共有パスワードを両者が保持すれば、重い公開鍵の南京錠は完全に外す。ブラウザのタブを閉じるまで、AES-256を用いて高速に双方向でデータを送受信する。</li></ol>
+<p>では、攻撃者がボブの秘密鍵を<em>盗んだ</em>場合、あるいは暗号数学を破って鍵を算出した場合、何が起きるか。</p>
+<ol><li>第一に、攻撃者は完全ななりすまし能力を手に入れる。ブラウザが信頼する偽のウェブサイトを立ち上げたり、ボブが書いたかのように悪意のあるソフトウェア更新に署名したりできる。</li></ol>
+<ol><li>第二に、古いシステムでは、過去に記録された通信を開くことができる。</li></ol>
+<p>重要なことに、現代のウェブ暗号化であるTLS 1.3は、完全前方秘匿性（Perfect Forward Secrecy）によって鍵窃取の被害を限定する。ブラウザの訪問ごとに新たな1回限りの楕円曲線の秘密を生成するため、明日サーバの長期の認証鍵を盗んでも、昨日の通信を開くことはできない。</p>
+<p>しかし前方秘匿性が守るのは<em>鍵窃取</em>に対してだけである。敵対者が楕円曲線暗号の基盤となる数学そのものを破れば、記録された通信は遡って読み取り可能になる。</p>
+<h3>デジタルパスポート——証明書が200日で期限切れになる理由</h3>
+<p>公開南京錠だけでは、1つの顕著な盲点がある。「バンク・オブ・アメリカ（Bank of America）の所有物」と刻まれた南京錠が、なりすまし者から渡されたものではないと、どうやって知るのか。</p>
+<p>身元を確認するため、インターネットは公開鍵をX.509デジタル証明書に組み込む。証明書は、デジサート（DigiCert）、レッツ・エンクリプト（Let&#x27;s Encrypt）、セクティゴ（Sectigo）のような認証局（Certificate Authorities、CA）と呼ばれる信頼された審判が発行する、改ざん防止のデジタルパスポートである。スマートフォンやノートパソコンには、オペレーティングシステムに組み込まれたおよそ100から150のルートCA証明書があらかじめインストールされている。ウェブサイトを訪問するとブラウザは数ミリ秒で、そのサイトの署名チェーンをたどり、あらかじめインストールされたルート証明書まで検証する。</p>
+<p>証明書は決して永続的ではない。2026年3月に発効したCA/ブラウザフォーラム（CA/Browser Forum）の業界規則の下では、公開ウェブサイトの証明書は200日以内に期限切れとなる。この上限は2027年3月に100日へ、2029年3月までに47日へ下がる予定である。</p>
+<p>重要なのは、ウェブサイトが数か月ごとに証明書を更新する際、ブラウザは新しい証明書が旧証明書と同じ所有者によるものかどうかを確認しない点である。代わりに、ACMEプロトコル（Automatic Certificate Management Environment）を用いる自動更新ソフトウェアが、サーバに、更新の時点でドメインを実際に管理していることを証明させる。ドメインのウェブファイルやドメインネームシステム（DNS）のレコードに1回限りの暗号チャレンジトークンを公開させ、認証局が世界各地の複数の観測地点から同時にそれを検証するのである。</p>
+<p>なりすまし者が裏で不正な証明書を作ることを防ぐガードレールは2つある。ドメイン所有者は、どの機関が自サイトの証明書を発行できるかを制限するDNS規則（CAAレコード、Certification Authority Authorization）を公開する。ブラウザは、追記専用の証明書透明性（Certificate Transparency）台帳に公に記録されていない証明書をすべて拒否する。</p>
+<h3>暗号化が先にアップグレードされ、認証が今追いつこうと急ぐ理由</h3>
+<p><strong>暗号化</strong>（<em>何を</em>送るかを守ること）と<strong>認証</strong>（<em>誰と</em>話しているかを証明すること）を分けて考えれば、今週の発表の核心が説明できる。</p>
+<ul><li><strong>暗号化は遡及的な窃取にさらされる：</strong> 国家レベルの敵対者はすでに今日、暗号化されたネットワーク通信を傍受して保存している。新たな数学的進展や量子コンピュータが到来した数年後に、それを開けるためである。これは<strong>「今収穫して後で解読する」（harvest now, decrypt later）</strong>として知られる戦略である。医療記録、企業秘密、政府公電は数十年間機密を保たなければならない。そのためブラウザメーカーとクラウド事業者は、耐量子暗号化をまず配備しようと急いだ。</li></ul>
+<ul><li><strong>認証はリアルタイムで起こる：</strong> 今日ウェブサイトのハンドシェイクを記録し、5年後に時間を遡ってそのウェブサイトになりすますことはできない。デジタル署名の偽造が危険になるのは、攻撃者が実際に鍵をリアルタイムで破る能力を手にした<em>後</em>だけである。今週までエンジニアは、古典的な証明書、セキュアシェル（SSH）のホスト鍵、アプリケーションプログラミングインタフェース（API）の署名トークンの置き換えを終える猶予が2030年代まであると考えていた。AIによって加速した暗号解読が、その余裕を今消し去った。</li></ul>
+<h2>「耐量子」とは何か——なぜノイズのある格子が数学的リズムに勝るのか</h2>
+<p>耐量子暗号をめぐる経営幹部の議論を曇らせる一般的な誤解が2つある。第一に、耐量子アルゴリズムは量子コンピュータ上で動作するのではない。今日、既存のスマートフォン、ノートパソコン、データセンターサーバ上で動作する通常のソフトウェアであり、将来の量子コンピュータでさえ解けない数学的パズルを基盤とする。</p>
+<p>第二に、量子コンピュータは、より高速な「総当たり」のパスワード推測によってRSAや楕円曲線を破るのではない。力任せの推測に対して量子コンピュータが得るのは、グローバー（Grover）のアルゴリズムによる平方根オーダーの控えめな高速化だけである。セキュリティエンジニアはすでに、AES-256のような256ビット共通鍵を使うだけでこれを無効化している。</p>
+<p>むしろ、RSAと楕円曲線が量子コンピュータに破られるのは、それらの方程式が隠れた<strong>周期性</strong>、すなわち数学的リズムを持つからである。</p>
+<p>剰余演算では、数は固定された時計の文字盤を回るように扱われる。そのため基数を次々に冪乗し、公開RSA鍵で割った余りを取ると、出力は終わりのない反復周期に入る。</p>
+<p>1994年、数学者ピーター・ショア（Peter Shor）は、量子コンピュータがすべての入力を一度に量子重ね合わせへ読み込み、<strong>量子フーリエ変換</strong>を用いることで、その反復リズムを波の干渉を通じて分離し、秘密の素因数を即座に抽出できることを証明した。量子フーリエ変換は、光を周波数成分に分けるプリズムに相当する数学的手法である。</p>
+<p>この反復リズムを排除するため、米国国立標準技術研究所（National Institute of Standards and Technology、NIST）は8年間、数十の代替数学方式群を試験した。そのうえで2024年8月、最初の耐量子標準を最終版として公表した。その先頭がFIPS 203、すなわちモジュール格子ベース鍵カプセル化機構標準（Module-Lattice-Based Key-Encapsulation Mechanism Standard、ML-KEM）である。もともとは10名の暗号研究者からなる国際チームがCRYSTALS-Kyberの名で設計した。</p>
+<p>素数を時計の周りで掛け合わせる代わりに、ML-KEMは高次元の格子から錠前を構築する。512、768、あるいは1,024次元にわたって広がる点の格子であり、誤差付きモジュール学習（Module Learning With Errors）と呼ばれるパズルと組み合わされる。</p>
+<p>誤差のない純粋な幾何学的格子は完全に周期的である。浴室のタイルがあらゆる方向に同じ模様を繰り返すようなものである。サーバが誤差のない格子座標を公開すれば、攻撃者は数ミリ秒で秘密鍵を算出できる。ML-KEMは、制御されたランダムノイズを注入することで、その反復する対称性を壊す。</p>
+<p>鍵生成の際、サーバはハードウェアの熱ジッタから予測不可能な物理的エントロピーを集める。それを非線形暗号ハッシュ関数（SHAKE256）で拡張し、すべての座標に小さなランダム整数のずれ（−2、−1、0、+1、+2など）を加える。これらの不規則なずれは各点を異なる方向へ真の格子から外し、反復リズムを粉砕する。そのため古典的な近道もショアの量子アルゴリズムも、パターンに同調できない。</p>
+<p>量子耐性と高速なCPU実行と引き換えに、ML-KEMは通信サイズというエンジニアリング上のトレードオフを抱える。ML-KEM-768の公開鍵は1,184バイトで、32バイトの楕円曲線鍵よりも30倍以上大きい。</p>
+<p>現代の光ファイバや5Gネットワークでは、その追加の1キロバイトは接続に約1ミリ秒の遅延を加える。ただし、固定されたパケットサイズ上限で設定された古い企業ファイアウォールは、パッチが当てられるまで時折詰まることがある。</p>
+<h2>週末の噂が協調した国家安全保障警告へ発展した経緯</h2>
+<p>テクノロジー関係者をとらえている混乱は、72時間の間に衝突した2つの別個の展開に由来する。</p>
+<p><strong>11月28日〜29日（週末の噂）：</strong> 名前の挙がらないAI研究所がRSA-2048暗号を破ったという憶測がXで噴出した。イーロン・マスク（Elon Musk）が証拠を示さずに「数人からこれを聞いた」と返信した後、憶測は大規模に拡散した。</p>
+<p><strong>11月30日（アンソロピックの格子論文公表）：</strong> アンソロピックは格子暗号を検討する4本の理論的研究論文を公表した。その中には、NISTのML-KEMおよびモジュール格子ベースデジタル署名標準（ML-DSA）の背後にある数学を標的とする新しい量子アルゴリズムも含まれていた。独立した暗号インシデント審査グループ（Cryptography Incident Review Group）が研究を審査するまで、パニックは一時的に急上昇した。同グループはその攻撃アルゴリズムを「銀河的」（galactic）と呼んだ。現実世界に配備されたあらゆるものよりもはるかに大きい、非現実的に巨大な鍵サイズにおいてのみ既存の攻撃を上回る、という意味である。そして同グループは、ML-KEMとML-DSAが安全なままであることを確認した。</p>
+<p><strong>12月2日（連邦警告が秘密裏の取り組みを明かす）：</strong> 米国の情報・サイバーセキュリティ機関は事態の見方を一変させた。ONCDおよびCISAとの共同声明と並んで、NSAは国家安全保障システムに対する耐量子暗号への即時移行を促すプレスリリースを発表し、<em>耐量子へ向けた即時行動（Immediate Actions to Push Toward Post-Quantum）</em>と題する技術勧告を公表した。当局は、フロンティアAI企業が<em>現在配備されている</em>暗号に影響する発見を当局に非公開で伝えたと明かした。敵対者が将来の解読のために暗号化通信を積極的に収穫していると警告し、大統領令14412（Executive Order 14412）の下で招集された進行中の業界ブリーフィングにも言及した。大西洋の向こう側では、英国の国家サイバーセキュリティセンター（National Cyber Security Centre）も同様に、耐量子移行に関する緊急行動を勧告した。一方、下院国土安全保障委員会（House Homeland Security Committee）の議員は、アンソロピック、オープンAI、連邦機関との機密ブリーフィングを強く求めた。</p>
+<p><strong>12月2日遅く〜12月3日（ビッグテックの共同声明とクラウドフレアの転換）：</strong> NSAの通知から数時間後、アマゾン（Amazon）、アンソロピック、アップル（Apple）、クラウドフレア、グーグル、マイクロソフト、オープンAI、オラクル（Oracle）は、NISTの耐量子移行を可能な限り早く加速せよという米国政府の呼びかけを支持する2文の共同声明を発表した。</p>
+<p>クラウドフレアCEOマシュー・プリンス（Matthew Prince）はその後Xで、自社が機密ブリーフィングを受けたことを確認した。「これを無視するな。過小評価するな。そう、我々はあることについてブリーフィングを受けた。そう、これは重大なことだ。いいえ、まだすべての詳細を与えることはできない」と書き、防御側には「RSAあるいは楕円曲線暗号を用いるものはすべて」影響を受けていると想定するよう勧告した。</p>
+<p>暗号市場では一夜で、およそ5億8,000万ドル規模のレバレッジ清算が発生した。その後クラウドフレアは<em>プロジェクト・クォンタム・リープ（Project Quantum Leap）</em>を公表し、AIによって加速した研究がなぜ同社に全面的な耐量子対応の完了目標を2029年から2027年へ前倒しさせたかを説明した。</p>
+<p>NSAの技術勧告の行間を読むことで、著名な暗号研究者は、機密ブリーフィングがほぼ確実に何を標的とするかを素早く見抜いた。</p>
+<p><em>NSA勧告をどう捉えるか（What to Make of the NSA Advisory）</em>と題する影響力のある分析において、Go言語の暗号メンテナーのフィリッポ・ヴァルソルダ（Filippo Valsorda）は次の点を指摘した。NSAの棚卸しチェックリストは「P-384あるいはP-521以外の楕円曲線」を「EdDSA」およびペアリングベース曲線と並んで明示的に名指ししている。一方でRSAを緊急除去リストから外し、暫定的な応急策としてRSA-3072あるいはP-384を明示的に許可している。</p>
+<p>このパターンは、256ビット楕円曲線（P-256、X25519、Ed25519、およびBLS12-381のようなペアリング曲線）における、AIが発見した古典的な数学的弱点を強く指し示している。その弱点は現在、重い計算を必要とする。当局が脅威はまだ広範ではないと言う理由はここにある。しかし研究者が数学的手法を改良するにつれて、安価で実用的になる可能性がある。</p>
+<h2>「エッジの幻想」——ウェブ通信の73%が安全に見え、バックエンドが露出したままな理由</h2>
+<p>複数年にわたる移行の間にインターネットを壊さないため、ブラウザとサーバは円滑な古典的フォールバックに依存する。これはインターネット技術特別調査委員会（IETF）RFC 10024の下で標準化された仕組みである。</p>
+<p>クローム（Chrome）、サファリ（Safari）、エッジ（Edge）、ファイアフォックス（Firefox）の現行バージョンは、X25519MLKEM768と呼ばれるハイブリッドハンドシェイクを配備している。古典的楕円曲線の鍵共有と耐量子ML-KEM-768の鍵共有の双方を、冒頭のClientHelloに詰め込む方式である。</p>
+<p>ウェブサイトが耐量子暗号化に対応していれば、両者は双方のアルゴリズムでトンネルを施錠する。ウェブサイトが対応していなければ、耐量子オプションを静かに無視し、利用者に何の支障も与えずに古典的な暗号方式へフォールバックする。</p>
+<p>この継ぎ目のないフォールバックは、企業経営幹部にとって危険な盲点を作る。クラウドフレア・レーダー（Cloudflare Radar）の耐量子テレメトリによれば、クラウドフレアのグローバルエッジに到達する人によるブラウザ接続の73%がすでに耐量子暗号化で保護されている。これは主に、主要ブラウザと一握りのコンテンツ配信ネットワーク（CDN）がハイブリッドML-KEMをデフォルトで有効化したためである。</p>
+<p>しかしCDNのカーテンの向こう側では、様相は一変する。</p>
+<ul><li><strong>バックエンドオリジンサーバの80%超</strong>は、通信がCDNエッジを離れて内部ネットワークを横切った後も、なお純粋な古典的楕円曲線を用いる。</li></ul>
+<ul><li>暗号化電子メール（SMTPS/IMAPS）、リモートデスクトップ（RDP）、内部APIを含む<strong>ウェブ以外の企業プロトコルの99%超</strong>は未移行のままである。一方、インターネット上のIPエンドポイントの40%超はなお、耐量子鍵交換にまったく対応できないレガシーなTLS 1.2を使い続けている。</li></ul>
+<ul><li><strong>公開ウェブサイト証明書の100%</strong>はなお古典的RSAあるいはECDSA（楕円曲線デジタル署名アルゴリズム）署名に依存する。公開認証局が耐量子証明書の展開を開始したばかりだからである。</li></ul>
+<ul><li><strong>企業TLS検査プロキシ</strong>は、エンドツーエンドセキュリティを静かに格下げできる。企業のセキュリティ機器が耐量子対応なしに通信の途中で従業員のウェブ通信を復号すれば、内部ネットワーク区間においてブラウザの耐量子保護を剥ぎ取る。</li></ul>
+<h2>個人と日常の経営幹部が今すべきこと</h2>
+<p>個人消費者と個人機器を管理する経営幹部にとって、オープンAI研究者ジョシュア・アチャイム（Joshua Achiam）がXで示した姿勢が正しい。システム防御者でないなら、「正しい動きは基本的にじっと座って落ち着くことである」。ブラウザ、スマートフォン、クラウドベンダーのセキュリティエンジニアが、日常利用者が意識しない基盤側で、アップグレードを自動的に展開している。</p>
+<p>4つの単純な予防策を取り、ノイズは無視すること。</p>
+<ol><li><strong>あらゆる場所で自動更新を有効にすること：</strong> iOS、Android、macOS、Windows、およびウェブブラウザ（Chrome、Safari、Firefox、Edge）を予定どおり更新し続けること。ブラウザとオペレーティングシステムを更新すれば、対応したウェブサイト上でハイブリッドX25519MLKEM768保護が自動的に有効になる。</li></ol>
+<ol><li><strong>耐量子ハンドシェイクを持つメッセージングアプリを使うこと：</strong> 機密性の高い個人通信や取締役会通信については、鍵交換にすでにML-KEMを採用しているエンドツーエンド暗号化アプリ（シグナル（Signal、PQXDH）やアップルiMessage（Apple iMessage、PQ3）など）に絞ること。SMSや未対応の電子メールツールは避けること。</li></ol>
+<ol><li><strong>パニックに駆られた「量子安全」をうたう消費者詐欺を無視すること：</strong> 今日、消費者銀行口座やHTTPSウェブサイトに対する公開エクスプロイトは存在しない。今週の見出しに便乗する見慣れない第三者アプリや自称「量子でも破れない」ウォレットへ、資金やデジタル資産を移してはならない。</li></ol>
+<ol><li><strong>暗号資産の管理習慣を整えること：</strong> 個人暗号通貨を保有するなら、ウォレットアドレスの再利用を避けること。これにより、送金するまで公開鍵そのものを暗号ハッシュの背後に隠し続けることができる。ハードウェアウォレットのファームウェアを最新に保ち、ソーシャルメディアの噂に反応するのではなく公式プロトコルアップグレードを待つこと。</li></ol>
+<h2>企業のプレイブック——CTO、CISO、エンジニアリングチームのための具体的ステップ</h2>
+<p>サーバ、API、クラウドインフラ、独自ソフトウェアを運用する組織にとって、2026年12月の勧告は耐量子準備を即時の2027年実行計画へ変える。</p>
+<h3>即時行動（今後30日から90日）</h3>
+<ol><li><strong>ハイブリッド耐量子鍵交換（X25519MLKEM768）を直ちに有効にすること：</strong> すべての外部TLS 1.3ウェブプロパティ、API、VPNにおいて、「今収穫して後で解読する」窓を閉じることを優先すること。注目すべきことに、NSAの12月2日勧告はハイブリッド構成への過去の抵抗を覆した。組織がML-KEMを直ちに配備できるよう、RFC 10024の下でのハイブリッド鍵交換の構成を明示的に支持したのである。レガシーオリジンサーバに直ちにパッチを当てられない場合は、それらを耐量子対応リバースプロキシあるいは暗号化トンネルの背後に置くこと。</li></ol>
+<ol><li><strong>256ビット楕円曲線をまず監査すること：</strong> サーバ、コードベース、SSH鍵、証明書にわたってNSAの3段階暗号棚卸しを実行すること。P-256、X25519、Ed25519、ペアリングベース曲線（BLS12-381）を最高優先度の古典的依存として特定すること。</li></ol>
+<ol><li><strong>境界ファイアウォールと検査プロキシを確認すること：</strong> 企業ファイアウォール、負荷分散装置、TLS検査機器が、接続をリセットしたり内部通信を古典的曲線へ静かに格下げしたりすることなく、1,216バイトのハイブリッドClientHelloパケットを問題なく通過させることを検証すること。</li></ol>
+<ol><li><strong>クラウドおよびSaaSベンダーを今、厳しく問いただすこと：</strong> CISA、NSA、国際パートナーによるベンダー質問票ガイダンスに従い、すべての重要供給者に対して日程を明示したML-KEMおよびML-DSAロードマップを求めること。そして2027年に企業顧客からまさにそれらの質問に答えるよう、自社の製品チームを準備すること。</li></ol>
+<h3>短期アーキテクチャ（2027年）</h3>
+<ol><li><strong>内部認証のアップグレードを加速すること：</strong> デジタル署名を2030年の課題として扱ってはならない。SSHインフラをハイブリッドssh-mldsa44-ed25519鍵を用いる<strong>OpenSSH 10.6</strong>へアップグレードすること。JSON Web Token（<strong>JWT</strong>）署名を2027年ロードマップに載せ、内部認証局をNISTの耐量子署名標準<strong>ML-DSA（FIPS 204）</strong>へ移行すること。企業ソフトウェアがまだML-DSAに対応できない場合は、ML-DSAへの完全移行を計画しながら、ルート鍵に<strong>RSA-3072</strong>あるいは<strong>P-384</strong>を用いるというNSAの暫定応急規則に従うこと。</li></ol>
+<ol><li><strong>2027年初頭の耐量子証明書のためにWebPKIパイプラインを自動化すること：</strong> 公開TLS証明書はすでに200日に上限設定され、47日へ縮小しつつある。ACME自動化を通じて手動の証明書管理を排除し、サーバが耐量子WebPKI（ウェブ公開鍵基盤）証明書を取り込めるようTLSスタックを今更新すること。その中には、クラウドフレアが2027年第1四半期に発行開始を計画する<strong>マークルツリー証明書（Merkle Tree Certificates）</strong>も含まれる。</li></ol>
+<ol><li><strong>パッチ不可能なハードウェアを隔離し、調達規則を書き換えること：</strong> ファームウェア署名アンカーが耐量子更新を受け入れられない配備済みIoT機器、産業コントローラ、ネットワーク機器を特定すること。それらを耐量子ゲートウェイの背後に隔離し、すべての新規ベンダー契約においてNIST FIPS 203/204/205対応を義務付けること。</li></ol>
+<h2>分かっていること、秘密のままのこと、次に注視すべきこと</h2>
+<p>2026年12月第1週の騒動が収まるにつれて、テクノロジー指導者は、検証された事実と機密のまま残る不明点を分けて考えられるようになる。</p>
+<p>分かっているのは次の点である。共通鍵暗号化（AES-256）とビット長の大きい暗号ハッシュ（SHA-384およびSHA-512）は岩のように堅固なままである。NISTの格子標準（ML-KEMおよびML-DSA）は、アンソロピックの理論的格子研究と連邦精査の双方に耐えた。今日インターネット通信を破る実用的エクスプロイトは存在しない。</p>
+<p>経営幹部ブリーフィングの背後で機密あるいは厳重保持のままなのは、どのフロンティアAI研究所が発見を行ったか、弱められたのが正確にはどの数学方程式か、攻撃実行に必要な計算コストはどれほどか、そしてそれらの知見が公表されるかどうか、公表されるとすればいつかである。</p>
+<p>この件が今後12か月でどう展開するかを追跡するCTO、取締役会、政策ウォッチャーにとって、4つのシグナルが、2026年の暗号騒動が秩序あるインフラアップグレードのままか、現実の運用上の緊急事態へ転じるかを分ける決定的な要素になる。</p>
+<ul><li><strong>攻撃の最適化：</strong> 学術研究者あるいは独立した研究者が256ビット楕円曲線に対する古典的攻撃を独立に再発見し最適化し、計算コストを国家レベルのスーパーコンピュータから商業クラウドの予算水準まで引き下げるかどうか。</li></ul>
+<ul><li><strong>公開WebPKI展開：</strong> 主要認証局とブラウザベンダーが、従来のML-DSAチェーンとマークルツリー証明書の双方について、耐量子証明書を2027年初頭のパイロットから全面的な本番運用へどれほど速く移すか。</li></ul>
+<ul><li><strong>サプライチェーン調達圧力：</strong> 企業購入者が、SaaS、金融、クラウドベンダーにわたって拘束力のある2027年耐量子契約義務を課すクラウドフレアの先導にどれほど速く従うか。</li></ul>
+<ul><li><strong>継続的AI暗号解読：</strong> フロンティアAIモデルが、半世紀にわたって挑戦を受けることなく維持されてきた数学的仮定における微妙な構造的近道を発見し続けるかどうか。それにより、単一アルゴリズムではなく自動化された暗号アジリティが企業レジリエンスの恒久的ベースラインとなる。</li></ul>
+<p>歴史の大部分を通じて、インターネットの信頼は静かな確信に依拠していた。すなわち、ある数学的扉は、あらゆる機械にとって押し開けるには重すぎるという確信である。今、人工知能は暗号を、設定後は意識しなくて済むユーティリティから、絶えず変化する軍拡競争へ変えた。</p>
+<p>この次の時代に繁栄する組織は、次にどの方程式が破れるかを推測する組織ではない。鍵が回る前に錠前を交換するアジリティを構築する組織である。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-83.html"><img src="images/83.jpg" alt="" loading="lazy"><span><span class="rel-t">NSAの暗号警告後、元海軍の暗号専門家は鍵交換の更新をデジタル署名より優先するよう推奨</span><br><span class="rel-m">VentureBeat　登録 2026-12-08</span></span></a><a class="rel" href="article-63.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">AIエージェントが自らのワークフローを書き換えるとき、一度きりの安全性審査では足りなくなる</span><br><span class="rel-m">VentureBeat　登録 2026-12-07</span></span></a><a class="rel" href="article-52.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">自信満々の誤答1つで社員はAIから離れる　VCがそのリスクを前提にClaude連携を構築した方法</span><br><span class="rel-m">VentureBeat　登録 2026-12-06</span></span></a><a class="rel" href="article-42.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Qwen4-35B-A3Bが登場：小型・高速・低価格のApache 2.0オープンモデルが標準的なノートPCで動作</span><br><span class="rel-m">VentureBeat　登録 2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/security/the-great-cryptography-crisis-of-2026-whats-happening-and-what-should-you-do-about-it">https://venturebeat.com/security/the-great-cryptography-crisis-of-2026-whats-happening-and-what-should-you-do-about-it</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
