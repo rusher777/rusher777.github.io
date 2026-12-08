@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIの暗号をめぐる騒ぎがあぶり出した、消えないコミュニケーションの問題</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIの暗号をめぐる騒ぎがあぶり出した、消えないコミュニケーションの問題</h1>
+<p class="title-en">AI’s cryptography scare exposed a communication problem that isn’t going away</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-08</span><span>原文 2026-12-07</span><span>James O&#x27;Donnell</span><span>AI</span></div>
+<img class="hero" src="images/64.jpg" alt="AIの暗号をめぐる騒ぎがあぶり出した、消えないコミュニケーションの問題">
+<button class="fav-btn fav-btn-text" type="button" data-id="64" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>先週、Anthropicの格子暗号研究をめぐって、人工知能（AI）が暗号を破ったのではないかという臆測や警告が相次いだ。実際の成果は、誰も想像できないほど大規模な量子コンピューターを必要とするもので、差し迫った危険をもたらすものではないとされた。それでも米国家安全保障局（NSA）を含む政府機関はより強固な暗号化への移行を促し、NSAは「即時」の移行を勧告した。OpenAI、Anthropic、Cloudflareは、移行目標を早ければ2027年初めへと前倒しすると発表した。マサチューセッツ工科大学（MIT）の研究者は、証拠のないパニックへの憤りをあらわにする一方、この分野が実際に急速に進展していることへの警戒も示している。本稿は、AIが私たちの依存するものを破りかねない事態に際し、業界と米政府が国民とどれほどうまくコミュニケーションを取れるのかという問題が今回の騒ぎで露呈し、今後も残り続けると論じる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>AnthropicはClaudeを用いて、何者かが現存する最も先進的な暗号技術である格子暗号を破るための方法を見出したが、その実行には誰も想像できないほど大規模な量子コンピューターが必要となる。</li><li>米国家安全保障局（NSA）を含む、サイバーセキュリティに関わる3つの政府機関は、最近の突破口が差し迫った危険をもたらすものではないとしつつ、より強固な暗号化への移行を促した。NSAは「即時」の移行を勧告した。</li><li>OpenAIとAnthropicは、インターネットを保護する暗号技術の一部に弱点を見つけたと主張した。OpenAIは、その弱点は基礎となる数学に常に存在してきたものであり、国民への差し迫った脅威ではないと付け加えた。</li><li>OpenAI、Anthropic、Cloudflareは、より強固な暗号化への移行目標日を、数年先から早ければ2027年初めへと前倒しすると発表した。</li><li>著者は、本当に警戒すべき突破口と無害な突破口とを区別する能力が悪化しているように思えると指摘する。AI業界は、国民からの信頼をわずかしか得ていない状態で事業を展開している。</li></ul>
+<p>本記事は当初、人工知能（AI）に関する週刊ニュースレター『The Algorithm』に掲載されたものである。同様の記事をいち早くメールで受け取りたい場合は、こちらから登録できる。</p>
+<p>暗号技術とは、銀行情報や国家機密といった機密データを、極めて難解な数学の背後に隠す仕組みである。正常に機能している間、話題に上ることはめったにない。ところが先週は、AIに関わる人々の話題がこの一点に集中したかのようだった。一連のAIによる突破口は、AI業界のリーダーたちが長らく警告してきた種類の危機への予行演習となった。私たち全員が依存するものをAIが破りかねない事態に直面したとき、業界と米政府は国民とどれほどうまくコミュニケーションを取れるのか。</p>
+<p>予行演習として見れば、結果は大失敗だった。その一部始終を間近で見ていたのが、マサチューセッツ工科大学（MIT）のコンピューター科学教授、ヴィノド・ヴァイクンタナタンである。騒動の発端は、ヴァイクンタナタンが11月にMITで開いた非公開の会合だった。第一線の暗号研究者たちが集まり、Anthropicから送られてきた新たな研究について議論したのである。Anthropicのチームは、Claudeを用いて、何者かが現存する最も先進的な暗号技術である格子暗号を破るための方法を見つけていた。ただし、その方法の実行には、誰も想像できないほど大規模で、構築はなおさら困難な量子コンピューターが必要となるはずだった。</p>
+<p>結果が公表される前、Anthropicの研究者スティーブ・ワイスはXに、説明を加えることなく、「暗号技術の強靭性を確保する計画を立てる」ために集まるグループについて投稿した。Anthropicが一部の暗号技術を破ったのではないかという噂が広がり始めた。たとえまだ破っていなかったとしても、遠からず破られることになるだろうと推測する観察者もいた。</p>
+<p>翌日、Anthropicは論文と、その期待外れの結果を公表した。続く先週木曜日には、米国家安全保障局（NSA）を含む、サイバーセキュリティに関わる3つの政府機関が、過去に発していた警告を改めて発した。企業は、強力な量子コンピューターと先進的なAIが存在する世界でも安全を保てる、より強固な暗号化へ移行すべきだという内容である。声明は最近の突破口に言及しながらも、それらが差し迫った危険をもたらすものではないと述べた。それでもNSAは、より強固な暗号化への「即時」の移行を勧告した。主要なAI企業も、同じ勧告を盛り込んだ声明に共同で署名した。</p>
+<p>これを受け、イーロン・マスクは、誰の暗号資産も安全ではないとツイートした。ただし、それは事実ではなかった。サイバーセキュリティ企業Cloudflareの最高経営責任者（CEO）、マシュー・プリンスも、「これはもはや訓練ではない」と投稿した。</p>
+<p>「証拠の欠片もないのに人々が振りまくパニックに、かなり腹が立ってきていた」とヴァイクンタナタンは言う。「ソーシャルメディアには、注目を集めるのが本当に好きで、陰謀論を売り込むのが本当に好きな人たちがいる」</p>
+<p>しかしヴァイクンタナタンは、問題はこの分野が今、実際に非常に速いペースで進んでいることだと警告もした。AIは突破口を次々に開いており、かつて安全だと考えられていた暗号技術の欠陥を実際に見つける可能性がある。</p>
+<p>私たちに「落ち着くように」と指示する声明と「これは訓練ではない」と宣言する声明が同時に相次ぐなかでは、企業であれ政府機関であれ、それぞれがどのような情報に基づいて動いているのかを知ることは極めて難しい。たとえばプリンスは、新しい発見について「説明を受けた」と漠然と主張していた。だが、それが指していたのはAnthropicの期待外れの結果ではなく、その後に得られた、より目覚ましい結果だった可能性がある。</p>
+<p>週末にかけて、その見方が裏付けられたように思われた。OpenAIとAnthropicは各社のサイトに共同のブログ記事を掲載し、「インターネットを保護している暗号技術の一部に弱点」を見つけたと主張した。ただしOpenAIは、これらの弱点は「基礎となる数学に存在し、常に存在してきた」ものであり、「国民に対する差し迫った脅威ではない」と付け加えた。それでも両社とCloudflareは、より強固な暗号化へ切り替える目標日を、数年先から早ければ2027年初めへと前倒しすると発表した。</p>
+<p>しかし、サイバーセキュリティは、私たち全員がAIによる大きな混乱を真っ先に実感する領域になる可能性がある。米中間選挙が証明したように、AI業界はすでに、国民からの信頼をわずかしか得ていない状態で事業を展開している。</p>
+<p>暗号技術をめぐるこれらの公表があったのは、ジェンセン・フアンが米議会で証言したのと同じ週である。潜在的な暗号技術の危機を国民が理解する手助けをするうえで最も適した立場にあるシリコンバレーの業界関係者の一部は、フアンの支持にも回っていた。しかもそれは、フアンとアリス・フアンとの関係に関する、深く憂慮すべき詳細が明らかになるなかでのことだった。その詳細には、彼女の会社がNvidiaのチップを密輸していた可能性があると判明した後も、二人の不倫関係が数か月間続いていたことが含まれていた。長く警告されてきたようなAIの危機に際し、国民がこれらの関係者を信頼できると示す兆しを必要としていたまさにそのときに、国民が得たのはその正反対だった。</p>
+<p>暗号技術における突破口は、今後も次々に開かれる可能性が高い。だが、本当に警戒すべきものと無害なものとを区別する私たちの能力は、悪化しているように思える。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-72.html"><img src="images/72.jpg" alt="" loading="lazy"><span><span class="rel-t">InstinctとDoorDash、エージェント主導の配送で提携</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-71.html"><img src="images/71.jpg" alt="" loading="lazy"><span><span class="rel-t">エヌビディアと中国の規制当局との秘密の合意が、中国のAIラボの追い上げを後押しした</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-70.html"><img src="images/70.jpg" alt="" loading="lazy"><span><span class="rel-t">Suno、AI生成音楽の線引き見直しを目指し新ラベル導入を計画</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-69.html"><img src="images/69.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、学校銃撃訴訟の訴え却下を求める　判事はChatGPT会話記録の非公開要請を退ける</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/">https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
