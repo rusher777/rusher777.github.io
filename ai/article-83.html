@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>NSAの暗号警告後、元海軍の暗号専門家は鍵交換の更新をデジタル署名より優先するよう推奨</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>NSAの暗号警告後、元海軍の暗号専門家は鍵交換の更新をデジタル署名より優先するよう推奨</h1>
+<p class="title-en">After the NSA&#x27;s encryption warning, a former Navy cryptologist recommends upgrading key exchange before digital signatures</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-08</span><span>原文 2026-12-04</span><span>Louis Columbus</span><span>AIセキュリティ</span></div>
+<img class="hero" src="images/83.jpg" alt="NSAの暗号警告後、元海軍の暗号専門家は鍵交換の更新をデジタル署名より優先するよう推奨">
+<button class="fav-btn fav-btn-text" type="button" data-id="83" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>英国立サイバーセキュリティセンター（NCSC）は、暗号に関する新たな発見が現在使われているアルゴリズムに影響することを確認した。米国家安全保障局（NSA）は耐量子暗号への移行を直ちに加速するよう勧告した。両機関とも、影響を受けるアルゴリズムは明らかにしていない。米国のサイバーセキュリティ当局者は共同声明で、差し迫った、かつ広範な脅威ではないと述べた。退役した海軍の主任暗号専門家チェイス・カニンガムは、今日記録された暗号化通信は、それを守る暗号が破られれば将来復号される可能性があると指摘する。そのため、長期間の機密性が求められるデータを扱う接続では、証明書やデジタル署名より先に耐量子鍵交換を優先すべきだという。例外は、ファームウェア署名など、長期にわたる信頼性が必要な署名である。カニンガムは、NSA勧告の指示内容が同局の未開示事項への手がかりになると見ている。今四半期の対応として、インターネットに面したトランスポート層セキュリティ（TLS）、仮想プライベートネットワーク（VPN）、Secure Shell（SSH）のスキャン、認証局と組織が発行する証明書の棚卸し、上位20社のベンダーへの書面での問い合わせを推奨した。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>NCSCは、暗号に関する新たな発見が現在使われているアルゴリズムに影響することを確認した。影響対象はNSAと同様に明らかにしておらず、既存の移行スケジュールも変更していない。</li><li>NSAは国家安全保障システムの所有者、運用者、ベンダーに対し、耐量子暗号への移行を「直ちに加速」するよう勧告した。米国のサイバーセキュリティ当局者は共同声明で、差し迫った、かつ広範な脅威ではないと述べた。</li><li>チェイス・カニンガムは、インターネットに面したTLSやVPN、拠点間トンネルで長期間の機密性が求められるデータを扱う場合は、鍵交換を最優先にすべきだと推奨した。</li><li>カニンガムは、証明書や署名の更新はより大きな作業だとしたうえで、今日記録された暗号化通信が、それを守る暗号が破られれば将来復号される可能性があることを鍵交換優先の理由に挙げた。ファームウェア署名など、長期の信頼性が必要な署名は例外とした。</li><li>Googleは、Chromeが2027年3月15日に楕円曲線デジタル署名アルゴリズム（ECDSA）P-256を使う認証局の鍵への信頼を打ち切る方針だと発表した。影響を受ける証明書チェーンを使うウェブサイトの運営者は、期限前に証明書チェーンを置き換えなければならない。</li><li>カニンガムは今四半期の対応として、インターネットに面したTLSエンドポイント、VPN、SSHサービスのスキャン、認証局と組織が発行する証明書の棚卸し、上位20社のベンダーへの耐量子暗号の対応時期と対応製品バージョンに関する書面での問い合わせを推奨した。</li></ul>
+<h2>NSAの暗号警告後、元海軍の暗号専門家は鍵交換の更新をデジタル署名より優先するよう推奨</h2>
+<p>The Recordによると、英国立サイバーセキュリティセンター（NCSC）は木曜日、暗号に関する新たな発見が現在使われているアルゴリズムに影響することを確認した。その前日、米国家安全保障局（NSA）は、国家安全保障システムの所有者、運用者、ベンダーに対し、量子コンピューターによる攻撃に耐えるよう設計された耐量子暗号への移行を「直ちに加速」するよう勧告した。両機関とも、この発見がどのアルゴリズムに影響するかは明らかにしていない。</p>
+<p>米国のサイバーセキュリティ当局者は共同声明で、これらの発見は差し迫った、かつ広範な脅威ではないと述べた。NCSCは既存の移行スケジュールを変更していない。</p>
+<p>NSAによると、フロンティアAI（最先端の人工知能モデル）企業各社がこれらの発見を米国政府に開示した。The Recordによると、NCSCの最高技術責任者オリー・ホワイトハウスは木曜日、記者団に対し、この発見はAnthropicが月曜日に公表した研究とは「同じ土俵で比べられるものではない」と述べた。同研究は、量子コンピューターが耐量子暗号アルゴリズムをどう攻撃し得るかを検討したものである。</p>
+<p>業界全体で「Dr. Zero Trust」として知られる、退役した海軍の主任暗号専門家チェイス・カニンガムはVentureBeatに対し、企業は、長期間の機密性が求められるデータを扱う接続については、耐量子鍵交換への移行を優先すべきだと述べた。「最終目標については何も変えるな。変えるのは、有効化の順番だ」とカニンガムは述べた。</p>
+<h2>なぜ鍵交換を優先するのか</h2>
+<p>カニンガムはこの問題を、通信を収集する情報機関の視点から捉える。</p>
+<p>「保存コストは安い。だから、大量に手に入れやすいもの、つまり標的が所有していないネットワークを通る通信を集める。そして、価値を保ち続けるものを取っておく」とカニンガムは述べた。「情報源の身元や兵器の設計、交渉上の立場、医薬品の配合、合併計画、個人の医療記録といったものは、10年後でも何らかの価値がある」</p>
+<p>「優先順位は二つの問いで決めよ。一つは、どれだけ長く秘密にしておかなければならないか。もう一つは、そのデータが、記録され得る形で保護された状態で建物の外に出るかだ」と同氏は述べた。「この基準では、インターネットに面したトランスポート層セキュリティ（TLS）や仮想プライベートネットワーク（VPN）、拠点間トンネルで長期間の機密性が求められるデータを扱う場合、鍵交換が最優先になる」</p>
+<p>証明書や署名の更新は、より大きな作業だとカニンガムは述べた。それでも鍵交換を最優先とするのは、今日記録された暗号化通信が、それを守る暗号が破られれば将来復号される可能性があるからである。例外は、ファームウェア署名など、長年にわたり信頼性を保つ必要がある署名である。</p>
+<p>「こうしたことが侵害報告書に載ることは決してない。記録された通信について、誰も受領証を渡してはくれないからだ」とカニンガムは述べた。「すべての電子メールを最重要資産のように扱うな。5年後に重要でなくなるなら、最優先事項にはならない」</p>
+<p>一部の証明書については、更新を早める必要が生じる可能性がある。Googleは木曜日、Chromeが2027年3月15日に、楕円曲線デジタル署名アルゴリズム（ECDSA）P-256を使う認証局の鍵への信頼を打ち切る方針だと発表した。影響を受ける証明書チェーンを使うウェブサイトの運営者は、期限前に証明書チェーンを置き換えなければならない。</p>
+<h2>NSAの勧告が示唆している可能性</h2>
+<p>カニンガムは、NSAの勧告の指示内容が、同局が開示していない事項への手がかりになると見ている。</p>
+<p>「修飾語ではなく、指示そのものを見よ。当局が理由を明かせないとき、当局は何をすべきかを示す。その『何をすべきか』にこそ情報が含まれている」とカニンガムは述べた。</p>
+<p>同氏は、暗号技術の棚卸しでP-384とP-521以外の楕円曲線が含まれていないか確認するよう求める指示と、TLSのハイブリッド鍵交換を認める規定を指摘し、これはNSAの従来の勧告からの変更を示すものだと述べた。</p>
+<p>暗号技術者フィリッポ・ヴァルソルダは、この勧告を、広く使われている256ビット楕円曲線が従来考えられていたより脆弱である可能性を示すものと解釈した。同氏は、この発見は量子コンピューターを要しない攻撃に関するものだと見ている。ただし、P-256などビット長の小さい曲線は、国家安全保障システムに関するNSAの既存の基準ではすでに除外されていた。両機関とも、これらの曲線が破られたとは確認していない。</p>
+<p>「あらゆる兆候から判断すると、量子ハードウェアの進展があったわけではない。重大な脅威には、現時点では存在しない相応のハードウェア面の突破口が必要になるだろう」とカニンガムは述べた。</p>
+<h2>カニンガムが推奨する今四半期の棚卸し確認3点</h2>
+<p>すでに耐量子移行計画を持つ企業に対し、カニンガムは、暗号アルゴリズムを単にRSAや楕円曲線暗号（ECC）と記すのではなく、曲線のサイズを記録するよう推奨する。</p>
+<p>「朗報は、本物のゼロトラスト・プログラムは、作業の半分をすでに終えていることだ」とカニンガムは述べた。「保護すべき対象（プロテクトサーフェス）とトランザクションの流れをマッピングした。棚卸しは、表にもう一列加えることだ。どのアルゴリズムがその流れを守っているか、どの製品で、どのパッチレベルで、誰が責任者か」</p>
+<p>カニンガムは今四半期に3つのステップを推奨する。</p>
+<ol><li>インターネットに面したTLSエンドポイント、VPN、Secure Shell（SSH）サービスのすべてをスキャンする。</li></ol>
+<ol><li>すべての認証局と、組織が発行するすべての証明書を棚卸しする。</li></ol>
+<ol><li>組織の上位20社のベンダーに、耐量子暗号への対応時期と、対応する製品バージョンを書面で問い合わせる。</li></ol>
+<p>「これらのいずれも、アイデンティティ管理の予算からは支払われない」とカニンガムは述べた。「私たちが暗号のことで人々を慌てさせている間も、攻撃者は依然としてログインを続けている」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-84.html"><img src="images/84.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年の暗号大危機——何が起き、どう対応すべきか</span><br><span class="rel-m">VentureBeat　登録 2026-12-08</span></span></a><a class="rel" href="article-63.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">AIエージェントが自らのワークフローを書き換えるとき、一度きりの安全性審査では足りなくなる</span><br><span class="rel-m">VentureBeat　登録 2026-12-07</span></span></a><a class="rel" href="article-52.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">自信満々の誤答1つで社員はAIから離れる　VCがそのリスクを前提にClaude連携を構築した方法</span><br><span class="rel-m">VentureBeat　登録 2026-12-06</span></span></a><a class="rel" href="article-42.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Qwen4-35B-A3Bが登場：小型・高速・低価格のApache 2.0オープンモデルが標準的なノートPCで動作</span><br><span class="rel-m">VentureBeat　登録 2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/security/after-the-nsas-encryption-warning-a-former-navy-cryptologist-recommends-upgrading-key-exchange-before-digital-signatures">https://venturebeat.com/security/after-the-nsas-encryption-warning-a-former-navy-cryptologist-recommends-upgrading-key-exchange-before-digital-signatures</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
