@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>海洋抑止戦略の実現手段――数百基のオーストラリア衛星</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>海洋抑止戦略の実現手段――数百基のオーストラリア衛星</h1>
+<p class="title-en">Enablers for a maritime deterrence strategy: hundreds of Australian satellites</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-09</span><span>原文 2026-12-09</span><span>Malcolm Edgar</span><span>The Strategist</span></div>
+<img class="hero" src="images/192.jpg" alt="海洋抑止戦略の実現手段――数百基のオーストラリア衛星">
+<button class="fav-btn fav-btn-text" type="button" data-id="192" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>オーストラリアの衛星コンステレーションは、同国の海洋接近路で拒否戦略を支える持続的な海洋監視を可能にし得る。衛星群は、数千発の陸上配備型打撃ミサイルの配備と運用に必要な統合的な指揮状況図を構成するデータの大半を供給する。著者が「前方拒否のための統合アーキテクチャ」と呼ぶ構想全体は、AUKUSの原子力潜水艦戦力が実効性を発揮するはるか以前に、侵略者を海洋接近路から遠ざける方策を示す。ICEYEのGen5合成開口レーダー衛星101基は艦船の探知と高解像度撮像を担い、ELINTと通信を担う180基の衛星群は放射源の位置特定、飛行中ミサイルの更新、Link 16の放送、PNTの代替手段を提供する。抗堪性は冗長性、レーザーリンク、国内の冗長な地上局で確保され、2つのコンステレーションと地上局の費用は150億〜180億豪ドルと推定される。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>ICEYEのGen5合成開口レーダー衛星101基をオーストラリア戦域向けの軌道に配置し、昼夜を問わず雲越しに海洋を走査して艦船を探知・追跡し、解像度11cmの高解像度画像で艦艇の種別や地上目標を識別できる</li><li>ELINT・通信衛星180基は、3〜4基の三角測量で敵の放射源を1km以内の精度で特定し、SAR衛星の高解像度画像と無線周波シグネチャーを組み合わせて海軍艦艇などの目標を識別する</li><li>通信基盤はLバンド、衛星間レーザーリンク、Kuバンドを組み合わせ、飛行中の長距離打撃ミサイルの斉射を更新して複数方向から同時到達させ、Link 16の放送で既存のADF・同盟国部隊の効果を大幅に高め得る</li><li>PNTペイロードは、妨害などで米国GPSの利用が拒否された場合の代替手段となる。本格的な整備にはADF全域への追加のPNT受信機の展開が必要である</li><li>抗堪性は、1基を失ってもサービスが崩壊しない規模、妨害が極めて難しいレーザーリンク、オーストラリア領内でのダウンリンク、東西両海岸の冗長な地上局と路上機動可能な予備ユニットで確保される</li><li>2つのコンステレーションと地上局の推定費用は150億〜180億豪ドルである。オーストラリアが所有・運用し、広域監視・偵察とネットワーク化戦闘を自立的に行う能力を目指す</li></ul>
+<h2>海洋抑止戦略の実現手段――数百基のオーストラリア衛星</h2>
+<p>オーストラリアの衛星コンステレーションは、同国の海洋接近路で拒否戦略を支える持続的な海洋監視を可能にし得る。</p>
+<p>衛星群は、数千発の陸上配備型打撃ミサイルの配備と運用に必要な統合的な指揮状況図を構成するデータの大半を供給する。私が「前方拒否のための統合アーキテクチャ（Joint Architecture for Forward Denial）」と呼ぶ構想全体は、AUKUSの原子力潜水艦戦力が実効性を発揮するはるか以前に、オーストラリアがいかに侵略者を海洋接近路から遠ざけ得るかを示す。</p>
+<p>宇宙からのセンシングにより、希少な航空機・艦艇への監視需要を抑えつつ、ミサイル戦力とその指揮統制に必要な情報を供給できる。提案は、艦船の探知と撮像を担う合成開口レーダー（synthetic aperture radar、SAR）衛星と、電波放射源の位置特定とデータ中継を担う電子情報（electronic intelligence、ELINT）・通信コンステレーションを組み合わせたものである。</p>
+<p>衛星のタスキング、データ、地上局をオーストラリアが管理することで、危機時にも適時にアクセスできる。</p>
+<p>本稿は、統合アーキテクチャの詳細を検討する3本の記事のうち2本目である。第1回ではミサイル戦力を扱い、第3回では標定ネットワークを検討する。</p>
+<h2>2つのコンステレーション</h2>
+<p>統合アーキテクチャ構想では、2つの衛星コンステレーションが作戦基盤を担う。</p>
+<p>第1の低軌道コンステレーションは、フィンランドの宇宙・防衛企業ICEYEのGen5合成開口レーダー衛星を用いる。101基をオーストラリア戦域向けに最適化した軌道に配置する。衛星群は我が国の海洋戦域を絶えず走査し、水上艦艇を発見・追跡する。高解像度撮像モードでは解像度は11cmに達し、艦艇の種別や、駐機中の航空機・車両などの地上目標を識別できる。</p>
+<p>レーダー画像衛星は昼夜を問わず有効であり、熱帯地域で頻繁に地表を覆う雲越しに観測できる。これらの衛星が統合アーキテクチャの「目」となる。</p>
+<p>第2のコンステレーションは180基の衛星からなる。第1の役割はELINTであり、下方のレーダーなど無線周波の放射を傍受する。3〜4基で三角測量すれば、戦域全域の敵の放射源を1km以内の精度で位置特定できる。次にSAR衛星へ当該地点の高解像度撮像を指示できる。無線周波シグネチャーと高解像度画像を組み合わせれば、海軍艦艇のような潜在的目標を識別できる。</p>
+<p>このコンステレーションの第2の役割は、統合標定ネットワークの通信基盤を提供することである。敵海軍タスクグループが機動する間も、統合アーキテクチャの長距離打撃ミサイルの斉射を飛行中に更新し、複数方向から同時に目標へ到達させられる。</p>
+<p>同じ通信基盤は、米国と同盟国が用いる標準的な見通し線内戦術データリンクであるLink 16を放送できる。既存のオーストラリア国防軍（Australian Defence Force、ADF）および同盟国の航空機や艦艇は、標定データを受信できる。この能力はADFの他の戦力の効果を大幅に高め得る。これについては、統合アーキテクチャのネットワーク化戦闘を扱う本連載の第3回で論じる。</p>
+<p>通信基盤は3種類のリンクを組み合わせる。Lバンド無線は、飛行中のミサイルと現場の部隊へのデータリンクを担う。全天候で使え、小型・低出力のアンテナにも届く。衛星間レーザーリンクはメッシュを形成し、妨害が極めて難しい細いビームでデータをオーストラリア上空の衛星まで中継する。Kuバンド無線は、容量の大きい画像や追尾データをADF地上局へ送る。</p>
+<p>この衛星コンステレーションの第3の役割は、位置・航法・時刻（positioning, navigation and timing、PNT）ペイロードを搭載することである。妨害など敵の行動で米国の全地球測位システム（Global Positioning System、GPS）の利用が拒否された場合の代替手段となる。この能力を本格的に整備するには、ADF全域に追加のPNT受信機を展開する必要がある。</p>
+<p>役割ごとに軌道配置を最適化するため、2つの別個のコンステレーションが必要である。レーダー衛星の軌道面には、オーストラリア戦域への頻繁な再訪が求められる。一方、ELINT・通信衛星は、常に少なくとも3〜4基がADFのアセットと敵部隊の双方を見通せる位置にある必要がある。</p>
+<h2>抗堪性</h2>
+<p>現代の戦争において、衛星は不可欠な支援基盤であり、格好の標的でもある。統合アーキテクチャの衛星の抗堪性は、複数の手段で確保される。</p>
+<p>コンステレーションは、1基を失えば能力は低下してもサービスが崩壊しない規模に設計されている。通信はコンステレーション全域を結ぶレーザーリンクで守られ、敵の妨害を受ける余地は小さい。ダウンリンクは、敵部隊から遠く離れたオーストラリア領内で行う。</p>
+<p>衛星と地上の間のリンクを精密打撃から守るため、東西両海岸に冗長な地上局を置き、路上機動可能な予備ユニットがさらにこれを補う。</p>
+<h2>調達と費用</h2>
+<p>迅速な取得が鍵となる。フィンランドのICEYEは、こうした用途で既に広く使われているSAR衛星を供給できる。ELINT・通信衛星は、軍向けに迅速な納入実績のあるRocket LabやAndurilなどの民間パートナーが開発し得る。</p>
+<p>2つの衛星コンステレーションと地上局の費用は、150億〜180億豪ドル（A$15 billion to $18 billion）と推定される。オーストラリアが所有・運用し、同戦域全域で広域監視・偵察とネットワーク化戦闘を自立的に行う能力をもたらす。</p>
+<p>本連載の最終回では、統合アーキテクチャがいかにネットワーク戦闘を可能にし、既存のオーストラリア戦力の殺傷力をはるかに高めるかを論じる。</p>
+<p>著者注：マルコム・エドガー（Malcolm Edgar）は、退職したソフトウェア・アーキテクト兼最高技術責任者（chief technology officer）である。</p>
+<p>画像キャプション：ICEYE Gen5合成開口レーダー衛星の画像：ICEYE。</p>
+<p>AIは本記事のアイデアに一切寄与していない ― マルコム・エドガー。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-193.html"><img src="images/193.jpg" alt="" loading="lazy"><span><span class="rel-t">見落とされてきたオーストラリア防衛の脆弱性は金融面にある</span><br><span class="rel-m">ASPI　登録 2026-12-09</span></span></a><a class="rel" href="article-195.html"><img src="images/195.jpg" alt="" loading="lazy"><span><span class="rel-t">時間こそ、重要鉱物における中国の隠れた優位である</span><br><span class="rel-m">ASPI　登録 2026-12-09</span></span></a><a class="rel" href="article-194.html"><img src="images/194.jpg" alt="" loading="lazy"><span><span class="rel-t">有事における中露協力は日本の防衛を分散させかねない</span><br><span class="rel-m">ASPI　登録 2026-12-09</span></span></a><a class="rel" href="article-182.html"><img src="images/182.jpg" alt="" loading="lazy"><span><span class="rel-t">豪州のSSN事業は、国防予算の「頂点捕食者」と化した</span><br><span class="rel-m">ASPI　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/enablers-for-a-maritime-deterrence-strategy-hundreds-of-australian-satellites/">https://www.aspistrategist.org.au/enablers-for-a-maritime-deterrence-strategy-hundreds-of-australian-satellites/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
