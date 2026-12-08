@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>コーディングエージェントは社会科学を加速できるか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>コーディングエージェントは社会科学を加速できるか</h1>
+<p class="title-en">Can coding agents accelerate social science?</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-08</span><span>原文 2026-12-07</span><span>Thomas Lyttelton、Maxim Massenkoff、Nathan Wilmers</span><span>Anthropic</span></div>
+<img class="hero" src="images/87.jpg" alt="コーディングエージェントは社会科学を加速できるか">
+<button class="fav-btn fav-btn-text" type="button" data-id="87" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>著者らは、コーディングエージェントをまだ使っていない定量研究を行う社会科学者400人にClaude Codeをランダムに提供し、対照群560人と、先行して導入していた研究者248人と比較する6か月間のランダム化比較試験を実施した。提供を受けた処置群では、データクリーニング、分析、頑健性の検証へのAI利用が対照群より高く、実証研究プロジェクトの開始数も対照群より14%多かった。しかし6か月時点では、論文の投稿・公開本数と、自動評価モデルによる質の評価は対照群と同水準であった。一方、早期導入者は対照群より多くの論文を投稿・公開し、質の評価も高かった。著者らは、コーディングの高速化だけでは不十分である可能性があり、データの入手や執筆といったボトルネックへの適用を含め、研究ワークフロー全体の大幅な変更が必要である可能性が高いと示唆している。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>定量研究を行う社会科学者の間でコーディングエージェントを日常的に使う割合は、実験による導入分を除く推定で、2026年3月の20%から10月の40%へ上昇した。</li><li>Claude Codeを2か月間無償提供された処置群は、対照群よりデータクリーニング（34%対25%）、分析（42%対35%）、頑健性の検証（39%対28%）にAIを使う割合が高かった。</li><li>無償期間の終了後にClaude Maxへ課金した割合は、処置群で31%と、対照群の14%を上回った。</li><li>処置群は実証研究プロジェクトの開始数が対照群より14%多かったが、6か月時点では論文の投稿・公開本数と質の自動評価は対照群と同水準であった。</li><li>早期導入者は対照群より多くの論文を投稿・公開し、ベースライン調整後の質と労力の自動評価も高かった。</li><li>参加者はデータの入手と執筆を主要な制約に挙げた。著者らは、コーディング以外のボトルネックへの幅広い活用が必要になる可能性があり、ワークフローの大幅な変更が必要である可能性が高いと示唆した。</li></ul>
+<p>PDF版をダウンロードする。</p>
+<p>過去1年で、研究者の間ではコーディングエージェントの導入が急速に進んだ。2026年3月、本研究では、コーディングエージェントが社会科学研究者の生産性に与える影響を検証するため、ランダム化比較試験を開始した。募集対象は、まだコーディングエージェントを導入していなかった研究者であった。そのうち400人にClaude Codeの利用権をランダムに割り当て、その後6か月間にわたり、処置群と対照群の双方を追跡調査した。すでにコーディングエージェントを使っていた約250人の研究者についても追跡した。</p>
+<p>結果は次のとおりである。</p>
+<ul><li>調査対象となった定量研究を行う社会科学者の間では、コーディングエージェントを日常的に使う割合が、2026年3月の20%から2026年10月の40%へ上昇した。ベースライン調査の時点で自ら進んで導入していた研究者は、非利用者よりも多くの研究成果を生んでいた。大規模言語モデル（LLM）による自動評価では、その研究の質が高く評価された。</li><li>Claude Codeを2か月間ランダムに提供された研究者は、対照群に比べて、データクリーニング（34%対25%）、分析（42%対35%）、頑健性の検証（39%対28%）にAIを使う割合が高かった。無償提供期間の終了後にClaude Maxへ課金した割合は、処置群で31%であり、対照群の14%を上回った。</li><li>Claude Codeの提供を受けた研究者は、対照群よりも14%多くの実証研究プロジェクトを開始した。ただし早期導入者とは異なり、6か月時点までに論文の投稿・公開本数が対照群を上回ることはなかった。自動評価による質の評価も、対照群と同水準であった。</li><li>論文の投稿・公開本数と研究の質について差が見られなかったという結果は、処置群の研究者がコーディングエージェントを適用した研究タスクの範囲が限られていたことを反映している可能性がある。参加者によれば、より多くの質の高い研究を生むうえでの主要な制約は、コーディングやデータ管理ではなく、データを入手できるかどうかと執筆であった。</li></ul>
+<h2>はじめに</h2>
+<p>AIがもたらす恩恵への大きな期待は、AIが科学的発見を加速できるかどうかにかかっていることが多い。発見の過程には、ワクチン試験の参加者をモニタリングしたり、調査への回答を待ったりするなど、速めにくい部分もある。しかし科学研究の多くは、綿密なデータ分析に支えられている。定量研究を行う社会科学者として、著者らも1年前までは、データをクリーニングし、回帰分析を実行し、図表を調整するために、プログラミングの構文と格闘することに多くの時間を費やしていた。コーディングエージェントを初めて試したとき、その作業の多くを自動化できることに気づいた。チャットボットにもできる既存研究の要約や、研究同士を結び付けることにとどまらず、コーディングエージェントはデータを分析し、新たな結果を生み出すことができる。</p>
+<p>当時、同僚の多くはまだこれらの新しいツールを試していなかった。著者らは、科学の進め方がどう変わるかをリアルタイムで研究する好機だと考えた。2026年3月、本研究では、参加者の一部にClaude Codeの利用権（2か月間の無償のClaude Maxアカウントを通じたもの）をランダムに割り当てるランダム化比較試験を開始した。共著者の2人（WilmersとLyttelton）がMITの研究プロジェクトとして調査を立ち上げ、もう1人の著者（Massenkoff）が、Anthropicが研究用のアカウントとトークンを提供する連携の立ち上げを支援した。参加者は、研究に積極的に取り組む定量研究を行う社会科学者を対象に、電子メールで募集した。適格と判定された回答者は合計1,208人であった。このうち248人はすでにコーディングエージェントを使っていた。これらの早期導入者はランダム割り当ての対象からは除外したが、追跡調査には含めた。残りの960人のうち、400人にClaude Codeを受け取る処置をランダムに割り当て、560人を対照群とした。5月には、<a href="https://www.anthropic.com/research/coding-agents-social-sciences">ベースライン調査の結果</a>を報告し、初期サンプルを詳しく説明した。</p>
+<p>本稿では、Claude Codeを利用できることが6か月間にわたって参加者の研究をどう変えたかを問い、試験の結果を示す。著者らが知る限り、AIツールを継続的に利用できる環境が研究者の進行中の研究に与える影響をランダム化によって評価したのは、本研究が初めてである¹。成果指標とモデルの仕様は事前登録した。分析の全容と報告書は<a href="https://www.anthropic.com/research/working-papers/2026-03">こちら</a>に掲載されている。</p>
+<h2>導入は誰の間で、どれほど速く進んだか</h2>
+<p>本実験を始めたのは、研究者がコーディングエージェントを急速に導入すると予想したためである。ここでいうコーディングエージェントとは、Claude CodeやOpenAIのCodexのように、コードを実行し、コンピューター上でコマンドを実行できる、エージェントとしての動作を可能にする仕組み（ハーネス）を備えた大規模言語モデルのことである。本研究を計画した時点では、コーディングエージェントはコマンドラインインターフェース（CLI）経由でしか利用できず、学術研究者が広く利用できるエージェント型の仕組みはこれだけだった。コーディングエージェントはコンピューターコードを書き、ソフトウェア開発を支援するために設計されたが、後述するように、コーディングを超えたさまざまなタスクにも使える。</p>
+<p>実際、調査回答者の間では導入が急速に進んだ。図1のパネルAでは、本実験によらない導入が社会科学者の間でどれほど広がったかを推定する。そのために、処置を受けていない参加者の2つのグループを組み合わせる。期間の開始時点でコーディングエージェントを日常的に使っていなかった対照群と、開始時点で日常的に使っていたため実験のランダム化の対象外となった早期導入者である。この組み合わせでは、処置群を取り除いている分、非利用者である対照群の人数が本来より少なくなる。そのため、対照群の重みを大きくして調整した。</p>
+<p>2つのグループを組み合わせると、本実験の影響を受けていない日常的な利用は、3月の20%から10月初旬の40%へ上昇した。なお、調査対象は米国とカナダで研究活動を行う学術研究者であり、Claudeのアカウントを含む実験への募集であることを開示した。そのため、これらの数値は、定量研究を行う社会科学者全体で見た値よりも高めになっている可能性が高い。</p>
+<p>処置を受けた参加者の間では、利用はどう推移したか。図1のパネルBが示すように、処置群も対照群と同様に、利用率ゼロの状態から始まった。実験の対象を非利用者に限ったためである。Claude Maxを無償で利用できるようにした後の2か月間で、処置群のコーディングエージェント利用は80%まで上昇した。無償期間の終了から数か月が経った10月時点でも、処置群の46%が日常的にコーディングエージェントを使っていた。これは対照群の割合のほぼ2倍であり、早い段階で利用したことが、研究者がコーディングエージェントに料金を支払おうとする意欲に影響を与えたことを示唆している。研究用クレジットを使い切った後にClaude Maxプランへ課金した割合は、処置群で31%、対照群で14%であった。ランダムに割り当てられて使った研究者が、その後料金を払う価値があると判断したことを示唆している。</p>
+<p>&gt; <strong>図1</strong> 社会科学におけるコーディングエージェント利用の拡大。「未処置者全体」は、2026年における対照群と早期導入者グループを合わせた全体の導入率であり、Claude Maxの無償提供という処置を受けなかった参加者の間でのコーディングエージェントの普及を示す。処置を受けた参加者を取り除いたことを補正するため、未処置グループの中では対照群の参加者の重みを大きくした。網掛け部分は、処置群の参加者がClaude Maxを無償で受け取った2か月間である。その期間中、簡易なパルス調査を処置群にのみ2回実施した。ベースライン調査、3か月時点の調査、6か月時点の調査は、すべての回答者に送付した。誤差棒は、割合の推定値に対する95%信頼区間（CI）を示す。調査参加者は各調査時点でかなり均等に継続した。その結果、6か月時点の調査への回答率は、処置群で82%、対照群で79%、早期導入者で70%であった。ベースライン時点では、社会科学者400人を処置群に割り当て、対照群は560人、早期導入者は248人であった。</p>
+<p>コーディングエージェントの早期導入者は、経済学者、上位大学の研究者、そして名前から男性と推定される研究者に偏っていた。全体の導入が時間とともに進んでも、この偏りは続いた。図2は、処置を受けていない参加者（対照群と早期導入者を合わせたもの）の間で、導入が時間とともにどう進んだかを示す。利用は、検討したほぼすべてのサブグループで着実に増加した。導入率が最も高かったのは経済学者であり、39%から72%へ上昇した。他の学問分野での伸びはそれより小さかった。キャリア初期の研究者は、テニュア取得済みの教員よりも高い割合で導入を続けた。名前から男性と推定される参加者と女性と推定される参加者の間の格差も、上位大学とそれ以外の大学の間の格差も残った。急速な普及は、早期導入者の間に現れた格差を解消していない。</p>
+<p>&gt; <strong>図2</strong> 時間の経過とともに続く導入格差。図は、Claude Maxの無償提供を受けなかった人々の間でのコーディングエージェントの普及を追跡するため、対照群と早期導入者グループを合わせた未処置の回答者を示す。グループの分類は<a href="https://www.anthropic.com/research/coding-agents-social-sciences">前回の投稿</a>と同じであり、重み付けは図1と同じである。男性と女性の区分は、名前による分類で測定した。上位25大学は、Nature Indexの「Leading Institutions」に基づいて定義した。</p>
+<p>こうした格差がコーディングエージェントを利用する機会の差によるものであれば、本実験の処置によって解消していたはずである。図3は、6か月時点の処置群と対照群を比較している。学問分野間の利用格差は、処置群ではいくぶん縮小した。とくに経済学と社会学の間では縮小が見られた。しかし実質的な格差は残り、場合によっては拡大した。例えば、Claudeを利用できるようになってから6か月後、上位25機関の研究者の66%がコーディングエージェントを使っていたのに対し、上位25機関以外では41%であった。対照群では、それぞれ30%と24%であった。総合すると、コーディングエージェントを利用する機会の差は、グループ間の導入格差の主要な理由ではなかったことが示唆される。実験の外でより速く導入したのと同じグループが、コーディングエージェントを試した後も使い続ける割合が高かったのである。</p>
+<p>&gt; <strong>図3</strong> 処置群と対照群の参加者におけるグループ別導入率。グループの分類は図2と同じである。</p>
+<h2>研究の進め方の変化</h2>
+<p>研究者はコーディングエージェントを何に使うのか。図4が示すように、参加者がアイデアの着想や理論構築にAIを使うことはまれであった。利用はむしろ、データクリーニング、分析、頑健性の検証、執筆、推敲に集中していた。早期導入者は、そうしたタスクのいずれでも、AIを使う割合が対照群の約2倍であった。早期導入者の間では、約3分の2がデータクリーニング、分析、頑健性の検証にAIを使っていた。これは、<a href="https://www.anthropic.com/research/how-researchers-use-claude">学問分野を超えて観察されるClaudeの利用パターン</a>と合致する。</p>
+<p>&gt; <strong>図4</strong> 社会科学者はAIを何に使うのか。これらの回答は、コーディングエージェントに限らず、すべてのAI利用を指す。回答にあたって、参加者は自身が書いた最近の特定の論文を挙げ、調査のためにアップロードした。誤差棒は95%信頼区間（CI）を示す。</p>
+<p>Claude Codeを与えられた研究者は、早期導入者と同じようにAIを使い始めたか。概して、そうではなかった。アイデアの着想からデータ収集までの研究の初期段階では、処置群と対照群の間に差はなかった。処置を受けた研究者は、アイデアの着想や研究設計を引き続きほぼAIなしで行っていた。</p>
+<p>AI利用が増えたのは、研究過程の後期のいくつかの段階である。データクリーニング、分析とコーディング、頑健性の検証、推敲である。処置群がAIを使う割合は、対照群と比べて相対的に、データクリーニングで40%高く（34%対25%）、分析で20%高く（42%対35%）、頑健性の検証の実施で40%高かった（39%対28%）。無償のClaudeアカウントは研究者の仕事を変えた。とくに、研究の実施と報告という実証研究の中核部分で変化が見られた。しかし処置は、研究者を早期導入者と同じ使い方へ移行させることはなかった。むしろ、CLIとコーディングエージェントのインターフェースが、処置を受けた研究者のエージェント型AIの利用を、コーディング、分析、データクリーニングへかえって狭めた可能性がある。全体として、処置群のAIの使い方は、早期導入者よりも対照群に近かった。</p>
+<h2>研究の量と質は高まったか</h2>
+<p>Claude Codeを利用できることが研究者をより生産的にしたかどうかを確かめるため、6か月時点の調査で、過去6か月間に論文に何本着手し、何本を公開したか、あるいは学術誌に投稿したかを尋ねた。処置群は対照群よりも14%多くの実証研究プロジェクトを開始したが、論文の投稿・公開本数に統計的に有意な増加は見られなかった（図5A）。これらの推定はいずれも、処置群と対照群の双方について、ベースラインの特性とベースライン時点の成果を調整したうえで行った。また本実験では、コーディングエージェントによって作業が速まった論文を完成させる期間は6か月に限られる。そのため、処置群の研究者が後の期間により多くの論文を投稿・公開する可能性がある。</p>
+<p>&gt; <strong>図5</strong> AI利用と研究の量。両パネルとも、6か月時点の調査における成果の差を示す。モデルと成果指標は事前登録した。モデルは、学問分野、キャリア段階、過去のAI利用、各成果指標のベースライン値を調整している。「開始したプロジェクト数」は、開始した実証研究プロジェクトの自己申告による数である。「投稿・公開した論文数」は、学術誌への投稿、再投稿、公開したワーキングペーパーの数である。早期導入者はランダム化の対象ではない。その推定値は、処置群との比較と同じモデルを用いて、対照群と比較したものである。誤差棒は95%信頼区間（CI）を示す。</p>
+<p>早期導入者と対照群の成果も比較した。早期導入者は、より多くの実証研究プロジェクトを開始し、より多くの論文を投稿・公開した。早期導入者と処置群の成果の対比は、生産性の高い研究者が自ら進んでコーディングエージェントの利用を選んだことを示唆している。ただしこの比較では、早期導入者のベースライン時点の生産性、すなわち初期調査に先立つ6か月間の成果を調整している。その期間の大部分は、彼ら自身がコーディングエージェントを使い始める前であった。したがって早期導入者は、対照群よりも多くの論文を投稿・公開しただけでなく、そのグループに対して相対的に生産性も高まった。なおベースライン調査の時点では、早期導入者はより多くのプロジェクトを開始していたが、論文の投稿本数は対照群をまだ上回っていなかった。</p>
+<p>コーディングエージェントの利用者は、<a href="https://doi.org/10.1073/orsc.2026.ed.v37.n3">ある学術誌のAI支援執筆に関する研究</a>が示唆するように、より多くの質の低いプロジェクトを量産しているのか。各調査では、コーディングエージェントが研究の質に影響を与えたかどうかを評価するため、参加者に最近の原稿またはワーキングペーパーの共有を求めた。自動評価モデル（Claude Opus 5.5）が、論文の質と、LLMがなければ必要だったであろう労力の両方を評価した。質については、評価モデルに論文を6つの観点で評価させ、その平均を取った。貢献の重要性、理論的基盤、研究デザイン、データ、分析の実施と頑健性、主張と証拠の整合性である。労力については、2023年以前のツールを使う十分な能力のあるチームがその論文を生み出すためにどれほどの労力を要したかを、同じ学問分野で発表された実証論文と比べて判断させた。これらは測りにくい概念であり、本研究の方法では質の一部の側面を捉えきれない。しかしこれらの指標は、質と労力に関連する指標を強く予測する²。指標を検証したところ、質のスコアは、掲載ジャーナルの水準、所属学科の地位、キャリア段階を予測した。質は博士課程の学生で最も低く、キャリアの中期にピークに達した。労力の指標は、共著者とリサーチアシスタントの数、表と図の数、再現用パッケージの有無とともに高まった。</p>
+<p>6か月時点では、早期導入者の論文は、ベースライン時点の論文スコアで調整した後も、質と労力の両面で対照群の論文より高く評価された。これに対し処置群の論文は、対照群と同程度の評価であった。Claude Codeを利用できることが、彼らが取り組んだ研究の質や労力を大幅には高めなかったことを示唆している。</p>
+<p>&gt; <strong>図6</strong> AI利用と研究の質。両パネルとも、6か月時点の調査における、大規模言語モデル（LLM）が評価した論文の質と労力の差を示す。モデルと成果指標は事前登録した。モデルは、学問分野、キャリア段階、過去のAI利用、各成果指標のベースライン値を調整している。早期導入者はランダム化の対象ではない。その推定値は、処置群との比較と同じモデルを用いて、対照群と比較したものである。誤差棒は95%信頼区間（CI）を示す。</p>
+<p>この結果について考えられる説明の1つは、社会科学研究の制約はコードだけではなく、アイデアを練ること、研究設計、データ収集といった過程の他の要素にもあるということである。これを評価するため、参加者に、研究のどの領域が、より多くの質の高い研究を生むうえでの主要な制約となっているかを尋ねた。具体的には、「次のそれぞれは、現在、あなたが生み出す研究の量と質をどれほど制限していますか」という質問である。図7は、コーディングエージェントの非利用者のこの質問への回答を、処置群と早期導入者が研究過程の各段階にどれほど多くAIを使ったかと対比して示している。</p>
+<p>&gt; <strong>図7</strong> 研究のボトルネックとAI利用。図は、コーディングエージェントの非利用者が、より多くの質の高い研究を生むうえでその段階がどれほどの制約になっていると答えたかに基づいて、研究の各段階を並べている。縦軸は、処置群の参加者と早期導入者の研究者が、対照群に比べてその段階にどれほど多くAIを使ったかを示す。誤差棒は95%信頼区間（CI）を示す。</p>
+<p>図4が示したように、処置群でも対照群でも、アイデアの着想にAIを使う研究者は少なかった。しかしアイデアの着想は、よく挙げられるボトルネックではなかった。対照群の約3分の1は、データクリーニングとコーディングを中程度または大きな制約と答えた。そして処置群と早期導入者のいずれも、そのタスクに大幅に多くAIを使っていた。ところが最もよく挙げられたボトルネックには、適切なデータを見つけて入手することと、実際に論文を書くことがあった。これらのタスクについては、処置群のAI利用は対照群とかなり似ていた。これに対し早期導入者は、大幅に多いAI利用を報告した。</p>
+<p>これらのパターンは、コーディングと分析を加速するためにコーディングエージェントを利用できるだけでは、社会科学の成果を改善するには不十分である可能性があることを示唆している。しかし早期導入者の利用パターンは、AIを中心に研究ワークフローをより徹底的に組み直すことが、より大きな効果をもたらす可能性があることも示唆している。例えば、質的テキストの大規模なコーパスを分類したり、新たな公開データを統合したりするためにコーディングエージェントを使うことである。</p>
+<h2>AIの影響に対する研究者の見方</h2>
+<p>コーディングエージェントの利用は、研究者のAIに対する見方をどう変えたか。研究者が将来について何を予測するかについて、一連の質問を行った。これらの質問のほとんどは事前登録していないため、結果は探索的なものとして扱う。</p>
+<p>早期導入者は、AIが社会科学の質を高め、社会科学者をより生産的にするという点で、より楽観的であった（図8）。処置群も平均すれば対照群より楽観的であった。もっとも、その差は小さく、かろうじて有意な水準であった。それでもこれらのパターンは、コーディングエージェントの利用が、AIの将来の影響に対するより肯定的な見方と関連していることを示唆している。</p>
+<p>&gt; <strong>図8</strong> AIと制度的変化に関する研究者の予測。棒は各グループの6か月時点の平均値を示し、学問分野、キャリア段階、過去のAI利用を調整している（早期導入者との比較では過去のAI利用は調整していない）。線は95%信頼区間（CI）を示す。アスタリスクは対照群との差を示す：\\<em> p &lt; 0.05、\\</em>\\<em> p &lt; 0.01、\\</em>\\<em>\\</em> p &lt; 0.001。</p>
+<p>さまざまなタスクについて、2030年までにAIが最良の研究者と同等の水準に達するようになると予想するかも尋ねた。圧倒的多数の研究者が、AIがデータ分析（89%）、データ収集（73%）、執筆（70%）で最良の人間に匹敵すると予想していた。研究サイクル全体（36%）や、画期的な発見を生み出すこと（29%）で人間に匹敵すると予想する者は少なかった。早期導入者は、尋ねたすべての領域でより楽観的であった。処置群と対照群の間にはほとんど差がなかった。総合すると、コーディングエージェントのランダムな割り当てによる利用、ひいてはAIの利用が、AIの能力に関する研究者の期待を変えなかったことが示唆される。</p>
+<p>研究分野における共同研究と、研究者が所属する機関について、研究者は他にどのような変化を予想しているか。コーディングエージェントの利用が共同研究への関心を低下させると予測したが、次の研究プロジェクトを共同で執筆する可能性が高いと答えるかどうかについては、対照群と処置群の間にほとんど差が見られなかった。</p>
+<p>最後に、AIが分野全体をどう変えると予想するかを尋ねた。回答者のほとんどは、2030年までにAIが査読と出版で広く使われるようになると予想していた。発表される研究が増えることが学術コミュニティを分裂させるだろうとも予想していた。しかし、いずれの予測でも、コーディングエージェントの利用経験による差はほとんどなかった。</p>
+<p>雇用、昇進、教育・養成について尋ねると、わずかな差が見られた。処置群は、テニュア取得済み教員の解雇や、博士課程プログラムからコーディングと統計の授業を外すことのような、人の仕事を置き換える制度的変化を予想する割合がやや低かった。コーディングエージェントに指示を出す経験を通じて、人間の関与が研究成果にとって依然として価値があることを研究者が実感したのかもしれない。</p>
+<p>総合すると、コーディングエージェントの利用が、研究者のAIの捉え方や将来の考え方に与える影響については、結果はまちまちである。AIの能力の今後の発展に大きな期待を持つ研究者は、自ら進んでコーディングエージェントの早期導入を選んだ。しかしコーディングエージェントの利用は、少なくとも本研究の対象者では、対照群と比べて研究者の見方をほとんど変えなかった。</p>
+<h2>考察</h2>
+<p>本研究は、コーディングエージェントが社会科学者の研究生産性に与える影響を評価した。コーディングエージェントの先行導入は研究成果の増加と関連しており、その研究はLLMに基づく質の指標でも高く評価された。コーディングエージェントの利用権をランダムに割り当てると、AI利用と開始したプロジェクト数は増えた。しかし6か月の期間では、公開・投稿された論文数は増えず、対照群と比べて研究の質にはっきりした影響もなかった。処置群は主にコーディングと頑健性の検証のためにAI利用を増やしたが、データを見つけて入手することのような他のボトルネックの解消には使わなかった。</p>
+<p>本研究の結果は、科学を加速するうえでのAIツールの課題と可能性の両方を示唆している。著者らが知る限り、AIコーディングエージェントを継続的に利用できる環境が科学的成果に与える影響を検証したランダム化比較試験は本研究が初めてである。そのため、他の学問分野における今後の研究にも有益である可能性がある。処置は、2か月で200ドルという比較的少額の利用料に相当するものであり、それが研究者のAI利用を変え、より多くの研究を始めることを可能にした。しかし、これらのツールの潜在力を十分に引き出すには、個々のコーディングタスクを自動化するのではなく、研究ワークフローを大幅に変える必要がある可能性が高い。</p>
+<p>本研究は、ソフトウェア開発以外の知識労働における生産性に対するAIコーディングエージェントの影響についても、数少ない検証の一つである。ランダムに割り当てられてAIを利用できるようになった研究者は、主にコーディングと分析を加速するためにAIを使ったが、それ以外では働き方を大幅には変えなかった。これに対し、コーディングエージェントの早期導入者は、より広い範囲のタスクにAIを適用した。そのワークフローは、コーディングエージェントがソフトウェア開発以外の仕事を加速するためには、コーディング以外のタスクに幅広く創造的に使うことが必要になる可能性があることを示唆している。</p>
+<h2>注</h2>
+<ol><li>Brodeurら（2026）は、数時間で終わる単一の追試について、研究者にAIの支援をランダムに割り当てた。しかし、AIツールを継続的に利用できることが通常の研究活動にどう影響したかは調べていない。Wangら（2026）は、arXivのプレプリントの著者にAIが生成した査読コメントを送った。しかし、研究者にAIツールを継続的に利用できる環境は与えていない。</li><li>これらの指標は、募集した研究者自身の論文と、各研究者の専門分野全体から抽出したオープンアクセスの研究論文のコーパスを用いて開発し、初期の検証を行った。これらの論文からは、著者名や学術誌名を含む、出典を特定できる情報を除去した。スコアは、モデルが認識した論文と認識しなかった論文の間でも似ており、モデルの学習カットオフより前と後に公開された論文の間でも似ていた。</li></ol>
+<h2>参考文献</h2>
+<p>Brodeur, Abel, David Valenta, Alexandre Marcoci, et al. 2026. &quot;AI-Assisted Teams Outperform AI-Led Teams but Not Human-Only Teams in Assessing Research Reproducibility in Quantitative Social Science.&quot; PNAS 123 (22): e2524747123. https://doi.org/10.1073/pnas.2524747123</p>
+<p>Gartenberg, Claudine, Sharique Hasan, Alex Murray, and Lamar Pierce. 2026. &quot;More Versus Better: Artificial Intelligence, Incentives, and the Emerging Crisis in Peer Review.&quot; Organization Science 37 (3). https://doi.org/10.1073/orsc.2026.ed.v37.n3</p>
+<p>Hermle, Johannes, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, and Peter McCrory. 2026. &quot;How Researchers Use Claude.&quot; Anthropic. https://www.anthropic.com/research/how-researchers-use-claude</p>
+<p>Lyttelton, Thomas, Maxim Massenkoff, and Nathan Wilmers. 2026. &quot;Coding Agents in the Social Sciences.&quot; Anthropic. https://www.anthropic.com/research/coding-agents-social-sciences</p>
+<p>Nature Index. 2025. &quot;2025 Research Leaders: Leading Institutions.&quot; Nature. https://www.nature.com/nature-index/research-leaders/2025/institution/all/all/global</p>
+<p>Wang, Binglu, Weixin Liang, Jiahui Xue, Yuhui Zhang, Hancheng Cao, and Yian Yin. 2026. &quot;Human-AI Collaboration in Science at Scale: A Global Large-Scale Randomized Field Experiment.&quot; arXiv:2605.24180. https://arxiv.org/abs/2605.24180</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-44.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">フロンティアの進展ペースを調整するためのモデル能力測定</span><br><span class="rel-m">公式発表　登録 2026-12-05</span></span></a><a class="rel" href="article-86.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">GoogleとKaggle、AI評価の5日間集中コースを発表</span><br><span class="rel-m">公式発表　登録 2026-12-08</span></span></a><a class="rel" href="article-85.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Pomelliで写真を販促動画に変える</span><br><span class="rel-m">公式発表　登録 2026-12-08</span></span></a><a class="rel" href="article-53.html"><img src="images/53.jpg" alt="" loading="lazy"><span><span class="rel-t">暗号技術の最近の進展に関するOpenAIとAnthropicの共同声明</span><br><span class="rel-m">公式発表　登録 2026-12-06</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/research/social-science-rct">https://www.anthropic.com/research/social-science-rct</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
