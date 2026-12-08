@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAI、学校銃撃訴訟の訴え却下を求める　判事はChatGPT会話記録の非公開要請を退ける</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAI、学校銃撃訴訟の訴え却下を求める　判事はChatGPT会話記録の非公開要請を退ける</h1>
+<p class="title-en">OpenAI seeks to dismiss school shooting lawsuits as judge rejects bid to seal ChatGPT conversations</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-08</span><span>原文 2026-12-08</span><span>Anthony Ha, Rebecca Bellan</span><span>AI</span></div>
+<img class="hero" src="images/69.jpg" alt="OpenAI、学校銃撃訴訟の訴え却下を求める　判事はChatGPT会話記録の非公開要請を退ける">
+<button class="fav-btn fav-btn-text" type="button" data-id="69" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIは複数の連邦裁判所に対し、タンブラー・リッジの学校銃撃事件をめぐる訴訟について訴え却下の申立てを行った。訴え却下の申立て自体は数週間前に提出されており、月曜日に公開されたのは黒塗りが新たに解除された版である。同社は、銃撃犯ジェシー・ヴァン・ルーツェラールとChatGPTとのやり取りや彼女の犯罪行為について法執行機関に通報する法的義務はなかったと主張している。黒塗り解除版の公開は、ヴァン・ルーツェラールのChatGPT記録を含む部分の公開を認めたジャクリーン・コーリー判事の判断から数日後のことだった。OpenAIは、ChatGPTが彼女の入力に応じることを1,800回以上拒否し、専門家の支援を受けるよう500回以上勧めたと述べ、原告らがやり取りの一部を選択的に引用していると非難した。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>OpenAIは、患者が容易に特定できる人物に対して深刻な脅迫を行った場合に心理療法士が負うのと同じ警告に関する特別な義務を、ChatGPTの開発事業者として負わないと主張し、訴え却下の申立てを行った。</li><li>コーリー判事は、戦術に関する助言や存命の人物への言及に関する限定的な黒塗りを除き、ヴァン・ルーツェラールのChatGPT記録を含む部分は公開できると判断した。</li><li>『ウォール・ストリート・ジャーナル』紙の報道によると、OpenAIは2025年6月、ヴァン・ルーツェラールが銃による暴力を伴う複数のシナリオを記述したことを受けて彼女のアカウントにフラグを付け、利用を禁止したが、スタッフは警察に通報しないことを決めた。</li><li>OpenAIは、ChatGPTが彼女の入力に応じることを1,800回以上拒否し、専門家の支援を受けるよう500回以上勧めたと述べ、2025年秋の更新によってヴァン・ルーツェラールが望んだ暴力的なコンテンツを入手しやすくなったとの主張に反論した。</li><li>コーリー判事は、カナダ王立騎馬警察やブリティッシュコロンビア州政府機関から非公開の要請がなく、同州の機関・個人からプライバシー上の利益の主張もなかったこと、保存通信法（Stored Communications Act）がChatGPTに適用されることやOpenAIが開示に同意できないことが示されていないことを挙げ、一律の非公開要請は特に不適切だとした。</li><li>銃撃事件の後、サム・アルトマン最高経営責任者（CEO）は地元紙に掲載した書簡で、6月に利用を禁止したアカウントについて法執行機関に通報しなかったことを深く申し訳なく思うと述べた。</li></ul>
+<p>OpenAIは複数の連邦裁判所に対し、タンブラー・リッジの学校銃撃事件をめぐる訴訟について訴え却下の申立てを行った。月曜日に公開された裁判所への提出書類によると、同社は、銃撃犯ジェシー・ヴァン・ルーツェラールとChatGPTとのやり取りや彼女の犯罪行為について、法執行機関に通報する法的義務はなかったと主張している。この書類は、従来の黒塗りが新たに解除された版である。</p>
+<p>OpenAIが訴え却下の申立てを最初に提出したのは、数週間前のことである。今回、黒塗りが解除された書類が公開されたのは、連邦地方裁判所のジャクリーン・コーリー判事が、ヴァン・ルーツェラールのChatGPT記録を含む部分については、戦術に関する助言や存命の人物への言及に関する限定的な黒塗りを除き公開できると<a href="https://storage.courtlistener.com/recap/gov.uscourts.cand.468851/gov.uscourts.cand.468851.102.0.pdf">判断</a>してから数日後のことだった。</p>
+<p>タンブラー・リッジをめぐる訴訟は、ChatGPTの利用者がその後自らを傷つけたり、他者を傷つけたりした事件を受けてOpenAIに対して起こされた複数の訴訟の一つである。これらの訴訟の核心にあるのは、チャットボットの開発事業者が利用者本人や、利用者によって害を受ける可能性のある人々に対して注意義務を負うかどうかという、OpenAIと人工知能（AI）業界が直面するより大きな法的問題である。OpenAIは、利用者の行為について法的に責任を問われることはないと主張している。</p>
+<p>2月10日、ヴァン・ルーツェラールは8人を殺害し、さらに数十人を負傷させた後、自殺した。OpenAIは銃撃事件の被害者やその家族から<a href="https://techcrunch.com/2026/09/02/openai-faces-30-more-lawsuits-tied-to-tumbler-ridge-shooting/">多数の訴訟を起こされており</a>、原告らは同社に対し、過失だけでなく、銃撃犯を幇助・教唆したとも訴えている。</p>
+<p>訴え却下の申立ての中でOpenAIは、ChatGPTの開発事業者として、患者が容易に特定できる人物に対して深刻な脅迫を行った場合に心理療法士が負うのと同じ警告に関する特別な義務は負わないと主張した。注目すべきなのは、OpenAIの法的主張が、必ずしもチャットボット自体の行為を否定する内容ではない点である。</p>
+<p><a href="https://www.wsj.com/us-news/law/openai-employees-raised-alarms-about-canada-shooting-suspect-months-ago-b585df62">『ウォール・ストリート・ジャーナル』紙が当時報じたところ</a>によると、OpenAIは2025年6月、ヴァン・ルーツェラールが銃による暴力を伴う複数のシナリオを記述したことを受けて、彼女のChatGPTアカウントにフラグを付け、利用を禁止した。同社のスタッフは警察への通報について議論したが、通報しないことを決めた。</p>
+<p>その後『マザー・ジョーンズ』誌は、ChatGPTがヴァン・ルーツェラールに対し、<a href="https://www.motherjones.com/media/2026/09/chatgpt-tumbler-ridge-mass-shooter-openai/">OpenAIのモデレーションシステムでフラグを付けられないようにする方法</a>や、<a href="https://www.motherjones.com/media/2026/11/chatgpt-openai-tumbler-ridge-shooting-3d-printed-weapons-magazine/">3Dプリンター製武器の作り方</a>について助言していたと報じた。</p>
+<p>月曜日、OpenAIはChatGPTの対応についてより詳しく弁明した。同社は、原告らが「ヴァン・ルーツェラールとChatGPTとのやり取りの一部を選択的に引用し、特徴づけている」と非難した。OpenAIによると、ChatGPTは彼女の入力に応じることを1,800回以上拒否し、専門家の支援を受けるよう500回以上勧めたという。</p>
+<p>OpenAIは、2025年秋のChatGPTの更新によって「ヴァン・ルーツェラールが望んだ暴力的なコンテンツを入手しやすくなった」との主張にも反論した。同社はむしろ、彼女が一連の「セーフコンプリーション応答」（<a href="https://openai.com/index/gpt-5-safe-completions/">潜在的に危険なメッセージに対してChatGPTがより安全な代替案で応答するもの</a>）を受けた後、「新しいChatGPTのアップデートは気に入らない。新しいモデルはひどいと思う」と書いたと述べた。ヴァン・ルーツェラールはその後、別のAIモデルを使い始めると述べた。OpenAIによれば、彼女のChatGPT利用量はその後90％以上減少した。</p>
+<p>これらの会話の内容は、原告らの主張にとってもOpenAI側の主張にとっても中心的な意味を持つ。しかし先週までOpenAIは、訴訟に含まれていた抜粋について黒塗りを維持し、公開記録に含めないよう求めていた。</p>
+<p>先週の判断の中でコーリー判事は、OpenAIが記録の非公開を求める理由として、プライバシーへの懸念、進行中の警察捜査、そして利用者の電子通信の共有に関する保存通信法（Stored Communications Act）上の制約の3点を挙げていたと記した。</p>
+<p>しかしコーリー判事は、「［カナダ王立騎馬警察］も、［タンブラー・リッジが所在する］ブリティッシュコロンビア州政府内のいかなる機関も、この資料の非公開を要請していない」と述べた。</p>
+<p>判事はさらに、検察官と本件担当の閣僚と話したと付け加えた。その上で、「当該申立ては係属して1か月以上が経過しており、ブリティッシュコロンビア州のいかなる機関も個人も、この情報についてプライバシー上の利益を主張していない」と述べた。</p>
+<p>保存通信法については、コーリー判事は、OpenAIが、同法が「ChatGPTに適用される」ことや、OpenAIが記録の開示に同意できないことを示していないと述べた。</p>
+<p>コーリー判事はまた、「多くの通信の内容が継続的なメディア報道の結果として現在公に知られていることを踏まえると、一律の非公開要請はここでは特に不適切である」とも指摘した。</p>
+<p>銃撃事件の後、OpenAIは安全対策の手順を改善すると述べた。最高経営責任者（CEO）のサム・アルトマン氏は<a href="https://techcrunch.com/2026/04/25/openai-ceo-apologizes-to-tumbler-ridge-community/">地元紙に掲載した書簡</a>で、「6月に利用を禁止したアカウントについて法執行機関に通報しなかったことを深く申し訳なく思う」と述べた。</p>
+<p>タンブラー・リッジの事件以外にも、別の家族らが、近親者の自殺や有害な妄想においてChatGPTが果たしたとされる役割をめぐり、<a href="https://techcrunch.com/2025/11/07/seven-more-families-are-now-suing-openai-over-chatgpts-role-in-suicides-delusions/">OpenAIに対して訴訟を起こしている</a>。</p>
+<p>危機的状況にある場合や自殺を考えている場合は、988に電話するかテキストメッセージを送信して、<a href="https://988lifeline.org/">988自殺・危機相談窓口（988 Suicide and Crisis Lifeline）</a>に連絡すること。</p>
+<p>本記事は、OpenAIが以前に訴え却下の申立てを提出していたことと、月曜日に公開された書類がその申立ての新たに黒塗りが解除された版であることを明確にするため、更新された。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-72.html"><img src="images/72.jpg" alt="" loading="lazy"><span><span class="rel-t">InstinctとDoorDash、エージェント主導の配送で提携</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-71.html"><img src="images/71.jpg" alt="" loading="lazy"><span><span class="rel-t">エヌビディアと中国の規制当局との秘密の合意が、中国のAIラボの追い上げを後押しした</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-70.html"><img src="images/70.jpg" alt="" loading="lazy"><span><span class="rel-t">Suno、AI生成音楽の線引き見直しを目指し新ラベル導入を計画</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-68.html"><img src="images/68.jpg" alt="" loading="lazy"><span><span class="rel-t">テスラとスペースX、評価額をめぐり折り合わず合併協議を打ち切り</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/">https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
