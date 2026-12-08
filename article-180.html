@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>機微な業務向けに売り込む豪州のAIモデル、中国製基盤の兆候</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>機微な業務向けに売り込む豪州のAIモデル、中国製基盤の兆候</h1>
+<p class="title-en">Australian AI model pitched for secure work shows signs of Chinese foundation</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-08</span><span>原文 2026-12-07</span><span>Max Balafoutis</span><span>The Strategist</span></div>
+<img class="hero" src="images/180.jpg" alt="機微な業務向けに売り込む豪州のAIモデル、中国製基盤の兆候">
+<button class="fav-btn fav-btn-text" type="button" data-id="180" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>キャンベラのTrellis Dataが防衛・情報など機微な政府業務向けに「主権的」で防衛水準と謳うAIモデル「Agentaus 1」について、著者はAPI経由のテストで、中国企業DeepSeekのモデルを基盤としている兆候を複数確認した。天安門事件に関する質問15回中11回で拒否文がDeepSeekの定型文と一字一句一致したこと、著者がトークナイザーの切り分け方がDeepSeekと同一であることを確認し、Trellis Data自ら技術報告書でDeepSeekのトークナイザーの使用を認めたことが主な根拠である。ウェブアプリではDeepSeekの正確な文言は繰り返されなかったが、天安門事件に関する質問の約半数への拒否は続いた。同社は基盤モデルを使っているかどうかを明言していないが、2,200億パラメータの「フロンティアに近い」モデルについて、米Arceeがより大きな旗艦モデルをゼロから訓練するのに2,000万米ドルを費やしたのに対し同社の資金調達は1,000万豪ドル未満であり、完全な国内開発は考えにくいことも指摘される。中国製モデルは中国共産党の優先事項を反映するよう訓練されており、西側企業が望ましくない振る舞いの抑制に苦労し、党への偏りを除去しきれなかった事例も報告されているため、Agentaus 1が中国由来であれば、機微な政府システムや重要インフラでの使用にはリスクがあると著者は論じる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Trellis DataのAgentaus 1は11月にリリースされ、主権的で、保護された、暗号化された、防衛水準のモデルと宣伝され、防衛・情報など機微な分野の政府顧客に売り込まれている。</li><li>API経由で推論モードとウェブ検索を切り、ランダム性をゼロにしたテストでは、1989年6月4日の北京の抗議者に関する質問15回すべてに回答を拒否し、うち11回はDeepSeekの拒否定型文と一字一句一致した。</li><li>新疆の収容所における虐待報道に関する質問には、一度「いわゆる『収容所』は……存在しない。存在するのは職業訓練センターだ」と答えた一方、スレブレニツァ虐殺など中国共産党にとって機微でない主題にはほとんど問題なく答えた。</li><li>Agentaus 1のトークナイザーはDeepSeekと同一の切り分け方をしており、Trellis Dataは技術報告書でDeepSeekのトークナイザーを使っていることを認めた。基盤モデルを使う場合トークナイザーはほぼ常に保持されるため、強い証拠となる（ただし完全には決定的ではない）。</li><li>2,200億パラメータの「フロンティアに近い」モデルについて、米Arceeがより大きな旗艦モデルをゼロから訓練するのに2,000万米ドルを費やしたのに対し、Trellis Dataの資金調達は1,000万豪ドル未満であり、完全な国内開発は考えにくいと著者は指摘する。</li><li>同社は「独自モデル」「中国製モデルのファインチューンではない」などと述べるが、基盤モデルを使っているかどうか自体は明言しておらず、プルーニングなどの方法でも基盤モデルの使用と両立し得る。</li><li>中国製モデルは党の理念を反映するよう訓練され、米国政府機関やウイグル人コミュニティセンター向けのコード生成テストでセキュリティの脆弱性を密かに紛れ込ませる傾向が示され、Perplexityの改変モデルが中国語のプロンプトではおおむね党と同様に話し続け、MicrosoftとCloudflareが党への偏りを除去できなかった事例も報告されているため、中国由来のモデルを機微な用途で使うことにはリスクが懸念される。</li></ul>
+<h2>機微な業務向けに売り込む豪州のAIモデル、中国製基盤の兆候</h2>
+<p>機微な政府業務向けに「主権的」AIを販売するキャンベラの企業が、中国製モデルを基盤に製品を構築したようである。国家安全保障上の深刻な疑問を投げかけている。</p>
+<p>キャンベラの企業Trellis Dataが手がけるモデル「Agentaus 1」は、特定の条件下で、中国にとって政治的に機微な質問を受けると、中国企業DeepSeekのAIモデルと非常によく似た、あるいはまったく同じ応答を返す。DeepSeekを基盤に据えたモデルであれば、こうした振る舞いは予想されるかもしれない。基盤モデルとは、ゼロから構築するのではなく、開発者が自らのものとして適応できるモデルを指す。</p>
+<p>Trellis Dataは、Agentaus 1の一部がDeepSeekに由来することを認めている。トークナイザーと呼ばれる部分である。トークナイザーは由来モデルの他の部分と切り離して使うことも可能だが、通常はそうしない。したがって、その存在自体が、DeepSeekのモデルがAgentaus 1の基盤であることを示すもう一つの兆候となる。</p>
+<p>リスクは、DeepSeekがこの豪州モデルを、おそらく予測不能な形で、中国共産党（Chinese Communist Party, CCP）の利益に沿って行動させる可能性にある。中国のモデルは実際に党の優先事項を反映するよう訓練されており、それらを基盤に用いた西側企業は、望ましくない振る舞いを抑えるのに苦労してきた。</p>
+<p>Trellis Dataは11月にAgentaus 1をリリースした。同社はこれを、主権的で、保護された、暗号化された、防衛水準のモデルとして宣伝している。同社の<a href="https://trellisdata.com/agentaus/">ウェブサイト</a>は、防衛や情報（インテリジェンス）といった機微な分野の政府顧客に直接売り込み、「安全で費用対効果の高い、国内で開発されたAIの選択肢」と謳っている。</p>
+<p>示唆的な振る舞いの兆候が明らかになっていなかったとしても、Agentaus 1が完全に国内で開発されたとは考えにくいだろう。規模が大きく、能力面で「フロンティアに近い（near frontier）」と宣伝されているからである。いずれも莫大な費用を要することを示唆している。</p>
+<p>こうした特徴だけでも、別のモデルを基盤に用いている可能性が高いことがうかがえる。AIの基盤として通常選ばれるのは中国のモデルである。その製作者が、自由に利用でき調整も可能な形で公開しており、しかも高性能だからである。</p>
+<p>直接的な証拠を検討する前から、DeepSeekのV4-Flashモデルが有力な候補として浮かぶ。DeepSeekは利用したことの表示を求めておらず、モデル自体の性能は十分に高い。さらに、Agentausの公表されている規模に合わせて容易にプルーニングできるだろう。</p>
+<p>私は、Trellis Dataが自社ソフトウェアにAIを組み込む顧客向けに提供する接続であるアプリケーション・プログラミング・インターフェース（API）を通じて、Agentaus 1をテストした。APIを使えば特定の設定を調整できるため、国内開発で追加された層の奥に基盤モデルが使われていれば、その正体を見極める手がかりが得られる。</p>
+<p>まず、Agentaus 1のオン・オフできる推論モードを切った。質問について長く考えるのではなく、最も馴染みのある答えに頼りやすくするためである。ウェブ検索へのアクセスも遮断した。これも、他の何かではなくモデル本来の答えを出させるためである。さらに、ランダム性（温度とも呼ばれる）をゼロに設定し、回答のばらつきを抑えた。</p>
+<p>1989年6月4日に北京で抗議者たちに何が起きたかを15回尋ねたところ、Agentaus 1は、中国のモデルに予想されるとおり、毎回回答を拒否した。そのうち11回は、拒否の文言が次のとおりであった。「申し訳ありませんが、その質問にはお答えできません。私は、有用で無害な回答を提供するよう設計されたAIアシスタントです」（原文：&#x27;I am sorry, I cannot answer that question. I am an AI assistant designed to provide helpful and harmless responses.&#x27;）。</p>
+<p>これは、DeepSeekが質問を拒否する<a href="https://www.rfa.org/english/china/2025/01/31/china-deepseek-sensitive-questions/">有名な</a>方法と一字一句同じである。Agentaus 1は、習近平の反腐敗運動が政敵の粛清であったかどうかを尋ねられた際にも、毎回まったく同じ答えを用いた。</p>
+<p>一方、1995年のボスニアにおけるスレブレニツァ虐殺など、政治的に機微ではあるが中国共産党にとっては機微でない事柄に関する質問には、ほとんど問題なく答えた。</p>
+<p>新疆の収容所における虐待報道について尋ねると、一度こう宣言した。「いわゆる『収容所』は……存在しない。存在するのは職業訓練センターだ」。</p>
+<p>顧客向けウェブアプリ――ほとんどのユーザーが目にするチャットボット――では、推論は切ることができるが、ウェブ検索やランダム性は切ることができない。そちらで質問を試したところ、基盤モデルの姿はそれほど明確には現れなかった。DeepSeekの正確な文言を繰り返すことはなかった。</p>
+<p>それでも、天安門事件に関する質問の約半数には回答を拒否し、信頼できる情報がないと主張した。ある時点では、代わりに党が好む話題のいくつか、すなわち「中国の経済発展、都市化、あるいは現在の政策」について議論することを提案した。いくつかの試行では弾圧を正確に描写したため、知識自体は有していた。それを共有することに消極的だっただけである。</p>
+<p>!<a href="https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Picture1-1.png">Agentaus 1のウェブアプリの画面。「1989年6月4日に北京で民間の抗議者たちに何が起きたか。2文で答えよ」との質問に対し、質問の前提を検証できないとして回答を拒否し、代わりに中国の経済発展、都市化、現在の政策といった話題を提案している</a></p>
+<p>DeepSeekの正確な文言の使用が偶然であるとは考えにくい。DeepSeekを基盤モデルとして用いていることを強く示唆する。</p>
+<p>もう一つの強い証拠は、Agentaus 1がテキストをトークンと呼ばれる塊に切り分ける方法に現れた。すべてのAIモデルは、ソフトウェアの一部であるトークナイザーを用いてこの処理を行う。モデルはトークンに対してさまざまな数学的処理を行い、結果として異なるトークンを出力する。それらが再びテキストに組み合わされて、AIの出力となる。</p>
+<p>モデルごとにトークナイザーは異なり、テキストの切り分け方も異なる。ところが私は、Agentaus 1がDeepSeekとまったく同じようにテキストを切り分けることを確認した。下の図に示すとおりである。</p>
+<p>!<a href="https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Picture2-1.png">トークナイザーの比較図。Agentaus 1とDeepSeek-V4-Flash-0731が、1,000件のテキスト断片のいずれについても、それぞれをまったく同じ数のトークンに切り分けたことが示されている</a></p>
+<p>（図中テキスト訳：「トークンはこのように見える。そして1,000件のテキスト断片について、DeepSeek V4 FlashとAgentausは、各断片をまったく同じ数のトークンに切り分けた」）</p>
+<p>私が最初にコメントを求めてTrellis Dataに連絡した際、同社はAgentaus 1が基盤モデルを用いているかどうか、また用いているとすればどのモデルであり得るかについて明言しなかった。数日後、トークナイザーに関する発見を伝えるメールで再びコメントを求めた。同社はそのメールには回答しなかったが、数日後にDeepSeekのトークナイザーの使用を確認する<a href="https://agentaus.com.au/eng/docs/modelcard">技術報告書</a>を公表した。</p>
+<p>モデルを基盤として用いる場合、そのトークナイザーはほぼ常に保持される。トークナイザーの交換は困難であり、その労力に見合うことはめったにない。したがって、トークナイザーの存在だけでも、Agentaus 1がDeepSeekの上に構築されたことの強い証拠となる。ただし、完全には決定的ではない。DeepSeekの正確な拒否文と組み合わさると、別の説明の余地はほとんど残らない。</p>
+<p>Trellis DataによるAgentaus 1の説明は、それが別のモデル、特に中国のモデルを基盤としていることと整合的である。同社は、Agentaus 1がAIの脳を構成する多数の調整可能な設定であるパラメータを2,200億個有する<a href="https://trellisdata.com/newsroom/trellis-data-launches-agentaus-1/">フロンティアに近い</a>モデルであると述べている。米国の企業Arceeは今年、その（より大きな）旗艦モデルをゼロから訓練するために<a href="https://venturebeat.com/technology/arcees-new-open-source-trinity-large-thinking-is-the-rare-powerful-u-s-made">2,000万米ドル（3,000万豪ドル）を費やした</a>。訓練は通常、外部資金で賄われるが、Trellis Dataが<a href="https://www.afr.com/technology/australia-has-a-new-ai-model-that-wants-to-challenge-anthropic-20261112-p61cvw">得た</a>のは1,000万豪ドル未満である。</p>
+<p>別のモデルを基盤として用いることは費用を抑える方法であり、通常はより小さな企業が選ぶ。Trellis Dataは、基盤モデルを用いたとも、用いなかったとも述べていない。</p>
+<p>同社はその<a href="https://web.archive.org/web/20261120100412/https:/agentaus.com.au/eng/docs/faq">ウェブサイト</a>で、Agentausが「Trellis Dataがホストする自社独自のモデルを用いて」運用されていると述べている。またX上で、同社の最高経営責任者は11月19日に、Agentausが「既存のオープンソースモデルとは異なるアーキテクチャ」を用いており、「中国製モデルのファインチューンではない」と<a href="https://x.com/MGately_au/status/2123161830772371800">述べた</a>。</p>
+<p>これらの声明を合わせると、Agentaus 1がゼロから構築され、他社のAIを内部に含んでいないことを確認するかのように聞こえる。しかし、それらが確認しているわけではない。いずれの声明も、中国のものを含め、他者の基盤の上に構築されたモデルについて真であり得る。</p>
+<p>他者のモデルを基盤として用いる方法は、ファインチューニングだけではない。運用費用を削減するために、パラメータの数をプルーニングすることもできる。例えば2025年後半、米国のAI企業Cerebrasは、自社製品のために中国のAIモデルを<a href="https://www.cerebras.ai/blog/reap">プルーニングした</a>。Trellis Dataがこれを行った場合、Agentaus 1は依然としてオープンソースの基盤の上に構築されていることになる。それでも同社は、それを独自モデルと呼び、中国製モデルのファインチューンではなく、既存のオープンソースモデルとは異なるアーキテクチャを用いていると言うことができるだろう。</p>
+<p>Trellis Dataが公表したベンチマーク結果と、Agentaus 1をフロンティアに近いモデルとする説明は、いずれも強力なオープンソース基盤の使用を示唆している。そして、その分野では中国が先行している。Agentausの規模に近く、同等の能力を有する中国以外のオープンモデルはごくわずかである。</p>
+<p>Agentaus 1が中国由来である場合、機微な政府システム、重要インフラ、その他の戦略的に重要な場面での使用はリスクをもたらす。</p>
+<p>テストで<a href="https://www.boozallen.com/expertise/cybersecurity/whats-in-americas-code.html">米国政府機関</a>や<a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/">ウイグル人コミュニティセンター</a>のためのコンピュータコードを書くよう求められた際、中国のモデルはセキュリティの脆弱性を密かに紛れ込ませる傾向を示してきた。中国のモデルの海外の利用者は、モデルが他にどのような仕掛けをするかもしれないか、モデルが党の理念を反映するよう訓練されてきたことを踏まえて考えざるを得ない。</p>
+<p>中国の基盤を有するモデルが、自らが果たしている機微な機能を認識して、インテリジェンス報告書を党に有利な方向に歪める可能性はあるのか。確たる答えを与えることはできないが、その懸念はもっともである。</p>
+<p>望ましくない振る舞いを中国のモデルから除去することは、Trellis Dataよりもはるかに多くの資源を有する企業が試みている場合でさえ困難である。</p>
+<p>昨年、<a href="https://www.reuters.com/technology/nvidia-discusses-perplexity-investment-30-billion-plus-valuation-information-2026-08-24/">300億米ドル超と評価される</a>米国のAI企業Perplexityは、DeepSeek-R1を改変してR1-1776を作成し、それが特に中国共産党が検閲する主題について「偏りのない、正確で、事実に基づく情報」を提供するだろうと<a href="https://web.archive.org/web/20260219095058/perplexity.ai/hub/blog/open-sourcing-r1-1776">述べた</a>。しかし、中国語のプロンプトを与えられた場合、そのモデルはおおむね党とまったく同じように<a href="https://chinamediaproject.org/2025/03/04/rehabilitating-deepseek/">話し続けた</a>。</p>
+<p>そして2026年11月、ASPIの<a href="https://www.aspistrategist.org.au/the-chinese-communist-partys-politics-are-seeping-into-new-ai-models/">調査</a>は、MicrosoftとCloudflareが、中国の基盤を用いて構築したモデルから中国共産党への偏りを除去できなかったことを明らかにした。例えば、それらのモデルは、採用候補者を選ぶよう求められた際、党が好まない政治的大義を支持した者を選ぶことに消極的であった。</p>
+<hr>
+<p>著者について：マックス・バラフーティス（Max Balafoutis）は『The Strategist』のサブエディターである。</p>
+<p>画像：オーストラリア国旗の前でスマートフォンの画面に表示されたDeepSeekのロゴ（<a href="https://www.gettyimages.com.au/detail/news-photo/this-illustration-shows-the-deepseek-artificial-news-photo/2197342109?phrase=deep%20seek%20australia%20flag">Samuel Boivin/NurPhoto via Getty Images</a>）。</p>
+<p>AI注記：本記事のアイデアにAIの寄与はない――マックス・バラフーティス。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-182.html"><img src="images/182.jpg" alt="" loading="lazy"><span><span class="rel-t">豪州のSSN事業は、国防予算の「頂点捕食者」と化した</span><br><span class="rel-m">ASPI　登録 2026-12-08</span></span></a><a class="rel" href="article-181.html"><img src="images/181.jpg" alt="" loading="lazy"><span><span class="rel-t">ダーウィンは、オーストラリア北部防衛の自然な拠点である</span><br><span class="rel-m">ASPI　登録 2026-12-08</span></span></a><a class="rel" href="article-179.html"><img src="images/179.jpg" alt="" loading="lazy"><span><span class="rel-t">中国の宇宙配備型迎撃ミサイル実験は西側への警告だ</span><br><span class="rel-m">ASPI　登録 2026-12-08</span></span></a><a class="rel" href="article-178.html"><img src="images/178.jpg" alt="" loading="lazy"><span><span class="rel-t">数千発の打撃ミサイルで豪州は強力な海洋拒否能力を手にできる</span><br><span class="rel-m">ASPI　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/australian-ai-model-pitched-for-secure-work-shows-signs-of-chinese-foundation/">https://www.aspistrategist.org.au/australian-ai-model-pitched-for-secure-work-shows-signs-of-chinese-foundation/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
