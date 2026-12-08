@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>「エピック・フューリー作戦中、海軍の弾薬備蓄は警告水準を下回らなかった」海軍作戦部長が語る</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>「エピック・フューリー作戦中、海軍の弾薬備蓄は警告水準を下回らなかった」海軍作戦部長が語る</h1>
+<p class="title-en">Navy Munitions Inventories Never Dipped Below Warning Thresholds During Epic Fury, CNO Says</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span>Hope Hodge Seck</span><span>Sea</span></div>
+<img class="hero" src="images/187.jpg" alt="「エピック・フューリー作戦中、海軍の弾薬備蓄は警告水準を下回らなかった」海軍作戦部長が語る">
+<button class="fav-btn fav-btn-text" type="button" data-id="187" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米海軍作戦部長（CNO、Chief of Naval Operations）のダリル・コードル大将は、『The War Zone』の単独取材に対し、イランに対する「エピック・フューリー（Epic Fury）」作戦でトマホークやSM-6などのミサイルを大量に消費したにもかかわらず、海軍の弾薬備蓄は、統合参謀本部等が定めた最低備蓄水準（警告水準）を一度も下回らなかったと語った。これらの水準は統合参謀本部と各統合軍司令官が共有する配分表によって弾薬ごとに設定され、それを下回るには戦争長官の許可を要する「国の即応予備」として扱われる。コードル大将は、エピック・フューリーは事前に策定された作戦計画（OPLAN）ではなく、脅威と大統領の目標に基づいて急遽策定された緊急対応作戦だったと説明し、消費は製造企業RTXへの需要信号を強めたものの、生産拡大には時間がかかるため即効策にはならないと認めた。一方、海軍は有効期限の迫った兵器を優先して使用することで備蓄の健全性を保ったとし、複数年契約による産業基盤への投資と、旧式兵器と低コストで量産しやすい新兵器とのバランスが今後の課題だと述べた。弾薬調達の大部分は、議会で審議中の予算調整法案に盛り込まれており、同大将はその成立を不可欠だと強調した。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>コードル海軍作戦部長は、エピック・フューリー作戦中に海軍のミサイル備蓄が緊急対応の最低水準を下回ることは一度もなかったと述べ、具体的な数値は機密のため明かさなかった。</li><li>最低備蓄水準は統合参謀本部と統合軍司令官が共有する「サンド・チャート」で弾薬ごとに定められ、その水準を下回って使用するには戦争長官の許可が必要とされる。</li><li>戦略国際問題研究所（CSIS、Center for Strategic and International Studies）の推計では、トマホークは戦前の3,100発のうち1,100発超が使用され、戦前水準への回復には2031年初頭までかかるとされる。</li><li>CSISは、SM-6は推定1,160発のうち最大370発、SM-3は推定410発のうち最大250発が使用されたとし、両弾薬の戦前水準への回復には2029年までかかる可能性があると推計した。</li><li>海軍は、寿命の終期に近づいた兵器を優先的に使用することで効率を高め、期限に余裕のある兵器を備蓄内に健全な状態で残したとコードル大将は説明した。</li><li>ホルムズ海峡の海上封鎖など継続中の作戦はSM-6を多用する性質の作戦ではなく、主に基地防護のための空対空・地対空兵器が消費されていると同大将は述べた。</li><li>コードル大将は、複数年契約と予算措置によって防衛産業が兵器の改良・革新に投資できるようにすることの重要性を強調し、海軍の弾薬要求の大半を含む予算調整法案が成立しなければ「私にとっては受け入れられない話だ」と語った。</li></ul>
+<h2>「エピック・フューリー作戦中、海軍の弾薬備蓄は警告水準を下回らなかった」海軍作戦部長が語る</h2>
+<p>土曜日に『The War Zone』が行った単独取材で、海軍のトップである大将は、限られた弾薬備蓄をめぐる国防総省の緊急対応計画について、めったに語られない内情を明かした。そして、トマホークやSM-6のようなミサイルを大量に消費したにもかかわらず、最近の紛争で海軍がこうした緊急対応の閾値に触れることはなかったと述べた。</p>
+<p>カリフォルニアで開かれたレーガン国家防衛フォーラム（Reagan National Defense Forum）で『TWZ』の取材に応じたダリル・コードル大将は、弾薬ごとの最低備蓄水準は、統合参謀本部と各統合軍司令官が共有する「サンド・チャート（sand chart）」によって策定され、戦略的な配分を可能にしていると語った。</p>
+<p>「これらは、誰が［その弾薬を］使用できるかという権限と結び付いている。つまり、［戦争長官の］許可がなければ踏み込めない水準の量が存在すると考えればよい」とコードル大将は語った。「いわば国の即応予備であり、このモデルは我々が行うほぼすべてのことに当てはまる。基準水準の部隊、基準水準の弾薬、予備の観点からの基準水準の人員である。そしてその上に、遂行するために一定量の弾薬を手元に必要とする、さまざまな緊急対応計画があると考えることができる」</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/Chief-of-Naval-Operations-Daryl-Caudle-Speaks-at-Reagan-National-Defense-Forum.jpg?strip=all&amp;quality=85">2026年12月4〜5日にレーガン国家防衛フォーラムで講演する海軍作戦部長ダリル・コードル大将。海軍作戦部長室提供写真</a></p>
+<p>レーガン国家防衛フォーラムで講演する海軍作戦部長ダリル・コードル大将。海軍作戦部長室提供写真</p>
+<p>国防総省は、イランに対するエピック・フューリー作戦の期間中およびその後に、弾薬調達の加速と生産量の拡大に公然と取り組んできたが、弾薬備蓄が実際にどの程度減少したかについての報道は、ほぼすべて国防総省の外部から出てきた。超党派のシンクタンクである戦略国際問題研究所（CSIS）は、<a href="https://www.csis.org/analysis/rebuilding-us-missile-inventory-multiyear-project">今年初めに現在の備蓄に関する詳細な分析</a>を公表し、11月に発表した更新版でも、備蓄の再建に要する時間と、近い将来の紛争への影響を論じた。</p>
+<p>その分析によると、主に海軍が使用する<a href="https://www.twz.com/sea/black-tomahawk-cruise-missile-reemerges-as-navy-marks-10000th-delivery">トマホーク陸上攻撃ミサイル</a>（TLAM、Tomahawk Land Attack Missile）は、戦争の過程で戦前の備蓄3,100発のうち1,100発超が使用された。同研究所は、近い将来の緊急事態におけるその状態を「一部緩和策は可能だが、直ちに悪影響が生じる」と分類し、TLAMや他の地上攻撃用長射程プラットフォームには代替手段が一部残されていると付け加えた。CSISは、トマホークの備蓄を戦前の水準まで再建するには2031年初頭までかかると推計しており、同研究所が評価したすべての弾薬の中で、備蓄回復に最も長い時間を要するミサイルとなっている。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/U.S.-Forces-Launch-Tomahawk-Missiles-During-Operation-Epic-Fury.jpg?strip=all&amp;quality=85&amp;w=2048">2026年2月28日、エピック・フューリー作戦を支援する作戦中にトマホーク陸上攻撃ミサイルを発射するアーレイ・バーク級ミサイル駆逐艦「フランク・E・ピーターセン・ジュニア」（DDG 121）。米海軍提供写真</a></p>
+<p>エピック・フューリー作戦中にトマホークを発射する駆逐艦「フランク・E・ピーターセン・ジュニア」。米海軍提供写真</p>
+<p>海軍の<a href="https://www.twz.com/sea/navys-sm-6-missile-used-in-combat-report">SM-6多用途ミサイル</a>とSM-3ミサイル防衛迎撃ミサイルもエピック・フューリー作戦で多用され、備蓄推定1,160発のSM-6のうち最大370発、推定410発のSM-3迎撃ミサイルのうち最大250発が使用された。CSISは、SM-6の減少は出発点の備蓄水準が低かったため「一部のシナリオで悪影響が生じる可能性が高い」とし、両弾薬を戦前の備蓄水準に戻すには2029年までかかる可能性があると推計した。SM-3は非常に高価で複雑な兵器であり、調達には長いリードタイムを要する。</p>
+<p>コードル大将は、エピック・フューリーを、指定された部隊と効果器を備えて軍が利用できる事前に設計された作戦計画（OPLAN、operation plan）ではなく、緊急対応作戦だと説明した。</p>
+<p>「感知された脅威と、大統領の目標および国益に基づいて、非常に迅速に策定された」と同大将は語った。「そして、その［備蓄］に踏み込み、［トマホークの］使用を始めると、［製造企業であるRTX］に対して、私のためにトマホーク巡航ミサイルをさらに製造し始めるよう求める需要信号が発せられることになる。その引き上げペース自体は、既に必要だと分かっていたものだ」</p>
+<p>しかしコードル大将は、製造企業への需要をさらに伝えることが、完全な、あるいは即効性のある解決策ではないことも認めた。</p>
+<p>「紛争でそれらを使用しているとき、その状況にはより大きなリスクがかかり、より多くの兵器をより速く必要とすることが実現されなければならない」と同大将は語った。「だからこそ戦争副長官は、弾薬促進［評議会］（Munitions Acceleration Council）という構想にこれほど力を入れてきた。弾薬ポートフォリオだけでも、あらゆる方法でインセンティブを与え、我々がその面で健全であることを確保するためである。爆弾なしに勝つことはできない」</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/150317-N-MF696-071.jpg?strip=all&amp;quality=85&amp;w=1024">2015年3月17日、メリーランド州インディアンヘッドの海軍水上戦センター、インディアンヘッドにある爆発物処理技術部門のチームメンバーが、インディアンヘッドの大規模モーター試験施設で機能地上試験のためにトマホーク・ミサイルを準備している。この行事は、同部門がプログラム開始から25年間に実施した84回目の機能地上試験に当たる。（米海軍写真：モニカ・マッコイ／公開）</a></p>
+<p>メリーランド州インディアンヘッドの海軍水上戦センター、インディアンヘッドにある爆発物処理技術部門のチームメンバーが、大規模モーター試験施設で機能地上試験のためにトマホーク・ミサイルを準備している。（米海軍写真：モニカ・マッコイ／公開）モニカ・マッコイ</p>
+<p>エピック・フューリー作戦は、海軍のミサイルに関する緊急対応の閾値のいずれにも触れることはなかったとコードル大将は述べたが、その数値が機密であるため、具体的な数字に踏み込むことは避けた。ホルムズ海峡の海上封鎖を含む継続中の作戦は、備蓄への懸念がより小さいと同大将は述べた。</p>
+<p>「封鎖を伴うこの作戦は、実際にはSM-6型の作戦ではない」と同大将は語った。「だから、基地防護のための空対空兵器や地対空兵器が、現在行われている消費の大部分を占めているのが分かるだろう」</p>
+<p>トマホークのような弾薬については、海軍は効率を最大化するため、エピック・フューリー作戦に際して有効期限の終期に近づいた兵器を優先したとコードル大将は述べた。</p>
+<p>「兵器には保存寿命があり、製造日が刻印されると、その兵器について何らかの措置を取らなければならない地点へ向かう軌道が始まる。その過程にはいくつかの節目があり、検査を行ってその製造日を再びリセットできる場合もある。部品を交換してリセットできる場合もあれば、もはやそのような措置を取る価値がなく、非軍事化するか、発射しなければならない地点もある」と同大将は語った。</p>
+<p>「つまり、海軍の射撃で使用された兵器の多くは、兵器の寿命全体の中で我々がどこにいるかという状況を検討し、期限切れになるであろうものを射撃していることを確実にするために、使用した兵器を最適化した部類に入る」と同大将は続けた。「我々はその点で素晴らしい仕事をし、期限が近づいていなかった兵器を健全な状態で備蓄内に残すことができた」</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/George-Washington-Moves-Ordnance-while-in-the-Middle-East.jpg?strip=all&amp;quality=85&amp;w=2048">2026年9月1日、弾薬取り扱い作業を行うニミッツ級航空母艦「ジョージ・ワシントン」（CVN 73）。同艦は、中東における海上安全保障と安定を支援するため、米第5艦隊の作戦区域に展開している。（米海軍提供写真）</a></p>
+<p>中東で弾薬取り扱い作業を行う米空母「ジョージ・ワシントン」。米海軍提供写真</p>
+<p>同フォーラムで先に行われた、産業界と議会の代表者とのパネル討論では、コードル大将は、主要な産業請負業者が兵器システムの進歩と革新に投資できるよう、複数年契約と予算措置の重要性を強調していた。これは、敵の脅威に先んじるため、旧式システムを超えて進むことへの同大将の関心を示すものである。</p>
+<p>「これらのTLAMや［発展型シー・スパロー・ミサイル（ESSM、Evolved Sea Sparrow Missile）］、［空中迎撃ミサイル（AIM、Air Intercept Missile）］シリーズの兵器は、機能し、非常に優れていることが分かっている。しかし、それらは、それらが設計された対象である脅威が、もはや有効性の観点から十分でなくなるほど進化していないという一定の前提の下で機能する」と同大将は『TWZ』に語った。「もし私がその兵器システムとの長期契約に縛られ、その主要請負業者がその兵器を適応させ、改良し、脅威に追いつくために特性を変えることができないのであれば、私は実際には使用できない兵器を購入していることになる」</p>
+<p>コードル大将は、海軍が提出する予算要求のたびに、旧式システムと、出現しつつある低コストで迅速に量産できる兵器を含む新弾薬との間で「バランスを正しく取るよう努めてきた」と述べた。しかし同大将は、そのバランスを比率として考えておらず、その場で、海軍が脅威と作戦上の必要を満たすために必要とする配合の感覚を説明することはできなかった。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/USS-Abraham-Lincoln-CVN-72-Supports-Operation-Epic-Fury.jpg?strip=all&amp;quality=85&amp;w=2048">2026年3月3日、エピック・フューリー作戦を支援し、ニミッツ級航空母艦「エイブラハム・リンカーン」（CVN 72）の飛行甲板で、第151戦闘攻撃飛行隊（VFA 151）に所属するF/A-18Eスーパーホーネットの兵装を点検する米海軍兵。米海軍提供写真</a></p>
+<p>米空母「エイブラハム・リンカーン」上でF/A-18Eスーパーホーネットの兵装を点検する米海軍兵。米海軍提供写真</p>
+<p>契約に関する要求は「我々の計算が導き出したものを示してくれるだろう」と同大将は語った。「私の頭の中に比率があるとは思わない」</p>
+<p>各軍とホワイトハウスが2028会計年度の予算要求に取り組んでいる一方、議会はまだ1兆1,500億ドルの2027会計年度国防授権法（NDAA）と3,500億ドルの予算調整要求を可決しておらず、国防総省は継続予算決議（continuing resolution）を必要とするまであと数日という状況にある。コードル大将はパネルの聴衆に対し、予算調整要求には海軍の弾薬要求の「大部分」が含まれており、その法案が可決されないことは「私にとっては受け入れられない話だ」と語った。</p>
+<p><em>編集者への連絡先：Tyler@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-57.html"><img src="images/57.jpg" alt="" loading="lazy"><span><span class="rel-t">中国の謎の三胴船は高度にモジュール化された無人アーセナルシップ（更新）</span><br><span class="rel-m">The War Zone　登録 2026-12-06</span></span></a><a class="rel" href="article-55.html"><img src="images/55.jpg" alt="" loading="lazy"><span><span class="rel-t">北朝鮮初の原子力潜水艦、船体外郭の建造が最終段階に　韓国情報機関が評価</span><br><span class="rel-m">The War Zone　登録 2026-12-05</span></span></a><a class="rel" href="article-53.html"><img src="images/53.jpg" alt="" loading="lazy"><span><span class="rel-t">黒塗装のトマホーク巡航ミサイルが再び姿を現す　米海軍、1万発目の納入が節目に</span><br><span class="rel-m">The War Zone　登録 2026-12-05</span></span></a><a class="rel" href="article-50.html"><img src="images/50.jpg" alt="" loading="lazy"><span><span class="rel-t">中東への戦闘展開を終えた米空母ジョージ・ワシントン、母港へ向かう</span><br><span class="rel-m">The War Zone　登録 2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/sea/navy-munitions-inventories-never-dipped-below-warning-thresholds-during-epic-fury-cno-says">https://www.twz.com/sea/navy-munitions-inventories-never-dipped-below-warning-thresholds-during-epic-fury-cno-says</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
