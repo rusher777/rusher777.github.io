@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>中国のシャヘド型ドローンが示す航空戦の新たな規模――潜在的に警戒すべき展開</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>中国のシャヘド型ドローンが示す航空戦の新たな規模――潜在的に警戒すべき展開</h1>
+<p class="title-en">China&#x27;s Shahed-Like Drones Point To A Potentially Alarming New Scale Of Aerial Warfare</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span>Thomas Newdick</span><span>Air</span></div>
+<img class="hero" src="images/189.jpg" alt="中国のシャヘド型ドローンが示す航空戦の新たな規模――潜在的に警戒すべき展開">
+<button class="fav-btn fav-btn-text" type="button" data-id="189" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>中国は、自動車式の大量生産を前提に設計されたジェット推進の一方向攻撃ドローン「雲影（Cloud Shadow）-200」（CS-200）と「雲影-500」（CS-500）を珠海の中国航空ショー2026で発表した。メーカー側は当初年間1万機、最大で年間10万機の生産能力を主張するが、これはメーカー公称値であり、独立に検証された生産能力ではない。中国がそれに近い数量のドローンを発注・取得する意図を示す兆候もない。両機はマッハ0.5級の亜音速機で、CS-500は最大100キログラム、CS-200は50キログラムのペイロードを搭載すると報じられ、CS-200には国産ターボジェット「AEJ8」が搭載されていた。中国国営メディアは知能化されたスウォーム運用や自律的な戦闘管理を主張するが、展示や報道で自律スウォーム運用の成功が実証されたわけではない。筆者は、技術概念自体は信頼できるとしつつ、防空側にとっての核心は迎撃コストと弾薬消費の経済学であり、中国の工業基盤が大量生産を実現すれば、台湾有事を含むインド太平洋の航空戦の様相を変え得ると論じる。航続距離、単価、電子戦への耐性、自律機能の実証程度は未確認である。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>CS-200とCS-500は、中国航空工業集団（Aviation Industry Corporation of China、AVIC）傘下の成飛集成（Chengfei Integration）が開発したジェット推進の一方向攻撃ドローンで、珠海の中国航空ショー2026で展示された。</li><li>メーカーは当初年間1万機、生産ライン最大で年間10万機を主張するが、メーカー公称値であり独立検証はなく、中国がその規模で取得する兆候もない。</li><li>両機はマッハ0.5に達し得る亜音速機とされ、ペイロードはCS-500が最大100キログラム、CS-200が50キログラムと報じられた。CS-200には中国航空発動機集団（Aero Engine Corporation of China、AECC）の推力176ポンド級ターボジェット「AEJ8」が搭載されていた。</li><li>中国国営『環球時報（Global Times）』は、戦場認識・情報統合・戦術立案や協調スウォーム、飽和攻撃、囮運用を主張するが、自律スウォーム運用や高度な戦場意思決定が実証されたわけではない。</li><li>自律航法は成熟技術である一方、争われる電子戦環境下で複数機を協調させ戦況変化に対応する自律戦闘管理ははるかに難しく、実証程度は不明である。</li><li>防御側の課題は経済的である。高価な地対空ミサイルで安価なドローンを迎撃すればコストと弾薬消費で不利な交換となり、目標に到達しなくても防空ミサイルを消費させるだけで軍事的価値を持ち得る。</li><li>台湾有事では、大量の消耗型ドローンが台湾の防空に加え、地域基地の米軍や日本の軍事・兵站施設にも圧力を加え、既存の非対称性を深める可能性がある。ただし航続距離、単価、電子戦耐性、統合防空への有効性は未確立である。</li></ul>
+<h2>中国のシャヘド型ドローンが示す航空戦の新たな規模――潜在的に警戒すべき展開</h2>
+<p>中国は、最終的に年間最大10万機の生産を支え得ると主張される工業生産モデルを前提に設計された、ジェット推進の新型一方向攻撃ドローン2機種を発表した。中国航空工業集団（Aviation Industry Corporation of China、AVIC）の子会社である成飛集成（Chengfei Integration）が開発した「雲影（Cloud Shadow）-200」（CS-200）と「雲影-500」（CS-500）は、今週、珠海で開かれている中国航空ショー2026（Airshow China 2026）で展示されている。</p>
+<p>両機は外観上、イランのターボジェット推進「シャヘド（Shahed）-238」やロシアの「ゲラン（Geran）-3」に似ている。これは、大量に製造して運用できる比較的安価な長距離一方向攻撃ドローンへの関心の高まりを反映する。ロシアがウクライナで使っているこのクラスのドローンも、今では圧倒的多数がジェット推進であり、プロペラ推進型に比べて性能が大きく向上し、その分だけ迎撃も難しくなっている。だが中国の計画は、自動車式の製造と知能化スウォーム能力を組み合わせることで、さらに大きな変革をもたらすことを狙っている。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/20261203_172002.jpg?strip=all&amp;quality=85&amp;amp%3Bw=1024">珠海で展示のために並べられた12機の雲影-200</a></p>
+<p>珠海で展示のために並べられた12機の雲影-200。<strong>Michael Jerdev/@MuxelAero</strong></p>
+<p>『ジェーンズ（Janes）』によれば、成飛集成の総経理・何俊（He Jun）は中国中央電視台（China Central Television、CCTV）に対し、当初は年間1万機の製造を計画し、生産ラインは最大で年間10万機の能力に達し得ると述べた。この方式の中心にあるのは自動車製造の工程であり、生産の簡素化と規模の経済が重視されている。</p>
+<p>これらはメーカーが示した数値であり、独立に検証された生産能力ではない。中国がそれに近い数量のドローンを発注した、あるいは取得しようとしている兆候もない。それでも、その野心自体は重要である。実現できる国があるとすれば、それは中国である。</p>
+<h2>国産推進装置と共通設計</h2>
+<p>CS-200とCS-500はいずれも、マッハ0.5に達し得る亜音速の無人機と説明されている。プロペラ推進型に比べれば、それでもかなり速い。大型のCS-500は最大100キログラム（220ポンド）のペイロードを搭載すると報じられ、CS-200は50キログラム（110ポンド）である。『ジェーンズ』は、両機が低高度飛行向けに設計されているとも報じている。同時に、以前にも論じたように、こうしたドローンの重要性は最終的には比較的控えめな速度よりも、到達できる距離とペイロード、そして何より、どれほど安く製造できるかにかかってくる。</p>
+<p>CS-200は、11月下旬に中国航空発動機集団（Aero Engine Corporation of China、AECC）が発表した推力176ポンド級のターボジェットエンジン「AEJ8」を搭載して展示された。このエンジンが機体に載っていることは、計画の重要な要素である。</p>
+<p>&gt; 航空工業集団（AVIC）傘下の中国企業、四川天府軽動力（Sichuan Tianfu Light Power）は、成都で開かれた会議で、AEJ8と称する新型ターボジェットエンジンを発表した。&gt;&gt; このエンジンは約80kgfの推力を生み出し、……での使用を意図していると報じられている。pic.twitter.com/KwMzaxUSBa&gt;&gt; — Drone Wars (@Drone_Wars_) 2026年12月3日</p>
+<p>推進装置を国産化できれば外部サプライヤーへの依存は減り、議論されている生産量も支えられる。もっとも、エンジン自体の製造能力は依然として不明である。同時に、ホビー級のものを含め、中国製ターボジェットが世界中の多様な軍用ドローンの動力装置として頻繁に現れるのは偶然ではない。中国はこの種のエンジンの生産でまさに先頭に立っており、ロシアのジェット推進ドローンにとっても主要な供給源である。</p>
+<h2>「知能化スウォーム」の構成</h2>
+<p>中国の国営紙『環球時報（Global Times）』の記事は、さらに踏み込んでいる。同紙によれば、両機とも知能化された自動戦闘管理能力を備え、CS-500は戦場の状況を評価し、情報を統合して戦術的対応を策定できると報じられている。</p>
+<p>&gt; ドローンが自動車のように作られたらどうなるか。中国が新たに発表したCS-200とCS-500のドローンシステムは、中国南部・広東省珠海で開かれている中国航空ショー2026で、自動車式の大量生産を軍用航空に持ち込み、生産能力は最大10万機に達する……pic.twitter.com/D2iDC2QLVs&gt;&gt; — Global Times (@globaltimesnews) 2026年12月7日</p>
+<p>小型のCS-200は「孔明（Kongming）」と呼ばれるシステムを備えるとされ、同紙はこれが戦場認識、情報統合、迅速な戦術立案を提供すると説明している。</p>
+<p>『環球時報』はさらに、両機が協調した群として運用できると主張する。CS-500は高価値目標への飽和攻撃を、CS-200は指揮施設や防空陣地などへのより精密な攻撃を担うという。宣伝されている他の役割には、相手の迎撃兵器の在庫を消耗させ、従来型の防空ネットワークを圧倒するための囮も含まれる。これは、ロシアがウクライナでゲラン系列ドローンを用いて繰り返してきた運用様式に従うものである。</p>
+<p>とはいえ、これらはなお中国メディアとメーカーの主張であり、そのように受け止めるべきである。展示も報道も、自律スウォーム運用の成功や高度な戦場意思決定を実証してはいない。</p>
+<p>自律航法と自律戦闘管理の間には大きな隔たりがある。慣性航法と衛星航法で事前に定めた経路を飛ぶことは成熟した技術である。これに対し、複数の機体を協調させ、情報を統合し、電子戦が争われる環境で変化する戦況に対応することは、はるかに要求水準が高い。もっとも、中国が長年にわたり多様なドローンについて異なるレベルのスウォーム化に取り組んできたことは知られており、その技術は確実に手の届く範囲にあるか、すでに配備されている可能性もある。</p>
+<p><em>中国の試験を示す映像では、軽戦術車両上の箱型の筒型発射装置アレイとヘリコプターから展開される徘徊型弾薬の群が登場する：</em></p>
+<p>!<a href="https://i.ytimg.com/vi/JUg5GZqttkA/hqdefault.jpg">中国電科 陸空協同固定翼無人機「蜂群」システム</a></p>
+<p>中国電科 陸空協同固定翼無人機「蜂群」システム</p>
+<p>他の中国国営メディアも、電子戦や対放射線（対レーダー）機能を含むモジュール式のミッションペイロードに触れている。とりわけ対放射線シーカーは、イスラエルのハーピー／ハーロップ（Harpy/Harop）ドローンの系譜と、イラン設計での一般的な使用を踏まえれば、十分に理にかなう。これらの主張が裏付けられれば、雲影ファミリーは単なる一方向攻撃ドローンの集合にとどまらず、消耗型の攻撃・囮・電子戦プラットフォームを包含する可能性がある。</p>
+<p>全体として、この広い構想は技術的に信頼できる。中国は人工知能、自律システム、軍事ネットワーク化、電子戦、無人機に多額を投じてきた。そうした技術を比較的安価な消耗型プラットフォームに組み込むことは、複数分野で育ててきた能力の自然な延長である。</p>
+<h2>大量生産される航空戦力の経済学</h2>
+<p>ロシアがシャヘド派生型のゲランドローンをウクライナに対して広範に用いたことは、比較的安価な一方向攻撃機が持続的な長距離攻撃作戦を支え得ることを示した。イランもまた、こうした兵器を生産・運用することで、最も有能な防空システムに対してさえ持続的な圧力をかけられることを示してきた。</p>
+<p>中国は、この構想を別の工業的次元へ引き上げる可能性がある。</p>
+<p>成飛集成が語る自動車製造の方式は、組み立てを簡素化し、生産コストを下げ、きわめて大きな生産量を支えるサプライチェーンを築く試みを示唆する。実際の生産が宣伝された最大値に届かなくとも、消耗型攻撃機を数万機規模で製造すれば軍事的な意味は大きい。その生産量に並びながら、より高度な兵器システムの生産も維持することは、米国と同盟国にとって途方もない工業的課題となる。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/Shahed-136-factory.webp?strip=all&amp;quality=85&amp;amp%3Bw=1024">イランのシャヘド系列一方向攻撃ドローンのライセンス生産が行われているロシアの工場内部</a></p>
+<p>イランのシャヘド系列一方向攻撃ドローンのライセンス生産が行われているロシアの工場内部。<em>X経由</em></p>
+<p>防御側にとっての課題は、根本的には経済の問題である。比較的安価な飛来ドローンに高価な地対空ミサイルを使えば、コストと弾薬消費の面で急速に不利な交換となる。迎撃兵器の備蓄、補充の速度、防御範囲を維持する能力が決定的な要素になる。</p>
+<p>さらに、ドローンは軍事的価値を持つために、必ずしも目標へ到達する必要はない。</p>
+<p>敵が飛来機を迎撃せざるを得ないほど脅威的だとみなせば、その機体は弾頭を持つか、囮であるか、最終的に目的地へ着くかにかかわらず、貴重な防空ミサイルを消費させることができる。</p>
+<p>ウクライナと中東の紛争は、この問題が個々のドローンを探知して迎撃するだけでは済まないことを十分に示した。ドローンの集中攻撃にさらされるなかで、損失を補充し長期間圧力を維持できる工業能力を持つ相手に対し、効果的な防御を保つことが決定的に重要である。そして、中国が動員できる工業能力を持つ国は他にない。</p>
+<p>実際、中国の工業基盤を使ってこうしたドローンを造る可能性を見て、<em>TWZ</em>は以前、米国は平時から同様の消耗型ドローンを大量に製造して備蓄し、危機時には生産を増やせる体制を保つ必要があると論じた。そこには、自動車メーカーを含む非伝統的な生産の活用も含まれる。生産施設やサプライチェーン自体が大規模紛争では目標になり得ることを考えれば、この必要性はさらに高まる。</p>
+<h2>台湾への含意</h2>
+<p>この応用は、台湾有事に特に関係が深い。</p>
+<p>大量生産される消耗型ドローンは、中国の台湾に対する作戦に重要な層を加えることがすでに予想されており、台湾の防空システムへ追加の負担をかけ、軍事インフラの保護を複雑にする。その影響は台湾にとどまらず、地域の基地から作戦する米軍や、日本の軍事施設とそれを支える兵站施設にも及ぶことになる。</p>
+<p>台湾に近い地理的条件と既存の地域軍事インフラにより、中国の出発点は、広大な西太平洋を越えて作戦を維持しなければならない米国とは大きく異なる。大量の比較的安価な消耗型機は、地域の軍事バランスにある既存の非対称性に新たな次元を加えることになる。</p>
+<p>中国側の報道が囮、飽和攻撃、協調スウォームを強調していることは、雲影システムが人民解放軍（People&#x27;s Liberation Army、PLA）にとって、より大規模な攻撃作戦に持続的な圧力を加える比較的安価な手段になり得ることを示唆する。</p>
+<p>ドローンが宣伝された能力に多少届かなくても、数の圧倒的な重みは囮や電子戦プラットフォームと組み合わさって、あらゆる防御側にとってきわめて複雑な問題を生む。同時に、ロシアやイランの場合と同じく、ドローンの集中攻撃は弾道ミサイル、巡航ミサイル、その他の攻撃システムと併せて用いられるだろう。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/GettyImages-2165597781.jpg?strip=all&amp;quality=85&amp;amp%3Bw=1024">2024年、台湾・嘉義の空軍基地でエリコンGDF対空砲の近くで警戒に立つ台湾兵士</a></p>
+<p>2024年、台湾・嘉義の空軍基地でエリコン（Oerlikon）GDF対空砲の近くで警戒に立つ台湾兵士。<em>Photo by Daniel Ceng/Anadolu via Getty Images</em> Anadolu</p>
+<p>もっとも、未解明の点も残る。入手できる報道では、ドローンの航続距離、実際の単価、電子戦への耐性、現代の統合防空システムに対する有効性は確立していない。宣伝された自律機能がどの程度実証されているかも明らかではない。</p>
+<p>雲影計画は、いくつかの決定的な展開を束ねている。消耗型攻撃ドローンの工業化、比較的安価なプラットフォームの国産生産、自律システムと協調した無人運用の統合である。同時に、これは中国の計画の一つにすぎない。中国では以前にもシャヘドやハーピーの複製が見られており、同じ一般的な構成の一方向攻撃ドローンの計画が複数存在する。</p>
+<p>人民解放軍が宣伝された数量に近い形で発注するとしても、配備と維持には依然として大きな課題が伴う。通信、発射インフラ、指揮システム、訓練を受けた要員を、機体と並行して整えなければならない。</p>
+<p>それでも、中国の工業基盤、航空宇宙サプライチェーン、自律性への既存の投資は、基盤となる構想を運用能力へ転換するうえで中国を特に強い立場に置いている。</p>
+<p>それだけでも、米国と同盟国は真剣に考え込むべきである。中国は、これまで見たことのない規模で消耗型の航空兵器を生産する能力へ向かっている可能性があり、インド太平洋における航空戦の経済学を変えつつあるかもしれない。</p>
+<p><em>著者への連絡先：thomas@thewarzone.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-188.html"><img src="images/188.jpg" alt="" loading="lazy"><span><span class="rel-t">豪州の極超音速ミサイル試験、多方面で加速</span><br><span class="rel-m">The War Zone　登録 2026-12-09</span></span></a><a class="rel" href="article-173.html"><img src="images/173.jpg" alt="" loading="lazy"><span><span class="rel-t">台湾を奪取できるという中国の自信が高まっていると、米太平洋司令官が警告</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-172.html"><img src="images/172.jpg" alt="" loading="lazy"><span><span class="rel-t">無人機と巡航ミサイルを撃ち落とすため、戦闘機に機関砲自動交戦ソフトウェアを搭載せよ</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a><a class="rel" href="article-170.html"><img src="images/170.jpg" alt="" loading="lazy"><span><span class="rel-t">VTOL「戦闘機」ドローンX-BAT、初飛行が近づく</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/chinas-shahed-like-drones-point-to-a-potentially-alarming-new-scale-of-aerial-warfare">https://www.twz.com/air/chinas-shahed-like-drones-point-to-a-potentially-alarming-new-scale-of-aerial-warfare</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
