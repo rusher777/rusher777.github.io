@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>InstinctとDoorDash、エージェント主導の配送で提携</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>InstinctとDoorDash、エージェント主導の配送で提携</h1>
+<p class="title-en">Instinct and DoorDash team up for agent-led deliveries</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-08</span><span>原文 2026-12-08</span><span>Lucas Ropek</span><span>AI</span></div>
+<img class="hero" src="images/72.jpg" alt="InstinctとDoorDash、エージェント主導の配送で提携">
+<button class="fav-btn fav-btn-text" type="button" data-id="72" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>DoorDashと、人工知能（AI）エージェントを提供するスタートアップInstinctは、利用者がエージェントにメッセージを送ることでレストランや食料品店、小売店に注文できるようにするため提携した。InstinctのShinn氏によれば、Instinctは招待状から日付や住所を引き出したり、食料品リストやレシピのスクリーンショットをもとにカートに商品を入れたりできる。一方、DoorDashは先月発生したデータ侵害を開示しており、Have I Been Pwnedによれば影響を受けた顧客は2億7300万人超に上る。UberのCFOが決算説明会で明らかにした数値では、UberとUber Eats全体の移動・注文3億2000万件に対し、エージェントを使って注文した顧客は500人にとどまっており、利用者層の大きさには疑問も残る。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>InstinctとDoorDashは提携し、利用者がInstinctにメッセージを送ることでレストランや食料品店、小売店に注文できるようになる。</li><li>DoorDashアカウントを一度接続すれば、エージェントにメッセージを送るだけで注文でき、DoorDashのアプリを開く必要がなくなる。</li><li>InstinctのShinn氏によれば、Instinctは招待状から日付と住所を引き出したり、食料品リストやレシピのスクリーンショットをもとにカートに商品を入れたりできる。</li><li>DoorDashは月曜日、Google傘下のWingとのより大規模な提携も発表し、この提携によりドローン配送事業を拡大する。</li><li>DoorDashは、先月発生したデータ侵害により顧客の氏名やメールアドレス、電話番号、実際の住所がさらされたことを開示した。Have I Been Pwnedによれば、影響を受けた顧客は2億7300万人超に上る。</li><li>Instinctは8月に招待制で製品の提供を開始し、評価額は数十億ドル規模に達したが、消費者の間で足場を固めようとしている。</li><li>UberのCFOが明らかにした数値では、UberとUber Eats全体の移動・注文3億2000万件のうち、エージェントを使って注文した顧客は500人だけだった。</li></ul>
+<p>DoorDashと、人工知能（AI）エージェントを提供する話題のスタートアップInstinctは、配送の自動化を新たな段階へ進めるため提携した。</p>
+<p>Instinctの最高経営責任者（CEO）Noah Shinn氏は月曜日、<a href="https://x.com/noahrshinn/status/2130037682730590613?a=hAGb-T-Mb21SvVaxH5k&amp;s=20">オンラインでこの提携を発表した</a>。「<a href="https://x.com/DoorDash">@DoorDash</a>と提携する。これにより、Instinctがレストランや食料品店、小売店に注文し、商品が自宅の玄関先まで届くようになる」とShinn氏は書いた。「DoorDashのアカウントを一度接続すれば、あとは必要なものをInstinctにメッセージで送るだけだ」。</p>
+<p>一見して明らかな利点は、利用者がDoorDashのアプリを開く必要すらなくなることである。自分のエージェントにメッセージを送るだけで済み、タップやスクロールに余分に費やす数秒もおそらく省ける。Shinn氏は、その他の利点もいくつか強調した。例えば、注文の際には、アプリが利用者のデジタルライフの他の面から関連情報を引き出し、注文に組み込むことができるという。</p>
+<p>「友人のホリデーパーティーにワインを1本送るよう頼めば、Instinctが招待状から日付と住所を引き出す」とShinn氏は書いた。同氏はさらに、利用者は食料品リストやレシピのスクリーンショットをエージェントにメッセージで送れるようになり、エージェントはその画像をもとにカートに商品を入れるようになると述べた。</p>
+<p>DoorDashは事業の自動化を一段と推進してきた。同社は月曜日、Google傘下のWingとのより大規模な提携も発表し、この提携により<a href="https://techcrunch.com/2026/12/07/wing-and-doordash-ramp-up-as-drone-delivery-goes-mainstream/">ドローン配送事業を拡大する</a>。</p>
+<p>この明るいニュースは、あまり華やかとはいえない別の展開に続いて伝えられた。その展開とは、DoorDashが先月に<a href="https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/">データ侵害を受け</a>、顧客の氏名やメールアドレス、電話番号、さらには実際の住所までがさらされたことを開示したことである。情報漏えい通知サイトHave I Been Pwnedは盗まれたデータを入手した。同サイトによれば、影響を受けた顧客は2億7300万人超に上る。DoorDashは、ハッカーが利用者に関する情報へのアクセスを「AIツールを使って得た」と述べた。</p>
+<p>Instinctは8月に招待制で<a href="https://dapta.ai/blog-posts/ai-news-instinct-ai/">製品の提供を開始した</a>。その後、AIブームを追い風に評価額は<a href="https://techcrunch.com/2026/09/28/viral-ai-agent-instinct-raises-1b-series-c-at-a-10b-valuation/">数十億ドル規模</a>に達したが、消費者の間で足場を固めようとしている。同社は、MetaのMuseやOpenAIのdotsのような消費者向けアプリが登場し、過去1年でエージェントの人気が高まってきたことから、利用者層を広げていくうえで有利な位置にある。</p>
+<p>とはいえ、DoorDashとInstinctが提供するサービスそのものに大きな利用者層があるようには、必ずしも見えない。先月開かれたUberの第3四半期決算説明会で、同社の最高財務責任者（CFO）Balaji Krishnamurthy氏は、UberとUber Eats全体の移動・注文合わせて3億2000万件のうち、エージェントを使って注文した顧客は500人だけだったと<a href="https://techcrunch.com/2026/11/04/almost-no-one-uses-ai-agents-to-book-their-uber-company-says/">明らかにした</a>。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-71.html"><img src="images/71.jpg" alt="" loading="lazy"><span><span class="rel-t">エヌビディアと中国の規制当局との秘密の合意が、中国のAIラボの追い上げを後押しした</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-70.html"><img src="images/70.jpg" alt="" loading="lazy"><span><span class="rel-t">Suno、AI生成音楽の線引き見直しを目指し新ラベル導入を計画</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-69.html"><img src="images/69.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、学校銃撃訴訟の訴え却下を求める　判事はChatGPT会話記録の非公開要請を退ける</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-68.html"><img src="images/68.jpg" alt="" loading="lazy"><span><span class="rel-t">テスラとスペースX、評価額をめぐり折り合わず合併協議を打ち切り</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/">https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
