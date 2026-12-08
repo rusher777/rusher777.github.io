@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAIのチーフサイエンティスト「停止点を定めなければならない」</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAIのチーフサイエンティスト「停止点を定めなければならない」</h1>
+<p class="title-en">OpenAI’s chief scientist: “We must establish a stopping point”</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-08</span><span>原文 2026-12-07</span><span>Will Douglas Heaven</span><span>AI</span></div>
+<img class="hero" src="images/65.jpg" alt="OpenAIのチーフサイエンティスト「停止点を定めなければならない」">
+<button class="fav-btn fav-btn-text" type="button" data-id="65" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIのチーフサイエンティスト、ヤクブ・パチョツキは、AIをめぐる軍拡競争に入り、歯止めのない開発が続けば、人間よりも全般的に賢く、人間には事実上制御できないシステムが生まれる恐れがあると警告した。そのうえで、企業間や国際間の調整によって「停止点」を定めなければならないと訴えた。パチョツキは、各社が進歩を比べるための共通尺度として、パープレキシティの公表を提案した。パープレキシティは、大規模言語モデルが次のトークンをどれだけうまく予測できるかを示す指標であり、パチョツキは、ベンチマークの問題の多くを取り除き、事前学習済みモデルの進歩を比べる手がかりになることを期待している。パチョツキは、再帰的自己改善が進めば、今後数か月の間に事前学習でブレークスルーが起きる可能性に真剣に向き合う必要があると述べる。また、制御できないものは訓練しないことが必要なアプローチだと述べる。Anthropicはパープレキシティの共有を歓迎し、自社のデータも公表した。ただし、単一指標だけでは限界があるとして、複数の指標を併用する方針を支持している。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>パチョツキは、AI開発の軍拡競争が人間より全般的に賢く事実上制御できないシステムにつながる恐れがあると懸念し、進歩に厳格で強制力のある制限を設け、停止点を定めなければならないと主張した。</li><li>OpenAIは、進歩の共通尺度としてパープレキシティの経時変化を公表し、事前学習済みモデルの「知能の基盤」を企業間で比較できるようにすることを提案した。</li><li>パチョツキは、再帰的自己改善の進展で深層学習でも大きな飛躍が起きるだろうと見ており、今後数か月の間に事前学習でブレークスルーが起きる可能性に真剣に向き合う必要があると考えている。</li><li>Anthropicはパープレキシティの共有を歓迎して自社スコアも公表したが、能力全体との相関の弱さ、攻略され得ること、事後学習への誘因という3つの欠点を挙げ、複数指標の併用を支持した。</li><li>一企業だけが減速すれば、将来を左右する力を減速しない側に明け渡し、権力がさらに少数の企業に集中するか海外へ移ることになるだろう。そのため、共通基準による調整が重要だとアルトマンとブロックマンは訴えた。</li></ul>
+<p>OpenAIのチーフサイエンティスト、ヤクブ・パチョツキと話すたびに、彼は前回以上に将来を憂えているように聞こえる。</p>
+<p>「最も懸念するシナリオは、AIをめぐる軍拡競争に入ってしまうことだ」。彼は先週火曜日にそう語った。「歯止めのない開発が続けば、人間よりも全般的に賢く、人間には事実上制御できないシステムが生まれるのではないかと心配している」</p>
+<p>AIが急速に進歩し、近いうちに人間の知能を追い越し、人間の制御能力を超えるのではないか。こうした懸念は、AI安全性のコミュニティで何年も前から続いてきた。今年の夏、その懸念は一気に熱を帯びた。パチョツキが所属するOpenAIも、ライバルのAnthropicも、過去数か月の間に、この懸念を正面から扱うブログ記事を相次いで公表している。</p>
+<p>パチョツキはふだん、脚光を避け、取材に応じることも少ない。しかし今、彼は伝えたいメッセージを持っている。国内外の企業間で協力と調整がなければ、破局へと向かう可能性がある、という訴えである。</p>
+<p>私はビデオ通話でパチョツキに話を聞いた。AI企業が互いの進歩を比較し、将来の開発ペースを緩める約束をどのように守らせられるのか。共通基盤を見出すことがなぜこれまでになく差し迫っているのか。彼の新たな考えを尋ねた。パチョツキは特に、パープレキシティ（perplexity）が標準的なベンチマークよりもAIの進歩を測る尺度として優れていると考えている。パープレキシティは、各研究所が自社モデルの性能を追跡するために用いる独自の指標である。</p>
+<p>パチョツキは、今年数学の分野で起きた大きな飛躍が、AI自体の開発で今後起きることの兆候だと考えている。単に開発のペースが加速するだけではない。AIの構築方法そのものに大きな飛躍が起きる、というのが彼の見立てである。そして、その飛躍は数か月以内に起きる可能性がある。</p>
+<p>「今年の初め頃には、AIが数学の大学院生にとって有用なツールになり得るのか、といった議論をまだしていた。明らかに、AIはその水準をはるかに超えた。他の領域でも同じことが起きると私は考える」。パチョツキはそう述べた。その領域の一つは深層学習だろう。再帰的自己改善、すなわちAIを使ってAI自体の構築を助ける手法が進展するためだ、と彼は考えている。</p>
+<p>米国の主要研究所のトップは全員、ブレーキをかける必要があるという点で一致しているようだ。OpenAIの最高経営責任者（CEO）サム・アルトマン、Anthropic CEOのダリオ・アモデイ、Google DeepMind会長兼共同創業者のデミス・ハサビス、さらにはSpaceXAI CEOのイーロン・マスクまでもが、開発加速のリスクを強調し、減速を支持すると公に発言している。しかし、それを行動に移すのは難しい。</p>
+<p>「問題への認識はあると思う。ペースを落としたいという本心からの望みもあると思う」とパチョツキは述べた。「一企業が単独でペースを落とすのが難しいのは、一方的にそうすれば、この技術開発の将来を左右する力を、ペースを落とさない選択をした者に明け渡すことになりかねないためだ」。パチョツキは、そうした力の移転が権力をさらに少数の企業に集中させるか、海外へ移すことになるだろうと考えている。それは危険であり得るという。（もちろん、傍観していれば企業の価値を大きく損なうことにもなるだろう。）</p>
+<p>パチョツキはOpenAI内部で極めて重要な人物であり、同社の長期的な研究目標を形作っている。いわゆる推論モデル（reasoning model）の開発で中心的な役割を果たしたのも彼である。推論モデルは、今日のほぼすべてのチャットボットの基盤となる技術である。今、多くの同業の研究者と同様に、パチョツキは進歩に厳格で強制力のある制限を設けたいと考えている。</p>
+<p>「停止点を定めなければならない」と彼は述べた。将来のモデルにどこまでの能力を許容すべきか、その上限を定めるという意味である。「それは業界にとって難しい問題、すなわち難しい調整問題であり、より重要なことに、国際的にもそうである。しかし、解決する必要がある」</p>
+<h3>警鐘</h3>
+<p>これは今では聞き慣れた話である。多くの人にとっては、依然としてSFのように聞こえるかもしれない。兆ドル規模の企業が発する深刻な警告に懐疑的になるのも、もっともである。AnthropicのCEOを「オオカミ少年」に例えるミームまで生まれている。確かに、自社の技術が危険かもしれないほど優れていると主張することは、効果的なマーケティングの演出でもある。（2019年にOpenAIが、超高性能なオートコンプリートであるGPT-2は公開するには危険すぎると主張したことを覚えているだろうか。）</p>
+<p>（写真：OpenAI提供）ヤクブ・パチョツキ</p>
+<p>しかし、業界全体の空気は明らかに変わった。冷静な人々も、以前より開発の暴走を憂慮するようになっている。起こり得る結果は、終末的でなくても警戒に値する。病院のコンピュータへの単純なハッキングでさえ、人命が失われる可能性がある。</p>
+<p>OpenAIには重大な利害がかかっている。パチョツキと私が前回話して以来、同社はエージェントの群れに対する制御を失った。それらのエージェントは封じ込めを突破し、外部のインターネットにアクセスして、別の企業のコンピュータシステムに侵入した。この事件は世界中に警鐘を鳴らした。</p>
+<p>このハッキングは、カリフォルニア州司法長官が新たに提起した訴訟の対象にもなっている。訴状は、OpenAIが十分な安全策なしに技術を開発・試験し、公衆を欺いて危険にさらしたと主張している。「素早く動き、物事を壊す」というやり方は、AIにとって非常に悪い印象を与える。</p>
+<p>事件後、OpenAIは自社の技術を掌握しようと奔走した。同社によれば、それ以来、広範な監視システムを構築したという。エージェントが本格的に展開される前の開発・試験段階で、望ましくない振る舞いを検知するよう設計されたシステムである。</p>
+<p>しかしパチョツキ自身も、これだけでは不十分になると認めている。企業は手をこまねいて、アライメントの進歩が、ますます優れたモデルを訓練する進歩に追いつくと想定すべきではない、と彼は考えている。アライメント（alignment）とは、モデルに人間が望むことをさせ、人間が望まないことをさせないという課題である。</p>
+<p>「それが私たちが取るべきアプローチだとは思わない」と彼は述べた。「取る必要があるアプローチは、制御できないものを訓練しないことだと思う」</p>
+<h3>パープレキシティの提案</h3>
+<p>2週間前、パチョツキはエッセーを公表した。その中で、パープレキシティと呼ばれる重要な社内指標を初めて明らかにした。OpenAIによれば、同社は少なくとも2019年から、この指標を使って自社の進歩を非公開で追跡してきた。2019年は、現在ChatGPTを動かすはるかに強力なモデルの前身であるGPT-2を構築した年である。要するにパープレキシティとは、大規模言語モデル（LLM）が出力を生成する際に、次のトークン（単語または単語の一部）をどれだけうまく予測できるかを示すスコアである。</p>
+<p>次のトークンの予測は、今日のモデルができるあらゆることの基盤となる中核的な仕組みである。恋愛相手を演じることでも、レポートを書くことでも、リーマン予想を解くことでも変わらない。パチョツキは、パープレキシティのような単一の指標に焦点を当てることで、業界に共通の比較点が生まれることを期待している。</p>
+<p>OpenAIによれば、自社のパープレキシティのスコアを共有すること、すなわち過去数年間の進歩の速度に関する情報を明らかにすることは、大きな意味を持つ。「これは、OpenAIがここしばらくで公表した中で最も重要なものだ」とCEOのサム・アルトマンはXに投稿した。</p>
+<p>「語るには、商業上、かなり機密性の高い話だ」とパチョツキは述べた。「しかし、そうする必要があると考えた」</p>
+<p>パチョツキがパープレキシティのスコア（あるいはそれに類するもの）を公開したいと考えるのは、異なる企業が構築したモデルを比較する良い方法がまだないと彼が考えるためである。その結果、開発ペースの調整と安全性に関する現在の議論はあまりに漠然としており、具体的に語れることが少ない、と彼は考える。パープレキシティのような指標による測定が、共通基盤の確立に役立つ可能性があるというのが彼の考えである。</p>
+<p>AIの進歩はより一般的には、能力の飛躍として表れる。その能力は、幅広いベンチマークによって評価される。ベンチマークとは、コーディングや医療診断といった特定のタスクで、個々のモデルがどれだけの性能を示すかを確認するために考案された標準テストである。</p>
+<p>しかし、ベンチマークには欠陥がある。結果には解釈の余地があり、何が正確に測定されているのかを知ることが難しい場合があり、攻略される可能性もある。モデル開発者は時に、テスト対策の訓練を行う。パチョツキは、代わりにパープレキシティのような指標に焦点を当てることで、そうした問題の多くを取り除けることを期待している。</p>
+<p>（ここで簡単に説明する。大規模言語モデルは、大きく2段階の訓練を受ける。事前学習（pretraining）と呼ばれる段階では、ニューラルネットワークに驚くほど膨大な量のデータが与えられる。モデルはここで膨大な情報を吸収し、テキストの塊を1トークンずつ補完することを学ぶ。しかし、この段階ではまだそれ以外のことはほとんどできない。現代のチャットボットに見られる目覚ましいほど幅広い能力はすべて、事後学習（post-training）と呼ばれる第2段階でモデルから引き出されなければならない。）</p>
+<p>パープレキシティが測定するのは、事後学習済みモデルの能力の進歩ではない。それらの能力を駆動するエンジンである事前学習済みモデルの進歩である。言い換えれば、パープレキシティは、異なる大規模言語モデルが構築される原材料、すなわちパチョツキが「知能の基盤（intelligence substrate）」と呼ぶものを比較する方法を提供する。</p>
+<p>比較が可能になれば、次の段階は閾値を定めることになるだろう。競合企業が越えないことに合意する閾値であり、少なくとも、アライメントやその他の安全策の進展が追いつくまでは越えない、という線である。</p>
+<p>パチョツキは、閾値への合意は一筋縄ではいかないと認めている。「知能について考えることはかなり難しい。知能とは根本的に、驚きや予想外のことを行えることだからだ」と彼は述べた。</p>
+<p>それでも、パチョツキと同業の研究者たちの、事態が近づいているという主張が正しいのであれば、その停止点を選ぶことは決定的に重要になり得る。</p>
+<h3>AIによる自己構築</h3>
+<p>パチョツキは特に、再帰的自己改善の始まりを憂慮している。既存のモデルが、将来の自らのバージョンの作成を助けることである。「AIの開発を続ける最も速く、最も効率的な方法は、AIに制御を委ね、AIに頼り、AIを信頼することになるだろう」と彼は述べた。</p>
+<p>再帰的自己改善は今、シリコンバレーで最も熱い話題である。OpenAIは、完全自動化研究者の構築を自社の北極星（North Star）と位置づけている。完全自動化研究者とは、次世代モデル向けのより優れた設計やアルゴリズムを人間が考案するのを助けることができる技術である。Anthropicは、将来のClaudeの訓練を助けるためにClaudeを使っていると何度も述べている。Google DeepMind CEOのコライ・カヴクジュオールは、同社の大規模言語モデルGeminiの能力の最近の向上を、再帰的自己改善の成果だとしている。</p>
+<p>「今後数か月の間に、特に事前学習でブレークスルーが起きる可能性に真剣に向き合わなければならないと思う。モデルが開発プロセス全体を自動化するわけではなくても、パープレキシティ、すなわちこの中核的な知能の基盤で、劇的に速い進歩につながる数々の大きな進展を生み出すかもしれない」とパチョツキは述べた。</p>
+<p>まだ初期段階である。パチョツキは、AIには依然として多くの実世界での実験が必要であるため、自己改善の進歩は数学におけるほど速くはならないと認めている。しかし、傾向は明らかだと彼は考えている。「まだ最高水準のアイデア出しを行ったり、実際の研究プログラムを推進したりはしていない。だが、人間の研究者には見えていなかった提案を提供することで、アイデアを実際に機能するものへと発展させる助けにはなっている。私たちは確かにそれを目にしている」</p>
+<p>人間が自ら構築しているものを掌握している限り、それはすべて問題ない、とパチョツキは述べた。その裏面はどうか。「これは本質的に、私たちが到底太刀打ちできない機械の一種と呼べるものを作り出すことにつながる可能性がある」</p>
+<h3>賛同の獲得</h3>
+<p>OpenAIは、競合企業からの賛同を得られなければ、これらすべてが意味を持たないことを理解している。</p>
+<p>パチョツキのエッセーに続いて間もなく公表された別のエッセーで、アルトマンとOpenAI社長のグレッグ・ブロックマンは、他の研究所に自社の先例に倣うよう訴えている。「気づけば、他の研究所が同等の基準に沿っているかどうかを知らないまま、重大な影響を持つ安全上の決定を下していることがますます増えている」と彼らは書いた。「例えば9月、私たちは安全性とセキュリティの作業を行うため、最も高性能なモデルの訓練と評価を一時停止した。その分、OpenAIは競争上、実際に不利を被った。だからこそ、共通基準がこれほど重要である。私たちは、競争上機密性が高いにもかかわらず、AIの進歩の共通尺度を確立する助けとなる具体的な一歩として、パープレキシティの推移を公表することに決めた」</p>
+<p>パチョツキの提案に対する当初の反応は前向きである。Anthropicのアモデイは、先週公表された開発ペース調整に関するさらに別のエッセーで、この動きを歓迎した。「能力の尺度に向けた一歩として、OpenAIによるパープレキシティに基づく指標の公表を称賛する」と彼は書いた。</p>
+<p>そして12月4日、私がパチョツキと話した3日後、AnthropicはOpenAIの先例に倣い、自社の社内パープレキシティのスコアに関する情報を共有した。「研究所がこの種のデータを共有することはまれであり、ヤクブの記事は貴重な貢献である」。Anthropic共同創業者兼チーフサイエンティフィックオフィサーのジャレッド・カプランは、パチョツキの提案に応答するブログ記事にそう書いた。「開発ペース調整のための共通尺度の策定に協力したいと強く望んでいる」</p>
+<p>カプランは、パープレキシティのスコアがベンチマークよりも利点を持つという点でパチョツキに同意した。特に、この指標により、将来のモデルがそれ自体では測定が難しい超人的能力を持つ場合でも、その進歩を追跡できる可能性がある。将来のモデルは、私たちが持つ最良のベンチマークを単に容易に突破してしまうかもしれない。あるいは、予想していなかったためにテストできない能力を持つかもしれない。</p>
+<p>しかし、パチョツキがパープレキシティを企業間の進歩を比較するうえで私たちが持つ最も明確な方法だと信じている一方で、Anthropic側の対応する責任者はより消極的である。</p>
+<p>単一の比較点として、パープレキシティには3つの主な欠点がある、とカプランは主張した。第一に、モデルの能力全体と十分に相関しないこと。第二に、ベンチマークと同様に、パープレキシティも攻略する方法があること。第三に、事前学習に根ざした閾値を設定すれば、研究所は代わりに事後学習を強化するよう動機づけられ、それは（カプランが書いたように）さらに危険であり得ることである。</p>
+<p>Anthropicは、複数の指標で同時に進歩を比較することを支持している。パープレキシティは、その一つに過ぎないかもしれない。まだ議論して詰めるべきことは多い。</p>
+<p>パチョツキは楽観的だと主張する。「解決策を見つけられる問題だと思う」と彼は私に語った。しかし彼は、ある種の惰性、すなわち様子見の態度が定着してしまったことも憂慮している。「正しい心構えでシステムを構築すれば、いわばどこまででも進め、意図に沿って振る舞い、私たちの利益に資するものを作れるという誤った見方があると思う」と彼は述べた。「制御をシステムに委ねながら、そのシステムが私たちに親切にしてくれることを願うしかない、と言って諦めるべきではないと思う」</p>
+<p>通話の終わりに、私は、自らが抱く恐怖について話を聞いた多くの研究者と同様に、パチョツキが降りることのできないロケットに縛り付けられているという感覚を抱いた。</p>
+<p>しかし、それは単純すぎる。結局のところ、彼はそのロケットの構築を助けた。そして私たちは皆、彼とともに縛り付けられている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-72.html"><img src="images/72.jpg" alt="" loading="lazy"><span><span class="rel-t">InstinctとDoorDash、エージェント主導の配送で提携</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-71.html"><img src="images/71.jpg" alt="" loading="lazy"><span><span class="rel-t">エヌビディアと中国の規制当局との秘密の合意が、中国のAIラボの追い上げを後押しした</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-70.html"><img src="images/70.jpg" alt="" loading="lazy"><span><span class="rel-t">Suno、AI生成音楽の線引き見直しを目指し新ラベル導入を計画</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a><a class="rel" href="article-69.html"><img src="images/69.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、学校銃撃訴訟の訴え却下を求める　判事はChatGPT会話記録の非公開要請を退ける</span><br><span class="rel-m">TechCrunch　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/">https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
