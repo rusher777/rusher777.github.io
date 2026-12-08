@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>民主主義の兵器廠には信用市場が必要だ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>民主主義の兵器廠には信用市場が必要だ</h1>
+<p class="title-en">The Arsenal of Democracy Needs the Credit Market</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span>Henning Heine, Tom Koch, and Tao Tan</span><span>Cogs of War</span></div>
+<img class="hero" src="images/191.jpg" alt="民主主義の兵器廠には信用市場が必要だ">
+<button class="fav-btn fav-btn-text" type="button" data-id="191" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>イラン戦争の初期に米国はミサイル防衛迎撃体の少なくとも半分を使い果たし、議会と国防総省はパトリオットや終末高高度防衛ミサイル（THAAD）の備蓄再建に巨額の契約枠を設定したが、工場・労働力・ノウハウ・サプライチェーンが不足するため再建には少なくとも5年を要する。防衛技術分野にはベンチャーキャピタルが記録的に流入しているものの、実物製品の製造に向かう分は少なく、資本支出に適した信用市場も、毎年の歳出に依存し将来の議会を拘束できない政治的リスクのために動いていない。著者らはこの誘因のずれを解消する仕組みとして、政府が融資の累積利子支払いの現在価値をエスクロー口座に事前積み立てし、元本の一部を保証する「事前積み立て型利子準備金」を提案する。これにより政治的リスクを政府が引き受けて融資を通常の案件らしく見せ、プライベートクレジットのレバレッジと貸し手の審査・監視を活用しつつ、国家非常時には事前に合意された価格・量・期限での発注受入れを確保できると主張する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>イラン戦争初期に米国はミサイル防衛迎撃体の少なくとも半分を消費し、パトリオット再建に最大586億ドル、THAADに最大350億ドルの契約枠が設定されたが、生産基盤の不足により再建には少なくとも5年かかる見通しである。</li><li>2026年第3四半期までに防衛分野へ674億ドルのベンチャー資金が流入したが、製造業中心の企業に向かったのは約36億ドル（約5％）にとどまり、ベンチャー型資金は工場建設に適していない。</li><li>企業が資本支出を賄う方法は他人の資金、既存利益、債務、株式の4つであり、株式は希薄化を招く最悪の選択肢、債務が工場建設に適するが、融資対象として成立することが前提となる。</li><li>企業信用市場は約60兆ドル規模で、プライベートクレジットは2兆ドルの資産クラスに成長したが、貸し手は返済確実性を重視するため、毎年の議会歳出に依存する防衛工場案件は融資可能と見なされない。</li><li>政府の条件付き融資約束は政治的変動にさらされ、エネルギー省融資プログラムでは、約束された約1,080億ドルのうち840億ドルが政権交代後に再編され、その一部が取り消され、貸し手と借り手の双方が事業開始をためらう要因となっている。</li><li>提案する事前積み立て型利子準備金は、利子相当額を独立受託者管理のエスクローに置き元本の例えば80％を保証することで政治的リスクを隔離し、貸し手にも20％の自己負担を残して審査と監視の誘因を持たせる。</li><li>この仕組みは政治的リスクの隔離、歳出1ドルで民間融資2ドルを支える金融レバレッジ、民間の審査能力活用による運営レバレッジという3つの利点を持ち、造船所や無人機生産ライン、レアアース精製にも拡張できると著者らは主張する。</li></ul>
+<p><a href="https://www.cbo.gov/system/files/2026-09/62756-Iran.pdf">イラン戦争の最初の数カ月に、米国はミサイル防衛迎撃体の少なくとも半分を使い果たした</a>。議会と国防総省がこの問題を真剣に受け止めている点は評価に値する。昨夏、<a href="https://www.reuters.com/business/aerospace-defense/army-awards-lockheed-martin-586-billion-largest-ever-pac-3-patriot-missile-deal-2026-07-29/">国防総省はパトリオットの備蓄を再建するため、最大586億ドル、7年間の契約を発注し</a>、<a href="https://www.wsj.com/politics/national-security/lockheed-martin-lands-35-billion-missile-defense-deal-21135083">終末高高度防衛ミサイル（THAAD）についても最大350億ドルの契約を発注した</a>。しかし、必要な規模の工場、労働力、ノウハウ、サプライチェーンがもはや存在しないため、再建には<a href="https://www.cbo.gov/system/files/2026-09/62756-Iran.pdf">少なくとも5年</a>を要する。その間、米国とそのパートナーおよび同盟国は脆弱な状態に置かれる。明白な問題は、時期と歳出の不一致である。これらの契約は上限枠にすぎず、手元にある資金ではない。各年の発注は議会に依存し、<a href="https://warontherocks.com/cogs-of-war/rip-to-the-1-45-trillion-fy2027-defense-budget/">今日の議会は明日の議会を容易には拘束できない</a>。当然ながら産業界は、数十年の投資期間を要する工場を、1年ごとに更新される不確実な収入を当てにして建てることには前向きでない。</p>
+<p>同時に、資金は防衛技術分野へ流れ込んでいる。同分野には現在、評価額10億ドル以上の企業である<a href="https://dealroom.co/unicorns/defence/">ユニコーンが61社</a>存在する。ベンチャーキャピタル投資家は、<a href="https://warontherocks.com/cogs-of-war/a-tale-of-two-markets-a-dickensian-take-on-the-coming-years-in-defense-tech/">企業を設立し、研究開発に資金を提供し、試作品を改良すること</a>、要するに冪乗則型の急成長が見込め、多額の固定投資を必要としないあらゆることに熱心であるが、規模と速度を伴って工場を建設することには熱心でない。</p>
+<p>資本市場には明らかに能力と意欲があるが、ベンチャー型モデルを用いて実物の工場を建設することは、資本の配分として極めて非効率である。<a href="https://bens.org/credit-as-strategy-mobilizing-private-capital-for-americas-defense-industrial-base/">しかし、資本支出への資金供給に最も適した信用市場は動いていない</a>。これは、契約に先行して建設を提案すると企業の価値が下がるためである。貸し手の目には、返済原資となる契約済み収入のない高額事業に映り、株式投資家の目には希薄化に映るため、いずれも参加する誘因を持たない。われわれはこの誘因のずれを解消する方策を見いだし、工場の長期融資を短期の政治から切り離すことでこの市場を開く可能性のある、新たな資金調達の仕組みを提案する。</p>
+<p>われわれ3人は資本市場と国家安全保障の交点で働いている。われわれの所属企業は、投資を行う立場にあるか、あるいはここでの提言から利益を得る可能性のある投資家から資金提供を受けている。しかし、われわれの仕事は、常には目に見えない力学を間近で見る機会も与えてきた。われわれは以下で、この仕組みのコストとリスクを率直に論じる。</p>
+<p><a href="https://warontherocks.com/cogs-of-war-newsletter-sign-up/">ニュースレターに登録する</a></p>
+<p>##### 「正しい動き」が「間違った場所」で</p>
+<p>今年第3四半期までに、<a href="https://pitchbook.com/news/reports/q3-2026-defense-tech-report-vc-retreats-defense-advances">ベンチャーキャピタル投資家は防衛分野に過去最高の674億ドルを注ぎ込んだ</a>。見方によっては、これ以上ないほど好ましい知らせである。米国の創意と野心に支えられた新興企業が、新しい技術を米国の戦闘員に届けている。</p>
+<p>それでも、この資金のうち実物製品の製造に向かっているものは少ない。同じデータセットは、<a href="https://pitchbook.com/news/reports/q3-2026-defense-tech-report-vc-retreats-defense-advances">わずか36億ドル（約5％）が製造業中心の企業に向かった</a>と推定している。確かに、製造業中心ではない企業も生産能力を構築しているが、必要な規模にはまだ達していない。ベンチャーキャピタル投資家は単に自らの誘因に従っている。コードや知的財産（IP）に投じた1ドルは10ドルの収入を生み得るが、鋼材と工具に投じた1ドルは2ドルになるかもしれない。5倍から10倍のリターンを目指すファンドは、自然と鋼材よりもコードを支援する。一方、ロシア・ウクライナ戦争は、戦争が精緻な技術だけでなく、生産能力と兵站、消耗戦の競い合いであり続けていることを示唆している。</p>
+<p>ベンチャーキャピタリストは、並外れたリターンの可能性がリスクを正当化するため、投機的な賭けをすることができる。その計算は、工場が必要とするはるかに大きな投資には当てはまらない。対照的な例がある。674億ドルのベンチャー資金が<a href="https://pitchbook.com/news/reports/q3-2026-defense-tech-report-vc-retreats-defense-advances">810件の取引</a>に向かった一方で、1社であるロッキード・マーティンは、確定的な発注への対応としてのみ、製造拠点を拡大するために<a href="https://www.lockheedmartin.com/en-us/news/features/2026/Building-Capacity-Four-New-Investments-Supercharging-Defense-Production.html">90億ドルを約束した</a>。ロッキード・マーティンも自らの誘因に従っている。確定的な発注に先行して建設すれば、遊休資産が損失を生むリスクを負い、投資家は経営陣を罰するだろう。</p>
+<p>ベンチャーキャピタルは、将来の大きなリターンを狙って今は少額を賭けることを喜んで行う。物理的インフラの投資家は、将来のわずかな上積みのために今多額を投じることを嫌う。それには<a href="https://warontherocks.com/rebuilding-american-manufacturing-a-keystone-for-economic-statecraft/">異なる種類の資本</a>が必要であり、その誘因が変わるまで動く可能性は低い。</p>
+<p>##### 兵器廠をどう賄うか</p>
+<p>企業が新たな資本支出を賄う方法は4つある。望ましさの順に、他人の資金、既存の利益、債務、株式である。</p>
+<p>第1の最良の選択肢は、助成金や顧客の前払いなど、他人の資金である。ちなみに、かつての「民主主義の兵器廠」はこの方法で構築された。第2次世界大戦中、米国政府所有の<a href="https://americanaffairsjournal.org/2026/02/when-the-government-owned-factories-the-defense-plant-corporation-and-its-lessons-for-today/">国防工場公社（Defense Plant Corporation）は110億ドル（現在の価値で2,000億ドル超）を提供し</a>、2,300の新たな産業施設の建設に充てた。今日の分極化した政治環境でそれが起こることを想像するのは困難である。</p>
+<p>第2の選択肢は、企業がすでに得た利益である。これは現在、プライム契約業者が資本支出を賄う方法である。しかし、これは歳出の優先順位に遅れる。過去10年間、5社のプライムは約2,450億ドルの営業キャッシュフローを生み、800億ドルを資本支出に充てた（減価償却分640億ドルのほぼ置換えに、インフレ分を上乗せした水準である）。配当と自社株買いを通じて株主に還元した額は2,110億ドルに上る。</p>
+<p>図1：プライムのキャッシュフロー、資本支出、減価償却、配当、自社株買い。</p>
+<p>事実上、各社は新たな施設を建設するのではなく、既存施設を維持した。新工場を必要とする確定的な発注がなく、余剰現金の投資先がなかったため、株主に還元することを選んだのである。新興企業には、鶏が先か卵が先かの問題があるため、この選択肢がない。現金を生み出す製品を製造するには工場が必要だが、工場を建設する現金がない。</p>
+<p>第3の選択肢は債務であり、特定の事業を賄うために固定額を借り入れることである。これは、<a href="https://founders.archives.gov/documents/Hamilton/01-07-02-0229-0003">信用の確立</a>と<a href="https://founders.archives.gov/documents/Hamilton/01-10-02-0001-0007">製造業の奨励</a>に関するアレクサンダー・ハミルトンの提案にさかのぼり、国の資本事業が伝統的に資金調達されてきた方法である。今日、国の発電所、高速道路、橋梁、空港は依然として大部分がハミルトン型モデルで建設されている。もちろん、借り入れることができるためには、事業はそもそも信用力があると認められなければならない。</p>
+<p>第4の最悪の選択肢は株式であり、支払いのために会社の一部を売却することである。これは資本の性質が合わないだけでなく、使い方としても極めて非効率である。実物の工場は、ソフトウェア並みのリターンを求めるベンチャーキャピタルによっては効率的に資金調達されず、それが工場建設に資金がほとんど回らない理由である。投資家は通常、株式調達を最後の手段と見なす。自らの将来のリターンを希薄化させるからである。</p>
+<p>##### 信用市場は十分に大きいが、動こうとしない</p>
+<p>企業向け信用市場は約60兆ドル規模の債務からなるが、現在そのうち銀行が担う分は小さい。ドッド＝フランク法や2008年以降のその他の規制が<a href="https://www.morganstanley.com/im/publication/insights/articles/article_evolutionofdirectlending.pdf">銀行のリスク選好を制限した</a>後、<a href="https://www.federalreserve.gov/newsevents/speech/bowman20260508a.htm">企業融資における銀行のシェアは29％に低下した</a>。銀行の後退は、新興で機動的な担い手によって埋められ、その中で最も大胆な<a href="https://www.pwc.com/gx/en/industries/private-equity/private-credit-survey.html">プライベートクレジット・ファンドは現在2兆ドル規模の資産クラスに成長した</a>。ルイジアナ州におけるメタの270億ドルのデータセンター・キャンパスは、<a href="https://www.globaldatacenterhub.com/p/meta-blue-owls-27b-bet-is-this-the">史上最大のプライベートクレジット取引であった</a>。この市場には十分な余地があり、PIMCOは、<a href="https://www.pimco.com/lat/en/insights/how-large-is-private-credits-total-addressable-market-really">6兆ドルから8兆ドル</a>の資産が最終的にプライベートクレジットによって資金調達され得ると推定している。われわれは、これが民主主義の兵器廠を再建するのに十分大きく、十分迅速に動くことができる唯一の資産クラスであると考えている。</p>
+<p>しかし、リスク許容度が高いはずの民間の貸し手でさえ、様子見を続けてきた。その理由は、彼らが硬直しているからでも、愛国心が足りないからでもない。むしろ、プライムやベンチャーキャピタルと同様、彼らは自らの誘因に従って行動する合理的な経済主体である。債権者は、事業が切実に必要とされているから、あるいは国益にかなうから貸すのではない。債権者は、事業が融資可能であるから、すなわち借り手が返済すると確信できるから貸す。株主は上振れ益に上限がなく、リスクを取る余裕がある。通常の業務において、貸し手が得るのは利子までで、失う恐れがあるのは融資元本の全額である。したがって、貸し手の主たる優先事項は、利子と元本が期限どおりに支払われるという確実性である。</p>
+<p>毎年現金を生み出してきた公益事業のような企業には、示せる実績がある。実績のない新たな工場は、長年にわたる契約済みのオフテイク、すなわち将来にわたり法的に拘束力のある収入を示すことで資金調達をすることができる。</p>
+<p>残念ながら、米国政府は後者を提供できない。政府機関が融資や融資保証を提供する場合、好む方式は条件付き融資約束である。今日実際に資金を渡すのではなく、後日資金を提供すると約束する形であり、借り手が許可の取得や製品の認証といった条件を満たすことが前提となる。</p>
+<p>われわれは、民間資金を奨励し呼び込む（crowd-inとは、政府投資が民間投資を触媒することを指す）政府自身の試みにおいて、政治的変動の結果を見てきた。例えば、バイデン政権下のエネルギー省融資プログラム局（現在のエネルギー支配融資局）には、<a href="https://www.legal500.com/intelligence/united-states/energy-and-natural-resources/doe-loan-programs-office-2023-updates-overview-and-key-insights">4,120億ドル</a>の融資権限が<a href="https://www.hklaw.com/en/insights/publications/2023/02/doe-loan-programs-office-2023-updates-overview-and-key-insights">4つのプログラムの下で</a>計上された。同局は<a href="https://web.archive.org/web/20250119181248/https:/www.energy.gov/lpo/articles/lpo-year-review-2024">約1,080億ドルを約束し</a>、そのうち約850億ドルは2024年選挙後であった。<a href="https://www.energy.gov/edf/articles/letter-leadership-edf-2025-year-review-and-looking-forward-2026">新政権発足から数カ月以内に、840億ドルが再編された</a>（300億ドルは支出義務が解除され、すなわち取り消され、残りの540億ドルは改定された）。約束が政治的変動にさらされると、貸し手も借り手も事業を開始することに消極的になる。</p>
+<p>金融部門におけるキャリア上の誘因も、過小評価されている要因である。われわれ3人は個人的に、融資案件の稟議資料を信用委員会に諮ってきた。貸し手はベンチャーキャピタリストとは異なり、主として下振れを守ることに重点を置く。誘因のずれにより、新しいことを試みて成功した者が報われるとは限らない一方、失敗した者は確実に罰せられる。</p>
+<p>信用委員会に行って次のように言うことを想像してみよ。「ここに、われわれの融資可能性基準を満たさない取引があります。10年間の契約済みオフテイクはありません。実際、オフテイクは毎年議会が積極的に更新しなければならず、今後10年間で議会は複数回交代する可能性があります。さらに、顧客は1者だけです。しかし心配しないでください。借り手が債務不履行になれば、連邦政府が損失を補填します……今のところは。」</p>
+<p>返ってきそうな反応は次のとおりである。「よく考えたことは素晴らしい。しかし、融資が債務不履行になれば、われわれは依然として保証に基づく回収の手間をかけなければならず、その債務不履行を報告しなければならない。経歴に汚点を残すリスクを本当に負いたいのか。代わりにできる『通常らしく見える』取引がたくさんあるのに、なぜ審査しにくい政治的リスクを伴う特殊な構造に時間を浪費するのか。」われわれはその反応をよく知っている。直接聞いたことがあるからである。委員会は、事業が実行可能ではないと言っているのではなく、取引構造が馴染みのないものであると言っており、そのリスク回避の負担を投資担当者のキャリア上の誘因に転嫁している。</p>
+<p>##### 事前積み立て型利子準備金</p>
+<p>われわれは、解決策は案件をプライベートクレジット担当者にとって見慣れた形にすることであると考える。政府は、部分的な元本保証と組み合わせた事前積み立て型利子準備金を設けるべきである。</p>
+<p>仕組みは次のとおりである。政府は、融資の累積利子支払いの現在価値をエスクロー口座に入れる（それ自体が借り手が返済すべき融資である）一方で、例えば元本の80％を保証する。信用委員会は今や、返済に充てる資金の見通しと、最終的な元本保護が得られる。そうでなければ融資対象にならない案件が、数十年にわたる契約済みオフテイクがなくても通常の案件らしく見えるようになる。それは貸し手にとっても利害を一致させる。元本の20％がリスクにさらされ、自らも身銭を切っているため、彼らはより高い金利を要求でき、政府の担当部署よりもはるかに密に融資を監視する。</p>
+<p>より重要なことに、準備金は工場の資金調達を変動する歳出と選挙のサイクルから切り離す。独立受託者が管理するエスクローに移転されれば、不正や履行不能の場合を除き、容易には取り戻せない。将来の議会が何をしようとも、利子は依然として期限どおりに支払われる。</p>
+<p>政府も、この確実性を保証することに対して利益を受けるべきである。国家非常時には、借り手は事前に合意された価格、量、期限で発注を受け入れるべきである。この取り決めの先例の1つは民間予備航空隊（Civil Reserve Air Fleet）であり、1951年以来、空軍が<a href="https://www.researchgate.net/publication/357095253_United_States_Civil_Reserve_Air_Fleet_CRAF_A_Brief_History-Formation_Functionality_and_Future">差し迫った国家の必要時に500機を超える民間航空機を徴用して利用できるようにしてきた</a>。その見返りに、航空会社は通常の国防総省の空輸業務への優先的アクセスを受ける。われわれは弾薬についても同じ取引を提案し、政府が利子準備金で増産能力へのオプション（選択権）を買う。</p>
+<p>ミサイル迎撃体の重要な構成要素である固体ロケットモーターについて、新規参入者が20億ドルの工場を建てる場合を考えてみよう。それにはいくつかのデュアルユース用途があるが、主たる顧客は政府である。典型的なプロジェクト・ファイナンスの取り決めでは、株式投資家が4億ドル、すなわち総額の約20％を拠出することが必要となる。残りの80％は債務であり、およそ3分の2が建設融資、3分の1が利子準備金となる。</p>
+<p>準備金は建設、立ち上げ、認証の期間を通じて利子を支払う。工場が製品の出荷を開始すると、工場自体のキャッシュフローで返済を賄うようになる。準備金は、残りの利子支払いに必要な分だけを保持する設計であるため、毎年一部を政府に返還する。将来の議会が購入を停止した場合、資金が戻るか、所有者が他の顧客を見つけるまで、準備金は利子支払いを再開する。融資期間の終了時には、オフテイクの実績を積んだ工場は、商業条件で借り換えできる。</p>
+<p>図2：3段階の事業ライフサイクルにわたる提案利子準備金の仕組み。</p>
+<p>工場が期間終了時に自力で借り換えできない場合、政府には2つの選択肢がある。債務を借り換えるために準備金を更新するか、融資保証を履行した後に、工場を差し押さえて別の事業者に売却または貸与することができる。貸し手は、未知の将来の議会ではなく、既知の出口を審査することになる。いずれにせよ、納税者の負担は限定され、回収に至る場合には、認証済みで稼働可能な状態に保たれた生産ラインと実物資産の双方を手にすることになる。</p>
+<p>利子準備金は、助成金、直接融資、融資保証、複数年契約など、単独で用いられる既存の手段に比べて3つの主な利点を持つ。</p>
+<p>第1に、政治的リスクを隔離する。われわれのモデルでは、納税者が損失を被るのは、議会が工場を稼働させ続ける発注への資金提供をしないことを選んだ場合のみである。政治的リスクは、それを生み出した政府が引き受け、それを審査できない貸し手には移転されない。また、将来の議会を拘束する仕掛けにもなる。購入の取り消しが融資保証を引き起こす可能性があり、事実上解約料として機能するからである。第2に、金融レバレッジを生み出す。われわれのモデルは、準備金が融資元本の約半分になることを示唆しており、歳出1ドルが民間融資2ドルを支える。発注が到着すると、工場は準備金を返済し、政府はその資金を次の事業に再利用できる。あるいは、現物での返済をオフテイク・クレジットとして受け入れる権限を与えられれば、国防総省は返済を購入に充てることができ、生産ラインを稼働させながら新規歳出の効果をさらに広げることができる。第3に、運営レバレッジの一形態を生み出す。案件ごとに自前の人員を配置する代わりに、自らの資金を賭けている民間貸し手のデューデリジェンスと審査から利益を得ることができるからである。一定期間内に融資が実行されなければ、準備金は政府に戻り、保証は取り消される。</p>
+<p>既存の手段は、これらのうち少なくとも1つで不足している。助成金は生産能力の整備に資金を出し、必ずしも追加資本を呼び込むわけではない。条件付き融資約束と複数年調達は、民間投資家を将来の歳出にさらす。融資保証は債務不履行後にのみ支払われ、貸し手はそれを避ける強い動機を持つ。信用委員会で自然と懐疑的な反応が出るのはそのためである。</p>
+<p>図3：異なる資金調達の仕組みが特定の目標をどのように達成するか。</p>
+<p>この資金調達の仕組みは、利子準備金自体が劣後融資であるため、既存の権限の下で可能であるかもしれない。法律でこの問題を明確にするため、次期国防権限法（National Defense Authorization Act）は、戦略資本局（Office of Strategic Capital）に利子準備金の活用を明示的に認め、同局の存続期限を2028年以降へ延長することができる。</p>
+<p>より大きな狙いは、防衛案件を通常の案件らしく見せ、そう感じさせることにある。これらのうちいくつかが成立すれば、利子準備金融資は、プライベートクレジットが得意とする中間領域において、繰り返し可能な商品となる。この商品は、造船所、無人機生産ライン、レアアース精製にも同様に拡張することができる。</p>
+<p>##### 産業金融の新たなパラダイム</p>
+<p>米国が対峙する権威主義的な敵対国では、信用委員会も短期の選挙サイクルも存在しない。独裁者はエスクロー口座を構築しない。彼らは空き地を指し、国営銀行、製鉄所、サプライチェーン、労働力、計算資源が連携して来年までに工場を開設するよう命じる。</p>
+<p>民主主義は厄介な力学に直面する。資本市場はワシントンの資金を世界中のどの資産よりも信頼するが、その約束は信頼しない。どの貸し手も、次の議会が考えを変えないという信頼に基づいて10年間の事業の融資を引き受けない。答えは、ウォール街に政治的リスクを引き受けよと圧力をかけることではない。ウォール街は引き受けない。むしろ、ゼロトラスト産業金融のモデルを設計することである。納税者を守りながら現金をあらかじめ確保し、政治的リスクに価格を付け、2年後にワシントンが関心を失っても事業を融資可能にする革新的な構造である。政治的リスクを隔離することが、自由社会が、最悪の事態に先立ち、それを抑止するために、産業能力を構築し維持する方法である。</p>
+<p><a href="https://warontherocks.com/how-to-contribute-to-cogs-of-war/">Cogs of Warに寄稿する</a></p>
+<p>ヘニング・ハイネは、防衛および公共安全の対無人機技術に重点を置いたデドローン（Dedrone）の上級副社長であった。以前はセンテビュー・パートナーズ（Centerview Partners）とロスチャイルド・アンド・カンパニー（Rothschild &amp; Company）に勤務した。EBS大学（EBS Universität）とパリ・ドーフィーヌPSL大学（Paris Dauphine-PSL University）の卒業生である。</p>
+<p>トム・コッホは、重要鉱物におけるサプライチェーンの強靱性に重点を置くプリンシパル・ミネラル（Principal Mineral）の企業開発担当副社長である。以前は国防総省戦略資本局と米国国際開発金融公社（U.S. Development Finance Corporation）に勤務した。米国海軍兵学校とペンシルベニア大学ウォートン・スクールの卒業生である。</p>
+<p>タオ・タンは民間投資会社のシニア・マネージング・ディレクターであり、防衛を含む戦略部門におけるプリンシパル投資に重点を置いている。以前はマッキンゼー・アンド・カンパニー（McKinsey &amp; Company）、バンク・オブ・アメリカ・メリルリンチ（Bank of America Merrill Lynch）、リーマン・ブラザーズ（Lehman Brothers）に勤務した。コロンビア大学コロンビア・カレッジとコロンビア・ビジネス・スクールの卒業生である。</p>
+<p>画像：Midjourney</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-60.html"><img src="images/60.jpg" alt="" loading="lazy"><span><span class="rel-t">あなたたちの大半は間違っている。次のドローン戦争でわれわれを勝たせるのは官僚制である。冗談ではない</span><br><span class="rel-m">War on the Rocks　登録 2026-12-07</span></span></a><a class="rel" href="article-61.html"><img src="images/61.jpg" alt="" loading="lazy"><span><span class="rel-t">米国のAIを停滞させずに中国のITインフラを段階的に排除するには</span><br><span class="rel-m">War on the Rocks　登録 2026-12-07</span></span></a><a class="rel" href="article-177.html"><img src="images/177.jpg" alt="" loading="lazy"><span><span class="rel-t">敵意を強めるイラクにイランはどう適応しているか</span><br><span class="rel-m">War on the Rocks　登録 2026-12-08</span></span></a><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">ヘグセスの戦争大学改革、示されない根拠</span><br><span class="rel-m">War on the Rocks　登録 2026-12-07</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/cogs-of-war/the-arsenal-of-democracy-needs-the-credit-market/">https://warontherocks.com/cogs-of-war/the-arsenal-of-democracy-needs-the-credit-market/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
