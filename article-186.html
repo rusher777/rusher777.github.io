@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>自律型ブラックホークが自ら航行し、支援なしで着陸に成功</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>自律型ブラックホークが自ら航行し、支援なしで着陸に成功</h1>
+<p class="title-en">Autonomous Black Hawk navigates, lands without assistance</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span>Eve Sampson</span><span>Industry</span></div>
+<img class="hero" src="images/186.jpg" alt="自律型ブラックホークが自ら航行し、支援なしで着陸に成功">
+<button class="fav-btn fav-btn-text" type="button" data-id="186" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米陸軍の自律型UH-60Lブラックホーク「RUC-60」が11月、アラバマ州ハンツビルのレッドストーン陸軍飛行場で、50マイル以上離れた地上局の管理下で2時間の飛行を完了し、自力で離陸・航行・着陸した。機体は未整備の野外でも岩や車両、溝を回避して着陸し、視界外でも制御を維持したほか、飛行中の任務変更にも対応した。この実証は既存のブラックホークを有・無人両対応に改修する18カ月間の取り組みの一環であり、敵の脅威下でも部隊への補給を可能にすることを目指すものである。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>自律型ブラックホーク「RUC-60」が2時間のエンド・ツー・エンド運用飛行を完了し、50マイル以上離れた地上局から管理された</li><li>地上の監督者がデータをアップロードした後は、操作員の操縦支援なしに自力で離陸・飛行・着陸した</li><li>センサーで着陸地点を検出・識別し、岩・駐車車両・溝を回避して未整備の野外に着陸し、低空飛行と地形の遮蔽も利用した</li><li>視界外でも地上からの制御を維持し、新たな目的地の送信による飛行中の任務変更にも対応した</li><li>送電線など高い障害物を数マイル先から回避するための、より先進的なセンサーの搭載計画も示された</li><li>陸軍の自律飛行の取り組みはブラックホーク以外にも広がり、H-60Mxの受領やCH-47チヌークの無人着陸成功も進んでいる</li></ul>
+<p>米陸軍のブラックホークが先月、アラバマ州の空で自ら進路を設定して飛行した。操縦席にパイロットがいなくても運用できる航空機の開発を進める陸軍にとって、一つの節目となる成果である。</p>
+<p>11月にハンツビルのレッドストーン陸軍飛行場で行われたこの実証は、既存のUH-60Lブラックホークを、パイロットが搭乗しても搭乗しなくても運用できる航空機へと改修する18カ月間の取り組みの一環である。これにより陸軍は、敵の脅威のためにヘリコプターを送り込むにはリスクが高すぎる場合でも、部隊へ補給できるようになる可能性がある。</p>
+<p>陸軍によると、応答型無人能力60（Responsive Uncrewed Capability-60：RUC-60）は、自動操縦装置、先進的なレーザーセンサー、専用コンピューターを備えた標準型ブラックホークであり、50マイル（約80キロメートル）以上離れた地上局から管理され、2時間に及ぶ「エンド・ツー・エンドの運用飛行」を完了した。</p>
+<p>「今回の飛行試験は、運用の柔軟性を高め、兵士へのリスクを低減し、既存の陸軍航空プラットフォームの価値を最大限に引き出す自律能力の実用化に向けた重要な一歩である」と、陸軍航空調達担当の高官パトリック・メイソンは声明で述べた。飛行当日、ニア・アース・オートノミー、ハネウェル・エアスペース、XPサービシズ、MOOG社の幹部が陸軍関係者とともに地上で立ち会った。</p>
+<p>今月の声明によると、自律システムは、地上の監督者が航空機のコンピューターにデータをアップロードした後、自力で離陸し、飛行し、着陸した。操作員が操縦を支援する必要はなかった。</p>
+<p>航空機はまた、ヘリパッドや滑走路ではなく「未整備の野外」にも着陸した。陸軍によると、航空機はセンサーを使って着陸地点を検出・識別し、岩や駐車中の車両、溝を回避して機動した。さらに、探知を避けるために低空を飛行し、丘陵や尾根を遮蔽として利用することもできた。</p>
+<p>実証中、地上の操作員は、航空機が視界の外にあるときでも制御を維持した。ヘリコプターは、管理者が新たな目的地を送信すると任務を変更することもできた。</p>
+<p>設計者らはまた、より先進的なセンサーを組み込み、数マイル先から送電線やその他の高い障害物を回避して航行できるようにする計画も披露した。</p>
+<p>この実証は、自律飛行を陸軍の航空機隊に組み込む、より広範な取り組みの一環である。約1年前、陸軍は、航空分野の経歴を持たない陸軍州兵の兵士が、タブレットで制御する自律型ブラックホークの操作を1時間足らずで習得したと発表した。その兵士は演習で、2,900ポンド（約1,315キログラム）のウォーターバッファロー（給水用タンク）を吊り下げて輸送した。</p>
+<p>3月には、陸軍は別の実験用ブラックホークであるH-60Mxを受領した。同機にはシコルスキーと国防高等研究計画局（Defense Advanced Research Projects Agency：DARPA）の自律技術が搭載されていた。発表によると、同機は機械式システムを、コンピューターによる飛行制御を可能にするシステムに置き換える「フライ・バイ・ワイヤ」操縦装置へと改修されていた。</p>
+<p>自律飛行の試験はブラックホークにとどまらない。4月にはボーイングが、陸軍が重量のある物資や部隊の輸送に用いるCH-47チヌークを、パイロットなしで着陸させることに成功したと発表した。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-185.html"><img src="images/185.jpg" alt="" loading="lazy"><span><span class="rel-t">米海兵隊、敵車両のデジタル情報を読み取る装置を募集</span><br><span class="rel-m">Defense News　登録 2026-12-09</span></span></a><a class="rel" href="article-164.html"><img src="images/164.jpg" alt="" loading="lazy"><span><span class="rel-t">世界の兵器産業の売上高、2025年に過去最高　SIPRIが報告</span><br><span class="rel-m">Defense News　登録 2026-12-08</span></span></a><a class="rel" href="article-184.html"><img src="images/184.jpg" alt="" loading="lazy"><span><span class="rel-t">中国、空母の防衛に向けて新たな対潜能力を公開</span><br><span class="rel-m">Defense News　登録 2026-12-09</span></span></a><a class="rel" href="article-183.html"><img src="images/183.jpg" alt="" loading="lazy"><span><span class="rel-t">ドイツ、兵科廃止から14年ぶりに陸軍防空部隊を再設立</span><br><span class="rel-m">Defense News　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/industry/2026/12/08/autonomous-black-hawk-navigates-lands-without-assistance/">https://www.defensenews.com/industry/2026/12/08/autonomous-black-hawk-navigates-lands-without-assistance/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
