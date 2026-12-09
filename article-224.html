@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米国への依存を減らす形で欧州の集団防衛を再考する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米国への依存を減らす形で欧州の集団防衛を再考する</h1>
+<p class="title-en">Rethinking European Collective Defense, Without Relying as Much on America</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Aylin Matlé and Gesine Weber</span><span>Commentary</span></div>
+<img class="hero" src="images/224.jpg" alt="米国への依存を減らす形で欧州の集団防衛を再考する">
+<button class="fav-btn fav-btn-text" type="button" data-id="224" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ロシアに起因する脅威、妨害工作、混乱が増すなか、欧州では、もはや平和な時代とは言えないのではないかという疑いが広がっている。米国は欧州の安全保障への関与を縮小する意向を繰り返し示し、欧州の同盟国は「負担移転」を進めてきた。だが、欧州の指導者には、ロシアの威圧や攻撃にどう応じるかという戦略が欠けている。北大西洋条約第5条と欧州連合条約第42条7項という二つの相互防衛条項が、実務上どのように連動するのかも曖昧なままだ。</p><p>本稿は、欧州連合（EU）が段階的な集団防衛モデルを採用すべきだと提案する。第1段階では、どちらの条項の発動閾値にも達しない事案について、EU加盟国が帰属特定、懲罰措置、保護のための手段を整える。事態がより深刻化すれば、第2段階として加盟国は第42条7項を発動し、参加を望むEU域外の同盟国も含めて集団で対応する。第3段階では、欧州の領土保全を狙う作戦への対応の主軸として第5条を維持する。この段階化により、欧州はエスカレーション・ラダーの下段で主体的に行動し、米国の関与を上段で温存することで、第5条の抑止効果を高めることになろう。ただし、その成功は今のうちの準備、すなわち共通基準、シナリオ策定、演習、帰属特定の手続き整備にかかっている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>米国の2026年版『国家防衛戦略』はロシアを「持続的だが管理可能な脅威」と位置付け、欧州への負担移転要求を下支えしている。しかし、欧州側は負担移転の最中こそ自国の安全保障が不安定だと受け止めており、米国の支援への疑念が繰り返し生じている。</li><li>北大西洋条約第5条は、攻撃を受けた同盟国の要請または同意と、北大西洋理事会による武力攻撃発生の全会一致の認定を要するうえ、各同盟国が支援の方法を自ら決める裁量を持つ。これに対しEUの第42条7項は、EU機関内での合意形成を要さず、より容易に発動でき、発動閾値も第5条より低いと一般に見なされている。</li><li>第1段階（閾値以下）では、海底ケーブル切断、大規模サイバー攻撃、ドローン侵入、妨害工作といった事案への対応として、EUと北大西洋条約機構（NATO）における共同の帰属特定、EUハイブリッド対応チーム、ハイブリッド脅威制裁、バルティック・セントリー（Baltic Sentry）の先例に基づくNATO任務といった手段を整えるべきである。</li><li>第2段階では、より深刻だが存亡の危機ではない脅威に対し、EU加盟国が第42条7項を発動して「欧州のみ」の責任として対応する。NATOは第5条の閾値以下で対応すべきであり、カナダ、英国、ノルウェー、トルコといったEU非加盟のNATO諸国も、制裁への同調やEU共通安全保障・防衛政策の任務への第三国参加、二国間協力などを通じて貢献できる。</li><li>第2段階で欧州が主導することは、欧州の政治的意志と能力を敵対者に示すことになろうし、米国には、欧州が自らの安全保障に責任を持ち、あらゆる危機に米国を引き込むわけではないことを示すことになろう。米国の安全保障保証は、あらゆる事案で頼りにされるわけではないからこそ信頼性を保つ。</li><li>第3段階では、NATO領内への地上侵攻、欧州各地を狙う長距離ミサイル、組織的で帰属特定が可能な大規模ドローン攻撃といった、欧州の安全保障と領土保全に対する明白な存亡の危機に第5条で対応する。EU加盟国はこの場合も第42条7項を発動し、EU機関が追加措置を取る政治的正統性を確保すべきである。</li><li>段階モデルの成功は準備にかかっている。攻撃を受けた国家からの知見が脅威評価と情報共有を主導し、北大西洋理事会、EU政治・安全保障委員会、EU外務・安全保障政策上級代表といった主要機関に事前に情報が共有されることで、同盟国間の予見可能性が高まり、反応時間が短縮される。</li><li>ポピュリスト勢力の台頭やモスクワに同調的な政府による拒否権行使は障害となり得るが、EU条約第31条の建設的棄権や第44条に基づく、能力と意思のある加盟国への委任、小規模な枠組みによる政治的指導力の発揮などにより、集団対応が不可能になることはなかろう。</li></ul>
+<p>ロシアに起因する脅威、妨害工作、混乱が増すなか、欧州の人々は、もはや平和な時代に生きているとは言えないのではないかと疑い始めている。<a href="https://notesfrompoland.com/2026/11/24/nato-to-send-surveillance-aircraft-to-poland-after-russian-missile-strikes/">同盟国の領空に侵入するドローン</a>にせよ、<a href="https://www.bbc.com/news/articles/c5ylm3m67n2o">ドイツのライプツィヒ空港に爆発物を持ち込む行為</a>にせよ、脅威はますます現実味を帯びてきた。同時に、欧州の集団防衛は圧力にさらされている。<a href="https://www.euronews.com/2026/05/20/us-planning-to-reduce-commitment-to-nato-including-in-wartime">米国は欧州の安全保障への関与を縮小する意向を繰り返し表明し</a>、ワシントンの関心は西半球と中東へ移っている。そのため欧州の同盟国は、大陸の防衛への関与を強め、NATOにおける<a href="https://www.tandfonline.com/doi/full/10.1080/0163660X.2026.2638658">負担移転を加速させてきた</a>。欧州諸国は<a href="https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-world-military-expenditure-2025">支出を大幅に増やして</a>通常戦力を拡充し、<a href="https://www.nato.int/en/news-and-events/articles/news/2026/02/06/european-allies-to-take-on-new-leadership-roles-in-natos-command-structure">NATOの地域司令部の指揮を担い</a>、備えに投資してきた。</p>
+<p>今年夏の<a href="https://www.nato.int/en/news-and-events/events/2026/07/overview---2026-nato-summit-in-ankara-">NATOアンカラ首脳会議</a>以降、同盟は負担移転が進んでいるかどうかという問いを超え、欧州諸国が通常戦力負担の大半を担う「<a href="https://www.war.gov/News/Speeches/Speech/Article/4404801/remarks-by-under-secretary-of-war-for-policy-elbridge-colby-at-the-nato-defense/">NATO 3.0</a>」へ向かっている。焦点は今や時間軸にある。ワシントンの最新の<a href="https://media.defense.gov/2026/Jan/23/2003864773/-1/-1/0/2026-national-defense-strategy.pdf">『国家防衛戦略』</a>は、ロシアを同盟全体ではなくNATOの東部加盟国にとっての「持続的だが管理可能な脅威」と位置付けている。</p>
+<p>「持続的だが管理可能」という標語は、ワシントンの負担移転要求を下支えするが、二面性を持つ。ロシアの脅威が現実であることを確認する一方で、ワシントンが、欧州の指導者たちが負担移転の過程そのものゆえに自国の安全保障にとって極めて不安定だと考える時期に、<a href="https://foreignpolicy.com/2025/08/22/us-withdrawal-troops-europe-defense-realism/">主導権を欧州の指導者へ引き継ごうとしている</a>ことも示している。欧州の指導者や諸国が米国の支援を当てにできるのかという疑念は繰り返し生じている。2026年5月、<a href="https://www.ft.com/content/9651dfac-90c7-416f-bfcc-dfb1eaf0a9f7?syn-25a6b1a6=1">米国防総省は2024年の合意にもかかわらず、ドイツに長距離打撃戦力を配備する計画を取り消した</a>。</p>
+<p>欧州の指導者には、ロシアの威圧や攻撃にどう応じるかという戦略が欠けている。NATOの全同盟国が<a href="https://www.politico.eu/article/nato-allies-reaffirm-collective-defense-despite-donald-trump-threats/">第5条への「揺るぎない」約束</a>――北大西洋条約の相互防衛規定――を繰り返し確認する一方で、同条項の発動閾値にいつ達するのかは不確かだ。加えて、<a href="https://www.europarl.europa.eu/meetdocs/2009_2014/documents/sede/dv/sede200612mutualdefsolidarityclauses_/sede200612mutualdefsolidarityclauses_en.pdf">EU加盟国はEUの相互防衛条項である欧州連合条約第42条7項の活用可能性を検討してきた</a>。この規定は2007年に欧州連合条約へ追加され、2年後に発効した。欧州連合に独自の相互防衛条項があることを知って驚く米国の読者もいるかもしれない。しかし、知らなくても無理はない。欧州の指導者たちは、ほぼ20年にわたり、同条項が実務上どう機能すべきかで合意形成に苦労してきたからだ。EU加盟国のすべてがNATOに加盟しているわけではなく、欧州のNATO加盟国のすべてが欧州連合に加盟しているわけでもないことが、この問題を複雑にしている。</p>
+<p>その一因として、二つの条約に基づく二つの条項の義務がどう連動するはずなのかは曖昧なままである。攻撃や強まった威圧への初動対応がどうあるべきかについての欧州の考えも同様だ。しかし、迅速で連携した行動が求められる状況では、欧州に長い検討の時間はない。</p>
+<p>解決策は、欧州連合が段階的な集団防衛モデルを採用することである。問題となる二つの条項のいずれの閾値にも達しない行為については、EU加盟国が帰属特定、懲罰措置、保護のための手段を整えるべきだ。侵略がより深刻化すれば、加盟国は第42条7項を発動し、参加を望むEU域外の同盟国も含めて集団で対応できる。第5条は、欧州の領土保全を狙う作戦への対応の主軸として維持すべきである。こうした作戦には依然として米国の関与が必要となる。</p>
+<h3>二つの条項、異なる発動条件</h3>
+<p>先に述べたように、相互防衛はNATOと欧州連合の双方の条約に明記されているが、二つの条項は適用範囲と仕組みの点で異なる。NATOの歴史上、9・11同時多発テロへの対応として一度だけ発動された第5条は、一般に同機構の核心と見なされている。<a href="https://www.nato.int/en/what-we-do/introduction-to-nato/collective-defence-and-article-5">第5条によれば</a>、「一または複数の加盟国に対する武力攻撃は……全加盟国に対する攻撃と見なされる」。説得力のある力強い文言だが、その約束の発動には二つの弱点がある。第一に、攻撃を受けた同盟国が支援を要請するか、少なくとも同意しなければならない。次に北大西洋理事会が、武力攻撃が実際に発生したかどうかを全会一致で認定しなければ、同盟の防衛計画を発動し、統合指揮体制を用いることはできない。ただし、それが実現しなくても、同盟国は合意なしに個別に、あるいは共同で行動できる。第二の弱点は、<a href="https://cepa.org/article/natos-response-to-aggression-glorious-ambiguity/">各同盟国が攻撃を受けた国家をどう支援するかを自ら決める裁量</a>を持つことである。</p>
+<p>欧州連合の相互防衛条項である<a href="https://www.eeas.europa.eu/node/421069_fr">第42条7項</a>は、より容易に発動でき、EU機関内での合意や意思決定手続きを要しない。同条項の制度的側面は主に象徴的なものだ。<a href="https://geopoliticaleurope.substack.com/p/standing-together-article-427-teu">支援は、攻撃を受けた国家に対する「援助及び支援の義務」を果たすために必要と他の加盟国が判断する内容に基づいて提供される</a>。手段に関する同条項の文言は意図的に曖昧だ。第5条と同様、加盟国の対応は外交声明から後方支援、戦闘行動まで幅があり得る。実務上は、EU加盟国と欧州委員会が追加の連携対応を求める可能性は依然として高い。さらに、第42条7項の発動閾値は、NATO第5条の発動閾値より<a href="https://www.europarl.europa.eu/RegData/etudes/ATAG/2022/739250/EPRS_ATA(2022">一般に低いと考えられている</a>739250_EN.pdf)。</p>
+<h3>欧州のための段階的防衛モデル</h3>
+<p>大陸の防衛責任を担う欧州諸国に、失う時間はない。段階的な集団防衛モデルは、欧州の初動対応を組織化できる。</p>
+<h4>閾値以下：第1段階</h4>
+<p>政治的に最も難しいシナリオは、EUまたはNATOの加盟国が脅威にさらされながら、どちらの相互防衛条項の公式の閾値にも達せず、欧州各国の間で脅威評価が分かれる場合である。この状況は、死傷者のない、損害の限られた攻撃の場合に生じ得る。海底ケーブルやパイプラインといった重要インフラの破壊、病院やスーパーマーケットといった生活関連施設を狙う大規模サイバー攻撃、実質的な損害を伴わないドローン侵入、交通拠点やエネルギー網への妨害工作などである。こうした状況への評価は大きく分かれる可能性が高い。バルト諸国やポーランドといった最前線国家は、切断されたケーブルを、より広範で、より致命的になり得る作戦に向けたロシアの探りと解釈するであろう。他の諸国は、こうした事案を無関係な事故、犯罪行為、あるいは各国レベルで対処するのが最善のハイブリッド型の迷惑行為と見なすかもしれない。対応基準がないことの危険は、欧州が即興に頼り、ロシアや他の敵対者の判断にまったく影響を与えられなくなることである。</p>
+<p>一つの方法は、一部のEU加盟国は対象外となるが、<a href="https://www.nato.int/en/what-we-do/introduction-to-nato/the-consultation-process-and-article-4">NATO第4条に基づく協議</a>を要請することである。こうした協議は具体的な成果を生み得る。同盟は、2025年9月にポーランドの要請による第4条協議の2日後、<a href="https://www.nato.int/en/what-we-do/deterrence-and-defence/strengthening-natos-eastern-flank">イースタン・セントリー（Eastern Sentry）を開始した</a>。具体的な成果を生まないまま頻繁に使われれば、同盟はこの仕組みを鈍らせる危険がある。そのため、<a href="https://shape.nato.int/operations/operations-and-missions/baltic-sentry">2025年1月のバルティック・セントリー（Baltic Sentry）の開始</a>は、同条項の効果を損なうことなく同盟国を保護した好事例である。したがって第1段階には独自の対応手段が必要だ。EUとNATOレベルでの共同の帰属特定、<a href="https://www.eeas.europa.eu/eeas/eu-action-countering-hybrid-threats_en">EUハイブリッド対応チーム</a>、ハイブリッド脅威制裁、バルティック・セントリーの先例に基づくNATO任務である。こうした手段は、上記の事案の影響がより大きな損害を伴うことが判明した場合――長引く供給停止、死傷者、ロシアへの明確な帰属特定を含む――には適合性が低下する。その場合の問題は、EU加盟国が共同で対応するかどうかではなく、どちらの相互防衛条項が――したがってどちらの組織が――、他方を並行して発動する可能性を放棄することなく対応を主導すべきかである。</p>
+<h4>欧州が主導する：第2段階</h4>
+<p>第2段階のシナリオでは、欧州への脅威はより深刻だが存亡の危機ではない。主要国を含む欧州諸国の大半が脅威評価で一致し、集団対応の必要性に合意するであろう。こうした脅威には、テロ攻撃や、大きな損害、さらには限られた数の死傷者をもたらす重要インフラへの攻撃、欧州の領空や海域への侵入が含まれ得る。この段階は、欧州が通常戦力で対処でき、軍事面の調整体制を通じて効果的に主導できるシナリオを対象とする。EU加盟国はその場合、第42条7項に依拠し、対応を「欧州のみ」の責任とすべきである。連帯の呼びかけ自体はEU条約の仕組みに基づくが、対応は欧州連合の枠を超えた、大陸全体の課題として担うべきだということである。</p>
+<p>その間、NATOはイースタン・セントリーで行ったように、第5条の閾値以下で対応すべきだ。第42条7項に訴えることの付加価値は政治的信号にある。欧州主導のNATO作戦であっても、ロシアにはワシントンを背景とする同盟の取り組みと解釈される可能性が高いからだ。</p>
+<p>第5条に先立って第42条7項を発動することは、第42条7項自体の条文とも整合する。同条文はNATOを加盟国の<a href="https://www.europarl.europa.eu/meetdocs/2009_2014/documents/sede/dv/sede200612mutualdefsolidarityclauses_/sede200612mutualdefsolidarityclauses_en.pdf">「集団防衛の基盤」としている</a>。したがって同条項は、どちらの組織がいつ、あるいはどの順序で行動すべきかについて何も述べていないため、NATOの優先を求めるものではない。EU加盟国23か国はNATO同盟国でもあるため、欧州連合を先行させる対応は、大部分が同じ各国政府によって決定され、同じ戦力によって実行される。加えて、第2段階の対応は主に非軍事的な性質のものとなろう――制裁や経済・金融措置を含む――ため、欧州連合を通じて連携できる。さらに、欧州連合の相互防衛条項は軍事指揮系統を設けないため、実際の対応はNATO加盟国がNATOの基準と手続きに沿った形式で実行することになろう。そのため、カナダ、英国、ノルウェー、トルコといったEU非加盟のNATO諸国もこうした取り組みに貢献できる。EUの制裁に同調したり、欧州連合の共通安全保障・防衛政策に基づく任務に第三国参加の形で加わったりできるのであり、<a href="https://www.tandfonline.com/doi/full/10.1080/09662839.2023.2196018">すでに多くの任務でそうなっている</a>。こうした参加には限界があり、EU全加盟国の同意を要する。<a href="https://istanpol.org/en/post-between-autonomy-and-alignment-four-scenarios-for-turkiye-s-place-in-europe-s-safe-program">欧州のための安全保障行動計画（Security Action for Europe）へのトルコの関与に対するキプロスとギリシャの拒否権</a>が示したように、EUの防衛イニシアティブへのトルコの関与は依然として難しい。しかし、主要なEU域外同盟国がEUの枠組みから排除されたとしても、欧州のみの対応の成功は、その同盟国に依存するものではない。その同盟国は、<a href="https://www.rusi.org/explore-our-research/publications/occasional-papers/joint-expeditionary-force-and-its-contribution-european-security">統合遠征軍（Joint Expeditionary Force）</a>や英仏の<a href="https://www.rusi.org/explore-our-research/publications/commentary/cjef-solution-search-problem">連合統合遠征軍（CJEF）</a>といった連合を通じて、あるいは<a href="https://us.diplomatie.gouv.fr/en/joint-declaration-defense-ministers-e5">欧州5か国グループ（European Group of Five）</a>の実運用を含む軍事面でのアドホック協力の他の形式を通じて、あるいはNATOの活動を通じて、二国間協力の形で貢献できる。逆に、第42条7項はオーストリア、アイルランド、キプロス、マルタといった中立または非NATOのEU加盟国に軍事行動を強制しないため、そうした諸国は支援を外交的・経済的措置に限定できる。</p>
+<p>こうしたシナリオを<a href="https://www.tandfonline.com/doi/full/10.1080/0163660X.2026.2638658">欧州のみ</a>の責任と見なすことは、三つの目標を達成することになろう。第一に、欧州は効果的に対応し、二国間およびEUの手段を動員できる。第42条7項に関する<a href="https://www.politico.eu/article/eu-defense-exercise-mutual-assistance-clause/">最近の演習</a>は、EU加盟国がこの選択肢を真剣に受け止めていることを示している。第二に、第42条7項を先に発動することは、敵対者に対してEU加盟国が行動する政治的意志と能力を持つことを示すことになろうし、ワシントンに対しては、欧州が自国の安全保障への責任を真剣に受け止め、あらゆる危機にワシントンを引き込むわけではないことを示すことになろう。米国は、情報提供や戦略的支援機能（輸送・情報等）の提供といった限定的支援の可能性を排除すべきではなく、第5条への関与を再確認することもできるが、ワシントンは欧州に対応主導の準備を促すべきだ。この方法は第三の目標、すなわち第5条の抑止効果の強化を達成することになろう。予見可能な将来において、<a href="https://www.iiss.org/research-paper/2025/05/defending-europe-without--the-united-states-costs-and-consequences/">欧州が米国の軍事支援なしに自らを防衛できない</a>ことは依然として事実だが、こうした評価には留保が必要だ。この見立てはエスカレーション・ラダーの頂点については当てはまる。まさにそのため、欧州は、ロシアが現在欧州の指導者や治安機関を試している下段に責任を持つべきだ。欧州の枠組みの信頼性は、下段における欧州の能力と、頂点における米国の関与によって裏付けられる。</p>
+<p>ワシントンの安全保障保証は、あらゆる事案で頼りにされるわけではないからこそ信頼性を保つ。したがって、第2段階におけるワシントンの自制は、第5条の重要性が低下したことを意味するのではなく、NATOの変革の論理を反映している。第2段階の危機が、米国が第5条事案の判断をためらっている間にエスカレートした場合、欧州の指導者は手詰まりにはならないであろう。第42条7項の下で対応を拡大し、同時に第5条発動を迫るため第4条協議を求めることができる。この方法はモスクワに付け入る隙を与えることはなかろう。むしろクレムリンを抑止することになろう。</p>
+<h4>第5条の発動：第3段階</h4>
+<p>第5条に訴えることが適切であろう場面は、欧州の安全保障と領土保全に対する明白な存亡の脅威のシナリオである。NATO領内への地上侵攻、欧州各地の標的を攻撃する長距離ミサイル、組織的で帰属特定が可能な大規模ドローン攻撃作戦などである。こうした攻撃についてロシアへの帰属特定が明確な場合、米国がそれを第5条事案と見なさないことは難しくなるであろう。2027年1月に発足する議会で多数を占める側は、<a href="https://www.justsecurity.org/163835/democratic-congress-likely-do-foreign-policy/">ウクライナを支持し、ロシアに対してより強硬な姿勢を取る可能性がより高い</a>。<a href="https://www.foreign.senate.gov/press/dem/release/shaheen-tillis-lead-bipartisan-senatorsinreaffirming-bipartisan-support-for-nato">両党の議員は</a>、NATO同盟国に対するロシアの公然たる侵略に立ち向かうことが中国への抑止的メッセージを送り、北京がインド太平洋の米国同盟国に対して行動することを思いとどまらせると考えている。攻撃の規模、危険、発生源について疑いがない場合、NATO同盟国は地域防衛計画を含む同盟内部の手続きを開始し得る。EU加盟国はこの場合も第42条7項を発動すべきだ。発動が実質的な対応内容をほとんど変えないとしても、その信号は重要であり、EU機関が追加措置を取る政治的正統性を与える。</p>
+<p>一方で、このような段階モデルは、米国の関与を回避するためモスクワに下段で行動するよう誘う危険があるとの見方もあり得る。こうした断層はすでに存在する。ロシアは、同盟の対応を招き得る閾値以下にとどまるよう<a href="https://commonslibrary.parliament.uk/research-briefings/cbp-12272/">ハイブリッド戦争活動を調整している</a>からだ。欧州のみの枠組みはその計算を変える可能性を秘めている。今日は処罰を免れて行われている侵略が、対応を招くことになろうからだ。三つの段階は、誰が初動対応の担い手として行動するかを決めるためのものであり、対応の範囲や第5条へのエスカレーションの可能性を決めるものではない。もう一つの懸念は、段階モデルが公には曖昧なものにとどまる点かもしれないが、提案された枠組みは全面的に秘匿に依存するものではない。モスクワは個々の段階について知ることができる一方で、各段階の具体的な閾値とそれに応じた対応は非公開のままである。</p>
+<h3>準備が最重要である</h3>
+<p>段階的防衛モデルが理論上どれほど明確に定義されていても、それは欧州の指導者が迅速に合意し行動できることを前提とする。第5条と第42条7項の条約文は具体的な発動手続きについて曖昧なままだが、どちらの機関も攻撃を受けた加盟国の中心的役割を強調している。その国家は第42条7項を直接発動するか、NATOにおける<a href="https://www.nato.int/en/what-we-do/introduction-to-nato/collective-defence-and-article-5">集団行動を要請／同意する</a>。攻撃を受けた国家からの知見が、脅威評価と情報共有を主導し、どの段階を適用すべきかを示唆すべきだ。共同行動の主要機関――北大西洋理事会、欧州連合の政治・安全保障委員会、EU外務・安全保障政策上級代表を含む――は、段階の適用を公表する前に知らされるべきである。これにより同盟国間の予見可能性が高まり、反応時間が短縮され、評価が大きく分かれる場合の直前の調整機会が得られる。</p>
+<p>主要な課題は、ポピュリスト勢力――しばしば過激主義勢力――が国内で支持を広げていることにある。欧州防衛の要であるフランスでは、2027年に、<a href="https://www.lemonde.fr/en/international/article/2026/12/04/le-pen-and-melenchon-s-nato-remarks-unsettle-france-s-allies_6795142_4.html">断固として反欧州・反NATOの姿勢を取る</a>大統領が就任する可能性がある。モスクワに同調的な単一の政府は、北大西洋理事会における合意や、EU制裁の可決に必要な全会一致を阻止できるが、拒否権が集団対応を不可能にすることはなかろう。欧州連合条約第31条に基づく建設的棄権により、納得していない加盟国は付随措置については棄権できる。あるいは、EU加盟国は同条約<a href="https://eur-lex.europa.eu/eli/treaty/teu_2016/art_44/oj/eng">第44条</a>に基づき、集団対応を能力と意思のある加盟国のグループに委任できる。NATO内では、躊躇する同盟国は軍事的関与を避けるために第5条に拒否権を行使すべきではなく、代わりに他の支援措置を担うことができる。政治的麻痺の場合、欧州5か国グループや欧州安全保障理事会といった小規模な枠組みが、段階の適用を宣言する政治的指導力を発揮できる。</p>
+<p>初動対応の成功は、欧州諸国にまだ時間がある間の準備にかかっている。心強いのは、こうした障害の多くが克服可能だということである。脅威評価の相違やポピュリストによる阻止に由来する危険は、共通基準、シナリオ策定と演習、レッドラインの伝達を通じて軽減できる。これには帰属特定の実践も含まれる。ハイブリッド攻撃は境界を曖昧にし、対応すべきかどうか、どう対応すべきかについての議論を引き延ばすよう設計されているため、帰属特定は段階モデルの成功にとって決定的に重要となる。必要な手続きを確立することは、期待値の調整に役立ち、誤算の危険を防ぎ、全会一致が容易に達成できる領域と、欧州の指導者が制度的阻止を避けるため代替案を構築すべき領域についての見通しを示すことで、潜在的な誤解を減らす。しかし最も重要なのは、欧州が今すぐ準備に着手すべきだということである。初動対応が必要なとき、一刻を争う。</p>
+<hr>
+<p><em>アイリン・マトレ（Aylin Matlé）博士は、ドイツ外交政策評議会（German Council on Foreign Relations）安全保障・防衛センターの上級研究員であり、女性・平和・安全保障に関するNATO市民社会諮問パネルのメンバーである。</em></p>
+<p><em>ゲジーネ・ヴェーバー（Gesine Weber）博士は、スイス連邦工科大学チューリッヒ校（ETH Zurich）安全保障研究センターの上級研究員である。</em></p>
+<p>画像：フランス陸軍、<a href="https://commons.wikimedia.org/wiki/File:Navires_de_guerre_de_l&#x27;OTAN_tir_en_formation_lors_de_l&#x27;op%C3%A9ration_Baltic_Sentry_le_19_f%C3%A9vrier_2026.jpg">ウィキメディア・コモンズ</a>経由</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-206.html"><img src="images/206.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、F-16撃墜後に「誤った標定」を採用し「友軍誤射」を廃止</span><br><span class="rel-m">Defense News　登録 2026-12-10</span></span></a><a class="rel" href="article-177.html"><img src="images/177.jpg" alt="" loading="lazy"><span><span class="rel-t">敵意を強めるイラクにイランはどう適応しているか</span><br><span class="rel-m">War on the Rocks　登録 2026-12-08</span></span></a><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">ヘグセスの戦争大学改革、示されない根拠</span><br><span class="rel-m">War on the Rocks　登録 2026-12-07</span></span></a><a class="rel" href="article-191.html"><img src="images/191.jpg" alt="" loading="lazy"><span><span class="rel-t">民主主義の兵器廠には信用市場が必要だ</span><br><span class="rel-m">War on the Rocks　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/rethinking-european-collective-defense-without-relying-as-much-on-america/">https://warontherocks.com/rethinking-european-collective-defense-without-relying-as-much-on-america/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
