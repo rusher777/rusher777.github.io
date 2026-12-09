@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Nothingの199ドル会議メモイヤホン、AI生産性への初の賭け</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Nothingの199ドル会議メモイヤホン、AI生産性への初の賭け</h1>
+<p class="title-en">Nothing’s $199 notetaking earbuds are the company’s first bet at AI productivity</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-09</span><span>原文 2026-12-09</span><span>Ivan Mehta</span><span>AI</span></div>
+<img class="hero" src="images/100.jpg" alt="Nothingの199ドル会議メモイヤホン、AI生産性への初の賭け">
+<button class="fav-btn fav-btn-text" type="button" data-id="100" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Nothingは初のAIデバイスとして、会議を録音・文字起こしできる199ドルのイヤホンEar (note)を発表した。スマートフォン市場の減速を背景に製品ラインを多角化する動きであり、CEOのCarl Pei氏はプロシューマー向けの文脈把握型製品を目指すと述べた。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Ear (note)は199ドルで、対面会議や通話を録音・文字起こしできるNothing初のAIデバイスである</li><li>Super Micsは最大5メートル先の音声を拾い、ケースを外部マイクとしても使える</li><li>コンパニオンアプリEssentialはiOS、Android、Mac、ウェブで動作し、要約生成とアクション項目の抽出、6種のテンプレートに対応する</li><li>ケースの512MBメモリに53時間分を保存でき、1回の充電で28時間録音できる</li><li>モデルコンテキストプロトコル（MCP）連携や会議メモツールGranolaとの提携も発表された</li><li>料金は月300分の無料文字起こし付きで、年額69.99ドルで月1,200分、149.99ドルで無制限となる</li></ul>
+<p>スマートフォン市場は、メモリなど部品価格の上昇により世界的に減速している。端末メーカーは価格引き上げと販売目標の引き下げを迫られている。こうした背景のもと、ハードウェアメーカーのNothingは製品ラインを多角化し、初のAIデバイスを発表した。会議を録音して文字起こしできる、199ドルのイヤホンである。</p>
+<p>市場にはメモ取りデバイスが不足していない。PlaudやPocketが著名なプレーヤーである。競合他社と同様、Nothingも、人工知能（AI）には対面会議や通話を含む利用者の生活に関するより多くの文脈が必要であり、新しいイヤホンがその収集を助けるという前提に立っている。</p>
+<p>同社の最高経営責任者（CEO）Carl Pei氏はブリーフィングで、Nothingはプロシューマー向けの文脈把握型製品を作りたかったと述べた。同社はすでにサプライチェーンの接点を築いており、オーディオやスマートフォン以外の新しいハードウェア市場を探るだけの機動力があるという。</p>
+<p>「私たちが得た洞察の一つは、毎日身に着け、毎日充電しなければならない全く新しいものをユーザーに教えるのはやめよう、ということでした。私たちの生活はすでに十分複雑です。ですから、人々がすでに使っていて、すでにバッグに入れて持ち歩いている既存の形状を活用し、それを何らかの形でより良くしたらどうかと考えたのです」とPei氏は述べた。会議メモの形状として、ペンダントや、スマートフォンの背面に貼り付けられるクレジットカード大のガジェットではなく、イヤホンを選んだ理由である。</p>
+<p>Nothingはガジェットを際立たせる興味深いデザイン上の選択をしてきており、Ear (note)も例外ではない。アルミニウム製ケースは、四角くレトロなテープレコーダーのような見た目で、側面にTalkボタンとRecordボタンがある。利用者はSuper Micsを通じて対面の会話を録音できる。最大5メートル（16フィート）先の音声を拾える。さらに、ケースを外部マイクとして使い、通話や動画撮影でクリアな音声を得ることもできる。</p>
+<p>これは仕事用デバイスであるため、同社は自社スマートフォンの枠を超えたソフトウェア基盤を開発する必要があった。イヤホン向けの新しいコンパニオンアプリEssentialは、iOS、Android、Macで動作し、ウェブでもメモにアクセスできる。文字起こしに加え、Essentialは会議の要約を生成し、アクション項目を特定できる。利用者は要約スタイルの6つのテンプレートから一つを選ぶか、自分で作成できる。</p>
+<p>Ear (note)には、ケースにインジケーターライトがあり、音声が録音されていることを利用者に知らせることができる。さらに、通話を録音している場合、他の参加者に知らせる音声アラートが流れる。同社は依然として、他者から同意を得るよう利用者に促している。ただし、デバイスのマイクの範囲内で、同意なしに会話を録音することを防ぐ仕組みはない。同社は、利用者のフィードバックに基づいて警告を改良していくと説明した。</p>
+<p>同社は、生産性デバイスであることに加え、優れたノイズキャンセリングを備えた有能なワイヤレスイヤホンでもあると主張する。同社は、高品質ストリーミング向けのLDACコーデックに対応し、11ミリメートルのダイナミックドライバーで音声を生成している。Nothingによれば、ケースは内蔵512MBメモリで53時間分の録音を保存でき、1回の充電で28時間の音声を録音できる。</p>
+<p>Nothingは、会議の文脈をAIアシスタントで使えるよう、Essential向けにモデルコンテキストプロトコル（MCP）連携も公開する。他ツールとの連携にも前向きである。月曜日には、会議メモツールGranolaと提携を発表した。Ear (note)が対面会議を録音し、文字起こしをGranolaに送れるようになる。</p>
+<p>多くの会議メモ企業は個人利用者向けツールとして始まったが、次第に企業顧客へ重点を移してきた。Nothingはまだその方向へ進んでいないが、否定的でもない。</p>
+<p>「今日、私たちはコンシューマー企業です。それが私たちのDNAです。コンシューマー企業が突然転換してエンタープライズ企業になるのは本当に難しい。最も自然な一歩は、コンシューマーからプロシューマーへ進むことだと思います」とPei氏は述べた。</p>
+<p>「将来はどうなるか分かりません。ある企業でこうしたツールの採用が進み、そのITチームが調達や何らかのカスタマイズのために私たちに連絡してくるかもしれません。今日はそれを行っていませんが、将来そうなることには前向きです」。</p>
+<p>Nothing Ear (Note)の価格は、米国で199ドル、英国で179ポンドである。毎月300分の無料文字起こしが付く。同社は、より多くの文字起こし時間を使えるEssentialサブスクリプションプランも公開する。年額69.99ドルで月1,200分の文字起こし、年額149.99ドルで無制限の文字起こしが可能になる。ハードウェアと無制限プランのバンドルも249ドル／229ポンドで提供する。発売に合わせ、12カ月間の無制限文字起こしを無料で提供する。</p>
+<p><em>訳注：記事末尾の購入リンクに関する開示文および著者紹介は本文ではないため翻訳対象から除いた。</em></p>
+<p><em>訳注：原文リンク先URLは取得テキストで展開されなかったため、リンク表記は保持できなかった。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-103.html"><img src="images/103.jpg" alt="" loading="lazy"><span><span class="rel-t">ニューヨーク・タイムズ、著作物のGrok学習を主張してSpaceXAIを提訴</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a><a class="rel" href="article-99.html"><img src="images/99.jpg" alt="" loading="lazy"><span><span class="rel-t">Nvidia、チップ流出を報道機関から知る事態が続く</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a><a class="rel" href="article-98.html"><img src="images/98.jpg" alt="" loading="lazy"><span><span class="rel-t">GoogleのNano Banana 3、レイヤー機能でプロ向け画像編集に挑む</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a><a class="rel" href="article-97.html"><img src="images/97.jpg" alt="" loading="lazy"><span><span class="rel-t">Nori、家族の日常管理を助けるAIエージェントを発表</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/">https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
