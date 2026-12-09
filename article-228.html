@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>防衛当局はAIの説明可能性と監査可能性を切り分けるべきである</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>防衛当局はAIの説明可能性と監査可能性を切り分けるべきである</h1>
+<p class="title-en">Defence should separate AI explainability from auditability</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-10</span><span>原文 2026-12-10</span><span>Manish Pillewar</span><span>The Strategist</span></div>
+<img class="hero" src="images/228.jpg" alt="防衛当局はAIの説明可能性と監査可能性を切り分けるべきである">
+<button class="fav-btn fav-btn-text" type="button" data-id="228" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>防衛当局の「責任あるAI」政策が求める追跡可能性は、説明可能性と監査可能性という異なる二つの概念を混同している。適応型AIが判断理由を説明できないことは避けられないが、モデルバージョン、学習データ、承認、操作員への提示内容などを記録する監査可能性は工学的に実現可能である。記録がなければ試験・検証・妥当性確認も信頼の根拠にならず、ISO/IEC 42001が示すマネジメントシステムの規律が有効である。したがって政策は、説明可能性を実現可能な範囲に限定し、監査可能性を義務化すべきである。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>説明可能性（なぜその出力か）と監査可能性（どのモデルが何を学習し誰が承認したか）は別概念であり、現行政策は両者を混同している</li><li>適応型AIの判断理由の完全な説明は最大規模のモデル開発企業でも一貫してできず、電磁戦システムに求めるのは現実的ではない</li><li>記録がなければ、試験・検証・妥当性確認は、試験されたモデルと実用モデルが同一であることを証明できず信頼の根拠にならない</li><li>ISO/IEC 42001（AS ISO/IEC 42001:2023）は出力の正しさではなく、イベントログ記録とデータの来歴を含むマネジメントシステムを重視する</li><li>政策は説明可能性を実現可能な範囲に限定し、モデルバージョン、学習・試験データ、現場適応、操作員の行動の記録を義務化すべきである</li></ul>
+<h2>防衛当局はAIの説明可能性と監査可能性を切り分けるべきである</h2>
+<p>防衛当局は、AIに追跡可能性を求める要件を二つに分けるべきである。実現可能な場面では説明可能性を、そしてあらゆる場面で監査可能性を求めるべきである。</p>
+<p>軍事用AIへの信頼は、すべての判断を説明できることよりも、何か問題が起きたときに記録を示せることにかかっている。問題は、防衛当局の「責任あるAI」に関する政策の一文にある。「AI技術における入力と出力の機能と関係は、追跡可能でなければならない」。AIシステム、とりわけ配備後も学習を続けるシステムにおいて、説明可能性と監査可能性は同じものではない。防衛当局の現行政策は、両者を一体のものとして扱っている。</p>
+<p>5月、キャンベラを拠点とする電子戦企業パノップ（Panop）の創業者で最高経営責任者のリース・キーセルは、『ザ・ストラテジスト』誌上で、この追跡可能性の要件が現代の電磁戦能力を防衛軍から締め出し得ると論じた。適応型AIシステムは、数十億もの内部パラメーターからなぜ特定の出力が生まれたのかを確実に説明できない、というのがその主張である。最大規模のAIモデルを構築している企業でさえ、それを一貫して行うことはできない。新しい妨害装置に適応しながら電磁戦システムにそれを求めるのは現実的ではない。</p>
+<p>その限界についての彼の指摘は正しい。しかし「追跡可能性」は、二つの異なる概念を包含しているように見える。第一は説明可能性である。すなわち、AIモデルはなぜこの入力からこの出力を生んだのか、という問いである。第二は監査可能性である。どのバージョンのモデルが稼働していたのか。何を学習したのか。誰が承認したのか。再学習の際には何が起きたのか。操作員には何が提示されたのか。その後何が起きたのか、という問いである。</p>
+<p>誰かが記録を保持していさえすれば、モデルがどのように出力に至ったかを理解しなくても、これらの問いのすべてに答えられる。これはAIの問題ではない。工学上の問題であり、それもかなり一般的な問題である。政府の技術プログラムの多くは、すでに監査ログ記録を組み込んでいる。AIの場合の違いは、記録が利用者の行動だけでなく、AIモデルが何をしたのか、そしてどのデータに基づいて判断したのかをも対象としなければならない点にある。</p>
+<p>ここで私はキーセルと見解を異にする。彼は説明可能性の代わりに、試験・検証・妥当性確認に依拠することを提案した。しかし、どのモデルが、どのデータで、誰の権限の下に試験されたのか、そして実用に供されたのが同じモデルであることを示せなければ、試験結果が証明するものはほとんどない。</p>
+<p>記録がなければ、試験は彼が期待する役割を果たせない。AIを活用した能力が失敗したとき、調査担当者が問うのは、どのモデルが稼働していたのか、どのデータを見ていたのか、操作員に何が提示されたのか、誰が承認したのかである。ニューラルネットワークがなぜあるパラメーターを別のパラメーターより重く重み付けしたのかではない。</p>
+<p>有用な基準として、ISO/IEC 42001として知られる標準がある。オーストラリアではAS ISO/IEC 42001:2023として採用されている。</p>
+<p>この標準は、AIの出力が正しいことを認証するものではない。AIを取り巻くマネジメントシステムに焦点を当てている。イベントログ記録とデータの来歴は、いずれも大きく取り上げられている。組織は、AIシステムのライフサイクルを通じてログをいつ保持するかを決定し、そのデータがどこから来て、時間とともにどのように変化したかを示す記録を維持しなければならない。監査担当者は、学習する電磁戦システムに対しても、他のあらゆるシステムと同じ問いを発するだろう。ログ記録は有効化されていたのか。再学習を支えたデータは何か。現場のモデルは、試験に合格したモデルと一致しているのか。</p>
+<p>これは無償でも容易でもない可能性がある。秘区分が一つの課題を生む。モデルが何を見て、何を信頼し、何を推奨したかの記録は、敵対者にとって価値ある情報になり得る。オーストラリア信号局（ASD）はすでに、異なるセキュリティレベルのネットワーク間でデータをやり取りするシステムに対し、セキュリティ上重要なイベントを一元的に記録するよう求めているが、その規律をAI能力にまで広げるには費用がかかる。</p>
+<p>前線での使用はさらに難しい。そこでは通信が途切れがちで、遮断されたり遅延したりすることが多い。片道攻撃型ドローンを含む一部のシステムは、最終記録を一切返送しない可能性もある。それでも、能力全体を通じた監査可能性の必要性がなくなるわけではない。監査担当者が見たい証拠の大部分は、配備前に存在する。モデルのバージョン、試験記録、承認、そして衝突前の任務データである。より難しい問いは、プラットフォーム自体が帰還しないことが想定される場合に、どの運用上の証拠を残さなければならないかを決めることである。</p>
+<p>キーセルが提起した相互運用性の問題は、最も強い反論である。同盟国がAIシステムを信頼すべきかどうかを判断する方法が異なれば、自国のシステムを同盟国のシステムと連携させることは難しくなる。しかし、その問題への答えは監査可能性を減らすことではなく、増やすことである。互換性のある形式の共有記録は、共有された信頼よりも交換しやすい。</p>
+<p>私が政策を見直す立場であれば、説明可能性は実現可能な範囲に限定し、監査可能性を義務化するだろう。すなわち、モデルのバージョン、学習データと試験データ、現場での適応のすべて、そして操作員が見て行ったことを記録させるのである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-227.html"><img src="images/227.jpg" alt="" loading="lazy"><span><span class="rel-t">断層線――支出をめぐる争い、リアムのレーダー、ブーゲンビルへの拒絶</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-226.html"><img src="images/226.jpg" alt="" loading="lazy"><span><span class="rel-t">防衛即応態勢は民間インフラに依存する</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-225.html"><img src="images/225.jpg" alt="" loading="lazy"><span><span class="rel-t">サヘルで限界に達するロシア・中国のパートナーシップ</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-193.html"><img src="images/193.jpg" alt="" loading="lazy"><span><span class="rel-t">見落とされてきたオーストラリア防衛の脆弱性は金融面にある</span><br><span class="rel-m">ASPI　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/defence-should-separate-ai-explainability-from-auditability/">https://www.aspistrategist.org.au/defence-should-separate-ai-explainability-from-auditability/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
