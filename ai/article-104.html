@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Inco AI、AIエージェントでAI推論の高速化を狙う</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Inco AI、AIエージェントでAI推論の高速化を狙う</h1>
+<p class="title-en">Inco AI wants to speed up AI inference using, you guessed it, AI agents</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span></span><span>AI</span></div>
+<img class="hero" src="images/104.jpg" alt="Inco AI、AIエージェントでAI推論の高速化を狙う">
+<button class="fav-btn fav-btn-text" type="button" data-id="104" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米Inco AIは、人工知能（AI）エージェントを使ってAI推論を高速化し、コストを下げるサービスで、シード資金4,500万ドルを調達した。投機的デコーディングのオープンソース基盤「DFlash」を土台に、エージェントがワークロードを常時分析し、チップからトークンまでのボトルネックを調整する。同社は1日約4兆トークンを処理すると主張するが、チップ確保と稼働率の最適化が事業の要になる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>B Capital、E14、Tectonic主導でシード資金4,500万ドルを調達した</li><li>DFlashを土台に、AIエージェントが推論の提供方法をリアルタイムで調整する</li><li>ロボティクス顧客では動画処理量が週数百時間から1日1,000時間超へ増えたという</li><li>1日約4兆トークンを処理し、売上ランレートは8月以降ほぼ毎月倍増したと主張する</li><li>チップとサーバーの費用、稼働率の維持が推論事業の大きな課題である</li><li>競争優位は、顧客対応で蓄積するエンジニアリングの専門知見にあるとCEOは見る</li></ul>
+<p>最適化は、しばしば底なし沼に例えられる。それには理由がある。任意のシステムをより速く、より安く動かすために調整できる要素は多種多様だからである。しかし人工知能（AI）エージェントのワークロードについては、他のすべてを上回る要素が1つある。各タスクが必要とする計算量を削減することである。</p>
+<p>AIエージェントを実装するすべての企業にとって残念なことに、それは容易ではない。推論、すなわち回答を生成するためにAIモデルを実行することの最適化は、一律の方法では済まない。効率は、モデルの設計や、それが動くチップから、結果を保存するために利用できるメモリーの量まで、あらゆるものに依存する。</p>
+<p>だからこそ、新しい一群のスタートアップが今、各タスクが求めるものに合わせてモデルの実行方法を調整することで、AIチップから可能な限りの性能を引き出すと約束している。そしてもちろん、彼らはそのためにエージェントを使っている。</p>
+<p>こうしたスタートアップによると、可能な解決策の1つは「投機的デコーディング」と呼ばれる技術である。これはモデル自体の「思考」を高速化する。AIモデルは通常、トークンとして知られる小さなテキストの塊を1つずつ生成して回答する。これは遅く、エージェントがモデルに長いデータの流れを投入すると、さらに遅く、より高くつく。投機的デコーディングはこれを高速化する。より小さく、より速いモデルに、続きの数トークンを推測させ、より大きなモデルに、その推測を一度に検証させるのである。</p>
+<p>パロアルトを拠点とする<a href="https://inco.ai">Inco AI</a>は、顧客のAIワークロードを自社のサーバー上で実行し、それをサービスとして最適化している。同社は、この過程に対する自社の取り組みを支持する多くの投資家を引き付け、B Capital、E14、Tectonicが主導するシード資金調達ラウンドで4,500万ドルを調達した。</p>
+<p>Incoは約6カ月前に、マサチューセッツ工科大学（MIT）の卒業生であるルーカス・リーベンヴァイン氏とジージエン・リウ氏によって設立された。同社は、カリフォルニア大学サンディエゴ校のリウ氏の研究室の研究を土台にプラットフォームを構築している。その研究は、投機的デコーディングをさらに高速化する、無償のオープンソース・フレームワーク「<a href="https://z-lab.ai">DFlash</a>」である。Incoは、その後DFlashを改良したと述べ、その基盤を自社のAIエージェントに使っている。エージェントは、Incoが顧客にモデルを提供する方法をリアルタイムで調整する。</p>
+<p>「当社のエージェントは本質的に、ワークロードを絶えず分析している。チップと、顧客が実際に目にするトークンとの間の［…］どの層にボトルネックがあるのかを理解するために、それを分解している」と、Incoの最高経営責任者（CEO）であるリーベンヴァイン氏はTechCrunchに述べた。最適化は、カーネルやチップから、メモリーや実行されているモデルまで、あらゆるものに及ぶと説明した。</p>
+<p>あるロボティクスの顧客については、Incoは、自社の最適化の取り組みが、動画処理のスループットを週に数百時間分の動画から、1日に1,000時間を超える動画へ押し上げる助けになったと述べている。</p>
+<p>要するにIncoは、顧客のニーズに合わせて調整された計算資源を販売している。このスタートアップは、小規模な顧客にはトークン単位で料金を請求し、大量のトークン購入を約束する意向のある顧客には割引を提供し、最大の顧客には専用の推論容量を販売している。</p>
+<p>このスタートアップは現在、1日に約4兆トークンを提供していると主張している。リーベンヴァイン氏は、同社の売上ランレートが8月以降ほぼ毎月倍増していると述べた。もっとも、売上や顧客数は明らかにしなかった。企業とAIネイティブ企業が、このスタートアップのトークン量の70%から80%を占めている。</p>
+<p>Incoは、このニッチを開拓している唯一の企業ではない。カナダの<a href="https://autoinference.org">AutoInference</a>は先週、類似の野心を持ってステルス状態から姿を現した。<a href="https://asari.ai">Asari AI</a>も、顧客のために推論を最適化するエージェントを使っている。Fireworks AIとアマゾン・ウェブ・サービス（AWS）も自動最適化ツールを提供している。</p>
+<p>Incoの基盤となる研究の多くが自由に利用できることを考えると、リーベンヴァイン氏は、自社の堀は、このスタートアップがより多くの顧客に対応するにつれて蓄積するエンジニアリングの専門知見にあると見ている。</p>
+<p>「エージェントは、明確に定義された問題を与えれば、性能を限界まで押し上げることが驚くほど得意な段階に達した」と彼は述べた。「長期的には、当社の核となる差別化要因は［…］どの問題に焦点を当てるべきか、そしてそれをどう分解するかを理解することである」。</p>
+<p>しかしIncoにとって、推論事業を構築することには、かなり高くつく問題が伴う。モデルが動くサーバーとチップである。</p>
+<p>「推論の興味深い点は、私が思うに、規模を2倍にするにも金がかかることだ」とリーベンヴァイン氏は述べた。従来のソフトウェア企業とは異なり、推論事業者は、拡大を続けるためにインフラへ絶えず大量の資金を投じなければならないと説明した。</p>
+<p>詳しく見ると、話は複雑になる。理論上、Incoはより多くのチップを買ったり、より長期間リースしたりすることで計算コストを下げられる。しかし、稼働していないチップも高くつく。需要が急増したときに短期間で計算資源を借りることは、利益率を圧迫し得る。</p>
+<p>リーベンヴァイン氏が解明しようとしていることの1つは、その計算容量のうちどれだけを、安定した取引と引き換えに大口顧客へ割引で販売し、どれだけを、トークンにより多く払うが計算資源への需要が測りにくい小規模顧客のために確保するかである。</p>
+<p>「ピーク時とオフピーク時を考えなければならない」と彼は述べた。「プラットフォーム全体で、非常に高い平均稼働率をどう維持するのか」。</p>
+<p>新規資金の多くは、Incoの計算容量の拡大とエンジニアの採用に充てられる。リーベンヴァイン氏は、このスタートアップを可能な限り資産を持たない軽い体制に保ち、計算資源を借りたり、理にかなう場合には顧客のハードウェア上でソフトウェアを実行したりするという考えだと述べている。</p>
+<p>CEOは、推論効率のあらゆる前進を、Incoの利益率を厚くする機会と見ている。もっとも、解明すべきことが多く残っていることも認めている。今のところ彼は、顧客が最終的には、クラウドの巨人から推論を買う利便性よりも性能を重視すると賭けている。</p>
+<p>「私たちの信念は［…］トークンの価値が他のすべてを左右するということである」。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-103.html"><img src="images/103.jpg" alt="" loading="lazy"><span><span class="rel-t">ニューヨーク・タイムズ、著作物のGrok学習を主張してSpaceXAIを提訴</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a><a class="rel" href="article-100.html"><img src="images/100.jpg" alt="" loading="lazy"><span><span class="rel-t">Nothingの199ドル会議メモイヤホン、AI生産性への初の賭け</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a><a class="rel" href="article-99.html"><img src="images/99.jpg" alt="" loading="lazy"><span><span class="rel-t">Nvidia、チップ流出を報道機関から知る事態が続く</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a><a class="rel" href="article-98.html"><img src="images/98.jpg" alt="" loading="lazy"><span><span class="rel-t">GoogleのNano Banana 3、レイヤー機能でプロ向け画像編集に挑む</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/">https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
