@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>断層線――支出をめぐる争い、リアムのレーダー、ブーゲンビルへの拒絶</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>断層線――支出をめぐる争い、リアムのレーダー、ブーゲンビルへの拒絶</h1>
+<p class="title-en">Fault Lines – Spending disputes, Ream radar, Bougainville rebuff</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-10</span><span>原文 2026-12-10</span><span></span><span>The Strategist</span></div>
+<img class="hero" src="images/227.jpg" alt="断層線――支出をめぐる争い、リアムのレーダー、ブーゲンビルへの拒絶">
+<button class="fav-btn fav-btn-text" type="button" data-id="227" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>2027年度予算の期限が迫る北東アジアでは、韓国は戦時作戦統制権移管をめぐる米国との二重司令部構想、日本は70兆〜80兆円規模の防衛費と在日米軍駐留経費負担の増額、台湾は頼清徳政権と野党立法院の対立により、それぞれ異なる不満を抱えている。東南アジアでは、カンボジア・リアム海軍基地での中カ共同演習「ゴールデン・ドラゴン」に探知距離500キロメートルの中国製レーダーが現れ、中国の監視能力と米国の対抗策が注目される。オーストラリア・インドネシア・PNGの三者協力は進む一方、パプア騒乱やインドネシアの非同盟姿勢が敏感な課題として残る。オセアニアでは、PNG議会がブーゲンビル独立住民投票の批准を拒否し、マラペ首相が15年の自治期間を提案したが、ブーゲンビル政府は2030年までの独立を「交渉の余地がない」としている。パングナ鉱山の再開計画と中国の関与が、独立問題の経済的・地政学的利害を高めている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>韓国国防予算72兆6,000億ウォンは可決されたが、約6分の1を占める戦時作戦統制権移管関連能力と、米国提案とされる二重司令部構想が同盟の格下げへの懸念を生んでいる。</li><li>日本では防衛省の70兆〜80兆円要求、財務省の60兆円上限、自民党議員の86兆円案が対立し、米国は60兆円未満を不十分とみて在日米軍駐留経費負担の5年間3兆円への増額を求めたと報じられている。</li><li>台湾では頼清徳総統のGDP比3.9％の国防支出目標に対し、野党立法院が特別予算を削減・凍結し、2027年度予算は法定期限を過ぎている。</li><li>カンボジア・リアムでのゴールデン・ドラゴン演習（約2,900人）に探知距離500キロメートルの中国製LCQ-776レーダーが確認され、リアムの中国監視拠点としての潜在的価値が示された。</li><li>オーストラリア・インドネシア・PNGは海上安全保障などのロードマップに合意したが、パプア騒乱で少なくとも64人が死亡し、インドネシアは三者協力を軍事同盟ではないと強調した。</li><li>PNG議会は2019年に97.7％が支持したブーゲンビル独立住民投票の批准を拒否し、マラペ首相は15年の自治期間を提案したが、ブーゲンビル政府は2030年までの独立を譲れないとしている。</li><li>ブーゲンビルの1人当たりGDPはPNG平均の約4分の1で政府支出の国内調達は7％未満にとどまり、パングナ鉱山再開が独立資金の鍵とみられている。</li></ul>
+<h2>断層線――支出をめぐる争い、リアムのレーダー、ブーゲンビルへの拒絶</h2>
+<h2>北東アジア</h2>
+<h3>値段を聞くようでは、手が出ない</h3>
+<p>誰もが満足する国防予算など存在しない。軍首脳、マクロ経済の腕利き、議員が互いに譲歩し、全員が我慢できる数字に落ち着いたとしても、潜在的な敵は別の見方をするかもしれない。さらに悪いことに、同盟国もそうかもしれない。</p>
+<p>ソウル、東京、台北はそのことを改めて知らされる必要はないが、予算の期限が迫るなか、クリスマスに向けてその知らせが届くことになる。2027年度が近づき、3カ国ともミサイル、ドローン、潜水艦、防空、人工知能（AI）、国内生産、そして他の割合よりも大きな国内総生産（GDP）比といった壮大な軍事的野心を抱えている。これらの予算の中身以上に示唆に富むのは、それぞれが生んだ不満の種類である。</p>
+<p>韓国の場合、不満の相手は同盟国であり、最初は目に見えにくい。国会は12月2日の期限まで残り20分を切ったところで李在明大統領の予算案を可決したが、72兆6,000億ウォン（840億豪ドル）の国防予算が争点だったわけではない。国防予算はほとんど削減されずに通過し、米国のピート・ヘグセス国防長官から称賛を受けた。問題は支出額ではなく、何を購入するかである。2027年度国防予算の約6分の1は、戦時作戦統制権の移管に必要とみなされる能力に充てられている。戦時作戦統制権が移管されれば、朝鮮半島における韓国軍と米軍の戦時指揮を担うのは米軍将官ではなく韓国軍将官になる。連合司令部を維持しながら両者の立場を入れ替えることが、2018年以来、戦時作戦統制権移管の一般的な合意内容とされてきた。</p>
+<p>その合意はほころびつつあるのかもしれない。米国が韓国側と米国側の2つの別々の司令部を提案したとの報道に対し、ソウルの国防部は12月7日、抑制的で明言を避ける反応を示した。これは従来の断固とした否定とは大きく異なる。この二重司令部の構想は、かつて韓国の進歩派政権が支持し、論争を呼んだ。保守派の批判者は、米国を連合司令部から切り離すことを、見捨てられることへの上品な前触れとみなし、2018年に構想が放棄されるまで反対した。今やこの考えはワシントンから出てきているようにみえる。ワシントンは長らく、在韓米軍をより広い地域への戦力投射に活用することと、ソウルに自国の防衛についてより大きな責任を引き受けるよう促すことに関心を持ってきた。ワシントンはソウルに負担を引き受けてほしいとみられるが、必ずしも米軍部隊を指揮してほしいわけではない。戦時作戦統制権の移管を早めるための代償がそれであり、李在明大統領のような韓国の進歩派が長年温めてきた目標であるなら、ソウルはその代償を払う可能性が高い。そうなると課題は、一部は米国の要請による韓国の国防支出の増加が、韓国の同盟関係の格下げを助成したという見方をどう避けるかになる。</p>
+<p>次に日本である。ここでは不満はきわめて民主的で、誰もが何らかの不満を抱えている。次期5カ年の防衛支出計画は12月18日に確定する見通しであり、防衛省の70兆〜80兆円（6,650億〜7,600億豪ドル）という要求と、財務省の60兆円という上限の綱引きは、本誌が以前にも取り上げたものである。しかし、高市早苗首相自身の所属政党内の議員グループが今や防衛省を上回る提案をした。12月8日、彼らは増税で賄う86兆円の計画を提案した。ハト派とは評されていない高市首相自身は、その要求に抵抗してきた。彼女の財政政策は引き続き消費税の引き下げを優先しており、首相官邸はこれまでのところ、今後5年間で63兆円を上回る提案を表明していない。『東京新聞』は、ワシントンが東京に対し、60兆円未満では不十分であるとの見解を内々に伝えたと報じた。米国はまた、在日米軍駐留経費負担（思いやり予算）を5年間で前例のない3兆円へと3倍に増やすよう日本に求めたと報じられている。日本は、選択は自国自身のものだと主張してきた。しかし、それで財政タカ派と安全保障タカ派の対立する陣営への対処が容易になるわけではない。</p>
+<p>台北はどうか。ここでは不満は身内から生じている。頼清徳総統は来年、GDPの3.9％を国防に支出すると約束したが、それを実現する多数派を持っていない。頼政権と野党が支配する立法院はこの1年、国防支出をめぐって意見が一致することなく過ごしてきた。5月、野党は頼政権の1兆2,500億台湾ドル（580億豪ドル）の特別国防予算要求を7,800億台湾ドルに制限し、国内ドローンへの資金を削除した。6月には、政府が追って提出した2,100億台湾ドルのドローン法案を棚上げした。12月3日、立法院は2027年度国防予算案の215億台湾ドルを凍結した。その大半はドローンおよび対ドローン事業である。その予算はすでに法定の期限を過ぎており、1月1日までに可決されなければ、新規の政策事業は可決されるまで開始できない。最大野党の国民党は透明性と説明責任への懸念を挙げ、調達は複数年にわたる特別な枠組みよりも通常の年次予算で賄うことを好んでいる。頼政権は、北京が国民党とのより緊密な関係を築こうとしていることと、国民党がそれを受け入れていることに注目し、不誠実さを見ている。</p>
+<p>いずれにせよ、来年、インド太平洋では並外れた額が国防に支出されることになる。鍵のかかった部屋で議論される（そもそも議論されるとしてだが）中国の国防予算は、それだけでおそらくその状況を生み出すだろう。地域情勢と同じくらい国内政治が、北東アジアの民主主義諸国がどう対応するかを形作ることになる。</p>
+<h3>海外からのニュース</h3>
+<ul><li>北朝鮮の金正恩指導者は12月1日から3日まで中国を訪問し、1982年以来初めてとなる北朝鮮の国賓訪問を行った。金正恩氏にとって国境を越える7回目の訪中だったが、国賓訪問の儀礼と格式を伴うのは初めてだった。訪問に関する中国の発表で目立って欠けていたのは非核化への言及であり、それだけで金正恩氏にとって訪中の価値があったかもしれない。金正恩氏は、北朝鮮の核保有国としての地位を既成事実として国際社会に受け入れさせることを目指している。</li></ul>
+<ul><li>日本は12月4日、ロシア軍艦のヘリコプターが日本が実効支配する尖閣諸島の近くを飛行したため、戦闘機を緊急発進（スクランブル）させた。10年ぶりの出来事である。日本周辺での中国とロシアの共同軍事活動はますます日常化しているが、尖閣諸島付近でのロシア単独の活動は依然として異例である。この事件は、ロシアの軍事活動が、日本の南西地域における中国の軍事的挑戦をいかに複合化しうるかを示している。</li></ul>
+<h2>東南アジア</h2>
+<h3>竜の登場</h3>
+<p>カンボジアと中国は11月25日から12月9日まで、史上最大規模の共同軍事演習「ゴールデン・ドラゴン」を実施した。演習ではリアム海軍基地に長距離レーダーが登場した。</p>
+<p>リアムは演習が行われたカンボジア国内3カ所のうちの1つで、約2,900人の人員が参加した。開会式の映像では、中国製LCQ-776対空監視レーダーがカンボジア軍のトラックに搭載されているのが確認された。探知距離は500キロメートルと報じられており、このレーダーはリアムからタイ、ベトナム、タイ湾の一部上空の航空活動を監視できる可能性がある。カンボジアに移転されたのか、演習のために一時的に配備されたのかにかかわらず、このレーダーの存在は、中国の監視活動にとってのリアムの潜在的な有用性を示している。</p>
+<p>一方、米国はカンボジアとの防衛関係を再構築している。両国は2027年2月に二国間演習「アンコール・センチネル」を再開する準備を進めている。この演習はカンボジアが2017年に停止したものである。1月には、米海軍のUSSシンシナティが、2025年4月に中国資金による拡張工事が完了して以来初めてリアムを訪問した米軍艦となった。</p>
+<p>ワシントンはカンボジアにおける中国の影響力に対抗し、リアムへの非排他的なアクセスを促そうとしてきたが、中国にとっての同基地の戦略的価値は、そこで配備し維持できる軍事能力により大きく左右されることになる。</p>
+<p>中国は東南アジア大陸部の他の地域でも軍事的足跡を広げている。9月、中国とラオスはバン・クーン空港に共同支援・訓練センターを開設した。ゴールデン・ドラゴンは、相次ぐ共同演習が、ラオスのこの施設にもますます高度な中国の軍事能力をもたらしうることを示している。</p>
+<h3>近隣の見守り</h3>
+<p>オーストラリア、インドネシア、パプアニューギニア（PNG）の国防相は12月7日、ジャカルタで第2回三者会合を開き、海上安全保障、災害救援、若手将校の交流における協力のロードマップに合意した。会合は、北の2つの隣国をより近づけようとするキャンベラの野心を反映していたが、インドネシアのパプア諸州における死者を伴う騒乱は、3カ国が乗り越えなければならない長年の緊張と政治的敏感さを思い起こさせるものだった。</p>
+<p>この三者協力は、ジャカルタ条約とプクプク条約によって生まれた勢いを土台としている。オーストラリアのリチャード・マールズ国防相は、3カ国の「きわめて共有された空間」を強調し、この三者協力が「巨大な自信の源泉」になることを見通した。当初の取り組みでは、二国間演習を三者演習へと転換することになる。例えば、オーストラリアとインドネシアの災害救援演習「バクティ・カニニ」は、今年PNGがオブザーバー参加し、来年参加する予定である。ロードマップはまた、海上演習の拡大と軍医療における協力を求めている。</p>
+<p>インドネシアとPNGも防衛関係を強化してきたが、数十年にわたるパプア独立運動を抑圧しようとするインドネシアの取り組みは、周期的に関係を緊張させてきた。難民の流入や、分離主義戦闘員とインドネシア軍部隊による、越境しやすい800キロメートルの国境を越えた侵入は、依然として敏感な問題である。</p>
+<p>先週の騒乱では少なくとも64人が死亡し、11,100人以上が避難を余儀なくされた。三者会合の発表では騒乱に言及されなかったが、マールズ国防相は、インドネシアのシャフリ・シャムスディン国防相にこの問題を取り上げたことを確認し、冷静さを求めた。</p>
+<p>この枠組み自体をめぐる敏感さもある。オーストラリアとPNGが今や正式な同盟国となったなかで、シャフリ国防相は、この三者協力は「軍事同盟、権力ブロック、防衛協定を確立することを意図したものではない」と強調し、インドネシアの拡大する防衛パートナーシップが、その長年の非同盟政策からの逸脱を意味するものではないことを示した。</p>
+<h3>近隣からのニュース</h3>
+<ul><li>カンボジアとフィリピンは、虚偽の雇用約束に誘われてロシア軍に参加した自国民を救出するため、それぞれ取り組みを開始した。12月2日、カンボジアのフン・マネット首相は当局に対し、事案を調査し、影響を受けた国民を救出するよう指示した。その前日、マニラはモスクワに対し、同様の状況で勧誘されたフィリピン人の解放と帰還を促進するよう求めた。これらの事案は先月のインドネシアからの同様の訴えに続くもので、ウクライナでの戦争が長引くなか、ロシアと東南アジアの関係にさらなる複雑さを加えている。</li></ul>
+<ul><li>中国海警局は12月5日、ルソン島付近で、中国の調査船による調査活動を妨害しようとしていたフィリピン沿岸警備隊の巡視船に放水砲を発射した。セカンド・トーマス礁やスカボロー礁での過去の放水砲事件とは異なり、今回は負傷者はいなかったが、この事件によりワシントンはマニラとともに北京の行動に抗議した。</li></ul>
+<ul><li>オーストラリア、日本、フィリピンの国防相は12月3日、ビデオ形式で初の三者会合を開き、抑止力と相互運用性を強化することを約束した。マニラにスクワッド調整センターを設置する計画に続くもので、この会合は、米国が同席しないなかで、スクワッドの3カ国の防衛協力が勢いを増していることを示唆している。</li></ul>
+<h2>オセアニア</h2>
+<h3>島の入れ替え</h3>
+<p>3カ月の遅れを経て、PNG議会は12月2日、ブーゲンビルの独立を問う住民投票の結果を批准することに反対票を投じた。2019年には投票者の97.7％が独立を支持しており、この拒絶は小さなことではない。しかし、PNG政府は独立への扉を完全に閉ざしたようにはみえない。投票後、ジェームズ・マラペ首相はブーゲンビルの人々に対し、この決定は「道の終わりではない」と安心させようとした。マラペ首相は、再投票の前に15年間の自治と経済・制度の発展の期間を提案した。マラペ首相のメッセージは、独立は依然として可能だが、ブーゲンビルの人々は忍耐しなければならない、というもののようである。</p>
+<p>ブーゲンビル政府は、さらなる協議の余地はないと述べ、議会投票の正当性を疑問視し、2030年までの独立は「交渉の余地がない」と述べた。これはポートモレスビーにとって懸念すべきことである。1988年から1998年までのブーゲンビル内戦では数千人が死亡した。独立を問う住民投票の約束は、その後の和平合意の中心であり、その結果の拒絶は、その取り決めを損なう危険がある。ブーゲンビルのイシュマエル・トロマ大統領は、島で苦労して勝ち取った平和を守るため、ブーゲンビルの人々に「感情に流されないよう」呼びかけた。オーストラリアにも懸念する理由がある。PNGとの新たな同盟は、ブーゲンビルをめぐる新たな紛争にキャンベラがどう対処するかについて、さらなる複雑さを加えている。</p>
+<p>ポートモレスビーは時間稼ぎをしているのか。ブーゲンビルの1人当たりGDPはPNG平均のおよそ4分の1であることを理解する必要がある。この格差は政府支出になるとさらに広がり、そのうち国内で賄われているのは7％未満である。したがってPNGは板挟みの状態にある。独立に抵抗して新たな暴力的な蜂起を引き起こす危険を冒すか、自国のすぐ隣に経済的に脆弱な国家ができる危険を冒すかである。マラペ首相は、秘密の第3の選択肢を試みているのかもしれない。</p>
+<p>ブーゲンビル政府は、インドの鉱山会社ロイズ・メタルズ・アンド・エナジー・リミテッドと提携してパングナ金・銅鉱山を再開することにより、独立の資金を賄おうとしている。この鉱山は、世界最大級の銅埋蔵量を有しているにもかかわらず、30年以上休止している。PNGの独立からパングナの閉鎖までの期間、この鉱山はPNGの輸出総額のおよそ44％と、税金や関税を通じたPNG政府収入の17％を生み出した。しかし、地元コミュニティは経済的利益をほとんど受けられず、環境的・社会的コストを負担した。こうした不満が、そもそも内戦の引き金となる一因となった。この鉱山の経済的潜在力は、ブーゲンビルとPNGの双方にとって独立の利害を高めている。</p>
+<p>最後のどんでん返しとして、議会投票のわずか数日前、マラペ首相が中国の習近平国家主席に対し、台北との関係を断つというPNGの決定は、国連におけるブーゲンビル問題で中国の支持を確保することを意図したものだったと伝えていたことが明らかになった。「台湾を差し上げる」とマラペ首相は習氏に述べたと報じられている。これはおそらく、得られる見返りよりも差し出すものの方がやや多い動きである。</p>
+<h3>家族からのニュース</h3>
+<ul><li>米国は、ケアンズ空港に1,100万リットルの燃料貯蔵インフラを整備することへの関心を表明した。ケアンズはオーストラリア最北端の都市の1つであるにもかかわらず、オーストラリア北部軍事インフラをめぐる議論ではダーウィンやタウンズビルに後れを取りがちである。米軍が民間空港に相当量の燃料を事前配備しようとしていることは、この状況が変わりつつある可能性を示唆している。</li></ul>
+<ul><li>日本の茂木敏充外相は、太平洋・島サミット閣僚中間会合に出席するためフィジーを訪問した。滞在中、茂木外相はフィジーのピオ・ティコドゥアドゥア国防相と、日本の政府安全保障能力強化支援（OSA）プログラムの下で290万豪ドルの協定に署名した。OSAはパートナー国の軍に装備とインフラを供給するものである。この協定は、海上状況把握と災害対応を支援するためのフィジーのマラウ港の将来の改修に向けた設計作業に資金を提供する。これは、OSAプログラムの下での日本の初めての本格的なインフラ整備事業となる。茂木外相はまた、トンガを訪問した初の日本外相となった。茂木外相は、OSAとトンガ軍と日本軍のより大きな協力を通じて、島国であるトンガとの防衛関係を強化しようとした。茂木外相はまた、津波と高潮からトンガを守るための沿岸堤防の建設に約4,000万豪ドルを約束した。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-228.html"><img src="images/228.jpg" alt="" loading="lazy"><span><span class="rel-t">防衛当局はAIの説明可能性と監査可能性を切り分けるべきである</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-226.html"><img src="images/226.jpg" alt="" loading="lazy"><span><span class="rel-t">防衛即応態勢は民間インフラに依存する</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-225.html"><img src="images/225.jpg" alt="" loading="lazy"><span><span class="rel-t">サヘルで限界に達するロシア・中国のパートナーシップ</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-193.html"><img src="images/193.jpg" alt="" loading="lazy"><span><span class="rel-t">見落とされてきたオーストラリア防衛の脆弱性は金融面にある</span><br><span class="rel-m">ASPI　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/fault-lines-spending-disputes-ream-radar-bougainville-rebuff/">https://www.aspistrategist.org.au/fault-lines-spending-disputes-ream-radar-bougainville-rebuff/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
