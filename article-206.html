@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>国防総省、F-16撃墜後に「誤った標定」を採用し「友軍誤射」を廃止</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>国防総省、F-16撃墜後に「誤った標定」を採用し「友軍誤射」を廃止</h1>
+<p class="title-en">Pentagon adopts ‘incorrect targeting,’ retires ‘friendly fire’ after F-16 shot down</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Jon Simkins</span><span>Commentary</span></div>
+<img class="hero" src="images/206.jpg" alt="国防総省、F-16撃墜後に「誤った標定」を採用し「友軍誤射」を廃止">
+<button class="fav-btn fav-btn-text" type="button" data-id="206" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>著者は2006年にイラクで、味方の砲弾が短く落ちた出来事を20年間「友軍誤射」と考えてきたと振り返る。国防総省は12月4日にホルムズ海峡付近で米空軍のF-16が米軍に撃墜された後、「友軍誤射」という用語を廃止し、「誤った標定（Incorrect Targeting）」を使うと発表した。退役したマーク・ハートリング中将は、この表現が戦場のあらゆるミスを指し得ると批判し、言語の取り締まりよりも事故防止に注力すべきだったと述べた。記事は、この言い換えを、イランとの戦争への反対や高騰するコスト、ミナブ学校へのミサイル攻撃をめぐる未公表の調査の中で位置づけている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>著者は2006年、ファルージャ南方の砂漠で味方の砲弾が短く落ちた出来事を経験し、20年間それを「友軍誤射」と考えてきた</li><li>国防総省のショーン・パーネル報道官は12月4日のF-16撃墜の2日後、「友軍誤射」に「友好的な」ものは何もないとして、この用語を廃止し「誤った標定」を使うと発表した</li><li>退役したマーク・ハートリング陸軍中将は、「誤った標定」は戦場のあらゆるミスを指し得ると述べ、国防総省が事故防止よりも言語の取り締まりに注力したことに驚いたと述べた</li><li>2月28日のイラン・ミナブ学校へのミサイル攻撃では150人超が死亡し、うち約120人が子どもだったとされ、国防総省は調査結果をまだ公表していない</li><li>国防総省監察総監の報告書によれば、米軍は9月末までにイランでの戦争関連作戦に約470億ドルを費やした</li></ul>
+<p>2006年、ファルージャの南方数マイルの砂漠のどこかで、155ミリ砲弾の一斉射撃が頭上を弧を描いて目的地へ向かった。各砲弾が下方の地上の海兵隊員から安全な距離にあることを、高音の「ヒューッ」という音が告げていた。</p>
+<p>その射撃は、数分前に私たちを外した敵の迫撃砲への応答として大した効果をもたらしそうになかった。反乱勢力の迫撃砲運用の「撃って逃げる」戦術は速すぎた。錆びた砲身と底板、そしてそれを扱う者たちは、トラックにぎゅうぎゅうに詰め込まれ、対抗射撃任務が効果を発揮する頃には1マイル先の道を進んでいるだろう。</p>
+<p>この日は少し違っていた。</p>
+<p>私たちの南方の短い距離で追跡され、私たちの北方にあるキャンプ・ファルージャの参加砲の最大射程を超えた場所にあった敵の発射地点に命中させるため、砲兵中隊はロケット補助付き155ミリ砲弾を発射した。その砲弾は距離の不足を補うのにちょうど十分な追加の推進力を備え、真ん中にいる海兵隊員の上を安全に飛んだ。</p>
+<p>案の定、改良された砲弾は役割を果たし、頭上を舞い上がり、遠くでドスンという音を立てて着弾し、興奮した海兵隊の偵察観測員にとって視覚的証拠となる煙の柱を残した。</p>
+<p>その観測員の一人で、私の友人であり同じ下士官だった者は、その日撮影していた。私は今もその（非常に粗い）映像を持っており、後に、ゴルフ中継のような彼のナレーションと、続くパニックの最中での平凡な態度のために、私の分隊のお気に入りの一つになった。</p>
+<p>パニックだったのは、どうやら砲兵中隊がロケット補助のない砲弾を1発発射したか、ロケット補助の推進剤そのものが点火しなかったからである。（砲兵担当者の方がより正確な評価をできるかもしれない。）</p>
+<p>敵の迫撃砲チームに向けられた2006年のイラクでの砲兵対抗射撃任務は、味方の砲弾が短く落ちるまで計画どおりに進んでいた。（J・D・シムキンズ）</p>
+<p>「くそ。伏せろ。くそったれ」。</p>
+<p>飛来する砲弾の悲鳴と着弾の雷鳴が、海兵隊員を慌てさせた。しかしその日は幸運な日になるはずだった。誰も負傷せず、その映像は兄弟のようなからかいの源泉となった。</p>
+<p>その着弾が敵の別の砲弾だったのではないかという疑問は、クレーター分析と、米国のものと示す破片が散乱した着弾地点によってすぐに払拭された。</p>
+<p>「お前らが俺たちを殺しかけたときを覚えているか？」は、砲兵中隊の人員との間でのよくあるやり取りになった。</p>
+<p>20年間、私はこの出来事を「友軍誤射（friendly fire）」と考えてきた。その用語が155ミリ砲弾の何らかの善意を指すのではなく、その弾道を指揮する部隊の地位を指すという一般的な理解のもとでである。</p>
+<p>しかし今週、その用語は、疲れを知らない言語担当者集団によって言い換えられた最新のものとなった。</p>
+<p>それが、ホルムズ海峡付近で米空軍のF-16戦闘機が米軍に撃墜された12月4日の味方同士の交戦（blue-on-blue）の直後に国防総省が出した指示だった。</p>
+<p>「いわゆる友軍誤射に『友好的な』ものは何もありません」と、国防総省のショーン・パーネル首席報道官は2日後に書いた。「大統領との協議により、戦争省は『友軍誤射』という用語を廃止します。紛争の霧は混乱し得るため、私たちは戦闘員に最も正確な用語を提供する義務があります。今後、同省は、友軍部隊による米国または同盟国の部隊への交戦を表すのに『誤った標定（Incorrect Targeting）』を使用します」。</p>
+<p>「友軍誤射」に異議を唱えながら「友軍部隊（friendly units）」を正しく使っているパーネル氏のメモは、「米空軍のF-16パイロットが、別の米軍航空機による誤った標定のため12月4日に緊急脱出を行った」ことを確認した12月6日の米中央軍の投稿で使われた用語を反映していた。</p>
+<p>「紛争の霧（fog of conflict）」という表現がパーネル氏の投稿以前に人類の語彙に入っていたかどうかは不明だが、イラン・イスラム共和国との直接の敵対行為にもかかわらず今や「海外作戦」と呼ばれるようになった戦争の中で、それは米国とイランの微妙な関係に言及する際のもう一つの好まれる用語であるようだ。</p>
+<p>今週ザ・ブルワークが共有したニュースレターで、退役したマーク・ハートリング陸軍中将は、「『誤った標定』は、混乱した状況における人間の行動ではなく、戦闘過程における数多くの戦場のミスのいずれをも表し得る」と指摘した。</p>
+<p>そうしたミスの一つは、2月28日のイラン・ミナブ学校へのミサイル攻撃であり、150人超を殺害した衝撃的な誤算で、そのうち約120人が子どもだった。</p>
+<p>ブルームバーグは10月15日、国防総省が、独立調査がすでにその攻撃への米国の関与を指摘していたにもかかわらず、11月の中間選挙後まで内部調査を保留する計画だと報じた。</p>
+<p>国防総省はまだ調査結果を公表していない。</p>
+<p>一方、「友軍誤射」の省内での廃止は、F-16が墜落した直後に国防総省が提供した最初の議論点の一つであり、「人工知能」から「超知能」への変更が最も最近のものである一連の些細な言い換えの最新にすぎない。これらの言い換えは、10月時点でアメリカ人の約3分の2が反対していた戦争――紛争か？――に巻き込まれた政権を魅了してきた。</p>
+<p>明確に定義された目標を欠いたままの高騰するコストは、中心的な批判であり続けている。火曜日に公表された国防総省監察総監の報告書は、9月末までに米軍がイランでの戦争に関連する作戦に約470億ドルを費やしたと詳述した。</p>
+<p>その金額には、軍事装備の交換に60億ドル、高価な弾薬の補充に290億ドル超が含まれる。ホルムズ海峡における米海軍の継続中の海上封鎖――そしてそれを支える燃料、弾薬、物資――は、その数字をさらに押し上げるだけである。</p>
+<p>米国では、紛争の影響は1世帯当たり平均2,000ドルのコストがかかったと推定されている。</p>
+<p>総合すると、イラン作戦に対する国民の認識は、J・D・ヴァンス米副大統領が、先月共和党が被った歴史的な中間選挙の壊滅の原因として戦争を公然と非難するほどになった。</p>
+<p>誰も驚かないことに、国防総省による言い換え――議会は国防総省の「戦争省」への名称変更を事実上葬ったばかりである――は、これらの汚点を改善するのにほとんど役立たず、高まるアメリカ国民の懸念の合唱を和らげることができなかった。</p>
+<p>「国防総省が、こうした事故をさらに防ぐことよりも言語の取り締まりに注力することを選んだことに驚きました」とハートリング氏は続けた。「ですから、私が『友軍誤射』と『同士討ち（fratricide）』という用語を使い続け、代わりに、なぜこれらの軍人がそもそもこの立場に置かれたのかを問うことに時間を使うことをお許しください」。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-177.html"><img src="images/177.jpg" alt="" loading="lazy"><span><span class="rel-t">敵意を強めるイラクにイランはどう適応しているか</span><br><span class="rel-m">War on the Rocks　登録 2026-12-08</span></span></a><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">ヘグセスの戦争大学改革、示されない根拠</span><br><span class="rel-m">War on the Rocks　登録 2026-12-07</span></span></a><a class="rel" href="article-205.html"><img src="images/205.jpg" alt="" loading="lazy"><span><span class="rel-t">米海軍、バージニア級潜水艦の就役後整備の大半を廃止へ</span><br><span class="rel-m">Defense News　登録 2026-12-10</span></span></a><a class="rel" href="article-204.html"><img src="images/204.jpg" alt="" loading="lazy"><span><span class="rel-t">米空軍、任務ごとに異なる大型戦闘ドローンの設計が複数必要＝中将</span><br><span class="rel-m">Defense News　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/commentary/2026/12/09/pentagon-adopts-incorrect-targeting-retires-friendly-fire-after-f-16-shot-down/">https://www.defensenews.com/commentary/2026/12/09/pentagon-adopts-incorrect-targeting-retires-friendly-fire-after-f-16-shot-down/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
