@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米空軍の戦闘ドローン、随伴機なしで1,700海里を横断飛行したことが持つ大きな意味</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米空軍の戦闘ドローン、随伴機なしで1,700海里を横断飛行したことが持つ大きな意味</h1>
+<p class="title-en">USAF Fighter Drones Flying 1,700 Miles Unescorted Across The Country Is A Big Deal</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Joseph Trevithick</span><span>Air</span></div>
+<img class="hero" src="images/213.jpg" alt="米空軍の戦闘ドローン、随伴機なしで1,700海里を横断飛行したことが持つ大きな意味">
+<button class="fav-btn fav-btn-text" type="button" data-id="213" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米空軍の協調戦闘機（CCA）YFQ-42とYFQ-44計4機が12月3日、ネバダ州クリーチ空軍基地からフロリダ州ティンダル空軍基地まで、追跡機の随伴なしに1,700海里を無着陸で飛行し、演習「エメラルド・フラッグ」に初めて参加した。ホワイト大将は到着時にも燃料に十分な余裕があったと述べ、航続距離の大きさが強調された。国内空域での単独移動はFAAの既存のCOA手続きに従って計画・実施され、今後の試験拡大や実戦配備時の日常運航の基盤となる。無給油で長距離を飛べる能力は、戦闘行動半径や太平洋での自己展開、分散作戦に大きな意味を持つ一方、感知・回避や代替着陸時の手順など未解明の点も残る。海軍と海兵隊のCCA計画も含め、航続距離をめぐる要求は今後の設計に影響する可能性がある。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>YFQ-42が2機、YFQ-44が2機の計4機が2026年12月3日にクリーチを出発し、同日にティンダルへ到着した</li><li>飛行距離は1,700海里（約1,956法定マイル、3,148キロメートル）で、無着陸・無随伴であり、到着時にも燃料は十分に残っていたと空軍幹部は述べた</li><li>クリーチとティンダルの直線距離は約1,550海里であり、実際の経路は直行ではなかった</li><li>競合回避はFAAの無人機運航承認（COA）手続きに従って行われ、人間のオペレーターが航空管制官と交信していたことが音声記録で確認されている</li><li>空軍はCCA第1段階でFQ-42とFQ-44の生産を発注し、2032年までに少なくとも500機の取得を目標としている</li><li>空軍の図表ではCCAの戦闘行動半径は700海里超、F-47は1,000海里超、F-35Aは670海里とされている</li><li>FQ-42とFQ-44は少なくとも現在の形態では空中給油を受けられず、無給油航続距離が有人戦闘機との連携で重要になる</li></ul>
+<h2>米空軍の戦闘ドローン、随伴機なしで1,700海里を横断飛行したことが持つ大きな意味</h2>
+<p>米空軍のYFQ-42「ヴェンジェンス」とYFQ-44「フューリー」の協調戦闘機（Collaborative Combat Aircraft、CCA）は先週、追跡機を一切伴わずに1,700海里を飛行し、大規模戦力運用（large-force employment、LFE）演習に初めて参加した。これは、同ドローンの運用航続距離を示す重要な実証である。『TWZ』はこの<a href="https://www.twz.com/air/usaf-fighter-drones-fly-cross-country-to-their-first-large-scale-exercise">移動飛行が行われたこと</a>を最初に確認し、当時、この移動自体が演習「エメラルド・フラッグ」でドローンに課される任務と同じくらい重要である可能性があると指摘した。</p>
+<p>現在では無人の「戦闘機」とも呼ばれることの多いCCAは、12月3日にクリーチ空軍基地を出発した様子がオンラインで追跡されていた。ドローンはYFQ-42が2機、YFQ-44が2機で、同日遅くにフロリダ州のティンダル空軍基地に到着した。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/air-force-ccas-side-by-side.jpg?strip=all&amp;quality=85&amp;w=1024">米空軍のYFQ-44（上）とYFQ-42（下）の協調戦闘機ドローンの資料写真。米空軍</a></p>
+<p>「数日前、私たちは自律型戦闘機2機をネバダ州のクリーチからフロリダまで、1,700海里を単独で、随伴なしで、無着陸で飛ばした」と空軍長官トロイ・メインクは先週末に確認した。「この能力は非常に費用対効果が高く、今後は非常に高い致死性を発揮するだろう」</p>
+<p>メインクは、年次行事であるレーガン国防フォーラムのパネルディスカッションでこの詳細を語った。『TWZ』も同フォーラムに参加していた。</p>
+<p>1,700海里は、約1,956法定マイル、3,148キロメートルに相当する。</p>
+<p>「今週、私たちはCCA 2機をネバダからフロリダまで飛ばした。追跡機なし、給油のための停止もなしだ」と、空軍の主要兵器システム担当ポートフォリオマネージャー（直轄）であるデール・ホワイト大将は、同フォーラムの別のパネルで述べた。「航続距離の面では、これはかなり強力なメッセージである。他にこれを実際にできる戦闘機を挙げられるだろうか。1,700海里を飛び、燃料もまだ十分に残っていた」</p>
+<p>&gt; 新型CCA、ティンダルへ移動中&gt;&gt; 試験中の米空軍の協調戦闘機（CCA）4機が今朝、クリーチからティンダルへ向かっている。4機は次の機体とみられる。&gt;&gt; YFQ-44A「CUJO01」25-1002 #AF9B5F（要確認）&gt;&gt; YFQ-44A「CUJO02」25-1004 #AED49D（要確認）&gt;&gt; YFQ-42A「WILD01」25-1003…&gt;&gt; ― DefenceGeek（@DefenceGeek）、2026年12月3日</p>
+<p>空軍は6月に、CCA計画の第1段階（インクリメント1）でFQ-42とFQ-44の生産を発注した。空軍は現在、2032年までにこれらのドローンを少なくとも500機取得する目標を掲げている。空軍はまた、後続のインクリメント2を通じて、まったく新しい設計を含む可能性のある追加のCCAを取得する計画である。</p>
+<h2>米国内空域における飛行計画と予防措置</h2>
+<p>追跡機を伴わずに米国内空域を1,700海里無着陸で飛行するドローンは、それ自体で直ちに重要な意味を持つ。連邦航空局（FAA）は一般的な安全上の理由から、米軍を含む何者に対しても、無人機を運航できる場所と時期に非常に厳しい制限を課している。</p>
+<p>「今回の国内空域の移動飛行は、より短距離のCCA移動飛行と変わらず、必要な飛行計画が策定され、無人機に関する適用可能なFAA規則を遵守するための予防措置が取られた」と空軍広報担当者は、今回の移動飛行がどのように計画・実施されたかについて詳細を尋ねた『TWZ』に語った。「経路は効率性を基準に選定され、既存のFAAの無人機運航承認書（Certificate of Authorizations）の手続きに従って空域上の干渉回避（デコンフリクション）が行われた」</p>
+<p>広報担当者は『TWZ』に対し、CCAが以前にも契約業者の施設とクリーチとの間を単独で移動飛行していたことも語った。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/yfq-44-take-off-creech.jpg?strip=all&amp;quality=85&amp;w=1024">2026年7月21日、試験飛行のためクリーチを離陸するYFQ-44A「フューリー」。米空軍</a></p>
+<p>先週の移動飛行の経路計画に、専用の飛行回廊の設置や一般航空交通に対するその他の制限が含まれていたかどうかは、依然として明らかではない。クリーチとティンダルの直線距離は約1,550海里（1,783法定マイル、2,870キロメートル）であるため、経路が直行であったはずはない。</p>
+<p>移動飛行中に他の航空機を感知して回避するために、具体的にどのような措置が取られたかについても疑問が残っている。いずれかのドローンが何らかの理由で途中で代替着陸を余儀なくされた場合に、どのような対応が取られたはずかは分からない。</p>
+<p>「CCA機は、初のエメラルド・フラッグ試験イベントへの参加のため、（ネバダ州の）クリーチ空軍基地を出発した」と空軍広報担当者は当初、12月3日に追加情報を求めた際に語った。「作戦保全のため、移動に関する追加の詳細は提供しない」</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/fq-42-creech-taxi.jpg?strip=all&amp;quality=85&amp;w=1024">2026年7月22日、クリーチを地上滑走するYFQ-42Aドローン。米空軍</a></p>
+<p>本誌はFAAにも問い合わせたが、空軍に連絡するよう案内された。</p>
+<p>「COA（免除または承認の証明書）は、特定のUA（無人機）活動についてFAAの航空交通部門が公的運航者に対して発行する承認である。完全な申請書が提出された後、FAAは包括的な運航面および技術面の審査を行う」と同局は<a href="https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/systemops/aaim/organizations/uas/coa">ウェブサイト</a>で説明している。「必要であれば、UAが他の空域利用者と安全に運航できるよう、承認の一部として条件や制限が課される場合がある。ほとんどの場合、FAAは完全な申請書の提出から60日以内に正式な回答を行う」</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/coa-sample-page.jpg?strip=all&amp;quality=85&amp;w=1024">米国内空域における特定の無人機活動の承認を受けるためにFAAへ提供しなければならない情報の一部を、ごく一般的に示す、免除または承認の証明書（COA）申請書のサンプルの1ページ。FAA</a></p>
+<p>公開されている音声記録から、ドローンがクリーチからティンダルへ向かう間、人間のオペレーターが地上の航空管制官と交信していたことが分かっている。</p>
+<p>&gt; WILD 01/02とCUJO 01/02は今朝、現地時間の深夜0時過ぎにクリーチ空軍基地を出発し、ティンダル空軍基地の演習「エメラルド・フラッグ」へ向かっている。ネリス管制と交信中である。&gt;&gt; 初の大規模戦力CCA統合：エメラルド・フラッグ2026は、CCAが関与する初の大規模戦力運用演習である…&gt;&gt; ― Thenewarea51（@thenewarea51）、2026年12月3日</p>
+<p>先週のクリーチからティンダルへの飛行は、今後数年間でより多くの場所へCCA試験をさらに拡大するうえで意味を持つ。FAAとの調整や、今回の飛行を実現するために空軍が取らなければならなかったその他の措置は、将来の他の先進無人機の開発と試験にも広く適用できるだろう。</p>
+<p>CCAが2020年代末ごろに実戦配備され始めれば、空軍は訓練やさらなる試験のために国内空域でCCAを日常的に運航する必要も生じる。空軍当局者はすでに、ドローンがパラダイムシフトをもたらすと明らかにしている。戦術作戦のための戦術や技法は言うまでもなく、日常的な平時活動についても、まったく新しい手続きと手順が必要になるという。</p>
+<h2>将来のCCA作戦に対する大きな含意</h2>
+<p>空軍のホワイト大将が週末に強調したとおり、CCAの随伴なしの大陸横断移動飛行は、将来の作戦に明確な含意を持つ。</p>
+<p>戦術軍用機の有効な戦闘行動半径は当然、最大航続距離より短くなる。兵装の搭載や、戦域上空で有用な滞空時間を考慮しなければならないからである。とはいえ、単一の出撃で1,700海里を飛行できる能力は、相当な戦闘行動半径を示している。航続距離は歴史的に、無人機が有人機に対して持つ最大の利点の一つであり続けてきた。</p>
+<p>空軍は2025年5月に、現行の有人戦術ジェット機（A-10「ウォートホッグ」地上攻撃機を除く）の能力の基本的な詳細と、今後登場する第6世代戦闘機F-47およびCCAに期待される能力を示す図表を公表した。下に示す図表である。F-47と将来のCCAの戦闘行動半径は、それぞれ「1,000超」海里と「700超」海里とされていた。比較として、同図表はF-35A統合打撃戦闘機の戦闘行動半径を670海里としており、これは最大航続距離が1,340海里を超えることを意味する。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2025/06/usaf-4th-5th-6th-generation-capabilities-graphic.jpg?strip=all&amp;quality=85&amp;w=1024">米空軍の図表</a></p>
+<p>空軍が前述の図表を公表した後、本誌が昨年書いたとおりである。</p>
+<p><em>「CCAの700マイルの戦闘行動半径は、非常に重要である。これまでCCAにこのような航続距離の数値が割り当てられたことはなかった。F-47の公表航続距離と同様、これは必要だと考える人もいる水準の下限側にある。とくに、現在判明しているF-47自体の航続距離と直接一致しないため、なおさらである。F-47はCCAの主要な管制プラットフォームの一つになる」</em></p>
+<p><em>「複数の波のCCAを管制するために有人ジェット機をより長く戦域上空に留めることは、常に一つの可能性である。そして繰り返しになるが、これはおそらく現在試験用に開発中の2種類のCCA設計だけを指している。後続のCCAインクリメントは、航続距離がより短い場合も、はるかに長い場合もあり得る。この航続距離の数値は、計画が成熟する中で浮上していた兆候とも合致している。長距離性能よりも高性能やその他の属性が重視されていた」</em></p>
+<p>余談として、その後、F-22「ラプター」が空軍CCAの初の空中管制機になることが確認されており、F-47とF-35Aも続くことが期待されている。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/09/f-22-raptor-stock.jpg?strip=all&amp;quality=85&amp;w=1024">ここに見られるような米空軍のF-22「ラプター」は、CCAドローンの初の空中管制機になる予定である。米空軍</a></p>
+<p>FQ-42とFQ-44は、少なくとも現在の形態では空中給油を受けられない点に留意することが重要である。このため、空中給油能力を持つ有人戦術ジェット機と効果的に連携作戦を行うには、これらドローンの無給油航続距離が一層重要になる。</p>
+<p>「CCAと結び付いた戦闘機があり、その逆も成り立つ場合、その戦闘機を単独で数百マイル送ることも、その距離の75％まで送ってCCAをさらに先へ行かせ、航続距離の問題の一部を解決させる選択肢もある。それは大いに役立つ」と、当時航空戦闘軍団司令官であった、現在は退役した米空軍のマーク・ケリー大将は2023年に説明した。「CCAは航続距離の問題の解決を助けており、その戦闘機は持久力と距離の限界まで行く必要がなくなるため、戦域上空にかなり長く留まることができる」</p>
+<p>CCAの最大航続距離は、自己展開の選択肢においても主要な要因である。とくに、中継着陸や給油停止の機会が非常に限られる可能性のある地域の遠方の前進作戦地点への展開では重要である。追加の視覚的文脈として、下の地図は、西太平洋の戦略上非常に重要な米国の島嶼領土であるグアムを中心とする半径1,700海里の円がカバーする範囲を示している。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/google-earth-1700nm-radius-guam.jpg?strip=all&amp;quality=85&amp;w=1000">ここに見られる円の中心はグアムである。上部から反時計回りに、日本、朝鮮半島、台湾、中国本土の東端、フィリピン、オーストラリア北端まで広がっている。インドネシア、パプアニューギニアの一部と、西太平洋のさまざまな小島もカバーされている。Google Earth</a></p>
+<p>航続距離は、空軍の敏捷戦闘運用（Agile Combat Employment、ACE）の作戦概念の文脈で、とくに重要な考慮事項となる。ACEは迅速で分散した展開を中心に据えた概念であり、当初から空軍のCCA計画の中核にあった。</p>
+<p>!<a href="https://i.ytimg.com/vi/LKGeCpd0OjM/hqdefault.jpg">ACEの可視化</a></p>
+<p>自己展開できなければ、空軍のCCAは必要な場所へ行くためにC-17のような輸送機やその他の輸送手段に頼らざるを得ない。これらの兵站連鎖は、将来の紛争シナリオでは、高い需要と敵の脅威によりすでに極度の圧力下にある可能性がある。</p>
+<p>こうした点を踏まえ、空軍はインクリメント2のCCAについて、航続距離のさらなる増大を重視する可能性も、空中給油能力を要求する可能性もある。空軍は逆方向に進む可能性もあり、とくにコストを抑えるためである。しかし、消耗を前提とした設計を除けば、米軍CCAの最低航続距離は次第に見えてきているようであり、将来の太平洋での戦いの予想需要に強く牽引されている。空軍が現在実証した範囲を超えるCCA航続距離の傾向は、すでに現れている。</p>
+<p>米海軍は今年初め、空母搭載戦術ドローンの目標要件を公表し、戦闘行動半径1,000海里を求めた。海軍はその後、自らのCCA計画について追加の詳細を公表し、先進的な無人戦闘航空機（UCAV）にはるかに近いドローンを描写した。</p>
+<p>米海兵隊も、ステルス性のXQ-58A「ヴァルキリー」ドローンの派生型を初のCCAとして取得する過程にある。ヴァルキリーの製造企業であるクラトスによると、少なくとも基本型XQ-58Aの最大航続距離は<a href="https://www.kratosdefense.com/wp-content/uploads/2026/07/XQ-58-Valkyrie.pdf">3,000海里を超える</a>。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/01/marine-xq-58-test-flight.jpg?strip=all&amp;quality=85&amp;w=1024">海兵隊はすでに実験用XQ-58Aドローンを複数保有している。米海兵隊</a></p>
+<p>ボーイングの<a href="https://www.boeing.com/defense/autonomous-and-unmanned-systems/mq-28-ghost-bat">ウェブサイト</a>によると、別のCCA型設計であるMQ-28「ゴースト・バット」の最大航続距離は2,000海里を超える。MQ-28は当初オーストラリア空軍（RAAF）のために開発されたが、米空軍と海軍は少なくとも演習や試験でこの設計と程度の差はあれ連携してきた。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/11/f-15ex-mq-28-valient-shield.jpg?strip=all&amp;quality=85&amp;w=966">演習「ヴァリアント・シールド26」で米空軍のF-15EX戦闘機とともに飛行するMQ-28「ゴースト・バット」ドローン。米空軍</a></p>
+<p>現在、海軍と海兵隊は空軍とは別のCCA計画を進めている。しかし、3軍種はとくに共通の管制アーキテクチャと自律性に関して、取り組みを非常に緊密に調整している。重要な目標は、将来の作戦中にいかなるCCAの管制も軍種間で円滑に交換できるようにすることである。</p>
+<p>空軍、海軍、海兵隊は、将来のCCA作戦をどのように実施するかについて、依然として多くの根本的な疑問に答えなければならない。日々展開し、発進させ、回収し、支援し、その他運航するという点だけでもそうである。人間の管制官が膨大なデータに圧倒されることへの懸念に対処し、無人の僚機が期待どおりに任務を遂行すると管制官が信頼できるようにするためにも、相当な作業が残っている。『TWZ』が以前強調したとおり、YFQ-42とYFQ-44を最新回の演習「エメラルド・フラッグ」へ送ることは、この基盤を築くうえでのもう一つの大きな前進である。</p>
+<p>約1,700海里に及ぶ経路でドローンを同演習へ送ること自体が、すでに重要な節目であることが示された。</p>
+<p><em>著者への連絡先：joe@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-208.html"><img src="images/208.jpg" alt="" loading="lazy"><span><span class="rel-t">70ミリロケットポッドに収まる新型無線周波数誘導対空迎撃ミサイル</span><br><span class="rel-m">The War Zone　登録 2026-12-10</span></span></a><a class="rel" href="article-189.html"><img src="images/189.jpg" alt="" loading="lazy"><span><span class="rel-t">中国のシャヘド型ドローンが示す航空戦の新たな規模――潜在的に警戒すべき展開</span><br><span class="rel-m">The War Zone　登録 2026-12-09</span></span></a><a class="rel" href="article-188.html"><img src="images/188.jpg" alt="" loading="lazy"><span><span class="rel-t">豪州の極超音速ミサイル試験、多方面で加速</span><br><span class="rel-m">The War Zone　登録 2026-12-09</span></span></a><a class="rel" href="article-173.html"><img src="images/173.jpg" alt="" loading="lazy"><span><span class="rel-t">台湾を奪取できるという中国の自信が高まっていると、米太平洋司令官が警告</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/uncategorized/usaf-fighter-drones-flying-1700-miles-unescorted-across-the-country-is-a-big-deal">https://www.twz.com/uncategorized/usaf-fighter-drones-flying-1700-miles-unescorted-across-the-country-is-a-big-deal</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
