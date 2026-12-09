@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>グーグルのNano Banana 3が登場、AI画像の部分編集、8Kアップスケール、API経由のSVG出力が可能に</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>グーグルのNano Banana 3が登場、AI画像の部分編集、8Kアップスケール、API経由のSVG出力が可能に</h1>
+<p class="title-en">Google&#x27;s Nano Banana 3 is here and now lets you spot-edit AI images, upscale to 8K, and export SVGs via API</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span>Carl Franzen</span><span>Technology</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="117" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Google DeepMindは、画像を背景・オブジェクト・テキストの編集可能なレイヤーに分解し、部分編集、透明背景、正確なHEXカラーとフォントの指定、編集可能なSVG出力、最大8Kへのアップスケールを可能にするNano Banana 3を発表した。モデルカードによれば、同モデルはGemini 3.6 Flashから適応され、一部の拡張機能はGemini 4 Hydrogenが担い、Layered SVGとLayer DecompositionでOpenAIのGPT-Image-2.5 Sunburstを上回った一方、Color ControlとFont ControlではSunburstが優位に立った。1KのAPI価格は1枚当たり0.0336ドルに据え置かれ、SynthIDとC2PAによる来歴情報が組み込まれる。VentureBeatは、今回の発表が複数工程の制作パイプラインを単一のAPI呼び出しや対話型ワークスペースへ圧縮し、PhotoshopやCanvaの領域に踏み込む転換点だと評価する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Nano Banana 3は平坦な画像を背景・オブジェクト・テキストのレイヤーにネイティブ分解し、隠れていた部分を自動補完する。</li><li>タップや自然言語による単一オブジェクトの部分編集、アルファ透明背景、HEXカラーと指定フォントの強制適用が可能になった。</li><li>Gemini APIとGoogle Flow経由で、照明や反射がシーンに反応する編集可能なSVGを書き出し、最大8Kまでアップスケールできる。</li><li>モデルカードによれば基盤はGemini 3.6 Flashで、一部の拡張機能はGemini 4 Hydrogenが有効化し、知識カットオフは領域により2026年3月と2025年1月である。</li><li>Layered SVGで99 Elo、Layer Decompositionで112 Elo、GPT-Image-2.5 Sunburstを上回ったが、Color ControlとFont ControlではSunburstが上回った。</li><li>API価格は1Kで1枚当たり0.0336ドル、8Kで0.3402ドルで、Batchでは半額となり、検索グラウンディングは月5,000回まで無料である。</li><li>すべての出力にSynthID透かしとC2PA Content Credentialsが付き、有料APIデータはグーグル製品の改善に使用されない。</li><li>Adobe Firefly、Figma Weave、ComfyUI、Unreal Engineなどへの展開が進み、競争の焦点は初稿の生成から反復編集の所有へ移ると記事は結論付ける。</li></ul>
+<p>グーグルのAI部門であるGoogle DeepMindは本日、Geminiアプリのビジュアル編集インターフェースの刷新とあわせて、これまでで最も精密なAI画像生成・編集モデル「Nano Banana 3」を発表した。</p>
+<p>平坦で編集できないラスター画像を出力する従来のNano Bananaや、競合する生成モデルの大半とは異なり、Nano Banana 3はネイティブのシーン分解を導入した。平坦な画像を、編集可能な背景、オブジェクト、テキストの各レイヤーに分割できる。各要素の背後に隠れていた部分は自動で補完される。</p>
+<p>利用者は、画面のほかの部分に影響を与えることなく、タップ、落書き、自然言語のプロンプトで単一のオブジェクトを切り出して変更できる。アルファチャンネルによるネイティブな透明背景の生成、正確なHEXカラーコードと指定フォントの強制適用、シーンに応じた照明と反射を持つ編集可能なSVGベクターファイルのGemini APIおよびGoogle Flow経由での書き出し、最大8Kへのアップスケールも可能になった。</p>
+<p>これらの機能により、グーグルの画像モデルは手軽なテキストから画像への生成の域を出て、Adobe PhotoshopやCanvaといった既存のクリエイティブソフトウェアの中核領域に真っ向から踏み込んだ。</p>
+<p>業界の観測者は早くも競争上の意味合いに注目した。Xでは、Klick Healthのエグゼクティブ・バイスプレジデントであるSimon Smith氏（@_simonsmith）が今回の発表を「単なる漸進的な改良ではなく、大きな出来事だ」と評し、「Nano BananaをPhotoshopの領域に押し上げる。今日、Adobeの株価に影響が出るだろうか」と書いた。</p>
+<p>同時に、WIREDの独占インタビューによれば、元AppleのiPhoneカメラ設計責任者であるJohnnie Manzari氏が主導したGeminiのImagesタブの刷新では、ビジュアルスタイルのテンプレート、保存可能なカスタムスタイルタグ、クリックで編集できる操作が導入された。Canvaの日々のマーケティング業務と直接重なる内容である。</p>
+<p>それでもAdobeは後退ではなく、ヘッジを選んだ。ローンチパートナーとして名を連ね、Figma Weave、ComfyUI、Unreal Engineと並んで、Nano Banana 3をAdobe Fireflyに直接統合する。</p>
+<p>企業の経営層、マーケティング幹部、開発チームにとって、今回の発表は商用AIメディア制作における実務上の転換点を示す。</p>
+<p>本誌の評価では、Nano Banana 3は複数工程にわたるマルチメディア制作の流れを一つのプログラム可能なAPI呼び出し、あるいは対話型ワークスペースへと圧縮しかねない。従来、クリエイティブチームは一つのAIツールで粗いコンセプトを生成し、二つ目のツールで背景を除去し、三つ目のツールでタイポグラフィを再構築し、ブランドカラーをPhotoshopやIllustratorで手作業で修正していた。</p>
+<p>グーグルはNano Banana 3の基本となる1KのAPI価格を1枚当たり約0.034ドルに据え置きながら、4Kと8Kへのアップスケール、正確なHEXによるブランドカラーの強制適用、SynthIDとC2PAによる来歴メタデータの組み込みを追加した。そのため、電子商取引（EC）事業者、広告代理店、プロダクトチームは、レイアウトの制御やコンプライアンスを犠牲にすることなく、編集可能なキャンペーン素材を大量に自動生成できるようになる。</p>
+<p>Google DeepMindの経営陣は、今回の発表を、こうした制作現場レベルの編集のボトルネック解消に直接結び付けて説明した。</p>
+<p>DeepMindの共同創業者でAlphabetのチーフサイエンティストであるDemis Hassabis氏はXに、「Nano Banana 3が登場した。これまでで最高の画像モデルだ。アーティストや開発者と協力し、一貫性や精密さといった難しい画像編集の課題に取り組んだ。Geminiアプリに展開中の刷新された体験を試してほしい。皆が何を作るか楽しみだ」と書いた。</p>
+<p>Google DeepMindのシニア・バイスプレジデント（SVP）でグーグルのチーフAIアーキテクトであるKoray Kavukcuoglu氏はXで、アーキテクチャの転換を強調した。同氏は「Nano Banana 3は、シーン内の個々のオブジェクト、奥行き、レイヤーを理解する」と述べ、ニューヨーク市のワシントン・スクエア・パークの写真を5つの奥行きレイヤーに分離し、樹冠の前にあるアーチを切り出して再照明し、並び替える様子を示した。</p>
+<h2>内部構造：コンピュータビジョン、モデルアーキテクチャ、ベンチマーク検証</h2>
+<p>従来の拡散モデルが、前景の被写体、タイポグラフィ、背景を一つの平坦なラスターに融合させる、湿った絵の具の上に重ね塗りする油絵のように振る舞うのに対し、Nano Banana 3はデジタル合成エンジンに近い動作をする。</p>
+<p>Google DeepMindでGoogle AI StudioとGemini APIのプロダクトリードを務めるLogan Kilpatrick氏はXで開発者向け発表に触れ、「編集可能なレイヤー（SVG経由）」「透明背景への対応」「複数ターンの編集における一貫性」「カラーとフォントの制御」「適応的なシーン効果」を挙げ、「Nano Bananaが戻ってきた」と付け加えた。</p>
+<p>開発者がAPIやGoogle Flowを通じてSVG出力を求めると、テキストはベクターファイル内でライブで編集可能な状態を保つ。影は動的に移り、グラフィックは曲面に沿って巻き付き、反射は水などの背景要素に反応する。</p>
+<p>編集ツールの下層では、Nano Banana 3は密なコンピュータビジョンの領域にも踏み込んでいる。グーグルの研究者Valentin Gabeur氏はXに「プロンプトで指示できる視覚認識がNano Banana 3に搭載された」と投稿し、「Vision Bananaの研究を土台に、最先端の画像生成が密なコンピュータビジョンのタスクも扱うようになった。すべて自然言語でゼロショットに制御できる」と記した。</p>
+<p>Gabeur氏は、通常の街路写真から意味的セグメンテーションマップ、メートル単位の深度マップ、表面法線を直接生成する様子を示した。</p>
+<p>これらの改良を支える技術アーキテクチャは、オンラインのAI研究者からすぐに精査を受けた。Xでは、ユーザーLyra氏（@lyraxana）が「モデルカードによれば、Nano Banana 3は依然としてGemini 3.6 Flashから適応されたもので、Gemini 4 Neonではない」と主張し、「拡張機能は代わりにGemini 4 Hydrogenを利用し、Agentic Thinkingは2.1の3倍となり、Layered SVGとLayer DecompositionでGPT-Image-2.5 Sunburstを99 Elo超上回る」と付け加えた。</p>
+<p>本日Google DeepMindのModel Cardsディレクトリに公開された公式のNano Banana 3モデルカードを本誌が独立に確認したところ、Lyra氏の分析のすべての詳細が裏付けられた。</p>
+<h3>バックボーンとコンテキストの上限</h3>
+<p>モデルカードは「Nano Banana 3はGemini 3.6 Flashから適応された」と明記している。そのアーキテクチャ、学習データセット、ハードウェア、ソフトウェアを引き継ぎ、知識のカットオフは一部の領域で2026年3月、ほかの領域で2025年1月である。一方で、「一部の新しい拡張機能は、Gemini 4 Hydrogenなど、ほかのGeminiモデルによって有効化される」としている。</p>
+<p>最大64Kのテキスト入力トークンと、100万トークンのコンテキストウィンドウ内の画像を受け付け、最大4Kの画像トークンと64Kのテキストトークンを出力する。</p>
+<h3>Agentic Thinkingの急伸</h3>
+<p>グーグルの社内AutoRaterベンチマークでは、Nano Banana 3（Thinking）は0.601を記録した。Nano Banana 2.1の0.201のほぼ3倍（2.99倍）であり、OpenAIのGPT-Image-2.5 Sunburst（0.450）を上回る。</p>
+<h3>レイヤー処理と一貫性での優位</h3>
+<p>対比較形式の人間によるElo評価では、Nano Banana 3はLayered SVGでGPT-Image-2.5 Sunburstを99 Elo上回り（1093 ± 14対994 ± 18）、Layer Decompositionで112 Elo上回った（1109 ± 24対997 ± 17）。</p>
+<p>Character Consistency（1053 ± 14対1016 ± 9）、Product Consistency（1053 ± 15対1003 ± 11）、Transparency（0.93対、Sunburstの0.922と2.1の0.429）、Precise Edit（0.824対0.794）でも優位に立った。</p>
+<h3>Nano Banana 3が及ばない点</h3>
+<p>それでも、グーグル自身の数値は、Nano Banana 3がすべてのカテゴリで勝利するわけではないことを示している。</p>
+<p>OpenAIのGPT-Image-2.5 SunburstはColor ControlでNano Banana 3を上回り（1146 ± 17.0対1033 ± 20.5）、Font Controlでもわずかに上回った（1045 ± 14.0対1034 ± 19.5）。グーグル自身の前世代モデルであるNano Banana 2.1はStylizationで高いスコアを記録した（1098 ± 13.0対1040 ± 17.5）。</p>
+<p>モデルカードは残存する失敗モードも記録している。1K出力における小さいテキストのぼやけ、入力画像と出力画像の間での不完全なキャラクターの一貫性、落書きベースの編集における指示追従の部分的な不全やインクの残存、時折生じる左右の空間認識の混乱、そして入力の配置が望ましくない形で引き継がれる「被写体ポーズの固着」のまれな事例である。</p>
+<h2>元Apple責任者による刷新と世界展開の内幕</h2>
+<p>APIの外でもこうした細かな制御を使えるようにするため、Appleで16年を過ごし2026年の早い時期にDeepMindに加わったManzari氏は、ビジュアルクリエイターが実際に反復作業を行う方法に合わせてGeminiアプリのImagesタブを再構築した。</p>
+<p>WIRED（完全開示として、筆者の身内が勤務する媒体である）に語ったところで、Manzari氏は初期の生成画像ツールを第一世代のスマートフォンカメラになぞらえた。同氏は「『最良のカメラは、手元にあるカメラだ』という言葉を覚えているか」と問い、「少し侮辱的に感じられた。『品質は悪いが、便利さがすばらしいから問題ない』と言っているようなものだったからだ。いや、便利にするだけではいけない」と述べた。</p>
+<p>刷新されたImagesタブは、威圧的な空白のプロンプト入力欄で利用者を迎えるのではなく、ビジュアルテンプレートのギャラリーから開く。アーティストのDon Toliver氏、Shawna X氏、Katharine T. Jacobs氏との提携で制作され、クレジットが明記されたスタイルも含まれる。</p>
+<p>Manzari氏は「何段落ものテキストが提示されるわけではない」と述べた。利用者は要素を直接クリックし、自然言語で洗練させる。広いコンセプトから、Manzari氏が「ピクセルレベルの制御」と呼ぶ段階へ移行する。</p>
+<p>同氏は、AIツールが創造的労働を自動化してしまうという見方にも反論した。「クリエイティブな人々が『すてきなものを作ってくれ。私は寝るから、朝までに用意しておいてくれ』と言うという認識がある。……人々が実際にものを作る方法はまったくそうではない。実際の工程については真実ではない。われわれは人間の創造性と能力を増幅するためにここにいる。将来、創造的であることが消えることはないと強く考えている。DeepMindは、創造性が消えるとはまったく考えていない」。</p>
+<p>Nano Banana 3は本日、世界展開を開始する。一部の製品では18歳以上の年齢制限があり、利用上限はサブスクリプションのティアによって異なる。</p>
+<p><strong>消費者：</strong>Geminiアプリ、Google Search、Gemini Notebookで展開される。Google AI Pro、Ultra、AI Pro for Educationの加入者は、Google PicsアプリとGoogle Docs、Slides、Drive内でも利用できるようになる。</p>
+<p><strong>クリエイターとサードパーティのプラットフォーム：</strong>Google Flow（AI ProとUltraのティア向けに拡張ツールあり）で利用でき、Adobe Firefly、Figma Weave、ComfyUI、Unreal Engine、Artlist、Flora AI、Magnific（Freepik）、Picsart、Pixelcut、Klipy内でも展開される。グーグルはZaha Hadid ArchitectsやアーティストのTemi Coker氏とのワークフロー連携も進めている。</p>
+<p><strong>開発者と企業：</strong>Google Antigravity、有料のGemini APIティア、Google AI Studio（有料APIキーまたはAI Pro／Ultraプランが必要）で稼働している。あわせて、Gemini for business（API経由、エージェントへの展開中）、一部のGoogle Workspace BusinessおよびEnterpriseティア、Google Adsでの企業向け展開も行われる。</p>
+<h2>実地テスト：Google AI Studioにおける検索グラウンディング</h2>
+<p>Google SearchによるグラウンディングをオンにしたGoogle AI StudioのPlaygroundでの短い2ターンのテストでは、Nano Banana 3は現実世界のウェブグラウンディングと、モデルカードに記された小さいテキストに関する制約の双方を示した。</p>
+<p>1ターン目では、個人的な詳細なしに「私が一日を過ごす様子（あなたが想像する形で）を示す6〜8コマの漫画ページ」をプロンプトで求めた。モデルは「A DAY IN THE LIFE...」と題する、きれいな8コマの漫画を生成した。オリーブ色のパーカーと丸眼鏡を身に着けた、ひげのない一般的な若いテックワーカーとトラ猫が登場する。キャラクターの同一性、午前7時から午後10時までの順序立てた進行、表示用のレタリングは、8コマすべてを通じてきれいに保たれた。</p>
+<p>［画像0：Gemini Nano Banana 3の1回目の画像プロンプトテスト］クレジット：VentureBeat、Google Gemini Nano Banana 3を使用して制作</p>
+<p>2ターン目では、筆者が「私はVentureBeatのエグゼクティブエディター、Carl Franzenだ」と名乗り、実際の仕事、日常、容姿をウェブで検索するよう指示した。Nano Banana 3は「Thought, searched（思考し、検索した）」のステップに入り、3件のGoogleクエリを自動実行した（Carl Franzen VentureBeat executive editor photo appearance、「Carl Franzen」「VentureBeat」、Carl Franzen VentureBeat editor day in the life）。</p>
+<p>［画像1：Gemini Nano Banana 3の2回目の画像プロンプトテスト］クレジット：VentureBeat、Google Gemini Nano Banana 3で制作</p>
+<p>生成されたページでは、キャラクターが、ブレザーを着てニューヨーク市の地下鉄で通勤する、認識可能なひげ姿の似姿に更新された。「VB NEWSROOM STANDUP」を主導し、デュアルモニターでエンタープライズAIエージェントに関する原稿を編集し、「AI LAB FOUNDER」にハルシネーションについてインタビューし、「BREAKING: MAJOR NEW OPEN MODEL RELEASED」という緊急事態に対応し、午後8時30分に「RETURNING TO FICTION WRITING」でくつろぐ様子が描かれた。大きなコマのキャプションは正確に描画された。一方で、午後6時のCMS画面を拡大すると、小さなボタン文字が崩れていた（「PHBLISH GO LRV」）。低解像度における小さいテキストのアーティファクトに関するグーグルの警告を裏付ける結果である。</p>
+<h2>背景：グーグルのNano Bananaの系譜とメディアスタック</h2>
+<p>Nano Banana 3は、グーグルのネイティブなGemini画像ラインにおける6回目の主要リリースである。Alphabetのより広い生成メディアポートフォリオの中で、独自の役割を占めている。</p>
+<p>グーグルは2025年に、高速で1枚当たり約0.039ドルの生成モデルとして初代の<strong>Nano Banana</strong>（Gemini 2.5 Flash Image）を発表した。次いで2025年11月、<strong>Nano Banana Pro（Gemini 3 Pro Image）</strong>で品質を引き上げた。ワンショットのインフォグラフィックとタイポグラフィで評価された一方、価格は1K画像1枚当たり約0.134ドルと高めだった。</p>
+<p>2026年2月、グーグルは<strong>Nano Banana 2（Gemini 3.1 Flash Image）</strong>で企業の単位経済性に取り組んだ。1Kのコストを約0.067ドルに半減させ、画像検索グラウンディングと14オブジェクトの参照一貫性を追加した。2026年夏には、4秒で処理する高スループットの企業ワークロード向けに<strong>Nano Banana 2 Lite（Gemini 3.1 Flash-Lite Image）</strong>が登場し、2026年10月にNano Banana 2.1が続いた。Nano Banana 3は2.1の約0.034ドルという基本1K料金を維持しながら、ネイティブなレイヤー処理、SVG出力、8Kアップスケールを追加している。</p>
+<p>グーグルの初期の<strong>Imagen</strong>シリーズが独立した拡散生成モデルとして動作していたのに対し、Nano BananaはGeminiのマルチモーダル推論アーキテクチャにネイティブに組み込まれている。そのため、ウェブに根拠付けられた生成と空間編集が可能になる。</p>
+<p>対照的に、<strong>Google Veo</strong>（<strong>Veo 2</strong>を含む）はグーグルの映画品質のAI動画生成専用モデルである。一方、<strong>Gemini Omni</strong>と<strong>Gemini Omni Flash</strong>は、対話型の10秒動画、音声、リップシンク制作を扱うために構築された、グーグルの「any-to-any（あらゆる入力からあらゆる出力へ）」統一マルチモーダルモデルとして機能する。</p>
+<p>簡潔に言えば、VeoとOmniが動きと音声・映像の物語を担い、Nano Banana 3は静止画とレイヤー化されたデザイン素材のためのグーグルの精密エンジンである。</p>
+<h2>APIの経済性と競争環境</h2>
+<p>グーグルの公式AI Studio価格文書とGoogle Cloudの発表資料によれば、gemini-nano-banana-3は有料APIティアでのみ利用できる（無料APIティアはない）。</p>
+<p>入力はテキスト、画像、動画を通じて<strong>100万トークン当たり1.50ドル</strong>で課金される。テキストと思考の出力は<strong>100万トークン当たり7.50ドル</strong>（Batchモードでは3.75ドル）で課金される。</p>
+<p>画像出力はStandardモードで<strong>100万トークン当たり30.00ドル</strong>、Batchモードで<strong>100万トークン当たり15.00ドル</strong>で課金される。4つの解像度にわたり、予測可能な素材単位の料金となる。</p>
+<ul><li><strong>1K（1024×1024ピクセル）：</strong>1,120トークン — Standardで<strong>0.0336ドル</strong>／Batchで<strong>0.0168ドル</strong></li><li><strong>2K（2048×2048ピクセル）：</strong>1,680トークン — Standardで<strong>0.0504ドル</strong>／Batchで<strong>0.0252ドル</strong></li><li><strong>4K（4096×4096ピクセル）：</strong>3,780トークン — Standardで<strong>0.113ドル</strong>／Batchで<strong>0.0567ドル</strong></li><li><strong>8K（8192×8192ピクセル）：</strong>11,340トークン — Standardで<strong>0.3402ドル</strong>／Batchで<strong>0.1701ドル</strong></li></ul>
+<p>注目すべき点として、レイヤー化されたSVG出力（svg_layering／SVG_LAYERING）は、別途のプレミアムティアが発生するのではなく、標準のテキストおよび画像出力トークン料金を共有する。Google Web and Image Searchによるグラウンディングには、<strong>月5,000回の無料検索リクエスト</strong>（Gemini 3以降のモデルで共有）が含まれる。その後は、グーグルが<strong>検索クエリ1,000件当たり14ドル</strong>を課金する（1日1,500リクエストの上限の対象）。取得されたテキストと画像のコンテキストは入力トークン料金から除外される。</p>
+<p>| <strong>モデル／プラットフォーム</strong> | <strong>ベンダー</strong> | <strong>API／参入価格（2026年12月）</strong> | <strong>ライセンスとアクセス</strong> | <strong>際立つ機能とベンチマーク</strong> || --- | --- | --- | --- | --- || <strong>Nano Banana 3</strong> | Google DeepMind | 有料API：0.0336ドル（1K）、0.0504ドル（2K）、0.113ドル（4K）、0.3402ドル（8K）。Batchで50％割引。消費者向けアプリ＋Pro／Ultra。 | 独自APIと商用利用規約（ToS）。オープンウェイトなし。有料APIデータは学習に使用されない。 | ネイティブなレイヤー分割、タップによる切り出し、アルファ切り抜き、ライブSVG、8Kアップスケール、ウェブグラウンディング。Layered SVG（＋99 Elo）とLayer Decomposition（＋112 Elo）でSunburstを上回る。 || <strong>GPT-Image-2.5 Sunburst</strong> | OpenAI | API：入力100万トークン当たり5〜8ドル、画像出力100万トークン当たり30ドル（OpenRouter経由で中央値約0.04ドル／枚）。ChatGPTのティアに含まれる。 | 独自APIと商用利用規約。 | 対話型の複数ターン洗練と透明背景。グーグルのColor Control評価（＋113 Elo）とFont Control評価（＋11 Elo）でNano Banana 3を上回る。 || <strong>FLUX 3 Image／Klein</strong> | Black Forest Labs | 従量課金API：1K当たり0.048ドル〜4K当たり0.607ドル（FLUX 3 Image）。0.008〜0.036ドル（FLUX 3 Klein）。 | 商用API＋セルフホスティング、LoRA、ファインチューニング向けの<strong>オープンウェイト</strong>ライセンス。 | プライベートな展開とカスタムLoRAパイプラインの第一候補（56億パラメータのKleinは消費者向けGPU1台で動作）。自社の消費者向けデザインアプリはない。 || <strong>Midjourney V8.2</strong> | Midjourney | サブスクリプション月10ドルから（年払いで月8ドル）。公式の公開APIなし。 | 独自の商用サブスクリプション。 | 芸術的演出と絵画的美的感覚の業界ベンチマーク。決定論的なレイアウト編集と自動化された企業パイプラインでは弱い。 || <strong>Ideogram 4.6</strong> | Ideogram | 無料ティア。有料プラン月約10〜14ドルから。 | ハイブリッド：商用ホスト型4.6。Ideogram 4.0はApache 2.0の推論コードと非商用ウェイトを提供。 | 強力なタイポグラフィ、複数工程のレタッチ、最大4K生成。 || <strong>Seedream 4.0／5.0</strong> | ByteDance | API：約0.03ドル／枚（4.0）〜約0.06ドル／枚（5.0 Pro）から。 | 独自API。 | ECとプログラム生成素材に合わせた、大量・低価格志向の生成。 || <strong>Adobe Firefly</strong> | Adobe | Standard月9.99ドルから（2,000クレジット）。Teamプラン月19.99ドルから。 | 独自。商用利用に対する補償が付き、審査済みの学習データ。 | Photoshop／Illustratorワークフローとの深い統合と知的財産（IP）の安全性。現在はFirefly内でNano Banana 3を含むサードパーティモデルをホストする。 |</p>
+<h2>ライセンス、来歴、企業ガバナンス</h2>
+<p>Black Forest LabsのオープンウェイトFLUXラインアップやIdeogram 4.0のダウンロード可能なウェイトとは異なり、Nano Banana 3は厳密に独自仕様でクローズドソースである。</p>
+<p>企業はウェイトをダウンロードしたり、プライベートクラスターで基盤モデルをファインチューニングしたり、MITやApache 2.0といった寛容なライセンスの下でエアギャップ環境で実行したりできない。</p>
+<p>商用利用は、Gemini API追加利用規約、Google Cloud Platform利用規約（Gemini for business向け）、グーグルの生成AI禁止利用ポリシーによって規律される。同ポリシーは、違法行為、セキュリティ侵害、性的に露骨なコンテンツや憎悪的コンテンツ、意図的な誤情報を伴うシステムへの展開を禁じている。</p>
+<p>企業の法務・セキュリティチームにとって決定的に重要な点として、グーグルのAPI文書は、有料ティアのAPIデータがグーグル製品の改善に使用されないと明記している。</p>
+<p>コンプライアンス面では、Nano Banana 3によって生成または編集されたすべての画像に、知覚できないSynthID透かしが付与される。あわせて、起源と編集履歴を記録するC2PA Content Credentialsが付与される。Geminiアプリ、Google Search、Chrome、SynthID Detectorを通じて検証できる。</p>
+<p>この組み込みの来歴機能は、合成メディアへの表示義務を定めたEU AI法第50条の透明性義務が2026年12月初めに発効した数日後に登場した。ただし、WIREDが警告したように、透かしシステムは断固とした改ざんに対して脆弱なままである。</p>
+<h2>パートナーと初期テスターの反応</h2>
+<p>独立した論評者がネイティブなレイヤー処理がAdobeの堀（競争優位の防壁）に何を意味するか即座に議論した一方、Adobe自体はNano Banana 3を自社の複数モデル型クリエイティブハブの拡張として位置付けている。</p>
+<p>Adobe Firefly &amp; Agentic AI担当バイスプレジデント（VP）のForest Key氏は、グーグルの発表資料で次のように述べた。「当社のAIクリエイティブスタジオであるAdobe Fireflyは、最も重要な仕事に使う信頼するツールの中で、クリエイターに業界をリードするAIモデルの選択肢を直接提供する。Gemini Nano Banana 3はそれを拡張し、反復的な画像編集を通じてクリエイターにさらなる正確さと一貫性をもたらす」。</p>
+<p>インフラとコマースのパートナーは、スループットとパイプラインの信頼性に強く焦点を当てた。Comfyの共同創業者Yannik Marek氏は次のように述べた。「大半の画像モデルは、1枚のきれいな画像で評価される。ComfyUIは、チームがその周囲にパイプラインを構築できるかどうかで評価する。グーグルの新しい画像モデルはその両方を実現する。約1分で真の8K画像を生成し、編集はマスクの内側にとどまり、切り抜きは真の透明性を持つ」。</p>
+<p>Pixelcutの共同創業者で最高経営責任者（CEO）のDominique Yahyavi氏は、小売業者向けに測定可能な速度向上を報告した。「Nano Banana 3は4Kのレンダリング時間を30％短縮しながら、鮮明なパッケージのタイポグラフィ、位置合わせされた前景・背景レイヤー、アルファを保持する編集を提供する。事業者は切り抜きを完成したシーンにそのまま配置できる」。</p>
+<p>独立した初期テスターのEmily氏（@IamEmily2050）はXで、グーグルの2026年10月リリースからの信頼性の跳躍を同様に指摘した。「Nano Banana 2.1から、誰もが求めていた大きな改善がいくつかあった。ピクセル忠実度の向上、アーティファクトと色ずれの減少、一貫したキャラクター、信頼できる複数ターン編集、HEXカラー制御、現実世界の知識、最大8Kの書き出しである」。同氏はさらに「アプリのツールにより画像編集がはるかに容易になり、Geminiタスクに組み込まれたエージェント機能も加わった」と付け加えた。</p>
+<p>1枚当たり0.0336ドルという基本経済性（Batch料金では0.0168ドル）と、ネイティブなレイヤー分解、ライブSVGベクター、元Appleのデザイン責任者によるGeminiインターフェースの刷新を組み合わせることで、Google DeepMindはエンタープライズAI画像における次の戦いがどこで繰り広げられるかを示している。最も派手な初稿を生成する者ではなく、2回目、3回目、10回目の編集を所有する者が勝つという戦いである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-118.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Meta、小型プロプライエタリモデル「Muse Ember 1.1」の更新版を発表――タスク当たりコストを半減</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-116.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">AI支援攻撃が3社に侵入、数週間前に修正済みの欠陥が入口か。CISOはパッチ適用をどこまで遅らせられるか</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-83.html"><img src="images/83.jpg" alt="" loading="lazy"><span><span class="rel-t">NSAの暗号警告後、元海軍の暗号専門家は鍵交換の更新をデジタル署名より優先するよう推奨</span><br><span class="rel-m">VentureBeat　登録 2026-12-08</span></span></a><a class="rel" href="article-84.html"><img src="images/84.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年の暗号大危機——何が起き、どう対応すべきか</span><br><span class="rel-m">VentureBeat　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api">https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
