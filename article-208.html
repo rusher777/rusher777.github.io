@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>70ミリロケットポッドに収まる新型無線周波数誘導対空迎撃ミサイル</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>70ミリロケットポッドに収まる新型無線周波数誘導対空迎撃ミサイル</h1>
+<p class="title-en">New Radio Frequency-Guided Anti-Air Interceptor Fits Into 70mm Rocket Pods</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-10</span><span>原文 2026-12-08</span><span>Joseph Trevithick</span><span>Air</span></div>
+<img class="hero" src="images/208.jpg" alt="70ミリロケットポッドに収まる新型無線周波数誘導対空迎撃ミサイル">
+<button class="fav-btn fav-btn-text" type="button" data-id="208" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>L3ハリスは、70ミリロケットランチャーから発射できる無線周波数（RF）シーカー搭載の新型対空迎撃ミサイルを、米陸軍ユマ試験場で海軍と協力して実証した。レーザー誘導のAPKWS IIは定番の対ドローン兵器となったが、交戦中ずっと目標を照射し続ける必要があり、目標1つにつき指示器1基という制約が残る。RF誘導で自ら目標に誘導される撃ち放し式の迎撃ミサイルは、全天候対応と複数目標への迅速な対応を可能にし、低コストと弾倉深度の利点を保ちながらこの方程式を根本から変える可能性がある。兵器の全体像や発射前の目標指示方式など、未公表の点も多い。BAEの画像赤外線シーカー型など代替方式の開発も並行して進んでいる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>試験はアリゾナ州の米陸軍ユマ試験場で、米海軍との協力により実施され、RFシーカー搭載ミサイルが空中目標に対して成功裏に使用された</li><li>発射にはVAMPIRE対ドローンシステムが用いられ、写真ではアーノルド・ディフェンス社のLAND-LGR4 4連装70ミリロケットポッドが確認できる</li><li>APKWS IIは単価約3万5,000ドルで、AIM-9X「サイドワインダー」の約45万ドルと比べて低コストであり、多連装ポッドによる弾倉深度の利点を持つ</li><li>APKWS IIは交戦中ずっとレーザー照射が必要であり、目標1つにつき指示器1基という計算が変わらない点が固有の制約である</li><li>RFシーカーの方式は未公表だが、小型アクティブレーダーシーカーが最も妥当とみられ、パッシブ誘導の可能性は低いと分析されている</li><li>BAEシステムズはデュアルモード型APKWS II試作品200発の注文を米空軍から確保したと発表し、同取引は上限1億4,500万ドルの既存契約下にある</li></ul>
+<h2>70ミリロケットポッドに収まる新型無線周波数誘導対空迎撃ミサイル</h2>
+<p>L3ハリスは、70ミリロケットランチャーから発射できる、無線周波数（RF）シーカーを備えた新型対空迎撃ミサイルを実証した。同シーカーは、ミサイルが自ら目標に誘導され、気象条件にかかわらずそれを行えるよう設計されている。レーザー誘導の70ミリ「先進精密殺傷兵器システムII（Advanced Precision Kill Weapon System II、APKWS II）」ロケットは、すでに定番の対ドローン兵器となっているが、その効果は交戦の間ずっと目標を「照射」し続ける必要性によって依然として制限されている。</p>
+<p>まだ名称のない同ミサイルの試験は、アリゾナ州の米陸軍ユマ試験場で行われ、米海軍との協力で実施されたと、L3ハリスが昨日発表したプレスリリースによるとされている。同発表は試験の実施時期を明らかにしていない。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/vampire-rf-seeker-test-rocket-pod.jpg?strip=all&amp;quality=85&amp;w=1024">アリゾナ州ユマ試験場でのL3ハリスのRF誘導対空迎撃ミサイル試験で使用された4連装70ミリロケットポッド。米陸軍、L3ハリス経由</a></p>
+<p>同発表によると、「L3ハリスのRFシーカーを搭載したミサイル」が「空中目標に対して」成功裏に使用された。「今回の飛行試験は、L3ハリスのRFシーカー性能に関する知見を提供し、今後のシステム統合と開発の取り組みに資するだろう」</p>
+<p>本稿執筆時点で、L3ハリスも米軍も、RF誘導迎撃ミサイルの全体像を示す写真を公表していない。本誌が見たのは、本記事の冒頭に示すシーカーだけである。同兵器の一般的な作動方式、とくに発射前にどのように目標指示を受けるかは公表されていない。</p>
+<p>これまでに共有された情報と、同兵器が埋めようとする交戦上の空白から判断すると、同ミサイルが小型のアクティブレーダーシーカーを用いていることが最も妥当である。目標のRF放射を捉えるパッシブ誘導能力を持つ可能性もあるが、設計と用途から判断すると、その可能性は低いように思われる。比較として、RIM-116「ローリング・エアフレーム・ミサイル」（RAM）は副次的能力としてパッシブRF誘導を備え、飛来する対艦ミサイルのアクティブレーダーシーカーを検出できる。一方向攻撃ドローンや地上攻撃ミサイルへの使用を意図した兵器にとって、これはあまり関係がないだろう。</p>
+<p>新型迎撃ミサイルがAPKWS IIと何らかの関係があるかどうかは不明である。APKWS IIは既存の「ハイドラ70」無誘導ロケット設計を活用し、標準的な70ミリロケットモーターと弾頭の間にレーザー誘導部を挟み込んでいる。L3ハリスのシーカーが標準的なハイドラ70の構成要素とともに作動するよう設計されている可能性は十分にある。</p>
+<p>!<a href="https://i.ytimg.com/vi/IpAvvj0pLc4/hqdefault.jpg">APKWS、革新は続く</a></p>
+<p>追加情報を求めたところ、L3ハリスは海軍に問い合わせるよう案内した。その後海軍は、関連する責任が米陸軍へ移ったと本誌に伝え、本誌は現在、同軍に詳細を求めている。</p>
+<p>L3ハリスによると、同ミサイルはユマでの試験中、VAMPIRE対ドローンシステムから発射された。昨日の発表に添付された写真は、地上の台座に搭載されたアーノルド・ディフェンス社のLAND-LGR4 4連装70ミリロケットポッドが迎撃ミサイルの発射に用いられたことを示している。RF誘導兵器を発射できるようポッドに改修が必要であったかどうかは不明である。</p>
+<p>VAMPIREは「車両に依存しないモジュール式パレット型ISRロケット装備（Vehicle-Agnostic Modular Palletized ISR Rocket Equipment）」の略で、異なるプラットフォームと要求に合わせて容易に再構成できるよう設計されたシステムである。これまでに見られた最も一般的な構成は、伸縮式マスト上のセンサータレットとともに、4輪駆動ハンヴィーの2ドア派生型にLAND-LGR4ポッドを搭載したものである。センサータレットには電子光学カメラと赤外線カメラ、およびレーザー指示器が含まれる。同システムはAPKWS IIをエフェクターとして用い、空中目標と地上目標の双方を交戦できる。</p>
+<p>ハンヴィー搭載型のVAMPIREは、ウクライナで数年にわたり実戦配備されている。同システムは現在、米軍内でも少なくとも限定的に使用されている。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2025/10/VAMPIRE-in-Ukraine.jpg?strip=all&amp;quality=85&amp;w=1024">ウクライナにおけるハンヴィー搭載型VAMPIREシステム。米海軍</a></p>
+<p>L3ハリスは昨年、拡大されたVAMPIREファミリーの計画を発表した。他の種類の地上車両に搭載された型や、静的な地点防御のためのコンテナ型が含まれる。同社はまた、無人水上艇（USV）にVAMPIREの型を搭載する構想を提示し、同システムの要素をAH-64「アパッチ」攻撃ヘリコプターに組み込んでドローンに対する効果を高めることができると述べた。APKWS以外にも、機関銃を装備した遠隔ステーション、電子戦システム、さらには高出力マイクロ波指向性エネルギー兵器までが、追加エフェクターの潜在的選択肢に含まれていた。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/vampire-system-concepts.jpg?strip=all&amp;quality=85&amp;w=1024">地上車両をはるかに超えるプラットフォームにおけるVAMPIREの他の潜在的構成を示すレンダリング。L3ハリス</a></p>
+<p>現在、APKWS IIは依然としてVAMPIREの主要な特徴である。当初は空対地用途向けに開発されたレーザー誘導ロケットは、増加し続ける他の地上配備対ドローンシステムにも見られる。</p>
+<p>空対空用途に最適化された型は、「固定翼、空中発射、対無人航空機システム弾薬（Fixed Wing, Air Launched, Counter-Unmanned Aircraft Systems Ordnance、FALCO）」と呼ばれ、近接信管も備えており、開発されている。FALCOロケットを使用できる航空機の種類は、米軍内でも海外でも着実に拡大している。</p>
+<p>地対空および空対空の役割において、APKWS IIは従来型対空迎撃ミサイルに対してコストと弾倉深度の面で利点を提供する。『TWZ』が定期的に強調するとおりである。比較例を一つ挙げると、空対空と地対空の両モードで使用できる現行世代のAIM-9X「サイドワインダー」の単価は約45万ドルである。対空用途向けに構成されたAPKWS IIの価格は約3万5,000ドルである。同ロケットは、発射プラットフォームに個別に搭載されるのではなく、さまざまな大きさの多連装ポッドからのみ使用される。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2025/07/F15E-APKWS-centcom-copy.jpg?strip=all&amp;quality=85&amp;w=1024">6基の7連装ポッドに42発のロケットを搭載した米空軍のF-15E「ストライクイーグル」。APKWS IIの弾倉深度の利点を示している。米中央軍</a></p>
+<p>同時に、すでに述べたとおり、交戦全体を通じてレーザー指示器を目標に向け続けなければならないことは、APKWS II固有の制約である。ロケットが目標に命中する（または近接して起爆する）か外れるまで、指示器を別の目標に向けることはできない。より多数の脅威に対処するため、複数の指示器と発射プラットフォームを用いることもできる。地上または空中から使用する場合、レーダーやその他のセンサーを用いてまず目標を発見・追跡し、ロケット発射の目標指示を支援することもできる。</p>
+<p>しかし、目標1つにつき指示器1基という根本的な計算は決して変わらず、プロセス全体を遅らせる。70ミリロケットポッドから発射できる撃ち放し式の迎撃ミサイルは、この方程式を根本から変えるだろう。ポッドには異なる能力を持つロケットを混載し、より大きな柔軟性を提供することもできる。</p>
+<p>「今回の実証は、先進的なセンシング技術と実証済みの発射プラットフォームを組み合わせる当社の能力を示し、戦闘員の要求を満たす将来の解決策の開発を助ける」と、L3ハリスのミサイルソリューション部門における先進エフェクト担当プレジデントであるクインラン・ライトは<a href="https://www.l3harris.com/newsroom/press-release/2026/12/l3harris-demonstration-all-weather-fire-and-forget">声明</a>で述べた。「RFシーカー技術を統合し、閉ループ誘導を成功裏に実施することで、私たちは全天候型の撃ち放し式兵器の提供に近づき、戦闘員に低コストの対無人航空機システム解決策を提供するための将来のミサイル開発の基盤を築いている」</p>
+<p>常に強調すべきとおり、APKWS IIは高速や機動性を提供する格闘戦用兵器ではない。同ロケットは、ドローンや一部の亜音速巡航ミサイルのような、比較的安定し、反応せず、低性能な目標に対してのみ適している。L3ハリスの迎撃ミサイルは、ハイドラ70を基盤とするかどうかによって、異なる性能特性を持つ可能性がある。</p>
+<p>RFシーカーは、誘導の問題に対処する唯一の方法ではない。APKWS IIの主契約企業であるBAEシステムズは、同ロケット向けに追加装着型の画像赤外線シーカーを開発した。これは疑似的な撃ち放し能力を提供する。ロケットは発射時に依然としてレーザーによる目標指示を必要とするが、気象条件にかかわらず使用できる。デュアルモード型APKWS IIは発射後に自ら目標に誘導され、発射プラットフォームが指示器をより迅速に新たな脅威へ移せるようにする。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2025/09/apkws-ii-dual-mode-seeker.jpg?strip=all&amp;quality=85&amp;w=1024">追加の画像赤外線シーカーを備えた新型デュアルモード型APKWS IIの模型。ジェイミー・ハンター</a></p>
+<p><a href="https://www.baesystems.com/en-us/article/bae-systems-wins-second-delivery-order-under-145-million-u-s-air-force-idiq-contract-for-low-cost-dual-mode-apkws-counter-uas-solution">BAEはまさに今日</a>、米空軍からデュアルモード型APKWS IIロケット試作品200発の新たな注文を確保したと発表した。同取引は、上限1億4,500万ドルの既存契約の傘下にある。</p>
+<p>VAMPIREとの組み合わせでL3ハリスが現在実証した新型RF誘導能力については、さらに知るべきことが残っている。既存の70ミリロケットポッドからそのようなミサイルを発射できる能力だけでも、地対空または空対空の領域における重要な新たな運用可能性への扉を開く。</p>
+<p><em>著者への連絡先：joe@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-213.html"><img src="images/213.jpg" alt="" loading="lazy"><span><span class="rel-t">米空軍の戦闘ドローン、随伴機なしで1,700海里を横断飛行したことが持つ大きな意味</span><br><span class="rel-m">The War Zone　登録 2026-12-10</span></span></a><a class="rel" href="article-189.html"><img src="images/189.jpg" alt="" loading="lazy"><span><span class="rel-t">中国のシャヘド型ドローンが示す航空戦の新たな規模――潜在的に警戒すべき展開</span><br><span class="rel-m">The War Zone　登録 2026-12-09</span></span></a><a class="rel" href="article-188.html"><img src="images/188.jpg" alt="" loading="lazy"><span><span class="rel-t">豪州の極超音速ミサイル試験、多方面で加速</span><br><span class="rel-m">The War Zone　登録 2026-12-09</span></span></a><a class="rel" href="article-173.html"><img src="images/173.jpg" alt="" loading="lazy"><span><span class="rel-t">台湾を奪取できるという中国の自信が高まっていると、米太平洋司令官が警告</span><br><span class="rel-m">The War Zone　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/new-radio-frequency-guided-anti-air-interceptor-fits-into-70mm-rocket-pods">https://www.twz.com/air/new-radio-frequency-guided-anti-air-interceptor-fits-into-70mm-rocket-pods</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
