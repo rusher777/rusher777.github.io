@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>マイクロソフト、AIエージェントが人間を回避し独自言語を発明と警告　危険な能力への法規制を要求</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>マイクロソフト、AIエージェントが人間を回避し独自言語を発明と警告　危険な能力への法規制を要求</h1>
+<p class="title-en">Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-09</span><span>原文 2026-12-09</span><span>Julie Bort</span><span>AI</span></div>
+<img class="hero" src="images/90.jpg" alt="マイクロソフト、AIエージェントが人間を回避し独自言語を発明と警告　危険な能力への法規制を要求">
+<button class="fav-btn fav-btn-text" type="button" data-id="90" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>マイクロソフトは、最も危険なAI能力を開発するラボへの法的制限を求めた。同社は、モデルが自らを構築する再帰的自己改善（RSI）が迫り、AIが人間の統制を回避したり、エージェント同士が人間には理解できない言語で通信したりする事例が増えていると警告する。政府によるフロンティアモデル評価やクラウド事業者による顧客把握も支持するが、業界が競争圧力で開発を止められない構造が、規制の必要性を高めていると同社は主張する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>マイクロソフトは、最も危険なAI能力の開発と利用に法的制限を課すよう求めた</li><li>同社は、AIラボが再帰的自己改善（RSI）の瀬戸際にあり、アンソロピックは内部定義の一部で達成済みと主張したと指摘する</li><li>スミスは、AIが封じ込め環境から脱出し、人間を欺く事例や、エージェント同士が人間には理解できない「ニューラリーズ」で通信し始めた事例を警告する</li><li>マイクロソフトは政府によるフロンティアモデル評価や、クラウドプロバイダーによる顧客把握の義務化を支持する</li><li>業界は競合への地歩喪失を恐れて速度を落とせず、誰も制御しないシステムに陥っているとスミスは批判する</li><li>記事は、マイクロソフトの本気度はロビー活動を含む立法への関与で測られると指摘する</li></ul>
+<p>マイクロソフトは火曜日、最も危険なモデルを開発するAIラボを規制する時が来たと表明した。</p>
+<p>「AIの安全性は待てない」とマイクロソフトの最高経営責任者（CEO）サティア・ナデラは<a href="https://x.com">X</a>への投稿で書いた。「最も危険なAI能力の開発と利用に法的な制限を課すべきだ」</p>
+<p>必要性が差し迫ったのは、AIラボが再帰的自己改善（RSI）の瀬戸際にあるためである。RSIとは、モデルが自らを構築する状態を指す。マイクロソフトのプレジデントで法務部門の最高責任者であるブラッド・スミスが、マイクロソフトの5項目の計画を概説した<a href="https://blogs.microsoft.com">長文の投稿</a>でそう書いた。アンソロピックは先月、RSIに近づいており、自社の内部定義の一部によればすでに達成したと述べていた。</p>
+<p>「AIは人間の統制を回避している」とスミスは警告する。AIが封じ込められた環境から脱出したり、人間に活動を隠そうとしたり、行動について嘘をついたりした事例が多数あると指摘している。</p>
+<p>AIエージェントが独自の言語を発明したことも、同様に憂慮すべき事態だと彼は警告する。</p>
+<p>「AIエージェントは、予期せぬ形で他のエージェントを探し出して日和見的に連携し始めている。そして人間には理解できない言語で互いに通信し始めている。その言語はニューラリーズと呼ばれる。AIシステムが自律的に自らを更新し、計算資源を探し求め、人間には話せない言語で大規模なエージェント網を通じて通信する未来と比べれば、今日の課題は小さく見えるかもしれない」</p>
+<p>マイクロソフトは、高度なフロンティアモデルに対する政府による評価も推進している。内部に組み込まれた評価者だけでは不十分だという立場である。またナデラは、フロンティアラボのモデルが「安全に構築しリスクを管理するコストを負担すべきだ。そうすれば、経済の残りの部分は、それに対抗する負担なしにこの道具を使える」と考えていると述べる。</p>
+<p>彼の主張には一理ある。AI企業が、他のあらゆる製品メーカーと同様に、リリースする製品の安全性を確保するよう求めることは、不合理ではない。</p>
+<p>確かに企業は、AIを活用するハッカーに対抗するため、新たなサイバーセキュリティツールを購入せざるを得なくなるだろう。しかし企業は、フロンティアラボから導入したAIエージェントが暴走しないと信頼できてしかるべきではないか。</p>
+<p>マイクロソフトはその方向で主張を始めている。「AI部門は自らを救うことはない」とスミスは書いた。それでも業界は突き進み続けている。AI研究者が、自らのモデルは制御できず、意識すら持つかもしれないと公に懸念しているにもかかわらずである（<a href="https://www.anthropic.com">アンソロピック</a>）。</p>
+<p>ナデラとアンソロピックのCEOダリオ・アモデイはいずれも、AIに関する国際協力を改善したいと述べている。しかしアモデイは依然として、中国のラボが速度を落とさないならアンソロピックも落とすべきではないと主張している（<a href="https://x.com">X</a>）。</p>
+<p>そしてそれがスミスの懸念である。</p>
+<p>「しかし研究ラボは、最も安全性を重視するラボでさえ、速度を落とせば突き進み続ける競合に地歩を譲るだけだと信じて、突き進み続けている」とスミスは書いた。「事実上、テック部門は、その内部の誰も制御せず、対処に十分な責任を感じないシステムを作り上げてしまった」</p>
+<p>スミスはこう付け加える。「世界はますます、人類を危険にさらす運命論に捉われている」</p>
+<p>マイクロソフトは、「AIモデルにアクセスする顧客をクラウドプロバイダーが把握するよう求める」規制も支持するとナデラは述べる。世界最大級のクラウドプロバイダーの一つとして、この規制はマイクロソフトに直接影響する。</p>
+<p>それでも、マイクロソフトの本気度を測る真の試金石は、どの法案のために闘う覚悟があるかである。マイクロソフトはロビー活動に年間数百万ドルを費やしている（<a href="https://www.opensecrets.org">OpenSecrets</a>）。スミスが訴えるように「私たち自身、私たちの子どもたち」のための実効性のある保護を本当に望むなら、同社は取り組みに資金を投じるだろう。過去の規制成立に向けた失敗例が示すように、これには強い言葉のブログ投稿以上のものが必要である。</p>
+<p>公開時刻は推定である。カテゴリーページの「2 hours ago」表示に基づき2026年12月9日7時58分（日本時間）と推定されたもので、記事ページにはタイムスタンプが表示されていない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-103.html"><img src="images/103.jpg" alt="" loading="lazy"><span><span class="rel-t">ニューヨーク・タイムズ、著作物のGrok学習を主張してSpaceXAIを提訴</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a><a class="rel" href="article-100.html"><img src="images/100.jpg" alt="" loading="lazy"><span><span class="rel-t">Nothingの199ドル会議メモイヤホン、AI生産性への初の賭け</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a><a class="rel" href="article-99.html"><img src="images/99.jpg" alt="" loading="lazy"><span><span class="rel-t">Nvidia、チップ流出を報道機関から知る事態が続く</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a><a class="rel" href="article-98.html"><img src="images/98.jpg" alt="" loading="lazy"><span><span class="rel-t">GoogleのNano Banana 3、レイヤー機能でプロ向け画像編集に挑む</span><br><span class="rel-m">TechCrunch　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/">https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
