@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>防衛即応態勢は民間インフラに依存する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>防衛即応態勢は民間インフラに依存する</h1>
+<p class="title-en">Defence readiness depends on civilian infrastructure</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Kim Apap</span><span>The Strategist</span></div>
+<img class="hero" src="images/226.jpg" alt="防衛即応態勢は民間インフラに依存する">
+<button class="fav-btn fav-btn-text" type="button" data-id="226" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>軍事即応態勢は基地外の民間インフラとその運用者との関係に依存しており、危機が露呈させる前に政府・防衛組織・インフラ運用者が連携して依存関係を把握する必要がある。米陸軍の防衛重要インフラ地域連携ガイドは、関係者の特定、依存関係の洗い出し、関係構築、合意の公式化、演習による検証を提言し、レジリエンスは個々の資産よりも組織間の関係に依存することを示す。オーストラリアでは2018年重要インフラ安全保障法により規制面は強化されたが、運用面での備えとの間には隔たりが残り、とりわけ孤立し冗長性の限られた北部地域で課題が顕著である。著者は、国防省や国家緊急事態管理庁などが参加する北部地域パイロットを実施し、実践的な演習を通じて共通理解と関係を構築すべきだと提言する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>軍事即応態勢は、電力・水・鉄道・通信など政府や民間が保有する基地外インフラに依存し、それらが止まれば任務に支障が生じる。</li><li>米陸軍ガイドの核心は依存関係の洗い出しであり、真の脆弱性は単一の送電回廊や燃料供給業者など、組織と組織の間に存在することが多い。</li><li>オーストラリアは2018年重要インフラ安全保障法で規制遵守を強化したが、地域レベルの関係や共通理解は自動的には生まれず、運用面の備えとの隔たりが残る。</li><li>北部オーストラリアの基地は地域のエネルギー網や港湾、輸送回廊など民間・軍事共用のインフラに依存し、孤立と冗長性不足が課題である。</li><li>提言は、国防省・政府・インフラ運用者が参加する北部地域パイロットを演習中心に実施し、レジリエンスを共有責任として構築することである。</li></ul>
+<h2>防衛即応態勢は民間インフラに依存する</h2>
+<p>米陸軍が新たに策定した「防衛重要インフラ地域連携ガイド（Defense Critical Infrastructure Community Coordination Guide）」は、オーストラリアがようやく向き合い始めた課題を浮き彫りにしている。軍事即応態勢は、基地のフェンスの外側にある民間インフラと、基地外とのつながりに依存している。さらに重要なのは、危機がその依存関係を露呈させる前に、政府、防衛組織、インフラ運用者がいかに連携して依存関係を把握できるかを示している点である。オーストラリアにとって、その価値は、国家全体でレジリエンスを高めるアプローチを具体的に示し、軍事的備えを強化できることにある。とりわけ、拡大する北部オーストラリアの防衛エコシステム全体において、その意義は大きい。</p>
+<p>オーストラリアは北部地域で、国防省、政府、インフラ運用者を一堂に集め、共通の依存関係を洗い出す地域パイロットプログラムを実施すべきである。その焦点は、もう一つの戦略文書を作成することではなく、関係を構築し、実践的な演習を通じて計画を検証することに置くべきである。</p>
+<p>何十年にもわたり、重要インフラの保護は政策、規制、あるいはサイバーセキュリティの課題として扱われてきた。政府は重要資産を特定し、運用者はリスクを評価し、規制当局は法令遵守を徹底させ、国防省は能力整備に注力する。しかし、近年の紛争、サイバー事案、自然災害は、インフラのレジリエンスが運用上の課題であることを示している。米陸軍のガイドは、この単純な出発点から始まる。すなわち、軍事施設は孤立して運用されているわけではないということである。司令部の電力、人員向けの水、装備輸送のための鉄道、作戦データのための通信は、政府、公益事業者、民間企業が保有していることが多い。それらが機能しなくなれば、任務に支障が生じる。</p>
+<p>この認識は、軍事作戦に不可欠なインフラを特定し保護するために設立された米国の防衛重要インフラプログラム（Defense Critical Infrastructure Program）の長年にわたる取り組みから生まれた。米陸軍の指導層は、多くのリスクが軍事区域の外側にある民間保有のネットワークに存在することを認識した。パイロットプログラムやワークショップ、そして初回のサミットには、軍指導層、州・連邦機関、民間運用者が、共通の脆弱性と協力の障壁を特定するために集まった。</p>
+<p>その提言は明快である。関係者を特定し、依存関係を洗い出し、関係を構築し、合意を公式化し、計画を演習で試し、前提条件を検証することである。レジリエンスは、個々の資産や技術よりも、それらの間の関係に依存する。</p>
+<p>依存関係の洗い出しは、ガイドの中で最も有用な考え方である。各組織は自らが保有するものは把握しているが、自らが依存するシステムについては十分に把握できていない。基地には非常用発電機や強固なサイバー対策があっても、依然として単一の送電回廊、燃料供給業者、あるいは鉄道路線に依存している場合がある。真の脆弱性は、しばしば組織と組織の間に存在する。</p>
+<p>オーストラリアも同様の課題に直面している。「2018年重要インフラ安全保障法（Security of Critical Infrastructure Act 2018）」により同国の取り組みは強化されたが、規制遵守と運用面での備えの間には依然として隔たりがある。同法は、障害に対応するために必要な地域レベルの関係や共通理解を自動的に生み出すものではない。インフラ保有者、緊急事態管理者、国防省は、しばしば別々に計画を立てる。自らのシステムはよく理解しているが、危機の際にそれらのシステムがどのように相互作用するかについては、ほとんど見えていない。</p>
+<p>この問題が最も重要となるのは北部オーストラリアである。オーストラリアが北部の基地に投資するにつれ、国防省の民間インフラへの依存はより顕著になっている。ダーウィン、カサリン、その他の北部拠点の施設は、地域のエネルギー網、燃料供給チェーン、港湾、電気通信、空港、輸送回廊、水道システムに依存している。その多くは民間と軍事の双方の目的に供されている。しばしば孤立しており、冗長性が限られているものもある。これらのシステムを担う組織は、相互依存関係を理解し、障害発生時に互いに協力できる必要がある。米国の経験は、この理解が、地域の運用者、指揮官、計画担当者、インフラ保有者が協力して推進する必要があることを示唆している。</p>
+<p>オーストラリアはこのプロセスの初期段階にあるとはいえ、完全にゼロから始めるわけではない。レーリーン・ロックホルスト（Raelene Lockhorst）とジョン・コイン（John Coyne）の2026年報告書「圧力への備え：備え、レジリエンス、冗長性（Primed for Pressure: A Preparedness, Resilience and Redundancy）」は、政府、運用者、地域社会が複雑で同時多発的な障害に対するレジリエンスをいかに構築できるかを探っており、米陸軍ガイドの多くのテーマと呼応している。</p>
+<p>論理的な次のステップは、北部オーストラリアにおける地域パイロットである。そこには国防省、国家緊急事態管理庁（National Emergency Management Agency）、サイバー・インフラセキュリティセンター（Cyber and Infrastructure Security Centre）、北部準州政府、緊急サービス機関、インフラ保有者、主要な公益事業者が参加する。彼らは共に、共通の依存関係と潜在的な障害箇所を検証することになる。その目的は、共通理解を構築し、関係を確立し、実践的な演習を通じて前提条件を検証することである。</p>
+<p>演習は不可欠である。演習はしばしば、通常の計画では見落とされる点を明らかにし、権限に対する理解の相違、情報共有の障壁、商業的制約、競合する優先順位、不明確な責任分担を示す。米陸軍は、率直な議論と共同演習が、危機の前にこれらの問題の多くを露呈させることを見出した。オーストラリアも同様の結果を期待すべきである。</p>
+<p>重要な教訓は、軍が民間インフラに対する統制を強める必要があるということではなく、レジリエンスが、国防省と基地のフェンスの外側でネットワークを運用する組織との間で共有される責任であるということである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-228.html"><img src="images/228.jpg" alt="" loading="lazy"><span><span class="rel-t">防衛当局はAIの説明可能性と監査可能性を切り分けるべきである</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-227.html"><img src="images/227.jpg" alt="" loading="lazy"><span><span class="rel-t">断層線――支出をめぐる争い、リアムのレーダー、ブーゲンビルへの拒絶</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-225.html"><img src="images/225.jpg" alt="" loading="lazy"><span><span class="rel-t">サヘルで限界に達するロシア・中国のパートナーシップ</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-193.html"><img src="images/193.jpg" alt="" loading="lazy"><span><span class="rel-t">見落とされてきたオーストラリア防衛の脆弱性は金融面にある</span><br><span class="rel-m">ASPI　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/defence-readiness-depends-on-civilian-infrastructure/">https://www.aspistrategist.org.au/defence-readiness-depends-on-civilian-infrastructure/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
