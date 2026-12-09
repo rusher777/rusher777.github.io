@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Nano Banana 3を発表、Geminiの画像体験も刷新</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Nano Banana 3を発表、Geminiの画像体験も刷新</h1>
+<p class="title-en">Introducing Nano Banana 3 and a fresh new image experience in Gemini</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-09</span><span>原文 2026-12-09</span><span>Kate Trono、Johnnie Manzari</span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="123" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Googleは、画像モデルNano Banana 3と、再設計したGeminiの画像体験を発表した。新しいギャラリーやカスタムスタイルで始めやすくし、一度に最大4枚（Google AI ProおよびUltra加入者は最大10枚）の画像を作成して比較できる。オブジェクト単位の精密な編集や透明背景の生成も可能になり、出力にはSynthID透かしとC2PA Content Credentialsが含まれる。18歳以上のすべてのGemini利用者が利用でき、制限は加入プランによって異なり、本日から展開が始まる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Nano Banana 3は画像内容の理解、反復的な創作のコントロール、オブジェクト単位の精密な編集、透明背景、より高品質な出力を備える。</li><li>新しいギャラリーのテンプレートやスタイルを使え、一度に最大4枚、Google AI ProおよびUltra加入者は最大10枚の画像を作成して並べて比較できる。</li><li>参照画像や色、フォントからカスタムスタイルを作成し、@stylenameや@mybrandのようなタグで適用して共有できる。Don Toliver、Shawna X、Katharine T Jacobs、Studio Brasch、Bruna Bismaraらとの共同作成スタイルも選べる。</li><li>編集では個々のオブジェクトを識別して特定の要素だけを編集でき、透明背景を持つ画像も標準で生成できる。</li><li>出力には目に見えないSynthID透かしとC2PA Content Credentialsが含まれ、18歳以上のすべてのGemini利用者が利用できる。制限は加入プランによって異なる。</li></ul>
+<p>Nano Banana 3は、Geminiにおける画像生成と編集のあらゆる新しい能力を切り開く。画像を作成・編集する方法も再構想し、新しいギャラリーとカスタムスタイルを備えた。</p>
+<p>毎日、人々がGeminiを開き、実際のプロジェクトを形にしている。イベントの招待状や部屋の模様替え、チラシ、お気に入りの写真の編集などである。利用者から聞いてきたなかで最も重視されるのは、始めやすく、細部まで思いどおりに仕上げられるツールである。</p>
+<p>本日より、Geminiに再設計した画像体験を導入する。あわせて、これまでで最高の画像モデルであるNano Banana 3を公開する。アイデアを形にし、精密な編集を手元で自在に行えるようにするためのモデルである。Nano Banana 3は、画像の内容に対する理解の向上、反復的な創作のコントロール、オブジェクト単位の精密な編集、透明背景、より高品質な出力を実現する。</p>
+<h2>Geminiで画像を作成・編集する新しい方法</h2>
+<p>作成から編集まで、あらゆる段階で、画像づくりをはるかに直感的にする。</p>
+<ul><li><strong>インスピレーションを内蔵。</strong> 画像作成でどこから始めればよいか分からない場合でも、インスピレーションが湧きやすくなり、ゼロから始める必要はない。新しいギャラリーからテンプレートやスタイルを選んで、自分の画像に取り入れられる。プロンプトから得られる成果も増える。一度に最大4枚の画像を作成できる。Google AI ProおよびUltraの加入者は最大10枚まで作成でき、レイアウトや角度、創作の方向性の違いを並べて素早く比較できる。</li></ul>
+<p><strong>カスタムスタイルを作成する。</strong> 創作に適用したい独自の見た目がある場合、毎回同じ雰囲気をプロンプトで指定し直す必要はない。参照画像を数枚アップロードするか、お気に入りの色やフォントをGeminiに保存すれば、カスタムスタイルを構築できる。その後、@stylenameや@mybrandのようなタグで@メンションすれば、Geminiはその見た目を、作成・編集したいあらゆる種類の画像に適用する。招待状やソーシャル投稿から、チラシやスライドプレゼンテーションまで幅広い。スタイルは他の人と共有することもできる。自分で作成するほか、あらかじめ用意されたスタイルや、Don Toliver、Shawna X、Katharine T Jacobs、Studio Brasch、Bruna Bismaraらと共同で作成したスタイルから選ぶこともできる。</p>
+<p>画像へのインスピレーションをもたらすにとどまらず、Googleはこれらのアーティストと協働セッションを行い、Nano Banana 3を試した結果、創造性を増幅し、まったく新しい働き方を開く力が示された。Katharine T Jacobsは、作品制作で紫外線照射を用いる独自の工程を持つ。同氏はその過程でGeminiを使い、「トラブルシューティングを最小限に抑える」助けとしている。</p>
+<p><strong>調整、スタイル変更、サイズ変更、消去のための、より賢く直感的な編集。</strong> 「だいたい合っている」で妥協する必要はもうない。画像のあらゆる要素をより細かく調整できる、没入感のある編集体験を導入する。明確な芸術的構想を形にする際、Geminiはキャンバス上の個々のオブジェクトを識別できる。そのため、構想の残りの部分を損なわずに、特定の要素を選んで編集できる。</p>
+<p>透明背景を持つ画像も、標準で生成できるようになった。ステッカーやアイコン、デザイン素材を容易に作成できる。</p>
+<p>画像ギャラリーとエディターの体験は、Nano Banana 3によって可能になる。洗練された文字表現の調整、色の正確さ、透明性、キャラクターの一貫性、現実世界に関する知識である。これらの改善がすべて組み合わさることで、日常の利用者から創作のプロフェッショナルまで、新たな体験が可能になる。</p>
+<h2>Nano Banana 3を今すぐ試す</h2>
+<p>Geminiで作成・編集されたすべての画像と同様に、出力には目に見えないSynthID透かしと、C2PA Content Credentialsが含まれる。そのため、画像がどのように作られたかを容易に確認できる。</p>
+<p>18歳以上のすべてのGemini利用者がNano Banana 3を利用できる。ただし、制限は加入プランによって異なる。再設計された画像体験は、本日からGeminiで展開が始まる。ぜひ試してほしい。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-124.html"><img src="images/124.jpg" alt="" loading="lazy"><span><span class="rel-t">画像モデル「Nano Banana 3」を発表</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-121.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Google検索でNano Banana 3を使って画像を作成・編集する</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-120.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Google AnalyticsのAsk Advisorでインサイトを引き出す</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-86.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">GoogleとKaggle、AI評価の5日間集中コースを発表</span><br><span class="rel-m">公式発表　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/">https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
