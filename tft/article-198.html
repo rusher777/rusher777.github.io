@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ボディガード・ジャックス・スイフトストライカー構成ガイド：改名されたゼリ型レベル6リロール</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ボディガード・ジャックス・スイフトストライカー構成ガイド：改名されたゼリ型レベル6リロール</h1>
+<p class="title-en">Bodyguard Jax Swiftstriker Comp Guide — Renamed Zeri Variant, Set 19 Patch 19.1b (Dec 9, 2026)</p>
+<div class="meta"><span class="src" style="background:#4a6fa5">MetaTFT</span><span>登録 2026-12-09</span><span>原文 2026-12-09</span><span>MetaTFT</span><span>構成・Tips</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="198" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ボディガード・ジャックス・スイフトストライカーは、旧「ボディガード・ジャックス（ゼリ）」から改名されたDティアのレベル6リロール構成である。平均順位5.06、ピック率0.02、1位率13.0%、TOP4率39.9%である。星3ジャックスの近接火力とゼリの後衛火力を、ボディガード6の前衛で守る。ユニット、特性、アイテム、レベリング、序盤盤面、オーグメント、配置をまとめた。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>旧「ボディガード・ジャックス（ゼリ）」から改名された。平均順位は5.12から5.06へ改善した</li><li>Dティアだが1位率は13.0%と高い。完成時の上限が高い構成である</li><li>ジャックスのアイテムはブラッドサースター、ショウジンの矛、タイタンの決意である</li><li>セラフィーンのアンロックには星3リリア、または星3ケネンが必要である</li><li>推奨オーグメントはトレード・セクターとクッキング・ポットである</li></ul>
+<h2>概要</h2>
+<p>ボディガード・ジャックス・スイフトストライカーは、Dティアのレベル6リロール構成である。前日まで「ボディガード・ジャックス（ゼリ）」と表示されていた構成が改名されたものである。MetaTFT（セット19・パッチ19.1b・直近3日間・プラチナ以上）の数値は、平均順位5.06、ピック率0.02、1位率13.0%、TOP4率39.9%である。平均順位は前日の5.12から改善した。難易度は中程度（Medium）である。</p>
+<p>星3ジャックスの近接火力とゼリの後衛火力を2枚キャリーとして置く。前衛はレオナ、ドクター・ムンド、ヴァイ、ケイ＝サンテ、ナサス、ケネン、リリアである。Dティアではあるが1位率は13.0%と高い。完成した場合の上限が高い構成である。</p>
+<h2>ユニットと特性</h2>
+<p>ユニットはジャックス、レオナ、ゼリ、ドクター・ムンド、ヴァイ、ケイ＝サンテ、ナサス、ケネン、リリアの9体である。特性の表示数値は6、2、3、2、2、1、1、1である。ボディガード6を軸に、スイフトストライカーなどの特性を重ねる。</p>
+<h2>アイテム</h2>
+<ul><li>ジャックス：ブラッドサースター、ショウジンの矛、タイタンの決意</li><li>レオナ：アイオニックスパーク、スピリット・ビサージュ、ワーモグの鎧</li><li>ゼリ：グインソーの狂乱の剣、インフィニティ・エッジ、ストライカーのフレイル</li></ul>
+<p>ジャックスは吸血とマナ回復でスキルの回転を上げ、タイタンの決意で耐久を伸ばす。レオナはアイオニックスパークで魔法防御を下げ、前衛で受ける。ゼリは攻撃速度と会心で後衛火力を伸ばす。ドクター・ムンド、ヴァイ、ケイ＝サンテ、ナサス、ケネン、リリアには推奨アイテムの表示がない。</p>
+<h2>回し方</h2>
+<p>レベル6リロールである。レベリングの目安は、レベル5が3-1（リロール1.9回）、レベル6が3-2（29.2回）である。レベル6でジャックス、ケネン、リリアなどの星3を狙う。その後はレベル7へ4-2（6.6回）、レベル8へ5-2（9.0回）、レベル9へ6-1（15.3回）と上げる。</p>
+<p>最終到達レベルの分布は、レベル7が15.6%、レベル8が28.3%、レベル9が35.7%、レベル10が6.6%である。レベル9でゼリとドクター・ムンドを加えて盤面を完成させる。</p>
+<h2>序盤盤面</h2>
+<ul><li>レベル4：ケネン、リリア、ジャックス、セラフィーン（ラウンド勝率51.0%）</li><li>レベル5：ケネン、リリア、ジャックス、ナサス、セラフィーン（57.0%）</li><li>レベル6：ケネン、リリア、ジャックス、ナサス、セラフィーン、ケイ＝サンテ（56.7%）</li><li>レベル7：ケネン、リリア、ジャックス、ナサス、セラフィーン（スーパースター）、ケイ＝サンテ、レオナ（71.0%）</li></ul>
+<p>セラフィーンのアンロックには、星3リリア、または星3ケネンが必要である。リロールでどちらかの星3を完成させることが条件になる。</p>
+<h2>オーグメント</h2>
+<p>推奨オーグメントはトレード・セクターとクッキング・ポットである。プロ向けの評価では、トレード・セクターとクッキング・ポットがSティア、トレード・セクター+がAティアである。リロール回数を増やすオーグメントが優先される。</p>
+<h2>配置</h2>
+<p>前列にナサス、ヴァイ、レオナ、ドクター・ムンド、ケイ＝サンテ、ケネンを並べる。ジャックスは2列目の左端に置く。ゼリは後列右隅に置く。</p>
+<h2>評価</h2>
+<p>TOP4率39.9%と安定感は低い。強制して狙う構成ではない。ジャックスとケネン、リリアの星3が見え、トレード・セクターなどのリロール・オーグメントを引いた場合の選択肢である。1位率13.0%が示すとおり、完成した場合は1位を狙える。Bティアのボディガード・ジャックス（平均順位4.50）とは別系統であり、構成名の混同に注意が要る。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-197.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">コレオグラファー・アーリ構成ガイド（Sティア昇格）：ピック率0.84の人気ファスト8</span><br><span class="rel-m">MetaTFT　登録 2026-12-09</span></span></a><a class="rel" href="article-196.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">スイフトストライカー・ケイル構成ガイド（Sティア昇格）：ファスト8でケイルとメルの2枚キャリー</span><br><span class="rel-m">MetaTFT　登録 2026-12-09</span></span></a><a class="rel" href="article-195.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">ジャガーノート・アッシュ構成ガイド（Sティア昇格）：TOP4率56.6%のレベル6リロール</span><br><span class="rel-m">MetaTFT　登録 2026-12-09</span></span></a><a class="rel" href="article-193.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">ショップの確率は壊れているのか—168回のリロールで星3の4コストを引けなかった試合と、プールを薄める助言</span><br><span class="rel-m">Reddit　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://www.metatft.com/comps#bodyguard-jax-swiftstriker">https://www.metatft.com/comps#bodyguard-jax-swiftstriker</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
