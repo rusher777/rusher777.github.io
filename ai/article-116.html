@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AI支援攻撃が3社に侵入、数週間前に修正済みの欠陥が入口か。CISOはパッチ適用をどこまで遅らせられるか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AI支援攻撃が3社に侵入、数週間前に修正済みの欠陥が入口か。CISOはパッチ適用をどこまで遅らせられるか</h1>
+<p class="title-en">AI-assisted attacks breached 3 companies, likely through a flaw fixed weeks earlier. When can CISOs afford to delay a patch?</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span></span><span>Security</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="116" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>AI支援攻撃により、パッチ適用の遅延が許される期間は短くなりつつある。グーグルは、公開直後のパッチを自動で攻撃コードに変換するAIフレームワークの存在を報告し、クラウドストライクは、26日前に修正されたApereo CASの欠陥を入口とした可能性が高い3社への侵入を確認した。コバルトは安全な範囲での自動化を進め、未使用・隔離の証拠がある場合などに限って遅延を認める。ベッドロック・データは迅速な修正を求めつつ、すべての是正措置の直前に人間の承認を置く運用を示している。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>グーグルは11月16日、ウェブアプリのパッチを人間の介入なしに攻撃コードへ変換するAIフレームワークを攻撃者が構築したと報告したが、所要時間は示していない</li><li>クラウドストライクは、Apereo CASを使う3社でAI支援侵入を確認し、9月8日に修正された欠陥が入口で、修正は最初の侵入の26日前だったと指摘した。CVE番号の欠如が優先順位付けを難しくした</li><li>コバルトは安全な範囲でパッチ適用を自動化し、未使用・隔離が明らかな場合やパッチ自体が新たな脆弱性を生む証拠がある場合を除き、適用を見送らない</li><li>ベッドロック・データは、重大な脆弱性を発見と同じ速さで修正すべきだとしつつ、すべての是正措置の直前に人間の承認を置き、エージェントにアクセス権取消の権限は与えない</li><li>12月のパッチ配布前には、悪用確認済みの欠陥を最優先し、遅延が許される条件と証拠を文書化し、CVE番号のない公開情報も監視することが求められる</li></ul>
+<p>マイクロソフトの12月の「パッチ・チューズデー」の更新が配信されるなか、コバルト（Cobalt）の最高情報セキュリティ責任者（CISO）であるアンドリュー・オバディアール（Andrew Obadiaru）は、AI支援攻撃を受けて、セキュリティパッチの適用をどこまで遅らせることができるかを再検討している。同氏のチームはすでに、安全な範囲ではパッチ適用を自動化している。</p>
+<p>グーグルは11月16日、攻撃者が、ウェブアプリケーション向けに新たに公開されたパッチを、人間の介入なしに攻撃コード（エクスプロイト）へ変換するよう設計されたAIフレームワークを構築したと報告した。グーグルは、その処理にどれだけの時間がかかったかは報告していない。</p>
+<p>クラウドストライク（CrowdStrike）は月曜日、シングルサインオンにApereo CASを利用する3社で、AI支援による侵入を確認したと報告した。侵入の入口となった可能性が高いのは、Apereoが9月8日に修正した欠陥である。これは、クラウドストライクが確認した最初の侵入の26日前であった。クラウドストライクによれば、共通脆弱性識別子（CVE）の番号が付いていなかったため、この欠陥はパッチ管理ツールで優先順位を付けにくかった。</p>
+<h2>コバルトがセキュリティパッチの適用を見送る場合</h2>
+<p>コバルトは現在も、脆弱性を深刻度によって順位付けしている。オバディアールは、パッチ適用の期限をまだ短縮していない。</p>
+<p>「われわれの基本方針は、手作業の承認プロセスによって不必要な露出期間が生じるのを許すのではなく、パッチ適用を加速し、安全な範囲では自動化することである」と、オバディアールはVentureBeatへの電子メールで述べた。</p>
+<p>同氏は、コバルトがパッチ適用を見送る状況についても説明した。「影響を受けるコンポーネントが明らかに未使用であるか、われわれの環境から十分に隔離されている場合、あるいはパッチ自体が新たな脆弱性をもたらす証拠がある場合を除き、通常はパッチ適用を見送らない」と同氏は述べた。</p>
+<h2>ベッドロック・データが人間の承認を必要とする場面</h2>
+<p>ベッドロック・データ（Bedrock Data）の最高セキュリティ責任者ジョージ・ガーチョウ（George Gerchow）は先月、VentureBeatのインタビューで次のように述べた。「しかし現在、重大な脆弱性については、発見と同じ速さで修正しなければならない。Jiraのチケットの中で30日間も放置することは、もはやできない」。</p>
+<p>ガーチョウは9月にVentureBeatへ寄せた書面回答で、自社のセキュリティエージェントが、検出結果と、露出しているリソースに誰が到達できるかを示すIDデータを結び付ける方法を説明した。人間の承認を必要とする要件は、パッチ適用だけでなく、すべての是正措置に適用される。「チェックポイントは修正の直前に置かれる。すべての是正措置は、人間が押すボタンである」と同氏はVentureBeatに述べた。</p>
+<p>ガーチョウは、エージェントにアクセス権を取り消す権限を与えようとはしない。「検出結果について誤ったエージェントは、私に1時間の損失をもたらす。アクセス権の取り消しで誤ったエージェントは、エンジニアの1日と、そのチームの1日を失わせる」と同氏は述べた。</p>
+<h2>12月のパッチを配布する前に確認すべきこと</h2>
+<p>以下の確認事項は、マイクロソフト、米国サイバーセキュリティ・インフラセキュリティ庁（CISA）、クラウドストライクの指針と、上記の実践に基づくものである。</p>
+<p><strong>悪用されている欠陥を優先順位の先頭に移すこと。</strong> マイクロソフトの「セキュリティ更新プログラム ガイド」で、実際に悪用されている証拠を確認すること。11月、マイクロソフトはOutlookのなりすまし欠陥について、共通脆弱性評価システム（CVSS）の基本スコアが10点満点中6.5であったにもかかわらず、悪用されていると表示した。CISAは11月10日、この欠陥を「悪用が確認されている脆弱性」のカタログに追加した。今月、マイクロソフトはExchange Server SEの欠陥CVE-2026-145693に対する攻撃を確認し、CISAは月曜日にこれをカタログに追加した。連邦政府の民間機関に対する期限は木曜日である。マイクロソフトは緩和策を配信したが、12月のセキュリティ更新には、この欠陥に対する恒久的な修正は含まれていない。修正が保留されている間は、緩和策を適用し、検証すること。</p>
+<p><strong>パッチを待たせてよい場合と、証拠として何が認められるかを書き留めること。</strong> どのシステムが未使用または隔離されているか、どのような証拠があればパッチ適用の遅延が正当化されるか、誰が例外を承認できるかを文書化すること。マイクロソフトは、更新に関する既知の問題を「Windowsリリースの正常性」ページに掲載している。</p>
+<p><strong>CVE番号が付いていない場合でも、脆弱性の公開情報を監視すること。</strong> Apereo CASについては、クラウドストライクは7.3.8.3以降へのアップグレードと、CASのJavaプロセスによって起動される予期しないプロセスへの注意を推奨している。CVE番号がないために修正がリストから漏れることがないよう、プロジェクト自体の勧告を監視すること。</p>
+<p><strong>承認待ちの重大な修正を1件選ぶこと。</strong> どれだけの期間、待たされているか。その修正をリリースできる人物と、パッチによって何かが壊れた場合に配布を停止できる人物を指名すること。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-118.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Meta、小型プロプライエタリモデル「Muse Ember 1.1」の更新版を発表――タスク当たりコストを半減</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-117.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグルのNano Banana 3が登場、AI画像の部分編集、8Kアップスケール、API経由のSVG出力が可能に</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-83.html"><img src="images/83.jpg" alt="" loading="lazy"><span><span class="rel-t">NSAの暗号警告後、元海軍の暗号専門家は鍵交換の更新をデジタル署名より優先するよう推奨</span><br><span class="rel-m">VentureBeat　登録 2026-12-08</span></span></a><a class="rel" href="article-84.html"><img src="images/84.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年の暗号大危機——何が起き、どう対応すべきか</span><br><span class="rel-m">VentureBeat　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/security/ai-assisted-attacks-breached-3-companies-likely-through-a-flaw-fixed-weeks-earlier-when-can-cisos-afford-to-delay-a-patch">https://venturebeat.com/security/ai-assisted-attacks-breached-3-companies-likely-through-a-flaw-fixed-weeks-earlier-when-can-cisos-afford-to-delay-a-patch</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
