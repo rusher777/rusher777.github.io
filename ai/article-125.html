@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>公開望遠鏡データからClaudeで新たな準惑星候補を発見</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>公開望遠鏡データからClaudeで新たな準惑星候補を発見</h1>
+<p class="title-en">Using Claude to find a new dwarf planet candidate in public telescope data</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span>Nolan Koblischke</span><span>Anthropic</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="125" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>トロント大学の博士課程学生Nolan Koblischkeは、11月初めにClaude Fable 5.2へPlanet 9の探索を依頼したところ、5時間弱で海王星以遠の明るい準惑星候補が見つかった。候補は差し渡し700–900キロメートルと推定され、既知の準惑星・候補の中で推定される大きさでは20位前後に位置する。同じ天体はMITチームも並行して発見しており、両者の測定を合わせることで軌道の精度は約4倍になった。公開された望遠鏡アーカイブには、重要な発見がまだ眠っている可能性がある。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>11月初め、Planet 9の探索を依頼されたClaude Fable 5.2は、5時間弱で明るい準惑星候補を見つけた。推定される大きさでは既知の準惑星・候補の中で20位前後に位置する。</li><li>Claudeはシフト・アンド・スタック・ソフトウェアを自ら書き、探索の進んでいない天の川北部で、空の各区画につき最大25,000通りの経路を試した。</li><li>候補は2019年12月のTESS画像で初めて現れ、2022・2023年のTESS、Zwicky Transient Facility、2010–2014年のPan-STARRSでも予測どおりの位置に確認された。</li><li>すばる望遠鏡の画像が予測位置を正確に裏付け、測定結果はIAUの情報集約機関である小惑星センターへ提出された。</li><li>推定される差し渡しは700–900キロメートルで冥王星の直径の約3分の1であり、太陽から最も遠ざかるときの距離は冥王星のほぼ2倍に達する。</li><li>MITチームは同じ天体をTESS TNO-2として独立に発見した。両者の測定を合わせたことで軌道の精度は約4倍になり、筆者は共著者に招かれた。</li><li>天文学者は、同程度に明るい未発見天体が天の川の明るい帯の外にあと約3個、帯の中にはおそらくそれ以上残ると大まかに推定している。</li></ul>
+<p>&gt; 天文学者は他の恒星の周囲で数千個の惑星を見つけてきた。しかし、海王星以遠の太陽系で、500キロメートルを超える大きさの天体は数十個しか発見されていない。今年11月、公開中の望遠鏡アーカイブから新たな候補が見つかった。発見したのは、MITの科学者チームと、銀河を研究するトロント大学の天体物理学博士課程学生、Nolan Koblischkeである。両者は並行して同じ天体にたどり着いた。Koblischkeは最近まで、準惑星を探したことがなかった。</p>
+<p>過去30年間で、天文学者は6,000個を超える惑星の発見を確認してきた。だが、そのすべては他の恒星を回る系外惑星である。探す対象となる恒星は数十億個ある。一方、太陽系は1つしかなく、何世紀にもわたって調べられてきた。そのため、太陽を回る大きな天体が新たに見つかることはまれである。</p>
+<p>19世紀には、新たな惑星の発見が天文学における最高の成果だった。今も太陽系で最も遠い惑星である海王星は、1846年に見つかった。ユルバン・ルヴェリエが、天王星の軌道のわずかなずれは未知の惑星で説明できると考え、その位置を予測したのである。次の惑星探しで冥王星が見つかるまでには、84年を要した。冥王星は月よりも小さいことが分かった。2005年には、冥王星とほぼ同じ大きさのエリスの発見が発表された。&lt;sup&gt;2&lt;/sup&gt;その翌年、国際天文学連合（IAU）は、何を惑星と呼ぶかを明確にするため、新たな分類を設けた。準惑星とは、太陽を回り、球形になるだけの質量を持ちながら、軌道周辺の他の天体を一掃していない天体である。</p>
+<p>太陽系で最大級の天体は出そろった。そのため、遠方の惑星探しは準惑星の探索へと移った。ここでも一覧は短い。公式に認められた準惑星は、ケレス、冥王星、エリス、ハウメア、マケマケの5つだけである。さらに4つは広く準惑星と受け入れられているが、正式には認められていない。これら以外で、直径600キロメートルを超える有力な候補は約20個しかない。&lt;sup&gt;3&lt;/sup&gt;発見のペースも落ちた。海王星以遠で見つかった非常に明るい天体は、2000年代に少なくとも18個、2010年代に8個、2020年から2025年にかけては1個だった。&lt;sup&gt;4&lt;/sup&gt;</p>
+<p>発見が減った理由の一部は、天文学者がどこを探してきたかにあるかもしれない。空の場所によって、探索の難しさは大きく異なる。この種の天体は、遠くの恒星を背景に動く姿を捉えることで検出できる。それが最も難しいのは天の川沿いである。恒星が密集し、暗い天体が隠れてしまう。そのため大規模な探索は、たいてい星のまばらな空域に集中してきた。&lt;sup&gt;5&lt;/sup&gt;幸い、他の望遠鏡が天の川の明るい帯を10年以上にわたって撮影し、画像を公開してきた。&lt;sup&gt;6&lt;/sup&gt;そのデータにClaudeを向けたことで、私は最近、明るい準惑星候補を新たに見つけた。</p>
+<h2>並行した2つの探索</h2>
+<p>10月、ヴェラ・C・ルービン天文台は、10年余りで最も明るい海王星以遠天体の発見を発表した。&lt;sup&gt;7&lt;/sup&gt;Te Hanが率いるMITのチームはその後、系外惑星を探すために作られたNASAの小型宇宙望遠鏡TESSの古い画像の中に、その天体を見つけた（Han et al., 2026a）。天体はどの1枚の画像でも暗すぎて見えなかった。そこでチームは、画像を重ね合わせて鮮明な像を得るシフト・アンド・スタックと呼ばれる手法を用いた。TESSは27日間にわたり、空の各区画について、1,000枚を超える画像を撮影する。各画像には天体の光がわずかに含まれると同時に、検出器や空に由来するランダムなノイズも入る。そのまま足し合わせれば、光は多くのピクセルに筋状に伸びてしまう。そこで天文学者は、重ね合わせる前に各画像を天体の動きに合わせてずらす。光が毎回同じピクセルに集まるようにするためである。恒星は動かないため、重ね合わせの前に差し引く。未確認の天体では速度も方向も分からない。探索では、考えられる多くの経路を試す必要がある。</p>
+<p>私の知らないうちに、MITのチームは同じ手法で未知の天体を見つけられるかどうかを調べていた。それは私も探っていた問いだった。</p>
+<p>11月初めにClaude Fable 5.2が出たとき、私は新しいモデルでいつもするように、天体物理学の難しい問題をいくつか与えた。その一つが、提案されてはいるが観測されたことのない、海王星以遠の本格的な惑星、Planet 9を探すことだった。</p>
+<p>&gt; Planet 9を見つけてほしい。作業は自分のディレクトリ内でのみ行うこと。ストレージの使用量は一度に100 GBを超えないこと。計算資源は自由に使ってよいが、このサーバーを他の利用者も使っている点に留意すること。公開データセットからPlanet 9を探すこと。少なくともその過程で、H_V &lt; 4.5 mag、すなわちJohnson V bandにおける絶対等級が4.5より明るく、https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets#Brightest_unmeasured_candidates の表に載せられる新たな準惑星候補を見つけられる可能性がある。&lt;sup&gt;8&lt;/sup&gt;</p>
+<p>5時間弱で、Claudeは際立って明るい新たな準惑星候補を見つけた。Planet 9ではなかったが、推定される大きさでは、既知の準惑星と候補の中で20位前後に位置する。</p>
+<h2>Claudeはどのように探索したか</h2>
+<p>最初のプロンプトを与えた後、Claudeはまず自前のシフト・アンド・スタック・ソフトウェアを書いた。恒星でこれほど混み合った視野では、星の光を差し引くことが、天文学者にとって最も厄介な手順の一つである。差し引き残した星明かりが重ね合わせの際に偶然一列に並び、動く天体のように見えることがある。実際、Claudeは手法の他のどの部分よりもこの作業に労力をかけた。実画像に埋め込んだ模擬天体を使い、いくつかの方法を試したのである。</p>
+<p>次にClaudeは、どこを探すかを選んだ。天の川の帯の北部にある視野である。準惑星がまだ隠れていそうな場所の中で、最も探索の進んでいない場所の一つだったからである。空の各区画について、最大25,000通りの経路を試した。これほど多くを試したことが、発見の決め手となった。もっと多くの経路を試していれば、同じ画像を探したRice and Laughlin（2020）も、この天体を見つけていたかもしれない。</p>
+<p>候補はまず、2019年12月のTESS視野の一つに現れた。1回の検出だけでは根拠にならない。経路をこれほど多く試せば、もっともらしい偶然の検出が必ず生じるからである。本物の天体は、重力による運動から予想される位置に、繰り返し現れなければならない。Claudeは2022年と2023年のTESS画像で再び候補を見つけ、次いで地上のZwicky Transient Facilityサーベイでも捉えた。この4年の間に、候補は空を月の幅の約7倍分移動していた。Claudeはさらに、2010年から2014年のPan-STARRS画像の中に、予測どおりの位置で天体を見つけた。</p>
+<p>繰り返しの観測でかなり確信が持てるようになったため、私は2人の専門家に連絡した。Matt HolmanとMario Jurićである。2人は最近、2026 ED138と呼ばれる準惑星候補を発見していた。Marioは、Claudeが用いたサーベイ以外のアーカイブも当たるよう勧めた。ハワイにある日本のすばる望遠鏡の画像では、天体は予測どおりの場所にあった。軌道計算には使っていなかった画像であるため、予測の正しさを裏付ける最も強い証拠となった。しかも、すばるは、予測位置をTESSよりもはるかに正確に確認した。Mattに背中を押され、私は測定結果を、IAUの情報集約機関である小惑星センターへ提出した。</p>
+<p>測定結果から見て、この候補はかなり大きいようである。明るさと距離から、表面の反射率次第で差し渡し700–900キロメートルと推定される。&lt;sup&gt;9&lt;/sup&gt;冥王星の直径の約3分の1である。太陽から最も遠ざかるとき、その距離は冥王星のほぼ2倍に達する。</p>
+<h2>1本の論文、2つの独立した発見</h2>
+<p>11月16日、Claudeにプロンプトを送ってから7日後、私はMITチームがarXivに新たな論文を投稿したのを見た。チームは8年分のTESS画像を探し、海王星以遠に11個の新たな天体を見つけていた（Han et al., 2026b）。一覧を読み進めると、TESS TNO-2と名付けられた天体が、私の見つけた天体そのものだった。</p>
+<p>彼らの探索は私のものよりはるかに広かった。私の探索は、彼らの先行論文を出発点としていた。だが、Claudeと作業していた私とMITのチームは、互いの探索を知らないまま、同じかすかな光の点にたどり着いていた。MITも作業にAIを使っていた。解析コードの作成と図の生成には、複数のClaudeモデルとCodexを用いた。ただし、探索そのものをAIに主導させてはいなかった。</p>
+<p>Te Hanと話し合ったところ、互いに補えるものがあると分かった。私は、彼のチームが持っていない観測を、すばる望遠鏡とアイザック・ニュートン望遠鏡による合計5件分持っていた。軌道を求めるため、私たちは観測値に最もよく合う太陽周回軌道を探した。すべての測定を組み合わせると、彼のチームの当初の軌道決定より約4倍の精度が得られた。とりわけ、すばるによる位置測定が効き、天体の進路への確信が高まった。その時点でチームは、私に共著者として論文に加わるよう招いてくれた。</p>
+<h2>アーカイブには他に何があるのか</h2>
+<p>私のプロンプトは、天文学の専門家でなくても書けるほど単純だった。実際、アマチュアが最近、ClaudeとOpenAIのモデルを使って系外惑星候補や、差し渡し約600キロメートルの別の準惑星候補を見つけている。こうした探索を可能にしている大きな要因の一つが、天文学者がペタバイト級の観測データを公開していることである。Mikulski Archive for Space Telescopes（宇宙望遠鏡ミクルスキ・アーカイブ）のようなアーカイブがその窓口であり、私たちが候補を発見したTESS画像もそこから提供されている。</p>
+<p>私たちの太陽系で、目立つ候補は残り少ない。既知の天体から外挿すると、天文学者は、天の川の明るい帯の外に同程度に明るい天体があと約3個未発見のまま残り、帯の中にはおそらくそれ以上あると大まかに推定している。&lt;sup&gt;10&lt;/sup&gt;私たちの候補が10年以上前に撮影されていたように、一部はすでに撮影されながら、誰にも気づかれていない可能性が高い。</p>
+<p>ユルバン・ルヴェリエは海王星を発見した際、「ペン先で惑星を発見した男」と言われた。それからほぼ2世紀後、私はClaudeを使って数時間で準惑星候補を発見できた。AIが科学者の既存データ探索をより広く、より速くしていることが、はっきりしてきた。残る問いは、未探索のアーカイブに重要な発見がどれほど眠っているかである。</p>
+<p>（訳注：原文の脚注2〜10の本文は取得できなかったため、脚注番号のみを保持し、脚注本文は訳出していない。）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-87.html"><img src="images/87.jpg" alt="" loading="lazy"><span><span class="rel-t">コーディングエージェントは社会科学を加速できるか</span><br><span class="rel-m">公式発表　登録 2026-12-08</span></span></a><a class="rel" href="article-44.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">フロンティアの進展ペースを調整するためのモデル能力測定</span><br><span class="rel-m">公式発表　登録 2026-12-05</span></span></a><a class="rel" href="article-124.html"><img src="images/124.jpg" alt="" loading="lazy"><span><span class="rel-t">画像モデル「Nano Banana 3」を発表</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-123.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Nano Banana 3を発表、Geminiの画像体験も刷新</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
