@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Meta、小型プロプライエタリモデル「Muse Ember 1.1」の更新版を発表――タスク当たりコストを半減</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Meta、小型プロプライエタリモデル「Muse Ember 1.1」の更新版を発表――タスク当たりコストを半減</h1>
+<p class="title-en">Meta launches updated small proprietary model Muse Ember 1.1, cutting per-task costs in half</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span></span><span>Technology</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="118" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Metaは軽量マルチモーダルモデル「Muse Ember 1.1」を発表し、コーディングやエージェント処理、文書読み取りの性能を高めながら、タスク当たり推定コストをほぼ半減させた。価格は12月15日まで無料、その後は入力／出力100万トークン当たり0.07ドル／0.35ドルとなり、キャッシュ入力は0.002ドルへ下がり、20万トークン超の3倍割増も廃止される。Artificial Analysis Intelligence Indexでは40.8（タスク当たり0.077ドル）を記録し、Claude Haiku 5.5とGPT-6 Lunaを上回った。長文脈でもコスト曲線が平坦化され、100万トークン時のプリフィルは1.9倍、デコードは3.5倍に抑えられる。ただし重みは非公開のプロプライエタリAPIモデルであり、データ主権を重視する組織はオープンウェイト代替案との比較が必要である。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Muse Ember 1.1は12月15日まで無料、その後は入力／出力100万トークン当たり0.07ドル／0.35ドル、キャッシュ入力0.002ドルで、20万トークン超の割増が廃止される。</li><li>Artificial Analysis Intelligence Index v5.0.2で40.8（タスク当たり0.077ドル）を記録し、Ember 1.0（36.1、0.136ドル）、Claude Haiku 5.5（36.5、0.411ドル）、GPT-6 Luna（27.9、0.152ドル）を上回る。</li><li>長文脈コストが平坦化され、100万トークン時の相対プリフィル・コストは11.9倍から1.9倍、デコードは13.1倍から3.5倍へ下がり、デコード遅延はトークン当たり最大15ミリ秒である。</li><li>AutomationBench-AAは42.2、Terminal-Bench 4.1-AAは54.0へ上昇したが、FrontierCode 2.0.1-AAではHaiku 5.5（34.9）がEmber 1.1（29.7）を上回る。</li><li>Meta Model APIとMuse Codeのほか、Google Cloud、Cloudflare、Oracle、OpenCode、OpenRouter、Vercel、Boxで利用できる。</li><li>安全性評価はMeta Superintelligence Scaling Frameworkの下で実施され、化学・生物、サイバーセキュリティ、制御喪失の各区分で緩和後に高リスク閾値を下回ったとMetaは述べる。</li><li>重みは非公開のプロプライエタリAPIモデルであり、Apache 2.0やMITのオープンウェイトモデルが持つ検査・オンプレミス調整・エアギャップ導入の自由はない。</li><li>独立検証は未了であり、Artificial Analysisの公開カードは発表時点でEmber 1.0の数値から未更新であったため、実請求額との一致は今後の確認を要する。</li></ul>
+<p>FacebookやInstagram、WhatsAppなどを傘下に持つソーシャルネットワーキング大手のMetaは本日、軽量マルチモーダルAI（人工知能）モデルの更新版「Muse Ember 1.1」を発表した。コーディング、エージェント処理、文書読み取りの各スコアを改善し、ベンチマーク上のタスク当たり推定コストをほぼ半分に切り下げた。</p>
+<p>このモデルは、Metaのクラウド型アプリケーション・プログラミング・インターフェース（API）を通じて最初の1週間は無料で利用できる。その後は、キャッシュされていない入力／出力トークン100万件当たり0.07ドル／0.35ドルに戻る。Muse Emberの0.10ドル／0.50ドルから30％下がった水準である。</p>
+<p>キャッシュされた入力の読み取りはさらに大きく値下げされ、50％減の100万トークン当たり0.002ドルとなる。Metaはまた、20万トークンを超えるプロンプトに課していた従来の3倍の割増料金を廃止する。Metaの資料によれば、これによりMuse Ember 1.1は市場で最も効率的で費用対効果の高いモデルの一つとなる。「パレート」型のコスト対知能の比較プロットでは、前任のMuse Ember 1.0に加え、プロプライエタリ（独自仕様）の競合であるOpenAIのGPT-6 LunaとAnthropicのClaude Haiku 5.5を上回る。</p>
+<p><em>Meta Muse Ember 1.1のパレート型チャート（クレジット：Meta）</em></p>
+<p>今回の更新は、エンタープライズAI導入の転換点に重なる。最大の費目はいまや単一のフロンティア級プロンプトではない。エージェントが裏側で発する何百回もの反復的なツール呼び出し、ファイル参照、テスト実行である。</p>
+<p>25万6000トークンのプロンプトの生成トークン当たりコストを、1カ月前の4万8000トークンのプロンプトとほぼ同水準にすることで、Metaは競合プラットフォームで本番請求額を静かに膨らませる隠れた価格の崖を直接狙う。</p>
+<p>エンタープライズのリーダーと開発者にとって、この発表は3つの即時行動を示す。詳細は本分析の末尾に記す。12月15日までの無料API期間を活用して範囲を限定したサブエージェントのワークフローをベンチマークすること。競合が依然として高額な割増料金を課す長文プロンプトのルーティング規則を点検すること。Metaの攻めたホスト型料金が、Apache 2.0とMITのオープンウェイト代替案が持つデータ主権上の利点を上回るかを判断することである。</p>
+<h2>技術：長文脈コスト曲線の平坦化</h2>
+<p>MetaはMuse Emberの仕様表を引き延ばす道を選ばなかった。モデルは前任と同じく、テキスト、画像、音声、動画、PDFのネイティブ入力を維持する。その代わり、基盤のサービング・アーキテクチャを再構築した。文脈が伸びても長文プロンプトが計算コストを急騰させないようにするためである。</p>
+<p>AIエージェントの文脈ウィンドウを、参照用バインダーで覆われた机と考えてほしい。多くのトランスフォーマー・アーキテクチャでは、机にバインダーを1冊追加するたびに、モデルは次の単語を書く前に山全体を走査するため、不釣り合いなエネルギーを費やす。</p>
+<p>Muse Ember 1.0では、3万2000トークンの基準（トークン当たり相対コスト1.0倍）から100万トークンへ拡大すると、相対プリフィル・コストは11.9倍に、相対デコード・コストは13.1倍に押し上げられた。</p>
+<p>Muse Ember 1.1では、Metaが計測したGPU（グラフィックス処理装置）サービング・スループットにより、その100万トークンのプリフィル・コストは1.9倍に、デコード・コストは3.5倍に下がる。デコード遅延はトークン当たり最大15ミリ秒に抑えられる。</p>
+<p>「効率の大きな跳躍がある。より効率的なアーキテクチャにより、長文脈のスケーリングがはるかに良くなる（25万6000トークンの文脈は、生成トークン当たりでいまやMuse Ember 1.0の4万8000トークンとほぼ同コストである）」。Metaの最高AI責任者（Chief AI Officer）Alexandr WangはXのローンチ・スレッドでこう書いた。</p>
+<p>こうしたサービング面の改善は、Metaの評価スイート全体での幅広い精度向上と並んで現れる。同スイートは、最大推論努力（maximum reasoning effort）のMuse Ember 1.1を、Muse Ember 1.0、AnthropicのClaude Haiku 5.5、OpenAIのGPT-6 Lunaと比較計測する。</p>
+<p><strong>汎用知能：</strong> Artificial Analysis Intelligence Index v5.0.2で、Muse Ember 1.1はタスク当たり推定0.077ドルで40.8（四捨五入で41）を記録した。Muse Ember 1.0のタスク当たり0.136ドルで36.1から上昇し、Claude Haiku 5.5（タスク当たり0.411ドルで36.5）とGPT-6 Luna（タスク当たり0.152ドルで27.9）を上回った。Vals Indexでは、Ember 1.1は58.1から61.7へ上昇した。</p>
+<p><strong>エージェント・ワークフロー：</strong> 模擬業務ソフトウェア全体でのエンドツーエンド実行を試すAutomationBench-AAで、Ember 1.1は37.8から42.2へ上昇した。GPT-6 Luna（20.2）の2倍超、Claude Haiku 5.5（13.9）の3倍超である。Agents’ Last Exam（66.4）、Personal Superintelligence Index（50.6）、Agent Arena Index（1125）でも首位に立つ。</p>
+<p><strong>コーディング：</strong> Ember 1.1はTerminal-Bench 4.1-AAで最も急な上昇を示し、41.9から54.0へ跳躍した（Haiku 5.5は33.3、Lunaは12.6）。Coding Agent Index-AAでは46、Arena-3DではElo 1690に到達した。注目すべき例外が一つ残る。FrontierCode 2.0.1-AAではClaude Haiku 5.5が34.9で首位を保ち、Ember 1.1は29.7である。</p>
+<p><strong>マルチモーダルとデスクトップ利用：</strong> Ember 1.1はGDP.pdf-AAで22.8から27.4へ改善した。OSWorld 2.1では部分点75.7／二値合格率39.1に到達し、Ember 1.0の69.5／33.8から上昇した。</p>
+<h2>製品：大量処理のサブエージェントとして構築</h2>
+<p>MetaはMuse Ember 1.1を、単独のフロンティア級の頭脳ではなく、マルチエージェント構成内部のワーカー・モデルとして明確に位置づける。「サブエージェントとして特にうまく機能する。Muse Wonderのような大型モデルが計画を担い、Muse Emberが反復タスクを引き受ける」。公式のAI at MetaアカウントはXにこう投稿した。</p>
+<p>Metaの最高経営責任者（CEO）Mark Zuckerbergは発表を経済面から位置づけた。Xで「Muse Ember 1.1が利用可能になり、パレート・フロンティアを押し広げている。Meta Model APIで来週は無料である」と述べた。</p>
+<p>開発者は、Meta Model APIとMetaのターミナル・コーディング環境Muse Code（`curl -fsSL dev.meta.ai/install.sh | bash`でインストール可能）を通じて、muse-ember-1.1へ直ちにアクセスできる。Google Cloud、Cloudflare、Oracle、OpenCode、OpenRouter、Vercel、Boxといったパートナー・プラットフォーム経由でも利用できる。</p>
+<p>モデルは2026年12月15日まで無料で使用できる。The Defiantが報じたMetaの価格文書によれば、太平洋時間午後11時59分に終了する。</p>
+<p>その販促週が終わると、課金は100万トークン・ウィンドウ全体にわたる新しい定額レート表へ移る。会話履歴が閾値を越えた瞬間にリクエスト総コストを3倍にしていた20万トークンの崖は消える。従来は100万トークン当たり入力0.30ドル、出力1.50ドル、キャッシュ入力0.012ドルであった。</p>
+<p>安全性についてMetaは、Muse Ember 1.1がMeta Superintelligence Scaling Frameworkの下で評価を受けたと述べる。化学・生物、サイバーセキュリティ、制御喪失の各リスクにわたる評価であり、緩和後はいずれの区分でも高リスク閾値を下回った。Metaのフラッグシップ・モデルと同じ中核的安全性訓練とAPIガードレールで動作するという。</p>
+<h2>比較分析：小型競合に対するMuse Ember 1.1の位置</h2>
+<p>MetaはMuse Emberのパラメータ数と重みを非公開としている。このため最も意味のある評価方法は、ワークロード区分、APIコスト、長文脈の振る舞い、速度、導入の柔軟性によるものである。プロプライエタリ小型モデルと最近のオープンウェイト勢の双方に対して、Muse Ember 1.1はタスク当たり0.10ドル未満の階層を作り替える。</p>
+<p>| モデル | 開発元 | ライセンス／重み | 文脈ウィンドウ | 基本API価格（入力／出力／キャッシュ、100万件当たり） | 長文脈割増 | AA Index v5（タスク当たりコスト） | 報告された出力速度 || --- | --- | --- | --- | --- | --- | --- | --- || Muse Ember 1.1（max） | Meta | プロプライエタリ（APIのみ） | 100万（105万） | 0.07ドル／0.35ドル／0.002ドル | なし（100万まで定額） | 40.8（0.077ドル） | デコード下限15ミリ秒／トークン以下（Ember 1.0：324トークン／秒） || Claude Haiku 5.5（max） | Anthropic | プロプライエタリ（APIのみ） | 100万 | 0.10ドル／0.50ドル／0.01ドル | 10万超で5倍（0.50ドル／2.50ドル） | 36.5（0.411ドル） | 40〜242トークン／秒（ハーネス／階層で変動） || GPT-6 Luna（max） | OpenAI | プロプライエタリ（APIのみ） | 105万 | 0.10ドル／0.50ドル／0.01ドル | 27万2000超で入力2倍／出力1.5倍（0.20ドル／0.75ドル） | 27.9（0.152ドル） | 約121〜129トークン／秒 || Gemini 4 Hydrogen（high） | Google | プロプライエタリ（APIのみ） | 100万 | 1.50ドル／7.50ドル（キャッシュ95％割引） | なし（100万まで定額） | 51（1.87ドル） | 172トークン／秒 || Qwen4-35B-A3B（xhigh） | Alibaba | Apache 2.0（オープンウェイト） | 100万 | 約0.06ドル／0.36ドル（OpenRouter） | プロバイダ依存 | 25（0.55ドル） | 高速ローカル（アクティブ3B／総計57B） || DeepSeek-V4.1-Flash-1017 | DeepSeek | MIT（オープンウェイト） | 100万 | オフピーク0.15ドル／0.60ドル（ピーク0.30ドル／1.20ドル）；キャッシュ0.003〜0.006ドル | 記載なし | 33（約0.60ドル） | 高スループットMoE（専門家混合） || MiMo-V2.6-Flash | Xiaomi | MIT（オープンウェイト） | 100万 | 0.14ドル／0.28ドル／0.0028ドル | 記載なし | 27（約0.13ドル） | 高速フラッシュ階層 || Muse Glimmer（30B） | Meta | Apache 2.0（オープンウェイト） | ローカル／API | セルフホスト | 該当なし | ローカル・エージェント階層 | ハードウェア依存 |</p>
+<h3>Meta Muse Ember 1.1 対 プロプライエタリ競合</h3>
+<p>定価だけでも、Ember 1.1はAnthropicのClaude Haiku 5.5とOpenAIのGPT-6 Lunaの双方を、基本トークンで30％、キャッシュ入力読み取りで80％下回る。</p>
+<p>実際のエージェント記録では差は急激に広がる。OrcaRouterの価格分析が指摘するように、Haiku 5.5はプロンプトが10万トークンを越えた瞬間に5倍の料金跳躍を引き起こし、入力0.50ドル、出力2.50ドルとなる。GPT-6 Lunaは27万2000トークン超で0.20ドルと0.75ドルへ上がる。</p>
+<p>Ember 1.1にはそのような罰則がない。一方、GoogleのGemini 4 Hydrogenは100万トークン定額料金と、はるかに高い汎用知能（high努力で51、xhighで54、毎秒172トークンで動作）を提供する。しかし100万トークン当たり1.50ドル／7.50ドル、high努力でタスク当たり1.87ドルであり、タスク当たりではEmber 1.1の約24倍の高さの中位予算帯に位置する。</p>
+<h3>Muse Ember 1.1 対 オープンウェイト・モデル</h3>
+<p>タスク当たりAPI効率が主たる制約である場合、Ember 1.1はArtificial Analysis Intelligence Indexで現在のオープンウェイト低価格モデルを楽に上回る。</p>
+<p>Apache 2.0ライセンスのAlibaba Qwen4-35B-A3Bは、Ember 1.1のおおよそのトークン当たりAPI価格（OpenRouterで約0.06ドル／0.36ドル）と並び、24GBメモリのMacBook Airでオフライン動作する。それでもタスク当たり0.55ドルでスコアは25である。</p>
+<p>DeepSeek-V4.1-Flash-1017（MITライセンス）はタスク当たり約0.60ドルで33に到達する。XiaomiのMiMo-V2.6-Flash（MITライセンス）はタスク当たり約0.13ドルで27を記録する。</p>
+<p>Ember 1.1の速度とスコアの独立検証はまだ保留中である点に留意が必要である。OrcaRouterが発表当日に観察したように、Artificial Analysisの公開カードはまだMuse Ember 1.0の出力毎秒324トークンとタスク当たり0.14ドルという数値を超えて更新されていなかった。</p>
+<h3>VentureBeat フロンティアAIモデルAPI価格比較：2026年12月8日</h3>
+<p>| モデル | 入力（ドル／100万） | 出力（ドル／100万） | 合計（ドル／100万） | 出典 || --- | --- | --- | --- | --- || Muse Ember 1.1 — 2026年12月15日まで無料 | 0.00ドル | 0.00ドル | 0.00ドル | Meta || Muse Spark 1.2／1.3 Contributor | 0.10ドル | 0.20ドル | 0.30ドル | Meta || MiMo-V2.6-Flash | 0.14ドル | 0.28ドル | 0.42ドル | Xiaomi || Muse Ember 1.1 — 2026年12月16日開始 | 0.07ドル | 0.35ドル | 0.42ドル | Meta || GPT-6 Luna | 0.10ドル | 0.50ドル | 0.60ドル | OpenAI || Claude Haiku 5.5 — プロンプト10万トークン以下 | 0.10ドル | 0.50ドル | 0.60ドル | Anthropic || DeepSeek-V4.1-Flash-1017 — オフピーク | 0.15ドル | 0.60ドル | 0.75ドル | DeepSeek || MiniMax-M3.1-Flash | 0.15ドル | 0.60ドル | 0.75ドル | MiniMax || MiMo-V2.6-Pro | 0.435ドル | 0.87ドル | 1.305ドル | Xiaomi || MiniMax-M3 | 0.30ドル | 1.20ドル | 1.50ドル | MiniMax || LongCat-2.5 — Vercel経由割引料金 | 0.30ドル | 1.20ドル | 1.50ドル | Vercel || DeepSeek-V4.1-Flash-1017 — ピーク時間 | 0.30ドル | 1.20ドル | 1.50ドル | DeepSeek || Claude Haiku 5.5 — プロンプト10万トークン超 | 0.50ドル | 2.50ドル | 3.00ドル | Anthropic || Amazon Ergo-1.0 — グローバル推論 | 1.00ドル | 3.00ドル | 4.00ドル | Amazon AWS || Amazon Ergo-1.0 — 米国限定推論 | 1.10ドル | 3.30ドル | 4.40ドル | Amazon AWS || Muse Spark 1.1／1.2／1.3 | 1.25ドル | 4.25ドル | 5.50ドル | Meta || Muse Spark Open — Together AIサーバーレス | 1.25ドル | 4.25ドル | 5.50ドル | Together AI || GLM-5.3 | 1.40ドル | 4.40ドル | 5.80ドル | Z.AI || Grok 4.7 — プロンプト20万トークン以下 | 2.00ドル | 6.00ドル | 8.00ドル | xAI || Qwen3.8-Max | 2.00ドル | 6.00ドル | 8.00ドル | QwenCloud || Gemini 4 Hydrogen | 1.50ドル | 7.50ドル | 9.00ドル | Google || GPT-6 Sol — Standard、入力27万2000以下 | 2.00ドル | 10.00ドル | 12.00ドル | OpenAI || GPT-6.2 Sol — Standard、入力27万2000以下 | 2.00ドル | 10.00ドル | 12.00ドル | OpenAI || Claude Sonnet 5.5 | 2.00ドル | 10.00ドル | 12.00ドル | Anthropic || Kimi K3.1 Pro | 2.00ドル | 10.00ドル | 12.00ドル | Moonshot AI || Grok 4.7 — プロンプト20万トークン超 | 4.00ドル | 12.00ドル | 16.00ドル | xAI || Grok 4.7 Fast（Cursor）— 入力25万6000以下 | 4.00ドル | 12.00ドル | 16.00ドル | Cursor || GPT-5.4 | 2.50ドル | 15.00ドル | 17.50ドル | OpenAI || Gemini 4 Neon | 3.00ドル | 15.00ドル | 18.00ドル | Google || GPT-6 Sol — Standard、入力27万2000超 | 4.00ドル | 15.00ドル | 19.00ドル | OpenAI || GPT-6.2 Sol — Standard、入力27万2000超 | 4.00ドル | 15.00ドル | 19.00ドル | OpenAI || Claude Opus 5.5 | 4.00ドル | 20.00ドル | 24.00ドル | Anthropic || Grok 4.7 Fast（Cursor）— 入力25万6000超、50万まで | 6.00ドル | 18.00ドル | 24.00ドル | Cursor || Gemini 4 Argon | 4.00ドル | 20.00ドル | 24.00ドル | Google || Muse Wonder 1.0 | 4.00ドル | 20.00ドル | 24.00ドル | Meta || Gemini 4 Carbon | 4.00ドル | 20.00ドル | 24.00ドル | Google || GPT-6 Sol — Fast、入力27万2000以下 | 4.00ドル | 20.00ドル | 24.00ドル | OpenAI || GPT-6.2 Sol — Fast、入力27万2000以下 | 4.00ドル | 20.00ドル | 24.00ドル | OpenAI || Sakana Fugu Ultra（27万2000以下） | 5.00ドル | 30.00ドル | 35.00ドル | Sakana AI || GPT-6 Sol — Fast、入力27万2000超 | 8.00ドル | 30.00ドル | 38.00ドル | OpenAI || GPT-6.2 Sol — Fast、入力27万2000超 | 8.00ドル | 30.00ドル | 38.00ドル | OpenAI || Claude Opus 5.5 — Fastモード | 8.00ドル | 40.00ドル | 48.00ドル | Anthropic || Claude Fable 5.2／Claude Mythos 5.2 | 8.00ドル | 40.00ドル | 48.00ドル | Anthropic || GPT-6.2 Astra — Standard、入力27万2000以下 | 8.00ドル | 40.00ドル | 48.00ドル | OpenAI || Claude Fable 5.1／Claude Mythos 5.1 | 10.00ドル | 50.00ドル | 60.00ドル | Anthropic || GPT-6 Astra — Standard、入力27万2000以下 | 10.00ドル | 50.00ドル | 60.00ドル | OpenAI || GPT-6.2 Astra — Standard、入力27万2000超 | 16.00ドル | 60.00ドル | 76.00ドル | OpenAI || GPT-6 Astra — Standard、入力27万2000超 | 20.00ドル | 75.00ドル | 95.00ドル | OpenAI || GPT-6.2 Astra — Fast、入力27万2000以下 | 16.00ドル | 80.00ドル | 96.00ドル | OpenAI || GPT-6 Cyber | 20.00ドル | 100.00ドル | 120.00ドル | OpenAI || GPT-6 Astra — Fast、入力27万2000以下 | 20.00ドル | 100.00ドル | 120.00ドル | OpenAI || GPT-6.2 Astra — Fast、入力27万2000超 | 32.00ドル | 120.00ドル | 152.00ドル | OpenAI || GPT-6 Astra — Fast、入力27万2000超 | 40.00ドル | 150.00ドル | 190.00ドル | OpenAI |</p>
+<p>無料ローンチ期間が終わった後も、Muse Ember 1.1はXiaomiのMiMo-V2.6-Flashと並び、本比較で最も安い標準価格モデルとなる。基準料金ではGPT-6 LunaとClaude Haiku 5.5を30％下回り、DeepSeek-V4.1-Flashのオフピーク料金とMiniMax-M3.1-Flashを44％下回る。Metaのさらに安いMuse Spark Contributor階層とは異なり、Ember 1.1は顧客に自社コンテンツでの訓練許可をMetaへ与えるよう求めない。</p>
+<p>エンタープライズ開発者にとっておそらくより重要であるのは、長文脈割増の廃止である。前任と比較すると、Ember 1.1は入力20万トークンまでのリクエストでトークン価格合計を30％下げ、その閾値を超えるリクエストでは76.7％下げる。</p>
+<h2>ライセンスとガバナンス：プロプライエタリAPIの効率 対 オープンウェイトの制御</h2>
+<p>Muse Ember 1.1は厳密にプロプライエタリで、API提供のモデルである。MetaはEmber系列について、ダウンロード可能な重みもオープンソース・ライセンスも公開していない。</p>
+<p>実際面では、企業はモデル重みを検査できない。オンプレミスで私的にファインチューニングもできない。エアギャップ（外部ネットワークから隔離された）ネットワーク内部へ導入もできない。こうした能力は、Apache 2.0（Qwen4-35B-A3BとMeta自社の30B Muse Glimmerが使用）やMIT（DeepSeek-V4.1-FlashとMiMo-V2.6-Flashが使用）のような寛容なライセンスが保証するものである。これらのライセンスは、売上上限や利用規約による門番なしに、商用改変と再配布を認める。</p>
+<p>ホスト型APIを使う用意のあるチームについて、Metaの商用条件は標準的なエンタープライズ・プライバシーの懸念に応える。MetaのAPI文書は、StandardモードのAPIコンテンツがモデル訓練から除外されると述べる。Metaは有効化されたアカウント向けに、別途ゼロデータ保持（zero-data-retention）条件も提供する。</p>
+<p>それでも、厳格なデータ所在地規則に縛られる組織は、Ember 1.1の極端に安いホスト型コストを、Apache 2.0またはMITモデルのセルフホストに伴うハードウェアと運用の費用と天秤にかけねばならない。あるいは、Metaの8160億パラメータ Muse Spark Openへ格上げする選択肢もある。同モデルはカスタムのMuse Model Licenseと利用規約（acceptable use policy）を伴う。</p>
+<h2>LlamaからMuseへのMetaの長い道のり</h2>
+<p>Muse Ember 1.1は、2026年を通じたMetaのAI組織の大規模な戦略刷新における最新の節目である。</p>
+<p>Llamaファミリーを通じて長年、シリコンバレーにおけるオープンウェイトAIの旗手として自らを定義してきたMetaは、Meta Superintelligence Labs（MSL）を設立した。Scale AIの共同創業者で最高経営責任者（CEO）を務めたAlexandr Wangを最高AI責任者として迎え、プロプライエタリ・フロンティアで直接競うため、2026年の資本支出として1150億ドルから1350億ドルを投じる約束をした。</p>
+<p>VentureBeatのMuse展開報道が年間を通じて追ってきたように、MetaはMuseラインナップを急速に構築した。</p>
+<ul><li><strong>2026年4月〜7月：</strong> MetaはMuse Sparkを、Meta AI内部とプライベートAPIにおけるプロプライエタリ・モデルとして披露した。7月にはSpark 1.1で公開APIプレビューを開いた。</li><li><strong>2026年8月：</strong> MetaはSpark 1.2とMuse Codeで開発者ツール競争に参入した。Muse Codeは、永続的な非同期バックグラウンド・ジョブを持つターミナル・コーディング・エージェントである。その5日後、Apache 2.0ライセンスの30B Muse Glimmerにより、オープンウェイトへ部分的に回帰した。</li><li><strong>2026年9月〜10月：</strong> Spark 1.3が多段階ワークフローを研ぎ澄ました。その後Metaは、フラッグシップのMuse WonderとWonder Full階層を、セルフホスト型マルチモーダル導入向けのMuse Spark Openと並べて導入した。</li><li><strong>2026年11月〜12月：</strong> Metaは11月9日にMuse Ember 1.0を発表した。Wonder Fullを用いて訓練された最初の小型モデルである。これにより、高マージンのAPIフロンティアと超低価格サブエージェント階層にプロプライエタリ・モデルを置き、選択的なオープンウェイト公開で脇を固めるハイブリッド戦略が確立した。Ember 1.1は1カ月もたたずに到着した。Wangが「小さなホリデーの靴下詰め（a little holiday stocking stuffer）」と呼んだものである。Metaが推論の経済性を、生の知能と同じほど積極的に反復改善する意図を示す。</li></ul>
+<h2>初期のコミュニティ反応</h2>
+<p>発表は数時間前に届いたばかりであるため、第三者開発者の反応はMetaのローンチ画面にはまだ捉えられていなかった。</p>
+<p>それでも、開発者フォーラム全体に初期の話題はすでに現れている。Redditのr/opencodeコミュニティのユーザーは、この発表をステルス試験エンドポイントと素早く結びつけた。「Tinsel Alpha」がMuse Ember 1.1として明かされたと指摘した。r/SillyTavernAIのメンバーは、1週間の無料API期間を、コストゼロでモデルを試す即時の機会として挙げた。</p>
+<p>第三者による本格ベンチマーク、特にArtificial Analysisによる独立した遅延とトークン冗長性の確認が、本番の実請求額がMetaのローンチ主張と一致するかを明らかにする。</p>
+<h2>エンタープライズ・リーダーと開発者向けの実行可能な要点</h2>
+<p><strong>12月8日〜15日の無料期間を、検証可能なサブエージェント・タスクのシャドウA/Bテストに使うこと：</strong> Muse Ember 1.1を盲目的に本番へ入れ替えてはならない。大量で採点しやすい工程の一部を、現行モデルと並行してmuse-ember-1.1へ流すこと。たとえば、失敗した単一の継続的インテグレーション（CI）テストの調査、サポート・チケットの分類、スキャン済みPDFからのフィールド抽出である。<em>受理された</em>出力当たりのコストを計測すること。再試行とエスカレーションを含む。</p>
+<p><strong>長文脈ルーティングの崖を直ちに点検すること：</strong> 検索拡張生成（RAG）パイプライン、コーディング・エージェント、文書ワークフローが日常的に10万トークンを越える場合（Claude Haiku 5.5の5倍料金跳躍を引き起こす）、あるいは20万〜27万2000トークンを越える場合（Ember 1.0とGPT-6 Lunaが高階層を課す）、それらの呼び出しをEmber 1.1の定額価格へ移すことで、エンジニアに文脈の積極的な切り捨てを強いることなく単位コストを大幅に下げられる。</p>
+<p><strong>困難なエンジニアリング・マージと無人GUI（グラフィカル・ユーザー・インターフェース）操作は検証ゲートの背後に置くこと：</strong> Ember 1.1のTerminal-Bench 4.1-AA 54.0は強力なコーディング・ワーカーである。しかしHaiku 5.5はマージ可能なコードで依然として首位である（FrontierCode 2.0.1-AA：34.9対29.7）。Ember 1.1のOSWorld 2.1スコアは、部分点75.7から厳格な二値合否採点では39.1へ下がる。Ember 1.1を、Muse Wonder、Claude Opus 5.5、Gemini 4 Carbonのようなフロンティア級プランナーの下で実行サブエージェントとして組み合わせること。変更をコミットする前に、自動テストまたは人間の承認を求めること。</p>
+<p><strong>ライセンス姿勢をコンプライアンス境界に合わせること。</strong> Metaの訓練対象外Standard APIとゼロデータ保持条件が法務審査を満たす標準的なエンタープライズ・ワークロードでは、Ember 1.1は現在、ホスト型タスク当たりコストで打ち負かしにくい。プロプライエタリAPIが論外となる規制対象、主権重視、エアギャップ環境では、Apache 2.0またはMITの代替案をベンチマークすること。具体的には、ローカル／エッジ・ハードウェア向けQwen4-35B-A3B、セルフホスト型データセンター規模向けDeepSeek-V4.1-Flash、あるいはMeta自社のMuse Glimmerである。GPU所有の真の総コストと比較すること。</p>
+<h2>追加情報</h2>
+<ul><li><strong>説明：</strong> VentureBeatは、エンタープライズ意思決定者向けにAIニュース、イノベーション、リサーチを提供する。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-117.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグルのNano Banana 3が登場、AI画像の部分編集、8Kアップスケール、API経由のSVG出力が可能に</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-116.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">AI支援攻撃が3社に侵入、数週間前に修正済みの欠陥が入口か。CISOはパッチ適用をどこまで遅らせられるか</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-83.html"><img src="images/83.jpg" alt="" loading="lazy"><span><span class="rel-t">NSAの暗号警告後、元海軍の暗号専門家は鍵交換の更新をデジタル署名より優先するよう推奨</span><br><span class="rel-m">VentureBeat　登録 2026-12-08</span></span></a><a class="rel" href="article-84.html"><img src="images/84.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年の暗号大危機——何が起き、どう対応すべきか</span><br><span class="rel-m">VentureBeat　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half">https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
