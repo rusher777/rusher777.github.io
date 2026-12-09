@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>北ナトゥナ海の共同開発は国連海洋法条約上の暫定取極ではない</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>北ナトゥナ海の共同開発は国連海洋法条約上の暫定取極ではない</h1>
+<p class="title-en">North Natuna Sea Joint Development is not a Provisional Arrangement Under UNCLOS</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Aristyo Rizka Darmawan</span><span>Asia Maritime Transparency Initiative (AMTI)</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="214" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"></ul>
+<p>TitleJa: 北ナトゥナ海の共同開発は国連海洋法条約上の暫定取極ではないTitleEn: North Natuna Sea Joint Development is not a Provisional Arrangement Under UNCLOSPublishedDate: 2026-12-09OriginalUrl: https://amti.csis.org/north-natuna-sea-joint-development-is-not-a-provisional-arrangement-under-unclos/Category: Asia Maritime Transparency Initiative (AMTI)Tier: 第2類（分析・論考。精密翻訳→日本語推敲・原文照合の2工程）</p>
+<p>インドネシアと中国が北ナトゥナ海で進める共同開発を、国連海洋法条約（UNCLOS）が定める「暫定取極」とみなすことは誤りであり、誤解を招く。筆者は、中国外交部が同開発を海洋境界画定までの暫定取極と位置づけた主張に対し、少なくとも3つの理由から反論する。第1に、暫定取極は排他的経済水域（EEZ）と大陸棚について請求が重複し、画定が未了の場合に限られるが、北ナトゥナ諸島と海南島との距離は約950海里あり、請求の重複は地理的に生じ得ない。第2に、暫定取極の前提となる境界画定交渉自体が両国間に存在せず、インドネシアは中国との間に画定すべき海洋境界があると認めていない。第3に、中国が重複の根拠とする九段線の主張は、2016年の南シナ海仲裁裁判でUNCLOS上の根拠がないと判断された違法な主張であり、これを根拠に暫定取極を主張することはできない。筆者は、中国の説明が、違法な九段線の主張をUNCLOSの法的仕組みで覆い隠す「リーガル・ウォッシング（法的洗浄）」に当たる可能性があると結論づける。</p>
+<ul><li>UNCLOS第74条3項と第83条3項の暫定取極は、EEZまたは大陸棚の境界画定が未了で、請求が重複している場合にのみ適用される。</li><li>北ナトゥナ諸島と中国の海南島との距離は約950海里あり、EEZの上限200海里と大陸棚の350海里を合わせても届かないため、請求の重複は生じ得ない。</li><li>2016年の南シナ海仲裁裁判は、南沙諸島（スプラトリー諸島）の地形がUNCLOS上の「島」に当たらず、EEZや大陸棚を生じさせないと判断したため、南沙諸島を基線とする重複の主張も成り立たない。</li><li>インドネシアは、中国との間に画定すべき海洋境界があると認めておらず、2008年法律第43号でも中国は海洋境界を接する10カ国に含まれていない。画定交渉が存在しない以上、暫定取極も必要ない。</li><li>中国が重複の根拠とする九段線は、仲裁裁判でUNCLOS上の根拠がないと判断された主張であり、違法な主張を前提に暫定取極を主張することはできない。</li><li>筆者は、中国外交部の説明が九段線の主張をUNCLOSの仕組みで正当化する「リーガル・ウォッシング」に当たる可能性があると指摘する。</li></ul>
+<p>インドネシアと中国による北ナトゥナ海の共同開発を、国連海洋法条約（UNCLOS）上の暫定取極とみなすことは誤りであり、誤解を招く。さらに、違法な中国の九段線の主張を、UNCLOSの法的仕組みを用いて覆い隠す「リーガル・ウォッシング（法的洗浄）」に当たる可能性がある。</p>
+<p>インドネシアのプラボウォ・スビアント大統領は先週、バリ島で開かれた第1回ニュー・アジア・フォーラムで演説し、物議を醸した、北ナトゥナ海の共同開発に関するインドネシアと中国の声明——2024年に署名された共同声明の一部——が、習近平国家主席への自らの提案であったと改めて述べた（Antara News）。大統領はまた、先月の深圳訪問の数日前に、両国が共同開発に関する合意に署名したことも明らかにした（声明への評価についてはLowy Institute参照）。</p>
+<p>これらの新たな発言を受け、中国外交部の報道官は記者会見で、ナトゥナにおける共同開発事業に関するプラボウォ大統領の発言を歓迎し、同事業はUNCLOSが想定する、海洋境界画定までの暫定取極に当たると主張した（聯合早報）。報道官はまた、共同開発は関係国の法的立場に影響せず、中国の「争いを棚上げし、共同開発を進める」というアプローチと密接に合致すると述べた。</p>
+<p>筆者は、この説明は誤りであり、誤解を招くと考える。北ナトゥナ海の共同開発事業は、少なくとも3つの理由から、UNCLOS上の暫定取極とはみなせない。</p>
+<p>第1に、UNCLOSでは、暫定取極はEEZの境界画定が未了の場合について第74条3項に、大陸棚の海洋境界画定が未了の場合について第83条3項に、それぞれ定められている。現在、インドネシアはEEZについても大陸棚についても、中国との間に請求の重複はない。</p>
+<p>北ナトゥナ諸島と中国の海南島との距離は約950海里である。UNCLOSでは、EEZの請求は最大200海里、大陸棚は350海里（地理的条件による延長の可能性がある）であり、両者を合わせても950海里には届かない。したがって、請求の重複は生じ得ない。この地理的事実に基づけば、インドネシアと中国の間に請求の重複はあり得ない。</p>
+<p>中国が領有を主張する南沙諸島の地形を起点として測ることもできない。2016年の南シナ海仲裁裁判は、南沙諸島がUNCLOS上、法的に「島」とは分類できないと判断した。その結果、南沙諸島のすべての地形は12海里の領海を有するのみで、EEZや大陸棚を生じさせない。これらの地理的事実だけでも、インドネシアと中国が「請求の重複」という要件を満たさないことは明らかである。</p>
+<p>第2に、第74条3項と第83条3項のいずれにおいても、暫定取極を実施するには、両国が現に海洋境界の画定について交渉していることが前提となる。条文は次のように定める。「1の規定による合意が得られるまでの間、関係国は、理解及び協力の精神により、実際的な性質を有する暫定取極を締結するようあらゆる努力を払い、この過渡的な期間において、最終的な合意の達成を危うくし又は妨げないものとする。この取極は、最終的な画定に影響を及ぼすものではない」。</p>
+<p>インドネシアは、中国との間に未了の境界画定があるとは認めていない。したがって、達成すべき最終合意も存在しない。インドネシアの領域に関する2008年法律第43号によれば、インドネシアが海洋境界を接するのは10カ国のみであり、中国はその中に含まれていない。そのため、インドネシア外務省はEEZについても大陸棚についても、中国との海洋境界画定交渉を行っていない。</p>
+<p>画定合意の達成が未了であるという状態自体が存在しない以上、インドネシアと中国の間に暫定取極は必要ない。</p>
+<p>第3に、共同開発がUNCLOSに基づくと主張するためには、当事者は違法なもの、あるいはUNCLOS自体に違反するものを根拠とすることはできない。ここで中国が重複しているとみなすのは、インドネシアのEEZと自国の九段線の主張である。過去数十年にわたり、インドネシアの外交政策は断固としており、中国の九段線の主張を認めていない。2016年の南シナ海仲裁裁判もこの立場を再確認し、九段線にはUNCLOS上の根拠がないと判断した。</p>
+<p>UNCLOS第74条3項と第83条3項に基づく暫定取極は、EEZまたは大陸棚の海洋境界画定が未了の場合にのみ用いることができる。さらに言えば、仲裁裁判でUNCLOS上違法と判断された主張のために用いることはできない。</p>
+<p>以上の理由から、北ナトゥナ海におけるインドネシアと中国の共同開発をUNCLOS上の暫定取極とみなす中国外交部の説明は、誤りであり誤解を招くにとどまらず、UNCLOSの法的仕組みに中国の違法な九段線の主張を組み込むことで、これを「リーガル・ウォッシング」しようとする試みである可能性がある。</p>
+<p>（訳注：原文中の3件の参照リンク——プラボウォ大統領の演説＝Antara News、共同声明への評価＝Lowy Institute、中国外交部の主張＝聯合早報——については、リンク先の正確なURLを取得できなかったため、本文中に出典名のみを示した。）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-223.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">係争環境下におけるオーストラリアの防衛維持の強化（注釈）</span><br><span class="rel-m">CSIS　登録 2026-12-10</span></span></a><a class="rel" href="article-222.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">係争環境下におけるオーストラリアの防衛維持の強化（第8章：誘導武器・爆発性弾薬エンタープライズ）</span><br><span class="rel-m">CSIS　登録 2026-12-10</span></span></a><a class="rel" href="article-221.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">係争環境下におけるオーストラリアの防衛維持の強化（第4章：事例研究の文脈における兵器システムの維持）</span><br><span class="rel-m">CSIS　登録 2026-12-10</span></span></a><a class="rel" href="article-220.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">係争環境下におけるオーストラリアの防衛維持の強化（第6章：P-8Aポセイドン）</span><br><span class="rel-m">CSIS　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://amti.csis.org/north-natuna-sea-joint-development-is-not-a-provisional-arrangement-under-unclos/">https://amti.csis.org/north-natuna-sea-joint-development-is-not-a-provisional-arrangement-under-unclos/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
