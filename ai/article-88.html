@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>『Pokémon Go』の生みの親が、現実世界を映し出すAIモデルを開発した</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>『Pokémon Go』の生みの親が、現実世界を映し出すAIモデルを開発した</h1>
+<p class="title-en">The creator of Pokémon Go has built an AI model that mirrors the real world</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span>Amit Katwala</span><span>Artificial intelligence</span></div>
+<img class="hero" src="images/88.jpg" alt="『Pokémon Go』の生みの親が、現実世界を映し出すAIモデルを開発した">
+<button class="fav-btn fav-btn-text" type="button" data-id="88" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ナイアンティック・スペーシャルは、写真やセンサーのデータを従来よりはるかに速く正確な現実世界の3次元（3D）地図に変換できるAIモデル「Vega（ベガ）」を発表した。生成型の「世界モデル」が陥りがちな幻覚（ハルシネーション）を避け、実データに基づく「ニューラルマップ」を構築する点が特徴である。360度カメラで撮影すれば数分で再構築でき、サンフランシスコの3Dモデルも週末のうちに構築できた。ロボット企業が実地の地図で訓練し、実世界で運用する用途も想定され、試行ではナビゲーション成功率98%と、合成データ訓練の94%を上回った。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Vegaは写真、ドローン映像、センサーやデータベースの情報を入力し、物体の配置や場所の経時変化まで取り込んだ「ニューラルマップ」を生成する</li><li>従来はライダーで数カ月かかった工場の地図化が、市販の360度カメラで撮影すれば数分で再構築できるようになる</li><li>1分の360度映像からの再構築は従来システムの約25倍速く、写真の撮影位置を平均17センチの誤差で特定できる</li><li>ロボット企業フレクションとの試行では、実データで訓練したナビゲーションモデルの成功率が98%に達し、合成データ訓練の94%を上回った</li><li>Vegaは現在、アプリケーション・プログラミング・インターフェース（API）経由で早期アクセス顧客に提供されており、1月に提供範囲を広げる予定である</li></ul>
+<p>ナイアンティック・スペーシャル（Niantic Spatial）は、写真やセンサーのデータを従来よりはるかに速く正確な現実世界の3次元（3D）地図に変換できるAIモデル「<a href="https://www.nianticspatial.com/blog/vega">Vega（ベガ）</a>」を発表した。同社は、大ヒットしたモバイルゲーム『Pokémon Go』を生んだナイアンティック（Niantic）から分社した企業である。モデルは機械が現実世界を移動する際の助けになると同社は述べる。</p>
+<p>今日の最先端モデルは物理世界への理解を深めている。だが言葉と画像で訓練されているため、その現実の表現は一般に最新ではない。AI研究所は映像で訓練した生成型の「世界モデル」も構築してきた。大規模言語モデルが次の単語を予測するのと同じように次のフレームを予測し、物理世界を理解しようとする手法である。この手法は現実の空間の有効な表現を生み出せる。だが幻覚（ハルシネーション）に弱く、それが有用性を制限する。例えば未来の人型ロボットは、物がもっともらしく「あるかもしれない」場所ではなく、正確にどこにあるかを知る必要がある。</p>
+<p>Vegaは現実世界のデータを使って、その問題を解くために設計された。利用者が画像、ドローン映像、センサーやデータベースの情報を入力すると、ニューラルマップが生成される。物体の配置から、場所が時とともにどう変わったかまで、把握しているすべてを取り込んだ世界の表現である。「これは、あり得る姿の幻覚ではない」と、ナイアンティック・スペーシャルの最高製品責任者デーブ・シトロン（Dave Citron）は述べる。「物理世界の、実測に基づく現実そのものだ」。</p>
+<p>かつて自社の工場を地図化しようとした企業は、ライダーで数カ月かけて走査し、データを3Dモデルにつなぎ合わせなければならなかった。Vegaを使えば、市販の360度カメラで歩きながら撮影し、数分で再構築が得られる。現場を定期的に再スキャンし、何が変わったかを確認できるということである。ニューラルマップは他のAIが読むために設計されているが、その世界理解は言語とも結び付いている。Vegaは物がどこにあるかと、それが何であるかの両方を知っている。そのためスキャンした現場をテキスト入力で検索できる。誰もスキャン結果にラベルを付けていなくても、「消火器」や「圧力弁」と入力すれば、そうした物体を見つけられる。</p>
+<p>ナイアンティック・スペーシャルによれば、Vegaは1分の360度映像から場面を再構築する速度が、従来システムの約25倍である。同社は航空映像と地上映像から、週末のうちにサンフランシスコの3Dモデルを構築できた。ニューラルマップが構築されれば、Vegaはその範囲内で撮影された写真がどこで撮影されたかを、平均で17センチ以内の精度で特定できる。異なる天候で撮影された写真でも、珍しい角度から撮影された写真でも、何年も前に撮影された写真でも可能である。</p>
+<p>この技術でまず考えられる用途は産業インフラである、とシトロンは述べる。製油所、建設現場、データセンターである。他のデータと組み合わせれば、ニューラルマップは経時的な傾向を明らかにできる。例えば建物の屋根の穴が大きくなっていることや、新しいデータセンターの工事車両が地元道路の状態にどう影響しているかである。</p>
+<p>だがナイアンティック・スペーシャルはVegaをロボット企業にも売り込んでいる。ロボット企業は安価に場所を地図化し、その地図から構築したシミュレーションでロボットを訓練し、全地球測位システム（GPS）に頼らずに地図でロボットを案内できる。ロボットがセンサーやカメラから集めるデータも地図に取り込み、最新の状態に保てる。</p>
+<p>これは「シミュレーションから現実へのギャップ（sim-to-real gap）」に取り組む一つの方法になり得る。シミュレーションで訓練したロボットが、現実世界では一部の作業をこなすのに苦労するという問題である。現実世界はシミュレーションの世界と細部で異なる。ロボット企業フレクション（Flexion）との試行では、同社のデータで訓練したナビゲーションモデルの成功率が98%だったのに対し、合成データで訓練した同じモデルは94%だった、とナイアンティック・スペーシャルは述べる。同社は5月以降、米国と欧州の都市で車輪付き配達ロボットを運用するココ・ロボティクス（Coco Robotics）とも<a href="https://www.technologyreview.com/2026/03/10/1134099/how-pokemon-go-is-helping-robots-deliver-pizza-on-time/">試行</a>を進めている。</p>
+<p>ドローン撮影企業スペクシ（Spexi）の最高経営責任者（CEO）ビル・レイクランド（Bill Lakeland）は、ここ数年ナイアンティック・スペーシャルと協働してきた。同氏は、この技術がドローン飛行の映像を、顧客が問題解決に使える地図に変換する工程を速めたと述べる。「グーグル・アース（Google Earth）は見た目はきれいだが、ビジネスの観点では見る必要がない」とレイクランドは述べる。「質問への答えだけが必要なのだ」。やがて人間は地図を見る必要がまったくなくなるかもしれない、と同氏は述べる。その代わり、取り替えが必要な市内のすべての屋根や、昨夜の嵐で損傷した建物、幅3ミリを超える歩道のひび割れを示すよう、AIモデルに求めるだけになる。</p>
+<p>「問題はデータの欠落であり、とりわけリアルタイムのデータの欠落である」と、仮想3D空間を担当するS&amp;Pグローバル（S&amp;P Global）のアナリスト、ニール・バーバー（Neil Barbour）は述べる。「AIはここまで進んだが、現実世界を見る目を欠いている」。バーバーによれば、Vegaは「これまで得られなかったデータの層を持つ、絶えず更新されるデジタルツイン」に相当する。</p>
+<p>Vegaは現在、アプリケーション・プログラミング・インターフェース（API）を通じて早期アクセス顧客に提供されており、1月に提供範囲を広げる。初期の利用者にはシンガポール政府と、カリフォルニア州ランチョ・コルドバ市が含まれる。同市は交通シミュレーションに使うため、市街地の4平方キロメートルをドローンで地図化した。</p>
+<p>Vegaのルーツの一部は、拡張現実（AR）のモバイルゲーム『Pokémon Go』にある。同ゲームは一時期、プレイヤーが研究のために周囲のスキャンデータを任意で提供できる仕組みを持っていた。その時期に生まれたアイデアの一部がVegaに取り込まれた、とシトロンは述べる。技術がモバイルゲームに向けられていた時期でさえ、それは常に現実世界に根ざしていた。「5年から10年にわたる『Pokémon Go』の実験がなければ、ナイアンティックは今の立場にはなかっただろう」とバーバーは述べる。</p>
+<p>（写真説明）Vegaを使い、ナイアンティック・スペーシャルは航空映像と地上映像から、週末のうちにサンフランシスコの3Dモデルを構築できた。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-65.html"><img src="images/65.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIのチーフサイエンティスト「停止点を定めなければならない」</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-08</span></span></a><a class="rel" href="article-64.html"><img src="images/64.jpg" alt="" loading="lazy"><span><span class="rel-t">AIの暗号をめぐる騒ぎがあぶり出した、消えないコミュニケーションの問題</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-08</span></span></a><a class="rel" href="article-29.html"><img src="images/29.jpg" alt="" loading="lazy"><span><span class="rel-t">AIはこうして内側から製薬業界を乗っ取っている</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/">https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
