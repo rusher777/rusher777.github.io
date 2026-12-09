@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>チームファイト タクティクス パッチノート 19.1 ミッドパッチアップデート（12月8日）</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>チームファイト タクティクス パッチノート 19.1 ミッドパッチアップデート（12月8日）</h1>
+<p class="title-en">Teamfight Tactics Patch 19.1 Mid-Patch Update (December 8)</p>
+<div class="meta"><span class="src" style="background:#c8aa6e">公式パッチノート</span><span>登録 2026-12-09</span><span>原文 2026-12-08</span><span>Rodger &quot;Riot Prism&quot; Caudill、Katie &quot;Riot Ukime&quot; Guo</span><span>パッチノート</span></div>
+<img class="hero" src="images/184.jpg" alt="チームファイト タクティクス パッチノート 19.1 ミッドパッチアップデート（12月8日）">
+<button class="fav-btn fav-btn-text" type="button" data-id="184" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>12月11日から13日のコンバージェンス フェストを前に配信された、計画済みのバランスパッチである。特性ではK/DAとIllbeats（4）を弱体化し、Illbeats（3）、Ionic Spark（5）、Pentakillを強化した。コスト4ではガレンのシンセウェーブのシールドとヴェインのダメージ軽減を弱体化し、ウーコンとヨネを強化した。コスト5以上ではスミーチとツイステッド・フェイト、ゼリを弱体化し、アカリ、グウェン、リー・シン、モルデカイザーを強化した。オーグメント「ハートスティール プリズムツアー」の達成条件を緩和し、アイテム「コレクター」と「プロディジー紋章」を弱体化した。バグ修正10件も含む。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>12月8日のミッドパッチ更新は、12月11日から13日のコンバージェンス フェストを前にした計画済みのバランスパッチである。特性4件、コスト2からコスト5以上までのユニット、オーグメント2件、アイテム2件の調整と、バグ修正10件を含む。</li><li>特性：K/DAの★3マナ軽減は10%から8%へ、Illbeatsの4体発動時の強化ボーナスは65%から50%へ弱体化した。Illbeatsのデシベル数は10/15/18から10/16/18へ、Ionic Sparkの5体発動時の攻撃力/魔力は22%から25%へ、Pentakillの攻撃力/魔力は15/30/35%から15/35/40%へ強化された。</li><li>ガレン：シンセウェーブのシールド量はシールド/回復の50%から40%へ、持続時間は6秒から4秒へ弱体化した。「ステラックの篭手」の重ね掛けは引き続き有効だが、シールドは4秒で自然に消える。</li><li>ヴェインのダメージ軽減は50%から40%へ弱体化した。ウーコンの回復量は375/450（魔力）から400/500（魔力）へ、ヨネの最終打撃は200/300から235/350へ強化された。イラオイはキャストごとの基礎フェイムが2から3へ、必要フェイムが185から175へ緩和された。カイ＝サのスキルダメージは33/50/80（攻撃力）から35/53/85へ強化された。</li><li>コスト5以上：スミーチの範囲ダメージは315/475（攻撃力）から225/350（攻撃力）へ大幅に弱体化した。ツイステッド・フェイトの4枚揃いのキャッシュアウトは、コスト4を2体から「コスト4を1体＋コスト3を1体」へ、8ゴールドから6ゴールドへ弱体化した。ゼリのスキルの物理防御貫通は40%から35%へ低下した。</li><li>コスト5以上の強化：アカリの単体対象ダメージは520/780（魔力）から550/835（魔力）へ、グウェンの分割スキルダメージは830/1300（魔力）から870/1375（魔力）へ、リー・シンの体力は1200から1300へ、モルデカイザーの体力は1200から1250へ強化された。アフェリオスはマナが40/180から50/180へ悪化する一方、チャクラムのダメージは8/12（攻撃力）から9/14（攻撃力）へ強化された。</li><li>オーグメント「ハートスティール プリズムツアー」の条件は、軽減ダメージ量150,000から130,000へ、物理ダメージ量175,000から125,000へ、魔法ダメージ量100,000から75,000へ緩和された。ただしダブルアップの魔法ダメージ条件のみ、50,000から100,000へ増加した。「ライフガード・オン・デューティ」の毎秒のパッシブ攻撃力は12%から9%へ弱体化した。</li><li>アイテム：「コレクター」のゴールド獲得確率は33%から25%へ、「プロディジー紋章」は体力1%あたりのマナが10から15へ弱体化した。バグ修正では、コピー盤面のソナのスキル使用、「レディアント ステラックの篭手」の減衰時間（4秒から6秒へ正常化）、ダブルアップのパートナーによるアフェリオスの解除などを修正した。</li></ul>
+<p>ツアーは続く。12月11日から13日のコンバージェンス フェストを前に、計画していたバランスパッチを配信する。ラスベガスで参加するプレイヤーも、自宅でLPを追うプレイヤーも、新たなバランス調整と新たな構成、そして新たな楽曲を楽しんでほしい。</p>
+<h2>特性</h2>
+<p>K/DA：K/DAの最初のブレークポイントは、最も好成績の構成を支える要因となっている。アーリ、ニーコ、そして前衛を加速させている。</p>
+<p>Illbeats：特に上位の対戦では、非常に強力なIllbeats（4）の盤面が見られた。一方で、Illbeats（3）がプレイされることはまれである。Illbeats（3）の音量を少し上げ、（4）を抑えることで、イラオイのヘッドフォンのようにバランスの取れた音を目指す。</p>
+<p>PentakillとIonic Spark：どちらの特性も、好調なユニットを擁している。しかし、特性を積む垂直構成には、成功への後押しがもう少し必要である。</p>
+<ul><li>Illbeats</li></ul>
+<p>  - デシベル数：10/15/18 → 10/16/18  - 4体発動時の強化ボーナス：65% → 50%</p>
+<ul><li>Ionic Spark</li></ul>
+<p>  - 5体発動時の攻撃力/魔力：22% → 25%</p>
+<ul><li>K/DA</li></ul>
+<p>  - ★3のマナ軽減：10% → 8%</p>
+<ul><li>Pentakill</li></ul>
+<p>  - 攻撃力/魔力：15/30/35% → 15/35/40%</p>
+<h2>コスト2ユニット</h2>
+<p>イラオイ：プラチナ到達は、イラオイには手の届かない贅沢であることが多い。そこで、到達しやすくする。いつか、あのムンド氏からレコード契約を取り付ける日が来るかもしれない（これは冗談である。ドクター・ムンドと契約させてはならない）。</p>
+<ul><li>イラオイ</li></ul>
+<p>  - キャストごとの基礎フェイム：2 → 3  - 必要フェイム：185 → 175</p>
+<h2>コスト3ユニット</h2>
+<p>カイ＝サ：カイ＝サはK/DAの中で最も弱い。K/DAの弱体化によって存在感を失わないよう、補償としてダメージを強化する。</p>
+<ul><li>カイ＝サ</li></ul>
+<p>  - スキルダメージ：33/50/80（攻撃力） → 35/53/85</p>
+<h2>コスト4ユニット</h2>
+<p>ガレン：ガレンは19.1の最強構成の中心となってきた。「ステラックの篭手」を重ねて巨大なシンセウェーブのシールドを得る技術により、ガレンの強さは波の頂を超え、想定の上限を超えた。「ステラックの篭手」を重ねることは、今後もおそらく望ましい選択であり、巨大なシンセウェーブのパッシブシールドも引き続き見られるだろう。しかし、そのシールドを削り切れなくても、4秒後には自然に消えるようになる。</p>
+<p>ヴェイン：ヴェインは最も安定したコスト4キャリーの1体となった。その大きな理由は、倒しにくさにある。ヴェインへの対策手段を適正に保つ方法を探してきたが、転がる際の耐久力強化に、その開口部を見つけたと考えている。</p>
+<p>ウーコン：ウーコンはグォ・フォンの解除条件の中でも比較的容易な部類である。しかし、他のコスト4タンクと比べると、投資に見合う働きをしていない。</p>
+<p>ヨネ：ヨネは一部の盤面で採用されてきた。しかし、その主目的はハートスティールのボーナスを加えることであった。今回の変更により、ヨネがタンクをより速く突破できるようになり、ハートスティール構成とスレイヤー構成の両方に役立つことを期待する。</p>
+<ul><li>ガレン</li></ul>
+<p>  - シンセウェーブのシールド量：シールド/回復の50% → 40%  - シンセウェーブのシールド持続時間：6秒 → 4秒</p>
+<ul><li>ヴェイン</li></ul>
+<p>  - ダメージ軽減：50% → 40%</p>
+<ul><li>ウーコン</li></ul>
+<p>  - 回復量：375/450（魔力） → 400/500（魔力）</p>
+<ul><li>ヨネ</li></ul>
+<p>  - 最終打撃のダメージ（攻撃力または魔力）：200/300 → 235/350  - ハートスティールの「推し」による物理防御貫通：25% → 30%</p>
+<h2>コスト5以上ユニット</h2>
+<p>開幕パッチでは、構成とプレイスタイルに大きな多様性が見られた。しかし、多くの盤面は同じ少数のコスト5ユニットで締めくくられていた。今回の変更は、終盤の盤面を多様化し、異なるユニットが活躍できるようにするためのものである。</p>
+<ul><li>アカリ（トゥルーダメージ）</li></ul>
+<p>  - 単体対象ダメージ：520/780（魔力） → 550/835（魔力）  - スキル中の耐久力：25% → 30%</p>
+<ul><li>アフェリオス</li></ul>
+<p>  - マナ：40/180 → 50/180  - チャクラムのダメージ：8/12（攻撃力） → 9/14（攻撃力）</p>
+<ul><li>グウェン</li></ul>
+<p>  - 分割スキルダメージ：830/1300（魔力） → 870/1375（魔力）</p>
+<ul><li>リー・シン</li></ul>
+<p>  - 体力：1200 → 1300  - スキルの基礎ダメージ：175/280（攻撃力） → 200/320（攻撃力）  - 3撃目のダメージ：基礎ダメージの250% → 基礎ダメージの225%</p>
+<ul><li>モルデカイザー</li></ul>
+<p>  - 体力：1200 → 1250  - スラムのダメージ：300/480（魔力） → 315/500（魔力）</p>
+<ul><li>スミーチ</li></ul>
+<p>  - 範囲ダメージ：315/475（攻撃力） → 225/350（攻撃力）  - 単体対象ダメージ：215/325（攻撃力） → 200/300（攻撃力）</p>
+<ul><li>ツイステッド・フェイト</li></ul>
+<p>  - 4枚揃いのキャッシュアウト：コスト4を2体 → コスト4を1体＋コスト3を1体  - 4枚揃いのキャッシュアウト：8ゴールド → 6ゴールド</p>
+<ul><li>ゼリ</li></ul>
+<p>  - スキルの物理防御貫通：40% → 35%</p>
+<h2>オーグメント</h2>
+<p>日光浴するワニが救助に飛び込み、泳ぐ者全員を危険にさらすのは楽しい。しかし、フロリダ的な勢いは、他のゲームで既に十分である。</p>
+<p>また、「ハートスティール プリズムツアー」をはるかに達成しやすくする。苦労なく「推し」に出会えるようにするためである。</p>
+<ul><li>ライフガード・オン・デューティ（Lifeguard on Duty）</li></ul>
+<p>  - 毎秒のパッシブ攻撃力：12% → 9%</p>
+<ul><li>ハートスティール プリズムツアー（Heartsteel Prismatic Tour）</li></ul>
+<p>  - 必要な軽減ダメージ量：150,000 → 130,000  - 必要な物理ダメージ量：175,000 → 125,000  - 必要な魔法ダメージ量：100,000 → 75,000  - ダブルアップの条件    - 軽減ダメージ量：300,000 → 185,000    - 必要な魔法ダメージ量：50,000 → 100,000</p>
+<h2>アイテム</h2>
+<p>「コレクター」は常に強力な序盤アイテムであった。しかし、終盤の攻撃力キャリーの多くが「コレクター」を極めて有効に活用している（貫通攻撃のジン、ミサイル連射のジンクス、「トリックショット」のヴェインなど）。そのため、「コレクター」は試合を通して一貫して強力である。</p>
+<p>「プロディジー紋章」は、ゲーム内でも最強クラスのタンクアイテムとなった。アムムやアリスターのようなタンクを大幅に強化している。</p>
+<ul><li>コレクター（アーティファクト）のゴールド獲得確率：33% → 25%</li><li>プロディジー紋章：体力1%あたりのマナ：10 → 15</li></ul>
+<h2>バグ修正</h2>
+<ul><li>コピー盤面のソナが正常にスキルを使用するようになった</li><li>「ハルクラッシャー」がビーチポップの楽器によって無効化されなくなった</li><li>オラフが倒れた際、敵チームのペンタキルのグール出現が正常に発動するようになった</li><li>バードのミープを飛行中に売却できなくなった</li><li>ダブルアップのパートナーが、自分の代わりにアフェリオスを解除できなくなった</li><li>「レディアント タイタンの決意」が、最大スタック時に最大体力30%を正常に付与するようになった</li><li>「レディアント ステラックの篭手」が、4秒ではなく6秒かけて正常に減衰するようになった</li><li>「フィッシュボーン」を装備したチャンピオンが、通常攻撃の対象にならないチャンピオンに混乱しなくなった</li><li>ケイ＝サンテがスキル使用中に挑発されたまれな状況で、チャンピオンが物理的にいるマスとは異なるマスにいることになる問題を修正した。この不具合により、他のチャンピオンが不具合を起こして誰も攻撃できなくなることがあった</li><li>「マッドサイエンティスト」が、同じチャンピオンに「小さい」と「巨大」の両方のバフを与えることがある問題を修正した</li></ul>
+<p>（出典：teamfighttactics.leagueoflegends.com 英語版パッチノート19.1に追記された12月8日のミッドパッチ更新。日本語版に同更新が未掲載のため英語版を翻訳した）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-134.html"><div class="rel-ph" style="background:#c8aa6e">公式パッチノート</div><span><span class="rel-t">チームファイト タクティクス パッチノート 19.1 ミッドパッチアップデート（12月7日）</span><br><span class="rel-m">公式パッチノート　登録 2026-12-08</span></span></a><a class="rel" href="article-41.html"><div class="rel-ph" style="background:#c8aa6e">公式パッチノート</div><span><span class="rel-t">チームファイト タクティクス パッチノート 19.1b</span><br><span class="rel-m">公式パッチノート　登録 2026-12-06</span></span></a><a class="rel" href="article-2.html"><img src="images/2.jpg" alt="" loading="lazy"><span><span class="rel-t">チームファイト タクティクス パッチノート 19.1</span><br><span class="rel-m">公式パッチノート　登録 2026-12-04</span></span></a><a class="rel" href="article-1.html"><img src="images/1.jpg" alt="" loading="lazy"><span><span class="rel-t">コンバージェンス フェスト：知っておくべき情報まとめ</span><br><span class="rel-m">公式パッチノート　登録 2026-12-04</span></span></a></div>
+<p class="orig">原文：<a href="https://teamfighttactics.leagueoflegends.com/en-sg/news/game-updates/teamfight-tactics-patch-19-1">https://teamfighttactics.leagueoflegends.com/en-sg/news/game-updates/teamfight-tactics-patch-19-1</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
