@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ドイツ、ドローン脅威に対抗するため陸軍防空部隊を復活</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ドイツ、ドローン脅威に対抗するため陸軍防空部隊を復活</h1>
+<p class="title-en">Germany Revives Army Air Defense Force To Counter Drone Threat</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Thomas Newdick</span><span>Land</span></div>
+<img class="hero" src="images/210.jpg" alt="ドイツ、ドローン脅威に対抗するため陸軍防空部隊を復活">
+<button class="fav-btn fav-btn-text" type="button" data-id="210" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ドイツは2012年に解隊した陸軍防空部隊（Heeresflugabwehrtruppe）を正式に再編成し、無人航空機システム対処（C-UAS）中隊も新設した。背景には、ウクライナ戦争でドローンや巡航ミサイル、スタンドオフ兵器が地上部隊に与える壊滅的影響が示されたことがある。当面は空軍から移管された軽量防空システム「オツェロート」で訓練・作戦能力を確保し、今後、30ミリ機関砲を備えるスカイレンジャー30、短距離のIRIS-T SLS、中距離のIRIS-T SLMを導入して多層防空を構築する。陸軍は2028年までに最初の本格的な陸軍防空編制を整える目標を掲げ、各大隊へのドローン防衛小隊の配置も進めるが、スカイレンジャーの納入遅延や、弾薬・部品・人員・訓練基盤の確保が課題となる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>ドイツは2026年12月7日、リューネブルクのテオドール・ケルナー兵営で、2012年に解隊された陸軍防空部隊を再編成する式典を行い、ボリス・ピストリウス国防相が出席した。</li><li>陸軍防空部門の再編成と並行して、ドローン脅威への対処を任務とするC-UAS中隊が編成された。</li><li>初期能力は、空軍から陸軍へ移管された軽量防空システム「オツェロート」が担う。スティンガー4発を搭載し、射程約3.7マイル、高度約6,500フィートまで交戦できる。</li><li>今後、ボクサー8×8に30ミリ自動機関砲とスティンガーを組み合わせたスカイレンジャー30、IRIS-T SLSとSLMが加わり、多層的な防空が構築される見通しである。</li><li>スカイレンジャー30の試験車両の納入は、生産能力不足のため約18か月遅れる見通しと報じられている。</li><li>陸軍はドローン防衛小隊を各大隊に組み込み、師団レベルにも専門の防空・C-UAS部隊を置く方針であり、2028年までに最初の本格的な陸軍防空編制を整えることを目指す。</li><li>2012年の解隊は冷戦後の遠征作戦への転換と予算削減を反映していたが、ロシアのウクライナ全面侵攻を受け、NATO集団防衛に必要な能力の回復が進められている。</li></ul>
+<h2>ドイツ、ドローン脅威に対抗するため陸軍防空部隊を復活</h2>
+<p>ドイツは陸軍防空部隊（<em>Heeresflugabwehrtruppe</em>）を正式に再編成し、2012年に解隊された軍事部門を再生した。この動きは、地上配備型防空の重要性の高まりを反映している。とりわけウクライナ戦争は、ドローン、巡航ミサイル、スタンドオフ兵器、その他の航空脅威が与える壊滅的な影響を示している。</p>
+<p>再編成は2026年12月7日、ドイツ北部のニーダーザクセン州リューネブルクにあるテオドール・ケルナー兵営で行われた式典の場で実施され、ドイツのボリス・ピストリウス国防相が出席した。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/GettyImages-2308133886.jpg?strip=all&amp;quality=85&amp;w=1024">陸軍総監クリスティアン・フロイディング中将（左から）、ボリス・ピストリウス国防相、連邦軍総監カルステン・ブロイアー大将。陸軍防空部隊の再編成を記念する式典にて。写真：Philipp Schulze／picture alliance、Getty Images経由</a></p>
+<p>陸軍防空部門の再編成と並行して、ドイツはドローン脅威への対処を専門に任務とする無人航空機システム対処（C-UAS）中隊も編成した。</p>
+<p>初期能力は、過去数か月の間にドイツ空軍から陸軍へ移管された、実績のある軽量防空システム「オツェロート」に依存する。今後数年の間に、この部隊は機関砲搭載の防空車両スカイレンジャー30や、地対空ミサイル・システムIRIS-T SLSおよびSLMなど、追加のシステムを受け取る予定である。</p>
+<p>ドイツ軍は、2028年までに最初の本格的に整備された陸軍防空編制を保有することを目指している。</p>
+<p>再編成された部隊の初期装備は、ヴィーゼル2装軌装甲車両を基盤とする軽量防空システム（<em>Leichtes Flugabwehrsystem</em>）である。ヴィーゼル2は注目すべき「豆戦車」であり、その詳細についてはこちらで読むことができる。</p>
+<p>このシステムは発射準備の整ったFIM-92スティンガー地対空ミサイル4発を搭載し、低空飛行する航空機やヘリコプターと交戦するよう設計されている。</p>
+<p>連邦軍によれば、オツェロートは射程約3.7マイル、高度約6,500フィートまでの航空目標と交戦できる。</p>
+<p>ドイツは2025年7月に、このシステムを空軍から陸軍へ移管することを決定した。引き渡しは、10月にクレタ島で行われたスパルタン・アロー2026演習の期間中に正式に完了した。</p>
+<p>2012年に陸軍防空部隊が解隊された後、オツェロートは空軍で運用を続け、トーデンドルフの空軍地対空ミサイル群61に配備されていた。</p>
+<p>陸軍への復帰により、より先進的で長射程のシステムが導入されるまでの間、即時の訓練・作戦能力が得られる。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/55590904274_19b0f71381_o.jpg?strip=all&amp;quality=85&amp;w=1024">2026年10月12日、ギリシャのクレタ島で実施されたスパルタン・アロー26演習において実弾射撃を行うオツェロート防空システム。ドイツ連邦軍</a></p>
+<h2>スカイレンジャー30：機関砲による対ドローン能力</h2>
+<p>陸軍防空部隊への今後の追加装備の中で最も重要なものの一つが、移動式防空システム、スカイレンジャー30である。</p>
+<p>ボクサー8×8装甲車両に搭載されるスカイレンジャーは、30ミリ自動機関砲と、それを補うFIM-92スティンガー・ミサイル2発を組み合わせる。30ミリ機関砲の典型的な有効射程は約1.8マイルである。</p>
+<p>機関砲には、ラインメタルのAHEADのようなプログラム可能な空中炸裂弾薬が供給される。これらの弾は目標の直前で破片の雲を放出し、撃破確率を高め、ドローン、ロケット、迫撃砲弾のような低空・低速・小型の航空脅威への対処により適したものとなる。空中炸裂弾は交戦速度を上げ、殺傷力を高めるだけでなく、地上での付随的被害のリスクも大幅に低減する。</p>
+<p>このシステムは、機動する地上編制やその他の軍事資産に移動式の防護を提供することを目的としている。</p>
+<p>しかし、その導入は問題に直面している。</p>
+<p>ドイツの報道によれば、ボクサー・スカイレンジャー車両18両のうち最初の車両は2026年に納入される予定であった。より最近では、試験車両として意図された19両目のボクサー・スカイレンジャーも今年納入される予定であったが、その引き渡しは現在、生産能力の不足が原因とみられ、約18か月遅れる見通しである。</p>
+<h2>IRIS-Tがドイツの多層防空を拡大する</h2>
+<p>ドイツはまた、IRIS-T地上配備型防空システムの2つの派生型、短距離防空用に設計されたIRIS-T SLSと、中距離防空とより広い防護範囲を提供するIRIS-T SLMを統合する計画である。</p>
+<p>SLMの構成には、ミサイル発射機に加えて専用のレーダーと指揮所が含まれる。</p>
+<p>これらのシステムは合わせて、異なる兵器が異なる種類の航空脅威と交戦距離に対処する、多層的な防衛アーキテクチャを提供することを目的としている。IRIS-T SLMには、交戦射程約25マイル、高度範囲約65,000フィートが帰せられている。</p>
+<p>一方、IRIS-T SLSは、最大7.5マイルの迎撃射程と最大20,000フィートの高度カバーが公表されている。発射機と並んで別個のレーダー装置と戦術作戦センターに依存するIRIS-T SLMとは異なり、標準的なIRIS-T SLSは、そのセンサーと指揮統制能力をよりコンパクトで機動性の高い構成に統合している。</p>
+<p>ドイツ陸軍向けには、最大限の共通性を確保するため、IRIS-T SLSはボクサー8×8車台に統合される。</p>
+<p>この記事の冒頭の写真（カメラに最も近いもの）に見られる、最近公開されたFlaRakPanzer IRIS-T SLSは、ミサイル4発、アクティブ電子走査アレイ（AESA）レーダー、ならびに光学・赤外線センサーを搭載する。より小型のドローンや近接脅威に対処するため、この車両には、独自のレーダーとセンサー群を備え、6銃身7.62ミリ・ガトリング砲で武装したラインメタルRCWS 320遠隔操作兵器ステーションが装備される。</p>
+<p>陸軍のIRIS-Tシステムは、イスラエル製のアロー3ミサイル防衛システム、MIM-104パトリオット、独自のIRIS-T SLM中隊を含む、ドイツ空軍の既存の防空能力と並行して運用される。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/55591119885_3e56ec58ea_o.jpg?strip=all&amp;quality=85&amp;w=1024">2026年10月8日、ギリシャのクレタ島で実施されたスパルタン・アロー26演習において実弾を発射する空軍のパトリオット防空システム。ドイツ連邦軍</a></p>
+<h2>C-UASが陸軍の標準能力になる</h2>
+<p>おそらく最も重要な発表は、ドイツ陸軍全体における対ドローン能力の計画的拡大に関するものである。</p>
+<p>陸軍総監クリスティアン・フロイディング中将は、陸軍の編制全体に専用のドローン防衛小隊を設置すると発表した。</p>
+<p>その意図は、ドローン防衛を陸軍のあらゆる大隊に構造的に組み込むことである。</p>
+<p>C-UASのための専門の防空編制と部隊も、師団レベルで計画されている。</p>
+<p>これは大幅な組織的転換を意味する。今後、陸軍は集中的な防空部隊のみに依存するのではなく、対ドローン能力を地上編制全体に分散させる意図である。</p>
+<p>その目的は、前線部隊がどこで作戦していても航空偵察や攻撃ドローンに対する防護を利用できるようにし、より大きな編制がより高度な防空システムの恩恵を受けられるようにすることである。</p>
+<h2>ドイツの2012年の決定が覆される</h2>
+<p><em>Heeresflugabwehrtruppe</em>（ドイツ陸軍防空部隊）は、連邦軍の創設に続いて1956年に、地上部隊を航空脅威から防護する責任を負う専用部門として設置された。冷戦期には、自走対空機関砲ゲパルトや地対空ミサイル・システム、ローラントなど、機関砲式およびミサイル式のさまざまなシステムを運用していた。やや皮肉なことに、老兵ゲパルトはその後、ロシアのドローンや巡航ミサイル攻撃への防衛を支援するために長く余剰となっていた車両を受け取ったウクライナの運用者から、特に高い評価を受けている。</p>
+<p>冷戦終結後、ドイツの軍事的優先順位が遠征作戦へと移るにつれて、陸軍の防空能力は段階的に削減された。この部隊は2012年に、地上配備型防空の責任をドイツ空軍へ移管するより広範な再編の一環として正式に解隊された。その解散は、当時、ドイツおよびNATOの地上部隊に対する大規模な通常航空脅威は起こりそうにないという評価を反映していた。</p>
+<p>この決定はまた、予算削減、人員削減、そして領土防衛と集団防衛よりも遠征作戦へと向かうドイツの転換を反映していた。</p>
+<p>それ以降、安全保障環境は大きく変化した。</p>
+<p>ロシアのウクライナ全面侵攻は、機動部隊、軍事施設、兵站インフラ、指揮要素を防護するための地上配備型防空の重要性を示した。</p>
+<p>ドローンの広範な使用も、脅威環境を根本的に変えた。</p>
+<p>ドイツ当局は現在、地上部隊を航空攻撃から防衛する能力を、同国の将来の地上戦能力に不可欠なものとみなしている。</p>
+<p>陸軍防空部隊の再編成は、NATO集団防衛に必要な能力を回復しようとするドイツのより広範な取り組みの一部である。</p>
+<p>&gt; ドイツ国防相ボリス・ピストリウス：&gt;&gt; ドイツは、引用するなら、「友人に囲まれていた」。それが20年前の欧州における脅威状況の描写であった。&gt;&gt; 連邦軍は縮小され、遠征部隊へと変貌した。pic.twitter.com/7TiwaBazZg&gt;&gt; — Clash Report (@clashreport) 2026年12月7日</p>
+<p>オツェロート、スカイレンジャー30、IRIS-T SLS、IRIS-T SLMの計画された組み合わせは、単一の兵器システムへの依存ではなく、複数の防衛層に基づくアプローチを反映している。</p>
+<p>しかし、装備の調達だけでは、この取り組みが成功するかどうかは決まらない。</p>
+<p>ピストリウスは特に、弾薬、予備部品、インフラ、人員、十分な訓練能力の必要性を強調した。</p>
+<p>これらの要件は、長期にわたる高強度紛争の間、作戦を持続できる部隊を確立するために決定的に重要となる。</p>
+<h2>より広範な問題</h2>
+<p>ドイツ陸軍防空部隊の復活は、米軍とNATO同盟国の双方に影響を及ぼす、はるかに広範な戦場防空および短距離防空（SHORAD）の不足を背景としている。これは我々が長年強調してきた主題である。ドイツと同様、米陸軍も冷戦後の時代の多くを戦術防空能力の放棄に費やし、航空優勢が地上部隊を概ね防護すると想定しながら、対反乱作戦を優先した。</p>
+<p>その結果、米軍は、低空飛行する航空機、巡航ミサイル、ますます高度化するドローンから機動部隊を守る能力の再構築に依然として苦闘している。<em>TWZ</em>は、米軍がドローン戦と対ドローン能力の双方で依然として遅れていることを認める米陸軍指揮官についても報じてきた。2024年、米陸軍は防空・ミサイル防衛編制の大幅な拡大計画を発表し、進化する脅威に追いつく必要性を明示的に認めた。</p>
+<p>!<a href="https://www.twz.com/wp-content/uploads/2026/12/6372283.jpg?strip=all&amp;quality=85&amp;w=1024">リトアニアでの演習において地元部隊と統合する米陸軍第5大隊第4防空砲兵連隊アルファ中隊の兵士。米陸軍写真：Rachel Skalisky大尉</a></p>
+<p>この問題は米国をはるかに超えて広がっている。欧州のNATO加盟国も、短距離および超短距離防空システムの重大な不足に直面している。特に、分散した地上編制を大規模なドローン攻撃から防護するために必要な数においてそうである。シンクタンクである<a href="https://www.iiss.org/publications/strategic-dossiers/progress-and-shortfalls-in-europes-defence-an-assessment/chapter-three-european-integrated-air-and-missile-defence/">国際戦略研究所（IISS）の2025年の評価</a>は、欧州の防空スペクトラムのほぼ全体にわたる不足を強調し、有能なシステムが存在する場合でも、在庫は一般に不十分であると指摘した。</p>
+<p>課題は、単により高度な迎撃ミサイルを取得することではなく、戦術レベルで意味のある防護を提供するために、手頃な機関砲、ミサイル、電子戦システム、センサー、その他の防衛手段を十分な数配備することである。</p>
+<p>ドイツ以外でも、ウクライナから引き出されている中心的な教訓は、近代的な地上部隊は航空脅威に対する自前の強固な防護なしには効果的に作戦できないということである。</p>
+<p>陸軍防空部隊を再構築することにより、ドイツはウクライナ戦争の間にますます明らかになった能力不足を埋め、その地上部隊が将来のNATO作戦の要求によりよく備えられるようにしようとしている。</p>
+<p><em>著者への連絡先：thomas@thewarzone.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-212.html"><img src="images/212.jpg" alt="" loading="lazy"><span><span class="rel-t">フランス、射程2,500キロの通常弾頭中距離弾道ミサイル能力を検討</span><br><span class="rel-m">The War Zone　登録 2026-12-10</span></span></a><a class="rel" href="article-63.html"><img src="images/63.jpg" alt="" loading="lazy"><span><span class="rel-t">米陸軍、新型兵器への支出でプラグ・アンド・プレイ機能を優先へ</span><br><span class="rel-m">Defense News　登録 2026-12-07</span></span></a><a class="rel" href="article-43.html"><img src="images/43.jpg" alt="" loading="lazy"><span><span class="rel-t">対ドローン用レーザーロケット・システム「VAMPIRE」35基、中東へ──APKWS 840発を輸送</span><br><span class="rel-m">The War Zone　登録 2026-12-04</span></span></a><a class="rel" href="article-213.html"><img src="images/213.jpg" alt="" loading="lazy"><span><span class="rel-t">米空軍の戦闘ドローン、随伴機なしで1,700海里を横断飛行したことが持つ大きな意味</span><br><span class="rel-m">The War Zone　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/land/germany-revives-army-air-defense-force-to-counter-drone-threat">https://www.twz.com/land/germany-revives-army-air-defense-force-to-counter-drone-threat</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
