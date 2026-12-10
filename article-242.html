@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ペンタゴンはいかにして商用技術に門戸を開いたか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ペンタゴンはいかにして商用技術に門戸を開いたか</h1>
+<p class="title-en">How the Pentagon Opened Its Doors to Commercial Technology</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>Victor Deal</span><span>Cogs of War</span></div>
+<img class="hero" src="images/242.jpg" alt="ペンタゴンはいかにして商用技術に門戸を開いたか">
+<button class="fav-btn fav-btn-text" type="button" data-id="242" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>国防総省の商用ソリューション公募（CSO）の手法を開発したヴィクター・ディール氏は、改革への動機は単一の出来事ではなく、適切な技術があっても、それを現場に届ける調達手続きが本来あるべき姿より難しすぎるという構図を繰り返し目にしたことにあると語る。最大の障壁は法令ではなく文化と組織にあり、改革の最難関は、組織がすでに持つ柔軟性を認識し、信頼できるようにすることである。氏は、実証や試作を通じて性能を実際に観察できることと透明性を重視する優劣に基づく選定を提唱し、競争を一回限りの出来事ではなく継続的な過程として捉えるべきだと主張する。ディール氏は、10年後の成功は、調達担当者が変化にただ反応するのではなく変化を予見できるようになったかどうかで測られるべきだと語る。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>CSOは、実際に何ができるかでソリューションを評価し、従来型調達に参加しないかもしれない企業とも接点を持ち、商用市場に近い速度で進む手続きとして構想された。</li><li>導入の最大の障壁は法的・規制的なものではなく文化的・組織的なものであり、2024年に国防総省食料品販売局がCSOを採用したことは、省全体への普及を示す重要な実例である。</li><li>技術を適切に評価するには、提案書だけでなく実証、試作、技術交流、利用者評価、実験を通じて性能を観察し、技術者、運用担当者、サイバーセキュリティ専門家、コスト分析担当者、最終利用者の知見を集める必要がある。</li><li>その他取引（OT）の成功は普遍的な単一指標では測れず、従来型の調達では困難だったり大幅に遅れたりしたであろうことを可能にしたか、技術が適時かつ大規模に利用者に届いたか、修理権条項などの知的財産権を確保できたかで判断すべきである。</li><li>競争は一回限りの出来事ではなく継続的な過程であり、一般公募により市場との継続的な接点を保ち、新しいソリューションを既存の実施主体のソリューションと比較し続けるべきである。ディール氏は、CSOから競争を経ない後続の量産契約へ進めることを、競争の低下とはみなさない。</li><li>革新的な防衛企業は、すべての技術を所有することから比重を移し、ミッションと市場を理解して適切な能力を見定め、統合し、届けるとともに、単一の資金源に依存しない強靭性（レジリエンス）を備える必要がある。</li></ul>
+<p><em>本インタビューは『Cogs of War』の独占インタビューである。相手は、行政管理予算局（Office of Management and Budget、OMB）に対する国防総省初の調達革新アドボケートとして商用ソリューション公募（commercial solutions opening、CSO）の手法を開発し、現在はHIIのミッション・テクノロジーズ部門でその他取引（Other Transactions、OT）に関する取り組みを主導するヴィクター・ディール氏である。国防総省が調達の変革と新興技術に引き続き注力していることを踏まえ、こうした手法の成熟と今後の道筋についての考えを聞いた。</em></p>
+<p><strong>政府勤務時代に、あなたは商用ソリューション公募を含む国防総省の新たな契約手法の展開に携わられました。変化への当初のきっかけは何だったのでしょうか。当初、最大の障壁となったのは何でしたか。</strong></p>
+<p>多くの調達専門家と同様、私の改革への動機は単一の瞬間から生まれたものではないと思います。むしろ、同じ構図を繰り返し目にしたことによるものです。明確なミッション上のニーズに合う適切な技術は存在することが多く、才能ある人々が問題解決に懸命に取り組んでいました。それでも、能力を利用者の手に届ける調達手続きは、本来あるべき姿に比べて依然として難しすぎるように感じられました。</p>
+<p>私が2010年に国防総省に入り、防衛調達・取得政策を担当するチームの一員となったとき、「ベター・バイイング・パワー（Better Buying Power）」イニシアチブが始まったばかりでした。このイニシアチブは、調達成果の改善（https://dair.nps.edu/bitstream/123456789/3869/1/SEC809-RL-10-0139.pdf）、納税者にとってより良い価値の実現、そして革新を取り込むより効果的な方法の模索に強く重点を置いていました。私は早い段階で、重要な問題と有望な技術が、少数の主要調達プログラムの内側にも外側にも存在することに気づきました。改革の恩恵は、専門組織や特定の分野だけにとどまらず、省全体に及ばなければならなかったのです。</p>
+<p>2014年ごろ、国防総省の技術者から、政府の支援を受けて高度に革新的な小型センサーを開発した小規模企業の話を聞きました。その企業が買収された後、政府固有の要件を支えることが企業の事業優先順位とも合わず、財務的に意味を持たなくなったため、その技術へのアクセスははるかに難しくなりました。商用市場は従来の政府調達の時間軸よりもはるかに速く進みます。その市場が変化するにつれて、国防総省が革新を利用できる度合いがいかに急速に変わりうるか、はっと気づかされました。国防総省は、従来の防衛調達の外で生まれる革新にますます依存するようになっている一方で、それを取り込み、採用するための効果的な手段を必ずしも備えていない。そう気づいたのです。</p>
+<p>その気づきから、私は国防総省が新興技術とどう関わるべきかについて、異なる考え方をするようになりました。実際に何ができるかでソリューションを評価し、従来型調達に参加しないかもしれない企業とも接点を持ち、商用市場により近い速度で進む手続きが必要でした。そうした考えが、当初の商用ソリューション公募の構想の土台となりました。その構想を開発し、用語を考案したのは私ですが、その成長は最終的には、省全体の多くの才能ある人々が時間をかけて各組織に合わせて調整し、利用を広げた結果でした。</p>
+<p>今ではおなじみの言い方ですが、導入の最大の障壁は文化的・組織的なものであり（https://warontherocks.com/cogs-of-war/the-greatest-threat-to-acquisition-transformation-is-fear/）、法的・規制的なものではありませんでした。多くの指導者は変化が必要だという点では一致していましたが、導入は本質的に分散的であり、各組織が自ら判断するものです。組織ごとにミッション、優先順位、リーダーシップのあり方、リスク許容度が異なります。国防総省は大きく前進しましたが、その構図は今日も変わらないと思います。型にとらわれない手法の導入でも前進が見られたとはいえ、10年を経た今も、調達改革で最も難しいのは、組織がすでに持っている柔軟性を認識し、信頼できるよう支援することだと私は確信しています。持続的な改革は今なお、各組織のリーダーが、異なるアプローチを追求する価値があると判断するかどうかにかかっています。</p>
+<p>2024年に国防総省食料品販売局（Defense Commissary Agency）が商用ソリューション公募の手法を採用したと聞いたとき、私にとって大きな意味を持つ出来事でした（https://sam.gov/opp/82302f8c76bd49e793d3f716750424c2/view）。同局は通常、調達革新と結び付けられる組織ではありません。だからこそ、商用ソリューション公募が省全体に広がりつつあることを示す重要な実例となりました。私は当初から、こうした考えは、技術開発や実験に注力する組織だけでなく、省全体の役に立つべきだと信じていました。</p>
+<p><strong>優劣に基づく選定は、評価者がプラットフォームやシステムの技術的な優劣を見極められれば、当然ながら最もうまく機能します。潜在的なソリューションを提供する企業がこれほど多い中で、調達担当者は能力を適切に評価する力量をどのように身につけることができるでしょうか。</strong></p>
+<p>難しい問いであり、調達担当者と産業界の専門家双方の取り組みが求められます。私の答えは、性能を実際に観察できることと透明性です。国防総省は調達専門家をあらゆる技術領域の専門家にすることはできません。しかし、不確実性が残る中でも根拠を持って判断できるだけの情報が得られる仕組みは作ることができます。</p>
+<p>調達前の段階では、性能を実際に観察できることとは、技術が実際に何ができるかを見る機会を作ることを意味します。実証、試作、技術交流、利用者評価、実験は、しばしば提案書だけでは分からないことをはるかに多くを明らかにしてくれます。調達専門家は予測だけに頼るのではなく、性能を観察し、そうして得た証拠をもとに代替案を比較する方法を探すべきです。調達専門家は、技術者や運用担当者、サイバーセキュリティ専門家、コスト分析担当者、最終利用者といった各分野の知見を集め、継続的なフィードバックループを築かなければなりません。</p>
+<p>透明性も同様に重要です。産業界は、課題そのものと目指すべき成果、そしてソリューションがどのように評価されるかを理解すべきです。契約後、指導者層が、ソリューションが成果を上げているかどうかを判断するため、利用者のフィードバックと運用性能データを参照できる状態にあるべきです。これは、多くの実務者がなお継続的な改善が必要だと同意するであろう分野です（https://warontherocks.com/cogs-of-war/the-contract-was-the-easy-part-how-accelerator-day-put-the-pentagon-on-the-clock/）。</p>
+<p>私は国防総省在任中、優劣に基づく選定の強力な提唱者となりました。継続的な評価という課題に対処する実践的な方法になると信じていたからです。従来のベストバリュー方式による選定は、政府が利用可能な選択肢を理解している場合や、詳細な要件を事前に定義できる場合にはうまく機能します。しかし、技術がまだ変化の途上にある場合や、何をもって「最良」とするか政府自身が見定められていない場合には、難しくなります。当時、優劣に基づく選定の概念は、専門的な研究開発組織の外にいる調達専門家の大多数にとってなじみのないものでした。その利用がおおむね、適用範囲の限られた権限の下に限られていたからです。どのソリューションが最良の価値をもたらすかを予測しようとする代わりに、優劣に基づく選定は、先に述べた観察された性能を重視します。大きな転換の常として、当初から全員に受け入れられたわけではありませんでした。しかし、組織がその概念を試し、結果を目にするにつれて支持が広がり、導入が続きました。振り返れば、国防総省は不完全ながらも意味のある前進を遂げてきたと思います。</p>
+<p>私はまた、優劣に基づく選定を、モジュール型調達とポートフォリオ型管理を可能にする重要な要因とみなすようになりました。国防総省が代替案を継続的に評価し、時間をかけて能力を改善していくには、契約のたびの判断を永続的な選択のように扱うのではなく、変化し続ける技術を継続的に評価できる実践的な方法がまず必要でした。</p>
+<p><strong>国防総省は歴史的に、その他取引の有効性を把握できていなかった</strong>（https://files.gao.gov/reports/GAO-25-107546/index.html）<strong>が、内部データ分析は改善しています。ツールやアプローチが成熟するにつれて、契約担当者が最も注目すべき成功の指標は何でしょうか。</strong></p>
+<p>従来の指標は依然として重要であり、組織は契約までの期間、参加率、試作から量産への移行といった指標を引き続き追跡すべきです。しかし、そうした指標では、権限そのものが独自の価値を生んでいるかどうかまでは、ほとんど分かりません。</p>
+<p>その他取引については、普遍的な成功指標はないと思います。何が適切な指標かは、その組織が目指すミッション上の成果次第だからです。調達専門家は常に自らに問うべきです。その権限があることで、従来型の調達では難しかった、あるいは大幅に遅れたであろうことが実現できているか、と。一部の取り組みでは、成功は導入速度で測られます。技術は、必要な時期に、必要な規模で利用者の手に届いたでしょうか。他の取り組みでは、最大の価値は、技術を導入すること自体よりも、修理権条項など、将来の柔軟性を守る知的財産権を確保することから生まれる可能性があります。</p>
+<p>組織は、与えられた柔軟性をどのように活用しているのでしょうか。予測ではなく、実証された能力に依拠しているでしょうか。新たな関与の形を通じて、実施主体と接点を持てているでしょうか。支払いを測定可能な成果に結び付けているでしょうか。その答えを見れば、権限が実際に行動を意味ある形で変えているかどうかが分かります。</p>
+<p><strong>あなたは2018年に、優劣に基づく選定を、優劣の序列が変わったときに次のアイデアへバトンを渡すことだと説明しました。商用ソリューション公募が今や、競争なしに後続の量産契約へ直接つながりうる状況で</strong>（https://warontherocks.com/cogs-of-war/an-industry-guide-to-the-fy2026-ndaa/）<strong>、そのバトンをどのように渡し続けるのでしょうか。</strong></p>
+<p>私は常に、競争は一回限りの出来事ではなく、継続的な過程として捉えるべきだと信じてきました。私が「バトンを渡す」と言うのは、最良のソリューションは時間とともに変化しうることを認識し、次の優れたアイデアに常に競争する機会があるようにすることです。</p>
+<p>従来の調達は、競争を単一の時点に起こるものとして扱うことがよくあります。要件をめぐって競争が行われ、勝者が決まれば、その後何年も市場が見直されないこともあります。しかし、その間にも当然ながら、技術とミッション上のニーズは変化します。だからこそ、私は一般公募が非常に魅力的だと感じます。一般公募があれば、市場との接点を絶やさずに保ち、新しいソリューションを継続的に評価して既存の実施主体のソリューションと比較し続けることができます。多くの点で、それはジョージ・S・パットン将軍の言葉とされる「あなたは常に見られている（You are always on parade）」という格言を思い起こさせます（https://www.501csw.usafe.af.mil/News/Commentaries/Display/Article/1469216/you-are-always-on-parade/）。その原則はここにも当てはまります。重要になるのは、最初に勝った瞬間だけではなく、日々の履行実績です。</p>
+<p>その視点から見れば、競争的な商用ソリューション公募から後続の量産契約へ進めることを、競争の低下とは私はみなしません。能力が価値を実証しているのであれば、政府はなお迅速に舵を切れるべきです。</p>
+<p><strong>技術サイクルが調達サイクルよりも速く進む時代において、真に革新的な防衛企業とはどのような姿でしょうか。</strong></p>
+<p>革新的な防衛企業は、売るものだけでなく、事業の進め方そのものを変えなければなりません。革新は、企業がすべての技術を所有することから、問題を解決するために適切な能力を見定め、統合し、届けることへと比重を移しつつあります。最も革新的な企業は、ミッションと市場の双方を理解しています。優先順位の変化を予見し、戦略的提携を築き、事業機会を多様化させ、単一の資金源への依存を避けます。多くの点で、強靭性（レジリエンス）は革新と同様に重要になりました。予算が制約され、政府が辛抱強く予測可能な顧客であることを前提にできない環境では、特に重要です。</p>
+<p>HIIミッション・テクノロジーズについて私が評価していることの一つは、私たちが分野横断的な視点から問題に取り組み、運用上の専門知識、工学、ソフトウェア開発、サイバー、人工知能、自律技術、データ分析、調達経験を集めていることです。</p>
+<p>私はまた、特にHIIを通じて、その他取引や商用ソリューション公募には、従来の調達とは異なる事業の進め方のテンポが必要であることを学びました。従来型プログラムでは、要件が固まるまで待つことが有利に働きがちです。その他取引や商用ソリューション公募で有利に働くのは、早期の関与、迅速な実証、そして顧客の理解が変化するにつれて適応していく力です。その環境では、非従来型の調達経路を把握する人材を抱えることが、事業の中核能力になっています。</p>
+<p><strong>歴史家が10年後に今日の調達改革の取り組みを振り返るとき、どのような成果が見られれば、改革が真に成功したとあなたは確信できるでしょうか。</strong></p>
+<p>10年後、成功は、政策が何件書き換えられたか、その他取引が何件結ばれたかでは測られないと思います。問われるのは、調達担当者が変化にただ反応するのではなく、変化を予見する力が向上したかどうかです。先に述べたように、多くの場合、必要な権限はすでに存在します。より大きな課題は、それらを使いこなすために必要な自信と技能、組織としての習慣を育てることです。</p>
+<p>世界の最も重要な技術の多くは、現在、主に商用部門で開発されています。国防総省が望む技術が、政府を主たる顧客として開発されていない場合はどうなるのでしょうか。商用上のインセンティブが政府の優先順位とは別の方向を向く場合はどうなるのでしょうか。成功とは、商用市場が国防総省の依存する技術の多くを牽引する世界で、調達リーダーが抵抗なく活動できるようになることです。それには、商用上のインセンティブや取引条件を理解し、市場の動きを予見し、それに応じて調達戦略を組み替えることが求められます。技術と市場が変化し続ける中、こうした文化の変化には時間がかかります。</p>
+<p><em>ヴィクター・ディール氏は、HIIのミッション・テクノロジーズ部門でプログラム管理部門の責任者を務める。以前は、非営利研究法人で契約・助成金部門長、国防総省で上級調達分析官、回復説明責任・透明性委員会（Recovery Accountability and Transparency Board）で調達・助成金コンプライアンス担当次長補佐を歴任した。</em></p>
+<p>画像：Lance Cpl. Trystan Taft／DVIDS提供（https://www.dvidshub.net/image/7494304/marine-forces-reserve-eyes-new-small-craft-mission）。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-191.html"><img src="images/191.jpg" alt="" loading="lazy"><span><span class="rel-t">民主主義の兵器廠には信用市場が必要だ</span><br><span class="rel-m">War on the Rocks　登録 2026-12-09</span></span></a><a class="rel" href="article-60.html"><img src="images/60.jpg" alt="" loading="lazy"><span><span class="rel-t">あなたたちの大半は間違っている。次のドローン戦争でわれわれを勝たせるのは官僚制である。冗談ではない</span><br><span class="rel-m">War on the Rocks　登録 2026-12-07</span></span></a><a class="rel" href="article-61.html"><img src="images/61.jpg" alt="" loading="lazy"><span><span class="rel-t">米国のAIを停滞させずに中国のITインフラを段階的に排除するには</span><br><span class="rel-m">War on the Rocks　登録 2026-12-07</span></span></a><a class="rel" href="article-243.html"><img src="images/243.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年 War on the Rocks ホリデー読書リスト</span><br><span class="rel-m">War on the Rocks　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/cogs-of-war/how-the-pentagon-opened-its-doors-to-commercial-technology/">https://warontherocks.com/cogs-of-war/how-the-pentagon-opened-its-doors-to-commercial-technology/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
