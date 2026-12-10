@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>がん研究の前進へ、科学者・臨床医との連携を広げる</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>がん研究の前進へ、科学者・臨床医との連携を広げる</h1>
+<p class="title-en">Partnering with scientists and clinicians to advance cancer research</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-10</span><span>原文 2026-12-10</span><span>Michael Howell</span><span>Google</span></div>
+<img class="hero" src="images/160.jpg" alt="がん研究の前進へ、科学者・臨床医との連携を広げる">
+<button class="fav-btn fav-btn-text" type="button" data-id="160" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Googleは、ゲノミクスの研究所、画像診断センター、診療現場で、研究者と臨床医が同社のオープンなモデルとAIツールを活用してがん研究を加速させている現状を紹介した。「がん検診週間（Cancer Screen Week）」に合わせ、英国がん研究基金（Cancer Research UK）との新たなGoogle DeepMind博士研究員フェローシップも始める。腫瘍の隠れた変異をより完全に捉えること、兆候をできるだけ早期に検出すること、治療抵抗性が生じた腫瘍に次に何が効くかという、腫瘍学が数十年抱えてきた3つの課題への取り組みを具体例で示した。膵がんゲノムのベンチマークHG008、マンモグラフィAIの研究に加え、初期段階の研究として薬剤耐性のドライバー候補の特定などが並び、AIが実験の優先順位付けや新たな治療経路の探索を助け得ることが示されている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>毎年2,000万人超ががんと診断されるなか、Googleは過去10年、乳がん・大腸がん・肺がん・前立腺がん・皮膚がん・消化器がんなどで数十件の査読付き研究につながる研究を進め、健康関連モデルのリポジトリのダウンロードは1,300万回を超えた。</li><li>「がん検診週間」に合わせ、英国がん研究基金（Cancer Research UK）との新たなGoogle DeepMind博士研究員フェローシップを、同基金スコットランド研究所を拠点に始める。</li><li>DeepSomaticを用い、米国立標準技術研究所（NIST）らとともに、初のほぼ完全な膵がんゲノム・ベンチマークHG008の構築を支援した。これまで解析できなかった体細胞変異8,000件超を明らかにした。</li><li>インペリアル・カレッジ・ロンドンと国民保健サービス（NHS）との『Nature Cancer』掲載研究では、実験的なマンモグラフィAIが従来法で見逃された中間期がんの25％を、劣らない特異度で特定した。女性5万人対象の別研究では、放射線科医の読影負担を推定40％削減できる可能性が示された。</li><li>DiffInvexで薬剤耐性のドライバー候補を絞り込み、AlphaMissenseで化学療法後の病原性変異を持つ遺伝子を調べる研究と、CellGemmaで候補薬を仮想スクリーニングし、CAR T細胞療法の効果を高める研究が進む。いずれも初期段階の研究である。</li><li>がん研究の前進は単一の飛躍ではなく、複雑な生物学を明瞭なシグナルに変え、微細な兆候を早く捉える積み重ねによる、との見方を示した。</li></ul>
+<p>ゲノミクスの研究所、画像診断センター、診療現場で、研究者と臨床医がGoogleのオープンなモデルとAIツールを活用し、発見を加速させ、がん医療の研究を前進させている。</p>
+<p>毎年、2,000万人を超える人ががんと診断される。対象となる病態は数百種類に及ぶ。私はキャリアの大半を主要ながんセンターで臨床医として過ごし、研究室のアイデアが日常の診療へと移る、本当に驚くべき進歩を目の当たりにしてきた。ほぼすべての人と同じように、私の家族もがんとの闘いを経験した。成功した闘いもあれば、そうでなかった闘いもある。母は2019年に胃がんで亡くなった。医師として診る側でも、患者や家族として受ける側でも明らかなのは、がん治療は、生物学と科学、そして一人ひとりのニーズへの配慮を要する総合的な道のりであることだ。科学と技術の進歩は、今日のがん患者の治療のあり方に大きな変化をもたらした。だが、進歩を続ける必要性は残っている。</p>
+<p>過去10年間、Googleは世界の生物医学コミュニティと連携して研究を進めてきた。その成果として、乳がん、大腸がん、肺がん、前立腺がん、皮膚がん、消化器がんにわたる数十件の査読付き研究が生まれた。がんの理解と克服に関わる生物学研究を可能にする研究も含まれる。健康関連モデルのリポジトリのダウンロードは、1,300万回を超えた。</p>
+<p>「がん検診週間（Cancer Screen Week）」に合わせ、私たちは取り組みを拡大する。英国がん研究基金（Cancer Research UK）との新たなGoogle DeepMind博士研究員フェローシップを始める。拠点は同基金スコットランド研究所である。重要な研究情報を集約し、明確で実行可能な知見に変えることで、研究者が隠れたパターンを見つけ、新たな仮説を検証し、早期発見を進め、より標的を絞った治療の実現を加速させることを目指す。</p>
+<p>研究所、画像診断センター、診療現場で、これらの連携とAIツールは、腫瘍学が数十年抱えてきた3つの問いに研究者と臨床医が取り組む助けとなっている。がんの隠れた変異をどうすればより完全に捉えられるか。兆候をどうすればできるだけ早期に検出できるか。腫瘍が治療に抵抗性を示すようになったとき、次に何が効くのか。</p>
+<h2>がんの隠れた変異をより完全に捉えるには</h2>
+<p>生物学の理解は、DNAを正確に読むことから始まる。Googleの10年にわたるゲノミクスの取り組みを土台に、研究者は腫瘍学の最も手ごわい盲点の一部に挑んでいる。腫瘍は発生し、成長し、適応する過程で、腫瘍特異的な（体細胞）変異を獲得することがある。その一部は、ゲノムの読み取りにくい領域に隠れている場合がある。従来の標準的なツールでは、そうした変異が見逃されてきた。Google ResearchのDeepSomaticのようなモデルは、腫瘍の遺伝子配列におけるがん関連の変異を特定し、がんのドライバーが何かを突き止める助けとなる。こうしたシーケンシングの盲点を埋めることは、悪性度が高く治療の難しいがんでは特に急務である。</p>
+<p>膵がんはその典型である。世界の死亡数（年間49万1,000人）は、罹患数（年間53万1,000人）にほぼ匹敵する。Googleの研究者は、米国立標準技術研究所（National Institute of Standards and Technology、NIST）とGenome in a Bottleコンソーシアムとともに、DeepSomaticを応用し、ほぼ完全な膵がんゲノムの初のベンチマーク（HG008）の構築を支援した。この公開ベンチマークは、これまで解析できなかった体細胞変異を8,000件超、明らかにした。反復領域における複雑な変異や、標準的な参照ゲノムから完全に欠落していた配列も対象に含まれる。HG008は、体細胞変異のより完全な全体像を明らかにできることを示した。これにより研究者は、新たな治療標的を探索し、悪性度の高いがんのドライバーとなる変異の全容を明らかにできるようになる。</p>
+<h2>兆候をできるだけ早期に検出するには</h2>
+<p>腫瘍DNAの内部で起きていることを解明するのは全体像の一部にすぎない。もう一つの課題は、病気が進行する前に手を打てるだけ早く、その手がかりを見つけることである。がんを早期に捉えるには、確立した検診プログラムをより効果的で持続可能なものにする必要がある。今年『Nature Cancer』に掲載された、インペリアル・カレッジ・ロンドンと国民保健サービス（National Health Service、NHS）との研究で、Google Researchのチームは、マンモグラフィ向けの実験的な研究用AIシステムを評価した。このシステムは、従来の方法で見逃されていた中間期がんの25％を、劣らない特異度で特定した。女性5万人を対象とした第二の研究では、AI支援のワークフローが効果的な第2読影者として働くことで、放射線科医の読影負担を推定40％削減できる可能性が示された。</p>
+<h2>腫瘍が治療抵抗性を示したとき、次に何が効くか</h2>
+<p>がんは治療をすり抜けることがある。今日の最善の治療にもかかわらず、再発したり、抵抗性を示したりすることがある。がんの進化を理解することは、より効果的な治療と診断の戦略を作るうえで極めて重要である。AIツールは今、こうした生物学的な複雑さの一部を科学者と臨床医が解きほぐす助けとなっている。</p>
+<p>デンマークのバイオテクノロジー研究・イノベーション・センター（Biotech Research and Innovation Centre）とIRBバルセロナの研究者は、自らのDiffInvexフレームワークと、Google DeepMindの公開カタログAlphaMissenseを組み合わせ、数千の腫瘍ゲノムにわたる遺伝的変化を分析した。DiffInvexは、変異が集積した領域とともに、背景の変異率を推定する。これにより研究者は、薬剤耐性のドライバー候補を特定できる。研究者はAlphaMissenseを用いて自らの知見を調べ、化学療法の後に病原性変異を持つ遺伝子に焦点を当てた。</p>
+<p>治療抵抗性への別のアプローチでは、私たちは学術機関のパートナーと連携し、CellGemmaを用いて、抵抗性を示す腫瘍細胞上の標的表面タンパク質の発現を高めると予測される候補薬を仮想的にスクリーニングし、優先順位を付けた。実験室での試験では、これらの薬で腫瘍細胞を前処理すると細胞の感受性が高まり、その標的表面タンパク質を狙うCAR T細胞療法が、腫瘍細胞をより効果的に排除できるようになった。</p>
+<p>いずれの研究も初期段階にある。だが、AIがウェットラボの研究者に対し、どのウェットラボ実験を行うかの優先順位付けを助け、調べるべき新たな治療経路を明らかにできることを示している。</p>
+<h2>がん研究を、一歩ずつ前へ</h2>
+<p>世界の学術研究所や国立研究所、医療系スタートアップ、研究機関を見渡すと、がんの最も難しい問いに取り組むことが、単一の飛躍で決まることはめったにないと分かる。複雑な生物学をより明瞭なシグナルに変えること、微細な兆候をより早く捉えること、そして最終的に、研究者と臨床医に医療を個別化するより良い方法を与えることから生まれる。より多くのチームがこの基盤を検証し、自らの研究に適応させ、その上に成果を積み重ねるにつれ、そうした漸進的な成果が積み重なり、より速い発見へとつながり、最終的には世界の健康上の成果の改善を助けることができる。</p>
+<p>この取り組みをさらに知るには、過去10年間の健康とAIに関する当社の科学論文をhealth.google/publicationsで見ることができる。より広い健康と科学の取り組みについてはai.google/societal-impactで読むことができる。Health AI Developer Foundationsの一部として、MedGemma 2のような公開の開発者向けモデルにもアクセスできる。世界の生物医学エコシステム全体で、DeepMind、Research、Cloud、HealthのGoogler（Google社員）は、厳密で再現可能な研究を前進させ、科学者ががん研究の進歩を加速させる助けとなる公開ツールの構築に注力している。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-162.html"><img src="images/162.jpg" alt="" loading="lazy"><span><span class="rel-t">Google DeepMindとCancer Research UK、データサイエンスの新フェローシップを開始</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a><a class="rel" href="article-161.html"><img src="images/161.jpg" alt="" loading="lazy"><span><span class="rel-t">政策立案者向けAI研究アシスタント「Policy Compass」を共同設計</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a><a class="rel" href="article-158.html"><img src="images/158.jpg" alt="" loading="lazy"><span><span class="rel-t">対象コーディングエージェントでGoogle AI Ultraプランを試す</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a><a class="rel" href="article-157.html"><img src="images/157.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Notebookの品質を引き上げる</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/">https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
