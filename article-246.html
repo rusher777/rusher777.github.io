@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>パッチポカリプス：人間はAIがバグを見つける速さでは修正できない</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>パッチポカリプス：人間はAIがバグを見つける速さでは修正できない</h1>
+<p class="title-en">Patchpocalypse: humans can’t fix bugs as fast as AI finds them</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>Simeon Gilding</span><span>The Strategist</span></div>
+<img class="hero" src="images/246.jpg" alt="パッチポカリプス：人間はAIがバグを見つける速さでは修正できない">
+<button class="fav-btn fav-btn-text" type="button" data-id="246" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>最先端AIモデルによるソフトウェア脆弱性の発見は急速に拡大しているが、パッチ適用は発見に追いついていない。数十年にわたる技術的負債とサイバーセキュリティへの投資不足により、脆弱性の公表と悪用との間隔は数日、時には数時間まで狭まり、サイバー犯罪者や国家支援集団はAIを用いて攻撃を加速させている。AnthropicとOpenAIの経営者は問題を認めるものの、AIによるパッチ適用が発見に追いつくかどうか、またいつ追いつくかについて保証しておらず、重要インフラではテストや機器交換などの運用制約も残る。そのため、最先端AIの時代にはネットワーク設計への根本的に新しいアプローチが必要となる可能性がある。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>高リスク脆弱性の月次公表件数の基準水準は2025年半ばから2026年半ばに2倍以上となり、悪用が観測された高リスク脆弱性の月平均件数は2025年から2026年最初の8か月までに4倍になった。</li><li>Anthropicのプロジェクト・グラスウィングは2万3000件を超える脆弱性の疑いを特定したが、保守担当者に報告されたと推定される高リスクまたは重大な脆弱性530件のうち、修正済みと確認されたのは75件、約14％にとどまった。</li><li>ASDによれば、脆弱性の公表と悪用との間隔はかつてなく狭くなっており、一部の脆弱性はパッチまたは緩和策が利用可能になってから48時間以内に悪用が成功していた。</li><li>サイバー犯罪者や国家支援集団は、ArtexやClaude、CursorなどのAI関連ツールを攻撃に用いており、被害者のシステムへの高レベルのアクセスが3時間未満で獲得された事例もある。</li><li>AIが完璧なパッチを瞬時に生成できたとしても、重要インフラでは広範なテスト、ベンダーの承認、計画的停止、場合によっては機器の物理的交換が必要となり、配備すべきパッチが存在しないこともある。</li></ul>
+<p>ジェリー・サインフェルドが、予約したはずの車が用意できていないと知らされると、カウンターの女性従業員を皮肉まじりに<a href="https://www.youtube.com/watch?v=4T2GmGSNvaM">叱りつける</a>。「予約の受け方は知っているのに、予約を守る方法を知らない。それが予約で本当に一番重要な部分なのに」。同様の対比は、最先端AIモデルにも向けられるかもしれない。ソフトウェアの脆弱性の発見方法は知っているのに、脆弱性にパッチを当てる方法を知らない。パッチを当てることこそ、本当に最も重要な部分である。</p>
+<p>公平に言えば、これは見慣れた構図である。陶器を壊すのは、接着して元に戻すより簡単である。その方がはるかに速い。安価なドローンの群れを造ることはそれほど難しくないが、それらを大規模かつ安価に破壊する方法はまだ見いだせていない。</p>
+<p>パッチ適用は難しい。十分に理解していないネットワークの不具合部分を、別の部分を壊さずにどう修正すればよいのか。飛行中の航空機を修理するようなもので、墜落させる可能性が十分にある。そしてAIが脆弱性を見つけるのと同じ速さでパッチを適用できるようになるまで、パッチ作業の多くは手作業に頼り、過重労働を強いられている限られた人数のサイバーセキュリティ担当者にのしかかることになる。</p>
+<p>どうしてこのような事態になったのか。コンピュータネットワークは過去40年にわたり、目の前の業務上の必要に応じ、場当たり的に少しずつ拡大してきた。その結果は、リスクが解消されるのではなく管理されるにとどまるレガシーコードの寄せ集めである。これらのネットワークには、IT専門家が足を踏み入れるのを恐れる暗い片隅が数多く存在する。しかし最先端モデルは容赦なく、大胆である。要するに、われわれはソフトウェア技術者が「技術的負債の山」と呼ぶものを蓄積してきた。その負債の返済が今求められ、数十年にわたるサイバーセキュリティへの投資不足の代償を払っている。AIは悪用される確率を高めることで、技術的負債の代償を押し上げている。5年前には商業的に合理的だった保守の先送りという判断が、今では擁護できないものになっているかもしれない。</p>
+<p>数字は厳しい現実を示している。<a href="https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era">Googleの脅威インテリジェンスグループ</a>によると、高リスク脆弱性の月次公表件数の基準水準は、2025年半ばから2026年半ばにかけて2倍以上に増えた。さらに憂慮すべきことに、悪用が観測された高リスク脆弱性の月平均件数は、2025年から2026年最初の8か月までの間に4倍になった。2026年4月、公表件数の増加に追いつけなくなった米国国立標準技術研究所（National Institute of Standards and Technology、NIST）は、報告されたすべての脆弱性を包括的に評価することはもはや行わないと<a href="https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth">発表した</a>。オーストラリアでは、オーストラリア信号情報局（Australian Signals Directorate、ASD）が、2025～26年度に悪意あるサイバー活動の可能性について組織へ通知した件数が80％増加し、対応したサイバーインシデントの件数が20％増加したと<a href="https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/executive-summary">報告した</a>。</p>
+<p>発見とパッチ適用との格差は際立っている。Anthropicの<a href="https://www.anthropic.com/news/glasswing-initial-update">プロジェクト・グラスウィング</a>は、オープンソースソフトウェアで2万3000件を超える脆弱性の疑いを特定し、そのうち6202件を高リスクまたは重大である可能性があると評価した。ソフトウェア保守担当者に報告されたと推定される高リスクまたは重大な脆弱性530件のうち、Anthropicの初期報告時点で修正済みと確認されていたのは75件、約14％にすぎなかった。一部のソフトウェア保守担当者は、追いつけないとして、Anthropicに公表ペースを落とすよう実際に要請した。多くのオープンソース保守担当者はボランティアであるか、本業の傍らこれらのプロジェクトに取り組んでいる。われわれは脆弱性の発見を産業化しながら、ソフトウェア保守への相応の投資を行ってこなかった。</p>
+<p>われわれはすでにその帰結を目にしている。サイバー犯罪者はハッキング作業の多くをAIエージェントに外注している。11月、米連邦捜査局（Federal Bureau of Investigation、FBI）は、犯罪者がArtexと呼ばれる自律型ハッキングフレームワークを使用しており、これは人間の関与を最小限に抑えて運用できると<a href="https://www.ic3.gov/CSA/2026/261113.pdf">警告した</a>。一部の事例では、攻撃者は3時間未満で被害者のシステムへの高レベルのアクセスを獲得した。オーストラリアも例外ではない。6月、ランサムウェア集団The Gentlemenのアフィリエイトと疑われる者が、オーストラリアのエネルギー事業者を含む6か国の被害者を標的とする作戦でAnthropicのAIモデルClaudeを<a href="https://gambit.security/ai-across-the-intrusion-lifecycle">使用した</a>。その際、AIはその事業者のインターネットファイアウォールを意図せずオフラインにした。これらの侵入全体を通じて、Claudeは悪意あるコードを書くだけでなく、ネットワークを探索し、貴重なデータを特定して窃取を助け、途中で遭遇した障害を克服する方法を考え出していた。Flight Centre、デジタルインフラ事業者Megaport、Woolworths、Dan Murphy’s、Australia Postに対する最近のサイバー攻撃のいずれについても、エージェント型AIが関与したと公に確認されてはいないが、これらの攻撃の時期と頻度は際立っている。</p>
+<p>国家の支援を受けたハッキング集団も同じ技術を取り入れている。12月4日、ニューヨーク・タイムズは、米当局者とサイバーセキュリティ専門家が、Artexを使用する中国とつながりのあるハッカーが、米中央情報局（CIA）、FBI、米国農務省のシステムへの最近の侵入の背後にいた可能性が高いと考えていると<a href="https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html">報じた</a>。8月、<a href="https://www.reuters.com/world/russian-speaking-cybercriminals-used-spacexs-cursor-ai-tool-hack-seven-companies-2026-08-27/">ロイターは</a>、ロシア語を話すサイバー犯罪者がAIコーディング支援ツールCursorを用いて、複数国にわたる少なくとも7社をハッキングしたと報じた。国家の支援を受けた敵対者がAIを用いて重要インフラへの侵入を加速させる見通しは、特に憂慮すべきものである。</p>
+<p>しかし、障害に見舞われるためにハッキングされる必要すらない。脆弱性の発見だけで、オフラインを余儀なくされるには十分な場合がある。2026年10月、ウェブサイトの大きな割合を支えるプログラミング言語PHPでAIが発掘した重大な脆弱性の公表は、世界各地で予防的な停止とデジタルサービスの混乱を<a href="https://www.investing.com/news/stock-market-news/cyber-agency-warns-websites-may-go-dark-as-php-prepares-critical-fix-4961963">招いた</a>。影響を受けたのは、Wikipedia、Internet Archive、ロッテルダム港、複数の欧州政府機関に加え、オーストラリア政府のウェブサイトと教育テクノロジー企業<a href="https://www.abc.net.au/news/2026-10-22/data-breach-warning-after-ai-uncovers-critical-php-flaw/107295516">Moodle</a>であった。予防的な停止が、最近の障害の相当な割合を占めている可能性は十分にある。その他の障害は、企業がAIによって発掘された脆弱性に誤ってパッチを適用した意図せぬ結果であるかもしれない。</p>
+<p>パッチ適用に利用できる時間は縮小している。ASDは『<a href="https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/australian-cyber-threat-landscape/vulnerability-discovery">2025～26年度サイバー脅威年次報告書</a>』で、「脆弱性の公表とその悪用との間隔はかつてなく狭くなっている」と警告し、防御側は今や対応に「数日、時には数時間しか」ないと述べた。11月17日に発出された重大な<a href="https://www.cyber.gov.au/alert/vulnerabilities-are-moving-quickly-so-patch-protect-prevent">警報</a>でASDは、AIが悪意ある主体による脆弱性のより速い悪用と、より多くのシステムへの拡大を助けていると改めて指摘し、一部の脆弱性については、パッチまたは緩和策が利用可能になってから48時間以内に悪用が成功していたと述べた。12月3日、ASDは、国家主体と金銭的動機を持つ主体の双方がAIを活用したツールを用いてオーストラリアの標的に対する攻撃を加速させる事例を観測する機会が増えており、そのペースはしばしば組織の検知や対応を上回っていると<a href="https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools">警告した</a>。</p>
+<p>では、AIはいつパッチ適用においてより優れたものになるのか。米国の主要な最先端AI企業2社、AnthropicとOpenAIの経営者はいずれも問題の規模を認識しているが、AIを活用したパッチ適用が脆弱性の発見に追いつくかどうか、またいつ追いつくかについては、どちらも何の保証も示していない。2026年11月、JPMorganの最高経営責任者ジェイミー・ダイモンとの<a href="https://www.youtube.com/watch?v=YHEaEpeY3ew&amp;t=1659s">対談</a>で、Anthropicのトップであるダリオ・アモデイは、脆弱性へのパッチ適用は発見より難しく、Anthropicもその顧客も十分に速くパッチを適用できていないと認めた。彼は今後6～12か月の間に、自律型AIエージェントがリアルタイムでネットワークを防御するためにますます配備されるようになると見込んでいる。2026年10月にスタンフォード大学で<a href="https://www.youtube.com/watch?v=anAmTGcewX8&amp;t=1180s">講演した</a>OpenAIのサム・アルトマンは、「すべてのバグにただパッチを当てるだけで済むとは、もはや思わない」と述べた。その代わりに彼は、AIを用いて「新しい種類の防御シールド」を作るという、サイバー防御への根本的に異なるアプローチの必要性について語った。しかし、それがどのようなものになり得るかについては、かなり曖昧であった。</p>
+<p>攻撃と防御の均衡が最終的にどこに落ち着くかは依然として不透明である。最良のシナリオはどうであろうか。混乱が高まる2年ほどを経た後、われわれはサイバー衛生の行き届いたネットワークと、それらを防御するより良い方法を手にして抜け出す。そして最先端AI企業は――問題の創出に一役買った上で――それを修正するためにわれわれに料金を請求するであろう。（これは<a href="https://www.youtube.com/watch?v=mzJ3ob0uSNU">『インディ・ジョーンズ／魔宮の伝説』</a>の一場面を思い起こさせる。インディが毒を飲み、飲み物に毒を入れた中国人のギャングが、解毒剤と引き換えにダイヤモンドを渡すよう要求する場面を思い出してほしい。）</p>
+<p>最悪のシナリオはどうであろうか。最良シナリオの問題は、われわれが技術的負債の滞留分を処理している間に、AIが新たな脆弱性の発見においてより優れたものになっていくことである。アルトマンが「モデルははるかに賢くなるだろう。おそらくバグを、途方もないバグを……ハッカーにできるとわれわれが考える通常の脅威モデルの外にあるバグを見つけることができる」と<a href="https://www.youtube.com/watch?v=anAmTGcewX8&amp;t=1180s">言う</a>のは正しい。付け加えれば、たとえAIが完璧なパッチを瞬時に生成できたとしても、ネットワーク所有者に対する運用上の制約の多くは残るであろう。これは重要インフラ事業者にとって特に当てはまり、彼らにとってパッチ適用には広範なテスト、ベンダーの承認、計画的な停止が必要となり得る。一部の事例、特に産業用コントローラーでは、基盤となるハードウェア、またはそれに組み込まれたソフトウェアがもはやサポートされていない場合がある。是正には機器の物理的な交換が必要となるかもしれない。AIがどれほど有能になろうとも、配備すべきパッチが存在しない場合がある。事業者はますます、不可欠なサービスを稼働させ続けることと、それらを安全に保つことの間で選択を迫られるようになるかもしれない。それは、最先端AIの時代におけるネットワーク設計への全く新しいアプローチを見いだす必要があることを意味するであろう。</p>
+<p>最先端AI企業は、AIが最終的にわれわれ全員を殺しかねないという存亡の危機について警告する。短中期的な脅威はそれほど劇的ではない。AIは、われわれがすでに知っているリスクを加速させている。その最新の例は、われわれの通信とデジタルインフラを守る暗号システムに対して、AIを活用した数学の進歩がもたらす脅威である。十分に強力な量子コンピューターが既存の暗号化の多くを危険にさらすことは、長らく知られてきた。しかし、12月2日の米国国家安全保障局（National Security Agency、NSA）の<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">警告</a>が示唆するように、AIの進歩はその日を前倒しする可能性がある。</p>
+<p>誤解しないでほしい。AIは素晴らしい――この記事をどうやって調べたと思うか。そしてAIは、このネットワークセキュリティの混乱からわれわれを脱出させる鍵となるであろう。しかし少なくとも当面は、AIは悪者の仕事を容易にし、善者の仕事をはるかに困難にした。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-244.html"><img src="images/244.jpg" alt="" loading="lazy"><span><span class="rel-t">ヨルダンの戦争法会議が重要な理由</span><br><span class="rel-m">ASPI　登録 2026-12-11</span></span></a><a class="rel" href="article-245.html"><img src="images/245.jpg" alt="" loading="lazy"><span><span class="rel-t">中国系投資家を排除するだけでは希土類の供給は築けない</span><br><span class="rel-m">ASPI　登録 2026-12-11</span></span></a><a class="rel" href="article-228.html"><img src="images/228.jpg" alt="" loading="lazy"><span><span class="rel-t">防衛当局はAIの説明可能性と監査可能性を切り分けるべきである</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-227.html"><img src="images/227.jpg" alt="" loading="lazy"><span><span class="rel-t">断層線――支出をめぐる争い、リアムのレーダー、ブーゲンビルへの拒絶</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/patchpocalypse-humans-cant-fix-bugs-as-fast-as-ai-finds-them/">https://www.aspistrategist.org.au/patchpocalypse-humans-cant-fix-bugs-as-fast-as-ai-finds-them/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
