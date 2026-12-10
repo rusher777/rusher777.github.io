@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>セトの「連鎖する」とは何か—処刑がノックバックで連鎖し、ボウリングのように倒れる仕組み</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>セトの「連鎖する」とは何か—処刑がノックバックで連鎖し、ボウリングのように倒れる仕組み</h1>
+<p class="title-en">What does this tooltip mean?</p>
+<div class="meta"><span class="src" style="background:#ff4500">Reddit</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Aggressive_Peace4883（r/TeamfightTactics）</span><span>構成・Tips</span></div>
+<img class="hero" src="images/205.jpg" alt="セトの「連鎖する」とは何か—処刑がノックバックで連鎖し、ボウリングのように倒れる仕組み">
+<button class="fav-btn fav-btn-text" type="button" data-id="205" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>セトのスキル「パンチライン」の説明にある「この効果は連鎖する」という一文の意味を問うスレッドである。画像では、1286の物理ダメージのパンチ、体力14%以下の敵の処刑、直線状のノックバックと377の物理ダメージが示された。回答では、ノックバックのダメージで体力14%未満になった敵も処刑され、その敵から新たな直線ダメージが発生して連鎖するという解釈が確認された。過剰ダメージではなく固定の攻撃力依存ダメージである点も指摘された。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>セトのパンチは1286の物理ダメージで、体力14%以下の敵を処刑して直線状に吹き飛ばす</li><li>吹き飛ばされた敵が通過する敵には377の物理ダメージが入る</li><li>そのダメージで体力14%未満になった敵も処刑され、新たな直線ダメージを生むため連鎖する</li><li>ダメージは過剰分ではなく固定値であり、実際に複数体が1回のパンチで倒れたという報告があった</li></ul>
+<h2>投稿（Aggressive_Peace4883）</h2>
+<p>このツールチップは何を意味するのか。「効果は連鎖する」とはどういうことか。</p>
+<p>画像では、セトの「パンチライン」の説明が丸で囲まれている。「対象に1286の物理ダメージのパンチを放つ。体力14%以下の敵を処刑し、直線状に吹き飛ばして、通過する敵に377の物理ダメージを与える。この効果は連鎖する。ハートスチール強化：攻撃力が45%上昇し、タンクを狙う。パンチダメージ[50/75/115]、パンチダメージ：1286＝735＋115、ノックバックダメージ：377[100/150/240]」</p>
+<h2>主なコメント</h2>
+<ul><li>litnu12：処刑されたユニットが、ノックバックのダメージで体力14%未満になった別のユニットを処刑し、それが続くのだと思う。</li><li>bscones：そのとおりだと思う。ただし数値の計算方法は完全には分からない。実際に受けたとき、パンチが前衛を倒して吹き飛ばし、後衛も倒した。後衛は体力14%ではなかったと思うので、正確な仕組みは分からない。連鎖は過剰ダメージではなく、各ユニットに全ダメージを与え、倒せればそのユニットも吹き飛ばすのだと思う。</li><li>salvanas：ツールチップを見る限り、過剰ダメージではなく、固定の攻撃力依存の数値である。画像の例では、最初の対象（1286）から直線上の各敵に377を与える。そのうち体力14%未満の敵がいれば処刑され、それぞれが377ダメージの直線を新たに生む。無限に続くと思うが、通過するユニットの数には限りがある。少なくともツールチップはそう述べている。</li><li>MiniSyth：それで正しいと確認できる。吹き飛ばされた敵も体力14%未満だったため、1回のパンチで数体のチャンピオンを倒したことがある。</li><li>Shergak：ライブラリーの上から、セトよりマナコストの低いカードが公開されるまで公開し、そのカードを無料で唱える。土地でないカードを公開し続ける限り繰り返せ、複数の呪文を無料で唱えられる可能性がある（カードゲームの「連鎖」効果になぞらえた冗談）。</li><li>RiotWittrock（Riot社員）：笑。</li><li>svpa3991：基本的にTFT版ドロップキックである。</li><li>Top-Nepp：処刑はノックバックのダメージにも適用される。つまりボウリングができる。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-231.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">アイオニックスパーク・アニー構成ガイド（Aティア昇格）：星3ティバーズを前衛に、レベル6リロールで組む</span><br><span class="rel-m">MetaTFT　登録 2026-12-10</span></span></a><a class="rel" href="article-230.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">トリックショット・ドレイヴン構成ガイド（Aティア昇格）：レベル7リロール、イルビーツのゴールドで稼ぐ</span><br><span class="rel-m">MetaTFT　登録 2026-12-10</span></span></a><a class="rel" href="article-229.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">ジャガーノート・オラフ構成ガイド（Aティア昇格）：レベル5リロールで星3オラフを後衛キャリーにする</span><br><span class="rel-m">MetaTFT　登録 2026-12-10</span></span></a><a class="rel" href="article-228.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">ビーチポップ・ザック構成ガイド（Aティア昇格）：エンブレム2枚のファスト8、タリヤとユーミの後衛火力</span><br><span class="rel-m">MetaTFT　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.reddit.com/r/TeamfightTactics/comments/1ygbzu0/what_does_this_tooltip_mean/">https://www.reddit.com/r/TeamfightTactics/comments/1ygbzu0/what_does_this_tooltip_mean/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
