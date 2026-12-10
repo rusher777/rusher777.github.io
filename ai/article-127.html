@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>エヌビディア、事業上の問題について多数の新たな警告を発する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>エヌビディア、事業上の問題について多数の新たな警告を発する</h1>
+<p class="title-en">Nvidia just issued a slew of new warnings about problems with its business</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-10</span><span>原文 2026-12-10</span><span>Julie Bort</span><span>AI</span></div>
+<img class="hero" src="images/127.jpg" alt="エヌビディア、事業上の問題について多数の新たな警告を発する">
+<button class="fav-btn fav-btn-text" type="button" data-id="127" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>エヌビディアは遅れていた10-QをSECへ提出し、リスク要因の警告を前四半期の3件から11件へ増やした。表現は潜在的問題の説明から既存の問題を認める表現へ変わった。フアンCEOのスキャンダル、信頼できない内部財務統制と将来の修正再表示の可能性、台湾向け販売をめぐる輸出管理罰金、1180億ドルのネオクラウド保証、中国向けH200の損失、クリアランス遵守調査、投資家訴訟、投資損失、ハギングフェイスに反対する働きかけが並んだ。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>遅れた10-Qでリスク要因警告は前四半期の3件から11件へ増加し、潜在的問題から既存の問題を認める表現へ変わった</li><li>内部財務統制は「もはや信頼すべきではない」とされ、将来の財務修正再表示の可能性が警告された</li><li>輸出管理では台湾向け販売の精査が続き、重大な罰金の可能性が示された。5カ国向け新許可規則も対象となった</li><li>ネオクラウド保証として1180億ドルを計上し、中国向けH200は24億ドルの売上に対し4億ドルの在庫損失を計上した</li><li>セキュリティ・クリアランス遵守の調査、投資家訴訟、スタートアップ投資の約18億ドル損失、ハギングフェイスをめぐる働きかけも開示された</li></ul>
+<p>エヌビディア（Nvidia）は水曜日、米証券取引委員会（SEC）へ、遅れていた四半期報告書（Form 10-Q）を正式に提出した。予想されたとおり、その「リスク要因（Risk Factors）」の章は分量の多い内容だった。エヌビディアは今回の報告書で、詳細なリスク要因の警告を11件示した。前四半期は3件だった。</p>
+<p>さらに重要なのは、一部のリスクのトーンと、示された詳細が、起こり得る問題の説明から、すでに存在する問題を認める内容へと変わった点である。</p>
+<p>10-Qが投資家に警告する主要な問題は次のとおりである。</p>
+<p><strong>最高経営責任者（CEO）ジェンセン・フアン氏のスキャンダルによる損害。</strong>フアン氏の性生活をめぐるスキャンダル、議会公聴会、世論などが、エヌビディアの株価、従業員の士気、従業員を採用し引き留める能力を損なう可能性がある。</p>
+<p><strong>脆弱な財務統制。</strong>エヌビディアは、内部の財務統制は「もはや信頼すべきではない」とあらためて繰り返した。過去の財務数値（今四半期分についても）は修正再表示していないが、将来そうせざるを得なくなる可能性があると警告している。財務数値の修正再表示が起きれば、まさに悪い知らせとなる。</p>
+<p><strong>輸出コンプライアンスをめぐる罰金。</strong>輸出への言及は80回を超え、同社は台湾向け販売が特に問題となり得ると警告した。現在も精査中である。「当社は、この輸出管理コンプライアンス案件に関連する罰金や制裁金について合理的な可能性があり、重大な影響を及ぼし得ると考えている」。</p>
+<p>エヌビディアによると、同社は現在、ブラジル、インドネシア、マレーシア、シンガポール、タイ向けに許可を必要とする新たな輸出管理規則の対象にもなっている。</p>
+<p><strong>製造供給を需要に合わせる難しさ。</strong>エヌビディアの製品は製造に長い時間を要する。需要の変動により、製品が過剰となり、買い手が足りなくなる事態になり得る。</p>
+<p><strong>ネオクラウドの提携先・顧客をめぐる問題。</strong>これに関連して、エヌビディアは、ネオクラウドの提携先がすでに資金調達の困難に直面しており、それが同社の保証負担につながり得ると述べている。「当社のネオクラウド提携先は、計画していた資金調達の遅延や変更、土地と電力の確保、データセンターインフラの予定どおりの完成をめぐる課題に直面してきたし、今後も直面する可能性がある。［…］ネオクラウドが確約済みの容量を第三者の顧客に販売できなかった場合、当社はその容量を買い取ることに合意している」。</p>
+<p>11月、エヌビディアは保証として1180億ドルを計上したと開示した。</p>
+<p><strong>中国向け販売。</strong>エヌビディアによると、今四半期の売上高の37%は海外販売によるものだった。同社は初めて、法的に輸出が認められていたH200製品の販売について、中国に限定した売上高の数値を公表した。その販売で得た売上高は24億ドルだった。11月以降、エヌビディアはこれらのチップを中国へまったく販売できなくなっている。</p>
+<p>しかし、これは損失を生んだ。中国政府は自国の企業にこれらの性能を抑えたチップを使わせたいとは実際には考えていなかったため、エヌビディアは売り切ることができなかった。エヌビディアは、余剰となったH200在庫について4億ドルの費用（損失）を計上した。加えて、米国へ支払うことに合意した25%の関税負担を、中国の顧客へ転嫁することもできなかったと述べている。</p>
+<p><strong>米国政府のセキュリティ・クリアランス（機密情報取扱資格）遵守の不備。</strong>エヌビディアは、同社と「その従業員の一部」が報告義務を課す米国政府のクリアランスを保有していると警告してきた。現在、その義務に違反した者がいないか調査している。「最近の議会公聴会を受け、当社はそうした義務への現在および過去の遵守状況と、米国政府クリアランスの取得・維持に関する当社の手続きと運用規程を精査している」。</p>
+<p>それらの議会公聴会で、フアン氏は、自分が米国のセキュリティ・クリアランスを保有していることは知っていたが、その詳細は知らず、現在も保有しているかどうかも知らなかったと証言した。これはエリザベス・ウォーレン上院議員にとって大きな争点であり、脅しの材料でもあった。</p>
+<p><strong>投資家の訴訟。</strong>株価の急落と全般的な評判の毀損は、さらなる訴訟を招き得る。しかし訴訟はすでに起きている。「当社は現在、複数の証券集団訴訟と株主代表訴訟の対象となっている」。</p>
+<p><strong>スタートアップ投資ポートフォリオでの損失。</strong>エヌビディアは人工知能（AI）スタートアップのエコシステムにおける主要な投資家である。しかし同社は損失について警告した。「2027会計年度第3四半期における非市場性証券」について、約18億ドルの損失費用を計上したと述べている。</p>
+<p><strong>ハギングフェイス（Hugging Face）の将来。</strong>エヌビディアは初めて、進行中の129億3000万ドルの買収が完了した後、そのハギングフェイス事業がオープンソースの敵対者によって害され得ると警告した。「他の当事者は、オープンソースモデルとその顧客を制限し、または不利な立場に置く立法・規制措置の採用に向けて、米国政府と世界各地の利害関係者へ積極的に働きかけている」。</p>
+<p>テクノロジー業界の一部には、フアン氏の性的関係の暴露と、エヌビディアへのこれらすべての帰結は、エヌビディアのオープンソース支援を恐れるプロプライエタリなAIラボから生じたと考える向きがある。この陰謀論は、彼らがフアン氏を引きずり下ろそうとしているのは、彼のオープンソース支援が彼らの事業を脅かすからだと主張する。この一文で、エヌビディアは、オープンソースモデルに反対して積極的に働きかけている勢力の存在を認識していると述べているのである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-139.html"><img src="images/139.jpg" alt="" loading="lazy"><span><span class="rel-t">AgentPhone、AIエージェントに専用電話番号を与える事業で450万ドルを調達</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a><a class="rel" href="article-138.html"><img src="images/138.jpg" alt="" loading="lazy"><span><span class="rel-t">億万長者投資家チャマス・パリハピティヤ氏が賭ける、アリゾナ州が次のAIデータセンターの要衝に</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a><a class="rel" href="article-137.html"><img src="images/137.jpg" alt="" loading="lazy"><span><span class="rel-t">ChatGPTが再び、米国でAppleの無料iPhoneアプリのダウンロード数首位に</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a><a class="rel" href="article-136.html"><img src="images/136.jpg" alt="" loading="lazy"><span><span class="rel-t">FigをAmazonに売却した創業者が4,100万ドルを調達、バイブコーディングを企業へ</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/">https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
