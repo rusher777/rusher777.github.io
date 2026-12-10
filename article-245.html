@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>中国系投資家を排除するだけでは希土類の供給は築けない</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>中国系投資家を排除するだけでは希土類の供給は築けない</h1>
+<p class="title-en">Screening out China-linked investors isn’t enough to build rare earths supply</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>John Coyne</span><span>The Strategist</span></div>
+<img class="hero" src="images/245.jpg" alt="中国系投資家を排除するだけでは希土類の供給は築けない">
+<button class="fav-btn fav-btn-text" type="button" data-id="245" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>オーストラリアは、中国系投資家の排除だけでは安全な重要鉱物サプライチェーンを築けず、商業的に成り立つ代替供給を構築する資本の動員が不可欠である。ノーザン・ミネラルズのブラウンズレンジ重希土類プロジェクトについて提案された、政府系融資機関と国際的戦略投資家との合弁事業は、所有権と資金調達の課題に同時に対応し得る。外国投資審査は買収阻止や売却強制はできても開発資本は生まず、代替資本なき排除は戦略的プロジェクトをかえって脆弱にする。政府の株式参加は、国家安全保障上の利益が明確な場合にリスクを分担し統治権を確保する規律ある介入となり得る。ただし、時間の経過による費用上昇や川下加工・顧客確保の課題が残るため、介入時には所有・統治、代替資本、生産能力の確立と維持を同時に評価すべきである。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>ノーザン・ミネラルズは12月1日、ブラウンズレンジを新会社へ移転し、政府系融資機関と国際的戦略投資家が生産前株式資本3億米ドル（4億5,600万豪ドル）の一部を拠出する合弁事業の交渉を発表したが、拘束力のある約束はまだない。</li><li>ブラウンズレンジは高性能永久磁石に不可欠なジスプロシウムとテルビウムを有し、エネアバ精錬所への供給を通じて中国加工への依存低減の道筋となり得る。</li><li>政府は2023年以降、中国系株主への出資阻止、売却命令、連邦裁判所による合計1,400万豪ドルの罰則などで対応してきたが、審査だけでは開発資本を提供できない。</li><li>政府支援の債務だけでは不十分であり、誰かが株式資本と残余の商業リスクを引き受ける必要があるため、明確な安全保障上の利益がある場合の政府株式参加が選択肢となる。</li><li>同社は最大3,000万豪ドルの調達を目指し、2029年初めの生産開始には2027年3月末までの初期工事開始が必要だが、建設費と操業費は上昇している。</li><li>代替サプライチェーンは確立だけでなく維持が課題であり、信頼できる川下加工、競争力のある生産コスト、多様化を支える顧客が依然として必要である。</li><li>国家安全保障上の介入では、所有権と統治、代替資本の確保、生産能力の確立と維持という3点を同時に評価すべきである。</li></ul>
+<p>オーストラリアは、好ましくない投資家を締め出すだけでは、安全な重要鉱物サプライチェーンを築くことはできない。商業的に成り立つ代替手段を構築するために必要な資本も動員しなければならない。先週提案された、西オーストラリア州にあるノーザン・ミネラルズ（Northern Minerals）のブラウンズレンジ（Browns Range）重希土類プロジェクトの再編案は、オーストラリア政府がその必要性をますます認識しつつあることを示している。</p>
+<p>12月1日、ノーザン・ミネラルズは、オーストラリア政府の融資機関および国際的な戦略投資家と合弁事業を設立するための交渉を<a href="https://invest.northernminerals.com.au/announcements/46NGzz-investor-presentation">発表した</a>。ノーザン・ミネラルズは、ブラウンズレンジとその探鉱資産を新会社に移転し、非支配持分を保持する。投資候補者は、生産開始前に必要と見込まれる株式資本3億米ドル（4億5,600万豪ドル）の一部を拠出する。各参加者は取締役会に代表を送り、一定の重要な決定には投資家の同意が必要となる。いずれの投資候補者も、拘束力のある約束は行っていない。</p>
+<p>ブラウンズレンジが戦略的に重要なのは、高性能永久磁石に用いられる重希土類であるジスプロシウムとテルビウムの鉱床を有するためである。これらの磁石は、先端防衛システム、電気自動車、その他の技術に不可欠である。イルカ・リソーシーズ（Iluka Resources）のエネアバ（Eneabba）精錬所との供給関係が提案されており、中国の加工への依存を低減する道筋となる。</p>
+<p>中国の重要鉱物サプライチェーンにおける優位は、一般に採掘、加工、製造の能力の観点から理解されている。しかし、所有権と企業統治も重要である。代替供給源となり得る資源に対する影響力は、鉱山が生産を開始するはるか以前から戦略的な帰結をもたらし得る。</p>
+<p>政府は、2023年2月以来、ノーザン・ミネラルズにおける中国系の株式保有への対応に苦慮してきた。同月、ジム・チャーマーズ（Jim Chalmers）財務相は、シンガポールで登記されたユーシャオ・ファンド（Yuxiao Fund）が同社への出資比率を引き上げることを阻止した。2024年6月、同財務相は国家安全保障上の理由から、投資家5者に株式の処分を命じた。2026年1月、連邦裁判所は、処分命令に従わなかった2当事者に対して<a href="https://foreigninvestment.gov.au/news-and-reports/news/penalties-ordered-foreign-investors-non-compliance">合計1,400万豪ドルの罰則を科した</a>。5月には、さらなる売却命令が続いた。10月までに、マデリーン・キング（Madeleine King）資源相は国有化を公に検討していた。12月8日、チャーマーズ財務相は、5月に国家安全保障上の理由で発出された売却命令に従わなかったとされる、ノーザン・ミネラルズの中国系投資家4者に対する連邦裁判所の手続きを発表した。これは、オーストラリアの外国投資法を単に援用するだけでなく、実際に執行する政府の意思を示している。</p>
+<p>提案されている合弁事業は、より洗練された解決策となり得る。資産を別会社に移転すれば、既存のノーザン・ミネラルズ株主がブラウンズレンジに対して及ぼす影響力を大幅に低下させつつ、その間接的な経済的利益を消滅させることはない。ノーザン・ミネラルズはまた、この取引には株主の承認が必要ないと見込んでいるが、その点は依然として規制上および取引上の要件に従う。</p>
+<p>外国投資審査は、買収を防ぎ、株主権を制限し、売却を強制することができる。しかし、鉱床の開発に必要な資本を提供することはできない。むしろ、代替資本を確保せずに資本源を排除すれば、戦略的に重要なプロジェクトは財政的により脆弱になる可能性がある。提案されている合弁事業は、所有権と資金調達の課題の双方に同時に対応し得る。</p>
+<p>政府支援の債務だけでは、必ずしもこれを達成できない。融資と保証は資金調達コストを下げることができるが、誰かが株式資本を提供し、残余の商業リスクを引き受けなければならない。政府が、市場では十分に報われない国家安全保障上の目的を追求する場合、民間投資家に関連する費用とリスクを負担するよう期待しても、必要な産業能力が生まれる可能性は低い。</p>
+<p>政府の株式参加は、納税者のために統治権と潜在的な財務リターンを確保しながら、それらのリスクを分担する手段を提供する。これは、鉱業への無差別な公的投資を主張するものではない。識別可能な国家安全保障上の利益がリスク負担を正当化する場合に、規律ある介入を行うべきだという主張である。</p>
+<p>ノーザン・ミネラルズは、合弁事業をめぐる交渉への資金充当も含め、最大3,000万豪ドルの調達を目指している。同社は以前、2026年9月四半期に最終投資決定を行うことを目標としていた。現在は、2029年初めの生産開始という目標を支えるため、2027年3月末までに初期工事を開始する必要がある。一方、建設費と操業費は上昇している。</p>
+<p>これらの展開は、政府の介入が遅延の原因であったことを立証するものではなく、時間の商業的帰結を示している。規制手続き、資金調達交渉、プロジェクト開発は、孤立して行われるものではない。政府は最終的に所有権の問題を解決することに成功しても、その根底にある資産を開発する機会が縮小していることに気づく場合がある。</p>
+<p>安全な所有権と建設資金が商業的成功を保証するわけでもない。ASPIの<a href="https://www.aspi.org.au/report/darwin-dialogue-2026/">2026年ダーウィン・ダイアログ研究</a>が論じるように、代替サプライチェーンを確立することと、それを維持することは異なる。ブラウンズレンジは依然として、信頼できる川下の加工、競争力のある生産コスト、そして多様化したサプライチェーンを支える用意のある顧客を必要とする。</p>
+<p>国家安全保障上の理由で介入する際、オーストラリアは3つの問いを同時に評価すべきである。すなわち、どのような所有権と統治の取り決めがリスクに対処するのか、代替資本をどこで確保できるのか、そして生産能力を確立し維持するために何が必要か、である。これは、外国投資の禁止がすべて公的投資を引き起こすべきだという意味ではない。規制介入と産業開発を併せて検討しなければならないという意味である。</p>
+<p>ブラウンズレンジにおいて異なるアプローチを模索する政府の意欲は心強い。取引が成功裏にまとまれば、重要鉱物をはるかに超えて広がる先例を確立し、エネルギー、電気通信、農業、その他の戦略的に重要な産業にも影響を及ぼし得る。</p>
+<p>経済的主権には、受け入れがたい依存を拒否する力と、成り立つ代替手段を生み出す能力の双方が必要である。オーストラリアは、それらの力を併せて行使する必要がある。</p>
+<p>著者注：ジョン・コイン（John Coyne）はASPIの国家安全保障プログラム担当ディレクターである。</p>
+<p>画像説明：地図（ASPI）。</p>
+<p>本記事にAIはアイデアを一切提供していない――ジョン・コイン。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-244.html"><img src="images/244.jpg" alt="" loading="lazy"><span><span class="rel-t">ヨルダンの戦争法会議が重要な理由</span><br><span class="rel-m">ASPI　登録 2026-12-11</span></span></a><a class="rel" href="article-246.html"><img src="images/246.jpg" alt="" loading="lazy"><span><span class="rel-t">パッチポカリプス：人間はAIがバグを見つける速さでは修正できない</span><br><span class="rel-m">ASPI　登録 2026-12-11</span></span></a><a class="rel" href="article-228.html"><img src="images/228.jpg" alt="" loading="lazy"><span><span class="rel-t">防衛当局はAIの説明可能性と監査可能性を切り分けるべきである</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a><a class="rel" href="article-227.html"><img src="images/227.jpg" alt="" loading="lazy"><span><span class="rel-t">断層線――支出をめぐる争い、リアムのレーダー、ブーゲンビルへの拒絶</span><br><span class="rel-m">ASPI　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/screening-out-china-linked-investors-isnt-enough-to-build-rare-earths-supply/">https://www.aspistrategist.org.au/screening-out-china-linked-investors-isnt-enough-to-build-rare-earths-supply/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
