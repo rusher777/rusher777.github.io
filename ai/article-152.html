@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Gemini 4 Neon、開発者の間で勢い拡大　ただし11月調査のコーディングではClaudeが58%対5%でGeminiを圧倒</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Gemini 4 Neon、開発者の間で勢い拡大　ただし11月調査のコーディングではClaudeが58%対5%でGeminiを圧倒</h1>
+<p class="title-en">Gemini 4 Neon is gaining ground with developers, but Claude led Gemini 58% to 5% for coding in VB&#x27;s November surveys</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Sean Michael Kerner</span><span>AIモデル調査</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="152" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>VentureBeat Intelligenceの11月調査では、コードの記述とテストに最も依存するモデルとしてClaudeを挙げた回答者が58%に達し、Geminiは5%にとどまった。GPTは20%で2位だった。一方、OpenRouterではNeonが投入後最初の丸1週間でコーディング支出の首位に立ち、T3 CodeでもGeminiのシェアが1%から15%へ急伸した。モデル交換に1カ月超かかるという回答は全体では減ったが、購買意思決定者層に限ると低下は維持されなかった。Googleの開発者での伸びがエンタープライズに波及するかが12月調査の焦点になる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>11月の5件の調査（回答者459人）で、コード記述・テストに最も依存するモデルはClaudeが58%、GPTが20%、Geminiが5%だった。Claudeは5件すべてで首位だった。</li><li>VentureBeatの9モデル比較ではNeonがデバッグ15件中10件に合格し、Opus 5.5の8件、Sonnet 5.5の7件を上回ったが、成功1件当たりのコストは高く、サンプルも小さかった。</li><li>OpenRouterでは11月29日にGoogleの日次支出が今年初めてAnthropicを上回り、Neonは最初の丸1週間でコーディング支出17%を占めて首位に立った。</li><li>T3 CodeではGeminiのユーザーターンが11月11日の1%から12月1日の15%へ上昇し、Claudeは75%から61%へ低下した（12月1日は約500万ターン）。</li><li>モデル交換に1カ月超の作業を要した回答者は15%（59人中）で、10月の36%（47人中）から低下したが、購買意思決定者層に限ると低下は維持されなかった。</li><li>交換した回答者の76%は同等以上の性能を得たと答えた一方、交換経験者はエージェント失敗の報告率も68%と高く、交換なしの34%を上回った（因果関係は不明）。</li></ul>
+<p>GoogleによるGemini 4 Neonのリリースは、Anthropicに新たな競争圧力をかけている。AnthropicのClaudeモデルは11月、エンタープライズのコーディングで圧倒的な首位を維持した。VentureBeat Intelligenceの新たな調査で分かった。</p>
+<p>VentureBeat Intelligenceが11月に実施した5件の調査全体では、コードの記述とテストに自組織が最も依存するモデルとしてGeminiを挙げた回答者は459人中わずか5%だった。AnthropicのClaudeについては58%だった。OpenAIのGPTは20%で2位だった。Claudeは5件の調査のいずれでも、コーディングで首位である。</p>
+<p>11月の調査は11月5日から30日にかけて実施され、Neonがリリースされた11月18日をまたいだ。今回の結果は、開発者の間で最近伸びているGoogleの勢いがエンタープライズにも広がるかどうかを測る基準になる。</p>
+<p>Googleがその差を縮める可能性を示す初期の兆しは、すでにいくつかある。VentureBeatが最近実施したAIモデル9件のテストでは、Neonはデバッグの試行15件中10件に合格した。Claude Opus 5.5は8件、Sonnet 5.5は7件だった。ただし、成功した修正1件当たりのコストは、NeonがどちらのClaudeモデルよりも高かった。また、サンプルが小さすぎるため、性能面で決定的な優位性があるとは言えなかった。Googleは、T3 Codeにおけるユーザーターンのシェアや、OpenRouterにおけるコーディング関連支出でも、より大きな割合を獲得しつつある。</p>
+<p>11月のオーケストレーションに関するVB Pulse調査では、本番システムでAIモデルを交換したことがある組織の回答者59人のうち、変更に1カ月を超えるエンジニアリング作業を要したと答えたのはわずか15%だった。10月の回答者47人における36%から低下した。ただし、分析対象をAIの購買に関する意思決定者と影響力のある関係者に限定すると、この低下は維持されなかった。</p>
+<p>［図表：ClaudeとGeminiのコーディング利用比較］</p>
+<h2>OpenRouterの週間コーディング支出でNeonがClaudeモデルを上回る</h2>
+<p>Neonのリリースから2週間もたたないうちに、GoogleはOpenRouterで節目に到達した。OpenRouterは、異なるプロバイダーのAIモデルを利用できるマーケットプレイスである。11月29日、Googleは今年初めて、1日当たりの顧客支出でAnthropicを上回った。OpenRouterがXで発表した。</p>
+<p>週間ベースの数値は、Googleがどれほど速く地歩を固めたかを示している。2,090億件のリクエストに基づくOpenRouterの「State of AI 2026」レポートによると、クローズドモデルを提供する4社（Anthropic、Google、OpenAI、xAI）の支出に占めるGoogleのシェアは、11月9日の週の19%から11月23日の週の34%へ上昇した。後者の週では、Neonだけで4社の支出全体の12%を占めた。</p>
+<p>コーディングは、Neonの登場が特に目立った分野である。OpenRouterの年次レポートによると、Claudeモデルは52週のうち44週で、週間コーディング支出ランキングの首位に立った。Neonは市場投入後、最初の丸1週間で首位に立ち、コーディング支出の17%を占めた。</p>
+<p>Googleの伸びが、必ずしもAnthropicの犠牲の上に成り立っていたわけではない。同じOpenRouterのレポートによると、4社の支出に占めるAnthropicの週間シェアは、10月以降42%から54%の範囲にとどまった。一方、OpenAIのシェアは11月2日の週の36%から11月下旬の22%へ低下した。</p>
+<p>異なるプロバイダーのコーディングエージェントを利用できるツールであるT3 Codeの数値は、Geminiがシェアを伸ばし、Claudeが失っていることを示している。Adam Holterが12月2日に公表したグラフでは、Geminiは11月11日のユーザーターンのわずか1%から12月1日の15%へ上昇した。Claudeは同じ3週間で75%から61%へ低下した。T3 Codeでは12月1日に約500万件のユーザーターンが記録された。これらの数値は作業がどのように配分されたかを示すものであり、個々の開発者のうち何人がモデルを変更したかを示すものではない。</p>
+<h2>モデル交換に1カ月超かかると答える回答者が減少</h2>
+<p>VentureBeat Intelligenceが11月に報告したとおり、本番AIシステムでモデルを置き換えるには、数週間のエンジニアリングを要する場合がある。モデルが同じAPI（アプリケーション・プログラミング・インターフェース）をサポートしていても、開発者はプロンプトを書き直し、ツール呼び出しを調整し、評価を再実行しなければならない場合がある。</p>
+<p>VentureBeat Intelligenceの11月のオーケストレーション報告で、モデル交換の経験がある回答者59人のうちほぼ半数は、作業に数日を要した（34%）か、エンジニアリングがほとんど不要だった（15%）と答えた。別の49%は、数週間以上を要したと報告した。</p>
+<p>［図表：オーケストレーション調査の結果3――モデル交換の労力］</p>
+<p>同じ11月の調査では、交換を行ったと報告した回答者の76%が、置き換えたモデルが元のモデルと同等か、それを上回る性能を示したと答えた。別の19%は性能が低下し、周辺のアプリケーションを作り直さなければならなかったと報告した。5%は元のモデルに戻した。</p>
+<p>モデルを交換した組織の回答者は、エージェントの失敗も報告する傾向が強かった。11月の回答者のうち、自組織がモデルを交換したかどうかと、エージェントが失敗したかどうか、その両方を知っていた回答者では、交換を報告した回答者の68%が、過去1年間にエージェントの失敗も報告した。これに対し、交換なしと報告した回答者では34%だった。この調査では、交換が失敗のいずれかを引き起こしたかどうかは明らかになっていない。</p>
+<h2>Googleの開発者での伸びはエンタープライズに波及するか</h2>
+<p>11月の調査は、本番AIモデルの置き換えが管理可能であり得ることを示唆している。しかし、コーディングで既にClaudeに依存している企業に、Geminiへ切り替える十分な動機があるかどうかは分からない。</p>
+<p>12月は、Neonのリリース後、最初の丸1カ月である。VentureBeat Intelligenceが1月に12月の調査結果を報告する際、注目すべき数値が2つある。コードの記述とテストに自組織が最も依存するモデルとしてGeminiを挙げる回答者の5%という割合が上昇したかどうか、そしてClaudeの58%が低下したかどうかである。</p>
+<h2>方法論</h2>
+<p>VentureBeat Intelligenceは2026年11月5日から30日にかけて、VB Pulse調査を5件実施した。対象は、エージェント型オーケストレーション、セキュリティとアイデンティティ、信頼性と評価、インフラとコンピュート、コンテキストレイヤーである。調査では、459人の個別回答者から575件の適格な回答が得られた。統合分析では、各人を1回だけ数えた。適格な回答者は、従業員100人以上の組織でAIに直接取り組んでいるか、そのような組織のコンサルティングを行っていた。回答者の22%を占めたコンサルタントは、主なクライアントについて回答した。</p>
+<p>回答者には、ソフトウェアコードの記述とテストを含む4種類の業務のそれぞれについて、自組織が最も依存するAIモデルファミリーを尋ねた。質問は5件の調査すべてで同一だった。サンプルは自己選択によるものであり、無作為抽出ではない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-154.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">「SaaS崩壊」にも勝者はいる：Snowflake、Databricks、CrowdStrikeが躍進する一方、買い手はカスタマーサービスとデザインのソフトを削る</span><br><span class="rel-m">VentureBeat　登録 2026-12-10</span></span></a><a class="rel" href="article-153.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグル、Workspace向け「Geminiエージェント」を提供開始　AnthropicとOpenAIに対応、個人向け「Minis」も導入</span><br><span class="rel-m">VentureBeat　登録 2026-12-10</span></span></a><a class="rel" href="article-118.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Meta、小型プロプライエタリモデル「Muse Ember 1.1」の更新版を発表――タスク当たりコストを半減</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-117.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグルのNano Banana 3が登場、AI画像の部分編集、8Kアップスケール、API経由のSVG出力が可能に</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/orchestration/gemini-4-neon-is-gaining-ground-with-developers-but-claude-led-gemini-58-to-5-for-coding-in-vbs-november-surveys">https://venturebeat.com/orchestration/gemini-4-neon-is-gaining-ground-with-developers-but-claude-led-gemini-58-to-5-for-coding-in-vbs-november-surveys</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
