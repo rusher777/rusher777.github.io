@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIはどれだけの水と電気を使うのか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIはどれだけの水と電気を使うのか</h1>
+<p class="title-en">How much water and electricity does AI use?</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/156.jpg" alt="AIはどれだけの水と電気を使うのか">
+<button class="fav-btn fav-btn-text" type="button" data-id="156" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIは、2026年7月にChatGPTとCodexがクエリに回答する際に実際に消費した水と電気について、実際のリクエストと、それらを処理したデータセンターの記録に基づく最善の推定値を公表した。典型的なクエリを示す中央値は、電力0.33ワット時、データセンターで消費される水0.002ミリリットル、発電に消費される水0.91ミリリットル（米国の拠点のみ）、排出量は二酸化炭素換算0.15グラム（米国の拠点のみ）であった。平均値は、少数の長く負荷の高い処理に押し上げられ、電力2.9ワット時など中央値を大きく上回った。同社は、調査対象が推論処理容量の4分の1強であること、発電に消費される水と排出量は米国限定であること、訓練やチップ製造などは含まれていないことなど、限界も明示した。3月から7月にかけて、クエリ当たりの平均電力は27％、データセンターにおける平均水使用量は49％減少した。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>中央値のクエリは電力0.33ワット時、データセンターの水0.002ミリリットル、発電に消費される水0.91ミリリットル（米国拠点のみ）を消費し、排出量は二酸化炭素換算0.15グラム（米国拠点のみ）であった。</li><li>平均電力は2.9ワット時で中央値を大きく上回る。これは少数の長く負荷の高い処理が平均を押し上げるためで、場合によっては90パーセンタイルをも上回る。</li><li>データセンターの水使用量は冷却方式によって大きく異なる。閉ループ冷却は継続的な水消費がごくわずかで、蒸発冷却は水を消費するが電力使用を抑えられる場合がある。</li><li>調査はOpenAIの推論処理容量の4分の1強を対象とする標本であり、発電に消費される水と排出量は米国限定で、訓練、APIトラフィック、データセンター建設、チップ製造は主要数値に含まれていない。</li><li>3月から7月にかけて、平均クエリのトークン数が増えたにもかかわらず、クエリ当たりの平均電力は27％、データセンターの平均水使用量は49％減少した。</li><li>同社は、今後所有・運営するすべてのデータセンターについて施設ごとの水利用計画を策定し、実際の水使用量を公表するとしている。</li></ul>
+<p>私たちがChatGPTを公開してから4年がたつ。人々は、人工知能（AI）が質問に答えるのにどれだけの水と電力が要るのか、疑問に思ってきた。</p>
+<p>初期の推定の一部では、100語のメールを1通生成すると水のボトル1本分に相当し、5秒のAI動画を作ると電子レンジを1時間超稼働させるのと同じだけの電力を消費するとされた。より最近では、AI企業ははるかに小さい数値を公表している。典型的なプロンプトでは水5滴分、といった数値である。</p>
+<p>では、どちらが正しいのか。なぜ数値はこれほど大きく離れているのか。</p>
+<p>簡潔に言えば、研究ごとに測っているものが違うということである。一部の研究は直接的な使用だけを見る。データセンターを稼働させ、冷却するために必要な水と電気である。他の研究は間接的な使用も含める。発電所が電気を作るために消費する水などである。加えて、研究ごとに前提も、場所も、エネルギー源も異なる。</p>
+<p>そこで私たちは、2026年7月にChatGPTとCodexでクエリに回答するために実際にどれだけの水と電気が必要だったかについて、最善の推定値をまとめた。実際のリクエストと、それらを処理したデータセンターの記録に基づくものである。[1] データセンターで消費される水と、AIクエリに回答するために使う電気の発電に消費される水の両方を報告する業界初の研究であると、私たちは考えている。</p>
+<p>技術報告書の全文も公開されている。以下に要点を紹介する。</p>
+<h2>調査結果</h2>
+<p>当たり前に聞こえるかもしれないが、ChatGPTやCodexのクエリに回答するために必要な水と電力の量は、クエリによって異なる。コードを大規模に書き換える処理は、ChatGPTにレシピの助言を求める場合より、はるかに多くの資源を使う。</p>
+<p>そのため、各指標について3つの数値を報告する。中央値、すなわち典型的なクエリ（半数はこれより少なく、半数はこれより多く使用した）、平均値、そして最大級のクエリの一部を含む90パーセンタイルである。</p>
+<p>クエリ1件とは、1回のリクエストと、それに答えるために必要なすべてを指す。複数のステップ、ウェブ検索、画像、音声に加え、それを提供するために必要な冷却と予備設備を含む。各中央値はそれぞれ別個のもので、同じクエリの異なる部分ではないため、合計すべきではない。</p>
+<p>電力：</p>
+<ul><li><strong>中央値：</strong>0.33ワット時。テレビが15秒で使用する量とほぼ同じである。</li><li><strong>平均値：</strong>2.9ワット時。テレビの2分強に相当する。</li><li><strong>90パーセンタイル：</strong>2.7ワット時。テレビの約2分に相当する。</li></ul>
+<p>データセンターで消費される水：</p>
+<ul><li><strong>中央値：</strong>0.002ミリリットル。ゴマ粒大のしずくである。</li><li><strong>平均値：</strong>0.97ミリリットル。小さじの約5分の1である。</li><li><strong>90パーセンタイル：</strong>1.0ミリリットル。これも小さじの約5分の1である。</li></ul>
+<p>発電に消費される水（米国の拠点のみ）：[2]</p>
+<ul><li><strong>中央値：</strong>0.91ミリリットル。小さじの約5分の1である。</li><li><strong>平均値：</strong>11ミリリットル。小さじ2杯強である。</li><li><strong>90パーセンタイル：</strong>11ミリリットル。小さじ2杯強である。</li></ul>
+<p>排出量（米国の拠点のみ）：</p>
+<ul><li><strong>中央値：</strong>二酸化炭素換算量（CO2e）0.15グラム。ガソリン車が2フィート走行して排出する量とほぼ同じである。</li><li><strong>平均値：</strong>1.5グラム。ガソリン車が約20フィート走行して排出する量に相当する。</li><li><strong>90パーセンタイル：</strong>1.5グラム。ガソリン車が約20フィート走行して排出する量に相当する。</li></ul>
+<p>電力の中央値と平均値が大きく離れているのは、少数の長く負荷の高い処理が典型的なクエリよりはるかに多くの電力を使うためである。実験室のデータに基づいて最有力の医薬品候補を選ぶようCodexに求める処理などが、その例である。そのため平均が押し上げられ、場合によっては90パーセンタイルをも上回る。</p>
+<p>水の使用量はさらに大きく変動する。一因は、調査対象のデータセンターが異なる冷却システムを用いることにある。一部は閉ループ冷却を用い、同じ水を循環させるため、継続的な水消費はごくわずかである。他のデータセンターは蒸発によって冷却する。水を消費するが、電力使用を抑えられる場合がある。私たちの数値は、その組み合わせを反映している。</p>
+<h2>件数が増えるとどうなるか</h2>
+<p>ワット時やミリリットル、二酸化炭素換算のグラム数といった単位は、複数のクエリについて語る場合には特に、イメージしにくい。そのため、もう少し身近な形で表すことを試みた。</p>
+<h3>データセンターにおける水</h3>
+<p>これらの比較は体積によるもので、発電に用いられる水を含まない。</p>
+<ul><li><strong>0.5リットルの水のボトル1本：</strong>中央値のクエリ約250,000件分、または90パーセンタイルでは500件分である。</li><li><strong>シャワー1回（約60リットル）：</strong>中央値のクエリ3,000万件分、または90パーセンタイルでは60,000件分である。</li><li><strong>平均的なアメリカ人の家庭における1日の水使用量（約310リットル）：</strong>中央値のクエリ1億5,500万件分、または90パーセンタイルでは310,000件分である。[3]</li></ul>
+<h3>電力</h3>
+<ul><li><strong>電子レンジを1分間稼働させること：</strong>中央値のクエリ51件分、または平均的なクエリ約6件分である。</li><li><strong>コーヒーを1ポット淹れること：</strong>中央値のクエリ364件分、または平均的なクエリ約40件分である。</li><li><strong>電気式乾燥機で洗濯物を1回分乾かすこと：</strong>中央値のクエリ9,700件分、または平均的なクエリ約1,100件分である。[4]</li></ul>
+<h3>排出量</h3>
+<p>米国の平均的な運転者は1日に約22マイル走行する。その走行が生む二酸化炭素換算排出量は、中央値のクエリ58,000件分、または平均的なクエリ約5,800件分の電力を発電する場合とほぼ同じである。[5]</p>
+<h3>規模が大きくなった場合</h3>
+<p>私たちの調査と同じ構成を持つ仮定上の10億件のクエリでは、電力使用量は、米国の家庭のテレビが平均的な1日に使用する電力の3％未満にとどまる。[6]</p>
+<h2>まだ分かっていないこと</h2>
+<p>この調査は、AIが使用する資源について、これまでで最も明確な実像を示す。ただし、すべてに答えるものではない。</p>
+<ul><li><strong>対象は標本である。</strong>私たちのデータは、推論処理容量の4分の1強をカバーする。調査したデータセンターは、確認した指標では残りの設備群と同等であるが、他の面では違いがある可能性がある。</li><li><strong>発電に消費される水と排出量は米国限定である。</strong>他の地域では、比較可能な送電網データを得られなかった。</li><li><strong>排出量は、クリーンエネルギー購入ではなく、地域の送電網を反映している。</strong>Googleの拠点については、提供事業者が購入する再生可能エネルギーを数えると、排出量は89％低下する。</li><li><strong>一時点の姿にすぎない。</strong>これらは1か月分の数値であり、モデル、チップ、利用形態はいずれも変化する。</li><li><strong>不完全である。</strong>主要数値には、訓練（最近の主力モデルの1つについては、事前訓練はこれまでのところクエリ当たり約2.43ワット時に相当する。この数値は、モデルがより多くのクエリを処理するにつれて低下する）、アプリケーション・プログラミング・インターフェース（API）経由のトラフィック、データセンターの建設、チップの製造は含まれていない。</li><li><strong>クエリを測定するもので、地域社会を測定するものではない。</strong>この調査は、私たちの総環境負荷（フットプリント）や、特定のデータセンターが地域社会の水供給や送電網にどう影響するかを示すものではない。自社で建設するのではなく容量を借りているため、そのデータを有していない。</li></ul>
+<h2>どのように改善しているか</h2>
+<p>これらの数値は固定されたものではない。効率は絶えず改善している。</p>
+<p>3月から7月にかけて、平均的なクエリがより多くのトークンを使用したにもかかわらず、クエリ当たりの平均電力は27％減少し、データセンターにおける平均水使用量は49％減少した。その大部分は、ソフトウェアの改善によるものであった。もちろん、より多くの人々が製品を使用し、より高度な処理を求めるようになれば、総使用量はなお増加しうる。</p>
+<p>どのように構築するかも重要である。私たちが設計するすべてのデータセンターでは、水対策は地域の条件を反映したものにする。適した場所では、閉ループ冷却や低水量冷却を採用する。</p>
+<p>こうした選択にはトレードオフが伴う。水を使わずに冷却すると、より多くの電力が必要になる場合があり、その電力は別の場所で水を消費する。直接的な使用と間接的な使用の両方を測定する理由の一部は、そこにある。エネルギーについては、自らのプロジェクトに必要な送電網の改良と電力サービスの費用を負担する。地元の電力料金負担者に費用を転嫁することなく信頼できる電力を支えるため、電力会社と協力する。</p>
+<h2>今後の方向性</h2>
+<p>データセンターの近く、あるいは建設中のデータセンターの近くに住んでいる場合、おそらく別の疑問を持つだろう。その施設はどれだけの水と電力を使用するのか、という疑問である。「ナショナル・コミュニティ・コンパクト（National Community Compact）」の下では、今後私たちが所有し運営するすべてのデータセンターは、施設ごとに策定する水利用計画を持ち、実際に使用する水の量を公表する。</p>
+<p>一部のデータセンター拠点では、消費するより多くの水を補充することが目標となる。テキサス州ミラム郡では、OpenAIとSB Energyが、地域の水保全と再生を支援することで、操業開始後最初の5年以内に水の収支をプラスにする（ウォーターポジティブ）ことを目指している。ウィスコンシン州ポートワシントンのProject Lighthouseでは、OracleとVantageが同じ目標を目指している。</p>
+<p>AIを稼働させるために何が必要なのかを人々が疑問に思うのは当然である。使用し排出するものを測定すれば、より良い判断ができる。利用者、地域社会、政策立案者がより良い判断をするために必要な情報も、提供できるようになる。</p>
+<p>原文ページの取得テキストには脚注[1]～[6]の本文が含まれていなかったため、脚注本文は訳出できていない。また、技術報告書へのリンク先本文および図表内の数値は本記事本文には含まれていないため、訳出対象外である。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-155.html"><img src="images/155.jpg" alt="" loading="lazy"><span><span class="rel-t">マツダとOpenAI、Astraで自動車設計の在り方を再考する</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a><a class="rel" href="article-122.html"><img src="images/122.jpg" alt="" loading="lazy"><span><span class="rel-t">重大な脆弱性への連携対応を拡大する</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-119.html"><img src="images/119.jpg" alt="" loading="lazy"><span><span class="rel-t">Millennium、OpenAIモデルと専門知識へのアクセスを拡大</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-162.html"><img src="images/162.jpg" alt="" loading="lazy"><span><span class="rel-t">Google DeepMindとCancer Research UK、データサイエンスの新フェローシップを開始</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">https://openai.com/index/how-much-water-and-electricity-does-ai-use/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
