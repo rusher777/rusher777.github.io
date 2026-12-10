@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>外国敵対勢力がAI・テクノロジー企業を標的としている――防御を固めるべき時である</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>外国敵対勢力がAI・テクノロジー企業を標的としている――防御を固めるべき時である</h1>
+<p class="title-en">Foreign Adversaries Are Targeting AI and Tech Companies. It’s Time to Shore Up Defenses</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>Justin Sherman</span><span>Intelligence, National Security, and Technology Program</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="241" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>NVIDIAのジェンセン・フアン最高経営責任者（CEO）をめぐる超党派の議会公聴会は、外国敵対勢力の情報機関が米国のAI分野全般の民間企業を標的としているという切迫した事実を浮き彫りにした。米国政府の度重なる警告と技術窃取の具体的事例が多数あるにもかかわらず、多くのテクノロジー企業は脅威への対処と自社防衛に本腰を入れていない。著者は、対策を始める企業が取るべき5つの初期措置として、問題の理解、責任者の配置、インサイダー脅威プログラムの構築、米国政府の連絡先の特定・記録、アクセス管理の強化を提示する。すでに緩和策に投資している企業にとっても、自社の前提と防御を見直す契機となり得る。また、取締役会や経営幹部レベルの判断が防御を損なう場合には、潜在的な法的リスクと、とりわけ長期的な戦略的リスクを認識する必要がある。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>中国、ロシア、イラン等の外国情報機関は、クラウドコンピューティング、大規模言語モデル、半導体を含む米国AI分野の民間企業を標的とし、技術窃取を試みている。</li><li>国家防諜・安全保障センター（NCSC）や連邦捜査局（FBI）等による長年の警告と、起訴・有罪判決等の具体的事例がある以上、米国政府と取引し輸出管理対象技術を扱う大企業が脅威を知らなかったと主張する余地はない。</li><li>対策を始める企業は、問題の理解、責任者の配置、インサイダー脅威プログラムの構築、米国政府の連絡先の特定・記録、アクセス管理の強化という5つの初期措置を講じるべきである。</li><li>地政学的紛争下ではリスクは10倍、場合によってはそれ以上に高まる。危機が起きてからではなく、事前に方針・手続き・プレイブックを整備しておく必要がある。</li><li>問題はしばしば取締役会や経営幹部の判断に起因する。米国輸出管理法の直接の規制下にある企業が、中国のAI技術への関心を知らなかったと主張することは言い訳にならない。</li></ul>
+<p>NVIDIAの最高経営責任者（CEO）であるジェンセン・フアンをめぐる超党派の<a href="https://foreignaffairs.house.gov/news/press-releases/top-five-takeaways-from-jensen-huang-s-transcribed-interview-with-the-house-foreign-affairs-committee">議会</a><a href="https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls">公聴会</a>は、中国国家安全部（Ministry of State Security）の工作員と報じられるアリス・フアン（ジェンセン・フアンとは無関係）との不倫疑惑に関するものである。この公聴会は、シリコンバレーの誰にとっても驚くべきことではないはずの、しかし明らかにいまだ学ばなければならない切迫した事実を浮き彫りにしている。外国敵対勢力の情報機関は、クラウドコンピューティング、大規模言語モデル、半導体といった分野を含む、広義の米国AI分野の民間企業を標的としている。この標的化は、米国で研究・開発される技術の<a href="https://www.csis.org/analysis/nvidia-controversy-should-put-corporations-high-alert-about-threats-us-national-security">広範な領域に影響を及ぼしている</a>。</p>
+<p>米国政府と取引し、輸出管理対象技術のような機微な技術を扱う大企業にとって、中国、ロシア、その他の敵対的政府からの脅威を知らなかったと主張したり、侵害の証拠を軽くあしらったりする言い訳は成り立たない。しかし、この状況はより広範な問題も露呈している。これらの脅威に関する米国政府の多くの警告や、外国情報機関の工作員が起業家や企業の技術を盗んだり盗もうとしたりした事例があるにもかかわらず、多くのテクノロジー企業は、脅威に対処し自らを守ることに明らかにまだ本腰を入れていない。企業はこの局面を、米国の外国敵対勢力から自社の技術、労働力、知識基盤を守るために真剣に投資する契機として捉えるべきである。</p>
+<p>これらの取り組みを初めて始める企業は、米国政府の豊富な公的指針に基づき、少なくとも5つの初期措置を講じるべきである。すなわち、問題について学ぶこと、問題の責任者を置くこと、初期のインサイダー脅威プログラムを構築すること、米国政府の重要な連絡先を特定して記録すること、アクセス管理を強化することである。テクノロジー分野のスタートアップ、中規模企業、そしてすでに緩和策に取り組んでいる多国籍企業は、これらの目的により多くの時間と資源を投資すべきである。また、大企業を含め、国家安全保障の専門知識を豊富に備えている可能性があるにもかかわらず、防御を損なう経営幹部レベルの判断を下す企業は、そうした行動の潜在的な法的リスク、とりわけ長期的な戦略的リスクを認識すべきである。</p>
+<h4><strong>警告と実例：テクノロジー企業は標的である</strong></h4>
+<p>外国のスパイがテクノロジー企業を狙っていることに関する米国政府の警告は長年にわたるものであり、すでに公表された米国テクノロジー分野への脅威は数多い。国家防諜・安全保障センター（National Counterintelligence and Security Center、NCSC）は過去10年間に多くの勧告を発し、米国企業に警告してきた。外国敵対勢力が<a href="https://archive.dni.gov/files/NCSC/documents/supplychain/Final%20VC.pdf">ベンチャーキャピタルを用いて</a>企業に影響を及ぼし専有データを盗む可能性があること。中国とロシアが企業から技術を盗むために<a href="https://archive.dni.gov/files/NCSC/documents/SafeguardingOurFuture/FINAL_NCSC_Emerging%20Technologies_Factsheet_10_22_2021.pdf">多数の収集経路</a>（例えば情報機関、学術協力、合弁事業、研究パートナーシップ）を活用していること。そして中国、ロシア、イランの外国情報機関が<a href="https://www.odni.gov/wp-content/uploads/dlm_uploads/2026-04-15-SOF-Non-Traditional-Collectors_2v.pdf">アメリカ社会の開放性を悪用して</a>技術や技術的ノウハウを不正に取得していることである。2026年4月の勧告は、「非伝統的収集者（non-traditional collectors）」について、<a href="https://www.odni.gov/wp-content/uploads/dlm_uploads/2026-04-15-SOF-Non-Traditional-Collectors_2v.pdf">次のように強調した</a>。「彼らは学術的またはビジネス上の地位を利用して、データ、知的財産、技術、専門知識へのアクセスを得る。また、サイバー手段による情報取得を手助けし、営業秘密や科学研究から、機微なビジネス情報や個人を特定できる情報に至るあらゆるものを入手することもある」。</p>
+<p>NCSCはまた、「エゴ／自己イメージ」には「規則の上にあるという態度」やおだてへの弱さが含まれ、それが個人が雇用主や自国に反する行動を取る可能性を高めることがあると<a href="https://www.odni.gov/wp-content/uploads/dlm_uploads/20240926_Govt-Best-Practices-Guide-for-Insider-Threat.pdf">指摘している</a>。連邦捜査局（FBI）の<a href="https://www.fbi.gov/investigate/counterintelligence/the-china-threat">ウェブページ</a>の1つは、中国の防諜および経済スパイの脅威を米国に対して説明することに全面的に充てられている。一方、少なくとも過去2年間にわたる米中技術競争や米中「AIレース」に関する無数の見出しは、何気なくニュースを見る者にも、中国政府（その他の政府も含め）がAIおよびAIを可能にする技術に関心を持っていることを明確にしているはずである。</p>
+<p>脅威の鮮明な実例は、ハリウッド映画の中だけではなく、無数の開示や法的措置の中にも存在する。11月、連邦大陪審は、ロシアの治安機関の指示によりパロアルトの米国防衛テクノロジー企業の従業員に対して物理的および電子的な監視を行った容疑で、ロシア国籍の人物を<a href="https://www.justice.gov/opa/pr/russian-national-indicted-acting-foreign-agent-russia-target-silicon-valley-technology-and">起訴した</a>。その前月、司法省は、OpenAIの経営幹部用会議室に暗号化された録音を行う電子監視装置を<a href="https://www.justice.gov/opa/pr/saudi-national-arrested-installing-surreptitious-audio-recording-device-openai">設置した疑いで</a>、サウジアラビア国籍の人物を逮捕した。注目すべきことに、公表された米国政府の起訴状は、この人物が「サウジアラビア軍のメンバー」によって支払われたカタール行きの航空券を本人、妻、息子のために保有していたと述べていた。しかし、米国政府の公的声明は、米国のAI企業に対する情報活動とみられるものをサウジアラビア政府が運営していたと明示的に非難するまでには至らなかった。</p>
+<p>今年1月、連邦陪審は、Googleの元ソフトウェアエンジニアが、中国へ移転する意図を持ってAI関連の営業秘密を数千ページ盗んだとして<a href="https://www.justice.gov/usao-ndca/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai">有罪判決を下した</a>。標的となったデータには、大規模AIモデルのためのGoogleのスーパーコンピューティング・データセンターを支えるハードウェア基盤とソフトウェアプラットフォームのほか、同社のカスタムTensor Processing Unit（TPU）チップおよびシステムのアーキテクチャと機能に関する情報が含まれていた。しかし、問題は2026年の事例に限られない。例えば2017年には、Appleの従業員が、入社して1年半の時点で、企業システムから機微な資料――ソースコード、追跡能力、行動計画、アーキテクチャ設計、ハードウェアシステム（特定のアーキテクチャを含む）、自律システム向けのモーションプランニング――を不正に<a href="https://www.justice.gov/usao-ndca/pr/former-apple-employee-charged-theft-trade-secrets">持ち出したとされ</a>、中国行きの片道航空券を購入した。米国テクノロジー分野に対する外国の情報の脅威は数多く広範囲に及ぶ。そして、民間部門の技術が国家安全保障にとってますます中心的になることは、アメリカ企業に対する安全保障上のリスクを高める一方である。</p>
+<p>国家安全保障に特段の関心を持たない一般のニュース消費者が、ジェンセン・フアン公聴会やNVIDIAをめぐるスキャンダルの報道により、こうした現在の脅威の一部を初めて知ることは理解できる。逆に、技術を開発し、ニュースを読み、弁護士やコンプライアンス専門家と接し、とりわけ防衛関連技術に携わる米国企業が、例えば北京が米国の技術を盗もうとしていることを知らない、という事態は想像しにくい。場合によっては、その考えは到底信じがたい。多くの場合、問題は、会社の安全保障、コンプライアンス、その他の専門家がどのように業務を行っているかの反映ではなく、国家安全保障や関連問題を軽視する取締役会レベルまたは経営幹部レベルの判断に行き着く可能性がある。</p>
+<p>この状況は、テクノロジー分野を含む多くのアメリカ企業が、リスクの高まりにもかかわらず<a href="https://apnews.com/article/china-us-business-foreign-companies-1cdfde65a713be2f74da37affd35b935">中国にとどまることを決定している</a>という事実によって悪化している。その他の多くの企業は、その活動の性質上（例えば、効果的な臨床試験を確保するために異なる集団に関するデータへのアクセスを求めるバイオ医薬品企業）、あるいは中国のサプライチェーン、製造能力、部品に対する代替手段が限られていること（例えば<a href="https://cepa.org/article/reality-check-breaking-free-from-chinas-drone-ecosystem-is-harder-than-you-think/">商用ドローン部品</a>）を理由に、事業上、事務所や提携関係を維持する必要性がより高い。しかし、外国敵対勢力による情報収集や技術窃取にさらされるリスクは、こうした事業活動のすべての範疇（およびそれ以上）に及んでいる。</p>
+<h4><strong>今、備え、緩和する</strong></h4>
+<p>危機への備えとして最悪なのは、危機は起こり得ないと装い、起きた場合の計画を持たないことである。多くのテクノロジー企業は、自社を守るための投資が少なすぎるか、まったく行っていない。</p>
+<p>企業が起こり得る紛争や戦争のシナリオをレッドチームにより検証して<a href="https://www.csis.org/analysis/no-front-lines-decision-guide-companies-caught-conflict">綿密なプレイブックを作成すべきである</a>のと同様に、米国のテクノロジー企業（その他の企業も含め）は、敵対勢力の情報標的化から自らを守るための方針、手続き、プロセス、そして全体的なプレイブックを持つべきである。米国政府は、<a href="https://www.odni.gov/wp-content/uploads/dlm_uploads/2024-11-21-SOF-U.S.-DIB-Private-Industry-Against-Sabotage.pdf">防衛産業基盤の破壊工作の防止</a>、<a href="https://www.odni.gov/wp-content/uploads/dlm_uploads/NCSC_Safeguarding_Western_Tech_Startups_09152025.pdf">西側テクノロジー・スタートアップの保護</a>、<a href="https://ucr.fbi.gov/investigate/counterintelligence/insider_threat_brochure">インサイダー脅威の検知</a>、<a href="https://www.cdse.edu/Training/Toolkits/Insider-Threat-Toolkit/">インサイダー脅威への意識向上と緩和プログラムの構築</a>、<a href="https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/china/publications">高度な侵入に対するサイバーセキュリティの強化</a>などに関する勧告を発してきた。地政学的紛争――ロシアによるウクライナへの全面侵攻、ホルムズ海峡の封鎖、中国と台湾が関与する将来の紛争の可能性を含む――においては、リスクは10倍、場合によってはそれ以上に高まる。決して網羅的ではないが、どこから始めるべきか分からない米国テクノロジー企業は、少なくとも以下の5つの措置から始めるべきである。</p>
+<ol><li><strong>問題について学ぶ。</strong> 企業は、知らない脅威や表面的にしか理解していない脅威を緩和することはできない。上記で引用した資料や、オンラインで入手できる<a href="https://www.odni.gov/about/mission-centers-directorates/ncsc/resources/">その他の多数の資料</a>は、企業に基礎的な理解を提供する。すなわち、米国テクノロジー企業が直面する外国敵対勢力の情報の脅威、それらの脅威がどの国から発しているのか、そしてそれらの敵対勢力が用いる大枠の活動や具体的な戦術の一部についての理解である。小規模なバイオテクノロジー・スタートアップが、北京によるゲノムデータやその他の医療データの<a href="https://archive.dni.gov/files/NCSC/documents/SafeguardingOurFuture/NCSC_China_Genomics_Fact_Sheet_2021revision20210203.pdf">執拗な収集</a>により中国から独自の脅威に直面する可能性があるのと同様に、大型の無人航空機企業は、<a href="https://www.csis.org/analysis/learning-without-bleeding-chinas-lessons-russia-ukraine-drone-war">中国</a>、<a href="https://www.csis.org/analysis/shahed-geran-how-russia-continues-reinvent-one-way-attack-drone">ロシア</a>、<a href="https://www.csis.org/events/how-iran-smuggles-parts-its-drones-high-top">イラン</a>を含む、ドローンに関心を持つ一連の主体からの脅威に直面する可能性が高い。リスクプロファイルがまったく同じになることはない。基礎的な理解を構築することは、企業の意思決定者が新たに雇用した、または契約した専門家とより効果的に関わる助けとなる。それはまた、緩和策が重要な理由をより確かなものにする。すなわち、米国の国家安全保障や<a href="https://www.wiley.com/en-us/shop/general-introductory-computer-science/navigating-technology-and-national-security-the-intersection-of-cfius-team-telecom-ai-controls-and-other-regulations-p-9781394332571">関連する法令</a>の遵守に加えて、企業の投資を守り、外国の競合相手がその能力を<a href="https://pv-magazine-usa.com/2017/10/10/solarworld-testifies-on-chinese-ip-theft/">不正に盗んで模倣する</a>ことを可能にさせないことである。</li></ol>
+<ol><li><strong>問題の責任者を置く。</strong> シリコンバレーやその他の米国テクノロジー企業の多くは、安全保障チーム、サイバーセキュリティチーム、さらにはインサイダー脅威チームまで備えている。しかし、多くの企業はそうではない。場合によっては、これは組織の規模と成熟度の単純な反映である可能性がある。結局のところ、ベンチャーキャピタルの資金獲得に奮闘する一部の初期段階の企業が、一部の投資家が曖昧、無関係、または実現する可能性が低いとみなすリスクに対処する安全保障要員ではなく、エンジニア、開発者、営業担当者にお金を投じることは理解できる（望ましいことではないが）。この取り組みを新たに始める企業にとって、契約業者または常勤職員1名の採用が出発点となる可能性がある。その他の企業は、その職務に必要な技能を持つ現職の従業員を特定することを選ぶ可能性がある。NCSCは、その役割として、安全保障に責任を持ち、安全保障文化の構築を支援する取締役会レベルの人物を1名特定することを勧告している。</li></ol>
+<ol><li><strong>初期のインサイダー脅威プログラムを構築する。</strong> これには、従業員、契約業者、その他の個人が組織から計画的に盗みを行っている可能性を示す<a href="https://ucr.fbi.gov/investigate/counterintelligence/insider_threat_brochure">行動指標</a>について学ぶことが必要である。また、公式の企業プログラムを立ち上げることも必要であり、理想的には、その分野で独自の専門知識を持つ個人を活用し、その知識、技能、経験を持つ元米国政府職員を採用することも含まれ得る。効果的なインサイダー脅威プログラムは――ここで完全に詳述するには広範すぎるが――次のことを目指すべきである。組織が価値あるものと定義する重要な資産、データ、サービスを特定して焦点を当てること。個人レベルのリスクを判定するために脅威を評価すること（組織に固有でない形で推測したり一般化したりするのではなく）。インサイダー脅威の全範囲を管理すること。そして、「敵対的、怠慢、または損害を与える行為への道筋に潜在的にある」個々のインサイダーに働きかけ、脅威を抑止、検知、緩和することである。これらのプログラムは、パートナーに対するデューデリジェンスも必要とする。マット・パールとアンドレ・ゴナウェラが最近<a href="https://www.csis.org/analysis/nvidia-controversy-should-put-corporations-high-alert-about-threats-us-national-security">書いたように</a>、「企業――特に重大な地政学的発火点の結節点にある企業――は、人間の安全保障を、サイバーセキュリティや知的財産保護といったその他の主要分野と同等の、重要なリスクベクトルとして位置づける必要がある」。</li></ol>
+<ol><li><strong>米国政府の重要な連絡先を特定して記録する。</strong> 企業は、オンラインで調べることにより地元のFBI現地事務所に連絡することができる。しかし、テクノロジー企業は、その事業活動と知識に応じて、<a href="https://www.odni.gov/wp-content/uploads/dlm_uploads/NCSC_Safeguarding_Western_Tech_Startups_09152025.pdf">その他の関連する米国政府の連絡先</a>の連絡帳も保持する必要がある可能性がある。例えば、防衛に不可欠な技術分野における懸念のある外国投資に関する空軍特別捜査局（Air Force Office of Special Investigations）や、潜在的な輸出管理違反に関する産業安全保障局（Bureau of Industry and Security）などである。FBIの当局者や捜査官は、公開パネルでしばしば、企業は事案が発生する前に、顔見知りになるために地元事務所に積極的に連絡すべきだと述べている。潜在的な事案に先んじたいと考える企業は、こうした働きかけを検討すべきである。</li></ol>
+<ol><li><strong>アクセス管理を強化する。</strong> この網羅的でないリストの最後に、しかし決して重要でないわけではないものとして、米国テクノロジー企業が、組織内外の誰が何にアクセスできるかを持続的に管理し、ギャップがないか継続的に自己評価することがある。現場では、これは次のような基本を意味する。解雇された、または退職する従業員の建物への物理的アクセスとデジタルアカウントへのアクセスを即座に停止すること。出入口を監視するための錠とカメラシステムを設置すること。コンピュータシステムとデバイスに対する知る必要性（need-to-know）の原則を徹底すること（従業員が職務に必要なものにのみアクセスできるようにするため）。そして、建物のどの区域、どのような種類のデバイス、どのような種類の知識などが最も厳格な保護を必要とするかを特定することである。アクセス管理の強化は、従業員が現場外やリモートで働く際の行動に関する規則を提供することも意味する。例えば、ロシアの治安機関の工作員がコーヒーショップで防衛テクノロジー企業の従業員を<a href="https://www.justice.gov/opa/pr/russian-national-indicted-acting-foreign-agent-russia-target-silicon-valley-technology-and">物理的に監視していた</a>最近の事例は、公共の場でのノートパソコンの画面――あるいは安全でない公共Wi-Fiネットワーク――が、敵対勢力の工作員が重要な技術情報を収集するのに十分であり得ることを浮き彫りにしている。企業が従業員の行動を管理できる範囲には限界がある。しかし、飛行機や電車での作業、敷地外の無線ネットワークの使用、公共の場で機微な業務のアイデアを議論することなどについては、何らかの規則を設けておくべきである。</li></ol>
+<p>すでに緩和策に投資しているその他の企業は、最近のNVIDIAスキャンダルを、自社の前提と防御を責任を持って問い直す理由とみなす可能性がある。これは、採用慣行の再評価、従業員研修の強化、より多くのペネトレーションテスト演習の実施、組織の耐量子暗号（post-quantum cryptography）への準備状況や導入状況の測定、あるいは組織のシステムやネットワーク上でAIエージェントを実行するリスクを評価して判断を下すことなど、多くの分野に及ぶ可能性がある。たとえ1週間でも警戒を緩めることは、国の安全保障と企業の業績に重大な結果をもたらす可能性がある。</p>
+<p>最後に、進行中のNVIDIAスキャンダルや長年にわたるその他の事案は、問題が意思決定構造の頂点から生じる場合があることを浮き彫りにしている。取締役会レベルまたは経営幹部レベルの判断は、既存の保護を損なったり、法律が要求する、あるいはより下位の職員が強く望む（そしておそらく声高に主張さえする）保護の撤廃――あるいはそもそもその構築の阻止――をもたらしたりする可能性がある。企業が、例えば米国の輸出管理法によって直接規制されている場合に、中国がAI技術を欲しているという事実を知らなかったと主張することは言い訳にならない。最近の議会監督<a href="https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls">公聴会</a>における超党派の非難は、このことをはっきりと示している。こうした事例において、問題は、企業がプレイブックとは何かを知っているか、あるいは内部に適格な専門家を抱えているかという点に主にあるのではない。むしろ、技術に関する米国の国家安全保障政策の在り方、国家安全保障の法令の行政府による執行、それらの法令と企業統治全般に対する議会の監督、そして競争が激化する時代における責任ある技術開発の問題である。</p>
+<p>危機は、何が賭けられているかを思い出させる役割を果たし得る。米国のイノベーションエコシステム、起業家精神の文化、そして計り知れない国家安全保障上の含意を持つ技術の研究開発を守ろうとする米国企業やその他の利害関係者にとって、NVIDIAスキャンダルとそれを取り巻く議論は、次のことを浮き彫りにしている。プレイブック作りは昨日までに終えておくべきだったこと――そして始めるなら今が最適であることである。</p>
+<p><em>ジャスティン・シャーマンは、ワシントンD.C.の戦略国際問題研究所（Center for Strategic and International Studies、CSIS）の情報・国家安全保障・技術プログラム（Intelligence, National Security, and Technology Program）の上級研究員（非常勤）である。</em></p>
+<hr>
+<p>訳注：原文の参照リンク39件のうち27件のURLを確認してリンク化した。残り12件（New York Times、Economist、Courthouse Newsへのリンク3件は取得不可、その他9件は取得制限のため未確認）はリンク先URLを確認できなかったため、表示テキストのみを残した。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-240.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">英国の国家サイバー行動計画は過去を見ている——いまこそ未来を見据えるべき時である</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a><a class="rel" href="article-175.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">天井を引き上げ、敷居を引き下げる——AIがもたらすサイバー脅威環境の飛躍的変化が到来した</span><br><span class="rel-m">CSIS　登録 2026-12-08</span></span></a><a class="rel" href="article-7.html"><img src="images/7.jpg" alt="" loading="lazy"><span><span class="rel-t">米中競争におけるデータの脆弱性</span><br><span class="rel-m">CSIS　登録 2026-12-02</span></span></a><a class="rel" href="article-239.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">レバノンにおけるヒズボラの武装解除：政府一体型のアプローチ</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/foreign-adversaries-are-targeting-ai-and-tech-companies-its-time-shore-defenses">https://www.csis.org/analysis/foreign-adversaries-are-targeting-ai-and-tech-companies-its-time-shore-defenses</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
