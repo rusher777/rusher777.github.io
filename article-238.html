@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>自発的協定――国防生産法の手段を取り戻す</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>自発的協定――国防生産法の手段を取り戻す</h1>
+<p class="title-en">Voluntary Agreements: Reclaiming a Tool of the Defense Production Act</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>Katy Buda and Jerry McGinn</span><span>Center for the Industrial Base</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="238" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>トランプ大統領は2026年6月、弾薬・ミサイル等の生産能力の限界とサプライチェーンの制約を理由に、国防生産法（DPA）第708条に基づく大統領決定を発出し、国防長官に第7編に基づく自発的協定と行動計画の策定を指示した。自発的協定は、政府と特定業界の企業群との間で、国家防衛に必要な財・役務を必要時に供給することを取り決める仕組みであり、司法長官の承認と独占禁止法の適用除外を前提に、官民の直接的な計画調整を可能にする。本稿は、民間海上輸送を確保するVISAやタンカーを確保するVTAなど現行事例と歴史を踏まえ、弾薬生産に自発的協定が有用となり得る理由を論じる。成功には、明確な権限と方針、実効性のある官民連携、十分な資源と契約手段、そして継続的な活用という4要素が欠かせないと指摘する。次の段階は暫定最終規則の公表であり、最終規則の発効までさらに約12か月かかる可能性がある。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>自発的協定はDPA第708条（c）（1）および（d）に基づき、大統領が産業界等と協議して承認できる仕組みであり、紛争前に取り決めておくことで、必要な時に重要な財・役務について追加的な供給能力を確保できる。</li><li>現行事例であるVISA（自発的海上複合輸送協定）とVTA（自発的タンカー協定）は、平時の契約機会や維持費を補填する奨励策を通じて企業の参加を促し、政府に海上輸送力と燃料輸送力を確保している。</li><li>弾薬分野では、独占禁止法の適用除外による保護により企業が生産上の制約を政府と共有し、政府も能力要件をよりよく共有できるようになることで、部品サプライチェーンの能力構築と問題解決が進む可能性がある。</li><li>成功の条件は、権限・役割の明確化と独占禁止法の適用除外（免責）の事前整備、定期協議と強い需要シグナル、奨励策を支える資金の裏付けまたは簡便な契約経路、そして頻繁な活用による関係構築の4点である。</li><li>弾薬協定は司法長官の承認を得ており、次は暫定最終規則の公表と意見聴取であり、最終規則の発効には暫定規則からさらに約12か月かかる可能性がある。あわせてDPA自体の再承認が前提となる。</li></ul>
+<p>今年、トランプ大統領は<a href="https://public-inspection.federalregister.gov/2026-12286.pdf">1950年国防生産法（改正後）第708条に基づく大統領決定および権限委任</a>を発出し、弾薬、ミサイルおよび関連する防衛装備品について、生産能力の限界とサプライチェーンの制約を指摘した。その6月の覚書で、大統領は国防長官に対し、弾薬産業基盤の課題に対処するため、国防生産法（Defense Production Act：DPA）第7編に基づく自発的協定と行動計画を策定するよう命じた。</p>
+<p>次の段階は、国防総省が自発的協定の草案を暫定規則として『連邦官報（Federal Register）』に公表し、国民と関係者から意見を求めることである。この暫定規則を前に、本稿では、自発的協定とは何か、その活用の歴史、弾薬生産にとってなぜ有用となり得るか、成功に何が必要か、そして手続き上の次の段階は何かを説明する。</p>
+<p><strong>Q1：自発的協定とは何か。</strong></p>
+<p><strong>A1：</strong>自発的協定とは、政府と、ある産業分野またはその下位分野に属する特定の企業群との間の協定であり、参加企業が、必要となった時に国家防衛のための財または役務を政府に供給することに合意するものである。DPA第<a href="https://www.ecfr.gov/current/title-44/chapter-I/subchapter-F/part-332">708条（c）（1）および708条（d）</a>は、大統領（および大統領が執行を委任した者）にこの権限を与えている。</p>
+<p>&gt; 大統領は、産業、商業、金融、農業、労働その他の利害関係者の代表と協議することができ、準備プログラムを策定し、不可欠な民間需要を満たす水準を超えて生産能力と供給を拡大することによってアメリカ合衆国の防衛に資するため、自発的協定の締結を承認することができる。</p>
+<p>自発的協定の目的は、紛争が起きる前にこうした取り決めを整えておくことにある。そうすれば、連邦政府は、必要となった時に、重要な財または役務について追加的な供給能力をあらかじめ確保できる。自発的協定は紛争や国家非常事態の最中に設けることもできるが、着手が遅れれば、協定が見込める実効性は低下する。</p>
+<p>アメリカの法制は産業における競争の保護に努めているため、連邦政府が生産を組織したり、財や役務の流通を指示したりするために民間部門と直接連携できる範囲は限られている。そのため自発的協定には司法長官の承認が必要であり、連邦政府と参加企業との直接的な計画調整を可能にする独占禁止法の適用除外が含まれる。</p>
+<p><strong>Q2：自発的協定はこれまでどのように使われてきたか。</strong></p>
+<p><strong>A2：</strong>自発的協定の現行事例は、<a href="https://www.federalregister.gov/documents/2024/10/18/2024-23974/voluntary-intermodal-sealift-agreement-extension-and-modification">自発的海上複合輸送協定（Voluntary Intermodal Sealift Agreement）</a>（VISA）とその奨励策である海上安全保障プログラム（Maritime Security Program）、ならびに<a href="https://www.federalregister.gov/documents/2022/11/07/2022-24184/renewal-of-the-voluntary-tanker-agreement-program-revised-form-of-the-voluntary-agreement">自発的タンカー協定（Voluntary Tanker Agreement）</a>（VTA）とその奨励策であるタンカー安全保障プログラム（Tanker Security Program）である。VISAとVTAは、連邦政府が海上輸送と燃料輸送のための追加的な能力を利用できるようにする。とりわけVISAでは、自発的協定に参加することで連邦政府との事業機会が増えるという明確な誘因が産業側にあり、平時と紛争時のいずれにおいてもより多くの物資を輸送できるという明確な必要性が政府側にある。</p>
+<p>自発的協定には豊かな<a href="https://www.dmi-ida.org/knowledge-base-detail/Options-for-Strengthening-the-Use-of-Defense-Production-Act-Title-VII">歴史</a>がある。前例としては、第一次世界大戦期の政府・産業委員会や、第二次世界大戦期の統合委員会が挙げられる。DPAに基づく自発的協定が最初に用いられたのは、朝鮮戦争期にDPAが整備された後のことであり、防衛産業と非防衛産業に分かれて設けられた。こうした協定はベトナム戦争以前に多く見られ、重要なものとして、B-47生産委員会、M-14小銃統合委員会、石油供給協定の3つがあった。</p>
+<p><a href="https://www.transportation.gov/mission/administrations/intelligence-security-emergency-response/civil-reserve-airfleet-allocations">民間予備航空隊（Civil Reserve Air Fleet）</a>（CRAF）は、自発的協定と誤解されることが多いが、これはDPA第1編に基づくプログラムであり、連邦政府が、緊急の政府需要が生じた場合の役務提供について、民間航空会社と協定を結んでいるものである。CRAFの特徴は多くの点で自発的協定と重なっており、政府には有事対応上の、民間航空会社には事業上の明確な利点がある。</p>
+<p><strong>Q3：自発的協定は弾薬生産の課題の解決にどのように役立つか。</strong></p>
+<p><strong>A3：</strong>答えは協定の設計次第であるが、自発的協定により、連邦政府は民間部門に対して、さまざまな弾薬サプライチェーンにおける部品の生産能力を構築するよう奨励策を講じることが可能となり得る。同じく重要なのは、独占禁止法の適用除外による保護があるため、民間部門が生産上の制約を政府と共有できるようになり、政府も能力要件をよりよく共有できるようになるであろうことである。情報を連携して共有することと、政府と産業側の担当者の間に緊密な関係を築くことは、弾薬生産で生じる問題を特定し、解決する2つの方法である。</p>
+<p>過去には、弾薬を含むさまざまな能力と需要に応えるために協定が用いられた。例えば小火器弾薬委員会（Small Arms Ammunition Committee）は30年を超えて存続し、朝鮮戦争期に政府が生産を拡大することを可能にした。</p>
+<p><strong>Q4：弾薬に関する自発的協定が成功するには何が必要か。</strong></p>
+<p><strong>A4：</strong>自発的協定にはいくつかの障壁があり得るが、CSISは、増産（サージ製造）に関する最近の研究において、成功する官民の取り決めの4要素を特定した。すなわち、明確な権限と方針、実効性のある官民連携、十分な資源と契約、そして継続的な活用または発動である。</p>
+<p>権限と方針は、役割と責任を明確に定め、産業側と政府のやり取りの手順を示し、紛争に先立って独占禁止法の適用除外（免責）を整えたうえで、明確に定義されるべきである。官民連携は、定期的な協議と、産業側の参加を促す強い奨励構造、すなわち需要シグナルに依拠する。企業は、協定に参加し、連邦政府にとって不可欠な能力を担い続けるために、支払いか事業機会の拡大かという形で、財務上の利益を見いだせなければならない。例えばVISAに参加する企業は、平時における乾貨物の輸送について定期的に契約を受けている。これは重要な<a href="https://www.dmi-ida.org/knowledge-base-detail/Options-for-Strengthening-the-Use-of-Defense-Production-Act-Title-VII">奨励策</a>であり、VISAに参加する企業の数を十分に保っている。</p>
+<p>加えて、VISAとVTAについては、企業は米国籍船を維持するために相当な費用を負担する。政府は平時、とりわけ紛争時において、必要不可欠な隻数の米国籍船へのアクセスを維持する必要があるため、民間企業が船舶を維持し、自発的協定に参加することを正当化できるよう、これらの費用はなんらかの形で補填されなければならない。それぞれの協定の下にある<a href="https://www.maritime.dot.gov/national-security/strategic-sealift/maritime-security-program-msp">海上安全保障プログラム</a>と<a href="https://www.maritime.dot.gov/national-security/strategic-sealift/tanker-security-program">タンカー安全保障プログラム</a>は、参加船舶に維持費相当の奨励金を提供することで、そうした費用の軽減を図るものである。したがって、生産に関する弾薬の自発的協定には、長期契約または別の奨励構造を通じて、政府から産業側へ一貫した需要シグナルが送られる必要があるだろう。</p>
+<p>資源と契約の面では、いかなる奨励構造についても十分な資金の裏付けか、産業側の参加者に対する政府の定期的な発注を可能にする簡便な契約経路のいずれかが必要である。最後に、活用または発動は絶えず行われなければならない。自発的協定は頻繁に使われる必要がある。協定が発動されなくても、政府と参加企業の間には定期的な契約機会があり得るため、関係は十分に構築される。VISAは、こうしたパートナーシップが頻繁な活用から利益を得ることを示している。政府の担当者は、各企業の誰に連絡すればよいかを知っておく必要がある。弾薬生産に関する新たな自発的協定も、同じような緊密な関係を築き、情報共有を容易にする必要があるだろう。</p>
+<p>自発的協定の手続きにおけるもう1つの重要な問題は、時期である。2025年の会計検査院（Government Accountability Office：GAO）<a href="https://files.gao.gov/reports/GAO-25-108497/index.html">報告書</a>は、<a href="https://www.banking.senate.gov/imo/media/doc/mcginn_testimony_5-22-25.pdf">当該の自発的協定（パンデミック対応の協定）</a>の展開を妨げた最低待機期間に注意を喚起した。これには、司法長官の承認を待つ期間による遅延が含まれていた。こうした遅延のため、当該協定はパンデミックの後期になって発効した。同報告書は、DPAが求める待機期間の見直しを勧告した。</p>
+<p>弾薬生産に関する自発的協定が、インド太平洋における紛争の最中ではなく、今起草されていることは利点である。しかし、協定が解決しようとする問題の性質上、協定による改善が効果を現すまでには時間がかかる。現在有効な自発的協定は、生産ではなく役務に焦点を当てている。VISAとVTAは、新たな船舶の生産ではなく、すでに就航している船舶に関するものである。生産施設やサプライチェーンの変更には時間がかかり、ウクライナにおける戦争やイランにおける戦争のような紛争はなお続いている。</p>
+<h4><strong>手続き上の次の段階は何か。</strong></h4>
+<p>自発的協定を設ける手続きは、大統領によるDPA決定から始まる。大統領は、2025年5月にエネルギー省に対して原子力産業基盤に関する<a href="https://www.federalregister.gov/documents/2026/07/17/2026-14461/implementing-voluntary-agreements-under-the-defense-production-act">自発的協定</a>を求めた大統領令と同じ形で、弾薬生産について戦争省（Department of War）宛ての6月の覚書を発出した。原子力エネルギー協定の最終規則は2026年7月17日に公表された。弾薬生産に関する自発的協定も、同じ手続きとおおむね同じ日程をたどることになるだろう。</p>
+<p>弾薬生産に関する自発的協定は、独占禁止法の適用除外に必要な司法長官の承認を得ているため、次の段階は暫定最終規則である。暫定規則が公表され、意見が集められて反映された後、最終規則が公表されて発効するが、それには暫定規則の公表からさらに12か月かかる可能性がある。</p>
+<p>もう1つの複雑な要素は、いかなる自発的協定もまたDPAの授権に依拠するということである。<a href="https://www.congress.gov/bill/119th-congress/house-bill/7688">DPAの再承認</a>は、2027会計年度国防授権法（National Defense Authorization Act：NDAA）の一部となる可能性が高い。しかし、NDAAと2027会計年度の議会歳出は、なお12月11日に期限切れとなる継続決議（continuing resolution）の下にある。</p>
+<p>弾薬産業基盤に関するDPA自発的協定は、国家防衛にとって重要な需要に対してこの権限を行使する強力な方法である。筆者らは、この協定の暫定規則の公表と、DPAの再承認を期待している。暫定規則が実効性のある弾薬に関する自発的協定を示すならば、それは米国の弾薬をめぐる苦境に対処するうえで重要な役割を果たし得る。</p>
+<p><em>ケイティ・ブダ（Katy Buda）は、ワシントンD.C.の戦略国際問題研究所（Center for Strategic and International Studies：CSIS）産業基盤センターの副所長である。ジェリー・マギン（Jerry McGinn）は、CSIS産業基盤センター所長であり、防衛・安全保障部門の上席研究員である。</em></p>
+<hr>
+<p>訳注：原文の参照リンク13件（重複1件を含む）は、原文ページのリンクと対応させて本文中に維持した（GAO報告書リンクは追跡用パラメータを除去した）。未解決リンクは0件である。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-223.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">係争環境下におけるオーストラリアの防衛維持の強化（注釈）</span><br><span class="rel-m">CSIS　登録 2026-12-10</span></span></a><a class="rel" href="article-222.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">係争環境下におけるオーストラリアの防衛維持の強化（第8章：誘導武器・爆発性弾薬エンタープライズ）</span><br><span class="rel-m">CSIS　登録 2026-12-10</span></span></a><a class="rel" href="article-221.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">係争環境下におけるオーストラリアの防衛維持の強化（第4章：事例研究の文脈における兵器システムの維持）</span><br><span class="rel-m">CSIS　登録 2026-12-10</span></span></a><a class="rel" href="article-220.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">係争環境下におけるオーストラリアの防衛維持の強化（第6章：P-8Aポセイドン）</span><br><span class="rel-m">CSIS　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/voluntary-agreements-reclaiming-tool-defense-production-act">https://www.csis.org/analysis/voluntary-agreements-reclaiming-tool-defense-production-act</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
