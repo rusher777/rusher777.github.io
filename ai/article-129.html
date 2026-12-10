@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Xの元プロダクト責任者、信頼インフラのスタートアップ「フォイル」を立ち上げ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Xの元プロダクト責任者、信頼インフラのスタートアップ「フォイル」を立ち上げ</h1>
+<p class="title-en">Former product chief at X launches trust infrastructure startup called Foil</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-10</span><span>原文 2026-12-10</span><span>Lucas Ropek</span><span>AI</span></div>
+<img class="hero" src="images/129.jpg" alt="Xの元プロダクト責任者、信頼インフラのスタートアップ「フォイル」を立ち上げ">
+<button class="fav-btn fav-btn-text" type="button" data-id="129" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Xの元プロダクト責任者ニキータ・ビア氏らが、信頼インフラのスタートアップ「フォイル」を立ち上げた。ボットによる有害な詐欺と、人間のために作業するエージェントなどの自動化とを企業が見分けられるようにすることが狙いである。製品は不正検知ソフトと、専用ネットワーク接続でエージェントを通すブラウザの2つで、プレイド出身のCEOら不正対策の実績を持つ創業者がそろう。ワールドなどとの競争の中で、摩擦の少ない自動化を目指す。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>フォイルは、有害な不真正活動と人間のために働くエージェントなどの自動化を切り分ける支援を目指す</li><li>提供物は不正検知ソフト「フォイル・ディテクション」と、専用接続経由でエージェントを通す「フォイル・エージェント・ブラウザ」である</li><li>共同創業者はX元プロダクト責任者ニキータ・ビア氏と、プレイドで不正・本人確認を率いたCEOアラン・マイヤー氏である</li><li>ビア氏は「AIは旧来の防御の前提を打ち破った」と述べ、製品は攻撃と防御の両方を担うとした</li><li>競合にはサム・アルトマン氏のワールドがあり、目標は摩擦の少ないウェブ自動化の拡大である</li></ul>
+<p>インターネット上の活動の多くは、ますますボットによって行われるようになっている。その一部は良いものだが、多くは悪いものだ。ボットがウェブを支配するにつれ、企業は、自社の利益を害する不真正な活動（すなわち詐欺）と、ますます自動化するウェブの単なる副産物にすぎない活動、たとえば人間のために作業を実行するエージェントとを、見分けるのに苦労している。</p>
+<p>フォイル（Foil）と呼ばれる新たなスタートアップは、その両者の切り分けを支援したいと考えている。同社の目標は、企業が売買の方法に新たな形の自動化を安心して取り入れながら、害を取り除くことのできる環境を作ることである。</p>
+<p>これまでのところ、フォイルは主要な提供物として2つを打ち出している。企業向けに設計された不正検知ソフトウェア「フォイル・ディテクション（Foil Detection）」と、エージェントのトラフィックを特殊なネットワーク接続経由で流すことで、エージェントがインターネットを「信頼性高く、中断なく」巡回できるよう設計された新たなツール「フォイル・エージェント・ブラウザ（Foil Agent Browser）」である。</p>
+<p>同社は、イーロン・マスク氏のXで元プロダクト責任者を務めたニキータ・ビア氏が共同創業した。Xでは、その職務の一部に、同サイトの不真正コンテンツの大海との戦いが含まれていた。もう1人の共同創業者アラン・マイヤー氏（フォイルの最高経営責任者（CEO）も務める）は、フィンテック企業プレイド（Plaid）で4年余りを過ごし、不正対策・本人確認部門の責任者を務めた。マイヤー氏は、本人確認スタートアップのコグニート（Cognito）の共同創業者でもあった。コグニートはその後プレイドに買収され、それがマイヤー氏の同フィンテック企業への就職につながった。</p>
+<p>要するに、フォイル創業者たちのウェブ安全性に関する実績は、合わせるとかなり強固である。同社の他の共同創業者たちも、関連する別の才能を持ち込んでいる。Xの元スタッフであるクリストファー・パーク氏、ステルスブラウザの元エンジニア、ニック・ガラ氏、プレイドの元幹部アントン・サムウェル氏などがいる。同社は火曜日にそう伝えた。</p>
+<p>「Xでは、私はボット戦争の最前線にいた」とビア氏は火曜日、Xに書いた。「人工知能（AI）は、旧来の防御が依拠していたあらゆる前提を打ち破った。旧来の防御は、知性が希少だった世界のために作られていた。その世界は今や消えた。フォイルはインターネットの新時代のために作られており、私たちの製品は攻撃と防御の両方を担う」。</p>
+<p>マイヤー氏は火曜日、プレスリリースで、エージェントは「インターネットの一級市民であるべきだ」が、「今日のインターネットインフラの多くは、人間は善、ボットは悪、エージェントはその中間にあるという二分法の前提に焦点を当てている」と述べた。</p>
+<p>フォイルには競合も存在する。他のさまざまな企業が、すでにその特定のニッチを埋めようとしている。この分野のより注目すべき参入者の1つがワールド（World、旧ワールドコイン（Worldcoin））である。オープンAI（OpenAI）創業者サム・アルトマン氏の暗号資産関連の副次的プロジェクトであり、過去数年、ますますボットに侵食される世界の信頼層になろうと試みてきた。フォイルと同様、ワールドもエージェンティック・コマース（エージェントによる商取引）の普及を常態化するよう設計されたツールを提供している。</p>
+<p>競合他社と同様、フォイルの究極の目標は、摩擦を減らしながらウェブの自動化を増やすことである。「私たちが望む未来は、人間が人間であると信頼でき、［そして］良いエージェントは通過し、悪意のあるボットは通過しない未来だ」とビア氏は書いた。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-139.html"><img src="images/139.jpg" alt="" loading="lazy"><span><span class="rel-t">AgentPhone、AIエージェントに専用電話番号を与える事業で450万ドルを調達</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a><a class="rel" href="article-138.html"><img src="images/138.jpg" alt="" loading="lazy"><span><span class="rel-t">億万長者投資家チャマス・パリハピティヤ氏が賭ける、アリゾナ州が次のAIデータセンターの要衝に</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a><a class="rel" href="article-137.html"><img src="images/137.jpg" alt="" loading="lazy"><span><span class="rel-t">ChatGPTが再び、米国でAppleの無料iPhoneアプリのダウンロード数首位に</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a><a class="rel" href="article-136.html"><img src="images/136.jpg" alt="" loading="lazy"><span><span class="rel-t">FigをAmazonに売却した創業者が4,100万ドルを調達、バイブコーディングを企業へ</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/">https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
