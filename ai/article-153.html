@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>グーグル、Workspace向け「Geminiエージェント」を提供開始　AnthropicとOpenAIに対応、個人向け「Minis」も導入</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>グーグル、Workspace向け「Geminiエージェント」を提供開始　AnthropicとOpenAIに対応、個人向け「Minis」も導入</h1>
+<p class="title-en">Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new &#x27;Minis&#x27; for individual employees</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Carl Franzen</span><span>AIエージェント</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="153" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>グーグルは、企業向けエージェント「Geminiエージェント」を限定公開から段階的な世界展開へ移し、Google Workspaceの各アプリに直接組み込んだ。個人の作業を補助する「個人用ミニ」と、専用の企業IDやメールアドレスを持つチームの同僚として働く「チーム用ミニ」を導入し、統一管理コンソールも開設した。基盤には価格性能に優れる「Gemini 4 Neon」を置きつつ、AnthropicのClaude 5.5系や、近くプレビューするOpenAIモデル、200超の基盤モデルへの動的振り分けを可能にした。データ移行なしの照会や多層防御、監査証跡で統制を強める一方、新プランの価格やチーム用ミニのライセンス料、長時間タスクの信頼性に関する独立検証は未公表で、導入企業が精査すべき課題として残る。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Geminiエージェントが限定公開を終え、Workspaceアプリ内蔵と段階的な世界展開を開始した</li><li>個人用ミニは本人のIDと最小権限で動き、チーム用ミニは専用アカウントと @agents のメールアドレスを持ち、既定アクセスはゼロである</li><li>動的ルーティングで定型作業を低コストモデルへ、複雑な統合をGemini 4 Neonへ振り分ける</li><li>AnthropicのClaude Opus 5.5とSonnet 5.5を本日から有効化可能とし、OpenAIモデルは翌週プレビュー、Model Gardenの200超モデルも使える</li><li>Knowledge Catalog連携で精度ほぼ4倍、遅延最大33％減、トークン消費最大75％減というグーグルの社内ベンチマークが示された</li><li>Business Standard（年額プラン月14ドル）とBusiness Plus（同22ドル）には追加料金なしで含まれるが、新Teamプランの価格は未公表である</li><li>統一管理コンソールでモデル制限や利用・支出監視ができ、チーム用ミニ作成は企業向けに初期状態で無効である</li><li>競合比較では、価格体系、モデル固定、ID設計、生態系の広さで各社のトレードオフが分かれる</li></ul>
+<p>企業向け人工知能（AI）の競争は、どのチャットボットが最も整ったメモを書けるかという議論の段階を過ぎた。</p>
+<p>2026年も終わりに近づく今、真の主戦場はオーケストレーション層である。従業員が眠っている間も、電子メールや表計算、コードベース、クラウドのデータウェアハウスをまたいで多段階の業務を実行する、持続的に存在し、IDを持つデジタルワーカーを誰が握るかが問われている。</p>
+<p>本日、グーグルはその問いへの自社の答えを、非公開プレビューから段階的な世界展開へ移しつつある。2か月前に「Gemini at Work」イベントで汎用「Geminiエージェント」を初めて披露して以来の動きで、VentureBeatは当時、10月にその内容を報じていた。グーグルはエージェントをGoogle Workspaceの各アプリに直接組み込み、専門の個人用およびチーム用同僚エージェント「ミニ（minis）」の提供を開始し、統一管理コンソール（gemini.admin.google.com）を開設した。さらにGoogle Cloudを、近く、主要な非公開型フロンティアモデル3系統のすべてを単一の企業セキュリティ境界の中で提供する唯一のハイパースケーラーになると主張する基盤へ変えようとしている。</p>
+<p>今回の展開は、グーグルの攻勢的な2026年後半の出荷ペースを締めくくるものである。先月の「Gemini 4 Neon」の開始と、前日の「Nano Banana 3」の公開に続く。グーグルの公式ブログに寄稿したアルファベットとグーグルの最高経営責任者（CEO）スンダー・ピチャイは、この変化を率直にこう表現した。「企業でも、Geminiアプリを使う10億人の間でも見られるのは、Geminiに物事を知ってほしいという望みから、Geminiに物事をしてほしいという望みへの移行である」。</p>
+<p>最高情報責任者（CIO）、最高情報セキュリティ責任者（CISO）、企業アーキテクトにとって、本日の公開は、10月時点で未解決だった統制とIDに関する重要な問いのいくつかにも答えるものとなった。一方で、自律型の同僚を大量に配備する前に買い手が精査しなければならない、価格と信頼性に関する目立つ空白も残している。</p>
+<h2>技術：複数モデルの振り分け、サンドボックス実行、データ移行ゼロ</h2>
+<p>内部では、Geminiエージェントはブラウザに縛られたサイドバーではなく、持続的なクラウド実行基盤として動作する。利用者はウェブ、モバイル（iOSとAndroid）、コマンドラインインターフェース（CLI）、あるいは生産性アプリ内に埋め込まれた画面から、高レベルの目標を割り当てる。エージェントは、セッション層、意味記憶層、手続き記憶層、エピソード記憶層にまたがる単一の連続したクラウドメモリを保持する。そのため、ノートパソコンで始めた作業は、蓋を閉じた後も動き続ける。</p>
+<p>このプラットフォームは、グーグルの予想外のヒットモデル「Gemini 4 Neon」向けに一から調整されている。グーグルはNeonを、フロンティア級の推論と多段階実行における価格性能の主力と位置づける。</p>
+<p>ピチャイによれば、Neonは従来のグーグルモデルより50％速いペースで100兆トークンを突破した。またGoogle CloudのCEOトーマス・クリアンは、「Gemini 4 Hydrogen」と「Gemini 4 Neon」のローンチ後最初の4日間の利用量が「Gemini 3 Pro」の2倍を超えたと報告した。</p>
+<p>Geminiエージェントの内部では、動的ルーティングが定型的で大量の副次作業を、より高速で低コストなモデル（Gemini 4 ArgonとGemini 4 Hydrogen）へ自動的に振り分け、複雑な統合にはNeonを温存する。</p>
+<p>重要なのは、グーグルが企業に自社の重みへの標準化を強制していない点である。</p>
+<p>管理者は本日から、Google Cloud上でAnthropicの「Claude Opus 5.5」と「Claude Sonnet 5.5」を任意で有効化できる。OpenAIのモデルは翌週、Geminiエージェント内でプレビューに入り、その後の数週間で拡大する。あわせて、Model Gardenにある200超の基盤モデルも利用できる。</p>
+<p>「複数モデルのオーケストレーションとは、知能のコスト最適化である」とクリアンはGoogle Cloudブログに書いた。「仕事の各段階に適切なモデルを合わせることで、モデルが進化しても、文脈、スキル、ガバナンス統制はそのまま保たれる」。</p>
+<p>エージェントが断片化した企業データで幻覚を起こさないよう、グーグルはモデルの振り分けに「Agentic Data Cloud」を組み合わせている。</p>
+<p><strong>Knowledge Catalog（プレビュー、既定で有効）：</strong>検証済みの業務定義、メタデータ、系譜を提供しつつ、レコード単位のアクセス制御を強制する。グーグルの社内ベンチマークでは、Knowledge Catalogに根拠づけられたエージェントは精度が約4倍高く、遅延は最大33％短く、トークン消費は最大75％少ない。</p>
+<p><strong>Borderless Lakehouseとインプレース照会：</strong>テーブルをコピーしたり、クラウド間データ転送の変動料金（egress料金）を払ったりすることなく、BigQuery、運用データベース、サービスとしてのソフトウェア（SaaS）アプリ、AWS、Microsoft Azureにまたがる企業データを活用できるようにする。本日からプレビューで、チームはデータを移行したりアクセス方針を作り直したりすることなく、DatabricksとSnowflakeを自然言語で直接照会できる。</p>
+<p><strong>多層防御の実行時セキュリティ：</strong>すべてのエージェントジョブは、短命の非特権マイクロ仮想マシン（micro-VM）サンドボックスの中で実行され、コード実行とファイルアクセスを企業ネットワークから隔離する。外部へのツール呼び出しは「Agent Gateway」（AIネットワークファイアウォールとして機能する）を通過し、「Model Armor」が入力と出力をプロンプトインジェクションとデータ漏洩の観点で検査する。すべてのツール呼び出しは、エージェントのアイデンティティに結びついた改ざん不可能な監査ログに記録される。グーグルは、企業のプロンプト、文書、文脈が、明示的な許可なしに基盤モデルの訓練や微調整に使われることはないと繰り返し述べている。</p>
+<h2>製品：「エージェントの共同存在」と二重エージェント型「ミニ」の構成</h2>
+<p>VentureBeatが10月にGeminiエージェントのプレビューを検証した時点では、グーグルは、すべてのエージェントに専用のWorkspaceアカウントが与えられるのか、情報技術（IT）チームが個人の作業と共有部門の業務をどう隔離するのかを明確にしていなかった。本日のGoogle Workspaceブログ記事は、ユーリー・クォン・キムとチャンドゥ・トータの共著で、「ミニ」と呼ばれる2種類の専門エージェントの間に明確な構成上の線を引いている。</p>
+<p><strong>個人用ミニ：</strong>個々の従業員のGeminiエージェントの私的な拡張として、その利用者の既存のWorkspaceアイデンティティと最小権限（短命トークンで強制される）の下で動作する。所有者とのみやり取りし、例えば特定のスタイルガイドに根拠づけられたブランド文体専門エージェントとして働く。明示的な承認なしに外部へ通信を送ることはできない。</p>
+<p><strong>チーム用ミニ：</strong>共有役割や継続的な業務のための専任の同僚エージェントとして機能する。各ミニは、暗号学的に検証可能な企業アイデンティティ、専用のWorkspaceアカウント、専用メールアドレス（例：name@agents.yourcompany.com）、Driveストレージ、カレンダー、クラウドコンピュータを受け取る。決定的に重要なのは、チーム用ミニが私的なメール、チャット、ファイルへの既定アクセスを一切持たない状態で始まる点である。チームは新入社員を受け入れるようにミニを迎え入れ、特定のDriveフォルダを共有し、関係するスレッドを転送し、Google Chatのスペースに招待する。</p>
+<p>「制約なき自律性は、どの企業も受け入れられないリスクである」とキムとトータは書いた。「だからこそ、エージェント型ワークスペースは二重エージェントモデルを中心に構築され、個人エージェントと同僚エージェントの間に明確な構成上・文脈上の分離がある。各エージェントのアイデンティティとデータ境界を、その仕事に合わせるのである」。</p>
+<p>Google Workspaceの内部で、グーグルは「エージェントの共同存在（agentic co-presence）」を売り込んでいる。AIをサイドバーの外へ出し、複数人が同時に作業するライブ画面へ移す考えである。</p>
+<p><strong>GmailのAI受信トレイでのワンクリック委任：</strong>緊急のメールが受信トレイの上部に表示され、ワンクリックで多段階の作業を引き渡せる。Driveから時系列情報を取り出して文脈に沿った返信の下書きを用意したり、ベンダーとのスレッドをSheetsの予算トラッカーに集約したり、プロジェクトのメールを要約してSlidesの資料にしたりできる。</p>
+<p><strong>外部向け日程調整でのヒューマン・イン・ザ・ループ（HITL）：</strong>Google Chatから、利用者はGeminiに外部顧客訪問の調整を指示できる。エージェントは過去のスレッドから参加者を特定し、利用者のGmailからメールを送る前に確認ゲートで一時停止し、返信を追跡し、カレンダーの招待を送る前に2度目の承認を求める。</p>
+<p><strong>DocsとChatでのライブ共同編集：</strong>チームメンバーはGoogle Chatでチーム用ミニをメンションして課題を振り分けたり、スレッド内に成果物を投稿させたりできる。あるいはGoogle Docsでテキストを選択し、コメントでミニをメンションすることもできる。そのカーソルが文書内をリアルタイムで移動するのを見ながら、変更履歴として記録される編集提案と余白コメントへの返信を、本人特定可能な専用アイデンティティで提示させることができる。</p>
+<h2>エージェント統制のための新しい統一管理コンソール</h2>
+<p>シャドーAIの拡散を防ぐため、グーグルは専用の統一管理コンソール（gemini.admin.google.com）を開始した。ITチームとセキュリティチームは、すべてのエージェント、人間の所有者、コネクタ、再利用可能なスキル、プラグインを確認、統制、またはブロックでき、許可するモデルを制限し、リアルタイムの利用と支出を監視できる。</p>
+<p>チーム用ミニの作成は企業組織向けに既定で無効になっており、管理者による明示的な有効化が必要である。ディレクトリ管理はGoogle Cloud IdentityとMicrosoft Entra IDにネイティブに統合され、Oktaとのフェデレーションにも対応する。チーム用ミニ向けのEntra IDネイティブ対応は近く展開される。カスタムのデータ損失防止（DLP）ポリシーは、ローンチ時点で利用できる基本的な機密データ検出機能に続いて提供される。</p>
+<p>Workspaceを超えて、グーグルはSalesforceとの戦略的提携の拡大も発表した。Salesforce Data 360、Slack、Tableauとの双方向統合を企業向けGeminiにもたらすものである。あわせて、グーグルがレビューした、オープン標準である「Model Context Protocol（MCP）」のパートナープラグイン20件超も提供する。</p>
+<p>名前が挙がった開始時パートナー25社は、Adobe、Airtable、Atlassian、Box、Datadog、Dun &amp; Bradstreet、GitHub、HubSpot、Linear、Lovable、monday.com、MongoDB、Neo4j、Oracle、Pendo、Quantum Metric、S&amp;P Global、ServiceNow、Slack、Smartsheet、Stripe、Supermetrics、Workday、Zendesk、ZoomInfoにわたる。</p>
+<h2>ライセンス、価格、展開：含まれるものと、まだ不明なもの</h2>
+<p>グーグルの販売戦略は、既存のWorkspace導入企業にとって調達の摩擦を取り除きつつ、Microsoft 365やSlack中心の中小企業向けにセルフサービスの入口を作ることを狙っている。</p>
+<p><strong>Google Workspace Business：</strong>本日から、Geminiエージェントは、Business Standard（年額プランで利用者1人当たり月14ドル、月額プランで16.80ドル）とBusiness Plus（年額22ドル／月額26.40ドル）の新規セルフサービス顧客向けに、別途のアドオン料金なしで標準搭載される。Workspaceアプリ内でも、単独のウェブ／モバイルエージェントとしても使える。Google Workspaceの公表価格に基づく。</p>
+<p>Business Starter（年額7ドル／月額8.40ドル）は、単独のウェブとモバイルのアクセスのみを受け取る。既存の対象BusinessおよびEnterprise顧客は今後数週間で段階的に対象となり、Gemini Betaプログラム（Plusプランを皮切りに）による早期アクセスも用意される。初期展開ではEnterprise Starter、Google Workspace for Education、個人向けGoogle Oneアカウントは除外される。ただしピチャイは、消費者向けの別個の個人エージェント体験が「近日」来ると予告した。</p>
+<p><strong>セルフサービスのTeamプラン（Workspace以外の構成向け）：</strong>Microsoft 365や他のスイートで運用する組織は、Team Standard（最大5席まで30日間無料試用から開始）またはTeam Premium（パワーユーザーと開発者向けに5倍の利用量を提供）にオンライン登録でき、Enterpriseや従量課金の階層へ拡大できる。</p>
+<p><strong>規制産業とデスクトップ：</strong>規制分野向けの追加のデータ所在地とコンプライアンス統制は2027年初めに段階的に拡大し、ネイティブのデスクトップアプリはウェブ、モバイル、CLIの展開に続く予定である。</p>
+<p><strong>未回答のままの点：</strong>本日一般提供を推し進めたにもかかわらず、グーグルはメディアキットで、新しいセルフサービスTeam StandardとTeam Premiumプランの定価を開示しなかった。チーム用ミニ向けに専用Workspaceアカウントを用意することが追加のエージェント単位ライセンス料を伴うのか、利用者がプランの利用上限を超えた後に重い自律型クラウド実行ジョブがどのように従量課金されるのかも明確にしなかった。これらの問いは、VentureBeatの10月の報道以来、残り続けている。</p>
+<p>グーグル自身の記事の間にも、展開に関する小さな食い違いがある。クリアンのCloudブログは、個人用ミニとチーム用ミニが「今後10日間にわたって」展開されると述べる。一方、Workspaceブログは、プレビューがチーム用ミニから始まり、個人用ミニと複数利用者のDocs／Chat／メール連携が「今後数週間にわたり波状に」到着すると述べる。最後に、グーグルは、数時間にわたる複数アプリ横断業務におけるエンドツーエンドの信頼性を測る、独立した第三者ベンチマークをまだ公表していない。</p>
+<h2>競合状況：Geminiエージェントはどう位置づけられるか</h2>
+<p>グーグルの拡大は、すべての主要AI研究所とSaaS既存企業が、持続的な職場実行基盤の支配を競う、2026年後半の混雑した市場に着地する。各競合は価格、モデルの囲い込み、ID設計、エコシステムの広がりで異なるトレードオフを取る。</p>
+<h3>Microsoft Copilot（Home、Cowork、Code、Autopilot）</h3>
+<p>グーグルに最も近い企業の鏡像である。VentureBeatが9月に報じたように、マイクロソフトは日常のM365支援（企業向けアドオンで利用者1人当たり月30ドル、あるいはCopilot Businessアドオンで利用者1人当たり月21ドル、バンドルでは23.50〜32ドル）と、Copilot Coworkにおける持続的なバックグラウンド実行（6月から世界で一般提供中）、Autopilot（非公開プレビュー）を組み合わせる。</p>
+<p>グーグルと同様、マイクロソフトも複数モデルの選択を支援する。AnthropicのOpus／Sonnet、OpenAIのGPT-5.6 Sol、自社のCowork 1を含み、Entra IDの統制の下にある。落とし穴は従量課金の利用である。長時間動くCowork、Code、Autopilotの作業は、Copilot Creditsを1クレジット0.01ドルの従量課金（あるいは25,000クレジットパックで月200ドル）で請求するため、重いCowork作業5件で、月30ドルの席料金に39〜43ドルが容易に上乗せされ得る。</p>
+<h3>OpenAI DotsとChatGPT Space</h3>
+<p>9月29日のDevDayで紹介されたDotsは、常時稼働のエージェントであり、利用者が接続した4,000超のChatGPTプラグイン（Google Drive、GitHub、Slackを含む）と、任意のデスクトップアクセスにまたがって継続的な目標を追跡する。</p>
+<p>12月2日、OpenAIは参入障壁を月100ドルのProプランから月20ドルのChatGPT Plusへ引き下げ、欧州経済領域（EEA）、英国、スイスへ拡大し、2027年1月13日からChatGPT EnterpriseワークスペースでDotsが既定で有効になる日程を設定した。ただしグーグルのチーム用ミニと異なり、Dotsは単一ベンダー（OpenAIモデルのみ）にとどまり、専用メールアカウントを持つ企業アイデンティティの同僚というより、主に単一ユーザー向けの範囲にとどまる。Microsoft Agent 365との統合もまだ稼働していない。</p>
+<h3>Anthropic Claude（Duet、Managed Agents、Google Workspace向けClaude）</h3>
+<p>Anthropicは職場戦略を3つの流れに分ける。Google Workspace向けClaudeはClaudeをDocs、Sheets、Slidesに直接組み込む。Claude Duet（10月21日開始）は、Pro（月17〜20ドル）、Max（月100ドル）、Ultra（月200ドル）の各プランで米国向け待機リスト制プレビューとして含まれる、先回り型のOpus 5.5モバイル／デスクトップエージェントを提供する。Claude Managed Agentsは開発者に、標準のClaude APIトークン料金に加え、稼働セッション1時間当たり0.08ドルで請求されるホスト型エージェント実行基盤を与える（Team席は月20〜125ドル、Enterpriseは席当たり月20ドルからにAPI利用を加える）。Anthropicのトレードオフはモデルとコントロールプレーンのロックインである。Claudeモデルでのみ動き、ネイティブの企業アイデンティティスイートを欠く。</p>
+<h3>Salesforce AgentforceとAgentforce Coworker</h3>
+<p>顧客関係管理（CRM）に根ざした業務に正面から焦点を当て、Salesforceは2026年12月時点で3つの価格モデルを並行運用する。会話1件当たり2ドル、Flex Credits（100,000クレジット当たり500ドル、あるいは標準アクション1件当たり0.10ドル）、そしてユーザー単位のSKUである。これには、11月4日に開始した利用者1人当たり月50ドルの単独Agentforce Coworkerライセンスや、利用者1人当たり月150ドルのクラウドアドオン、利用者1人当たり月550ドル超のMax Editionsが含まれ、エンタープライズ向けコスト統制とキルスイッチを備える。Coworkerは11月にTeams、デスクトップ／iOSアプリ、Workspace／M365コネクタ、MCPサーバーを追加したが、Salesforce組織の設定に深く結びついたままである。そのため、本日のグーグルとSalesforceの双方向統合拡大は、共同顧客にとって現実的な橋渡しとなる。</p>
+<h3>SpaceXSI Grok BotとTeam Bots</h3>
+<p>SpaceX Super Intelligence（旧SpaceXAI／xAI）が開発しCursorと統合したGrok Botは、11月11日にバージョン1.0に達し、macOS、Windows、Linux、iOS、Androidで動く。月30ドル（Premium）から始まるX Subscription、月100ドル（Super）、月200ドル（Ultra）、およびTeams（席当たり月30〜200ドル）に含まれ、Grok Botは名前付きのチームメンバーに、APIのない旧式ソフトウェアも操作できる共有クラウドコンピュータを与え、Slackで使えるTeam BotsとBotメールアドレスも提供する。グーグルと異なり、Grok Botはモデル選択機能を提供せず、ハイパースケーラーのデータレイクハウスやEntra ID／Workspace統制層を欠く。</p>
+<h3>中小企業向けMeta Muse</h3>
+<p>9月29日に米国とカナダのみで開始したMetaの中小企業向けMuseは、個人事業者と中小企業を対象とし、週間上限付き無料プランに加え、月20ドル（Power）と月100ドル（Maximum）のプランを持つ。Metaの広告アカウント、Instagram、Facebookページにネイティブ接続し、開始時コネクタ15件（QuickBooks、Stripe、Shopify、Canva、Slack、Notion、Boxなど）も備える。極小企業向けではグーグルの新しいセルフサービスTeamプランと重なるが、規制対象企業のID・アクセス管理（IAM）、複数クラウドのウェアハウス、複数モデルの振り分け向けには設計されていない。</p>
+<p>| プラットフォーム | 主なモデル | 価格とライセンス体系 | 提供状況・利用画面 | IDとエコシステムの広がり || --- | --- | --- | --- | --- || <strong>Google Gemini AgentとMinis</strong> | Gemini 4 Neon／Argon／Hydrogen＋Claude Opus／Sonnet 5.5（本日）、OpenAI（翌週プレビュー）、Model Garden 200超 | Workspace Businessに含む（年額で利用者1人当たり月7〜22ドル）。新Team Standard（30日試用、5席）とTeam Premium（価格未公表）。Enterprise／従量課金 | 世界段階展開（12月9日）。ウェブ、iOS、Android、CLI、Workspaceアプリ（デスクトップ近日）。ミニはプレビュー | 二重エージェントモデル（個人用＋@agentsメールを持つ企業IDチーム用ミニ）。Cloud IdentityとEntra ID。MCPプラグイン25超。Salesforce、M365、Databricks、Snowflake || <strong>Microsoft Copilot（Cowork／Autopilot）</strong> | 複数モデル（OpenAI GPT-5.6 Sol、Anthropic Opus／Sonnet、Cowork 1） | 利用者1人当たり月21〜30ドルのアドオン（または23.50〜32ドルのバンドル）＋Cowork／Code／Autopilot向けにCopilot Credit 1件0.01ドルの従量課金（または25Kパック200ドル） | 世界（Coworkは一般提供、Home／CodeはFrontier、Autopilotは非公開プレビュー）。M365アプリ、Teams、ウェブ | Microsoft 365とEntra IDのネイティブ統制が最も深い。AutopilotにおけるエージェントID。Azure／Fabricデータ基盤 || <strong>OpenAI DotsとChatGPT Space</strong> | OpenAIモデルのみ | Plus（月20ドル）、Pro（月100〜500ドル）、Businessに含む。Enterpriseは2027年1月13日まで無料試用（その後は既定で有効） | EEA、英国、スイスを含む世界（12月2日更新）。デスクトップ、ウェブ、モバイル | 4,000超の利用者接続ChatGPTプラグイン＋任意のコンピュータアクセス。個人範囲の権限（企業の@agents IDなし） || <strong>Anthropic Claude（Duet／Managed Agents）</strong> | Anthropicモデルのみ（Opus 5.5、Sonnet 5.5、Haiku、Fable） | Duet：Pro（17〜20ドル）、Max（100ドル）、Ultra（200ドル）に含む。Team：席当たり20〜125ドル。Managed Agents：APIトークン＋稼働セッション1時間当たり0.08ドル | Duet：米国待機リストプレビュー（モバイル／デスクトップ）。Workspace統合とManaged Agents：広く提供 | Google Docs／Sheets／Slidesのネイティブサイドバーと編集。MCPコネクタ。ネイティブの企業ディレクトリや複数ベンダー振り分けなし || <strong>Salesforce Agentforce Coworker</strong> | Salesforce Atlas／複数モデル選択肢 | Coworker利用者1人当たり月50ドル。利用者1人当たり月5ドル＋Flex Credits（100K当たり500ドル、アクション当たり0.10ドル）。会話当たり2ドル。利用者1人当たり150ドルのアドオン。550ドル超のMax | 一般提供（Coworkerは2026年11月）。Salesforce、Teams、Slack、iOS、Mac／Windowsデスクトップ | Salesforce CRMとData 360に根ざす。Workspace／M365コネクタとCoworker MCPサーバー。新しく拡大したグーグル提携 || <strong>SpaceXSI Grok BotとTeam Bots</strong> | xAI／Grokモデル（自動選択、モデル選択なし） | X Subscription（月30／100／200ドル）とTeams（席当たり月30〜200ドル）に含む、または旧Cursor／SuperGrokプラン | バージョン1.0一般提供（11月11日）。macOS、Windows、Linux、iOS、Android。Slack内のTeam Bots | APIがなくてもアプリを操作する共有クラウドコンピュータ。OAuth／鍵プラグイン（Salesforce、Notion、GitHub）。Botメールアドレス || <strong>中小企業向けMeta Muse</strong> | Meta Museモデル | 無料（週間上限）、Power（月20ドル、5億トークン）、Maximum（月100ドル、30億トークン） | 米国とカナダのみ（限定テスト）。ウェブ／アプリ | Meta広告、Instagram、Facebookページのネイティブ対応＋中小企業コネクタ15件（QuickBooks、Stripe、Shopify、Canva、Slack） |</p>
+<h2>早期アクセス顧客の反応と企業の現実確認</h2>
+<p>グーグルは本日の開始を、幅広い採用数値で裏づけている。グーグルは、Fortune 100のほぼ90％がGeminiを使い、Google AIサービス全体で知識労働者向けシートが1億シート超販売されたと報告している。また、グーグル自身の社内エンジニアがコーディング環境「Antigravity」（日次アクティブ利用者は60％超増）でGemini 4を使ったところ、4週間でコード提出が35％超増加し、ロールバックが30％減少したという。</p>
+<p>10月組の早期アクセス顧客は、Microsoft 365環境を含む異種混在のITスタック全体で、具体的な時間圧縮を強調している。</p>
+<p><strong>Deloitte Consulting LLP：</strong>プリンシパルのケビン・ローリッジは、1日2回、Geminiが自分のOutlook受信トレイで市場投入資料の依頼を探してスキャンし、PowerPointの資料案を作成すると述べた。「以前はチームと数時間かかっていた。Geminiを使えば30分未満で終えられる」。</p>
+<p><strong>Pyl.Tech：</strong>AIプラットフォーム責任者ドリアン・クスペルは、HubSpot、Gmail、Driveにまたがる顧客提案を夜通し委任する様子を説明した。ホワイトボード写真と価格表を読み取り、資料と作業範囲記述書、リアルタイムの投資収益率（ROI）計算ツールを作成する作業を含む。「顧客提案の全体には以前、2人で丸2日かかった。今は木曜午後にGeminiへ1つのプロンプトを与え、ノートパソコンを閉じて帰宅する……金曜朝に、何かが送られる前に確認して承認し、それを共有レジストリのスキルとして保存する。営業チーム全員が自分の権限で安全に実行できるようにするためである」。</p>
+<p><strong>Logitech：</strong>最高AI責任者エリック・ポレスは、チーム用ミニを管理するために必要な組織的転換を強調した。「Logitechの早期テスターは各エージェントに専用の受信トレイとチームチャットへの参加枠を与え、新入社員を受け入れるように管理している。明確な依頼、密なレビュー、多くのフィードバックである」。</p>
+<p><strong>Keywords Studios：</strong>企業不動産・施設担当グローバル責任者ジャック・アリソンは、Geminiが1万件超の文書から不動産知識基盤を構築し、受信トレイやチャットに埋もれた賃貸借契約を掘り起こし、現在は54件のプロジェクトを追跡する自己更新型トラッカーを維持していると述べた。</p>
+<p><strong>AirAsia NextとHumana AB：</strong>AirAsia Nextの最高技術責任者（CTO）ニクンジ・シャンティは、GeminiがライブのBigQuery本番データを監視し、知見をエンジニアリング上の修正とWorkspace向けレポートに変える例を挙げた。Humana ABのCIOアダム・ネレルは、Workspace全体にわたるグーグルの単一のガバナンス層が、セキュリティチームが自信を持ってプラットフォームを評価できた要因だと指摘した。</p>
+<p>それでも、展開を評価する企業指導者は、グーグルのアーキテクチャ面の主張を、現実の運用上の摩擦と天秤にかけるべきである。</p>
+<p>AIの同僚に専用メールアドレス、Driveストレージ、SalesforceやJira、SnowflakeにまたがるMCPアクセスを与えることは、引き継ぎのボトルネックを解消する。しかし、誤って設定された権限や微妙な推論ミスの影響範囲も拡大する。</p>
+<p>VentureBeatの最近の「VB Pulse」調査データが示すように、企業の57％はAIエージェントが本番環境で自信を持って誤った結果を出すのを目撃しており、およそ半数は、社内評価を通過した後、実運用で失敗したエージェントを出荷した経験がある。</p>
+<p>グーグルの賭けは、新しいフロンティアモデルがリーダーボード首位に立つたびに、企業が5つの別々のエージェントフレームワークをつなぎ合わせる羽目にはなりたくない、という点にある。</p>
+<p>汎用エージェントのハーネス（実行基盤）、企業アイデンティティを持つミニ、移行ゼロのデータカタログを、単一のモデル系統から切り離すことで、すなわちCIOが単一の管理コンソールの下でGemini 4 NeonとClaude 5.5、OpenAIを並行運用できるようにすることで、グーグルは自社がこれまで出荷した中で最も完全な企業向けエージェントのコントロールプレーンを組み立てた。</p>
+<p>何千もの@agents.yourcompany.comの同僚が夜勤に入ったとき、IT予算と現実の信頼性が持ちこたえるかどうかが、2027年の企業AIを定義する試金石となる。</p>
+<h2>追加情報</h2>
+<ul><li><strong>説明：</strong>VentureBeatは、企業の意思決定者向けにAIニュース、革新、調査を提供する。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-147.html"><img src="images/147.jpg" alt="" loading="lazy"><span><span class="rel-t">MetaのAIエージェントMuse、MessengerとFacebookでも利用可能に</span><br><span class="rel-m">The Verge　登録 2026-12-10</span></span></a><a class="rel" href="article-144.html"><img src="images/144.jpg" alt="" loading="lazy"><span><span class="rel-t">Google、業務向けGemini AIエージェントの展開を開始</span><br><span class="rel-m">The Verge　登録 2026-12-10</span></span></a><a class="rel" href="article-111.html"><img src="images/111.jpg" alt="" loading="lazy"><span><span class="rel-t">Canvaの新AIエージェント「Cora」、プラットフォーム全体でデザイン可能に</span><br><span class="rel-m">The Verge　登録 2026-12-09</span></span></a><a class="rel" href="article-106.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">OpenAIの「Dots」、専用メールアドレスを持てるようになった</span><br><span class="rel-m">The Verge　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees">https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
