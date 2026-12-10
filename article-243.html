@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2026年 War on the Rocks ホリデー読書リスト</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2026年 War on the Rocks ホリデー読書リスト</h1>
+<p class="title-en">The 2026 War on the Rocks Holiday Reading List</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>WOTR Staff</span><span>Commentary</span></div>
+<img class="hero" src="images/243.jpg" alt="2026年 War on the Rocks ホリデー読書リスト">
+<button class="fav-btn fav-btn-text" type="button" data-id="243" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ホリデーシーズンの恒例企画として、War on the Rocks のチームメンバーが、今年手放せなかった書籍を紹介する。推薦書は、中東やウクライナ、北朝鮮、中国、ドイツ再軍備といった現在の安全保障課題に直結する新刊から、軍事史、戦略論、政軍関係、民主主義、戦争の倫理を扱う古典まで幅広い。多くの推薦者が、歴史の教訓を現在の危機に重ねて読み直すことの意義や、組織の適応、国家の統治、戦争が兵士と社会に残す代償に目を向けている。贈り物にも、冬の読書計画にも役立つ書籍がそろったリストである。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>推薦書の多くは、過去の戦争や危機を現在の安全保障環境と結び付けて読み解く歴史書である。ホルムズ海峡、アフガニスタン、ベトナム、太平洋戦争など、戦史と現代の作戦をつなぐ視点が目立つ。</li><li>北朝鮮エリートの不満を扱う Jieun Baek の新刊と、戦略の思考法を説く Eliot A. Cohen の新刊は、それぞれ複数の推薦者が挙げている。</li><li>軍事的変化と適応、政軍関係、文民統制、民主主義の後退など、制度と組織をめぐる論考が大きな柱になっている。</li><li>技術革新を扱う書籍では、レーザー誘導爆弾、核兵器、人工知能（AI）、情報ネットワークが取り上げられ、技術と組織、政治の関係が問われている。</li><li>戦争の人的代償を描く回想録や証言記録も多く、兵士の経験、捕虜生活、都市戦、抵抗の記録を通じて戦争の倫理と社会への影響が浮かび上がる。</li><li>自由民主主義の衰退、専門家崇拝、情報環境の劣化など、現代の民主社会そのものを問い直す書籍も複数推薦されている。</li></ul>
+<h2>2026年 War on the Rocks ホリデー読書リスト</h2>
+<p>ホリデーシーズンが到来し、恒例の読書リストもお届けする時期になった。War on the Rocks のチームメンバーが、今年手放せなかった書籍を紹介する。贈り物を選ぶにも、冬に読む本を積み上げるにも、次に夢中になれる一冊を見つけるにも役立ててほしい。よい読書を！</p>
+<h3>Kerry Anderson</h3>
+<p><em>Worldmaking in the Long Great War: How Local and Colonial Struggles Shaped the Modern Middle East</em>（https://link.amazon/B01bMU4N6）、<strong>Jonathan Wyrtzen（2022年）</strong>。私たちは、第一次世界大戦は1914年から1918年までといった時代区分や、欧州、北アフリカ、中東といった地理区分に、頭の中で境界を引きがちである。Wyrtzen はそうした境界を突き破り、「長い大戦」（1911～1934年）が中東を作り替え、今日の地域政治の舞台を整えた過程を描く。英国、フランス、ロシア、米国といった大国の役割を評価する一方で、オスマン帝国後の秩序をめぐる勝者と敗者双方を含む現地の当事者たちが果たした役割も浮き彫りにする。</p>
+<p><em>The Righteous Mind</em>（https://link.amazon/B0aRRdn27）、<strong>Jonathan Haidt（2012年）</strong>。数年前に初めて読んだとき、衝撃を受けた。文化や政治はある面で変わったが、動機に左右された推論、「集団性（groupishness）」、そしてなぜ一部の道徳的価値への訴えが政治的スペクトルの異なる側により響くのかを理解するうえで、いまなおきわめて示唆に富む。著者の主張すべてに同意するわけではないが、それでも、自分の前提や動機を疑う力を磨く助けになった。</p>
+<h3>BJ Armstrong</h3>
+<p><em>A Poisoned Chalice: The U.S. Navy in the Persian Gulf, 1987–1988</em>（https://link.amazon/B06gkltgl）、<strong>Stephen Phillips（2026年）</strong>。米国とイランの海軍同士の衝突の長い歴史を理解したいなら、この本である。Phillips の新著は、アーネスト・ウィル作戦（Operation Earnest Will）とプレイング・マンティス作戦（Operation Praying Mantis）について、これまでで最も詳細な歴史書であり、文書館資料に基づく研究と史料に基づく歴史叙述に、作戦を実施した将校や水兵へのインタビューを組み合わせている。ホルムズ海峡における戦争や、2026年の各国海軍がどのように作戦を遂行してきたかを理解するには、この地域における海戦の歴史を理解しなければならない。</p>
+<p><em>Decision at Sea: Five Naval Battles that Shaped American History</em>（https://link.amazon/B0aVMKlZQ）、<strong>Craig Symonds（2005年）</strong>。これは私の「無人島に持っていく一冊」である。刊行から20年がたつが、Symonds が10月に逝去したため、改めて手に取っている。私は海軍兵学校の士官候補生として歴史を専攻していたころ、彼の教えを受けた。彼は感銘を与える教師であると同時に、著者としても真の職人であった。詳細な文書館調査と、歴史や登場人物に対する深い理解に裏付けられながらも、彼の本は小説のように読める。<em>Decision at Sea</em> は5つの海戦史を通じて米国の歴史におけるシーパワーの位置を示し、Symonds が選んだ5つが正しいかどうかをめぐる終わりのない議論も誘う。</p>
+<h3>David Barno</h3>
+<p><em>War</em>（https://link.amazon/B0fiOx5iM）、<strong>Sebastian Junger（2010年）</strong>。ジャーナリストの Junger と撮影監督の Tim Hetherington は、2007年から2008年にかけて戦争の最盛期のアフガニスタンで米陸軍空挺部隊の中隊に同行し、15カ月の派遣期間の多くを、命がけの戦場となったコレンガル渓谷で戦う兵士たちとともに過ごした。本書と付随するドキュメンタリー <em>Restrepo</em> は、若者が戦争に行くとはどういうことかという古くからの物語を、21世紀の視点から描く。日常のいら立ち、退屈、興奮が入り交じる衝撃的な光景と、アフガニスタン戦争の人的代償が、かつてないほど鮮明に伝わってくる。</p>
+<p><em>Military Men</em>（https://link.amazon/B0cVRxLdw）、<strong>Ward Just（1970年）</strong>。長く絶版になっている本書は、私がウェストポイント（陸軍士官学校）に入り、陸軍に進む決断に大きな影響を与えた。もともとは <em>The Atlantic</em> に連載され、ベトナム戦争の終盤に苦しむ1970年の米陸軍を間近から描く。Just は当時の陸軍が抱えていた苦悩の核心を鋭くとらえ、将軍から軍曹までの省察と、いくつかの陸軍駐屯地の緊張した雰囲気を伝える。今ではほとんど忘れられた陸軍、すなわち、軍と国家の双方を引き裂く深く不人気な戦争に足を取られ、途方もない重圧にさらされた陸軍の姿を、著者は個人的な視点から見せてくれる。</p>
+<h3>Ian Brown</h3>
+<p><em>Beaufighters in the Night: 417 Night Fighter Squadron USAAF</em>（https://link.amazon/B066kGeaW）、<strong>Lt. Col. Braxton “Brick” Eisel（2007年）</strong>。私は、夜空で「フーファイター（foo fighters）」を追うウォーゲームを設計している（いや、この文を書いたとき酔っていたわけではない）。フーファイターとは、第二次世界大戦中に連合国の夜間戦闘機が遭遇した未確認の空中現象であり、その調査を通じて Eisel の飾り気のない回想録にたどり着いた。戦時の革新を垣間見る、実に興味深い一冊である。地上レーダーと機上レーダー、対抗策、電子情報が、おそらく戦争で最もよく訓練された飛行士たちが操縦する航空機で初めて結び付いた。ボーファイターは、今日の革新と適応について多くを教えてくれる。</p>
+<p><em>A Brief History of a Long War: Ukraine’s Fight Against Russian Domination</em>（https://link.amazon/B023KSEHq）、<strong>Mariam Naiem、Yulia Vus、Ivan Kypibida（2026年）</strong>。クレムリンの宣伝文句以外の視点からウクライナ戦争を理解したいなら、この本はよい解毒剤になる。ウクライナ人によって書かれ、挿絵も描かれたこのグラフィックノベル風の歴史書は、独立した文化としてのウクライナの1000年の存在と、その独立を根絶しようとするロシアの1000年にわたる試みを概観する。ページの合間には、「戦争の生き抜き方入門」的な助言も挟まれており、たとえば、どのような地下室が防空壕に向くか、空襲警報がソーシャルメディアを通じてどのように届くかといったことが書かれている。ウクライナ人がなぜ戦うのかを、短時間で、しかし詳しく知ることができる。</p>
+<h3>Brad Carson</h3>
+<p><em>In Covid’s Wake: How Our Politics Failed Us</em>（https://link.amazon/B09BkbF6E）、<strong>Stephen Macedo、Frances Lee（2025年）</strong>。本書で、リベラル派の政治学者2人が、米国が新型コロナウイルス感染症（COVID-19）のパンデミックにどう対処したかを問題にする。彼らが特に憤っているのは、科学者が自らの専門領域を越え、民主的な熟議に委ねるべき価値判断にまで踏み込んだことである。しかし、専門家崇拝に対する彼らのより大きな告発は、COVID-19のパンデミックをはるかに越えて的を射ており、その崇拝自体が現代リベラリズムを最も弱体化させる要因の一つであることを説得力をもって示す。</p>
+<p><em>What Happened to Liberal Democracy?</em>（https://link.amazon/B03zDKHfS）、<strong>Daron Acemoglu（2026年）</strong>。Acemoglu は常に、政治制度に深い関心を寄せてきた経済学者である。自身もリベラルである彼は、この新著で、リベラリズムそのものの50年にわたる衰退――彼自身の表現である――について書き、経済、社会の変化、政治の領域を通じて問題をたどる。結論では、経済成長、すべての人の道徳的平等、表現の自由へのコミットメントに依拠する、リベラリズム再活性化のための自身のアプローチを提示する。私にはよい考えに思える。</p>
+<h3>Patrick Cronin</h3>
+<p><em>Privileged but Powerless: How North Korean Elite Grievances Reveal the Regime’s Greatest Weakness</em>（https://link.amazon/B0aVUhS4G）、<strong>Jieun Baek（2026年）</strong>。1948年の建国以来北朝鮮を統治してきた金一族の体制は、どのように存続してきたのか。なぜエリート層でさえ、朝鮮民主主義人民共和国が世界で最も技術的に進んだ国であるという主張を含め、国家が作り上げた物語を信じているように見えるのか。世界で最も深く根付いた処罰とエリート統制の体制の一つを理解するうえで、北朝鮮のエリート脱北者に関する Baek の緻密な研究ほど、実証的根拠に裏付けられ、興味深い説明はない。</p>
+<p><em>Military Strategy: A General Theory of Power Control</em>（https://link.amazon/B0j0Gnrkk）、<strong>J.C. Wylie（1967年）</strong>。短いながら洞察に富むこの戦略の古典は必読であり、時とともにますます重要になっている。私の元上司で、退役陸軍将校の John Collins がこの本を紹介してくれたとき、ここに地上部隊の必要性を理解した海軍軍人がいる、と叫んだものだ。今日、逐次的戦略と累積的戦略の区別は、北京のグレーゾーン作戦、少しずつ蚕食する戦術、「千の切り傷による死」のアプローチを照らし出す。中国に対抗するための教訓は、強制のコストを段階的に引き上げ、中国の進出を押し戻し、北京の行動の余地を狭めながら、中国がエスカレートした場合には決定的な逐次的対応を行う能力も保持する、累積的戦略を追求することである。</p>
+<h3>David A. Deptula</h3>
+<p><em>Victory Through Airpower: General Chuck Horner and Operation Desert Storm</em>（https://link.amazon/B0g5kBtVI）、<strong>John Andreas Olsen（2026年）</strong>。私は本書の序文を書き、Horner が指揮した航空作戦の計画にも携わった。Olsen の記述で特に評価するのは、指揮という仕事にどれほど注意が払われているかである。Horner は Norman Schwarzkopf 大将の信頼を勝ち取り、異なる軍種や国の航空部隊をまとめ、共通の目標に集中させ続けなければならなかった。本書は、今日なお重要である砂漠の嵐作戦（Operation Desert Storm）の教訓を浮き彫りにする。航空戦力は、作戦計画の初期段階から関与する立場を得られれば、統合軍指揮官に戦域全体にわたる選択肢を与えられる。</p>
+<p><em>Building an Air Force: The Air Corps and the Formation of US Airpower</em>（https://link.amazon/B00X2dYok）、<strong>Phillip S. Meilinger（2026年）</strong>。Meilinger は、一見単純な問いを投げかける。戦争を避けたいとおおむね考えていた米国は、なぜ第二次世界大戦に一流の長距離爆撃機と比較的弱い戦闘機をもって参戦したのか。その答えは、読者を技術部門の現場、調達事務所、陸軍とその航空隊との論争へと連れていく。今日の空軍の戦力設計をめぐる議論を追っている人には誰にでも勧めたい。本書は、平時に何を開発し何を購入するかという決定が、何年も後の大統領や指揮官の選択肢を決めうることを思い出させる。</p>
+<h3>Ryan Evans</h3>
+<p><em>What Hath God Wrought: The Transformation of America, 1815–1848</em>（https://link.amazon/B0cfkeKHZ）、<strong>Daniel Walker Howe（2007年）</strong>。Howe は、輸送と通信の革命が共和国の経済、社会、政治生活を再編した、米国史の一時期へと私たちを導く。南北戦争前の時代の投機熱、政治腐敗、社会の激変、技術進歩への熱狂的な信念は、社会の分断がくすぶるなかで、2026年に読むと驚くほど身近に感じられる。</p>
+<p><em>The Crisis of the Old Order, 1919–1933</em>（https://link.amazon/B0i4DI8xq）、<strong>Arthur M. Schlesinger Jr.（1957年）</strong>。この本も現在を念頭に置いて読むべきである。Schlesinger は、技術革新によって変貌し、私的富の蓄積に魅せられ、実業界エリートの前提と利害によってますます統治されるようになった米国を克明に描く。</p>
+<h3>Madeline Field</h3>
+<p><em>Miami</em>（https://link.amazon/B0cjR1jqZ）、<strong>Joan Didion（1987年）</strong>。Didion は、1960年代から1980年代にかけてのキューバ人の大量移住のなかで、複雑な亡命者政治、至るところにある脅迫の文化、準軍事的暴力を描き、濃密で印象深い時代像を提示する。しかし彼女が最も優れているのは、ケネディ政権とレーガン政権双方の外交政策エリートの傲慢さと、亡命者への裏切りを浮き彫りにするときである。ワシントンの中途半端な「ジェスチャー」、「二重戦略」、「メッセージ」が現実の人々に影響を及ぼすことを思い出させる、色あせない一冊である。</p>
+<p><em>The Warhead</em>（https://link.amazon/B0d7zTNuB）、<strong>Jeffrey E. Stern（2026年）</strong>。本書は、技術産業と米軍との歴史的に複雑な関係について、特に最初の近代的なレーザー誘導爆弾であるペイブウェイ（Paveway）に焦点を当て、新たな洞察をもたらす。技術の歴史の扱いはよくできているが、同時に深く人間的な本でもあり、精密攻撃革命に対する私の見方に挑戦した。（手前味噌ながら付け加えると、今年初めに Cogs チームが Jeffrey に行ったインタビュー記事（https://warontherocks.com/cogs-of-war/how-this-precision-weapon-reengineered-modern-war/）も参照されたい。）</p>
+<h3>Amos Fox</h3>
+<p><em>Preparing for War: Strategy, Power, and Military Change</em>（https://link.amazon/B0iTS9S64）、<strong>Olivier Schmitt（2026年）</strong>。Schmitt は戦略研究を代表する思想家の一人であり、本書も期待を裏切らない。彼は軍事的変化を冷静に評価し、それは有効性のために必要だが、組織が必要な変化を実行に移せなければ不十分であると結論づける。組織には資源、制度的支援、変化に必要なその他の要因がなければならない。Schmitt はまた、よい戦略がなければ変化が成功を保証しないと警告する。軍事的適応と革新を主導する責任を負う政策立案者と実務者にとって必読である。そうしなければ、過去の改革が陥ってきた失敗の轍を踏む危険がある。</p>
+<p><em>Reformation of War</em>（https://link.amazon/B05LxyvQl）、<strong>J.F.C. Fuller（1923年）</strong>。1世紀前のこの本は、驚くほど新鮮である。二つの世界大戦の間に書いた Fuller は、新しい戦場技術を克服し、長年の軍事ドクトリンを覆し、軍事文化、信念、態度を変える方法を模索した。彼は、戦争の連続性をより広い聴衆に理解させながら、新しい技術、軍事組織、ドクトリン、戦術、戦略を取り込む方法を含め、現代の戦略家が直面する多くの問題に取り組む。Fuller にとって変化の中心にある新技術は戦車であったが、今日はドローン、精密打撃、AIが変化を駆動する。それでも Fuller の論述は、時に論争的ではあるが、軍事近代化を考える文民と軍人にとって有用である。</p>
+<h3>Nicholas Hanson</h3>
+<p><em>From Beirut to Jerusalem</em>（https://link.amazon/B08oeKm2j）、<strong>Thomas L. Friedman（1989年）</strong>。レバノンとイスラエルで10年間特派員を務めた経験に基づき、Friedman は現代中東を形作ってきた歴史的、政治的、宗教的、文化的な力学を検討する。レバノン内戦、1982年のイスラエルによるレバノン侵攻、第一次インティファーダを自ら目撃した記録を通じて、部族主義、宗教的アイデンティティ、競合する民族的願望が地域の紛争にどう寄与してきたかを探る。本書でおそらく最も印象的なのは、Friedman の観察の多くが、ほぼ40年たった今もなお意味を持ち続けていることである。</p>
+<p><em>Phase Line Green: The Battle for Hue, 1968</em>（https://link.amazon/B04CBqCAv）、<strong>Nicholas Warr（1997年）</strong>。Warr は、ベトナムで最も血なまぐさい戦闘の一つであるフエの戦いにおいて、若い海兵隊歩兵小隊長として経験したことを語る。フエに入った小隊の海兵隊員51人のうち、歩いて出てきたのは13人だけだった。本書は、市街戦の残虐さ、持続する戦闘を通じて部隊を率いることの困難、そしてこれほど重い損失がもたらす深い感情的代償をとらえる。Warr は、制限的な交戦規定と、上級軍事指導部と現場の部隊との断絶を鋭く批判する。戦争の人的代償と、若い軍事指導者に課される計り知れない責任について、重く考えさせる記録である。</p>
+<h3>Frank Hoffman</h3>
+<p><em>The State and the Soldier</em>（https://link.amazon/B03KSZ9Ao）、<strong>Kori Schake（2025年）</strong>。これは、上級の文民指導職を目指す者と安全保障専門家にとって不可欠な本である。健全な政軍関係は、効果的な政策と戦略策定の要である。それはまた、我が軍の専門性（プロフェッショナリズム）の基盤の一部でもある。本書は米国の政軍関係史を概観し、Samuel Huntington が導入した、影響力はあるが欠陥のある客観的統制（objective control）の概念を徹底的に解剖する。<em>The State and the Soldier</em> は、統合専門軍事教育制度における標準テキストとなるべきであり、できればより広い安全保障研究分野でもそうなるべきである。</p>
+<p><em>The Strategist: How to Think About War &amp; Politics</em>（https://link.amazon/B07RbYRnt）、<strong>Eliot A. Cohen（2026年）</strong>。この薄い本には、健全な戦略の策定に関する実践的でありながら博学な理解が詰まっている。その本質を、賢明な政治家や将軍が軍事力行使について判断を下す前に問うべき、いくつかの決定的な問いに凝縮している。残念ながら、私たちは常に、その深遠な判断を下すための適切な規律や歴史への理解を持つ指導者に恵まれてきたわけではない。戦略はとらえどころのない技であり、安全保障環境は必然的に不透明で不確実性に満ちているが、<em>The Strategist</em> は暗い未来にどう向き合うかを巧みに照らし出す。</p>
+<h3>Benjamin Jensen</h3>
+<p><em>Castles, Battles, and Bombs: How Economics Explains Military History</em>（https://link.amazon/B0bdaOgU3）、<strong>Jurgen Brauer、Hubert van Tuyll（2008年）</strong>。人々は産業基盤や戦争の経済についてよく語るが、どの経済概念が、国家安全保障の意思決定者や軍事計画者が問わなければならない主要な問題を整理する手がかりになるかを探る時間はめったに取らない。本書はその課題に取り組み、主要な経済概念を概観し、重要な歴史的事例に適用する。</p>
+<p><em>Panzer Commander Hermann Balck: Germany’s Master Tactician</em>（https://link.amazon/B0dgt1VLb）、<strong>Stephen Robinson（2019年）</strong>。インディアナ・ジョーンズと同じく、私はナチスが嫌いである。それでも本書は、新しい概念を取り入れ、任務編成までも柔軟に組み替えて作戦上の問題を解決する、才気あふれる戦術家の見事な肖像を描く。急速な技術変化に直面し、有利な戦力比で戦える保証もないなかで、現代の軍隊が必要とする適応的な思考様式を鮮やかに描いた一冊である。</p>
+<h3>Daisy Johnston</h3>
+<p><em>Why Does the World Exist?: An Existential Detective Story</em>（https://link.amazon/B0cRzOwFp）、<strong>Jim Holt（2012年）</strong>。この本を読むことは、生きていること自体がどこか偶然の産物であり、私たちの世界が宇宙全体と比べればかなり小さいことを、絶えず思い出させる。読者が密度の高い哲学論述を読み進められれば、ほとんどの人は、人間、地球、太陽、あるいは他の何であれ、なぜ存在するのかを理解しようとする Holt の探求のなかで語られる個人的な物語に、多くの喜びと悲しみ、そしてその間のあらゆるものを見いだせるだろう。</p>
+<h3>Carrie Lee</h3>
+<p><em>Routes to Reform: Civil-Military Relations and Democracy in the Third Wave</em>（https://link.amazon/B0et1Bh6h）、<strong>David Kuehn、Aurel Croissant（2023年）</strong>。これは考えさせられる本であり、その中心的な問い――新たに民主化する国々が軍に対する文民統制を確立するために必要な条件は何か――は、今日民主主義を憂慮するすべての人の念頭にあるべきである。特に、世界各地で民主主義の後退を目にし――そして、市民が自由主義に反する指導者を権力の座から追い出す明るい事例もいくつかあるなかで――私たちは、健全で持続可能な形で民主主義の後退をどう逆転させるかについてのあらゆる手がかりに注意を払うべきである。</p>
+<p><em>Our Army: Soldiers, Politics, and American Civil-Military Relations</em>（https://link.amazon/B08I7QANe）、<strong>Jason Dempsey（2009年）</strong>。これは私の現在の仕事で常に引用する文献だが、まさに更新が必要であるからこそ、すべての人に読むことを勧める。Dempsey の調査から20年の間に軍は大きく変わったが、国防総省は今や、新兵、募集、入隊意向に関する重要なデータの収集をやめてしまった。私たちには、軍を構成する人々についての理解が、より少なくではなく、より多く必要である。</p>
+<h3>Dara Massicot</h3>
+<p><em>Hemingway Knows Nothing</em>（https://link.amazon/B01GcR0C2）、<strong>Artur Dron（2025年）</strong>。これらのエッセイは、ウクライナの退役軍人であり詩人である Artur Dron の戦闘経験に基づく。彼の文章は生々しく胸に迫り、美化されておらず、読みやすいものとして意図されたものでもない。あるエッセイでは、塹壕に無神論者はいないという Remarque の1世紀前の観察に取り組む。そのなかで Dron は、兵士の率直な言葉で痛み、愛、絶望、信仰について書き、最も困難な実存的問題への答えを探す。彼の言葉を借りれば、「崩壊の瀬戸際にある男が、子どもの絵の入った手紙を受け取り、涙を拭うとき――その瞬間ほど、神の存在を強く感じることはない」。</p>
+<h3>David Maxwell</h3>
+<p><em>Privileged but Powerless: How North Korean Elite Grievances Reveal the Regime’s Greatest Weakness</em>（https://link.amazon/B05huVjPd）、<strong>Jieun Baek（2026年）</strong>。Baek は、金正恩に最も近い人々が、彼を疑う理由をこれほど多く持ちながら、なぜ忠誠を保つのかを問う。北朝鮮を脱出した人々へのインタビューは、特権、恐怖、監視が、個人的な不満を覆い隠しながら公的な服従をいかに支えるかを示す。金一族体制の持続可能性と、北朝鮮に独立した情報を入れることの戦略的価値を検討する人には誰にでも勧める。</p>
+<p><em>The Strategist: How to Think About War &amp; Politics</em>（https://link.amazon/B0a9LVGLM）、<strong>Eliot A. Cohen（2026年）</strong>。Cohen の7つの問いは本書で最も有用な部分である。問うのは簡単で、戦略の根本に関わり、正直に答えるのは難しい。それらは、敵対者が何を望んでいるか、戦争が私たちのより広い優先順位にどう位置づけられるか、そして勝利できると信じる根拠は何かを考えさせる。すべての戦略家に勧める。特に、部屋の全員がすでに何をすべきかで一致しているときにこそ勧めたい。</p>
+<h3>Patrick “SLAG” McSpadden</h3>
+<p><em>The Passing of the Night: My Seven Years As Prisoner of the North Vietnamese</em>（https://link.amazon/B0hhOOroL）、<strong>Gen. (ret.) Robinson Risner（1973年）</strong>。北ベトナムで捕虜として過ごした7年間の彼の記録は、特に軍務に就き、他者を率いることを託された経験のある私たちにとって、考えるべきことを多く与える。すべての高校生の必読書である。</p>
+<p><em>A Rumor of War</em>（https://link.amazon/B0abhJ4dG）、<strong>Philip Caputo（1977年）</strong>。私は、<em>A Rumor of War</em> において、ベトナムの若い海兵隊将校としての経験について Philip Caputo がいかに率直であるかを評価する。特に若い将校に勧めたい。戦争の道徳的複雑さと、軍事指導者として私たちが下す決定の重みについて考えるよう迫るからである。</p>
+<h3>Collin Meisel</h3>
+<p><em>Deng Xiaoping and the Transformation of China</em>（https://link.amazon/B06bw5s5R）、<strong>Ezra F. Vogel（2011年）</strong>。Vogel は、数十年にわたる社会と政治の激変を通じて最も影響力のある人物の一人となった男の生涯を通して、現代中国と中国共産党の発展をたどる。中国の事実上の最高指導者としての鄧小平と、今日の中国共産党総書記・習近平との対比と並行関係は際立っている。</p>
+<p><em>Hunter</em>（https://link.amazon/B0a0lrT59）、<strong>J.A. Hunter（1952年）</strong>。20世紀初頭のスコットランド人猛獣ハンターのこの自伝は、植民者側の視点からではあるが、植民地時代の東アフリカにおける日常生活への洞察を与える。しかし大部分は、Hunter とその非凡な冒険に同行する楽しい理由であり、その時代、ハンターと獲物の戦いは、依然として力の差はあっても、少しは公平であった。</p>
+<h3>Walker Mills</h3>
+<p><em>Maintenance: Of Everything, Part One</em>（https://link.amazon/B04brBe2Y）、<strong>Stewart Brand（2026年）</strong>。Brand の本は風変わりで面白く（彼はクラウドソーシングした改訂の一部さえ収めている）、また遠慮なく哲学に踏み込み、時には深遠なものに触れる。彼の中心的な主張は、保守・整備（メンテナンス）という営みは、私たちの知る人間文明を支える高貴な仕事であり、メンテナンスへの向き合い方が私たち自身について多くを物語る、というものである。私は航空機整備を管理する職を離れる時期にこの本を読み、その仕事と、それを担う整備士の重要性についての考え方が変わった。</p>
+<p><em>This Kind of War: The Classic Korean War History</em>（https://link.amazon/B09uXkSLe）、<strong>T.R. Fehrenbach（1963年）</strong>。Fehrenbach の本は時代を感じさせる――しかし古典であり続けている。より優れた研究も、より優れた戦争史もあるが、戦争の物語を語る点で彼に勝る者がいるかどうかは分からない。今年、私は「若者を泥の中に入れる」必要性についての、しばしば引用される彼の言葉を探して読み直した。その言葉は通常、航空戦力の限界への批判として理解される。しかし私は、彼の物語の語り口と、紛争とそれを戦った男たちへの道徳的な視点の双方に、すぐに引き込まれた。</p>
+<h3>Jonathan Panter</h3>
+<p><em>The Limits of Safety: Organizations, Accidents, and Nuclear Weapons</em>（https://link.amazon/B0bqofSkw）、<strong>Scott D. Sagan（1993年）</strong>。刊行から30年以上がたっても、冷戦期の核をめぐる「危機一髪（close calls）」に関するこの本は、私が読んだなかで最も偉大な謙虚さへの呼びかけの一つであり続けている。核の指揮統制手続きが冷戦期からどれほど変わっていようとも（疑いなく変わっている）、Sagan は、最大限の信頼性のために設計されたシステムでさえ事故を起こしやすいこと――おそらく、その密結合で複雑な設計ゆえに、なおさらそうであること――を示す。</p>
+<p><em>Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed</em>（https://link.amazon/B01D2nsoY）、<strong>James C. Scott（1998年）</strong>。複雑な社会とシステムを統治しようとする国家の試みと、しばしばそれに続いた巨大な人間的悲劇を描く、美しく書かれた壮大な歴史叙述である。本書の全体を貫くテーマ――中央計画は、社会を強靭にする何世紀もの地域ごとの多様性と知恵を過度に単純化し、捨て去り、破壊さえする――は、コンピュータの無謬性への信念が同じことをしかねないAIの時代に、差し迫った警告を与える。</p>
+<h3>Grace Parcover</h3>
+<p><em>The Holocaust by Bullets: A Priest’s Journey to Uncover the Truth Behind the Murder of 1.5 Million Jews</em>（https://link.amazon/B01FMtBQe）、<strong>Father Patrick Desbois（2008年）</strong>。Desbois 神父は、第二次世界大戦中にナチスの移動殺人部隊であるアインザッツグルッペン（Einsatzgruppen）によって殺害された100万人を超えるウクライナ系ユダヤ人の殺人を記録するという、並外れた課題に取り組む。生存する目撃者へのインタビューと物的証拠の検証を通じて、ウクライナ各地の農村部で起きた大量処刑を再構成し、何十年もの間ほとんど記録されてこなかった残虐行為を明らかにする。歴史的調査の深く心を打つ記録であり、ホロコーストのあまり知られていない一章と、それを目撃した人々の物語を保存することの重要性に注意を向けさせる。</p>
+<p><em>Moneyball</em>（https://link.amazon/B0ixEymTW）、<strong>Michael Lewis（2003年）</strong>。本書は、オークランド・アスレチックスのゼネラルマネジャー、Billy Beane が、統計分析を用いて過小評価された選手を特定し、より裕福なライバルよりはるかに少ない資源で競争力のあるチームを築くことで、プロ野球の通念に挑戦した物語を語る。Lewis は Beane のアプローチの背後にある数字を分かりやすく、魅力的に提示し、制度的偏見が革新の妨げになりうることを示す。伝統的な防衛、国家安全保障、外交の本ではないが、組織の意思決定や、確立された前提に挑戦することが、特に限られた資源で活動する組織にとって、思いがけない優位を明らかにしうることについて、貴重な洞察を与える。</p>
+<h3>Christopher Preble</h3>
+<p><em>Looking for the Good War: American Amnesia and the Violent Pursuit of Happiness</em>（https://link.amazon/B06fOradk）、<strong>Elizabeth D. Samet（2021年）</strong>。ウェストポイントで長年英文学を教えてきた教授が、文学と映画で語られる第二次世界大戦の物語を論じる。Samet は、善と悪の戦争という見かけの単純さが、武力の有用性についての米国人の集合的判断をいかに曇らせてきたかを示す。</p>
+<p><em>Strategy and Grand Strategy</em>（https://link.amazon/B04rdNZNE）、<strong>Joshua Rovner（2025年）</strong>。Rovner は、戦略（「勝利の理論」）がしばしば大戦略（「安全保障の理論」）と競合する理由を、明快かつ簡潔に示す。戦争は、よい戦略でも悪い戦略でも勝敗が決してきたが、世界がどう動くかについての重要な前提に基づき、軍事的手段と非軍事的手段の適切な組み合わせを考える国家の大戦略は、戦場での勝利や敗北を超えた意味を持つ。</p>
+<h3>Iskander Rehman</h3>
+<p><em>The Finest Hotel in Kabul: A People’s History of Afghanistan</em>（https://link.amazon/B05p18Jp0）、<strong>Lyse Doucet（2025年）</strong>。現代アフガニスタンの壮大な歴史――カブールの名高いインターコンチネンタル・ホテルの色あせ、軋む壮麗さのなかで展開される。著者は、その献身的な従業員たちの激動の、嵐に翻弄される人生を、切なく、深く人間的に描く。ますます狂気と絶望に飲み込まれつつある都市で、安定、プロ意識、旧世界の品位の島を守ろうと奮闘する、ごく普通のアフガニスタン人の静かな尊厳に、読者は深く心を動かされる。</p>
+<p><em>Hell and Good Company, The Spanish Civil War and the World it Made</em>（https://link.amazon/B0215DiSd）、<strong>Richard Rhodes（2015年）</strong>。我々の時代に不穏な共鳴を持つ紛争（https://hcss.nl/news/new-paper-little-world-war-spain-civil-war-ukraine-today-choices/）についての、重厚で広範な研究である。美しく作られ、しばしば胸を締め付け、終始、深い知見を与えてくれる。</p>
+<h3>Emma Salisbury</h3>
+<p><em>Return of a King: The Battle for Afghanistan</em>（https://link.amazon/B05oa9vUg）、<strong>William Dalrymple（2013年）</strong>。アフガニスタンが前世紀にソ連と米国主導の有志連合の侵攻を克服したことはよく知られているが、アフガニスタン人はそれ以前にも何度も外部の干渉に抵抗してきた。本書は、グレート・ゲームの最初の動きである第一次アフガン戦争を、1839年の英国と東インド会社の部隊による侵攻から、数千人の英国とインドの兵士が冬の雪の中で死んだ1842年の破滅的な退却まで探る。歴史から決して学ばないと言うのは決まり文句だが、Dalrymple は、それがいかに真実であるかに、もどかしさで頭を抱えたくなるほど苛立たせるだろう。</p>
+<p><em>Tower of Skulls: A History of The Asia-Pacific War: July 1937–May 1942</em>（https://link.amazon/B03coLUa5）、<strong>Richard B. Frank（2020年）</strong>。英国人として、私は第二次世界大戦の欧州戦域に重きを置きすぎるのではないかと恐れ、太平洋戦域について何を読むべきか歴史家の友人たちに尋ねたところ、答えはこれだった。盧溝橋事件から始まり、珊瑚海海戦の直前までを扱うなかで、Frank はばらばらの紛争と戦闘を、戦域全体の首尾一貫した物語へと巧みに織り上げる。<em>Tower of Skulls</em> は計画されている三部作の第一作であり、彼には残りの2作を急いで書いてもらわなければならない。</p>
+<h3>Gary Sampson</h3>
+<p><em>A Bright Shining Lie: John Paul Vann and America in Vietnam</em>（https://link.amazon/B0bWnuPg8）、<strong>Neil Sheehan（1988年）</strong>。本書は、米陸軍将校であり初期の戦争顧問であった John Paul Vann の経験を通じて、ベトナムへの米国の関与の悲劇的な物語を語る。戦争がうまくいっていないことは Vann の目にも明らかだったが、彼は後に政府の文民として戻り、時とともに戦争の幻想を次第に内面化していった。本書は、ワシントンが戦っていると考えている戦争と、現場における戦争の現実との断絶を描く。そこには常のごとくクラウゼヴィッツの言う霧と摩擦が作用し、部隊は敵と同じくらい天候や地形に左右されることも多かった。</p>
+<p><em>Looking for the Good War: American Amnesia and the Violent Pursuit of Happiness</em>（https://link.amazon/B0cYNmZQV）、<strong>Elizabeth D. Samet（2021年）</strong>。Samet は、数世代の米国人の第二次世界大戦理解を形作った小説と映画を、それらが省略したものに焦点を当てて検討する。私はまずオーディオブックを聞いた。その雄弁さと、シェイクスピアから第二次世界大戦映画まで、私の知識の境界を押し広げる力に打たれ、印刷版を手に入れることにした。それ以来、本の末尾にある短いエッセイを何度も読み返している。そこでは、さらに深く知りたい人のために本と映画が推薦されている。今年、私は Joan Didion の作品やリスト上の他の作品に初めて触れた。</p>
+<h3>Anastasiia Savenko</h3>
+<p><em>1929: Inside the Greatest Crash in Wall Street History and How It Shattered a Nation</em>（https://link.amazon/B07Jebjqj）、<strong>Andrew Ross Sorkin（2025年）</strong>。Sorkin は、<em>Too Big to Fail</em> のために、2008年の危機における取締役会の内側を何年も取材した。本書では、もう一つの同じくらい有名な危機を分析し、証券会社の電話記録、私信、取締役会議事録から、1929年10月をほぼ1時間ごとに再構成する。私の心に残ったのは、描かれた出来事がいかに身近に感じられるかである。責任者たちの同じ自信、明らかなことを言うことへの同じ居心地の悪さ、早すぎるほど正しかった同じ静かな声。100年がたっても、物事は私たちが信じたいほどには変わっていないようである。</p>
+<p><em>Statecraft: The New Rules of Power in a Divided World</em>（https://link.amazon/B0b683NCv）、<strong>Jack Watling（2026年）</strong>。今日の国際秩序を実際に形作っているのは誰か。新著で Watling は、大国という枠組みで捉えるよりも、関与する主体ははるかに多いと主張する。より小さく、目立たない国家は私たちが気づきがちな以上に重みを持ち、大きな国家は私たちが想定に慣れてきたほどには重みを持たない。彼は西側の戦略を批判し、その対応は後手に回り、過度に中央集権的で、一貫性を欠くとする。長年、より小さな国家がより大きな国家を出し抜くのを見てきた私にとって、そうした議論が現代の西側戦略文献で地歩を固めるのを見るのは楽しかった。</p>
+<h3>Kori Schake</h3>
+<p><em>Empire of Ashes: Truman, Hirohito, and the Descent Into Total War</em>（https://link.amazon/B0ab2G2PT）、<strong>James M. Scott（2026年）</strong>。「ポピュラー・ヒストリー」という言葉はしばしば蔑称として使われるが、Scott は、太平洋における第二次世界大戦の最後の4カ月に焦点を絞って描くなかで、真剣な歴史をいかに分かりやすくできるかを示す。米国と日本の指導者たちの政治的決定を、マンハッタン計画の着実な進展と織り交ぜ、戦争で最も重大な決定が下された意思決定の場に読者を立ち会わせる。</p>
+<p><em>What A Country Owes Its Soldiers</em>（https://link.amazon/B06qBdWw9）、<strong>Saira Mohamed（2026年）</strong>。米国人は、スポーツイベントでの拍手や、小さな子ども連れの家族より先に飛行機に搭乗させることなど、我々の兵士への表面的な支援を好む。Mohamed はそれを越えて、道徳的危害を引き起こす命令を発した指導者に責任を負わせることを含め、権利の拡充を通じて軍人への投資を深めることへと進む。それを実行に移せば、実践的課題と政軍関係上の課題の双方が生じるだろうが、彼女の概念化は、私たちが軍の男女に課す負担を考える重要な方法を与える。</p>
+<h3>Thomas Shugart</h3>
+<p><em>Determined: A Science of Life Without Free Will</em>（https://link.amazon/B09spVH5G）、<strong>Robert M. Sapolsky（2023年）</strong>。神経科学、行動生物学、その他多くの分野の研究に基づき、Sapolsky は、私たちには実際には自由意志がないと主張する。その前提は明らかに論争的だが、私は彼の議論の含意の一部がかなり深遠であると感じた。中心的な主張に納得できずに読み終えたとしても、自らコントロールできる範囲が思ったよりはるかに狭い人生を歩む他者に対して、少しは共感的になれるかもしれない。</p>
+<p><em>Persian Fire: The First World Empire and the Battle for the West</em>（https://link.amazon/B01salZO2）、<strong>Tom Holland（2005年）</strong>。私たちが西側でギリシア・ペルシア戦争について学ぶことの多くはギリシア側の視点からであるが、Holland の本で私が評価した点の一つは、当時世界が知る最大の帝国であったペルシアの台頭を含め、ペルシア側の物語をどれほど語っているかである。私たちとは異なる文明の歴史の大きな流れを少しでも理解することは有用であると感じたし、それは現代のイランをどう見るか、そしてイラン人が世界における自らの位置をどう見ているかを考える助けになるかもしれない。</p>
+<h3>Rob Trsek</h3>
+<p><em>Nexus: A Brief History of Information Networks from the Stone Age to AI</em>（https://link.amazon/B009pUPbA）、<strong>Yuval Noah Harari（2024年）</strong>。Harari は、私が読んだなかで最も価値のある本のうち2冊、<em>Sapiens</em> と <em>Homo Deus</em> を書いた。だから、これがまたしてもベストセラーであることは驚きではない。<em>Nexus</em> は何世紀もの歴史をパターンとして抽出し、権力、秩序、真実という永遠の問題と、中央集権的な統制と制度的な自己修正とのトレードオフに取り組む。Harari はAIの監督を、政治的正統性と社会の強靭性をめぐる戦いとして描く。本書は、世界秩序の構造がもはや人間によって決められなくなるときに何が起きるかを考えるための有用な枠組みを与える。</p>
+<p><em>Just and Unjust Wars</em>（https://link.amazon/B0d2iV2yM）、<strong>Michael Walzer（1977年）</strong>。ほぼ50年がたっても、Walzer の <em>Just and Unjust Wars</em> は、武力紛争の道徳的・法的構造に関する基礎的テキストであり続けている。ベトナム戦争の直後に書かれたこの本は、戦争法と、市街戦、自律型兵器、非対称紛争といった現代の問題を理解するための概念を読者に与える。事例研究に基づく彼の分析は、いまなお切実な意味を持ち続けている。私たちが作るものが技術と文化の双方の反映であると受け入れるなら、本書は、どの世紀の問題であれ、私たちが作る兵器とその使い方について考えさせるだろう。</p>
+<h3>Matt Vallone</h3>
+<p><em>A Fabulous Debt: The Epic Story of How Bonds Built the Modern World</em>（https://link.amazon/B00zvQj4n）、<strong>Robin Wigglesworth（2026年）</strong>。これは、政府と企業の借入の発展についての素晴らしい歴史である。金融革新と地政学はしばしば並行して進んできたが、本書は、新しい投資手法のリスクと報酬が政治、安全保障、その間のすべてにどう影響するかを見事に示す。</p>
+<p><em>Advance Britannia: How the Second World War was Won, 1942-1945</em>（https://link.amazon/B066RwAts）、<strong>Alan Allport（2025年）</strong>。シリーズの2冊目を勧めるのは奇妙だが（そして1冊目の <em>Britain at Bay</em> も同じくらい優れている）、<em>Advance Britannia</em> は今年刊行され、より興味深い。両書とも、英国の戦争経験の戦略的側面と日常的側面について膨大な詳細をとらえているが、<em>Advance Britannia</em> は、戦前の大英帝国に存在した問題が戦争の終盤でどう展開したかをじっくり検討できる。英国は勝者であるにもかかわらず、打撃を受け、帝国領土がすでに急速に失われつつあるなかで戦争を終える。本書はその理由を説明する助けになる。</p>
+<h3>Gesine Weber</h3>
+<p><em>Germany Rearmed</em>（https://link.amazon/B0izcXAYS）、<strong>Liana Fix（2026年）</strong>。私は、ドイツ人でない友人にもドイツ人の友人にも、この本を買うよう強く勧めてきた。ドイツの戦略文化と近年のその変化を理解する最良の方法であると考えるからである。歴史学を修めた Liana Fix 博士は、ドイツの「平和主義の神話」の起源をたどり、第二次世界大戦終結以来、軍事力についての国の考え方がどう変わったかを説明し、ドイツの再軍備が欧州にとって何を意味するかについてのシナリオを概説する。軍事力とのドイツの関係は、今後10年、そして確かにそれ以降も、欧州安全保障の中心的問題の一つであり、本書はそれについての権威ある読み物である。</p>
+<p><em>Lion City: Singapore and the Invention of Modern Asia</em>（https://link.amazon/B09eX3y91）、<strong>Jeevan Vasagar（2022年）</strong>。シンガポール――「ライオンシティ」――が2022年の刊行以来進化し続けてきたとしても、本書はその都市の歴史、文化、生活のさまざまな側面に深く入り込む素晴らしい方法であり続ける。Vasagar はシンガポールの物語を地域的・世界的文脈に位置づけながら、日常生活からの洞察も多くちりばめる。唯一の注意点は、読んだ後、2027年の旅行先リストを作り直すことになるだろう、ということである。</p>
+<h3>Nicole Wiley</h3>
+<p><em>On All Fronts: The Education of a Journalist</em>（https://link.amazon/B088V7buX）、<strong>Clarissa Ward（2020年）</strong>。私は Ward の回想録を一気に読んだ。そう、それは一部には私の読書速度の証明でもある（ささやかな自慢だが）、大部分は、人間についての豊かで、複雑で、微妙な物語を語る彼女の才能の証明である。地政学に関心を持つ読者は、21世紀の最も過酷な紛争の親密な肖像を魅力的に感じるだろうし、ジャーナリストは職業への彼女の献身に鼓舞されるだろう。私は特に、過酷なキャリアと母であることのバランスを取ろうとする Ward の内面を垣間見ることができたのが気に入った。</p>
+<p><em>The Assault on Reason</em>（https://link.amazon/B0hZJbn08）、<strong>Al Gore（2007年）</strong>。民主社会において理性が果たす役割について考えることは、私を Al Gore の広く読まれた本へと戻らせた。その本は、彼が米国社会、そして米国の政治を悩ませると見た主要な問題を解剖する。彼の政治に同意しないからといって、Gore の主張を退けてしまうのはあまりに安易である。これは彼の見解を集めた、分かりやすくも誠実な一冊であり、AIと複数の進行中の戦争の時代において、2007年に書かれた当時と同じくらい今日も意味を持つと考える。</p>
+<h3>Noel Williams</h3>
+<p><em>I Will Bear Witness: A Diary of the Nazi Years, 1933–1941</em>（https://link.amazon/B04xjv7f6）、<strong>Victor Klemperer（1995年）</strong>。私が読んだなかで最も重要な本の一つである。日常の記述の積み重ねは読者の集中を試すこともあるが、読み続ける価値は十分にある。なぜなら、ほぼ確実に、ある時点で、ナチス国家によって加えられるささやかな抑圧の絶え間ない積み重ねが、標準的な歴史叙述では達成できないほどの、ナチスの堕落の深さへの気づきへと結実するからである。その瞬間は読者に深い寒気を走らせる。それは他の場所でも起こりうる――劇的なクーデターや単一の暴力行為によってではなく、自由と正義に対する地味で、緩慢で、容赦ない攻撃によってである。まさに時宜を得た本である！</p>
+<p><em>Every Man Dies Alone: Based on a True Story of the Courage of Ordinary People in Nazi Germany During World War II</em>（https://link.amazon/B0bn3q8un）、<strong>Hans Fallada（1947年）</strong>。ゲシュタポのファイルに残された実際の出来事から描かれたこの歴史小説は、権威主義的抑圧への抵抗の胸を焼くような記録を生み出す。ページをめくる手が止まらない緊張感をもって、正義と理性の側に立つドイツ人夫婦の創造的で勇敢な抵抗を描く。題名は結末を部分的にしか表していない。なぜなら、主人公たちのように共通善のために立つ者は、真の意味で一人で死ぬことは決してないからである。死の瞬間に肉体的には一人であっても、彼らは精神的には決して一人ではなく、社会的にもほとんどの人より結び付いている。抑圧が小さな段階的な侮辱によって社会に押し付けられうるのと同じように、正義も同様の個人的反抗の行為によって悪に打ち勝ちうる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-224.html"><img src="images/224.jpg" alt="" loading="lazy"><span><span class="rel-t">米国への依存を減らす形で欧州の集団防衛を再考する</span><br><span class="rel-m">War on the Rocks　登録 2026-12-10</span></span></a><a class="rel" href="article-206.html"><img src="images/206.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、F-16撃墜後に「誤った標定」を採用し「友軍誤射」を廃止</span><br><span class="rel-m">Defense News　登録 2026-12-10</span></span></a><a class="rel" href="article-177.html"><img src="images/177.jpg" alt="" loading="lazy"><span><span class="rel-t">敵意を強めるイラクにイランはどう適応しているか</span><br><span class="rel-m">War on the Rocks　登録 2026-12-08</span></span></a><a class="rel" href="article-59.html"><img src="images/59.jpg" alt="" loading="lazy"><span><span class="rel-t">ヘグセスの戦争大学改革、示されない根拠</span><br><span class="rel-m">War on the Rocks　登録 2026-12-07</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/the-2026-war-on-the-rocks-holiday-reading-list/">https://warontherocks.com/the-2026-war-on-the-rocks-holiday-reading-list/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
