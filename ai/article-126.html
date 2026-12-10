@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2030年のAI破滅を描いた報告書「AI 2027」――予測どおりに進んでいるか検証した</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2030年のAI破滅を描いた報告書「AI 2027」――予測どおりに進んでいるか検証した</h1>
+<p class="title-en">A landmark report forecast AI doom by 2030. We checked if it’s on track</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Amit Katwala</span><span>Artificial intelligence</span></div>
+<img class="hero" src="images/126.jpg" alt="2030年のAI破滅を描いた報告書「AI 2027」――予測どおりに進んでいるか検証した">
+<button class="fav-btn fav-btn-text" type="button" data-id="126" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>2025年4月に発表された報告書「AI 2027」は、制御不能な競争の末に整合性の取れていない超知能が人類を滅ぼすシナリオまで描いた。本誌の検証では、同報告書は主要AI企業の収益、AI向け電力使用量、データセンター投資、ハッキングやコーディング能力といった数値面の予測はおおむね正しかった一方、それらの変化が社会・経済・規制に及ぼす影響の予測は精度が劣っていた。AI研究そのものの自動化については、METRの推定とココタイロの見方に基づけば、報告書の時間軸より約5カ月前倒しで進んでいる可能性がある。政治的反発、経済バブルの崩壊、AI起因の災害といった「未知の未知」が進展を遅らせる可能性も残り、企業が最良のモデルを公開しなくなれば検証自体が難しくなる恐れもある。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>「AI 2027」は収益・電力使用量・データセンター投資・コーディング能力など数値面の予測はおおむね的中したが、社会・経済・規制面の反応についての予測は精度が劣っていた。</li><li>METRの推定では、AI支援によりAnthropicのモデル改善速度は2024～2025年当時の約2倍になっていると示唆され、ココタイロは「AI 2027」の時間軸より約5カ月前倒しのように思えると述べている。</li><li>ハウスは、政治的反発、経済バブルの崩壊、AI起因の災害といった「未知の未知」がすべてを遅らせ得るとみる。企業が最良のモデルを公開しなくなれば、進捗の追跡自体が難しくなる恐れがある。</li></ul>
+<p>2025年4月、非営利の研究グループであるAIフューチャーズ・プロジェクト（AI Futures Project）は、影響力の大きい報告書「<a href="https://ai-2027.com/">AI 2027</a>」を発表した。同報告書は、その後の数カ月から数年にわたり人工知能（AI）がどのように発展し得るかを、極めて詳細に予測しようとしたものだ。筆頭著者のダニエル・ココタイロ（Daniel Kokotajlo）はOpenAIの元研究者である。ココタイロが以前に試みた予測「<a href="https://www.lesswrong.com/posts/6Xgy6CAf2jqHhynHL/what-2026-looks-like">2026年の姿（What 2026 Looks Like）</a>」は2021年に発表され、ChatGPTが存在する前から、チャットボットとAIエージェントの台頭を予見していた。</p>
+<p>「AI 2027」は物語形式で書かれている。中心に置かれるのは、OpenBrainという架空の米国のフロンティア研究所である。OpenBrainはAnthropic、OpenAI、Google DeepMindを組み合わせた存在だ。そのライバルとして、中国の架空企業DeepCentも登場する。報告書は、コーディング、生物兵器、ロボティクスにおけるAIの能力について具体的な予測を示す。結末は「自分で結末を選ぶ冒険」形式であり、二つのシナリオのいずれかを選ぶ形になっている。一方は、交渉による減速が慎重に管理されたユートピアへつながる展開である。もう一方は、制御不能な競争の末に、整合性の取れていない超知能がすべての人命を終わらせる展開だ。その<a href="https://ai-2027.com/race">破滅シナリオ</a>には、次のように記されている。「2030年半ば、AIは主要都市で12の静かに広がる生物兵器を放ち、ほぼすべての人に気づかれず感染させた後、化学薬剤の散布によってそれらを作動させる」。「大半の人は数時間以内に死亡し、わずかな生存者（例えばバンカーにこもった備蓄主義者や潜水艦の乗組員）はドローンによって掃討される」。その夏にワールドカップを観戦する計画があった人には、申し訳ない話である。</p>
+<p>「AI 2027」は発表当時、大きな反響を呼んだ。反応は、時間軸の速さへの衝撃や懸念から、空想的なSFにすぎないとみなす人々による強い批判まで幅広かった。ワシントン大学教授で、言語学者であり著名なAI批判者でもあるエミリー・ベンダー（Emily Bender）は、同報告書を「ビッグテックのファンフィクション（fan fiction）」と呼んだ。AI業界への批判を公言しているゲーリー・マーカス（Gary Marcus）も、「科学の作品ではなく、フィクションの作品だ」と述べた。</p>
+<p>しかし、現実が芸術を模倣することもある。「AI 2027」の場合はどうだろうか。本誌の分析によれば、同報告書は数値の予測についてはおおむね正しかった。主要研究所の収益、AI向けの世界全体の電力使用量、データセンターへの年間支出、ハッキングやコーディングの能力である。一方、それらの変化が社会に及ぼす影響を予測する点では、精度が劣っていた。</p>
+<p>〔訳注：原文のこの位置には、「AI 2027」の予測と現実を比較するFlourishの表が埋め込まれている。本文中にその数値表自体は示されていないため、本訳では推測による数値の補完を行わない。〕</p>
+<p>「残念ながら、おおむね予測どおりに進んでいるように感じる」とココタイロは語る。筆者は新年を前に、「AI 2027」の進捗確認のため、最近ココタイロに話を聞いた。「速く進んでいるものもあれば、少し遅れているものもある」。ココタイロによれば、中核となるAIの能力は予定を上回る速度で進んでいる。ホライズン長は上昇している。ホライズン長とは、同様のタスクを人間が完了するのに要する時間との比較によって、AIシステムの能力を評価する指標である。その上昇速度は、分野によって異なる。</p>
+<p>「数学についてホライズン長のグラフを作れば、今頃は事実上、無限大に向けて急上昇しているだろう」とココタイロは言う。AIモデルはハッキングにおいても、現時点で報告書が予測していた水準をすでに上回っている可能性がある、と同氏は付け加える。例えばHugging Faceへのハッキングは、2027年初めまでは可能になるとは考えていなかったという。</p>
+<p>企業へのAI導入を支援するコンサルタントのヨハネス・ハウス（Johannes Haus）は、「AI 2027」の予測を追跡する<a href="https://ai2027-tracker.com/guides/ai-2027-vs-reality/">独自のトラッカー</a>を運営している。公開情報源を毎週検索するAIエージェントのチームが更新する自動化ダッシュボードを用いる仕組みだ。ハウスはシナリオを66件の検証可能な仮説に分解した。数週間前までであれば、現実の進展は「AI 2027」に示された内容の約70％に達したと述べていただろうという。</p>
+<p>ハウスは、予測の中には他よりもはるかに重大なものがあると指摘する。特に重要なのは、大規模言語モデル（LLM）がAI研究を自動化できるかどうかに関する予測である。それは再帰的自己改善の前提条件である。再帰的自己改善とは、AIモデルが人間の監督なしに、より賢い後継モデルを自ら作り出すことだ。</p>
+<p>AIモデルを評価する非営利団体METRの<a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/">最近の推定</a>によれば、AIツールの支援により、Anthropicは現在、2024～2025年当時に比べて約2倍の速度でモデルを改善していると示唆されている。「厳密に同条件で比較するのは難しい。しかし『AI 2027』を見ると、予定より5カ月前倒しのように思える」とココタイロは言う。「長年言ってきたように、そして『AI 2027』でも述べたように、企業の計画は、まずAI研究を自動化し、その後、経済の残りの部分を自動化することだ。この計画は成功に向けて順調に進んでいるように見える」。</p>
+<p>しかし、良質なデータは不足している。METRの最新分析は、Anthropicが提供した証拠に大きく依拠していた。その多くは報告書の公開版では黒塗りにされていた。あるいは、AIが生産性をどれだけ高めているかについて、Anthropicで働く人間が行った推定に基づいていた。「対照群と実験群を置き、プロジェクトでどれだけ進展できるかを見る、高品質なアップリフト研究（生産性向上を測る研究）が見たい」とココタイロは言う。「問題は、この種のアップリフト研究には費用がかかることだ」。</p>
+<p>METRは過去に試みたことがある。2025年初め、経験豊富なオープンソース開発者を対象に<a href="https://scienceblog.com/randomized-trial-metr-found-experienced-developers-completed-real/">試験を実施した</a>。開発者には、AIの支援あり、または支援なしで取り組むタスクが無作為に割り当てられた。当時、開発者自身はAIによって20％速くなったと推定していた。しかし実際のプログラミング作業を分析したところ、実際には19％遅くなっていたことが明らかになった。その後AIツールは大幅に改善した。そのためMETRが2025年8月に<a href="https://metr.org/blog/2026-02-24-uplift-update/">同様の研究</a>を実施しようとした際には、AIなしでタスクに取り組もうとする開発者を十分に集めることができなかった。</p>
+<p>ハウスは、「AI 2027」が予測する技術的進展は、人間が自らを完全にループから外す場合にのみ可能になると考えている。Anthropicの新規株式公開（IPO）申請書類には、Claudeが人間の監督なしに将来のモデルを設計・構築できないよう、安全方針の変更を検討していると記されている。ハウスはその点を挙げつつ、その約束が維持されるとは考えていないという。「競争が本格化したとき、進展のあらゆる段階を依然として人間が確認する唯一の企業であることは、大きな競争上の不利になるだろう」とハウスは言う。「人間の監督を維持すれば、『AI 2027』が描く速度での知能の離陸（インテリジェンス・テイクオフ）は起こらないだろう」。</p>
+<p>ココタイロは、「AI 2027」がフロンティアモデルの能力予測という点ではおおむね正確であった一方、社会、経済、規制の反応を予測する点では精度が劣っていたことを認める。例えば報告書は、フロンティア研究所がどれほどの収益を上げるかを過小評価していた。「AI 2027」はOpenBrainの2026年の収益を350億ドルとした。しかし現実には、Anthropicは10月までにほぼその水準に到達していた。他の予測も同様に外れている。株式市場は、最近の混乱が始まる前であっても30％上昇していなかった。ワシントンで1万人規模の反AI抗議行動も起きていない。もっとも、中間選挙で反データセンターの法案がほぼ全勝したことは、良い代理指標ではある。</p>
+<p>米国経済政策を分析するアメリカン・エンタープライズ研究所（American Enterprise Institute）の上級研究員ジェームズ・ペソクーキス（James Pethokoukis）は、約束されていた生産性の向上もまだ実現していないと指摘する。「彼らが知っているもの、すなわちモデル自体については、予測は良かった」とペソクーキスは言う。「それ以外のすべて、この技術の社会経済的影響全体については、彼らは間違っていた。予測を行うことについて謙虚さをもたらすはずだと思う」。</p>
+<p>それは「AI 2027」に対する最も著名な批判の一つと符合する。プリンストン大学のコンピューター科学者アービンド・ナラヤナン（Arvind Narayanan）とサヤシュ・カプール（Sayash Kapoor）による「<a href="https://knightcolumbia.org/research/ai-as-normal-technology">通常の技術としてのAI（AI as Normal Technology）</a>」である。同論考は、規制などのボトルネックや、モデルが現実世界でフィードバックを取り込み学習するのに時間がかかることから、AIが実際に社会を変革するには長い時間がかかると主張する。ハウスも、著者たちが、すべてを遅らせ得る「未知の未知（unknown unknowns）」を過小評価していると考えている。AIに対する政治的反発、経済バブルの崩壊、あるいは世論を変えるようなAI起因の災害である。</p>
+<p>差し迫った破滅の可能性という「AI 2027」の予測は、依然として少数派の見方である。専門家の予測を集約する非営利団体フォアキャスティング・リサーチ・インスティテュート（Forecasting Research Institute、FRI）の最近の研究は、2027年末までに、自動化された研究開発に牽引されるAIフロンティア開発の「急速な進展の年（fast year）」が訪れる可能性を26％と<a href="https://rsi.forecastingresearch.org/">示唆している</a>。しかしFRIの<a href="https://leap.forecastingresearch.org/reports/wave9#ai-catastrophic-risk">専門家パネル</a>は、2100年までにAI起因の災害が人類の10％超を死に至らしめる可能性を6％としている。AIモデル<a href="https://airo.forecastingresearch.org/">自体</a>は、今世紀末までにAI関連の人類絶滅事象が起こる可能性を3.7％としている。もっとも、人類全滅を企てる超知能AIなら、おそらくそう言うだろう。</p>
+<p>最大の未知は、一般の人々が何が起きているのかにそもそも気づくかどうかである。「AI 2027」が人類という種の運命を決めるとみる決定的瞬間の大半は、閉ざされた扉の向こうで起きる。モデルが、アクセスを販売できる製品としてよりも、利益を生むために使えるツールとしてAI企業にとっての価値を高め続けるなら、企業は単に最良のモデルを公開しなくなる可能性がある。今回が、「AI 2027」の進捗確認がそもそも可能な最後の機会になるかもしれない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-88.html"><img src="images/88.jpg" alt="" loading="lazy"><span><span class="rel-t">『Pokémon Go』の生みの親が、現実世界を映し出すAIモデルを開発した</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-09</span></span></a><a class="rel" href="article-65.html"><img src="images/65.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIのチーフサイエンティスト「停止点を定めなければならない」</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-08</span></span></a><a class="rel" href="article-64.html"><img src="images/64.jpg" alt="" loading="lazy"><span><span class="rel-t">AIの暗号をめぐる騒ぎがあぶり出した、消えないコミュニケーションの問題</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-08</span></span></a><a class="rel" href="article-29.html"><img src="images/29.jpg" alt="" loading="lazy"><span><span class="rel-t">AIはこうして内側から製薬業界を乗っ取っている</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-05</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/">https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
