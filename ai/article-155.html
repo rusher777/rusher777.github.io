@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>マツダとOpenAI、Astraで自動車設計の在り方を再考する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>マツダとOpenAI、Astraで自動車設計の在り方を再考する</h1>
+<p class="title-en">How Mazda and OpenAI are rethinking automotive design with Astra</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/155.jpg" alt="マツダとOpenAI、Astraで自動車設計の在り方を再考する">
+<button class="fav-btn fav-btn-text" type="button" data-id="155" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIは、マツダとの協働で得た知見を公表した。同社のモデル「Astra」は、衝突安全部品の設計ではシミュレーション上で矩形ブランク材のほぼ2倍のエネルギーを吸収し、より軽く、伝達する最大荷重は同等という設計を見つけた。空力設計では、車両前面パネルの局所全圧欠損を量産品より12.8％下げたが、車両全体では後部で抗力が増えた。この教訓から、複数のAIエージェントがチームで協働する車両全体の最適化へ進み、2017年型マツダCX-5では基準設計より抗力が9.3％低いと推定される案を得た。さらに、過去のシミュレーションデータから性能を予測するサロゲートモデルにより、抗力予測の平均誤差は0.95％まで下がり、4時間の探索で1,200件超の設計案を試して、予測値で車両全体の抗力を8％減らす案を見つけた。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Astraはクラッシュカンの設計で、数十回の反復の末に、シミュレーション上で矩形ブランク材のほぼ2倍のエネルギーを吸収し、より軽く、伝達する最大荷重は同等という設計を発見した。</li><li>車両前面のフェースアッパーでは、約24時間で数十案を試し、量産パネルより局所全圧欠損が12.8％低い案を得たが、車両全体のシミュレーションでは後部で増えた抗力が前部での改善効果を上回った。</li><li>4チーム×4体のエージェントによる協働最適化では、2017年型マツダCX-5で基準設計より抗力が9.3％低いと推定される案を得た。</li><li>サロゲートモデルを使うと車両抗力の予測平均誤差はゼロショットの5.7％から、400台分のデータで学習した場合に0.95％まで低下した。</li><li>構築した予測モデルにより、4時間の探索で1,200件超の設計試行を行い、予測値で車両全体の抗力を基準より8％減らす設計を見つけた。</li><li>流体力学、構造力学、ロボティクスにまたがるシミュレーション最適化タスクを学習に加えた内部モデルは、推論時間を増やすと平均性能が0.26から0.52へ上昇した。</li></ul>
+<p>私たちは最近、物理工学における人工知能（AI）の利用を加速させるモデル能力の進展を公表した。現在はパートナーと協力し、これらの能力を現実の問題に応用している。本稿では、マツダとの協働から得た知見を紹介する。</p>
+<h2>マツダの設計プロセス</h2>
+<p>私たちのForward Deployed Engineersは、マツダの空力チームおよび衝突安全チームと連携して作業した。目的は、同社の工学上の課題を理解し、既存のツール、作業工程、設計制約の中でAIがどのように機能しうるかを探ることにあった。</p>
+<p>衝突安全チームとは、クラッシュカンを設計することに取り組んだ。クラッシュカンはバンパーの後方に置かれる部品で、衝突時に潰れてエネルギーを吸収する。私たちは単純な矩形ブランク材から出発し、車両の他の部分へ伝達する最大荷重を指定の上限以下に保ちながら、できる限り多くのエネルギーを吸収する形状を見つけるようAstraに求めた。</p>
+<p>まず、マツダの設計およびシミュレーションの指針をCodexのスキルに組み込んだ。次にAstraはそのスキルを用い、Siemens NXの中でさまざまなクラッシュカンの形状を自律的に探索し、HyperMeshを用いてデジタルモデルをより小さな要素に分割（メッシングと呼ばれる工程）してシミュレーションの準備を整え、複雑な衝突シミュレーションを実行した。シミュレーション中に部品がどのように折れ曲がるかを解析することで、Astraは次回の反復でクラッシュカンの三次元形状をどこで、どのように変えるべきかを判断できた。数十回の反復の末に、Astraはシミュレーション上で矩形ブランク材のほぼ2倍のエネルギーを吸収し、より軽く、伝達する最大荷重は同等という設計を見つけた。</p>
+<p><strong>Astraはクラッシュカンを自律的に設計してメッシングし、次に衝突をシミュレーションする。部品がどのように潰れるかを解析し、そこで得た知見を用いて、より多くのエネルギーを吸収するよう設計を反復的に改善する。</strong></p>
+<p>空力チームとは、車両の抗力を減らすため、同様の手法を適用した。まず、グリルとボンネットをつなぐパネルであるフェースアッパーから始めた。空気が車両前部を上り、越えていく際、表面から剥離することがある。その結果、乱流が生じ、エネルギーが失われ、最終的に車両の抗力が増える。</p>
+<p>私たちはAstraと協力し、空気の流れが表面から剥離しないようにするフェースアッパーの形状を探索した。設計を比較するため、空気が車両前部を通過する際に失われるエネルギーの量を示す指標として、局所全圧欠損を用いた。</p>
+<p>Astraはパネルを自律的に変形し、車両前部のOpenFOAMシミュレーションを実行し、空気の流れを解析して次の反復を導いた。約24時間で数十の設計を試し、量産パネルより局所全圧欠損が12.8％低い設計を見つけた。その過程で、Astraは可視化資料や報告書も生成し、なぜある形状が他の形状より優れた性能を示すのかを、エンジニアやデザイナーが理解できるようにした。</p>
+<p>その後、マツダはSTAR-CCM+を用いて、時間の経過とともに空気が車両全体の周囲をどのように流れるかについて、より高精度なシミュレーションを実行した。前部の改善は維持された。しかし、予想外なことに、車両全体の抗力は増加した。マツダのエンジニアによる解析がその理由を説明した。車両前部を離れた空気の流れはより多くのエネルギーを保持し、車両の側面を回り、最終的には車両後部へ回り込んで、車両後方の後流を乱した。これにより後部で抗力が増え、前部での改善効果を上回った。この発見が、チームとして働くAIエージェントを用いた車両全体の最適化を探るきっかけとなった。</p>
+<p><strong>Astraは、グリルとボンネットの間のパネルを変形し、前部における抗力の主要因である空気流の剥離を減らす助けとする。各シミュレーションの後、Astraは空気の流れがどこでエネルギーを失うかを解析し、次に何を変えるべきかを判断する。</strong></p>
+<h2>エージェントのチームによる設計の最適化</h2>
+<p>マツダと探った課題には、共通の構造がある。目標は、工学上の制約を満たしながら、シミュレーションでより優れた性能を示す設計を見つけることである。前部パネルについては、取り付け点を固定し、パネルを延ばせる範囲を制限しながら、局所全圧欠損を減らすことを意味した。</p>
+<p>車両全体を最適化するには、数十の部品が個別にどのように機能するかだけでなく、それらがどのように相互作用するかを評価する必要がある。そのため、これはAIエージェントのチームにとって理想的な問題となる。エージェントは、相互作用を考慮するために連携しながら、設計の可能性を並行して探索できるからである。</p>
+<p>（図：車両設計を探索し、空気の流れをシミュレーションし、共通のメモリーボードを通じて結果を共有するエージェントチームの図解。）</p>
+<p>私たちはこの手法を、2017年型マツダCX-5の空力最適化に適用した。4体ずつからなる4つのチームを編成した。各エージェントはOpenAIの内部モデルで駆動し、いずれも車両全体の抗力を減らすことを目指した。各チームは独自の設計を開発し、リードエージェントが、車両の異なる領域を探索する3体のエージェントを調整した。</p>
+<p>チームは並行して作業し、エージェントは次のことが可能であった。</p>
+<ul><li><strong>新しい設計を探索する。</strong>形状を変更し、代替案となる形状を探り、自チームまたは他チームの有望な設計を発展させる。</li><li><strong>性能を評価する。</strong>シミュレーションを実行して車両全体の抗力を推定し、設計制約を確認し、結果を過去の設計と比較する。</li><li><strong>知見を共有する。</strong>共有メッセージボードを通じて設計、結果、観察を伝達し、チームが互いの発見を発展させられるようにする。</li></ul>
+<p>あるチームが、後部スポイラーを延長し後部コーナーの形状を変える設計を共有すると、別のチームがその変更を再現し、自らが手がけていた前部とホイールの変更と組み合わせた。次にエージェントは代替となるスポイラー形状を試し、結果を比較し、より有望な設計をより長時間のOpenFOAMシミュレーションに選んだ。そのシミュレーションでは、基準となるCX-5の設計より抗力が9.3％低いと推定された。</p>
+<p>エージェントがより多くの設計を並行して探索するにつれ、シミュレーション時間がますますボトルネックとなった。このことが、より多くの候補を効率的に評価しながらも、最適化を正確な物理シミュレーションに基づかせ続ける方法を探るきっかけとなった。</p>
+<p>AIエージェントのチームが協力し、マツダCX-5の空力変更を探索する。あるチームが有利な後部スポイラーとコーナーの変更を見つけ、共有メッセージボードで他のチームに伝える。別のチームは次に、それを自ら取り組んでいた前部とホイールの構成と組み合わせる。</p>
+<h2>サロゲートによる最適化の加速</h2>
+<p>AIを活用する工学では、新しい設計の生成はより速く、より低コストになる。そしてボトルネックは、高精度な物理シミュレーションによってそれらの設計を評価することへ移る。こうしたシミュレーションには、設計1件当たり数日から数週間かかることがある。これに対処するため、私たちは、AIエージェントが過去のシミュレーションデータに基づいて設計の性能を予測できるかどうかを探った。</p>
+<p>私たちはオープンソースのDrivAerMLデータセット（Ashton et al., 2024）を用いた。これは、DrivAer基準車の幾何学的に多様な500種の派生車について、高精度な数値流体力学（CFD）シミュレーションを行ったものである。私たちはAstraを2つの設定で評価した。</p>
+<ul><li><strong>ゼロショット予測：</strong>テスト車の形状を与えられると、Astraはデータセットの学習例にアクセスすることなく、その表面全体における圧力と壁面せん断応力（空気の流れによる摩擦）を予測した。</li><li><strong>予測モデルの構築：</strong>学習用車両群のシミュレーションデータを与えられると、Astraはサロゲート、すなわちシミュレーション結果を近似するモデルを構築し、テスト車における圧力と壁面せん断応力を予測した。</li></ul>
+<p>車両抗力を予測する際の平均誤差は、ゼロショット方式の5.7％から、67台分のシミュレーションデータで学習したサロゲートを用いた場合には1.14％へ、400台分の場合は0.95％へ低下し、このデータセットで学習した専用のNVIDIA DoMINOサロゲートモデルを上回った。</p>
+<p><strong>Astraは車両周囲の流れ場を直接予測できる。また、過去のシミュレーションデータを活用して最先端のサロゲートモデルを構築できる。</strong></p>
+<p>構築した予測モデルを用いて、Astraは4時間の探索で1,200件超の設計試行を行い、基準と比較して車両全体の抗力を8％減らすと予測される設計を見つけた。</p>
+<p><strong>学習済みサロゲートを利用できる場合、Astraはシミュレーション時間に律速されることなく、車両の形状を迅速に最適化できる。サロゲートの精度と有効範囲がボトルネックとなる。</strong></p>
+<p>より高速な予測モデルにより、エージェントは数千の設計を探索できる。しかし、近似モデルに基づいて最適化することは新たな課題を生む。エージェントが、実際の空力性能を改善するのではなく、サロゲートの誤差を悪用する設計を見つける可能性があるからである。重要な研究方向は、近似予測をいつ信頼すべきか、高精度シミュレーションにいつ投資すべきか、そしてより優れた物理的設計を効率的に発見するために両者をどのように用いるべきかを、エージェントに教えることである。</p>
+<h2>作業工程を学習タスクへ転換する</h2>
+<p>マツダとの仕事は、より広い問いを提起した。モデルはシミュレーションを用いて、他の工学領域でも設計を改善できるのか、という問いである。これを探るため、私たちは流体力学、構造力学、ロボティクスにまたがるシミュレーション最適化タスクを作成し、内部モデルの学習タスクとして追加した。</p>
+<p>私たちは、学習中にモデルが見たことのないタスク群で性能を評価した。例えば、車両の抗力を減らすこと、さまざまな荷重に耐える自転車フレームを設計すること、物体を操作できるロボットハンドを構築することである。モデルの出力は、タスクの機能目標をどれだけ満たしたかについて、シミュレーションツールで採点された。推論により多くの時間を与えられると、内部モデルの平均性能は0.26から0.52へ上昇した。一方、Astraの平均性能は0.21から0.25の間にとどまった。私たちはこれを、次世代モデルにとって刺激的な最先端の能力を切り開くものとみている。</p>
+<h2>今後の展望</h2>
+<p>マツダとの仕事は、AIが物理工学をどのように変革しうるかの一端を示している。Astraが設計、メッシング、シミュレーション、最適化を担うことで、エンジニアは新たな設計を創造的に探索し、その背後にある物理を調べ、何が機能するかを発見するにつれて新たな制約を導入することに、より多くの時間を費やすことができる。</p>
+<p>モデルの改善に伴い、私たちはマツダや他の工学パートナーと引き続き並んで取り組み、ますます野心的な問題に挑戦できることを楽しみにしている。こうした協働は、実際の工学タスクで私たちのモデルがどこで不十分か理解する助けとなり、それらの課題を次世代モデルを改善する研究へ転換する。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-156.html"><img src="images/156.jpg" alt="" loading="lazy"><span><span class="rel-t">AIはどれだけの水と電気を使うのか</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a><a class="rel" href="article-122.html"><img src="images/122.jpg" alt="" loading="lazy"><span><span class="rel-t">重大な脆弱性への連携対応を拡大する</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-119.html"><img src="images/119.jpg" alt="" loading="lazy"><span><span class="rel-t">Millennium、OpenAIモデルと専門知識へのアクセスを拡大</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-162.html"><img src="images/162.jpg" alt="" loading="lazy"><span><span class="rel-t">Google DeepMindとCancer Research UK、データサイエンスの新フェローシップを開始</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/mazda-openai-automotive-design-astra/">https://openai.com/index/mazda-openai-automotive-design-astra/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
