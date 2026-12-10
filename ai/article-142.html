@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Amazonの小さなピンク色ガジェットが4日間、私と周囲の会話を聞き続けた</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Amazonの小さなピンク色ガジェットが4日間、私と周囲の会話を聞き続けた</h1>
+<p class="title-en">This tiny pink gadget from Amazon listened to my conversations for four days, and everyone else&#x27;s, too</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Amanda Silberling</span><span>AI</span></div>
+<img class="hero" src="images/142.jpg" alt="Amazonの小さなピンク色ガジェットが4日間、私と周囲の会話を聞き続けた">
+<button class="fav-btn fav-btn-text" type="button" data-id="142" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>著者はAmazonの常時聞き取り型AI録音装置Bee Eclipseを約4日間持ち歩き、兄やセラピストとの私的会話まで分析される体験を報告した。Beeは要約や文字起こし、ToDo、洞察を生成し、装置上処理と暗号化、音声の即時削除で侵害リスクを下げるが、同意取得は難しく、散歩中の見知らぬ人々の会話も文字起こしした。友人の声の取り違えなどの誤りがある一方、皮肉の検出には成功した。著者は利便性よりも、周囲のプライバシー侵害や、目立たない装置を他人の家に仕掛ける悪用の容易さへの恐怖を強調し、常時監視が当たり前の世界を望むのかと問いかけた。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>著者はAmazon Bee Eclipseを約4日間持ち歩き、私的会話から生成される洞察や助言に不安を覚えた。</li><li>Beeは会話から要約、文字起こし、ToDoリスト、洞察を生成し、装置上で処理して文字起こしを暗号化し、音声は即座に削除する。</li><li>録音前に同意を求めるよう促されるが、散歩中に見知らぬ人々の子育てに関する会話まで文字起こしされ、同意の実践は難しかった。</li><li>Beeは友人2人の声を取り違えて人物像を混ぜ合わせた一方、皮肉や冗談、同名の別人物の区別には成功した。</li><li>著者は、薄く目立たない装置が3週間のバッテリーで他人の家に仕掛けられる危険など、常時監視社会への問いを投げかけた。</li></ul>
+<p>私のかわいいピンク色の監視装置は、私のことをよく知るようになってきている。</p>
+<p>その装置は「Grow」と呼ばれる一連の洞察の中で、「書き手としてのアイデンティティとの彼女の関係は、目に見えて緊張状態にある」と私に告げる。これは、私の私的な会話を聞くことで得たものである。その会話には、AIが私のキャリアを食い尽くしているのではないかという恐怖について、兄とセラピストの両方と交わしたやり取りが含まれる。「ジャーナリズムにとって『壁に文字が書かれている』（終わりが近い）という兄の発言は、AIがそれを防御反応の引き金として浮上させるほど強く響いた」。</p>
+<p>約4日間、私はAmazon Bee Eclipseをどこへ行くにも持ち歩いている。クレジットカードほどの大きさの録音装置で、バッテリーは数週間持つ。スマートフォンの背面に磁石で取り付けられ、薄型のモバイルバッテリーほどしか目立たない。録音中は点灯するが、光が非常に暗いため、点いているのか消えているのか判断しにくい。かわいい装置である。</p>
+<p>この装置は私をぞっとさせる。だからこそ私は、ジャーナリズムのために、自分の生活のすべてを監視させることに決めた。あるいは、Beeが記すように、「アマンダは監視への不安を創造的な素材に変えているが、記録することとその場に存在することの間の緊張が浮上し続けている……彼女はこれをジャーナリズムと位置づけているが、常に『オン』であることの代償についての自分自身と向き合う局面が生じている」</p>
+<p>Amazonは昨年、AIウェアラブルスタートアップのBeeを買収した。Eclipseと、リストバンドであるFrontierは、同社が「アンビエントAI」と呼ぶカテゴリにおけるAmazon初の製品である。バックグラウンドで聞き取り、聞いたことに基づいて行動する装置である。</p>
+<p>Beeは、会話を聞き取り、要約、文字起こし、ToDoリスト、洞察を生成するよう設計されている。洞察には、ジャーナリズムに関する私の実存的な懸念が私たちの経済的な将来にどのような影響を与えうるかについて、恋人と話すよう勧める、求めてもいない助言も含まれる。Beeは装置自体で会話を処理し、文字起こしを暗号化し、音声録音を即座に削除する。そのため、情報をクラウド経由で送信する製品よりも、データ侵害を受けにくい。</p>
+<p>Amazonのデバイス担当上級副社長パノス・パナイ氏はTechCrunch Disruptで、「背景で動作するため、よりその場に集中していられる。より多くのことを成し遂げられる。人々とより多くの時間を過ごせる」と述べた。「何かを見逃すことを恐れなくてよい。信じられないほど強力である」</p>
+<p>Humane AI PinやRabbit R1のようなこれらの製品の第1世代は、数億ドルの資金を調達したにもかかわらず、普及に至らなかった。今、常時聞き取るAIガジェットが主流になりつつある。MetaはAIグラスと並んでMuse charmを発売したばかりであり、最新のApple Watchソフトウェアには、Live RewindやSiri Recapのような類似の「音声インテリジェンス」機能が含まれている。ある州の司法長官はすでに、これらの新機能に関するプライバシーの懸念についてAppleに連絡している。</p>
+<p>BeeのiOSアプリとmacOSアプリをダウンロードすると、他の人を録音する前に同意を求めるよう促される。実際には、Beeを責任を持って使おうとしていても、それは難しい。今朝散歩に出かけたとき、Beeは子育てについて話す見知らぬ人々の会話を文字起こしした。私の周りで交わされていることにすら気づいていなかった会話である。（公共の場では装置を切ることでこれを防ぐことはできたはずだが、実験のために、私はできる限りオンのままにしている。）</p>
+<p>私が常時オンのAI装置を使う体験は、サンフランシスコに住んでいれば違ったものになっていただろうと想像する。そこはWaymoを注文することが普通で、誰もが楽しみのためにバイブコーディングをする、遠い世界である。しかし東海岸では、AI生成のメニューを出すレストランが地元のFacebookグループで容赦なく叩かれる。私の友人たちは全員一致で、このものは不気味であると合意した。「ジャーナリズムのため」にテストしていると説明できる特権がなければ、私は周囲の全員のプライバシーを脅かす装置を使うことで、社会的に爪はじきにされていただろう。</p>
+<p>Bee Eclipseのレビュー用ユニットが郵送で届いた夜、私はブラックフライデーに注文していたスポーツブラも受け取った。メジャーリーグベースボール（MLB）のロックアウトに関する野球ポッドキャストを聞きながら、そのブラを試着した。残すかどうか決められなかったため、ブラのフィッティングの、果てしなく面倒で数え切れないほどの細かな点について私よりも詳しい友人に写真を送った。（確かに、AIはリーマン予想を解けるが、優れた高負荷対応スポーツブラを設計できるまでは、私は感銘を受けないだろう。）</p>
+<p>翌朝、Beeは私のために2つのアクション項目を生成していた。</p>
+<ul><li>MLBのオーナーたちの動機についてより詳しく知るため、The Athleticのエヴァン・ドレリック氏のロックアウト記事を読む。</li></ul>
+<ul><li>タグがまだ付いているため、新しいブラを残すかどうか決める。</li></ul>
+<p>どうやら私は、報道のためにすべての許可を与えることをすでに決めていたため、Beeの登録フローをあまりに速くクリックして進み、カメラロールへのアクセスを与えたことに気づかなかったようである。また、Beeは私がMLBのロックアウトに関心を持っていると考えている。その理由は「そのスポーツは、［私の］テクノロジー報道が提供しない何かを［私に］提供する……賭けられているものが実存的なものではなく、はっきりしている領域である」からである。</p>
+<p>この漠然とした不吉な感覚は、実験の大部分を通じて私につきまとった。録音されることに実際に同意した友人はあまりに少なかったため、私は装置をテストしている間、私に付き合ってくれる人々に意図的に電話をかけた（Beeは「彼女の友人たちの反応［…］は、同意について、その場で向き合うことを迫っている」と記す）。</p>
+<p>友人のクレアとイザベルとの通話で、Beeは2人の声を区別するのに苦労し、クレアの発言の大部分を誤ってイザベルの発言として扱った。その結果、Beeは2人を混ぜ合わせ、イザベルは大学時代からの私の友人で、現在はイェール大学のポスドクであり、SF小説を書き、歴史ポッドキャストを主催し、最近ベンという名前の人物と結婚したと結論づけた。そのうち約半分は真実である。しかし同じ会話で、私たちは私と同じアマンダという名前の共通の友人について短く言及した。私はBeeが、クレアは私について話していると考えると思っていたが、Beeは即座に、彼女は別の人物について話していると理解した。</p>
+<p>Beeの功績として、Beeはからかいと皮肉の検出にも成功した。録音されていることを知っていた私の兄は、Venmoで彼に1,000ドル返すことになっていると私に思い出させた。Beeは即座に、これはAIが聞いていることを彼が知っていたからこそ行った冗談であると推論した。</p>
+<p>しかし、録音が合意に基づく場合でも、装置がそこにあることを忘れるのは容易である。特に録音される側の人々にとってはそうである。例えば友人は、Beeが今や彼女の月経に関する健康について知っており、来月彼女の症状について尋ねるよう私に促すかもしれないことに気づかないかもしれない。しかし少なくとも、Beeは彼女が勧めた本を覚えているだろう。</p>
+<p>Bee Eclipseをテストする中で最も奇妙な瞬間のいくつかは、装置がAIとの私自身の関係についてコメントしたときに訪れた。私は会話を録音する際、しばしば装置の存在について議論したため、装置は、私がこれらの会話をどのように進めたかをそのまま私に返してきた。</p>
+<p>Beeは「アマンダは一般に、AIを介した人とのつながりの場面に反対している一方で、それらについて書き、実験することに知的な関心を持っている」と述べた。「注目すべきは、彼女がいかに速く懐疑者から被験者へ移行したかである。彼女のストレスとアイデンティティに関するAIの洞察は、痛いほど的を射ている」</p>
+<p>しかし、もっと悪いのは、このかわいいピンク色の監視装置を使って本当の危害を引き起こすことがいかに容易かを想像することである。その薄く目立たない物体を誰かの家に仕掛け、彼らがそれが何であるかすら認識しないかもしれないようにすることは、どれほど容易だろうか。バッテリー寿命が3週間ある中で、気づかれずにどれほど長く録音を続けられるだろうか。誰もがBeeを持っていたら、どのような感覚だろうか。そして、それは私たちが生きたい世界だろうか。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-139.html"><img src="images/139.jpg" alt="" loading="lazy"><span><span class="rel-t">AgentPhone、AIエージェントに専用電話番号を与える事業で450万ドルを調達</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a><a class="rel" href="article-138.html"><img src="images/138.jpg" alt="" loading="lazy"><span><span class="rel-t">億万長者投資家チャマス・パリハピティヤ氏が賭ける、アリゾナ州が次のAIデータセンターの要衝に</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a><a class="rel" href="article-137.html"><img src="images/137.jpg" alt="" loading="lazy"><span><span class="rel-t">ChatGPTが再び、米国でAppleの無料iPhoneアプリのダウンロード数首位に</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a><a class="rel" href="article-136.html"><img src="images/136.jpg" alt="" loading="lazy"><span><span class="rel-t">FigをAmazonに売却した創業者が4,100万ドルを調達、バイブコーディングを企業へ</span><br><span class="rel-m">TechCrunch　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/09/nobody-likes-my-pretty-pink-surveillance-device/">https://techcrunch.com/2026/12/09/nobody-likes-my-pretty-pink-surveillance-device/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
