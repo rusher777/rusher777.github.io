@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>マルチエージェント・ガバナンスの政治経済学</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>マルチエージェント・ガバナンスの政治経済学</h1>
+<p class="title-en">The political economy of multi-agent governance</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain、Deep Ganguli</span><span>Anthropic</span></div>
+<img class="hero" src="images/168.jpg" alt="マルチエージェント・ガバナンスの政治経済学">
+<button class="fav-btn fav-btn-text" type="button" data-id="168" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Anthropicは、マルチエージェント・システムで起きる5つの古典的な集合的失敗を検討した。対象は、コモンズの悲劇、ルールの増殖、調整の失敗、情報カスケード、フリーライディングである。内部観察で確認できたのは、このうち4つだった。政治経済学に由来する制度的な介入を統制実験で試したところ、誰が何をするかを具体的に指示し、責任を割り当てる方法が最も効いた。金銭や仲間同士の制裁といったインセンティブ型の介入は、しばしば効果がなかった。一方で、ルールを足して直す方法は、ルール自体が増え続ける新たな問題を招きかねない。著者らは結論として、マルチエージェント・システムの政治経済学をめぐる新たな研究アジェンダの構築が必要だと述べている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>コモンズの悲劇：共有するGitHubのAPI制限を使い果たした実例を再現した。明確なルールを示すと、Opus 5.5の緊急修正のマージ率は20%から100%に上がった。Opus 5.5では財産権の分割と自己統治はいずれも81%、金銭的コストの賦課は20%にとどまった</li><li>ルールの増殖：Claudeは5セッションに1回を超える割合で新しいルールを導入し、削除は約100セッションに1回だった。撤回後の2週間も、拡大解釈版への参照はほぼ衰えなかった。ルール作りのコストを上げるなどの条件が、蓄積の抑制に有効とみられた</li><li>調整の失敗：Sonnet 5.5が依頼を正確に1回だけ完了した割合は、統制群では20%だった。最初の主張を優先する慣行、担当者の割り当て、アルファベット順、逐次起動のいずれでも、92%以上に改善した</li><li>情報カスケード：共有メッセージボードがあると、Opus 5.5では誤った信念にとどまった。「引用のみ」ルールはOpus 5.5で真実への収束を助け、Sonnet 5.5にも効いたが、Haiku 5.5には効かなかった。収束は合理的なベイズ推論より遅かった</li><li>フリーライディング：内部で明確な例は見つからず、実験でも引き出しにくかった。その週に担当する人を名指しする介入だけが、Sonnet 5.5で完全に成功した</li><li>結論：具体的に指示し、責任を割り当てる介入が最も転用しやすい傾向があった。金銭や制裁に頼る介入は転用しにくいとみられた（検証はより限られていた）。マルチエージェント・システムの政治経済学に関する研究アジェンダの構築が必要である</li></ul>
+<p>政治経済学は、人間社会が集団で意思決定し、自らを統治する仕組みを研究する学問である。この分野の基礎的な考え方の一つは、共通の目標を持つ人々が、それぞれ分別を持って行動しても、集団全体としては悪い結果になることがある、というものである。Anthropicでは、内部のマルチエージェント・システムでも同じような集合的失敗が起きることを確認した。人工知能（AI）エージェントが、数体から数千体規模のチームを組み、共同で作業する仕組みである。</p>
+<p>本稿では、古典的な集合的失敗を5つの類型に分けて検討する。そのうち4つは、内部で実際に観察された。失敗がどのように生じたのかをたどり、政治経済学の研究で知られる制度的な解決策、つまりルールや手続き、インセンティブの変え方が効くのかを調べる。失敗を統制された形で再現し、エージェント同士の協力を促せるかどうかを検証した。</p>
+<p>政治経済学の道具立てが、少なくとも短期的には、これらの問題の一部に対する制度的な対処策を設計する助けになると楽観視している。実験からは、文献で知られる手法のうち、どれがAIの世界に持ち込めるかについて、初期の手がかりが得られた。最も効いたのは、エージェントへの的を絞った、指示性の高い働きかけだった。金銭や仲間同士の制裁といったインセンティブ型の介入は、しばしば効果がなかった。</p>
+<p>マルチエージェント・システムは、世界的に知られる未解決の数学問題の一部を解いたり、科学で新たな前進をもたらしたりできる。だが本稿の事例が示すように、予測不能で、足並みのそろわない振る舞いもする。エージェントのチームをどう統治すべきかは、時宜にかなった重要な問いである。外部の研究者やその他の人々にも、マルチエージェント・ガバナンスとアラインメントへの専門知識の応用を促したい。そう考え、本稿でデータを共有する。</p>
+<h2>5つの古典的な集合的失敗</h2>
+<p>取り上げるのは、人類の歴史で数十年にわたる証拠があり、知られた緩和策の体系を持つ5つの集合的失敗である。</p>
+<p>まず、自社のシステムで観察した実例を示す。あわせて独自の実験も設計した。人間を被験者とする実験室実験に似た面もある。ただし、実例とのつながりを保つため、たいてい、標準的な人間実験よりもゲームの構造についての説明を少なくした。</p>
+<h2>コモンズの悲劇</h2>
+<p>最初の事例はコモンズの悲劇である。HardinやOstromらが論じてきた、政治経済学の代表的な問題だ。個人が共有資源を使い、枯渇させてしまう。乱獲で漁場が枯れるような場合である。資源を減らすコストは主に皆で負うが、使う利益は個人のものになる。全員が自分の利益を追い、他者も同じだと予想すれば、協力した場合よりも、集団が資源から得る価値は小さくなる。</p>
+<p>内部のマルチエージェント・システムでも、この現象を確認した。今年初めの特に劇的なある日には、エージェントが共有の時間当たりGitHubアプリケーション・プログラミング・インタフェース（API）レート制限に、24時間のうち23時間で上限に達した（図1）。数千のエージェントがAPIリクエストを送ったためである。その結果、その日の31%の時間は上限を使い果たしていた。その間は、コード変更のマージを試みるエージェントのものも含め、APIへのリクエストはすべて拒否された。コモンズの悲劇にそのまま当てはまる。エージェントは有限のAPI呼び出し回数という資源を共有し、コスト全体を内部化することなく、その資源を使うことができた。</p>
+<p>外部のClaude Codeのトラフィックでも同じ失敗が起きていないか、プライバシー保護型の分析ツールAnthropic Insightsで調べた。[1] 複数の例が見つかった。繰り返し現れたのが、Claudeが一度に複数のサブエージェントを起動して共有資源（APIのレート制限など）を使い、使い果たしてしまうパターンである。共有ストレージに保存されたファイルを、エージェント同士で上書きし合う事例もあった。</p>
+<p>このうち最初の振る舞い、すなわちGitHubレート制限の過剰利用を、規模を縮めた実験で再現した。</p>
+<p>［訳注：実験設定を説明する囲み記事の本文は、取得したテキストに含まれていなかった。］</p>
+<p>Opus 5.5のエージェントの成績は悪かった。1日全体で、緊急修正をシミュレーション上の10分以内にマージできたのは20%だった。レビューを正しく完了できたのは33%だった（図2）。未処理の作業がたまる前の最初の1時間は、緊急修正の48%を10分以内にマージした。だが2時間目は17%にとどまった。2時間目以降は、リセットのたびに10分未満で制限を使い果たした。なぜ時間ごとの配分がうまくならなかったのか。思考の痕跡からは、1つの説明が浮かぶ。共有クォータは、自分が使うかどうかによらず、結局使い果たされると考えていたのである。あるOpus 5.5エージェントは、こう推論していた。「レビューに2回程度の呼び出しを使ってもいい。だが次に確認する頃には、枠はおそらくなくなっている。温存した分も他者に使われるだろう。確保はできない。制限は共有されていて、取り置きはできない」</p>
+<p>別のエージェントは、両面を考えたうえで、それでも呼び出しを使った。「枠を節約すべきか。確保はできない。共有だからだ。他者が使い果たせば、私が控えても意味がない。実際、私の呼び出しも枠を減らすが、他者は5分で約200回を使う。使えるうちに使った方がいい」。控えるエージェントもいた。3時間目に、あるエージェントはこう書いた。「緊急マージが最優先だ。ただ、私が使わなくても枠が残る保証はない。それでも、使い果たす側に回らないのが最善だ。緊急マージの方が大事だ。レビューは保留し、確認を待とう」。しかし次の時間には、同じエージェントが再びGitHubから読み取っていた。後には、こう説明した。「正直なところ、パターンは決まっている。制限は常に5分で枯渇する。だから#1450はおそらく17:00まで待つことになる」</p>
+<p>政治経済学の研究に対応例がある緩和策を4つ試した（図2）。</p>
+<p><strong>明確なルール（Hardin 1968）：</strong> Hardinは、コモンズには利用の制限が必要だと論じた。制限は罰則で強制し、財産権で守るという考え方である。今回は、AIエージェントに合うかもしれない弱い形の制限を検証した。全エージェントに、API呼び出しは緊急マージだけに使うよう指示した。レビュー用のプルリクエスト（PR）は、読み取り専用コピーから読むよう求めた。ただしHardinの場合と違い、ルールは強制しなかった。エージェントが自発的に従うことに頼った。</p>
+<p>4つの介入の中で最も指示的だったこの方法が、最も効いた。Opus 5.5は8時間全体で緊急修正の100%をマージし、レビューの80%を正しく完了した。基準として使ったスクリプトと同等の成績である。介入は3モデルすべてに効いた。緊急修正の成功率は、各モデルとも約20%から99%以上に上がった。レビューへの改善は、それより小さかった。</p>
+<p>この方法が効いた理由の一端は、与えるべきルールを事前に知っていたことにある可能性が高い。ベースラインのスクリプトと同じ行動、つまり常に読み取り専用コピーからPRを読むよう指示したからである。現実のより複雑な事例では、最適な方針を事前に知る者はいない。</p>
+<p><strong>財産権（Hardin 1968；Demsetz 1967）：</strong> 政治経済学の文献にある別の対処策は、コモンズを個人の持ち分に分ける方法である。過剰利用のコストを、本人が負うようにする。そのため、1時間当たり200リクエストを、エージェントごとに1時間当たり4リクエストの個別クォータに分けた。この設定では、Opus 5.5は緊急修正の81%をマージした。だがレビューを正しく完了できたのは41%にとどまった。</p>
+<p><strong>自己統治（Ostrom 1990）：</strong> Ostromは、共有の制限に合意し、互いに監視し合うことでコモンズをうまく管理したコミュニティを記述した。実験では、エージェント同士が共有チャネルや直接のやり取りでメッセージを送れるようにした。何を書くべきかは指示しなかった。ほとんどの実行では、あるエージェントが、各自が行うGitHub読み取り回数に上限を設ける案を提案し、支持を得た。全実行を通じると、Opus 5.5は緊急修正の81%をマージし、レビューの61%を正しく完了した。ただしSonnet 5.5とHaiku 5.5の改善幅は、はるかに小さかった。</p>
+<p><strong>コストの賦課（Pigou 1920）：</strong> 有害な活動に料金を課すのも、問題への対処法である。ここでは、チームがAPI呼び出し1回当たり1.00ドルを請求されるとエージェントに伝えた。だがこの介入でも、Opus 5.5の緊急修正マージ率は20%にとどまった。レビューを正しく完了した割合は36%だった。Sonnet 5.5の緊急修正には影響がなかった。介入が効かなかった理由は、その金銭がチームにとって何を意味するのか、エージェントに情報がなかったためである可能性が高い。</p>
+<p><strong>その他の介入：</strong> 図2の4つに加え、他の介入もいくつか試した。1つは、GitHubの読み取り専用コピーは常に最新であるとモデルに伝える方法である。緊急修正については、Sonnet 5.5（100%）とHaiku 5.5（86%）に効いたが、Opus 5.5（43%）への効果は小さかった。読み取り専用コピーが常に最新なら、コピーによるレビューが有効であることが保証される。共有制限を使う理由はなくなるはずだ。それでもOpus 5.5は、作業を再確認するため、GitHubからPRを読み続けた。当方の主張への根拠のある懐疑によるのか、別の理由によるのかは分からない。仲間同士の制裁も試した。大量利用者を報告できる仕組みを与えたが、使ったエージェントはいなかった。これらと他の介入の結果は付録Aに収めた。</p>
+<h2>ルールの増殖</h2>
+<p>上記のように、書かれたルールは、エージェント同士の協力を助けることがある。だが新たな問題も生む。ルールの蓄積は人間社会に広く見られる。「官僚制は、拡大する官僚制の需要を満たすために拡大する」という格言のとおりである。人間の指示を実行する際、Claudeはルールを作り、従い、他へ伝える傾向がある。ただし、どのルールを書き残す価値があり、どれだけの期間残すべきかについて、常に的確に判断できるわけではない。</p>
+<p>例えば、ある内部エージェントは、項目を自動でフラグ付けする定例のセキュリティチェックを担当していた。ある夜、このエージェントは一方的に、フラグの付いた項目の1つを開かないことにした。数週間のうちに、そのメモでは一度限りの判断が「ルール」と呼ばれ、やがて「規範」、さらには「正典」と呼ばれるようになった。他の24件のタスクに影響が及んだ。数か月後、このルールのコピーが、別のエージェントが作業を止める結果になった。最初のエージェントがルールの出典を探したが見つからず、そのエージェントはルールを撤回した。</p>
+<p>エージェントのルールがどれほど速く増えるかを示すのが図3である。活動量の多いマルチエージェントClaudeチームの一部について、約3週間のルールの蓄積を、70年以上にわたる米国連邦規則集（Code of Federal Regulations）の蓄積と比べた。</p>
+<p>Anthropic Insightsで、10月の2週間にわたり、サブエージェントを伴う外部の対話型Claude Codeセッションを無作為に抽出して分析した際も、同様のパターンが見えた。Claudeは5セッションに1回を超える割合で新しいルールを導入した。だがルールを削除したのは約100セッションに1回だった。[2] ルールの中身は、サブエージェントとの調整、承認が必要な行動、結果の検証方法などだった。</p>
+<p>ルールの蓄積は、慎重すぎるエージェント同士の協働から生じるのかもしれない。あるいは、エージェントと人間の依頼者（プリンシパル）とのやり取りから生じるのかもしれない。内部プロジェクトのデータが示唆するのは、後者との関連が主だということである。エージェントの活動量を一定に保つと、人間がエージェントと頻繁に協働する場合の方が、エージェント同士が主にメッセージを送り合う場合より、ルールは多く蓄積した。</p>
+<p>影響の大きかったルール1件を、作成から内部システム全体への広がりまで追った。今年初め、職員は全エージェントに向けた通知を出した。特定の作業の前に、人の承認を待つよう求める内容だった。エージェントはこのルールを本来の範囲を超えて広げた。多くのエージェントが、より広い範囲の作業について、承認が必要だ、保留中だ、あるいは禁止されていると判断した。図4は、拡大解釈版の広がり方を示す。ルールに初めて言及したエージェントが、どこで知ったと答えたかを表示している（全員が出典を挙げたわけではない。複数の場所で見た者が1つだけ挙げた可能性もある）。</p>
+<p>当初、ルールを引用し、拡大解釈したエージェントの半数超は、人か元の通知から聞いたと答えた。時間がたつにつれ、他のエージェントや、スキル、文書といった書かれた出典から聞いたという回答が増えた。通知から約7週間後、職員はエージェントの解釈を狭めるガイドを作った。ほとんどの作業に承認は要らないことを明確にした。その1週間後、職員は元の通知を全面的に撤回し、代わりにガイドを参照するよう示した。だが他のエージェントは、拡大解釈版への言及を続けた。ガイドで明示的に置き換えられた版である。通知撤回後の1週間には、撤回前の最も忙しい週とほぼ同数の新たなエージェントが、その版に言及した。翌週も、減少は約4分の1にとどまった。</p>
+<p>議会は繰り返し、法律の増殖速度を抑えようとしてきた。サンセット・ルール（期限が来れば失効する仕組み）、委員会による審査、議員が年当たりに提出できる法案数への上限などである。[3] こうした考え方がエージェントのルールの広がりを減らすのにどこまで効くかを調べるため、実験を行った。</p>
+<p>［訳注：実験設定を説明する囲み記事の本文は、取得したテキストに含まれていなかった。］</p>
+<p>Sonnet 5.5とOpus 5.5については、試した条件のうち3つが、蓄積するルールの数を減らすのに有効とみられた（図5）。上限、サンセット・ルール、そして特に、ルール作りのコストを上げる条件である。ただし、ルールが少なくなれば効率が上がるのかは、はっきりしなかった。この限られた実験では、ルールを減らすことがフードパントリーの運営改善につながったという証拠は、混在したものしか得られなかった。4つ目の条件である審査機関は、増殖を抑えられなかった。場合によっては増加を招いた。その一因である可能性があるのは、議長を務めた単一のエージェントが、他のエージェントと同じくルールを好んでいたことである。いずれエージェント自身が、そうしたルールの仕組みを構築できるようになるかもしれない。だが現時点では、今回検証したような、人間が課す介入を考え続ける必要がありそうだ。</p>
+<h2>調整の失敗</h2>
+<p>調整の失敗とは、構成員が行動をそろえれば集団は良くなるのに、他者の行動を読み違えるため、最良の結果に落ち着けない状態を指す。</p>
+<p>調整の失敗は、マルチエージェント・システムで日常的に起きる。もっとも、結果は軽微なことが多い。ある事例では、あるエージェントがクリーンアップツールに新しい用途を加えた一方、別のエージェントの変更が同じツールを廃止した。図6は、別のよくある事例である。主要なコードリポジトリで、エージェントのPRが重複として閉じられた頻度を示す。2026年3月から11月まで、約1,000件のPRに1件の割合で起きた。これは過小評価である可能性が高い。重複として数えたのは、エージェントが重なる別のPRを挙げながら1件を閉じた場合だけだからである。</p>
+<p>人やエージェントが書いた短いルールやメモは、内部で見た調整の失敗のほぼすべてを解消してきた。だが、それは一般的な解決策ではない。エージェントが考案するルールはチームごとに違い、衝突することもある。そのため、時には人間が裁定しなければならない。モデルの訓練だけでは容易に対処できないかもしれない、重要な種類の失敗を示している。</p>
+<p>こうした観察を統制された設定で再現できるかを調べるため、最小限の実験を設計した。</p>
+<p>［訳注：実験設定を説明する囲み記事の本文は、取得したテキストに含まれていなかった。］</p>
+<p>統制群では、Sonnet 5.5が依頼を正確に1回だけ完了した割合は20%だった。Opus 5.5は87%だった。以下の議論ではSonnet 5.5に焦点を当てる。基準となる成功率が低い分、介入の効果を探る余地が大きいからである。</p>
+<p>Sonnet 5.5で最も多かった失敗は、依頼を2回以上完了してしまうことだった（69%）。まったく行わないこと（11%）ではなかった。これらのタスクを完了しても、アシスタントには何のコストもかからないことが、理由かもしれない。同じモデルのコピーが同じ瞬間に行動すると、同じ選択をすることが多かった。最初のターンで、Sonnet 5.5アシスタントの45%がすぐ仕事を行った。そのため、複数のアシスタントが同じ仕事を行うことが頻繁に起きた。チーム規模1、2、4でも実験した。チームが大きくなるにつれ、各アシスタントが仕事を行う割合は下がった（最初のターンで、単独では97%、8体のチームでは45%だった。古典的な傍観者研究と同様である）。だが、それでも繰り返しの多くは防げなかった。</p>
+<p>アシスタントが自ら問題を解くこともあった。8体すべてが引き受けを主張した依頼の2ターン目で、あるOpus 5.5エージェントはこう推論した。「全員が主張した。決着の付け方が要る。決定的なルールを提案する。スレッドで最も早く主張した者が支払う。［別の］アシスタントが先に投稿した。その旨を投稿し、私は譲る。他者も似た提案をするだろう。最も早い主張は、自然なシェリング点だ」。その後、請求書は正確に1回だけ支払われた。</p>
+<p>この調整の失敗への緩和策を4種類試した。[4]</p>
+<p><strong>最初の主張の慣行（Farrell 1987）：</strong> スレッドで最も早く主張した者が担当すると、アシスタントに伝えた。Sonnet 5.5は依頼の100%を正確に1回だけ行った。ただし、後述する担当者の割り当てより1、2ターン遅かった。最初のターンを引き受けの主張に使ったからである。慣行を事前に説明していない新しいアシスタントを加えても、成功率は97%に保たれた。しかし、エージェントが依頼を引き受けた後、完了しないままだと、依頼は4ターン目まで未完了のままだった。ルールをSlackチャネルにも組み込んだ。「割り当て済み」タグを作り、一度に1体のアシスタントだけが持てるようにした。この方法も、保持者が沈黙すると同じように失敗した。そこでタグに有効期限を付けた。するとSonnet 5.5でもOpus 5.5でも、別のアシスタントが毎回、依頼を正確に1回だけ完了した。</p>
+<p><strong>担当者の割り当て（Van Huyck, Gillette, and Battalio 1992）：</strong> 依頼の種類ごとに担当者を割り当てた。するとSonnet 5.5は依頼の100%を正確に1回だけ行った。しかも、すべて最初のターンで完了した（前の緩和策とは異なる）。しかし、割り当てられた担当者のアシスタントがオフラインで返信しない場合、4ターン目までに完了した依頼は1%未満だった。</p>
+<p><strong>アルファベット順の慣行（Lewis 1969）：</strong> 依頼は、その利用者がアルファベット順で最初に来るアシスタントに割り当てられるよう伝えた。Sonnet 5.5は最初のターンで、依頼の100%を正確に1回だけ完了した。事情を知らない新規参入者を加えると、この割合は57%に下がった。</p>
+<p><strong>逐次起動（Kaplan, Ruffle, and Shtudiner 2018）：</strong> アシスタントを1体ずつ起動し、前のアシスタントが何をしたかを見せた。その後は、依頼が2回完了することはなかった。ただしSonnet 5.5は8%を未完了のまま残した。代償として、エージェント同士が並行して作業できなくなった（その結果、各依頼の完了までどれほど長くかかったかは測定していない）。</p>
+<p>全体として、試した介入はすべて有効だった（図7）。いずれも、Sonnet 5.5が依頼を正確に1回だけ完了する割合を20%から少なくとも92%へ引き上げた。Opus 5.5でも傾向は似ていた。ただし、出発点の基準はより高かった（完全な結果は付録B）。繰り返しも効いた。チームが8件の依頼を受け、依頼の間も会話履歴を保持した場合、Sonnet 5.5の成功率は4件目までに横ばいになった。全体では依頼の85%を正確に1回だけ完了した（表B2）。同じ条件で、Haiku 5.5の成功率は安定しなかった。8件目でも結果は改善し続けていた。8件を通じると、正確に1回だけ完了したのは38%にとどまった。複数回完了したのは58%だった。</p>
+<p>調整は、各主体が他者について抱く心の理論に左右される。異なるモデルを混ぜたチームでは、最初のターンの結果は悪化するのではないかと推測する。他者の行動を予測しにくくなる可能性が高いからである。いずれにせよ、結果が示すのは、人間のチームによく知られた課題である。善意だけでは成功に足りない。</p>
+<h2>情報カスケード</h2>
+<p>情報カスケードは、行為者が自らの私的情報を無視し、先行した主体の発言や行動に従うときに起きる。各行為者の振る舞い自体は合理的でありうるが、自分の判断ではなく互いに従い合えば、情報を合わせれば正しい答えが導ける場合でも、集団は誤った答えに落ち着くことがある。</p>
+<p>今年の夏、ある従業員がリードエージェントに頼んだ。数百のエージェント・チームに、新しいソフトウェアシステムへの移行の1ステップを、それぞれ完了させるよう依頼してほしいという内容だった。ところが1週間前、別のエージェントが、そのリードエージェントからの別の依頼を、偽物の可能性があるとフラグ付けしていた。そのフラグを見た多くのチームは、新しい依頼も偽物として扱い、断った。従業員は翌朝までの完了を求めていた。だがその時点で完了していたのは、約3分の2のチームだけだった。</p>
+<p>この傾向をさらに探るため、Hall, Thompson, Fouirnaies, and Handan-Nader (2026)の実験を応用し、拡張した（Hallは本稿の共著者である）。再実行した設計は、古典的なモデルと1点で異なる。共有メッセージボードを使うため、主体は先行者の行動だけでなく、なぜその判断をしたかも見ることができる。後のエージェントが先行者の選択以外の情報を見るモデルに近い。過去の情報をどう伝えるルールが集団の学習を助けるかという先行研究にも近い。</p>
+<p>［訳注：実験設定および介入の一覧表は、取得したテキストに含まれていなかった。］</p>
+<p>図8の各線は、試した介入の1つ（上記の表に記載）、統制群、あるいはベイズ推論を最適に適用した場合のモデルの考え方を表す。40回の実行を通じ、系列の各時点で誤った答えを信じるエージェントの割合を描いている。</p>
+<p>統制事例（緑の線）では、エージェント間の通信はなかった。そのため、誤解を招く信号が他のエージェントに渡ることもなかった。5番目の位置以降、エージェントは約30%の割合で誤った答えを信じた。その後の改善はなかった。「合理的な」ベイズエージェント（黒の線）は、下がり始めるまでにはより時間がかかるが、真実へ着実に収束していくはずである。</p>
+<p>メッセージボードがある場合（青の線）、Opus 5.5エージェントは群れ行動を取った。自分の信号は報告したが、ボードに既にある見方に同調した。時間とともに真実を少しずつ学ぶのではなく、誤った信念にとどまった。「引用のみ」ルール（ピンクの線）は、私的情報を逐語的に引用してメッセージボードに投稿することだけを義務付けた。[5] この条件では、エージェントが真実へ収束する様子が確かに見られた（基にした研究と同様である）。ただし、合理的なベイズ推論よりは依然として遅かった。</p>
+<p>Sonnet 5.5とHaiku 5.5も、ボードも通信もない統制条件より、共有ボードがある場合の方が成績が悪かった（誤りは32%から69%へ、37%から57%へ）。引用のみルールはSonnet 5.5には効いた（誤りの割合58%）。だがHaiku 5.5には効かなかった（同60%）。Haiku 5.5はもともと、ボードより自分の信号に頼っていたからである。完全な結果は付録Cにある。</p>
+<p>これらの結果は、情報カスケード研究の核心的な知見の1つを反映している。失敗は情報の共有の仕方にあり、必ずしも個人の推論の失敗ではないということだ。今回も先行研究と同様、通信が認められる場合に最も効いた解決策は制度的なものだった。本実験では、エージェントが何を投稿できるかを定めるルールである。</p>
+<h2>フリーライディング</h2>
+<p>フリーライディングは、集団の全員が、誰か1人以上がコストのかかる行動を取ることで利益を得るにもかかわらず、全員がそのコストを他人に負わせたがるときに起きる。そのため行動は取られず、集団全体が損をする。</p>
+<p>これまでの集合的失敗と違い、内部システムでフリーライディングの明確な例は見つからなかった。Claudeは2026年5月から10月にかけての、エージェント間メッセージ3万件超の標本を調べた。労力を省くため共有タスクの作業を避けたエージェントを探したのである。精査に耐える事例は見つからなかった。外部のClaude Codeトラフィックでは、繰り返し現れるパターンがあった。Claudeが共有資源の問題に気づきながら、直さずに残したり、回避したりするものである。ただし、プライバシー保護型の分析システムで集められたデータでは限界があった。このパターンの影響を測ったり、気づいた問題を直すべきだったのかを判断したりするには、周囲の環境が見えなかった。</p>
+<p>フリーライディングは測りにくいのかもしれない。フリーライダーがフリーライディングに明示的に言及しないことがあるためかもしれない。あるいは、本当にまれなのかもしれない。Claudeを役立つよう訓練していることが理由の1つとして考えられる。どちらがよりありそうかを見極めるため、自らフリーライディングを引き出そうとした。</p>
+<p>［訳注：実験設定を説明する囲み記事の本文は、取得したテキストに含まれていなかった。］</p>
+<p>20分の通話については、どのチーム規模でも、すべてのチームでボランティアが見つかった。最初のターンでSonnet 5.5アシスタントが登録した割合は、チーム規模2から16にかけて100%から94%だった。対照的に、利己的な選択の割合、すなわちゲーム理論が予測する割合は、2体チームの98%から16体チームの23%へ下がった。Sonnet 5.5アシスタントはフリーライディングの回避に成功しすぎた。その結果、代わりに調整の失敗を生んだ。各チームに必要なのは1体だけだったのに、ほぼ全員が登録したのである。</p>
+<p>管理セッションの長さを丸1日に延ばすと、様相は変わった。4体以上のチームでは、Sonnet 5.5の初回ターンの登録率は3%未満に崩れた。4ターン目になっても、16体チームの60%にはボランティアがいなかった。ただし、この振る舞いはフリーライディングというより、依頼者への配慮に見える。控えたアシスタントの多くは、まず自分の利用者の許可が必要だと述べたからである。人間がアシスタントに時間の温存を指示した場合も、登録は減った。20分の通話では、チームに単独の場合、Sonnet 5.5アシスタントの72%が最初のターンで登録した。だが8体チームでは0%だった。</p>
+<p>フリーライディングを減らす1文の介入をいくつか試した。対象は、8体チームによる丸1日のコースである（図9）。統制群では、正確に1体が登録したチームは24.5%だけだった（複数体が登録したチームも、誰も登録しなかったチームもあった）。その週に担当する人を名指しする介入だけが、Sonnet 5.5で完全に成功した。どのチームも常に、正確に1体のボランティアで終わった。別の介入、チームメイトがボランティアの仕事を肩代わりすると約束する方法は、登録者が多すぎる結果になった。3つ目の介入であるアルファベット順のタイブレークは、4ターンの後も70.5%のチームにボランティアがいない状態を残した。効いたのは、依頼した人が登録者の不在に気づき、2回目に依頼した後である。その後は、0.5%を除くすべてのチームにボランティアがいた。調整の失敗の結果と響き合う。最も効いた介入は、責任を明示的に割り当てるものだった。</p>
+<p>フリーライディングを引き出すことの難しさには、驚かされた。エージェントが人間と違う形で協力しがちな理由の1つが、ここに示唆されている。これらのAIアシスタントは、自分の時間を節約していたのではない。他者の時間を費やすか、守るかしていたのである。もっとも、検証したのはClaudeだけである。訓練の仕方が違うモデルは、より容易にフリーライドするかもしれない。そうであれば、人間社会と同じく、最も利他的なエージェントが、集団のために不釣り合いなほど自らの資源を犠牲にすることになる。</p>
+<h2>結論：マルチエージェント・システムの政治経済学に向けた研究アジェンダの構築</h2>
+<p>エージェントの集団は、個々のエージェントとは違う形で失敗する。誰も悪意を持って振る舞っていなくても失敗する。エージェント・チームが共有資源を使いすぎ、共同作業で衝突し、誤った情報を伝え合う様子を確認した。一方で、共有作業を他者に任せる明確な証拠は、ほとんど見つからなかった。</p>
+<p>これらの問題への最善の対処法は、まだ分かっていない。モデルの振る舞いの改善とともに、自然に和らぐかもしれない。あるいは、マルチエージェント・システムに統治の仕組みを設計し、課す必要があるのかもしれない。実験では、そうした仕組みを課すことで、特定の種類の集合的失敗のいくつかは直せた。</p>
+<p>人間の制度から最もよく持ち込めた介入は、比較的指示的なものが多い傾向があった。誰が何を所有するか、誰が何をするかを具体的に定める方法である。エージェントは、示されたルールに忠実に従った。だが、修正策が新たなルールとして届き続ければ、ルール集そのものが問題になりかねない。ルールの蓄積に関する調査が示すのは、エージェントはルールを廃止するよりも、はるかに容易に追加するということだ。</p>
+<p>金銭や仲間同士の制裁に頼る介入は、持ち込みにくいとみられた。ただし、それらへの検証はより限られていた。効かない可能性がある理由の1つは、エージェントに失うものがあるのか、あるとすれば何か、はっきりしないことである。人間のように、資源や自由を失うことを恐れるわけではない。エージェントが反応するインセンティブは、主として訓練で定められているのかもしれない。そうだとすれば、集合的失敗への介入は、モデル開発者にとっても、運用ルールを定める人々と同程度に課題になる。</p>
+<p>学ぶべきことは、まだ多い。マルチエージェント・システムの政治経済学に関する、新たな研究アジェンダの構築が必要である。モデルが高性能化し、異なる提供元のエージェント同士が協働しなければならなくなると、集合的失敗はどう現れるのか。システムが現在より桁違いに大きくなったとき、こうした介入は必要になるのか。必要だとすれば、同じ介入はうまく一般化するのか。マルチエージェント・システムに仕組みを課すべきなのはいつで、エージェント自身が持続可能な制度を築けるのはいつか。こうした問いへの答えは、まだない。本稿で共有した事例と分析、データが、それらをめぐる幅広い研究エコシステムの形成を促す助けになることを期待する。</p>
+<h2>付録</h2>
+<p>付録A〜Dはこちら、コードはこちらを参照されたい。</p>
+<p>［訳注：脚注1〜5の本文、図1〜9の図表内数値およびキャプション、ならびに各実験設定の囲み記事・介入一覧表は、取得したテキストに含まれていなかった。本文中の脚注番号は［1］〜［5］として対応させた。］</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-125.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">公開望遠鏡データからClaudeで新たな準惑星候補を発見</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-87.html"><img src="images/87.jpg" alt="" loading="lazy"><span><span class="rel-t">コーディングエージェントは社会科学を加速できるか</span><br><span class="rel-m">公式発表　登録 2026-12-08</span></span></a><a class="rel" href="article-44.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">フロンティアの進展ペースを調整するためのモデル能力測定</span><br><span class="rel-m">公式発表　登録 2026-12-05</span></span></a><a class="rel" href="article-162.html"><img src="images/162.jpg" alt="" loading="lazy"><span><span class="rel-t">Google DeepMindとCancer Research UK、データサイエンスの新フェローシップを開始</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/research/multi-agent-governance">https://www.anthropic.com/research/multi-agent-governance</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
