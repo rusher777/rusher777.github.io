@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>レバノンにおけるヒズボラの武装解除：政府一体型のアプローチ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>レバノンにおけるヒズボラの武装解除：政府一体型のアプローチ</h1>
+<p class="title-en">Disarming Hezbollah in Lebanon: A Whole-of-Government Approach</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>Mona Yacoubian and Paul Salem</span><span>Middle East Program</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="239" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ヒズボラが仕掛けた最近の街頭対立は、レバノンが直面する二つの課題――国家主権の回復とヒズボラの武装解除――を鮮明に浮き彫りにした。数十年ぶりに、ヒズボラの指示にも既存の政治的クランにも縛られない独立した改革志向の政府が誕生し、国家の権威を再建し、武装に対する国家の独占を取り戻す真の機会が生まれている。しかし、弱体化したヒズボラが自動的に主権の回復につながるわけではなく、レバノンの政治・社会・経済構造に深く組み込まれた武装組織は軍事的圧力だけでは解体できない。成功には、（1）国家の治安権限の拡大とヒズボラの能力の制限、（2）統治能力の再建とシーア派コミュニティとの関与、（3）経済改革と成長の加速による現金経済の縮小と、ヒズボラを離れる経済的な道筋の創出、という3本柱からなる政府一体型の長期戦略が必要である。米国は、武装解除とイスラエルの撤退を結び付ける信頼できる検証メカニズムの構築や、湾岸諸国パートナーによる支援の促進などを通じて、この戦略の触媒となりうる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>レバノン南部は「重心」であり、治安の回復は統治と経済機会の再建と切り離せない。イスラエルはレバノン領土の約6パーセントを占領し、約20万人が依然として帰還できない。</li><li>第1の柱は治安であり、国家による武力行使の独占が基盤である。レバノン軍（LAF）と国内治安部隊（ISF）の強化に加え、適正手続きに沿ったヒズボラ忠誠派の排除・交代や、ハイカル陸軍司令官が述べた全国的な徴兵制の再導入が論じられている。</li><li>第2の柱は国家統治の拡大とシーア派コミュニティとの関与であり、ヒズボラの並行的な社会・金融サービスを国家のサービスで置き換えることが必要である。</li><li>第3の柱は経済改革と成長の加速であり、銀行改革法の成立と国際通貨基金（IMF）との合意により、ヒズボラが依存する現金経済を解体しなければならない。</li><li>米国は触媒として、検証メカニズムの構築、イスラエルへの影響力の行使、クインテットの再活性化、議会による支援法の成立を通じて戦略を後押しすべきである。</li></ul>
+<p>ヒズボラが仕掛けた最近の街頭対立は、レバノンが直面する二つの課題――国家主権の回復とヒズボラの武装解除――を鮮明に浮き彫りにした。レバノン中央政府の長年の弱さを浮き彫りにした2008年の内紛のような過去の対立とは異なり、今回の事態はレバノンの歴史における変革の時期に起きている。レバノン政府が自らの権威を行使し、ヒズボラの武装に挑む中、この危機は内乱の危険と、法の支配に根ざし、すべてのレバノン人に対して説明責任を負う強力な主権国家の可能性の双方を示している。</p>
+<p>数十年ぶりに、地域および国内の力関係の変化により、ヒズボラの指示にもレバノンの政治的クランにも縛られない、独立した改革志向の政府が誕生した。その政府には、この国にとって最も重大な課題、すなわち国家の権威の再建と、武装に対する国家の独占の奪還に取り組む真の機会がある。</p>
+<p>しかし、今回の危機は、弱体化したヒズボラが自動的に主権の回復につながるわけではないことも示している。レバノンの政治的・社会的・経済的構造に深く組み込まれた武装組織は、軍事的圧力だけでは解体できない。政府は、同組織への圧力の度合いを調整しつつ、国家の権威と法の支配という重要な原則を守るべきである。</p>
+<p>究極的には、成功する戦略は短期的な危機管理を超え、長期的な戦略へと移行しなければならない。具体的には、国家は3本柱からなる政府一体型の戦略を採用すべきである。すなわち、（1）国家の治安権限を拡大しヒズボラの能力を制限すること、（2）統治能力を再建しシーア派コミュニティと関与すること、（3）経済改革と成長を加速して現金経済を縮小し、ヒズボラを離れる経済的な道筋を創出することである。これらの相互に補強し合う取り組みには、持続的な地域的・国際的支援、段階的な工程表、測定可能な基準が必要である。目標は、国家の権威、能力、正統性を拡大しつつヒズボラの軍事的自律性とサービス提供の役割を縮小し、最終的には南部全域を含むレバノン全土において、武力行使と統治に対する国家の排他的権威を確立することである。</p>
+<h4><strong>「重心」としてのレバノン南部</strong></h4>
+<p>レバノン南部はヒズボラ支持の拠点であり、レバノンのシーア派コミュニティの中核地域であるが、国家は数十年にわたりそこにほとんど存在してこなかった。レバノン国家は1969年に南部の主権をパレスチナ解放機構に譲り渡し、続いてイスラエルとヒズボラにも譲り渡した。3つの柱はすべてここに収束し、治安の回復は統治と経済機会の再建と切り離せない。</p>
+<p>南部は、ヒズボラが2023年10月8日にイスラエルへロケット弾を発射して以来、繰り返される紛争によって荒廃してきた。紛争は2024年に、ヒズボラの上級指導者の多くを<a href="https://apnews.com/article/lebanon-israel-hezbollah-airstrikes-28-september-2024-c4751957433ff944c4eb06027885a973">排除した</a>イスラエルの攻撃によって激化した。レバノンは2026年3月2日、ヒズボラがハメネイ師の暗殺への報復としてロケット弾を発射したことで再び戦争に引き込まれた。主にシーア派の住民約<a href="https://crisisresponse.iom.int/response/lebanon-crisis-response-plan-2026">120万人</a>が避難し、<a href="https://news.un.org/en/story/2026/12/1168946">約20万人</a>が依然として帰還できないでいる。イスラエルは、ブルーラインの北約10キロメートルに広がる自称安全保障地帯においてレバノン領土の約<a href="https://www.lemonde.fr/en/international/article/2026/04/23/in-lebanon-israel-establishes-an-uninhabited-buffer-zone-behind-a-yellow-line_6752747_4.html">6パーセント</a>を占領しており、この地域では少なくとも<a href="https://www.ohchr.org/en/documents/country-reports/united-nations-human-rights-lebanon-assessment-report">60の町と村</a>が更地と化した。撤退前にヒズボラの完全な武装解除を求めるイスラエルの主張は、政府の二つの課題を複雑にしている。</p>
+<h4><strong>第1の柱：基盤としての治安</strong></h4>
+<p>国家による武力行使の独占は、この戦略の基盤となる柱である。過去20か月間、政府は2年前には考えられなかったような、ヒズボラを制限する措置を講じてきた。空港、海港、シリア国境の一部を含む重要インフラに対する統制を取り戻し、ヒズボラの軍事行動を<a href="https://www.reuters.com/world/middle-east/israeli-military-says-projectiles-were-fired-lebanon-2026-03-01/">非合法化</a>し、武器と密輸品の阻止に向けた取り組みを強化してきた。10月2日、治安部隊はイスラエル国境のダール・アル＝バイダル検問所で爆発物を輸送していたヒズボラ工作員2人を<a href="https://www.reuters.com/world/middle-east/hezbollah-says-it-owned-confiscated-explosives-meant-attack-israel-2026-10-15/">拘束した</a>。12月1日、閣議は彼らと他の11人に対する事件を司法評議会に付託し、それがヒズボラの抗議と衝突を引き起こした。</p>
+<p>こうした成果を基盤とするには、能力と政治的意思の双方を強化する必要がある。レバノン軍（Lebanese Armed Forces、LAF）、国内治安部隊（Internal Security Forces、ISF）、情報機関は、ヒズボラとその地域の後援者の影で数十年にわたり衰退してきたため、強化が必要である。課題は、国家が利用できる人員の数を増やすことだけではなく、アサド政権下のシリアとイランの影響下で数十年にわたり弱体化してきた諸制度を再建することでもある。適正手続きに沿って、国家機関内の<a href="https://mei.edu/report/a-strategy-to-win-in-lebanon/">ヒズボラ忠誠派を排除し交代させる</a>ことに焦点を当てた治安部門改革は、制度の健全性を強化することになろう。陸軍司令官ロドルフ・ハイカル大将は、<a href="https://today.lorientlejour.com/article/1551216/conscription-is-back-on-the-table-reviving-political-divisions.html">全国的な徴兵制の再導入</a>が国家治安部隊の再建にとって極めて重要となりうるとも述べている。より広範な国民奉仕プログラムは、コミュニティを越えた若者同士の共通の国民的経験を育むことにもつながりうる。</p>
+<p>南部のイスラエル占領地域では、イスラエルの撤退と、国際部隊の支援を受ける可能性もあるレバノン軍（LAF）の帰還は、米国が仲介する交渉に左右される。占領地帯の北では、政府全体に支えられたレバノン軍（LAF）が国家の権威を固めなければならない。軍はまた、シリア治安部隊との既存の協力を基盤として、シリアとの約400キロメートルの国境を確保するための支援も必要としている。軍は、ベイルートの治安統制を完全に取り戻すという政府の<a href="https://english.alarabiya.net/News/middle-east/2026/04/09/lebanese-govt-bans-nonstate-weapons-in-capital-beirut-">2026年4月の決定</a>――抗議活動を受けて今なお一層重みを増す決定である――を実施し、続いてマウント・レバノンと北部でも実施すべきである。非シーア派地域における段階的アプローチは、全面的な対立を引き起こすことなく国家の権威を拡大することになろう。こうした措置は、国内的にも国際的にも国家の正統性を強化しつつ、ヒズボラの活動の余地を徐々に狭めることになろう。</p>
+<p>国内治安部隊（ISF）は、レバノン軍（LAF）と並ぶ国家主権のもう一つの柱として機能できるよう、権限を強化されるべきである。同部隊は、軍に提供された限られた支援のほんの一部しか受けてこなかった。国際パートナーは、国内治安部隊（ISF）の採用、訓練、装備、犯罪捜査能力への支援を拡大すべきである。ヒズボラが歴史的に警察機能を行使してきた場所で国内治安部隊（ISF）の存在を拡大すれば、レバノン軍（LAF）は国防、国境警備、武装解除に集中できるようになる。国家はまた、イランによるヒズボラ支援の経路を遮断し続けなければならない。</p>
+<h4><strong>第2の柱：国家統治の拡大とシーア派コミュニティとの関与</strong></h4>
+<p>レバノン国家は、法の支配を維持し、サービスを提供し、国家的リーダーシップを行使する能力を再建しなければならない。政府は、行政改革を加速し、腐敗した当局者を排除し、能力本位の任命によって上級職の空席を埋めるべきである。司法の独立性を強化し、監督機関に権限を与え、調達と財務説明責任に関する規則を執行すべきである。こうした措置は、コミュニティ全体にわたる国民の信頼を回復し、宗派的な庇護ネットワークへの依存を減らすために極めて重要である。</p>
+<p>多くのレバノン人シーア派は、治安、統治、基本サービスを求めてヒズボラに頼るようになった。その影響力は、武器によってだけでなく、国家が残した真空を埋めた社会的・教育的・医療・経済的諸制度によっても構築された。政府一体型の戦略は、これらの並行的なサービスを置き換えなければならない。保健、教育、社会問題、インフラ、復興を担当する省庁と機関は、特に南部やヒズボラが歴史的に強い支持を享受してきた他の地域において、中核的な担い手とならなければならない。</p>
+<p>国際パートナーは、社会問題省が社会開発センターと社会保護プログラムを拡大するのを支援し、開発復興評議会が不可欠なインフラと公共施設を復旧するのを支援すべきである。ベイルート南郊におけるレバノン軍（LAF）の移動医療サービスのような初期の取り組みは、パートナー病院やNGOとの<a href="https://www.laumcrh.com/news-and-events/care-on-the-move">協力で実施</a>されており、足がかりを提供している。こうした取り組みを拡大すれば、目に見える利益をもたらし、国家への信頼を再建することができる。</p>
+<p>ヒズボラの<a href="https://www.washingtoninstitute.org/policy-analysis/hezbollah-has-created-parallel-financial-and-welfare-systems-manage-current-crisis">並行的な金融機関</a>、特に準銀行・マイクロファイナンス組織であるアル＝カルド・アル＝ハサンを解体することは、利用しやすい代替手段を伴わなければならない。世界銀行やその他の国際機関の支援を受けて、政府は規制されたマイクロファイナンスを拡大し、低所得世帯と小規模事業者向けの的を絞った信用・融資保証プログラムを確立し、十分なサービスを受けていないコミュニティを公式経済に統合すべきである。</p>
+<h4><strong>第3の柱：経済改革と成長の加速</strong></h4>
+<p>レバノンの<a href="https://www.worldbank.org/en/news/press-release/2021/05/01/lebanon-sinking-into-one-of-the-most-severe-global-crises-episodes">経済・銀行崩壊</a>は、主権回復の課題をさらに困難にしてきた。ヒズボラは、現金経済によって促進される違法活動からも、銀行部門の崩壊によって生じた金融的真空を埋めることからも利益を得ている。これに対して、機能する銀行部門、効果的な金融監督、違法金融の阻止は、ヒズボラを大幅に弱め、その影響範囲を縮小する可能性がある。この取り組みには、行政府と立法府の双方による行動が必要である。</p>
+<p>当面の優先事項は、議会が未成立の<a href="https://www.reuters.com/markets/asia/imf-welcomes-lebanon-bank-law-changes-major-step-2026-08-20/">銀行改革</a>法案、特に金融ギャップ法の最終案を確定して成立させ、レバノンが国際通貨基金（International Monetary Fund、IMF）と合意を結ぶことである。健全で効果的かつ国際的につながった銀行部門を回復することは、経済を復活させるためだけでなく、ヒズボラや他の違法行為者が繁栄する現金経済を解体するためにも不可欠である。IMFと調整した改革を妨害する銀行業界の利害関係者とその政治的同盟者は、その金融的動機が何であれ、事実上ヒズボラに力を与え、国家主権の回復を妨げている。</p>
+<p>並行して、財務省と経済省、中央銀行、税関当局、金融監督機関は、公的財政を回復し、歳入徴収を強化し、違法な資金の流れを抑制し、並行的な金融・経済ネットワークの活動の余地を狭めるために取り組まなければならない。成長する、透明で規制された経済はまた、有能な治安機関と効果的な公共サービスを維持するために必要な資源を国家に提供することになろう。</p>
+<p>南部における経済開発プロジェクトは、ヒズボラに対する経済的代替手段と、そこを離れたい人々のための道筋を創出すべきである。コロンビアの2016年の<a href="https://peaceaccords.nd.edu/wp-content/uploads/2020/02/Colombian-Peace-Agreement-English-Translation.pdf">包括的和平合意</a>には、元戦闘員を再統合するための財政的インセンティブ、生計支援、職業訓練、的を絞った開発プロジェクトが含まれていた。レバノンに合わせた同様のアプローチは、持続的な武装解除を促進する可能性がある。イランはすでに、2006年の戦争後に行ったように、ヒズボラとその支持基盤を再建しようとしている。9月、イランは避難家族を支援するためにヒズボラへ<a href="https://www.reuters.com/world/middle-east/lebanons-hezbollah-gets-200-million-iran-help-displaced-sources-say-2026-10-07/">2億ドルを流した</a>と報じられている。イランがより多くの資源を確保すれば――資産を凍結解除し一部の制裁を解除する米国との合意によるものであれ、イランが多額の支払いを受ける湾岸諸国との合意によるものであれ――テヘランの指導者たちはヒズボラの社会的・軍事的再建のために、より実質的な資源を充てることが可能になる。</p>
+<p>上記の取り組みは、ヒズボラに対する単なる治安作戦ではなく、長く遅れてきたレバノン国家の再建に相当する。成功は、国家機関が指導部の決定を実行し、国民の生活に目に見える持続的な改善をもたらせるかどうかにかかっている。</p>
+<h4><strong>触媒としての米国</strong></h4>
+<p>米国は、限られたコストで、その指導力と各国との関係を通じてこの戦略の触媒となりうる。米国は、レバノンの新指導部と軍の主要な後援者であり、イスラエルとの三者協議における上級パートナーである。米国は、武装解除とイスラエルの撤退を結び付ける信頼できる検証メカニズムを確立し、12月31日に国連レバノン暫定軍（UN Interim Force in Lebanon、UNIFIL）の任務が終了することを踏まえ、軍事的仲介を強化すべきである。</p>
+<p>米国はイスラエルに対して独自の影響力を持っている。退役大将ガディ・アイゼンコットが率いる新たなイスラエル政府の見通しは、トランプ大統領が後押しすればなおさら、関係を仕切り直す余地を生み出す可能性がある。アイゼンコットは、新たなアプローチへの開放性を示したと報じられている。</p>
+<p>ワシントンはまた、米国、フランス、カタール、エジプト、サウジアラビアからなるクインテットを、レバノンの主権に対する野心的なアプローチを中心に再活性化すべきである。イラン戦争は地域の資源を消耗させる恐れがあるものの、安定したレバノンの戦略的必要性を浮き彫りにしてきた。ワシントンは、実質的な援助はヒズボラが武装解除された後にのみ可能であるという考え方を放棄すべきである。その代わり、政府が一貫した戦略と測定可能な進展を示すのに応じて、湾岸諸国パートナーが援助を提供するよう促すべきである。最近の訴追と、ヒズボラの挑戦を封じ込めるための治安部隊の展開は、足がかりを提供している。大西洋を挟んだ関係が緊張しているにもかかわらず、欧州パートナーに対する米国の影響力も重要である。</p>
+<p>レバノンの大統領、首相、政府に対する米国の継続的な政治的支援は、彼らがヒズボラや改革に反対する他の勢力に抵抗するのを助けるために不可欠である。この支援には、3つの柱すべてにわたる措置を実施するよう求める断固とした圧力が伴うべきである。議会は、超党派の「<a href="https://www.congress.gov/bill/119th-congress/senate-bill/5356">レバノン制裁・安定化・支援法</a>」を再提出して成立させ、武装解除に対する政府一体型のアプローチを支援するよう組み替えるべきである。米国はまた、アウン大統領の7月のホワイトハウス訪問後に行った、レバノンへの援助強化の約束を果たすべきである。</p>
+<p><em>モナ・ヤクービアンは、ワシントンD.C.の戦略国際問題研究所（Center for Strategic and International Studies、CSIS）中東プログラムの所長兼上級顧問である。ポール・セーラムは、CSIS中東プログラムの上級研究員（非常勤）である。</em></p>
+<hr>
+<p>訳注：原文の参照リンク22件のうち17件のURLを確認してリンク化した。残り5件はリンク先URLを確認できなかったため、表示テキストのみを残した。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-190.html"><img src="images/190.jpg" alt="" loading="lazy"><span><span class="rel-t">2年を経て：6つの図表で見るシリアの移行</span><br><span class="rel-m">CSIS　登録 2026-12-09</span></span></a><a class="rel" href="article-71.html"><img src="images/71.jpg" alt="" loading="lazy"><span><span class="rel-t">岐路に立つイスラエル：ガディ・アイゼンコット率いる政府に何が期待できるか</span><br><span class="rel-m">CSIS　登録 2026-12-07</span></span></a><a class="rel" href="article-241.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">外国敵対勢力がAI・テクノロジー企業を標的としている――防御を固めるべき時である</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a><a class="rel" href="article-240.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">英国の国家サイバー行動計画は過去を見ている——いまこそ未来を見据えるべき時である</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/disarming-hezbollah-lebanon-whole-government-approach">https://www.csis.org/analysis/disarming-hezbollah-lebanon-whole-government-approach</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
