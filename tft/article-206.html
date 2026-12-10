@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>プリズマティック特性の発動方式はどれがよいか—紋章、クエスト、オーグメントの3方式をめぐる議論</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>プリズマティック特性の発動方式はどれがよいか—紋章、クエスト、オーグメントの3方式をめぐる議論</h1>
+<p class="title-en">What Method of Activating Prismatic Traits Do You Prefer?</p>
+<div class="meta"><span class="src" style="background:#ff4500">Reddit</span><span>登録 2026-12-10</span><span>原文 2026-12-10</span><span>jayjaybird0（r/TeamfightTactics）</span><span>メタ分析</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="206" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>プリズマティック特性の発動方式は、これまでのセットで3つあった。ロスターの自然な人数を超えるユニットを紋章で並べる方式、必要数を並べてプリズマティッククエストを解放するセット15の方式、オーグメントでクエストを得るセット16と今セットの方式である。投稿者は、特性を正しく回してもオーグメントを引けなければ発動しない第3の方式に最も反対する。コメントでは、セット15のクエスト方式を最も公平とする声が多く、紋章方式は運依存が強すぎたという反論や、紋章3個とレベル10を条件とする案も出た。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>方式1は紋章でロスターを超える人数を並べる方式で、最も一般的だが、紋章エンカウンター次第で試合が決まるという批判がある</li><li>方式2はセット15のクエスト方式で、スターガーディアン8体でマナを大量消費するなどの条件を満たす</li><li>方式3はオーグメントでクエストを得る方式で、今セットではプリズマティック級オーグメント限定になった</li><li>コメントでは方式2を最も公平とする声が多く、方式3はオーグメント分だけ不利になる点が問題視された</li><li>紋章2個では簡単すぎるため、紋章3個とレベル10到達を条件とする案も示された</li></ul>
+<h2>投稿（jayjaybird0）</h2>
+<p>理解が正しければ、プリズマティック特性の発動方式は、これまでのセットで3つあった。</p>
+<p>方式1：ロスターに自然に存在する人数を超える、その特性のユニットを盤面に並べる。</p>
+<p>最も一般的な方式である。通常は紋章で達成し、必要な紋章は2個のことが多いが、1個や3個の場合もある。十分なユニットを並べるため、レベル10到達も必要になることが多い（タクティシャンのアイテムでもよい）。紋章の入手や合成の方法が複数あるため、最も手が届きやすい方式だと感じる。一方で、意見が分かれる方式でもある。紋章エンカウンターで始まる試合は、「このプレイヤーがスパチュラを1つ取れば試合終了」という感覚になりかねない。</p>
+<p>方式2：特性のユニットを十分に並べて、プリズマティッククエストを解放する。</p>
+<p>セット15（K.O.コロシアム）の方式である。例として、スターガーディアンは「スターガーディアン8体を並べながらマナを大量に消費する」、ソウルファイターは「ソウルファイター8体を並べてプレイヤー戦に10回勝つ」という条件だった。達成はかなり難しく感じられることもあったが、原理としては問題ない方式だと考える。</p>
+<p>方式3：オーグメントでプリズマティッククエストを得る。</p>
+<p>セット16（伝説と神話）と今セットの方式である。最も反対する方式である。理由は、特性を「正しく」回し、必要な条件を満たしても、正しいオーグメントを見つけなければプリズマティック特性が発動しないからだ。方式2に、もう1層の運が積み重なった形である。今セットではさらに、プリズマティッククエストのオーグメントがすべてプリズマティック級限定になった。セット16では、ゴールド級オーグメントとしても入手できた。</p>
+<p>みなさんはどう思うか。</p>
+<h2>主なコメント</h2>
+<ul><li>Glarenya：K.O.コロシアムの方式が最も公平だったと思う。ただし、「即勝利」の仕組み自体をあまり必要とも評価ともしていない。</li><li>Richboy12345：伝説と神話では、一部はプリズマティックオーグメント、一部は紋章だったと記憶している。オーグメントクエストは、特性にユニットが10体（アイオニア、ヨードル）いたため、レベル10に行って十分なユニットを並べるだけだった。個人的には、それが最良の方式だった。</li><li>TheNocturnalAngel：オーグメント方式は断然最悪である。他のプレイヤーが戦闘や経済のオーグメントを持つ中で、自分だけ不利になる。今セットでは条件も厳しすぎる。紋章はよいが、難しくなければならない。エルダーウッドは紋章3個とラックスが必要だったと思う。そのような形が最良だ。紋章2個は強制しやすすぎる。何もできないまま負ける感覚がひどい。</li><li>aizennexe：最近の記憶に引きずられる人が多いと思う。紋章方式がどれほど惨めだったかは思い出しにくい。カルーセルでスパチュラを取ることが、ほぼ無料勝利への一歩だったからだ。プリズマティック特性は、腕前より運に左右されるようになった。多くの人が縦積み構成を嫌うことも理由である。カルーセルの優先権を得るためのオープンフォートが報われ、連敗がメタになるのはゲームにとって悪い。そのため開発側は、スパチュラを希少にし、プリズマティック特性の性能を下げる方向で調整せざるを得なくなる。単純な紋章2〜3個方式に戻らなかったのには理由がある。紋章のボーナス効果も戻す必要があり、退屈になる。紋章のボーナス効果は過小評価されているが、自分は気に入っている。最も好きなのは方式2である。セット15はフルーツの仕組みで悪い印象を残したが、運への依存は最も小さい。紋章やオーグメントの運に左右されない。開発側はこれをアンロックの仕組みのように拡張できる。セット16で星2ガレンを売ってサイラスを解放したように、段階的な解放も考えられる。例えばノクサスのプリズマティックを目指す場合、ノクサス5体を並べ、星2のデマシア4コストを売ってノクサス7を解放し、適応型フォースのボーナスを得る。ノクサス7では、戦闘でデマシアユニットを20体倒すクエストでノクサス9と専用アイテムを解放する。ノクサス9では、ロビーの各プレイヤーに1回ずつ勝つか、各地域のユニットを倒してノクサス11を得る。1万5千ダメージを与えて盤面全体と前段階を強化すれば、プリズマティック特性の全性能になる。</li><li>Gasaiv：プリズマティックに対面して気分がよくなることはないと思う。その前提では、紋章2〜3個とレベル10到達が、最もましで複雑すぎない形に近い。レベル10でなければならない。10枠ではだめである。欠点は、盤面を売って各チャンピオンの星1だけを残す形になりがちなことだが、最悪の欠点ではない。カルーセルで序盤にスパチュラを取った人や、連勝者と対面しなかった人が紋章2〜3個を得るのは厳しい。ゴールドオーブもプリズマティックオーブのように統一すべきだと思う。1人だけがスパチュラやフライパンを得る形は避けたい。ただし全員が得れば、ロビー全体に「プリズマティック特性の合図」になる。1人だけがよいのか、全員がよいのかは分からない。プリズマティック特性がこれほど問題なら、ノーマル戦限定にすべきだとも言いたいが、それは雰囲気を壊す。ダイヤモンド未満では、楽しむために遊ぶプレイヤーもプリズマティックを体験すべきである。楽しいはずの設計から生まれた、奇妙な設計問題である。</li><li>Sextus_Rex：今の方式は大嫌いである。紋章2個で届くプリズマティックも嫌いだった。セット15が最良だった。難しかったが達成可能だった。今セットでは特定のオーグメントが必要で、クエストを完了するまで、最も多くは試合終盤まで、プリズマティック1つ分だけ不利になる。</li><li>Savings_Toe_1948：方式3が最も嫌いである。最悪の版であり、達成の興奮を増やさず、失敗時の苛立ちだけを増やす。オーグメントを見つける運が必要で、条件を満たせる盤面（アイテムやユニットの質）も必要である。プリズマティックに届くまでオーグメント1つ分だけ不利になるため、全員よりかなり強くなければならない。セット15が最良だった。クエストの開始は難しくなかったが、完了は十分に難しく、縦積み用の劣る構成を回す必要があったため、任意の選択に保たれた。紋章の価値も間接的に保たれた。紋章が数個あれば、クエスト遂行中の盤面が強くなった。ソウルファイターは特にそれを必要とした。</li><li>CloudDrinker：みなさんはオーグメント方式が最悪だと言うが、自分は最も気に入っている。プリズマティック特性がゲームにあること自体が嫌いだからだ。紋章をプリズマティック狙いに使うのではなく、面白い構成のアイデアに使えることがうれしい。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-227.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">K/DAの2構成がBティアへ降格：リリア型とグラガス型の現在地と回し方（19.1c初日）</span><br><span class="rel-m">MetaTFT　登録 2026-12-10</span></span></a><a class="rel" href="article-222.html"><div class="rel-ph" style="background:#4a6fa5">MetaTFT</div><span><span class="rel-t">MetaTFTティア変動（12月10日・19.1c初日）：Sティアは3構成に縮小、ペンタキル・ケイルなど7構成がAティアへ昇格</span><br><span class="rel-m">MetaTFT　登録 2026-12-10</span></span></a><a class="rel" href="article-212.html"><div class="rel-ph" style="background:#ff4500">Reddit</div><span><span class="rel-t">星2の3コストが星2の5コストを上回るべきではない—セナに敗れたグーフォン盤面への反論</span><br><span class="rel-m">Reddit　登録 2026-12-10</span></span></a><a class="rel" href="article-220.html"><img src="images/220.jpg" alt="" loading="lazy"><span><span class="rel-t">19.1アイテム頻度リスト2.0—高レートの実データが示すチャンピオン別アイテムと、順位別集計への要望</span><br><span class="rel-m">Reddit　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.reddit.com/r/TeamfightTactics/comments/1ygucrf/what_method_of_activating_prismatic_traits_do_you/">https://www.reddit.com/r/TeamfightTactics/comments/1ygucrf/what_method_of_activating_prismatic_traits_do_you/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='tft_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
