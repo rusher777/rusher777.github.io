@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>英国の国家サイバー行動計画は過去を見ている——いまこそ未来を見据えるべき時である</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>英国の国家サイバー行動計画は過去を見ている——いまこそ未来を見据えるべき時である</h1>
+<p class="title-en">The UK National Cyber Action Plan Looks Back: It’s Time to Look Ahead</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>Nikita Shah</span><span>Intelligence, National Security, and Technology Program</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="240" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>英国政府が公表した国家サイバー行動計画（NCAP）は、サイバー・レジリエンスの向上とAIを活用した防衛の拡大を掲げる行動志向の計画であるが、2022年の国家サイバー戦略以降に大きく変化したサイバー空間と制度環境に対しては「従来の延長」にとどまっている。本稿は、自発的モデルの失敗、最脆弱層への不達、制度的変動、脅威環境の急変、地政学的紛争との連動というシステム的課題をNCAPが見落としていると指摘する。そのうえで、英国は今後6か月以内に内閣府主導の政策イニシアティブを発足させ、サイバー空間における戦略的介入を特定し、新たな国家サイバー戦略2027の青写真を策定すべきだと提言する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>NCAPは2022年戦略の漸進的アプローチを継承し、サイバー・レジリエンスとAI駆動型防衛を前面に置くが、長期的な戦略的ビジョンを欠く。</li><li>自発的な衛生向上モデルは根本的に機能しておらず、2025年のジャガー・ランドローバー攻撃など高影響事案が続く一方、NCAPは助言・ガイダンス中心のモデルを継続している。</li><li>中小企業や脆弱な個人など最も資源の乏しい層に負担が残り、中国の台頭やエージェント型攻撃フレームワークなど脅威の構造変化にも対応が追いついていない。</li><li>新戦略に向け、戦略的文脈に応じた態勢、自発モデルの回避、脅威モデルの更新、政府ガバナンス、長期的投資の5つの問いを検討すべきである。</li><li>NCAPの新規施策は合計4億4,300万ポンド（£443 million、2026年英国予算の1億9,400万ポンド（£194 million）を含む）にとどまり、2016年の19億ポンド（£1.9 billion）や2022年の26億ポンド（£2.6 billion）に比べて桁違いに低い。</li></ul>
+<p>今週、英国政府（正式にはHis Majesty&#x27;s Government、HMG）は<a href="https://assets.publishing.service.gov.uk/media/6b19270b7bccb8c5459df365/National_Cyber_Action_Plan_2026_CP1733.pdf">国家サイバー行動計画（National Cyber Action Plan）</a>（NCAP）を公表した。長期的なビジョンと将来志向の方向性を示す新たな国家サイバー戦略を選ばず、HMGは目先の行動に焦点を当てた計画を公表した。NCAPは、英国の技術、インフラ、組織のサイバー・レジリエンスを高めることと、英国のAIの強みを活用してサイバー防衛を全国規模で拡大することに明確に重点を置いている。計画は、英国全土の産業界とステークホルダーに対して国の集合的サイバー防衛を強化するよう明確な行動喚起で締めくくられ、社会全体の対応において誰もが果たすべき役割があることが強調されている。</p>
+<p>ここまでは問題ないように見える。だが、政府の前回の<a href="https://www.gov.uk/government/publications/national-cyber-strategy-2022/national-cyber-security-strategy-2022">2022年国家サイバー戦略（National Cyber Strategy of 2022）</a>以降、サイバー環境と制度環境がどれほど深く変化したかを考えれば話は変わる。AIがサイバー脅威環境を加速させる効果、重要インフラにいま表面化しつつある潜在していた技術的負債、地政学的紛争の影響、そして変化した英国の政治環境は、いずれも英国がサイバー空間で直面するシステム的脆弱性を生み出す要因となっている。ここにNCAPの欠陥が明らかになる。NCAPは、かつて英国のサイバー空間における思想的リーダーシップを特徴づけていた長期的戦略ビジョンを示していない。NCAPは、英国のサイバー・レジリエンスを高めるための「従来の延長（more-of-the-same）」のアプローチを提示している。こうしたシステム的脆弱性に直面して国のサイバーセキュリティのベースラインを引き上げるには、もはやそれでは不十分である。今後数か月のうちに、英国はサイバー空間で行うべき戦略的介入に関する長期イニシアティブを立ち上げるべきであり、本コメンタリーはその青写真と前進の道筋を提示する。</p>
+<h4>サイバー・レジリエンスとAI駆動型防衛への明確な転換</h4>
+<p>まず、過去15年間の英国のサイバー戦略の進化を振り返っておきたい。最初の戦略である<a href="https://www.gov.uk/government/publications/cyber-security-strategy">2011年サイバーセキュリティ戦略（2011 Cyber Security Strategy）</a>は市場主導のアプローチを採用し、サイバーセキュリティを事業リスクの一形態として解決することを産業界に委ねた。2016年までに、このアプローチでは望ましい成果が上がっていないと判断した英国は、<a href="https://assets.publishing.service.gov.uk/media/5a81914de5274a2e8ab54ae9/national_cyber_security_strategy_2016.pdf">2016年国家サイバーセキュリティ戦略（2016 National Cyber Security Strategy）</a>を通じて介入主義的アプローチへ転換し、政府は国家サイバーセキュリティセンター（National Cyber Security Centre、NCSC）の設立を含め、基礎的能力の構築に19億ポンド（£1.9 billion）を投資した。2016年戦略は真に画期的だった。英国の能力にとってだけでなく、世界全体にとってもそうだった。それ以来、数多くの国が英国モデルを模倣し、同戦略は基盤となる文書となった。やがてそれは英国をサイバーセキュリティにおける世界的な思想的リーダーへと押し上げた。続く戦略である<a href="https://www.gov.uk/government/publications/national-cyber-strategy-2022/national-cyber-security-strategy-2022">2022年国家サイバー戦略（2022 National Cyber Strategy）</a>は漸進的なもので、2016年戦略が築いた基盤の上に積み重ねることを目指した。それはサイバー・レジリエンスの向上、将来技術の確保、そしてサイバーセキュリティを自らの課題として担う意識を英国公共部門全体に根付かせることに焦点を当て、26億ポンド（£2.6 billion）の投資を伴った。</p>
+<p>2026年の行動計画は、2022年戦略の漸進的アプローチを継承している。それは実践的な行動を土台として、英国のサイバーセキュリティの「<a href="https://assets.publishing.service.gov.uk/media/6b19270b7bccb8c5459df365/National_Cyber_Action_Plan_2026_CP1733.pdf">基盤を強化する（strengthen the foundations）</a>」という同じ意図を採用する。3つの柱（脅威、レジリエンス、成長）を中心に、その中核的アプローチは次のように理解できる。</p>
+<ul><li>国家としてのあらゆる政策手段を用いてサイバー脅威に対抗すること（攻撃的サイバー能力と、サイバー犯罪を助長する者に対するより強力な追及を含む）。</li><li>主に組織に対する助言とガイダンスの拡充を通じて、より良いサイバー衛生に向けたインセンティブづくりに投資すること。</li><li>AI能力を用いてサイバー防衛を拡大すること（英国の<a href="https://www.ncsc.gov.uk/blogs/cyber-shield-the-path-to-an-agentic-ai-future-for-cyber-defence">サイバー・シールド（Cyber Shield）</a>と<a href="https://www.gov.uk/government/news/new-government-backed-cyber-security-protections-could-save-uk-businesses-thousands">国家エクスポージャー・リアルタイム脆弱性センター（National Exposure and Real-Time Vulnerability Centre）</a>を含む）。</li><li>法制を強化すること（<a href="https://bills.parliament.uk/bills/4035">サイバーセキュリティ・レジリエンス法案（Cyber Security and Resilience Bill）</a>や、1990年コンピュータ不正使用法（Computer Misuse Act）の<a href="https://www.gov.uk/government/consultations/review-of-the-computer-misuse-act-1990/review-of-the-computer-misuse-act-1990-consultation-and-response-to-call-for-information-accessible">更新</a>を含む）。</li><li>対象者ごとにサイバーセキュリティの助言を区分し、サイバー資源を一か所に集約しようと試みること。</li></ul>
+<p>新たなAI能力を除けば、このアプローチは2022年戦略に示された内容を大筋で継承している。NCAPがわずかに異なるのは重点の置き方である。サイバー・レジリエンスが前面に据えられており、これはハイブリッド脅威に対して国を強靭化するための<a href="https://beready.campaign.gov.uk/">国内全般の備え強化の取り組み</a>と歩調を合わせている。同様に、システム的サイバーリスクの管理に対するより効果的なガバナンスと説明責任を図ろうとする明確な取り組みも見られる。何よりもそれは、サイバーセキュリティのベースライン基準と衛生水準を引き上げることが、組織と重要インフラの双方を悩ませている大量・低洗練度のサイバー事案の大半を根本からなくすという、英国の長年の考えを維持している。そして、アンディ・バーナム首相の政治的アジェンダに明確に沿う形で、サイバーセキュリティが、地方・地域レベルでの取り組みの拡大を含め、英国全土の経済成長の増大にどのように貢献するかを示している。</p>
+<h4>システム的課題と政策の失敗：2022年以降サイバー空間はどう進化したか</h4>
+<p>NCAPは2022年時点の課題にはうまく対応している。しかしサイバー空間、そして世界は、それ以来劇的に進化した。AI駆動型の提案の一部を除けば、NCAPは大きく変化した環境の現実に十分向き合えていない。それは、サイバーセキュリティにおいて英国とその同盟国を悩ませてきた最もシステム的で構造的な問題を見落としている。それらには以下が含まれる。</p>
+<ul><li><strong>サイバー空間における自発的モデルの失敗：</strong> 少なくとも過去20年間、サイバーセキュリティ・コミュニティは、政府の助言とガイダンスに基づき、産業界と組織が自発的にサイバー衛生を改善するモデルに依存してきた。このモデルは根本的に機能していない。高影響のサイバー事案は後を絶たず、英国経済に19億ポンド（£1.9 billion）の損失をもたらしたと報じられる2025年の自動車メーカー、ジャガー・ランドローバーへのサイバー攻撃や、英国の大手スーパーマーケットにおける損失が含まれる。サイバーセキュリティを規制したり、重大事案に対して罰則や説明責任を課したりする試みは、ほとんど前進していない。社会は、潜在していた技術的負債を露呈させるAI能力に直面して、以前と変わらず、あるいはそれ以上に脆弱なままである。にもかかわらずNCAPは、この自発的な助言・ガイダンス中心のモデルを継続している。</li><li><strong>英国社会の最も脆弱な層に届いていないこと：</strong> サイバーセキュリティ資源の配分は、重要インフラ部門と社会全体にわたって依然として偏っている。オンラインで自らを守る負担は、依然として最も資源に乏しい層、すなわち中小企業（SMEs）であれ脆弱な個人であれ、そうした層にかかっている。サイバー犯罪とサイバーを悪用した詐欺はこの層に不釣り合いなほど大きな影響を及ぼし、回復にかかる費用もはるかに高い。NCAPは一部の技術的サービスをより利用しやすくしようと試みてはいるが、この格差の根本原因、すなわち上述の自発的モデルには切り込んでいない。</li><li><strong>英国の制度環境における戦略的・構造的転換：</strong> 英国の政治的混乱の結果、数多くの<a href="https://www.gov.uk/government/publications/national-security-strategy-2025-security-for-the-british-people-in-a-dangerous-world/national-security-strategy-2025-security-for-the-british-people-in-a-dangerous-world-html">国家安全保障戦略</a>と<a href="https://www.gov.uk/government/publications/the-strategic-defence-review-2025-making-britain-safer-secure-at-home-strong-abroad/the-strategic-defence-review-2025-making-britain-safer-secure-at-home-strong-abroad">防衛見直し</a>が相次いだ。制度的には、国家機構内でサイバーセキュリティのための資金と人員がどのように集約されるかに影響する、<a href="https://www.gov.uk/government/news/machinery-of-government-changes-fact-sheet">政府機構の再編</a>も複数行われた。新たな技術機関も設立された。<a href="https://www.aisi.gov.uk/">人工知能セキュリティ研究所（Artificial Intelligence Security Institute、AISI）</a>、<a href="https://www.gov.uk/government/organisations/national-cyber-force">国家サイバー部隊（National Cyber Force）</a>、<a href="https://www.npsa.gov.uk/">国家防護安全保障機関（National Protective Security Authority）</a>、そして最近創設された国家情報セキュリティセンター（National Centre for Information Security）などである。しかしHMGのガバナンスと監督は、これに歩調を合わせて進化してはいない。</li><li><strong>急速に進化する脅威環境：</strong> 国家主体（特にロシア、中国、イラン、北朝鮮）とサイバー犯罪者がサイバー空間でリスクを取る姿勢を強めていることは否定できない。3つの戦略的傾向が際立つ。第一に、中国（NCAPが目立つほどほとんど触れていない）は、いまや<a href="https://www.csis.org/analysis/why-china-now-peer-competitor-united-states-cyberspace">サイバー空間における米国の対等な競争相手</a>であり、英国に対してシステム的脅威を及ぼしている。第二に、代理主体、民間企業、AI、商業的能力をサイバー作戦の強化に用いることを含め、敵対者のエコシステムは成熟している。第三に、<a href="https://www.csis.org/analysis/raise-ceiling-lower-floor-ai-driven-step-change-cyber-threat-landscape-has-arrived">エージェント型攻撃フレームワークの拡散は、高度な能力を持つ国家主体が到達できる水準を大きく引き上げる</a>一方で、技術的技能がほとんどない者にとっての参入障壁を劇的に下げた。その結果は、悪意ある主体が自由に活動できる、複雑で混雑し、リスクの高い戦域である。</li><li><strong>地政学的紛争の進展に追いつくこと：</strong> サイバー空間はロシア・ウクライナ紛争と米国・イラン紛争の双方を形づくると同時に、それらによって形づくられてきた。そこではサイバー作戦が決定的かつ作戦を可能にする役割を果たした。両紛争は、国家による攻撃的サイバー能力の開発と使用を加速させたと言える一方で、攻撃表面を著しく拡大させた。それには、紛争に直接参加せず支援する側の国家、例えば英国も含まれる。英国では、イランとつながりのある主体のサイバー活動の結果、小規模な発電施設が停止した。社会が巻き添え被害を受けるリスクを高めることで、地政学的紛争はサイバー空間における防衛態勢を恒久的に変えた。</li></ul>
+<p>上記のリストは網羅的なものではない。眺めて終わるような興味深い研究課題の寄せ集めでもない。これらは、英国と同盟国のサイバー空間に対する長期的対応を損ない続けている、複雑でシステム的で持続的な政策問題である。AIがサイバー脅威、脆弱性、累積的リスクを悪化させるにつれて、これらの問題は今後も続いていくばかりである。</p>
+<h4>世界の現実に即する：新たな国家サイバー戦略2027の必要性</h4>
+<p>サイバー空間に関する行動志向の計画を求める指示は、英国の政治指導部から出た可能性が高い。しかし事実は、英国には明確なビジョンと成果を伴う新たな国家戦略が必要だったということである。今後6か月以内に、英国政府は、民間部門とシンクタンクの多様な視点を集め、意見と批判的検証の場としながら、英国がサイバー空間で行うべき戦略的介入を特定するために、内閣府（Cabinet Office）を中心に主導される政策イニシアティブを明示的に発足させるべきである。以下は、そうした取り組みが答えるべき問いであり、最終的には新たな戦略の青写真となるものである。</p>
+<ol><li><strong>戦略的文脈への態勢の適応：</strong> より広範な国防と備えに関する議論と軌を一にして、英国は、国家サイバー危機、競争、紛争のいずれの状態にあるかに応じて、自国のサイバー防衛とレジリエンスの態勢をどのように調整し直すのか。拡大した攻撃表面の一部として活動せざるを得ないなかで、政策、法制、国民へのコミュニケーションは、これらの戦略的文脈のそれぞれに応じてどのように柔軟に変化し適応するのか。</li><li><strong>自発的モデルの回避：</strong> 規制と明確な罰則を別にすれば、サイバー空間における自発的モデルを克服する万能薬はない。もっとも、オンライン上の有害行為（Online Harms）の分野では先例が作られている。では英国は、一部の技術的サービスの自動化（NCAPが重要な一歩を踏み出した分野である）などを通じて、このモデルを回避するために、AI能力を含む自国の技術的強みをどのように活用できるのか。英国は、資源の乏しい組織に対して無償または低コストで提供できる他の技術的介入をどのように検討できるのか。組織に対して基本的な回復計画と事業継続計画をどのように義務づけることができるのか。</li><li><strong>サイバー脅威モデルの更新：</strong> 本稿の著者が別の場で問うたように、英国は、サイバー脅威への対応を「低コストだが不可欠な政策介入」として位置づけるために依拠してきたモデルを、どのように更新できるのか。これは、敵対者のエコシステムと、サイバー作戦と情報作戦を表裏一体とみなす敵対者のドクトリンの成熟をより的確に反映すべきであり、<a href="https://www.csis.org/analysis/raise-ceiling-lower-floor-ai-driven-step-change-cyber-threat-landscape-has-arrived">エージェント型攻撃フレームワーク</a>が従来の対応選択肢（帰属認定など）に及ぼす長期的影響を考慮すべきである。</li><li><strong>HMGのガバナンスと監督：</strong> 英国政府自体がサイバー領域の変化にどう対応してきたかについては、重要な空白が残る。英国システムにおける思想的リーダーシップ、あるいは戦略的重心は、現在どこにあり、資源配分はそれをどう反映しているのか。新たな技術機関と政治的変化に直面して、英国には閣内大臣級の専任サイバー担当大臣が必要か。民間部門は、国家サイバー諮問委員会（National Cyber Advisory Board）を超えて、政策立案にどのようにインプットするのか。AISIの設立とその安全保障上の責務を踏まえ、更新されたNCSCの運用モデルと能力はどのようなものになるべきか。</li><li><strong>長期的投資：</strong> NCAPに示された新たなイニシアティブや能力は、合計で4億4,300万ポンド（£443 million）になる（2026年英国予算で配分された1億9,400万ポンド（£194 million）を含む）。投資面では、これは桁違いに低い。特に、政府が2016年戦略で投資した19億ポンド（£1.9 billion）や2022年の26億ポンド（£2.6 billion）と比べればなおさらである。新たな戦略は、予想される2027年英国歳出見直し（Spending Review、複数年にわたる公共支出の予算枠を定めるもの）と連動し、前方の課題の規模に見合った複数年投資を含むべきである。さらに英国政府は、将来の戦略を支えるために、産業界と連携して国家サイバーファンド（National Cyber Fund）を設立することや、AI関連資金を振り向けることを検討すべきである。</li></ol>
+<p>これらの措置は、英国が重要な領域における急速な技術変化を乗り切る助けとなるだけでなく、うまく行けば、敵対者に対して長期的な戦略的優位を生み出しやすい立場に英国を置くことになる。重要なことに、それは世界舞台における英国の思想的リーダーシップを回復するという追加的影響ももたらす。脅威が対応能力を大きく上回りかねない時期に、より大胆で戦略的な措置を取らなければ、英国の備え、サイバー・レジリエンス、経済成長を損なうばかりであり、長期的にはその戦略的弱点を悪化させる。</p>
+<h4>変化した世界には変化した対応がふさわしい</h4>
+<p>2016年英国国家サイバーセキュリティ戦略は、珍しい率直な認め方で始まっていた。すなわち、それまでのアプローチ（市場に委ねること）が<a href="https://assets.publishing.service.gov.uk/media/5a81914de5274a2e8ab54ae9/national_cyber_security_strategy_2016.pdf">機能しなかった</a>という認め方である。同戦略は、手に負えないほど困難な問題を解決するために新たな介入主義的アプローチが必要だと規定した。今日も同じ大胆なアプローチが必要である。しかし奇妙なことに、NCAPは、英国のレジリエンスが課題の規模に追いつかなければ政府は「<a href="https://assets.publishing.service.gov.uk/media/6b19270b7bccb8c5459df365/National_Cyber_Action_Plan_2026_CP1733.pdf">さらなる介入をためらわない（will not hesitate to intervene further）</a>」と繰り返し述べている。深い地政学的変動と、ワープ速度とでも言うべき速さで進む技術の時代にあって、これは次の問いを提起する。なぜ政府は、そうしたさらなる介入をいま行わなかったのか。</p>
+<p>NCAPの根底には、サイバーセキュリティにおいて大半の政府を悩ませる批判的思考の欠如がある。すなわち、もはや役に立たなくなった政策の前提に根本的に挑戦しようとしないことである。こうして、同じ政策処方が急速に変化する問題群に対して繰り返し適用されている。事実は、英国には、昨日の問題への対処ではなく英国を未来へ導くために、行動計画ではなく新たな国家サイバー戦略が必要だったということである。行動するのに遅すぎることはない。外部の声と緊密に連携しながら、英国がサイバー空間で行うべき戦略的介入に関するイニシアティブを立ち上げることは、新たなビジョン、能力、投資の土台を築くことができる。それは、敵対者がすでに積極的に行っていること、すなわち自国の国家サイバー能力を用いて世界の運用環境を自らに有利に形づくることによって、英国がどのように長期的な戦略的優位を生み出しうるかを示すことができる。変化した世界には変化した対応がふさわしく、深い激動の時代にあって、国家にとって最悪の選択の一つは立ち止まることである。より大胆な戦略的介入がなければ、英国はまさにそうなりかねない。</p>
+<p><em>ニキータ・シャー（Nikita Shah）は、戦略国際問題研究所（Center for Strategic and International Studies、CSIS）の情報・国家安全保障・技術プログラム（Intelligence, National Security, and Technology program）のシニア・フェローである。</em></p>
+<hr>
+<p>訳注：原文の参照リンクのうち10件（BBC、Guardian、New York Times等へのリンクを含む）は取得制限等のためリンク先URLを確認できなかったため、表示テキストのみを残した。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-241.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">外国敵対勢力がAI・テクノロジー企業を標的としている――防御を固めるべき時である</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a><a class="rel" href="article-175.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">天井を引き上げ、敷居を引き下げる——AIがもたらすサイバー脅威環境の飛躍的変化が到来した</span><br><span class="rel-m">CSIS　登録 2026-12-08</span></span></a><a class="rel" href="article-7.html"><img src="images/7.jpg" alt="" loading="lazy"><span><span class="rel-t">米中競争におけるデータの脆弱性</span><br><span class="rel-m">CSIS　登録 2026-12-02</span></span></a><a class="rel" href="article-239.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">レバノンにおけるヒズボラの武装解除：政府一体型のアプローチ</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/uk-national-cyber-action-plan-looks-back-its-time-look-ahead">https://www.csis.org/analysis/uk-national-cyber-action-plan-looks-back-its-time-look-ahead</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
