@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>「SaaS崩壊」にも勝者はいる：Snowflake、Databricks、CrowdStrikeが躍進する一方、買い手はカスタマーサービスとデザインのソフトを削る</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>「SaaS崩壊」にも勝者はいる：Snowflake、Databricks、CrowdStrikeが躍進する一方、買い手はカスタマーサービスとデザインのソフトを削る</h1>
+<p class="title-en">The SaaSpocalypse has winners: Snowflake, Databricks and CrowdStrike soar while buyers cut customer service and design software</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-10</span><span>原文 2026-12-09</span><span>Matt Marshall</span><span>エンタープライズAI</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="154" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>AIはソフトウェア業界を二分している。VentureBeatの調査では、従業員100人以上の組織で働くか、そうした組織を支援する回答者の47％が過去12か月にAIを理由に有料ソフトを解約または削減し、削減・解約した回答者のうちでは、カスタマーサービス・ヘルプデスクが44％、デザインが33％、プロジェクト管理が31％を占めた。一方、財務・会計・ERPは9％にとどまり、切り詰めはあっても解約はまれである。今年の株価でも、ID・セキュリティのOkta、CrowdStrike、Palo Alto Networksは2倍超、Snowflakeは29％高となり、Salesforce、Adobe、ServiceNow、Intuitは大きく下げた。著者は、記録の法的・財務的な重みがベンダーを守ると見る一方、データ基盤やID・セキュリティを併せ持つベンダーが強いと分析し、大手は買収と利用量課金へ移行している。更新前には、置き換え基準、席数交渉、エージェント課金の上限、セキュリティ条件の明文化が求められる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>回答者の47％が過去12か月にAIを理由に有料ソフトを解約または削減し、23％が今後12か月に実施を計画している。組織ごとに社内回答者を1人だけ数えると、253組織の41％が過去12か月に解約または削減した。</li><li>削減・解約した回答者のうち、削減対象にカスタマーサービス・ヘルプデスクを挙げた割合は44％、デザイン33％、プロジェクト管理31％、CRM29％であり、財務・会計・ERPは9％にとどまる。</li><li>財務ソフトは席数削減や格下げの対象にはなっても解約はまれで、法的・財務的な記録の重みがベンダーを守っている。</li><li>株価は二極化した。Okta、CrowdStrike、Palo Alto Networksは2倍超、Snowflakeは29％高の一方、Salesforceは32％、Adobeは39％、ServiceNowは45％、Intuitは59％下落した。</li><li>成長層はデータ、エージェント、ID・セキュリティの3つであり、SnowflakeやDatabricks、CrowdStrike、Palo Alto Networksの業績が伸びている。</li><li>Salesforce、ServiceNow、Workday、SAP、IBMなど大手は買収を進め、席数課金からエージェントの利用量・成果課金へ移行しつつある。Microsoftは3層すべてに製品を持つ。</li><li>Curativeは、運用費と合わせて年約60万ドルかかっていたSalesforce契約を失効させ、パートタイムの技術者1人が1〜2か月で代替品を構築した。</li><li>更新前には、対象の仕分け、席数交渉、自社データへのエージェント課金の上限設定、短期契約、自社構築の全費用比較、セキュリティ条件の明文化が提言されている。</li></ul>
+<p>AIは、ソフトウェア業界を分断している。AIエージェントが動作する土台となるデータ基盤を売るベンダーや、そのエージェントの行為を守るソフトウェアを売るベンダーの多くは先行している。一方、人がその中で働くためのアプリケーションを席数（シート）単位で売るベンダーの多くは、顧客と投資家の双方から圧力を受けている。</p>
+<p>ソフトウェアベンダーへの打撃は、「SaaSpocalypse（SaaS崩壊）」という言葉が示唆するよりも限定的である。この言葉は今年、AIがサービスとしてのソフトウェア（SaaS）、すなわち企業が従業員のために借りる定額制ソフトウェアに取って代わるのではないかという不安を指す名前である。その不安は一部正しい。企業はAIを理由にソフトウェアを削減しているが、削っているのは特定の種類のソフトウェアであり、自社のAIエージェントが依存するソフトウェアを売る一部のベンダーは、より速く成長している。</p>
+<p>AIエージェントの市場は、ソフトウェアの3つの層にまたがる。エージェントが読み書きするデータ、エージェントそのもの、そして各エージェントがどこまでアクセスできるかを統制するID（アイデンティティ）とセキュリティのソフトウェアである。エージェントはほぼあらゆる仕事の基盤の一部になりつつあり、より多くのベンダーがそれを提供するようになるため、単一のベンダーがエージェント層を握るとはみていない。しかし、エージェントが動作するデータ基盤も売るベンダーや、エージェントの行為を守るベンダーは、ヘルプデスクやデザインツール、プロジェクト管理ツールのように、従業員がその中で働くためのアプリケーションだけを売るベンダーよりも、はるかに強い立場にある。</p>
+<p>投資家も同じ見方に至ったようである。IDとセキュリティのソフトウェアを売るOkta、CrowdStrike、Palo Alto Networksの株価は今年2倍以上になり、SaaS型データ基盤であるSnowflakeの株価は29％上昇した。同じ期間に、Salesforceの株価は32％、Adobeは39％、ServiceNowは45％、Intuitは59％下落した。</p>
+<p>株価は、各ベンダーの業績と見通しに対する投資家の評価を映す。ソフトウェアを買う企業が実際に何をしたかを示すことはできないため、私たちはAIに直接携わる人々に尋ねた。VentureBeatは11月5日から11月30日にかけて、AI導入を主題とする5つの調査で、従業員100人以上の組織で働く、またはそうした組織のコンサルティングを行う回答者459人を調査した。回答者の47％は、組織がAIで自前の代替品を作ったか、AIエージェントが今やその仕事を担っているため、過去12か月に有料ソフトウェアアプリケーションを解約したか削減したと答えた。別の23％は、組織が今後12か月にそうする計画だと答えた。組織ごとに社内の回答者を1人だけ数えると、その分析で代表される253組織の41％がソフトウェアを削減または解約した。</p>
+<p>私たちの調査では、ソフトウェアの種類によって影響の受け方が大きく異なった。組織がソフトウェアを削減または解約した回答者のうち44％は、削減対象にカスタマーサービスとヘルプデスクのツールが含まれていたと答えており、これは他のどの種類よりも多い。削減対象に財務、会計、企業資源計画（ERP）ソフトウェアが含まれていたと答えたのはわずか9％である。組織は財務ソフトウェアを切り詰めるが、解約することはほぼない。席数を減らすか契約を格下げしただけでアプリケーションは残した組織の回答者の13％が、削減対象に財務ソフトウェアが含まれていたと答えたのに対し、アプリケーションを解約した組織の回答者では2％だった。</p>
+<p>その違いは、各種類のソフトウェアが保持する記録にあると私たちは考える。ソフトウェアベンダーは長らく、顧客の連絡先であれ、営業案件であれ、会社の帳簿であれ、会社の記録を一度保持すれば、排除することが非常に難しかった。その保護は、会社が四半期ごとに締めて監査人に示す帳簿のように、記録が法的・財務的な重みを持つ場合に、より強いようである。営業案件の追跡のように、記録が主として日常業務を支えるために使われる場合、AIエージェントは今や、誰かがアプリケーションを開くことなく、それを直接読み取り更新できる。そして、優秀な技術者を抱える会社は、アプリケーションそのものを丸ごと作り直せる。健康保険会社のCurativeは9月1日ごろにSalesforceとの契約を失効させたと、同社の最高経営責任者（CEO）Fred Turner氏がVentureBeatに語った。その契約と追加の運用費用は年約60万ドルに達したと同社は述べた。パートタイムで働く技術者1人が、1〜2か月で代替品を作ったと同氏は述べた。</p>
+<p>最大手のアプリケーションベンダーはこの変化を見ており、エージェントが依存するものをより多く売るために多額の支出をしている。Salesforceは、公表された取引額の合計がおよそ130億ドルに上る3件の買収を完了した。エージェントが依拠するデータとコンテンツを管理するInformaticaとContentful、そして旧Intercomであるカスタマーサービスエージェント企業Finである。ServiceNowは3つの層すべてで取引を成立させた。Workdayは一連のエージェント系スタートアップと、ID関連企業1社を買収した。セキュリティベンダーも、エージェントが触れる範囲をより広くカバーするために買収を進めている。CrowdStrikeは11月23日、利用者、エージェント、アプリケーションの間のネットワーク接続を守るZscalerを買収することで合意した。約439億ドルと評価される株式取引であり、これまでに発表されたサイバーセキュリティ買収としては最大である。</p>
+<p>これらの買収は、こうしたベンダーの株価下落を反転させていない。しかし、アプリケーションベンダーが有料席数以外の新たな収入源を探すなかで、2027年にはこうした取引がさらに増えると私たちは予想する。</p>
+<p>私たちの知見は、技術的な意思決定者が次回のソフトウェア更新の前に3つのことをすべきであることを示唆する。第一に、財務ソフトウェアのように、記録が法的・財務的な重みを持つシステムを置き換えるための基準を引き上げること。そうしたシステムを更新する前に、自社のAIエージェントがそれらの記録を読み取り更新する場合にベンダーがいくら請求するかを尋ねること。第二に、節約はまずヘルプデスク、デザイン、プロジェクト管理のツールで探すこと。会社は席数を減らして支払うことも、顧客の質問への回答のような定型業務を行うAIエージェントについてツールのベンダーに支払うことも、AIで代替品を作ることもできる。第三に、AIエージェントを増やすにつれて、データ、ID、セキュリティのソフトウェアにより多くの予算を割り当てること。本記事の末尾に、詳細な6つの手順を挙げる。</p>
+<p>本記事は、AIが企業が買うソフトウェアに取って代わりつつあるという主張を検証するVentureBeatの連載「SaaSpocalypse Exposed」の第1回である。以下では、企業が何を削っているか、ベンダーが課金対象をどう変えているか、どの記録が今もベンダーを守っているか、セキュリティがなぜあらゆるソフトウェア判断の一部になりつつあるか、Salesforce、ServiceNow、Workday、SAP、IBM、Microsoft、Adobe、Intuitがどう位置づけられるか、そして技術的な意思決定者が次回の更新の前に何をすべきかを見る。</p>
+<p>図表1。2025年末から2026年12月7日までの株価の変化。</p>
+<h2>企業が削っているもの：ヘルプデスク、デザインツール、プロジェクト管理ツール</h2>
+<p>AIがソフトウェアに取って代わりつつあるかどうかを企業に尋ねたのは、私たちが最初ではない。社内ソフトウェアを作るためのツールを売るRetoolは2月に、調査したチーム（いずれもRetoolの顧客であり構築者である）の35％が、少なくとも1つのSaaSツールを自ら作ったものに置き換えたと報告した。調査会社も、企業が各ソフトウェアベンダーにいくら支出する計画かを追跡している。私たちの調査は、より狭いことを尋ねる。組織はAIを理由にすでにソフトウェアを解約または削減したか。そうであれば、どの種類のソフトウェアが影響を受けたか、である。</p>
+<p>AIによるソフトウェアの置き換えは、小規模な会社に限られない。従業員100〜500人の組織、501〜5,000人の組織、5,000人超の組織の回答者は、削減または解約の割合を似た水準で報告している。52％、42％、49％であり、これらの差は統計的に有意ではない。</p>
+<p>これまでのところ、解約よりも切り詰めの方が一般的である。回答者の29％は、組織が席数を減らすか契約を格下げしたがアプリケーションは残したと答え、18％は、組織が少なくとも1つのアプリケーションを完全に解約したと答えた。</p>
+<p>私たちは、どの種類のソフトウェアが影響を受けたかを尋ねた。カスタマーサービスとヘルプデスクのツールに次いで、組織がソフトウェアを削減または解約した回答者が最も多く挙げたのは、デザインツールの33％、プロジェクト管理ツールの31％、顧客関係管理（CRM）ソフトウェアの29％である。回答者は複数の種類を挙げることができた。</p>
+<p>ソフトウェアの大手企業のいくつかは、そうした種類の製品を売っている。SalesforceとServiceNowはいずれもカスタマーサービスとヘルプデスクのソフトウェアを売り、Adobeはデザインツールを売り、Atlassian、Asana、monday.comはプロジェクト管理ツールを売る。私たちは特定のベンダーではなくソフトウェアの種類について尋ねたため、正確に誰の製品が削られたかは言えない。</p>
+<p>この知見について尋ねられたSalesforceの広報担当者はVentureBeatに対し、顧客は単一目的のツールへの支出を、Salesforceのような広範なプラットフォームへ集約していると語った。同担当者は、健全な更新、より長期の契約、そして同社が8月に挙げたほぼ記録的な低水準からさらに低下した顧客離脱率を挙げた。Salesforceの営業およびカスタマーサービスのアプリケーションであるSales CloudとService Cloudの有料席数は第3四半期に前年比で増加し、今会計年度の各四半期でもそうであったと同担当者は述べた。Salesforceは増加率を示さなかった。</p>
+<p>次の一連の削減は、様相が異なるかもしれない。組織がまだソフトウェアを削っていないが今後12か月に削る計画である回答者の間では、プロジェクト管理ツールと、分析およびビジネスインテリジェンスのソフトウェアが最も多く挙げられた2種類であり、それぞれ36％と33％である。これまで最も多く削られた種類であるカスタマーサービスとヘルプデスクのツールは、20％が挙げた。</p>
+<p>最終意思決定者であると自認する回答者は、他の回答者に比べて、組織がアプリケーションを完全に解約したと答える可能性が2倍を超える。33％対14％である。考えられる理由の1つは、最終意思決定者の方がソフトウェア支出を見渡しやすいことかもしれない。組織がソフトウェアを削ったかどうかを尋ねられたとき、彼らの誰も「分からない」と答えなかったのに対し、他の回答者では7％だった。</p>
+<p>図表2。回答者が、AIを理由に組織が削減または解約したと述べたソフトウェアの種類。</p>
+<p>調査とは別にVentureBeatの取材質問に答えた企業は、1人の従業員のプロジェクトから、企業の既存システムの前に座るAIアシスタントまで、さまざまな変化を説明している。Replitはソフトウェアを作るためのAIツールを売っているため、企業が買う代わりに作る場合に恩恵を受ける。その事例は同社自身の事業の内部からのものである。Replitの収益オペレーション部門の1人が、初期の助言を除き、技術者からの直接の支援なしに、有料の予測プラットフォームをReplit自体の製品で作ったアプリに置き換えたと、同社の最高技術責任者（CTO）Luis Héctor Chávez氏がVentureBeatに語った。そのアプリの運用費は月約10ドルであり、Replitは6桁の金額のビジネスインテリジェンス契約2件も置き換えるか削減したと同氏は述べた。</p>
+<p>大手製薬会社Sanofiは、マネージドサービスと、情報技術（IT）管理ツールのような専門ソフトウェアを削減しており、定型的なサポートについて外部ベンダーへの依存を減らすことを見込んでいる。同社のソフトウェアアプリケーションの多くが規制対象の工程を支えているため、同社は段階的に進めていると、Sanofiの最高デジタル責任者Emmanuel Frenehard氏は述べた。同社は、残したアプリケーションの前にAIアシスタントを置いた。6月、同社のアシスタント「Concierge」は同社のイントラネットに取って代わり、従業員は今や、各アプリケーションを開くことなく、チケットを提出し、プレゼンテーションを作成し、顧客への電話の準備をするためにそれを使う。4万人を超える人々が、最初の月にConciergeのITサポートエージェントを使ったと同氏は述べた。</p>
+<p>T-Mobileは、自社の事業に最も近い仕事、すなわち通信ネットワーク、カスタマーサービス、現場チームのために、自前のエージェントを作っている。同社はそれらのエージェントを、必要とする社内および外部のソフトウェアに接続していると、T-Mobileの最高情報責任者（CIO）Jeff Simon氏は述べた。T-Mobileがすでに使っているソフトウェアの内部に収まる従業員のタスクについては、同社はしばしばベンダーのエージェントを採用すると同氏は述べた。</p>
+<p>Starbucksは、Microsoftの在庫システムとIBMの保守ツールに対する自前のAI支援型代替品を作っていると、Bloombergが7月9日に報じた。Starbucksは本記事について、公式なコメントを控えた。</p>
+<p>Shopifyでは、研究開発以外のチームが今や自前のツールを作っており、かつて専任チームが1年をかけた仕事が、エージェントによって週末の間に成し遂げられると、同社はVentureBeatへの声明で述べた。Shopifyは今や、あらゆるツールについて、すべてのコード行とすべての会議について問うのと同じ質問を問うと同社は述べた。「なぜこれが存在するのか」である。</p>
+<p>外部のデータは、従業員100人未満の小規模な会社（私たちが調査しなかった）では、大規模な会社に比べて、単一目的ソフトウェアの変更に占めるソフトウェアの廃止の割合がはるかに大きいことを示唆する。営業およびマーケティングチームにソフトウェアを売るZoomInfoは、企業が使うソフトウェアを追跡し、検出するあらゆる変更を、追加と廃止を合わせて数える。従業員100人未満の会社では、ヘルプデスク、ライブチャット、マーケティングオートメーションのソフトウェアのような単一目的ツールへの変更の30％を廃止が占め、1年前の7％から上昇した。従業員1万人超の会社では、廃止はそうした変更の1％を占め、1年前と同じだった。ZoomInfoは、AIによるものかどうかを問わず、あらゆる理由で廃止されたソフトウェアを数える。</p>
+<p>ZoomInfoのデータと私たちの調査は異なるものを測っており、両方とも真でありうる。大企業はAIを理由にいくつかのアプリケーションを解約でき、同時に、廃止が同社が行うソフトウェア変更全体のごく小さな割合にとどまることもある。</p>
+<h2>ベンダーが課金対象をどう変えているか：席数から、エージェントが行う仕事へ</h2>
+<p>ソフトウェアの削減は、AIに対する財務的なリターンを示せる組織と、AI予算を大幅に増やしている組織でより一般的である。財務部門に説明できるAIの財務的リターンを組織が持つ回答者のうち61％は、組織がソフトウェアを削減または解約したと答えたのに対し、他のすべての回答者では43％だった。今後12か月に組織のAI予算が10％以上増える回答者のうち53％は、組織がソフトウェアを削減または解約したと答えたのに対し、組織のAI予算が横ばい、より緩やかに増える、または減る回答者では36％だった。調査からは、AIのリターンとソフトウェア削減のどちらが先に来るかは分からない。</p>
+<p>T-MobileのITとソフトウェアへの総支出は、AIトークンの費用を含めても減少していると、Jeff Simon氏は述べた。ソフトウェアライセンスと外部のソフトウェア開発への支出は下がっており、ソフトウェアエンジニアリングやカスタマーサービスのような用途におけるトークン（AIモデル提供者が課金する単位）への支出増加によって一部相殺されている。</p>
+<p>ベンダーは、エージェントが行う仕事に対して課金することで対応しており、Salesforceが最も明確な事例である。Salesforceは2025年5月に、Flex Creditsを通じたAgentforceの利用量ベース価格を導入した。顧客はSalesforceの第3四半期に、第2四半期よりもほぼ150％多くそれらのクレジットを使ったと同社は述べた。</p>
+<p>12月2日水曜日、Salesforceはその考えを、ChatGPTやClaudeのように同社のソフトウェアの内部で働く外部のAIエージェントへ拡張した。1人の従業員のために働くエージェントは、その従業員としてサインインし、対象となる席数に含まれる月次割当枠から引き出す。その割当枠を超える利用は追加料金を生じうる。顧客の組織全体のために働くエージェントは、課金対象となる最初の行為からFlex Creditsを消費する。そうしたエージェントは「人間の席数に対応しない」ためであるとSalesforceは述べた。Salesforceはまだ課金していない。計測は、少なくとも30日前の書面による通知の後にのみ始まると同社は述べた。両方の種類のエージェントはSalesforceに登録し、あらゆる要求において自らがエージェントであることを名乗らなければならない。</p>
+<p>Salesforceは同日、過去最高の四半期売上高116億ドルを報告した。前年比13％増であり、Informaticaからの売上高4億7,000万ドルを含む。「営業とサービスに牽引される当社の中核アプリケーションは、引き続き堅固である」と、Salesforceの社長兼最高執行・財務責任者Robin Washington氏はアナリストに語った。Salesforceの株価は翌日の取引終了までに4.9％下落した。同社が、今四半期の売上高成長率が8〜10％へ鈍化すると予測した後のことである。私たちの調査は11月30日に終了しており、Salesforceの発表より前だった。</p>
+<p>Workdayも同様の一歩を踏み出した。同社はアプリケーションプログラミングインタフェース（API）呼び出しを計測し、そのFlex Creditsポリシーの下で、顧客の契約割当枠を超える利用に対して課金できる。</p>
+<h2>どの記録が今もベンダーを守っているか</h2>
+<p>長年にわたり、「記録システム（system of record）」を提供することは、ソフトウェアにおける最も安全な事業の1つだった。記録システムとは、会社の顧客、従業員、財務の記録の権威ある保管庫であり、他のソフトウェアが読み取る元である。2つのことがそのベンダーを守っていた。従業員が一日中アプリケーションの内部で働いていたこと、そしてシステムを置き換える費用が、それを借りる費用をはるかに上回っていたことである。多くのソフトウェア経営者と投資家は今も、記録システムを保持することがベンダーをAIから守ると主張する。</p>
+<p>私たちの調査と取材は、その保護がそれほど強くないことを示唆する。AIエージェントは、ベンダーを守っていた2つのことをいずれも弱める。エージェントが必要なものを取得すると人々はアプリケーションの中で過ごす時間が減り、アプリケーションを作り直す費用は下がっている。CurativeのCEOであるTurner氏は、顧客の記録システムを保持することがベンダーに持続的な保護（投資家が「堀（moat）」と呼ぶもの）を与えることを受け入れない。「本当に堀だとは思わない。むしろ、まだ割に合わなかっただけだと思う」と同氏は述べた。Curativeは今年、定額制ソフトウェアへの支出の70〜80％を削減したと同氏は述べた。Curativeは今も財務帳簿をOracleの会計システムNetSuiteに保持しているが、Turner氏はNetSuiteについても「いずれはそれも置き換える」と述べた。Curativeの広報担当者は7月にBusiness Insiderに対し、同社がSalesforceが所有するメッセージングアプリケーションSlackを使い続けていると語った。</p>
+<p>ただし、条件がある。「これをうまくやるには、本当に技術的なリーダーシップが必要だ」とTurner氏は述べた。Turner氏とCurativeの共同創業者の1人は今もコードを書いている。</p>
+<p>私たちの調査は、財務ソフトウェアがある程度その保護を保っていることを示唆し、人事ソフトウェアとマーケティングソフトウェアもそうかもしれない。組織が切り詰めただけの回答者の24％は、削減対象に人事ソフトウェアが含まれていたと答えたのに対し、組織がアプリケーションを解約した回答者では11％だった。マーケティングソフトウェアについては、その2つのグループは29％と15％である。調査は、この違いがなぜ生じたかを尋ねなかった。マーケティングソフトウェアについての理由は顧客データであると私たちは考える。マーケティングシステムは会社の顧客連絡先と、各顧客の連絡を受けることへの同意を保持しており、プライバシー法は会社にその同意を守ることを求める。そして、そのデータは会社の営業、サービス、収益のシステムに供給される。</p>
+<p>営業の記録システムであるCRMソフトウェアは、私たちの調査では同じパターンを示さない。組織がアプリケーションを解約した回答者の26％は、削減対象にCRMソフトウェアが含まれていたと答えたのに対し、組織が切り詰めただけの回答者では30％であり、この差は統計的に有意ではない。</p>
+<p>図表3。財務ソフトウェアは切り詰められるが、解約されることはほぼない。</p>
+<p>財務ソフトウェアのベンダーは、なぜ営業ソフトウェアのベンダーよりも安全でありうるのか。規制当局、監査人、税務当局は財務記録に依拠し、それらにおける誤りには法的な帰結がある。ベンダーは、自前のツールが記録を守り統治する仕事を繰り返さなければならないと主張する。ファイル保管と共同作業のソフトウェアを売るBoxのコードと仕事の95％は、同社が保管するデータに対する権限、セキュリティ、コンプライアンスの維持に費やされると、BoxのCTO Ben Kus氏が10月にVentureBeatに語った。「囲い込みは、単にデータから権限へ移るだけだ」と、投資会社Altimeter CapitalのパートナーJamin Ball氏は6月に書いた。</p>
+<p>CurativeのCEO Fred Turner氏は、少なくともCurativeの技術者を抱える会社にとっては、コンプライアンスについてはKus氏と正反対の見方をしている。Curativeが従わなければならない健康保険の規則を満たすことは、適合するよう設定された汎用ソフトウェアよりも、それらの規則のためにCurativeが作ったソフトウェアの方が速いと同氏は述べた。</p>
+<p>AIは、単一の業界のために作られたソフトウェアである垂直型ソフトウェアのベンダーの一部に、他のベンダーよりも大きな圧力をかけると私たちは考える。例えばVeevaには2つの優位性がある。製薬会社にソフトウェアとデータを売る同社は、10月31日に終わる四半期に売上高が18％増の9億5,340万ドルになった。最大手のバイオ医薬品企業20社のうち14社が、Salesforceの製品と真っ向から競合する同社のCRM製品の導入を決めたとVeevaは述べる。Veevaは製薬会社にとって置き換えが難しい。単一の製薬会社が再現することが難しい2つのものを売るためである。製薬業界全体で収集されたデータと、規制当局が求める記録を維持するためのソフトウェアである。Veevaは、そのデータを収集し、そのソフトウェアを開発する費用を、多くの製薬会社顧客に分散する。製薬会社はAIを使って自社の営業担当者が働くアプリケーションを作ることができ、なおデータと規制遵守のためにVeevaを必要とするかもしれない。ソフトウェアの背後に共有データも規制対象記録もない垂直型ベンダーは、Curativeのような顧客にさらされている。今やそのソフトウェアを自ら作れるためである。</p>
+<p>顧客を保持するベンダーでさえ、席数で課金する場合には売上高を失いうる。エージェントを使い、より少ない人を雇う顧客は、更新時に支払いが減るかもしれないためである。</p>
+<h2>ソフトウェアベンダーが成長する3つの層：データ、エージェント、IDとセキュリティ</h2>
+<p>席数が縮小しているなら、ソフトウェアベンダーはどこで成長するのか。私たちは今年の業績、取引、株価に3つの層を見る。データ、エージェントそのもの、そしてIDとセキュリティである。</p>
+<p><strong>データ。</strong>エージェントはデータの大量利用者であり、利用量で課金するベンダーは、照会量が増えるにつれてより多くの売上高を得られる。Snowflakeの製品売上高は10月31日に終わる四半期に45％増加した。成長率が加速するのは4四半期連続である。別のSaaS型データ基盤であるDatabricksは非上場であり、8月に年換算売上高（ランレート）70億ドルを突破し、年80％超で成長していると同社は述べる。企業は今や両方の基盤上でエージェントを作り、動かしている。すべてのデータベンダーがその恩恵を分かち合ったわけではない。MongoDBのクラウドデータベースは、加速することなく6四半期連続で年約29％成長しており、MongoDBの株価は今年39％下落している。その違いの一部は、各社が保持するデータの種類にあると私たちは考える。MongoDBのデータベースはしばしば個々のアプリケーションの下に位置するのに対し、SnowflakeとDatabricksは典型的には、エージェントが照会する会社全体のデータを保持する。</p>
+<p><strong>エージェントそのもの。</strong>最大手のソフトウェアベンダーの多くは今やエージェントを売っている。Salesforce、ServiceNow、Workday、SAP、Microsoftは自社のアプリケーションの内部で働くエージェントを売り、SnowflakeとDatabricksは会社独自のデータ上でエージェントを作るためのツールを売る。より重要な動きは、アプリケーションベンダーが、自らが統制しないエージェントを自社のソフトウェアに入れていることである。AIエージェントがソフトウェアに接続する方法についての開かれた標準であるモデルコンテキストプロトコル（Model Context Protocol）を通じたSalesforceへの週間呼び出しは、前四半期比で6倍超に増えたと同社は12月2日に述べた。AIツールとエージェントは今やQuickBooksへ週200万回を超える呼び出しを行っていると、IntuitはVentureBeatに語った。「IntuitをAIエージェントに接続することは、プラットフォームへの顧客の定着を深める」と同社は述べた。</p>
+<p>開くことは両刃の剣である。それはベンダーを顧客のワークフローの中に保ち、ベンダーを他者のインタフェースの背後にあるデータ源に変える。Snowflakeの最高データ・AI責任者Anahita Tafvizi氏は、ソフトウェアを買うと同時に売る会社にとって、その変化がどう見えるかを説明した。「私たちのチームが、ガバナンスの効いたデータと働くエージェントを通じて必要なものを得られるなら、それを囲む同じソフトウェアインタフェースがなお必要か」と同氏は述べた。同氏は付け加えた。「洗練されたUIだけでは、もはや買う理由にならない」（UIとはユーザーインタフェースを意味する）。Snowflakeはその問いに沿って行動した。同社は、会社全体の従業員調査の背後にあったベンダーを自社のソフトウェアで作ったツールに置き換え、それにより「年数十万ドル」を節約するとTafvizi氏は述べ、同社の人事部門は報酬計画ツールを同じ方法で置き換えている。Snowflakeの営業およびマーケティングの従業員は社内のAIアシスタントに週8万件を超える質問をし、そのアシスタントが依拠するアプリケーションにログインする頻度は今や下がっていると同氏は述べた。Tafvizi氏は、どれだけ下がったかは述べなかった。同氏の問いは、データ基盤にとっての機会を指し示すと私たちは考える。記録を、DatabricksやSnowflakeのように自社が統制するデータ基盤へ複製する会社は、その上に自前のソフトウェアを作ることができる。</p>
+<p>Microsoftは今や、企業が自前のソフトウェアを生成できるという考えを売っている。10月の「The Infinite SaaS Factory（無限のSaaS工場）」と題する論考で、MicrosoftのCEO Satya Nadella氏は、顧客は必要とするソフトウェアを、MicrosoftのAIアシスタントCopilotの内部にあるソフトウェア構築ツールCodeに説明し、顧客がすでにMicrosoftの業務アプリケーションに保持している記録の上にCodeを使って新たなアプリケーションを作ることができると書いた。</p>
+<p><strong>IDとセキュリティ。</strong>CrowdStrikeは、成長が加速している大規模セキュリティベンダーの一例である。同社の年間経常収益は直近の四半期に27％増の62億6,000万ドルになり、同社は11月に、年間経常収益の成長が5四半期連続で加速したと発表した。より大きな競合であるPalo Alto Networksは、10月31日に終わる四半期に売上高が39％増加した。この数字には、同社が2月に買収したIDセキュリティ企業CyberArkが含まれる。Oktaの株価は売上高よりもはるかに速く上昇している。売上高は10月31日に終わる四半期に12％増加したと、Oktaは12月1日に報告した。IDとセキュリティは、エージェントを増やす企業が最も省きにくい層でもあると私たちは考え、その理由を次の節で説明する。</p>
+<h2>セキュリティがあらゆるソフトウェア判断の一部になりつつある</h2>
+<p>企業がAIエージェントを増やすにつれて、会社データへのアクセスにそれらのエージェントが使うIDと権限を管理する必要がある。AIエージェントの速度とアクセスにより、「あらゆるエージェントは、保護されなければならない特権IDである」と、CrowdStrikeのCEO George Kurtz氏は1月に述べた。</p>
+<p>セキュリティベンダーはそれに応じて買収を進めている。CrowdStrikeは1月、人とエージェントのアクセスをリアルタイムで付与し取り消すSGNLに対して約7億4,000万ドルを支払うことで合意した。「ネットワークはかつて人を場所へ接続していた。今はエージェントをデータへ接続する」と、Kurtz氏はCrowdStrikeがZscalerとの取引を発表したときに述べた。ZscalerはCrowdStrikeのソフトウェアにネットワークセキュリティを加え、CrowdStrikeは各エージェントが会社データに到達するために使う接続を守ることができる。競合のPalo Alto Networksは2月、250億ドルでのCyberArk買収を完了した。CyberArkは、人、機械、エージェントのIDを守る。11月、Palo Alto Networksは、企業がオープンウェイトのAIモデルをカスタマイズして動かすことを助けるApplied Computeに対して株式で45億ドルを支払うことで合意した。顧客がそれらのモデルを安全に展開することを助けるためであると同社は述べた。</p>
+<p>次に暗号化がある。11月下旬、Anthropicは研究を発表した。そのAIモデルが、将来の量子コンピュータからデータを守るために米国政府が2024年に公表した2つの暗号化標準の背後にある数学を攻撃する新たな方法を考案したというものである。セキュリティベンダーの株価はその知らせで上昇した。Palo Alto Networksは11月30日に10％、CrowdStrikeは8％上昇した。その攻撃は今日のセキュリティシステムに対して実務的な帰結を持たないとAnthropicは述べ、それは使用中のいかなるものよりもはるかに大きな暗号鍵に対してのみ働くと、外部の専門家は述べた。</p>
+<p>それでも、米国のセキュリティ機関はその後、組織に対してそれらの標準へより速く移行するよう促している。それらの標準は、古い暗号化では防げない脅威から守るためである。Amazon、Apple、Google、Microsoft、OpenAIを含む大手テクノロジー企業は、共同声明でその指針を支持した。</p>
+<p>ソフトウェア契約を更新する前に、企業は自社のエージェントの運用にいくらかかるかだけでなく、ベンダーがそれらのエージェントのアクセス範囲と実行できる操作をどう統制するかを知る必要がある。</p>
+<h2>Salesforce、ServiceNow、Workday、SAP、IBM、Microsoft、Adobe、Intuitの位置づけ</h2>
+<p>大手アプリケーションベンダーは、データ、エージェント、IDとセキュリティという3つの層にわたって、非常に異なる位置づけにある。</p>
+<p>図表4。2025年1月以降の層別買収。</p>
+<p><strong>Salesforce</strong>は最も注目すべき買収を行った。6月、同社はカスタマーサービスエージェント企業Finに対して約36億ドルを支払うことで合意した。Salesforceが同じ市場で自社のエージェント製品Agentforceを売っているにもかかわらずである。私たちの見立てでは、SalesforceがFinを買収したのは、Finがすぐに展開できるエージェントを持ち、顧客がAgentforce上で自前のエージェントを作ることだけに頼るのではなく、成果によって課金する実働例であるためである。Agentforceは、各顧客が自前のエージェントを作るために設定するプラットフォームであり、当時、Salesforceの顧客の約12％だけがそれを採用していたとAxiosは報じた。Finは、Salesforce自体の説明によれば、より速く仕事に就かせることができるパッケージ化されたエージェントである。それは自社のAIモデルで動き、解決した顧客の質問のような成果ごとに99セントから課金し、3万を超える顧客を持つ。Finのエージェントは、Salesforceが挙げた顧客事例において、サポート依頼の平均76％を最初から最後まで解決した。「Finは実証されたエージェント技術をもたらす」と、SalesforceのCEO Marc Benioff氏は取引の発表時に述べた。</p>
+<p>Salesforceの最大の取引であるInformaticaも同じくらい重要である。それはSalesforceが売らない多くのシステムにわたってデータを整備し管理し、エージェントは悪いデータでは失敗する。Salesforceは、カスタマーサービスの電話を扱う音声エージェントを作るCrestaを買収することでも合意した。今年2件目のカスタマーサービスエージェント取引である。IDとセキュリティは、2025年初め以降、Salesforceの買収が見当たらなかった唯一の層である。Salesforceが外部のエージェントを顧客の記録へ招き入れる今、その層はより重要になる。エージェントの利用クレジットが席数への圧力を埋め合わせられるかどうかは、Salesforceの次回の四半期報告2回から分かると私たちは予想する。</p>
+<p><strong>ServiceNow</strong>によるMoveworksの買収は特に重要である。そのAIアシスタントは、従業員が以前はServiceNow自体のヘルプデスクソフトウェアを通じて行っていた仕事を自動化できるためである。ヘルプデスクツールは、組織がソフトウェアを削減または解約した回答者が最も多く挙げたカテゴリに入る。あらゆる人とエージェントに何が許可されているかを可視化するVezaは、ServiceNowにエージェントを統治する方法を与える。ServiceNowの最大の取引であるArmisは、会社のネットワークに接続されたデバイスを守り、ServiceNowにセキュリティ層の製品を与える。ServiceNowは2025年7月に、データカタログであるdata.worldも買収した。ServiceNowは、データ、エージェント、セキュリティにわたる買収が中核製品への圧力を相殺できるかどうかの試金石であり、判断するには早すぎる。</p>
+<p><strong>Workday</strong>は、会社のアプリケーションにわたって質問に答えタスクを実行するAIアシスタントSanaの買収を通じて、従業員が助けを求める際の窓口になりうる。人とエージェントのIDを管理するC1.aiは、WorkdayのID統治能力を拡張する。WorkdayのAI製品は直近の四半期にほぼ1億5,000万ドルの新たな年間契約価値を生んだと同社は11月に述べた。それらの取引のいずれも、Workdayが主として課金してきた方法、すなわち顧客の従業員数による方法を変えない。Workdayの成長は、エージェントからの新たな売上高が従業員数に基づく定額売上高のいかなる減少をも相殺できるかどうかに一部依存すると私たちは予想する。</p>
+<p><strong>SAP</strong>は今年、Reltio、Dremio、Prior Labs、TechWolfに対する4件の取引を行った。いずれも同社のJouleエージェントが必要とするデータとAIモデルを狙ったものであり、4件のうちセキュリティに焦点を当てたものはない。セキュリティ買収の不在は、見た目ほど重要ではないと私たちは考える。SAPの顧客はすでに専門家からIDとセキュリティのソフトウェアを買っているためである。SAPのより大きなリスクは、利用者ごとに課金することと、自社のエージェントを作ることであり、それらはMicrosoftとSalesforceのものに勝たなければならない。SAPは、財務、会計、ERPソフトウェアにおける強みから恩恵を受けると私たちは予想する。それは、組織がソフトウェアを削減または解約した回答者が最も少なく挙げたカテゴリである。しかし、エージェントが新たな売上高を得ない限り、SAPはゆっくり成長すると私たちは予想する。</p>
+<p><strong>IBM</strong>は、他のベンダーのアプリケーションが依拠する基盤ソフトウェアを買収した。IBMが110億ドルで買収したConfluentは、データが変化した瞬間にアプリケーションの間でデータを移動させ、エージェントが今起きていることに基づいて行動できるようにする。IBMが2025年に買収したHashiCorpはVaultを作る。これは、エージェントを含むソフトウェアが他のシステムへログインするために使うパスワードと鍵を配る製品である。2件の買収によりIBMは、どのベンダーがエージェントを供給するかにかかわらず、エージェント導入の拡大から恩恵を受ける位置に置かれるが、IBM自体のアプリケーションを競争圧力から必ずしも隔離するわけではないと私たちは考える。</p>
+<p><strong>Microsoft</strong>はすでに3つの層すべてに製品を持つ。データのためのFabric、エージェントを作り追跡するためのCopilot StudioとAgent 365、各エージェントに固有のIDを与えるためのEntra Agent IDである。Microsoftがリスクにさらされているのは、席数で売るMicrosoft 365である。Microsoftの層は同社のアプリケーションを助けると私たちは考える。Microsoftは同じ席数の上に自社のAIアシスタントを売るためである。各席数への追加機能であるMicrosoft 365 Copilotは、7月に有料席数3,000万を超えた。Copilotは、有料の追加機能を持つ各席数からMicrosoftが得る額を引き上げる。顧客がより少ない人を雇う場合に席数が減ることを止めることはできない。</p>
+<p><strong>Adobe</strong>は、AIがカテゴリの中核技能を安くする場合に、カテゴリを率いることが保護にならないことを示すと私たちは考える。デザインツールは、組織がソフトウェアを削減または解約した回答者の間で2番目に多く挙げられた種類である。Adobeの株価は今年39％下落し、挑戦者Figmaの株価は54％下落した。10月、ある開発者はArtCraftを公開した。PhotoshopとPremiere Proを含むAdobe製品7つの無料でオープンソースの模倣品の集合であり、彼はそれをAIで作り、彼の言うところではAdobeのコードなしに作った。そのアプリはまだ初期のテスト版である。Adobeの新CEO Anil Chakravarthy氏は12月1日に就任し、同社は本日業績を報告する。</p>
+<p>図表5。選ばれたソフトウェアベンダーにおける株価の変化。</p>
+<p><strong>Intuit</strong>は、財務記録がベンダーを守るという考えにとって最も難しい事例である。IntuitはQuickBooksを売る。これは、組織がソフトウェアを削減または解約した回答者が最も少なく挙げた種類の財務ソフトウェアであり、同社の株価は今年59％下落し、Salesforce、ServiceNow、Adobeのいずれよりも大きい。Intuitの売上高の大半は小規模事業と消費者から来るのに対し、私たちの調査は従業員100人以上の組織を対象とした。同社の顧客はとどまっているとIntuitは述べる。ほぼ800万の有料QuickBooks Online顧客における年間継続率は約83％であり、値上げを通じて保たれていると同社はVentureBeatに語った。「下落は見ていない」とIntuitは述べた。</p>
+<p>Intuitは今や、外部のエージェントが顧客の帳簿の中で働くことを許している。昨日、IntuitとAnthropicは、米国におけるすべてのClaude利用者に対して、AnthropicのAIアシスタントClaudeの内部でQuickBooksを利用可能にした。事業主はClaudeに、取引を分類し、口座を照合し、請求書を管理するよう求めることができる。Claudeが各変更を準備し、事業主がそれを承認し、Intuitのソフトウェアがそれを確認してQuickBooksに記録する。Intuitが顧客に、AIパートナーを通じて自社の総勘定元帳（財務取引の主記録）の中で働くことを可能にしたのはこれが初めてであるとIntuitは述べた。10月下旬以来、8万5,000を超える事業がテスト版を使ったと同社は述べた。エージェントが仕事を行い、記録はIntuitにとどまる。</p>
+<p>私たちの調査で頻繁に挙げられたカテゴリに主製品が入るより小規模なベンダーは、特にさらされているかもしれない。CRMとマーケティングにおけるHubSpot、プロジェクト管理におけるmonday.comとAsanaである。HubSpotとmonday.comの株価はいずれも今年54％下落し、Asanaの株価は35％下落した。これらのベンダーにはいくつかの選択肢がある。より大きなベンダーがそれらを買収できる。SalesforceがFinを買収したようにである。自社の製品をエージェントに変え、成果に対して課金できる。IntercomがFinになったときのようにである。あるいは縮小できる。苦境にあるソフトウェア会社にとって伝統的な出口であるプライベートエクイティ会社への売却も、確保することがより難しくなっているかもしれない。プラットフォーム型買収は今年5月までの米国プライベートエクイティのソフトウェア取引額の41％を占め、少なくとも10年で最低の割合だったとPitchBookは述べる。</p>
+<h2>技術的な意思決定者が次回の更新の前にすべきこと</h2>
+<p>私たちは組織が行ったことを測ったのであり、ソフトウェアを削ることが割に合ったかどうかは言えない。その限界を述べたうえで、証拠は、技術的な意思決定者が次回のソフトウェア更新の前に6つのことをすべきであることを示唆する。</p>
+<ol><li><strong>エージェントがソフトウェアに対して何をするかによって、ソフトウェアを仕分けること。</strong>財務ソフトウェアのように、記録が法的・財務的な重みを持つシステムを置き換えるための基準を引き上げること。ヘルプデスク、プロジェクト管理、デザイン、ビジネスインテリジェンスのツールを、より少ない席数、ベンダーのエージェント、または社内で作るツールの候補として扱うこと。T-Mobileの方法は有用なモデルである。会社を際立たせる仕事のためにはエージェントを作り、会社がすでに支払っているソフトウェアの内部における定型タスクのためにはベンダーのエージェントを採用することである。</li></ol>
+<ol><li><strong>ベンダーがエージェントの仕事への課金へまだ移行している間に、今、席数を交渉すること。</strong>もう1年の有料席数を約束する前に実際の従業員利用を確認し、エージェント展開が拡大するにつれてデータ、ID、セキュリティの費用が増える可能性に備えて別途予算を取ること。</li></ol>
+<ol><li><strong>自社データへのエージェントアクセスの価格を契約に入れること。</strong>会社は、SalesforceやWorkdayに保持する記録へ、それらのベンダーが作らなかったエージェントを通じて到達するかもしれない。OpenAIのChatGPT、AnthropicのClaude、または会社が自ら作ったエージェントのようなものである。Salesforceは、そうしたエージェントが1人の従業員のためではなく組織全体のために働く場合に利用クレジットを課金する計画であり、WorkdayはAPI呼び出しを計測し、契約割当枠を超える利用に対して課金できる。利用量で課金するベンダーは、会社が予算化した額よりも多くを会社に請求しうる。ベンダーに、更新契約へ3つの条項を書き込むよう求めること。契約期間にわたるエージェントクレジット1つあたりの固定価格、会社のエージェントが使ったクレジット数の月次報告、そして会社の承認なしにベンダーが超えられない利用料金総額の上限である。交渉する価格と支出上限が、ベンダー自体のエージェントだけでなく外部のエージェントもカバーすることを確かめること。</li></ol>
+<ol><li><strong>会社が作るか乗り換えるかもしれない場合には、約束を短く保つこと。</strong>更新する前にデータを輸出する権利を確認し、より小規模なベンダーに対して、そのベンダーが売却された場合に契約と製品に何が起きるかを尋ねること。</li></ol>
+<ol><li><strong>会社に技術者がおり、仕事が中核である場合にのみ作り、代替品の全費用を数えること。</strong>代替品を勝利と呼ぶ前に、開発、保守、セキュリティ、AI推論の費用をライセンス節約と比較すること。</li></ol>
+<ol><li><strong>セキュリティをあらゆる更新の条件にすること。</strong>会社のエージェントと、各エージェントが使う認証情報を一覧にすること。あらゆるベンダーに、そのエージェントがどうログインし、何に到達できるかを尋ねること。エージェントの活動がどう監査され、エージェントが予期せぬ振る舞いをした場合にアクセスをどれだけ速く取り消せるかを尋ねること。各ベンダーに、耐量子暗号化へいつ移行するかを尋ね、その日付を契約の条項にすること。</li></ol>
+<p>3つのことがこの助言を変えるであろう。組織が財務ソフトウェアを解約し始めれば、財務システムを保つ根拠は弱まる。ベンダーのエージェント価格が結局、それが置き換える席数よりも顧客にとって安くつく場合、今席数を交渉することの重要性は下がる。作る費用が下がり続けなくなれば、社内で作ることは最も単純なツールについてのみ意味を持つ。</p>
+<h2>結論：AIは企業が買うソフトウェアの一部に取って代わっており、財務システムが最も明確な例外である</h2>
+<p>では、AIは企業が買うソフトウェアに取って代わりつつあるのか。一部はそうである。組織はAIを理由に一部のアプリケーションを解約し、他のアプリケーションの席数を切り詰めており、財務システムが最も明確な例外である。</p>
+<p>VentureBeatは12月の調査で同じ質問を尋ねている。私たちは、完全な解約がより一般的になるかどうか、そして財務ソフトウェアが例外にとどまるかどうかを見守るであろう。本連載の第2回は、Adobeが業績を報告した後、デザインソフトウェアを見る。</p>
+<p><em>調査について：VentureBeatは、AI買い手を対象とする5つの調査の回答者に、組織がAIで自前の代替品を作ったため、またはAIエージェントが今やその仕事を行うため、過去12か月に有料ソフトウェアアプリケーションを解約または削減したかどうかを尋ねた。459人の回答者はそれぞれ1回数えられる。サンプルは自己選択である。回答者の22％は、主要顧客のために答えたコンサルタントである。組織ごとに社内の回答者を1人だけ数えると、組織の41％がソフトウェアを削減または解約した。切り詰めが解約を上回ることは、全回答者の間では統計的に有意であり、社内の回答者だけの間では統計的に有意ではない。アプリケーションを解約した組織の回答者と、切り詰めただけの組織の回答者の間における財務の比較は、組織ごとに社内の回答者を1人だけ数えた場合に成り立つ。人事とマーケティングの比較は、社内の回答者の間では成り立つが、そのより厳格な数え方では成り立たない。調査は、各種類のソフトウェアがどれほど頻繁に挙げられたかを測るのであり、そのソフトウェアを使う組織における解約率または置き換え率を測るのではない。10のソフトウェアカテゴリが2つのグループの間の差について比較されたため、一部の差は偶然に生じたかもしれない。株価の変化は、2025年の最後の取引日から2026年12月7日までである。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-153.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグル、Workspace向け「Geminiエージェント」を提供開始　AnthropicとOpenAIに対応、個人向け「Minis」も導入</span><br><span class="rel-m">VentureBeat　登録 2026-12-10</span></span></a><a class="rel" href="article-152.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Gemini 4 Neon、開発者の間で勢い拡大　ただし11月調査のコーディングではClaudeが58%対5%でGeminiを圧倒</span><br><span class="rel-m">VentureBeat　登録 2026-12-10</span></span></a><a class="rel" href="article-118.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Meta、小型プロプライエタリモデル「Muse Ember 1.1」の更新版を発表――タスク当たりコストを半減</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-117.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグルのNano Banana 3が登場、AI画像の部分編集、8Kアップスケール、API経由のSVG出力が可能に</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/the-saaspocalypse-has-winners-snowflake-databricks-and-crowdstrike-soar-while-buyers-cut-customer-service-and-design-software">https://venturebeat.com/technology/the-saaspocalypse-has-winners-snowflake-databricks-and-crowdstrike-soar-while-buyers-cut-customer-service-and-design-software</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
