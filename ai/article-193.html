@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIで分子構造を再構成する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIで分子構造を再構成する</h1>
+<p class="title-en">Reconstructing molecular structures with AI</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>OpenAI</span><span>OpenAI</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="193" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIは、クライオ電子顕微鏡（cryo-EM）データの解析におけるAIエージェントの能力を評価するベンチマーク「CryoAnalysisBench」を、Ligo Biosciencesと共同で構築し、発表した。GPT-6.2 Astraは、RELIONやCootといった専門ソフトウェアに頼らず、自らコードを書いて生の顕微鏡動画から密度マップを再構成し、原子モデルを構築した。一部のデータセットでは専門家の報告した分解能に匹敵する結果を数時間で達成した。結果は、フロンティアAIエージェントがcryo-EM解析で実用段階に近づきつつあることを示唆する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>CryoAnalysisBenchは、マップ再構成、原子モデル構築、局所分解能改善を対象とする100件のタスクからなるベンチマークである</li><li>GPT-6.2 Astraは専門ソフトウェアなしに自ら解析コードを書き、アポフェリチンで1.50オングストロームなど専門家の分解能に近い結果を得た</li><li>原子モデル構築では、複合体の80％超で主鎖が登録構造と密接に一致した（Cα lDDT 0.85以上）</li><li>専門ツールなしの方が平均で約半分の時間でマップ再構成を終え、GPUネイティブな自作ソフトウェアが高速化に寄与した</li><li>初期の判断ミスが後の解析全体に響く失敗例もあり、中間結果の評価と判断の見直しが今後の課題である</li></ul>
+<p>生命科学全体のブレークスルーを加速することは、汎用人工知能（AGI）の決定的な影響の一つとなる。AIを効果的に開発し、展開できれば、科学者の仕事を増幅し、新しい医薬品をより早く患者に届ける助けとなる可能性がある。</p>
+<p>ベンチマークは、AIがどこに貢献でき、どこにさらなる改善が必要かを理解する上で極めて重要である。</p>
+<p>私たちは、GPT-6.2 Astraが分子構造の研究にどのように貢献できるかを理解することに焦点を当てたCryoAnalysisBenchを導入する。この研究は業界全体の創薬の取り組みを支えるものである。本研究は、これらのフロンティアモデル上に構築されたAIエージェントが、どこで実用的な有用性を持つかを具体的に検証する。</p>
+<h2>CryoAnalysisBenchの導入</h2>
+<p>生物学的プロセスと疾患を理解することは、それらを支える分子の構造を知ることに依存する。科学者は、クライオ電子顕微鏡法（cryo-EM）を用いて、自然に近い条件で生物学的複合体の大きな分子構造を可視化する。顕微鏡データを構造へ変換するには、膨大な計算と専門家の判断が必要である。cryo-EMデータの解析には数週間かかることがあり、科学者が実験データを生物学的理解へ転換する速さを制限している。</p>
+<p>本ブログでは、AIエージェントがcryo-EM解析の多くを独立して遂行できる能力を実証する。GPT-6.2 Astraは、生の顕微鏡動画から密度マップを再構成し、提供されたマップとタンパク質配列から原子モデルを構築できる。GPT-6.2 Astraは、RELIONやCootといった専門ソフトウェアに頼ることなく、専門家の性能に近づくか、匹敵した。これは、GPT-6.2ファミリーのモデルが、生のcryo-EMデータに対する本質的な推論能力を持つことを示唆する。</p>
+<p>確立されたcryo-EMソフトウェアに頼るのではなく、Astraは独自の計算手法を開発し、コードを書き、中間結果を用いて解析の指針とした。Astraは数千本の生の動画を処理し、モーション補正を行い、粒子を選択・分類し、密度と原子モデルを精密化した。一部のデータセットでは、わずか数時間で解析を完了した。</p>
+<p>これらの能力を体系的に評価するため、私たちはLigo BiosciencesとともにCryoAnalysisBenchを構築した。これは、マップ再構成、原子モデル構築、局所分解能の改善にわたる100件のタスクからなるベンチマークである。CryoAnalysisBenchは、多様な分子複合体の集合に対して、エージェントの出力を専門家が作成した構造と比較して評価する。</p>
+<h2>GPT-6.2 Astraによるエージェント型cryo-EM解析</h2>
+<p><em>図：GPT-6.2 Astraの密度マップ（シアン）と登録されたマップ（紫）。MAVS CARDフィラメントの4.16オングストロームという値は、フーリエシェル相関（FSC）0.5における登録マップに対して測定したものである。</em></p>
+<p>cryo-EMにより、科学者は薄い氷の層の中にある粒子を撮像することで分子構造を決定できる。顕微鏡は、異なる配向にある粒子のノイズの多い二次元画像を記録する。密度マップを再構成するには、科学者はテラバイト規模のノイズの多い画像から分子の構造を復元しなければならない。科学者は中間結果を繰り返し確認し、解析を調整する。どの粒子を保持するか、どの対称性を適用するか、さらなる精密化でマップが改善するかどうかを判断する。マップが十分に詳細になれば、科学者は密度に適合する原子モデルを構築し、分子複合体内の個々の原子の位置を記述できる。これらの工程には膨大な計算と専門家の判断が必要であり、数週間の作業を要することがある。</p>
+<p><em>図：GPT-6.2 Astraの軌跡の一つ。20Sプロテアソームの生の顕微鏡動画から、専門家の分解能に一致する2.2オングストロームのマップに至る過程を示す。Astraは各工程のコードを自ら書き、数時間でエンドツーエンドのマップ再構成を完了する。</em></p>
+<p>私たちはGPT-6.2 Astraに対し、生の顕微鏡動画から自律的に密度マップを再構成し、提供されたマップとタンパク質配列から原子モデルを構築するよう求めた。AIエージェントが専門のcryo-EMソフトウェアを用いる場合と用いない場合の双方でデータをどのように解析するかを探り、既存ツールを使う能力と、処理ソフトウェア自体を開発する能力の両方を検証した。</p>
+<p>Astraは中間結果を用いて解析を方向付け、粒子の選択、対称性、精密化に関する判断を行った。RELIONのような専門のcryo-EMパッケージがない実行では、モーション補正、分類、再構成に必要なソフトウェアを自ら書いた。一部のデータセットでは、上に示した例を含め、専門家が報告した分解能に一致するマップを作成した。密度マップとタンパク質配列が与えられた場合、Astraは原子モデルも構築し、タンパク質鎖を密度の中に配置し、その幾何学的形状を確認した。</p>
+<p>これらの結果は、GPTモデルが生のcryo-EMデータを直接推論できることを示唆する。AIエージェントのcryo-EM処理能力が向上し続ければ、処理手法の実装から中間結果の解釈まで、研究者にとって時間のかかる解析の多くを引き受けることができるようになる可能性がある。</p>
+<h2>CryoAnalysisBenchの内側</h2>
+<p>CryoAnalysisBenchは、多様な分子複合体の集合に対する100件のタスクでAIエージェントを評価する。対象は、マップ再構成、モデル構築、局所分解能の改善、そして生の動画から原子モデルに至るエンドツーエンドのワークフローである。エージェントは、RELIONのような専門のcryo-EMソフトウェアがある場合とない場合の双方で、科学計算ライブラリにアクセスでき、与えられる科学的文脈の量もさまざまである。</p>
+<p>各タスクでは、エージェントに指示、データ、一連の科学ツールが与えられる。エージェントはインターネットにアクセスできない隔離されたコンテナ内で起動され、自律的にタスクを実行する。エージェントの出力は、専門家が作成した構造に対して採点される。</p>
+<p><em>図：3つの図表は、同じ100件のタスクをワークフロー、対称性、複合体の種類別に分類したものである。50件のタスクがマップ再構成を、30件が密度マップからのモデル構築を、10件が生の動画から原子モデルまでの全ワークフローを、10件が局所分解能の改善を検証する。</em></p>
+<p>cryo-EMワークフローの難易度は大きく異なり、複合体の大きさ、対称性、構造の不均一性など、多くの性質に依存する。そのため、CryoAnalysisBenchには非常に多様な複合体の集合が含まれる。このベンチマークは点群対称性のあらゆるクラスにわたり、複合体の質量は40キロダルトンから3.4メガダルトンまで、さらにアデノウイルス粒子全体も含む。CryoAnalysisBenchには、膜タンパク質、ウイルス、リボソーム、アミロイド線維、その他多くの種類の複合体が含まれる。</p>
+<h2>結果</h2>
+<p>私たちはCryoAnalysisBenchを用いて、GPT-6.2 Astraが多様な分子複合体に対して、どの程度密度マップを再構成し、原子モデルを構築できるかを評価した。3つの標準的な試料では、Astraの補正済みハーフマップ分解能は、登録された分解能の0.1オングストローム以内であった。アポフェリチンでは1.50オングストローム、β-ガラクトシダーゼでは1.76オングストローム、20Sプロテアソームでは2.03オングストロームに達した。Astraはより困難な標的も再構成し、150キロダルトンのインフルエンザ・ヘマグルチニン三量体では3.17オングストローム、110キロダルトンの亜硝酸還元酵素では3.09オングストロームに達した。</p>
+<p>原子モデル構築では、Astraは60キロダルトンの輸送タンパク質から、360キロダルトンのATP合成酵素の触媒頭部のような大きな集合体まで、主鎖のトレースと残基の配置において一貫して高い性能を示した。これは、Cootのようなモデル構築ツールへのアクセスがない場合でも同様であった。複合体の80％超において、その主鎖は登録された構造と密接に一致した（Cα lDDTが0.85以上）。一部のケースでは、Astraのモデルの幾何学的形状も専門家が構築した構造に匹敵した。例えば、ハンチンチン–HAP40モデルとSPT–ORM1モデルは、登録された構造よりも立体衝突が少なく、全体のMolProbityスコアも優れていた。</p>
+<p>Astraは、CryoAnalysisBenchで成功するために、RELIONやCootのような専門ツールに頼らなかった。上記の例はすべて、標準のCodexハーネスで、インターネットへのアクセスも専門ツールもなしに作成されたものである。マップ再構成では、Astraは専門ツールへのアクセスがない場合、平均で約半分の時間で完了した。Astraは、GPU（画像処理装置）アクセラレーションによるモーション補正、分類、精密化など、GPUネイティブな解析ソフトウェアを自ら書き、多くの場合、わずか数時間で専門家の分解能に到達できた。</p>
+<p>あまり成功しなかった一部のケースでは、Astraが初期に行った判断が、その後の解析全体を通じて性能を損なった。AIエージェントが中間結果を評価し、それらの判断を見直す方法を改善することは、その性能をより信頼できるものにする上で重要となる。</p>
+<p><em>図：GPT-6.2 Astraのマップ（青）6点と登録されたマップ（紫）を、同一の尺度で描いたもの。各ペアは図1と同様に同じ視点から示す。各パネルには、報酬、FSC 0.143におけるAstraの補正済みハーフマップ分解能、登録された分解能を示す。</em></p>
+<p><em>図：Codexにおける30件のマップ再構成タスクでのAstraの報酬と所要時間。RELIONをインストールした場合としない場合を示す。</em></p>
+<p><em>図：RELIONなしのCodexにおける、GPT-6.2 AstraとGPT-6.2 Solのマップのハーフマップ分解能を、各マップタスクにおける専門家の分解能と比較したもの。</em></p>
+<h2>cryo-EMの指数関数的成長を継続する</h2>
+<p>私たちの結果は、フロンティアAIエージェントがcryo-EMにおいて実用段階に近づきつつあることを示唆する。Astraは複雑な解析ワークフローを遂行し、中間結果に基づいて判断し、独自の処理ソフトウェアを開発できる。Astraは主に、より容易な複合体において専門家レベルの性能を示してきたが、これらの能力は、科学者が現在持続的な専門家の注意を要する解析の多くを委任できる未来を示している。</p>
+<p>AIエージェントの信頼性が高まれば、科学者がcryo-EMデータの解析に費やす時間と労力を削減でき、より広範な分子複合体を研究することが現実的になる可能性がある。これは、研究者がこれらの複合体がどのように機能するか、その機能が疾患でどのように損なわれるか、治療がどのようにそれを回復しうるかを理解する助けとなる可能性がある。</p>
+<p><em>図：2000年から2025年までに各年を通じて公開された登録総数。出典：RCSB PDB（タンパク質データバンク）。</em></p>
+<p>cryo-EMで決定される構造の数は、電子顕微鏡、試料調製、データ収集、処理の進歩に伴って急速に増加してきた。これらの進歩は、この手法が解像できる範囲を拡大した。AIエージェントは、各新しいデータセットの解析に必要な時間と労力を削減することで、この成長を持続させ、加速させる助けとなる可能性がある。</p>
+<p>Astraが独自の処理ソフトウェアを開発できることは、AIエージェントが科学者の用いる手法の改善にも貢献しうることを示唆する。実験面の継続的な進歩と相まって、より速く、より信頼できる解析により、科学者ははるかに多くの実験データを構造的知識へ変換できるようになり、構造生物学の規模を拡大できる可能性がある。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-194.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">人権擁護者に敬意を表して</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-156.html"><img src="images/156.jpg" alt="" loading="lazy"><span><span class="rel-t">AIはどれだけの水と電気を使うのか</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a><a class="rel" href="article-155.html"><img src="images/155.jpg" alt="" loading="lazy"><span><span class="rel-t">マツダとOpenAI、Astraで自動車設計の在り方を再考する</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a><a class="rel" href="article-122.html"><img src="images/122.jpg" alt="" loading="lazy"><span><span class="rel-t">重大な脆弱性への連携対応を拡大する</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/reconstructing-molecular-structures-with-ai">https://openai.com/index/reconstructing-molecular-structures-with-ai</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
