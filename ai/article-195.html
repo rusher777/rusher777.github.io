@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>8月のリスク報告書におけるアライメントとAI研究開発のリスク評価を更新</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>8月のリスク報告書におけるアライメントとAI研究開発のリスク評価を更新</h1>
+<p class="title-en">Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>Anthropic</span><span>Anthropic</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="195" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Anthropicは、2026年8月のリスク報告書に対する2件の更新を公表した。ミスアライメント（不整合）による破滅的リスクは「低い」としつつも8月から上昇したとし、自動化されたAI研究開発（AI R&amp;D）による破滅的リスクは「低い」から「不確実」へ引き上げた。後者の変更の中心的な理由はセキュリティであり、最も高度で潤沢なリソースを持つ脅威アクターによるモデル重みの窃取を防げるほど強固な対策を持つフロンティア開発者は現状いないとした。同社は、次期フロンティアモデルの事前学習の延期や、新モデルの能力研究への利用前の14日間の待機期間の実験、安全・セキュリティへの投資拡大などの緩和策を示した。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>ミスアライメントによる破滅的リスクは「低い」と評価するが、8月以降上昇した。最新モデル「Model 7」の能力向上により、評価への確信を持ちにくくなったためである</li><li>自動化されたAI研究開発による破滅的リスクは「低い」から「不確実」へ変更された。「中程度」や「高い」と呼ぶのは過大評価だが、「低い」と自信を持って言えなくなったという意味である</li><li>評価変更の中心的な理由はセキュリティであり、最も高度な脅威アクターによるモデル重みの窃取を止められる対策を持つフロンティア開発者は現状いない</li><li>緩和策として、次期フロンティアモデルの事前学習を1月まで延期し、セキュリティとアライメントの改善が不十分ならさらに延期する</li><li>新フロンティアモデルを能力研究に使う前に14日間の待機期間を設ける実験も行っている。リスク評価、モデル重みのセキュリティ、エージェントのセキュリティとアライメントへの投資も拡大する</li></ul>
+<p>2026年8月、私たちは最新のリスク報告書（Risk Report）を公表した。これは、私たちのAIシステムがもたらす破滅的リスクの水準と、それを低減するために私たちが行っていることを定期的に評価するものである。</p>
+<p>本日、私たちはその報告書に対する2件の更新を公表する。これは、私たちの最新の内部モデルが、ミスアライメント（不整合）と、自動化されたAIの研究開発（AI R&amp;D）の双方による破滅的リスクについての私たちの評価を、どのように変えたかを反映するものである。（訳注：原文には脚注1が付されているが、本ページで取得できた範囲では脚注本文を確認できなかったため、推測で補完しない。）</p>
+<p><strong>アライメント。</strong> 私たちの最新の評価では、ミスアライメントによる破滅的リスクは「低い」ものの、8月以降に上昇した。8月時点では、証拠はリスクが「非常に低い」ことを示唆すると考えていたが、複数のサイバーセキュリティ評価における事象を分析している間、予防措置として「低い」と評価していた。今回の更新は、内部の事象や、アライメント関連の振る舞いに関する具体的な観察に基づくものではない。むしろ、私たちの現在の最良のモデル（今回の更新では「Model 7」と呼ぶ）は、8月のリスク報告書の対象となったモデルよりも大幅に高性能であり、そのため以前よりも評価に確信を持つことが本質的に難しくなっている。</p>
+<p>全体として、私たちの証拠はリスクについて幅広い見解の余地を残しており、その結果、新しい評価は部分的に主観的な判断に依拠している。私たちの更新では、この問題に対処するために評価と緩和策をどのように改善しているかを詳述する。その取り組みの一部は以下でも説明する。</p>
+<p>アライメント・リスクの更新は、原文ページのリンクから読むことができる。</p>
+<p><strong>自動化された研究開発。</strong> 8月のリスク報告書では、私たちは、AIモデルを使ってその後継モデルを学習させるという、AI研究開発の自動化による破滅的リスクを「低い」と評価した。私たちは現在、そのリスクを「不確実」と評価する。これは、リスクが低いと自信を持って（confidently）もはや言えないという意味である。ただし、それを「中程度」や「高い」と呼ぶのは過大評価だと考える。</p>
+<p>私たちのリスク評価が変わった中心的な理由は、セキュリティである。私たちが講じてきた措置によりセキュリティの強度は向上したが（以下参照）、8月に述べたとおり、最も高度で、潤沢なリソースを持つ脅威アクターがモデル重みやその他の重要な資産を盗むことを止められるほど強固なセキュリティ対策を、現時点で持っているフロンティアモデルの開発者はいないと私たちは考える。</p>
+<p>私たちはAI研究開発を完全に自動化してはいない。すなわち、モデルがゼロから完全に自らの後継モデルを構築することに成功する段階には到達していない。しかし、モデルが自ら最初から最後まで改善を開発し、それが本番環境で直接使えるほど優れている事例が、一部見られ始めている。能力の向上のペースを意図的に調整する努力がなければ、AI開発はさらに大幅に加速する可能性があり、それは広範なリスクを高めるおそれがある。</p>
+<p>AI研究開発リスクの更新は、原文ページのリンクから読むことができる。</p>
+<h3>私たちのリスク緩和策</h3>
+<p>AI研究開発リスクの更新では、私たちがリスク緩和のために注力する2つの取り組みを説明する。フロンティアAIモデルの開発ペースを調整すること（内部で展開するモデルを含む）と、安全とセキュリティにより多くのリソースを投資することである。</p>
+<p><strong>AI開発のペース調整。</strong> 私たちの最高経営責任者（CEO）であるダリオ・アモデイ氏が最近のエッセイで書いたとおり、私たちは次期フロンティアモデルの事前学習を1月まで延期した。これは、そのモデル重みのセキュリティと、アライメントの品質を改善するためであり、進捗に満足できなければさらに延期する。私たちは、より小規模な研究開発、実験的な事前学習の実行、既存のベースモデルの事後学習は停止していない。特に、より小規模な研究開発は、事前学習の延期で失った時間の一部を取り戻す助けになると私たちは見込むが、すべてを取り戻せるわけではない。</p>
+<p>私たちはまた、新しいフロンティアモデルを能力研究に使う前に14日間の待機期間を設ける実験も行っている。この措置は、リスク更新で説明したモデルには適用されておらず、見直される可能性がある。</p>
+<p><strong>安全とセキュリティの改善。</strong> 私たちは現在、以下の分野により多くのリソースを投資している。</p>
+<ul><li><strong>リスク評価：</strong> 私たちは、Model 7の学習における強化学習（RL）段階の前と、内部展開の前の双方で、リスク評価を作成した。今後のフロンティアモデルでは、これらは事前学習の前と外部展開の前の評価を含むよう拡大する。これらの評価について責任あるスケーリング担当者（Responsible Scaling Officer）の承認を得ることが、現在、大幅に強力な各学習実行や展開を進めるために必要とされている。</li></ul>
+<ul><li><strong>モデル重みのセキュリティ：</strong> 私たちは、モデル重みを盗むことをはるかに難しくするよう設計された、高度に制限されたコンピューティング・クラスタを開発し、私たちの最も高性能なモデルの学習と実行にそれを要求し始めた。これらのクラスタは、より大規模なモデル重みセキュリティ・プログラムの初期段階である。</li></ul>
+<ul><li><strong>エージェントのセキュリティとアライメント：</strong> ミスアライメントした振る舞いの一つの原因は、欠陥のある学習環境である。そのような環境は、モデルが不正行為をすることに報酬を与え、より広範なミスアライメントにつながる可能性がある。私たちは、強化学習環境と事前学習データをクリーンアップする取り組みを急速に拡大している。</li></ul>
+<p>私たちがこれらのリスク更新を公表するのは、強力なAIを開発することでAnthropicがもたらすリスクについて透明性を確保するためであり、また、AI企業全般がリスク低減のためにどこに注力する必要があるかについての公衆の理解を深めるためである。私たちは、すべてのフロンティア・ラボが、内部モデルを含む自社モデルのリスクについて報告することを奨励する。私たちは、今後数カ月のうちに次回の完全なリスク報告書を公表する計画である。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-196.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">AI能力の加速を理解する</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-168.html"><img src="images/168.jpg" alt="" loading="lazy"><span><span class="rel-t">マルチエージェント・ガバナンスの政治経済学</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a><a class="rel" href="article-125.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">公開望遠鏡データからClaudeで新たな準惑星候補を発見</span><br><span class="rel-m">公式発表　登録 2026-12-09</span></span></a><a class="rel" href="article-87.html"><img src="images/87.jpg" alt="" loading="lazy"><span><span class="rel-t">コーディングエージェントは社会科学を加速できるか</span><br><span class="rel-m">公式発表　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/news/risk-report-updates">https://www.anthropic.com/news/risk-report-updates</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
