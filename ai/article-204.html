@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AlphaFold Kinome：細胞内部の配線を地図化する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AlphaFold Kinome：細胞内部の配線を地図化する</h1>
+<p class="title-en">AlphaFold Kinome: Mapping the internal wiring of the cell</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-11</span><span>原文 2026-12-10</span><span>AlphaFold Kinome team</span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="204" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Google DeepMindは、キナーゼがタンパク質のオンとオフを切り替えて細胞の意思決定を調整する仕組みを予測する新モデル「AlphaFold Kinome」を発表した。AlphaFold 3を基盤とし、全長タンパク質と補因子を三次元で一体としてモデル化することで、ペプチドスクリーニングでは捉えられない相互作用を予測する。ヒトでは既知のキナーゼが平均で上位12位以内にランクされ、酵母でも訓練データなしに高い精度を示した。EMBL-EBIと共同で、ヒトと5つのモデル生物について1億5,000万件を超える予測をAlphaFold Databaseで公開する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>AlphaFold 3を基盤に、キナーゼが標的タンパク質のリン酸化部位を制御する仕組みを予測するAlphaFold Kinomeを発表した</li><li>種全体で既知のリン酸化部位の95％超について、どのキナーゼがスイッチを切り替えるかは依然として分かっていない</li><li>ヒトの372種の活性型セリン／スレオニンキナーゼに対する評価で、既知のキナーゼは平均で上位12位以内にランクされ、ウェットラボのペプチドスクリーニングの上位33位を上回った</li><li>信頼度を示す2つのスコア（ペアワイズ相互作用確率と部位信頼スコア）を併せて提示し、低信頼の部位では予測への依存を避けるよう促す</li><li>ヒトとマウスのデータのみで訓練しながら、分裂酵母でも訓練例ゼロで真のキナーゼの順位の中央値が4位となり、生細胞実験でも新たな標的が確認された</li><li>ヒトと5つのモデル生物について1億5,000万件を超える予測をAlphaFold Databaseで公開し、Google Antigravity向けのScience Skillも提供する</li></ul>
+<p>新たなモデルは、キナーゼがタンパク質のオンとオフを切り替えて細胞の意思決定を調整する仕組みを予測し、疾患への理解を深める助けとなる。</p>
+<p>本日、生命の細胞内メッセージングネットワークを明らかにする新しい分子生物学モデル「AlphaFold Kinome」を紹介する。生物学の根本的な課題の一つは、細胞が温度や食物の不足といった外部条件の変化や、細胞ストレスやDNA損傷といった内部シグナルを、どのように解釈し、応答するかを解明することである。AlphaFold 3を基盤として構築したAlphaFold Kinomeは、細胞のシグナル伝達酵素であるキナーゼ（総称してキノームと呼ばれる）が、その応答を調整する分子スイッチをどのように切り替えるかを予測する。これにより、細胞がどのように機能するか、そしてがんなどの疾患のメカニズムをよりよく理解できる。</p>
+<p>欧州分子生物学研究所（European Molecular Biology Laboratory、EMBL）の欧州バイオインフォマティクス研究所（European Bioinformatics Institute、EMBL-EBI）とともに、ヒトと5つのモデル生物の6種について、1億5,000万件を超えるキナーゼシグナル伝達の予測をAlphaFold Databaseで公開する。あわせて、Google Antigravity向けのAlphaFold Kinome Science Skillも公開する。</p>
+<h2>タンパク質構造を通じて細胞シグナル伝達を解読する</h2>
+<p>キナーゼは、標的タンパク質の特定の部位に化学的なリン酸基のタグを付着させることで、そのタンパク質に作用する。現時点では、どのキナーゼが特定のタンパク質を修飾するかを決定的に確認するには、複雑で時間のかかるウェットラボのアッセイが必要である。より速い近似的な方法もある。キナーゼを1つずつ調べ、ペプチドと呼ばれる短いタンパク質断片に対して試験する方法であり、そこからキナーゼとタンパク質の相互作用を予測できる。</p>
+<p>しかし、この短いペプチドによるスクリーニングでも時間と費用がかかり、全長タンパク質が三次元空間でどのように折り畳まれ、出会うかを完全には捉えられない。AlphaFoldのような人工知能（Artificial Intelligence、AI）モデルにより、タンパク質の三次元構造を正確に予測できるようになった。しかし、これらの予測は、タンパク質が生体内でどのように一時的に相互作用するかを示すものではない。</p>
+<p>その結果、種全体で既知のタンパク質リン酸化部位の95％超について、科学者は依然として、どのキナーゼがスイッチを切り替えるのかを知らない。細胞のこの配線図がなければ、細胞が成長するか、分裂するか、DNA損傷を修復するかといった複雑な意思決定をどのように調整するかをたどることはできず、誤ったシグナル伝達ががんなどの疾患をどのように引き起こすかも理解できない。</p>
+<p>AlphaFold Kinomeにより、細胞の配線図の地図化を始めることができる。生物全体でキナーゼがタンパク質をどのように制御するかを予測し、短命なキナーゼ相互作用のそれぞれについて信頼度スコアも示すことで、静的な構造からネットワーク生物学へと進む。そのために、このモデルはAlphaFold 3を活用し、キナーゼ、全長の標的タンパク質、そして不可欠な化学的補因子を、三次元空間で一体としてモデル化する。</p>
+<p><strong>AlphaFold Kinomeは、この配線における欠けたつながりを予測する。その大半は依然として未知である。</strong> 細胞は、成長の合図やDNA損傷などのシグナルを、標的タンパク質のオンとオフを切り替えるキナーゼの連鎖を通じて伝える。</p>
+<p>このモデルは複数の構成要素を三次元で相互作用する単一の単位として見るため、キナーゼとタンパク質基質の間の遠位のドッキング相互作用など、ペプチドスクリーニングでは捉えられない物理的効果を捉えることができる。</p>
+<p>実験データが最も豊富な領域でモデルを試験するため、未知のヒトの部位について、活性型のヒトのセリンキナーゼとスレオニンキナーゼ全372種に対して評価した。これらの酵素は、細胞のリン酸基タグの90％超を付加する。AlphaFold Kinomeは、ウェットラボのペプチドスクリーニングと、主要な配列ベースのモデルの両方を上回った。</p>
+<h2>科学者が信頼できる最先端の予測</h2>
+<p>単一のタンパク質標的部位は、1つまたは複数のキナーゼによって制御されうる。各部位について、AlphaFold Kinomeはすべての候補キナーゼを、最も可能性が高いものから最も可能性が低いものへ順位付ける。最高位にランクされた既知のキナーゼがこれらの順位のどこに現れるかを測定したところ、試験した部位では、既知のキナーゼは通常、上位12件の予測の中に現れることが分かった。これに対して、ウェットラボのペプチドスクリーニングでは上位33件であった。これにより、生物学者が試験する必要がある候補の典型的な絞り込みリストを、ほぼ3分の2削減できる。</p>
+<p>もっとも、すべての部位が同じように予測しやすいわけではない。ある部位では正しいキナーゼがリストの最上位近くに位置する一方、他の部位では判定がはるかに難しい。AlphaFold Databaseと同様に、AlphaFold Kinomeは順位とともに2つのスコアを提示し、モデルが予測に自信を持つ場合と、慎重になるべき場合を生物学者が判断する助けとする。</p>
+<ul><li><strong>ペアワイズ相互作用確率（Pairwise interaction probability）</strong>：個々のキナーゼが特定の標的部位にどの程度強く一致するかをスコア化する。</li><li><strong>部位信頼スコア（Site trust score）</strong>：タンパク質部位の上位10件の最有力キナーゼの中に、真のキナーゼパートナーが何件現れるかを推定し、Very Low（非常に低い）からVery High（非常に高い）までの5段階に分類する。部位信頼スコアが高いほど、モデルの予測に対する信頼度が高いことと相関する。</li></ul>
+<p>モデルの信頼できる上位4段階には、カタログ化されたヒトタンパク質部位のおよそ80％が含まれる。ヒトのVery High信頼段階では、真のキナーゼは順位の中央値で5位に達し、グラウンドトゥルース（正解データ）の精度に近づく。</p>
+<p>これらの信頼度スコアにより、研究者は実験室で試験すべきキナーゼと標的のペアに優先順位を付けることができる。重要なのは、Very Low信頼の部位では、信頼段階が、科学者に弱い推測に頼るよう促すのではなく、予測を棄権すべき対象として示すことである。ヒトの質量分析測定全体で、低信頼スコアはノイズの多い実験室での検出と相関していた。そのため、棄権は、弱い予測だけでなく実験上のアーティファクトを追うことからも科学者を守ることができる。</p>
+<h4>AlphaFold Kinomeは、ウェットラボのペプチドスクリーニング、配列ベースのモデル、汎用のAlphaFold 3を上回り、信頼度に裏付けられたキナーゼ順位を示す</h4>
+<p>AlphaFold Kinomeは、試験した部位について、372の候補の中から既知のキナーゼを平均で上位12位以内にランクする。数値が小さいほど良い。</p>
+<p>AlphaFold Kinomeは自らの信頼度をスコア化する。信頼度が高まるにつれて予測は向上し、最も信頼度の低い部位については推測せず、その旨を示す。</p>
+<h2>10億年を超える進化をまたぐ経路の再構築</h2>
+<p>キノーム全体を対象とするペプチドスクリーニングは資源を大量に消費するため、歴史的にヒトとマウスのキナーゼに偏ってきた。このことは、他の生物についてはシグナル伝達マップがほとんど存在しないことを意味する。AlphaFold Kinomeはヒトとマウスのデータのみで訓練されたにもかかわらず、キナーゼが標的を認識する仕組みに共通する三次元の物理を学習する。そのため、これまで見たことのない種のシグナル伝達も予測できる。</p>
+<p>この汎化能力を示すため、哺乳類から10億年以上前に分岐し、タンパク質配列の類似性がほとんど共有されていない生物である分裂酵母<em>Schizosaccharomyces pombe</em>のシグナル伝達の予測に、このモデルを用いた。</p>
+<p>酵母の訓練例がゼロであるにもかかわらず、AlphaFold Kinomeはペプチドスクリーニングによる予測を上回り、活性型の酵母キナーゼ全109種の中で真のキナーゼを順位の中央値で4位に置き、信頼できる部位全体ではグラウンドトゥルースに近づく性能を示した。これは、酵母の標準的なシグナル伝達経路をゼロから復元し、保存された必須の細胞分裂経路における欠けたつながりを発見できるだけの精度である。</p>
+<p>それらの予測を生きた細胞で試験するため、フランシス・クリック研究所のポール・ナース卿（Sir Paul Nurse）の研究室と協力した。同研究室は、生きた分裂酵母を遺伝子操作し、必須の細胞分裂キナーゼであるArk1を、必要に応じて迅速にオフにできるようにした。Ark1をオフにしてから数分以内に、新たに予測された標的はリン酸基タグを失った。これらの生細胞実験により、染色体分離と核内RNAプロセシングに関与する、これまで結び付けられていなかった標的でリン酸基タグが急速に失われることが確認された。これは、細胞分裂の間にArk1がより広い役割を果たすことを示し、AlphaFold Kinomeが研究者による新しい生物学の発見を助けられることを示している。</p>
+<p><em>図：ストレス応答、栄養感知、有糸分裂への移行などの生物学的プロセスごとにグループ化した、6つのタンパク質キナーゼと基質の相互作用ネットワークを示す図。</em></p>
+<p><strong>生きた細胞でAlphaFold Kinomeの予測を試験する</strong> AlphaFold Kinomeは、酵母の標準的なシグナル伝達経路をゼロショットで復元した。破線の矢印は、これまで注釈が付けられていなかったつながりを示す。これには、生細胞実験によって裏付けられた、細胞分裂キナーゼArk1の新たに予測された標的が含まれる。</p>
+<h2>6種にわたる新しい生物学の解明</h2>
+<p>これらの予測を世界中の科学者が広く利用できるようにするため、AlphaFold Databaseにおいて、ヒトと5つのモデル生物（マウス、キイロショウジョウバエ、線虫、出芽酵母、分裂酵母）について、事前に計算したAlphaFold Kinomeの予測を、非商用の研究目的で無償で公開する。</p>
+<p>データベースでは、関連する三次元タンパク質構造上のリン酸基タグ部位には、順位付けされ信頼度スコアが付けられた候補キナーゼの絞り込みリストも含まれるようになる。これにより、シグナル伝達経路をゼロから地図化する助けとなる。</p>
+<p>三次元化学は、キナーゼが標的を修飾できるかどうかを示す。しかし、生きた細胞の内部では、両方のタンパク質が適切な組織、区画、時点でも出会わなければならない。Google Antigravity上のAlphaFold Kinomeスキルを用いることで、分子スケールをまたいで生物学をつなぐ助けとなる。解釈可能なAIエージェントは、三次元予測と、細胞の発現および局在データとを、AlphaGenomeなどの補完的モデルと組み合わせる。</p>
+<p>例えば、Antigravity内のGeminiエージェントに、AlphaFold Kinomeと公開されているがんデータセットを組み合わせる課題を与え、がん抑制遺伝子の変異がキナーゼシグナル伝達を通じて代謝制御因子にどのようにつながるかをたどらせた。その結果、ペプチドスクリーニングモデルでは見落としやすいキナーゼのつながりを持つ、生物学的に確立された経路が復元された。これは、研究者ががんの変異から、具体的で検証可能なシグナル伝達の仮説へ迅速に進めることを示している。</p>
+<h2>細胞を解読する</h2>
+<p>モデル化するキナーゼ全体にわたる予測確率の全セットを見るAlphaFold Kinomeの能力により、細胞シグナル伝達は進化をまたいで計算によって扱える研究分野となり、複雑な細胞がどのように機能するかをよりよく理解できるようになる。</p>
+<p>ゲノム、静的な三次元構造、動的なシグナル伝達ネットワークをつなぐことは、生物学を仮想細胞へ一歩近づけるものでもある。仮想細胞とは、数千の分子が統合された生きたシステムとしてどのように協働するかを予測するモデルである。</p>
+<p>AlphaFold Databaseへのこれらの新しい追加を研究者が活用し、地図化されていない経路を描き、数か月のスクリーニングを数日の的を絞った実験に変え、健康、農業、疾患にわたる生命への理解を深めることを楽しみにしている。</p>
+<h2>AlphaFold Kinomeについてさらに知る</h2>
+<ul><li>EMBL-EBI AlphaFold DatabaseでAlphaFold Kinomeの予測を探索する</li><li>プレプリントを読む</li><li>Google AntigravityでAlphaFold Kinomeスキルを探索する</li></ul>
+<h2>謝辞</h2>
+<p>中核となる研究は、Souradeep Basu、Michal Zielinski、Yannis Assaelが、フランシス・クリック研究所のJoseph Curranとポール・ナース卿（Sir Paul Nurse）とともに実施した。これにAnne Mottram、Natasha Latysheva、Josh Abramson、Nigel Leung、Zoi Tsangalidou、Charlie Taylor、Sebastian Nowozin、Lindsay Willmore、Andrew Cowie、Akvilė Žemgulytė、John Jumper、Demis Hassabis、Pushmeet Kohliからの貢献と指導があり、Google DeepMindとIsomorphic Labsの同僚からの幅広い支援があった。</p>
+<p>実験面の支援をいただいたフランシス・クリック研究所の質量分析・プロテオミクス科学技術プラットフォームに感謝する。また、これらのキノーム予測を統合しホストしたEMBL-EBIのSameer Velankar、Jen Fleming、そしてAlphaFold Database、PDBe、UniProtの各チームに感謝する。</p>
+<p>また、支援、エンジニアリング面の貢献、フィードバックをいただいたŽiga Avsec、Adam Gayoso、Ali Cowen-Rivers、Agata Laydon、Joshua Pan、Matteo Perino、Alexander Karollus、Kyle Taylor、Augustin Žídek、James Spencer、Jacob Kelly、Jean-Baptiste Lespiau、Sebastian Bodenstein、Sukhdeep Singh、Abi Ramanan、Uchechi Okereke、Francesca Pietra、Rebecca Cripps、Risha Patel、Elisa Wongにも感謝する。</p>
+<p>最後に、この研究を伝える専門知識を提供いただいたAdriana Fernandez Lara、Alex Wilkins、Chris Kwaku-Abdullahi、Danielle Breen、Dimple Vijaykumar、Evie Gray、Kathryn Seager、Muinat Abdulに感謝する。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-203.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Gemini Transcribe 1：精度を高めたAI音声テキスト変換</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-202.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Chromeでもっと多くのことをこなす ― スキルへの3つのアップデート</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-201.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">米国医師会が医療従事者にGoogleのAI研修を提供</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-200.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">SynthID Detectorの新しい更新</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
