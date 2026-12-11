@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>歴史的権利、ですよね――北京の調査活動がその主張を明確にしつつある</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>歴史的権利、ですよね――北京の調査活動がその主張を明確にしつつある</h1>
+<p class="title-en">Historic, Right? Beijing’s Surveys May be Clarifying its Claims</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-12</span><span>原文 2026-12-11</span><span>Monica Sato</span><span>Asia Maritime Transparency Initiative (AMTI)</span></div>
+<img class="hero" src="images/252.jpg" alt="歴史的権利、ですよね――北京の調査活動がその主張を明確にしつつある">
+<button class="fav-btn fav-btn-text" type="button" data-id="252" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>北京が最近の南シナ海での調査活動を擁護したことは、その曖昧な「歴史的権利」の主張の重要な一要素を明確にしつつある可能性がある。すなわち北京は、九段線の内側全域において、近隣諸国の排他的経済水域（EEZ）内を含め、沿岸国の許可なく海洋科学調査を行う権利を主張している。12月5日、中国の調査船「探索2号」の調査をめぐって緊張が高まり、中国海警局が調査を妨げようとしたフィリピンの哨戒船に放水砲を使用した。在マニラ中国大使館はこの調査を「正当な海洋科学調査活動」と表現し、中国の「管轄」の下にある海域で行われたため通報も許可申請も行わなかったと説明した。しかし、探索2号の航跡の大部分は、台湾やプラタス島（東沙島）を起点とする中国のEEZ主張によっても、またスカボロー礁を起点とする希望的な主張によっても説明できない。残る根拠は2016年の南シナ海仲裁判断で退けられた「歴史的権利」しかなく、北京が九段線をその権利主張の境界とみなし、その内側では沿岸国の海洋科学調査に関する権利を無視することも辞さないかのような姿勢が見える以上、同様の調査は今後も近隣諸国との緊張を高め続ける公算が大きい。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>在マニラ中国大使館は、探索2号の調査を軍事活動ではなく「正当な海洋科学調査活動」と明言した。これにより、この調査には軍事活動に認められる寛大な例外ではなく、国連海洋法条約（UNCLOS）の明確な法制度が適用されることになる。中国の調査としては異例の明確化である</li><li>UNCLOSの下では、EEZにおける海洋科学調査は沿岸国の同意を得て行わなければならず、事前通報が求められ、その他の条件を遵守する義務が課せられる。中国は、当該海域が中国の「管轄」の下にあるとして、通報も許可申請も行わなかったと説明した</li><li>探索2号の調査が九段線と重なった最南東端は示唆的であり、そこでは同船はルソン島からわずか45海里の地点にあった。一方、台湾からは182マイル、プラタス島からは195マイル離れており、スカボロー礁を起点とする希望的なEEZ主張では約250海里と遠すぎて裏付けられない</li><li>中国のEEZ主張では探索2号の調査範囲を説明できない以上、北京が援用し得る「管轄」は、仲裁裁判所に退けられた「歴史的権利」の主張しか残らず、その歴史的権利には今や明らかに、海洋科学調査を行う権利が含まれている</li><li>Starboard Maritime Intelligenceの船舶自動識別装置（AIS）データの分析によれば、2026年1月から12月初めにかけて、この海域で少なくとも10隻の中国の調査船が活動し、少なくとも79日間にわたって調査を実施した。そのうち58日は5月以降であり、フィリピンと日本の海洋境界画定協議の発表後に中国の海洋活動が活発化した時期と重なる</li></ul>
+<h2>歴史的権利、ですよね――北京の調査活動がその主張を明確にしつつある</h2>
+<p>北京が最近の南シナ海での調査活動を擁護したことは、その曖昧な「歴史的権利」の主張の重要な一要素を明確にする結果となっている可能性がある。すなわち北京は、九段線の内側全域において、近隣諸国の排他的経済水域（EEZ）内を含め、沿岸国の許可なく海洋科学調査を行う権利を主張しているのである。</p>
+<p>緊張が高まったのは、12月5日に中国の調査船「探索2号」（Tan Suo 2）が調査を行った際、中国海警局が、調査を妨げようとしたフィリピンの哨戒船に<a href="https://apnews.com/article/south-china-sea-philippines-coast-guard-us-334856ac8c7ea6da778720b4235db90d">放水砲を使用した</a>ためである。フィリピン政府と米国政府はいずれもこの調査を非難し、米国政府は在フィリピン米国大使リー・リプトンの声明を通じて、フィリピンのEEZ内における無許可の海洋科学調査であり、国連海洋法条約（UNCLOS）の下で違法だと表明した。</p>
+<p>無許可の<a href="https://www.csis.org/analysis/chinas-weaponization-dual-use-research-vessels-undersea-data-dominance">中国の調査</a>に対する懸念は、<a href="https://features.csis.org/hiddenreach/china-indian-ocean-research-vessels/">軍事情報の収集</a>に寄与し得る点を含め、<a href="https://amti.csis.org/a-survey-of-marine-research-vessels-in-the-indo-pacific/">新しいものではない</a>。しかし、<a href="https://x.com/Chinaembmanila/status/2129484957961933241">在マニラ中国大使館</a>は自国の行動を書面で擁護する中で、従来よりも明確な説明を示し、北京が九段線の内側のあらゆる場所で、許可なく海洋科学調査を行う権利を主張していることを示していた。</p>
+<p>同大使館の声明は、探索2号の調査を「正当な海洋科学調査活動」と表現している。この調査が軍事的なものではなく海洋科学調査であることが明示的に認められたことは、この調査には軍事活動に認められる寛大な例外ではなく、UNCLOSの明確な法制度が適用されることを意味する。中国の調査について、このような明確化がなされるのは異例である。</p>
+<p><a href="https://www.un.org/depts/los/convention_agreements/texts/unclos/part13.htm">UNCLOS</a>の下では、EEZにおける海洋科学調査は沿岸国の同意を得てのみ行うことができ、事前通報が求められ、その他の条件を遵守する義務が課せられる。これらの規定と引き換えに、沿岸国は一般に、提案された調査が特定の禁止事項に抵触する場合を除き、同意を与えることが期待されている。</p>
+<p>同大使館によれば、中国は、関係海域が中国の「管轄」の下にあると考えるため、通報も許可申請も行わなかった。しかし、これはUNCLOSの合理的な解釈の下では成り立たない。技術的に言えば、調査海域は、北京が領有権を主張し台北が統治するプラタス島（東沙島）と台湾を起点とする、境界未画定のEEZ主張の最大範囲である200海里の内側に一応は入る。しかし調査の大部分は、それらの主張とフィリピンのEEZとの間に引き得るどの中間線から見ても、はるかに外側で行われた。調査が九段線と重なった最南東端は示唆的であり、そこでは探索2号はルソン島からわずか45海里の地点にあった一方、台湾からは182マイル、プラタス島からは195マイル離れていた。この地点はまた、スカボロー礁を起点とする希望的なEEZ主張で裏付けるには遠すぎる（約250海里）。もっとも、そのようなEEZ自体、2016年の南シナ海仲裁判断で明確に退けられている。</p>
+<p>探索2号の調査範囲を覆うことのできる妥当な中国のEEZ主張が存在しない以上、北京が援用し得る「管轄」は「歴史的権利」の主張しか残らない。そして現在では、その歴史的権利には明らかに、海洋科学調査を行う権利が含まれている。ただし、この発想そのものは仲裁裁判所によって退けられている。調査の航跡は、中国が九段線をその歴史的権利の主張の境界とみなしていることを<a href="https://amti.csis.org/holding-the-line-chinas-expanding-patrols-around-scarborough-shoal/">改めて</a>示唆している。中国は2016年以降、九段線に関する公の議論を避けてきたにもかかわらずである。</p>
+<p>北京は近年、南シナ海における<a href="https://maritime-executive.com/article/philippines-tracks-increasing-number-of-chinese-research-vessels">調査活動を活発化させて</a>おり、フィリピンのEEZ北西部もその対象に含まれる。Starboard Maritime Intelligenceの船舶自動識別装置（AIS）データの分析によれば、2026年1月から12月初めにかけて、この海域で少なくとも10隻の中国の調査船が活動し、少なくとも79日間にわたって調査を実施した。そのうち58日は5月以降のものである。5月には、フィリピンと日本の海洋境界画定協議の発表の後で、ルソン海峡の東西両側における中国の海洋活動が<a href="https://amti.csis.org/as-tokyo-and-manila-talk-boundaries-beijing-breaks-them/">活発化した</a>。また、これらの調査船のうち数隻は、九段線を事実上の境界として扱っているように見える。九段線内側の海域では、EEZにおける海洋科学調査に関する沿岸国の権利を無視することも辞さないかのような姿勢が見える以上、北京の調査は今後も東南アジアの近隣諸国との緊張を高め続ける公算が大きい。</p>
+<p>（訳注：原文には調査海域を示す地図画像2点が掲載されている。本文テキストには図中の注記は含まれない。）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-214.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">北ナトゥナ海の共同開発は国連海洋法条約上の暫定取極ではない</span><br><span class="rel-m">CSIS　登録 2026-12-10</span></span></a><a class="rel" href="article-241.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">外国敵対勢力がAI・テクノロジー企業を標的としている――防御を固めるべき時である</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a><a class="rel" href="article-240.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">英国の国家サイバー行動計画は過去を見ている——いまこそ未来を見据えるべき時である</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a><a class="rel" href="article-239.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">レバノンにおけるヒズボラの武装解除：政府一体型のアプローチ</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://amti.csis.org/historic-right-beijings-surveys-may-be-clarifying-its-claims/">https://amti.csis.org/historic-right-beijings-surveys-may-be-clarifying-its-claims/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
