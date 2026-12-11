@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>F-16の喪失、別の米戦闘機によるレーダー・ロックが関与した可能性</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>F-16の喪失、別の米戦闘機によるレーダー・ロックが関与した可能性</h1>
+<p class="title-en">F-16 Loss May Have Involved Radar Lock By Another U.S. Fighter</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-12</span><span>原文 2026-12-10</span><span>Thomas Newdick</span><span></span></div>
+<img class="hero" src="images/249.jpg" alt="F-16の喪失、別の米戦闘機によるレーダー・ロックが関与した可能性">
+<button class="fav-btn fav-btn-text" type="button" data-id="249" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>12月4日にホルムズ海峡付近で失われた米空軍F-16について、別の米軍機が誤ってこの戦闘機を目標とした結果であった可能性がますます高まっていると、CNNの新たな報道が伝えた。国防総省はまだ確認していないが、2人の米当局者によれば、別の米軍パイロットが目視識別（VID）を確立しないままF-16を敵性と誤認し、レーダーでロックオンしたとみられる。特に重要なのは、そのパイロットが実際には武器を発射しなかった可能性がある点であり、F-16のパイロットがなぜ脱出したのか、機体が損傷したのか、別の飛行中の緊急事態が発生したのか、あるいは回復不能な状況に追い込まれたのかが問われている。調査では、F-16のレーダー警戒・電子戦装備や敵味方識別（IFF）装置が正常に機能したのか、標的とした側のパイロットが情報を誤って解釈したのか、人為的要因と技術的要因の組み合わせであったのかが焦点となる。イランの無人機やミサイルの脅威、多国籍軍や無人機、民間航空が混在する混雑した戦闘環境も、誤認の背景として指摘されている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>CNNによれば、12月4日のF-16喪失は、別の米軍パイロットが目視識別を確立せずにF-16を敵性と誤認し、レーダーでロックオンした結果であった可能性が高まっている。当時、空中に対敵火力はなかったという</li><li>ロックオンしたとされるパイロットは、実際には武器を発射しなかった可能性があり、F-16のパイロットが脱出した正確な理由は未解明である。米中央軍はこれまで「誤った標的化（incorrect targeting）」と表現していた</li><li>F-16のレーダー警戒受信機は本来、味方による「ブルー・ロック」を知らせるはずだったが、警戒装備が故障したのか、標的とした側が情報を誤解釈したのか、双方の要因が重なったのか、調査担当者はまだ特定できていない</li><li>イランの無人機・ミサイル脅威、同盟国の同時作戦、多数の無人機、民間航空活動、電子戦による妨害が重なる混雑した環境が、誤認のリスクを高めていた可能性がある</li><li>1994年4月14日のイラク北部でのF-15によるUH-60ブラックホーク2機撃墜（26人死亡）や、2024年12月22日の紅海での巡洋艦ゲティスバーグによるF/A-18F誤射など、友軍相撃の前例は、複数の安全装置が同時に機能不全に陥り得ることを示している</li><li>今後の調査では、標的とした航空機、F-16の電子警戒・識別システム、脱出に至った正確な状況、既存の識別手順が守られたかどうかが焦点となり、残骸の回収が重要になる可能性がある</li></ul>
+<p>12月4日にホルムズ海峡付近で失われた米空軍のF-16について、別の米軍機が誤ってこの戦闘機を標的とした結果であった可能性がますます高まっている。CNNの新たな報道によるものである。国防総省による確認はまだなされていないが、浮かび上がってきた経緯は、極めて複雑な作戦環境における航空機識別の潜在的に深刻な破綻を指し示している。</p>
+<p>「友軍相撃（フレンドリー・ファイア）」事案の可能性を最初に提起したのは『エア・アンド・スペース・フォーシズ・マガジン』であった。そして今回、この事案に詳しい2人の米当局者がCNNに対し、別の米軍パイロットが、目視識別（VID）をまず確立することなく、F-16を敵性と誤認し、自機のレーダーでロックオンしたようだと語った。交戦規定によっては、VIDがないことはまったく異例というわけではない。同時に、VIDは、ほぼすべての米戦闘機が搭載する標的化ポッドを用いることで、昼夜を問わず、より長距離からでも得ることができる。標的とされたF-16は、その後、低高度で機動し、パイロットが脱出した。情報源によれば、当時、空中に対敵火力はなかったという。</p>
+<p><em>米中央軍の責任地域における米空軍のF-16。2026年9月24日。米空軍写真、ティファニー・A・エメリー技術軍曹撮影</em></p>
+<p>特に重要な詳細の一つは、F-16にロックオンしたと報じられるパイロットが、実際には武器を一度も発射しなかった可能性があることである。このことは、正確には何がF-16のパイロットに脱出を促したのか、機体が損傷を負ったのか、別の種類の飛行中の緊急事態を経験したのか、あるいはこの遭遇の間に回復不能な状況へ追い込まれたのかについて、重要な疑問を提起する。</p>
+<p>米中央軍はこれまで、この事案を、別の米軍機による「誤った標的化（incorrect targeting）」と表現したものに起因するとしていた。パイロットは無人艇（ドローン・ボート）によって無事救助され、健康状態は良好であると報じられた。</p>
+<p>&gt; ホルムズ海峡上空で撃墜されたF-16ジェット機についてトランプ大統領：「パイロットは無事だ……まだ正確には分かっていない。被弾したのかもしれないし、機体自体に何らかの問題があったのかもしれない」&gt; ――CSPAN（@cspan）、2026年12月5日</p>
+<p>より一般的な「友軍相撃」ではなく「誤った標的化」という表現があえて使われたことは、実際に何が述べられているのかについて疑問を生じさせた。しかし、武器が発射されなかったというのが事実であったとすれば、この表現はずっと理にかなうものとなる。</p>
+<h2>電子警戒システムと識別の失敗</h2>
+<p>最新の報道は、F-16に搭載された電子戦装備およびレーダー警戒装備の役割について疑問を提起している。</p>
+<p>この航空機の自己防御スイートは、理論上は、自機を追尾する航空機その他のシステムが発生させるレーダー放射を検知できるはずである。これらのシステムは、パイロットがレーダー脅威の性質を評価する助けにもなるはずである。とりわけ、ロックオンされたF-16は、これは敵性ではなく味方による「ブルー・ロック」であることをパイロットに知らせるはずであった。</p>
+<p>しかしCNNは、調査担当者が、F-16の警戒装備が故障したのか、標的とした側のパイロットが提示された情報を誤って解釈したのか、それとも人為的要因と技術的要因の組み合わせがこの事案に寄与したのかを、まだ特定できていないと報じている。</p>
+<p><em>米空軍のフライトチーフが、日本の三沢基地で米空軍F-16にレーダー警戒受信機の後部カプラーを取り付ける。2023年8月9日。米空軍写真、エリカ・A・ウーレバー・スタッフ軍曹撮影</em></p>
+<p>敵味方識別（IFF）装置も、この方程式のもう一つの重要な要素である。これらのシステムは、電子的質問とトランスポンダー応答を用いて、味方の航空機を潜在的な敵対者と区別する助けとなる。しかし、これらは絶対確実なものではなく、識別応答がないこと、遅れること、あるいは曖昧であることは、その航空機が敵性であることを自動的に立証するものではない。</p>
+<p>交戦規定やその他の識別手順は、電子的識別が利用できない場合、あるいは決定的でない場合に、追加の安全策を提供することを意図している。</p>
+<p>したがって、この事案は、米軍と同盟国の部隊がともに作戦していた空域において、米戦闘機がなぜ潜在的な敵性目標として扱われるに至ったのかという根本的な疑問を提起する。</p>
+<h2>ますます混雑する戦闘環境</h2>
+<p>この事案を取り巻く状況は、何が誤っていた可能性があるのかを、ある程度説明するかもしれない。</p>
+<p>CNNの情報源は、頻繁なイランの無人機およびミサイルの脅威、同時に任務を実施する複数の同盟国空軍、多数の無人航空機、そして継続する民間航空活動によって特徴づけられる作戦環境を描写している。米軍はこの地域上空で複数の無人機を失っており、イランの防空体制は、高度に劣化した状態にあるとはいえ、なお存在している。</p>
+<p>最新の紛争以前から、この地域はこうした種類の事案で悪名高く、最も顕著なのは1988年に米海軍巡洋艦がイランの旅客機を撃墜した事件である。</p>
+<p>電子戦は、さらにもう一層の複雑さを加える。通信・航法システムに対するジャミング（妨害）、スプーフィング（欺瞞）、その他の種類の干渉は、航空機搭乗員が戦闘空間の信頼できる全体像を維持することをより困難にする。</p>
+<p>その結果として生じる環境は、パイロット、空中指揮統制プラットフォーム、そして地上配備の防空要員に多大な要求を課す。脅威は迅速に評価しなければならない場合がある一方で、同じ一般空域で作戦する航空機は、異なる任務、識別システム、通信態勢を持つ場合がある。</p>
+<p>混雑した戦闘空間は、地上配備の防空体制、海軍の防空システム、そして無人プラットフォームが関与する誤認の可能性も高める。</p>
+<p>F-16の事案は、複数の脅威と味方の航空機が同時に作戦しているとき、高度な航空機と確立された識別手順でさえ困難に直面し得ることを示している。</p>
+<h2>友軍相撃：現代の航空戦における根強い問題</h2>
+<p>TWZが以前に検討したとおり、米軍および同盟国の航空機が関与する友軍相撃事案は、決して前例がないわけではない。レーダー、電子的識別、データリンク、空中指揮統制システムの進歩は一部のリスクを低減したが、同士討ち（フラタリサイド）の可能性を排除したわけではない。</p>
+<p>最も顕著な例の一つは、1994年4月14日に起きた。米空軍のF-15戦闘機2機が、「プロバイド・コンフォート作戦」の間、イラク北部上空で米陸軍のUH-60ブラックホーク・ヘリコプター2機を誤って撃墜したのである。</p>
+<p>ヘリコプターは人道任務を実施しており、軍人やその他の当局者を乗せていた。E-3セントリー空中警戒管制システム（AWACS）機が、空中監視と調整を提供するために、より広い地域で作戦していた。</p>
+<p>AWACSプラットフォームが存在していたにもかかわらず、F-15の搭乗員は、ブラックホークが味方の航空機であることを認識していなかったようである。</p>
+<p><em>「プロバイド・コンフォート作戦」を支援するイラク上空での任務のために離陸する米空軍のF-15。パブリック・ドメイン</em></p>
+<p>その後の調査は、通信、電子的識別、空中調整、そして目視認識に関わる一連の失敗を特定した。F-15のパイロットはヘリコプターを電子的に識別しようと試みたが、成功しなかった。彼らは目視識別の試みも行ったが、調査担当者は後に、それが積極的（確実な）識別には不十分であったと判断した。</p>
+<p>AWACSの搭乗員はブラックホークの存在に関する情報を持っていたが、それを戦闘機パイロットに効果的に伝えることができなかった。</p>
+<p>この事案ではヘリコプターに搭乗していた26人全員が死亡し、高度な空中監視・識別システムが利用可能である場合でさえ、複数の安全策が同時に機能不全に陥り得ることが示された。</p>
+<p>この事件は、現在のホルムズにおける調査にとって特に関連の深い先例であり続けており、任務の成功と潜在的な破局との間の際どい紙一重の差を浮き彫りにしている。</p>
+<p>より最近の例は、2024年12月22日に紅海で起きた。米海軍巡洋艦「ゲティスバーグ」が、航空母艦「ハリー・S・トルーマン」へ帰還しつつあった米海軍のF/A-18Fスーパーホーネットを誤って交戦したのである。</p>
+<p>この事案は、空母打撃群に向けられた激しいフーシ派の無人機およびミサイル活動のさなかに発生した。</p>
+<p><em>「不朽の自由作戦（オペレーション・エンデュアリング・フリーダム）」を支援し、アラビア海北部を航行する巡洋艦「ゲティスバーグ」。米海軍、スコット・ミラー中佐撮影</em></p>
+<p>巡洋艦は、帰還しつつあったスーパーホーネットを敵性の対艦巡航ミサイルと誤認したようである。航空機は艦から発射されたミサイルに被弾し、搭乗員2人とも脱出を余儀なくされた。彼らはその後救助された。</p>
+<p>この事案が特に懸念されたのは、「ゲティスバーグ」が同じ作戦の間に、もう1機の味方のスーパーホーネットとも交戦しかけていたからである。</p>
+<p>その後のこの事案の検証では、運用的、手続き的、そして調整上の問題の組み合わせが浮き彫りになった。高い作戦テンポと、艦の戦闘情報センターに課された要求は、より広範な調査における重要な要素であった。</p>
+<p>紅海のエピソードと今月初めの事案の双方において、米軍部隊は、飛来する無人機やミサイルが恒常的な脅威であり、味方の航空機も近くで作戦している中で迅速な防御判断を必要とする環境で作戦していた。</p>
+<h2>現代技術でもリスクは排除できない</h2>
+<p>これらの事案を通じた繰り返しの主題は、高度な識別・標的化装備が、戦闘条件下での信頼できる識別に必ずしもつながるわけではないことである。</p>
+<p>IFF、レーダー警戒受信機、データリンク、空中監視プラットフォーム、そして統合防空ネットワークはいずれも状況認識に寄与する。しかし、それらは、装備が正しく機能すること、関連部隊の間で情報が共有されること、そして人員が自らのシステムの表示を正しく解釈することに依存している。</p>
+<p>連合（多国籍）作戦はさらなる複雑さをもたらす。同盟国の航空機や防空部隊は、異なる装備、通信手順、作戦ドクトリン、識別プロトコルを用いる場合がある。</p>
+<p><em>爆撃機任務部隊（ボマー・タスク・フォース）任務を支援し、サウジアラビア上空で米空軍のB-52Hストラトフォートレスを護衛する、サウジアラビア王国空軍のF-15 3機とタイフーン2機。2022年9月4日。米空軍写真、マイケル・A・リッチモンド上級空兵撮影</em></p>
+<p>電子戦は状況を悪化させ得る。ジャミングやスプーフィングは、パイロットや防空運用者が利用できる情報に干渉し得る一方で、無人機、巡航ミサイル、その他の兵器が関与する同時攻撃は、極めて過酷な防御環境を生み出し得る。</p>
+<p>目標を検知することと、それを積極的（確実）に識別することの間には、潜在的に重要な区別も存在する。現代のセンサーは、接近する物体について高度に詳細な全体像を提供できるが、それは、その物体が味方であるか敵性であるかを自動的に立証するものではない。</p>
+<p>明らかな脅威に迅速に反応しなければならない圧力は、人員が、友軍相撃交戦を防ぐことを意図した追加の確認よりも、目先の戦術的全体像に大きな比重を置く状況を生み出し得る。</p>
+<p>調査担当者は今、利用可能なレーダーデータ、通信記録、航空機の任務情報、そして関係者の証言を用いて、この事案を再構成するという課題に直面している。</p>
+<p>残骸の回収は特に重要となり得る。搭載装備や記録された計器データへのアクセスは、F-16が飛来するレーダー脅威を検知したかどうか、その識別システムが正常に機能していたかどうか、そして飛行の最終段階で何が起きたかを立証する助けとなり得る。</p>
+<p><em>2021年11月に地中海で墜落した後、海底で上下逆さまになった英国のF-35Bのソナー画像。クラウン・コピーライト</em></p>
+<p>航空機を回収できない場合、調査担当者はさらなる困難に直面することになる。</p>
+<h2>次に何が起きるのか</h2>
+<p>最も重要な未解明の疑問は、標的とした航空機、F-16の電子警戒・識別システム、そしてそのパイロットに脱出をもたらした正確な状況に関するものである。</p>
+<p>調査担当者は、既存の識別手順が守られたかどうか、そしてこの事案が、激しく争われる空域において米軍および同盟国の航空機が作戦をどのように調整するかにおける欠陥を露呈したかどうかを判断する必要がある。</p>
+<p>現時点では、この事案が主として人為的ミスの結果であったのか、装備の故障の結果であったのか、それとも複数の相互に結びついたシステムに関わる失敗の結果であったのかは明らかではない。</p>
+<p>&gt; 2/ 第一に、推測が役立つことはめったにないが、公式見解が近く得られる可能性は低そうである――そこで、以下に述べる。われわれが知らないこと：1️⃣ F-16同士は一緒に作戦していたのか、そうでなかったとしても、少なくとも互いの存在を認識していたのか？&gt; ――グレッグ・バグウェル（@gregbagwell）、2026年12月10日</p>
+<p>歴史的記録は、これらの可能性のうち複数が作用した可能性があることを示唆している。過去の友軍相撃調査は、単一の失敗点ではなく、技術的、手続き的、そして人為的要因の組み合わせを繰り返し特定してきた。</p>
+<p>ホルムズの事案は、航空戦の複雑さが、イランの航空機、ミサイル、無人機によってもたらされるリスクを超えたリスクを提示することを示している。この種の環境においては、目標を積極的（確実）に識別する能力は、それを検知し交戦する能力とまったく同じくらい重要であり続ける。</p>
+<p>著者への連絡先：thomas@thewarzone.com</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-251.html"><img src="images/251.jpg" alt="" loading="lazy"><span><span class="rel-t">サウジアラビアが砲弾市場で「すべてを買い尽くしている」、ウクライナの兵器メーカーが警告</span><br><span class="rel-m">The War Zone　登録 2026-12-12</span></span></a><a class="rel" href="article-250.html"><img src="images/250.jpg" alt="" loading="lazy"><span><span class="rel-t">中国、米国のバンカーバスターへの防護を狙う堅固な航空機シェルターを披露</span><br><span class="rel-m">The War Zone　登録 2026-12-12</span></span></a><a class="rel" href="article-248.html"><img src="images/248.jpg" alt="" loading="lazy"><span><span class="rel-t">オハイオ級潜水艦とE-6B、核抑止に全面的に特化した海軍の新たな艦隊へ移管</span><br><span class="rel-m">The War Zone　登録 2026-12-12</span></span></a><a class="rel" href="article-247.html"><img src="images/247.jpg" alt="" loading="lazy"><span><span class="rel-t">F-15、新アダプターでレーザー誘導ロケットを驚異の70発搭載可能に</span><br><span class="rel-m">The War Zone　登録 2026-12-12</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/f-16-loss-over-may-have-involved-radar-lock-by-another-us-fighter">https://www.twz.com/air/f-16-loss-over-may-have-involved-radar-lock-by-another-us-fighter</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
