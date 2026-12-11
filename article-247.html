@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>F-15、新アダプターでレーザー誘導ロケットを驚異の70発搭載可能に</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>F-15、新アダプターでレーザー誘導ロケットを驚異の70発搭載可能に</h1>
+<p class="title-en">F-15s Could Carry A Whopping 70 Laser-Guided Rockets With New Adapters</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-12</span><span>原文 2026-12-10</span><span>Joseph Trevithick</span><span></span></div>
+<img class="hero" src="images/247.jpg" alt="F-15、新アダプターでレーザー誘導ロケットを驚異の70発搭載可能に">
+<button class="fav-btn fav-btn-text" type="button" data-id="247" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米空軍は、AIM-9やAIM-120など空対空ミサイル用に設計された発射レールに7発入り70mmロケットポッドを搭載できるアダプターを公開した。これによりF-15は最大で両翼下に10基のポッド、計70発のレーザー誘導APKWS IIロケットを搭載できる可能性があり、ドローン迎撃任務での弾倉容量（マガジン・デプス）と費用対効果が大きく高まる。F-15Eでは既存の42発に28発を追加して交戦機会を計74回に増やす案も考えられ、F-15EXでは最大98発という試算も示されている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>米空軍が公開したアダプターにより、7発入り70mmロケットポッドを、もともとAIM-9やAIM-120などの空対空ミサイル用に設計された発射レールに搭載できるようになる</li><li>このアダプターを使えば、F-15は両翼下に各5基、計10基のポッドを搭載し、レーザー誘導のAPKWS IIロケットを最大70発携行できる可能性がある</li><li>F-15Eストライクイーグルは中東で既に6基のポッド（計42発）を搭載したドローン迎撃用の装備で作戦任務を1年以上飛んでおり、従来型空対空ミサイルと合わせた交戦機会は計50回に達する</li><li>主翼下パイロンの両側の発射レールにもポッドを追加できれば、AIM-9／AIM-120を4発減らす代わりにロケットが28発増え、F-15Eの交戦機会は計74回に増える。F-15EXでは最大14基のポッド、計98発という可能性も示されている</li><li>対空用に構成したAPKWS IIの価格は1発あたり約3万5,000ドルで、AIM-9Xの約45万ドル、AIM-120の約100万ドルと比べて大幅に安い</li><li>APKWS IIを対空迎撃体として使うには限界もある。交戦の全過程で目標にレーザーを照射し続けなければならず、発射後の機動性も乏しいため、対象はドローンや一部の亜音速巡航ミサイルなど、反応せず比較的安定した飛行経路を取る低性能目標に限られる</li></ul>
+<p>米空軍は、7発入りの70mmロケットポッドを、AIM-9やAIM-120といった空対空ミサイルを発射するために当初設計された発射レールに搭載できるようにするアダプターを公開した。これにより、レーザー誘導の先進精密攻撃兵器システムII（Advanced Precision Kill Weapon System II：APKWS II）ロケットをさらに大量に搭載する選択肢が開ける。APKWS IIは、とりわけドローン迎撃任務で価値が高い可能性がある。例えば、このアダプターを使えば、F-15は両翼下に各5基、計10基のポッドを搭載し、ロケットを合計70発携行できるようになる可能性がある。</p>
+<p>アダプターを取り付けたロケットポッドは、本記事冒頭の写真の一部にも写っており、下にも掲載している写真に写っている。この写真は本日、空軍参謀総長ケネス・S・ウィルスバック大将のX公式アカウントを通じて公開された。</p>
+<p><em>米空軍（USAF）</em></p>
+<p>「我々の戦闘員を支援するため、（フロリダ州の）エグリン（空軍基地）では非常に重要な試験任務が行われている！」と、Xへの添付投稿には書かれている。「計測されたリスクを取り、迅速に行動する空軍兵士たちに感謝する」</p>
+<p>写真には、スタンドの上に展示された、アダプター付きのLAU-131系列ロケットポッドが1基写っている。背景には、アダプターを装備した別のポッドが、F-15Cイーグル戦闘機の右翼下のミサイルレールに搭載されているのが見える。この機体は、右翼下の主パイロンにある三連装イジェクターラック（TER）にも、少なくともさらに2基のLAU-131を搭載している。ポッドは、内蔵のラグ（懸架用突起）を使ってTERやその他の標準的な爆弾ラックに取り付けることができる。</p>
+<p>スタンド上のポッドをより近くで見た写真。アダプターがよりよく分かる。<em>米空軍（USAF）</em></p>
+<p>このロケットを、特にF-15Cに統合する計画があるかどうかは不明である。空軍はF-15C全機の段階的退役を進め続けているが、試験・評価部門を含め、なお多数が現役にある。そのうち少なくとも1機は、エグリンを拠点とする第96試験航空団で今も飛行している。TWZは、このアダプターとその開発状況についてさらに詳しい情報を求めて取材している。</p>
+<p>第96試験航空団は、エグリンの他の組織とともに、近年、空対空の役割でAPKWS IIロケットを運用できる空軍機の数を拡大する取り組みに深く関わってきた。中東におけるドローンの脅威に対応する追加能力を求める緊急の需要が、主要な推進力となってきた。航続距離の長い片道攻撃型ドローンは、その地域、そして世界の他の紛争地帯でも増えつつある地域で、防衛側を圧倒するために大規模な波状攻撃で用いられることが多い。</p>
+<p>空軍のF-16Cバイパーが空対空APKWS II能力を最初に獲得したが、その後、F-15Eストライクイーグルがこの取り組みの特に焦点となった。TWZは昨年、この2つの進展を最初に報じ、空中と地上の双方で対ドローン兵器としてAPKWS IIの使用が拡大している状況を注視してきた。実際に戦闘でドローンに対してAPKWS IIを最初に使用したのはウクライナだったが、それは地対空モードでの使用だった。</p>
+<p>2025年2月、中東のどこかで哨戒飛行中の米空軍F-16C。前方の機体はAIM-9MおよびAIM-9Xサイドワインダーと、AIM-120を搭載している。後方の機体は、AIM-9X、AIM-120、そしてAPKWS IIロケットを搭載している。<em>米空軍（USAF）</em></p>
+<p>F-15系列という具体的な文脈では、ストライクイーグルは1年以上にわたり、APKWS IIロケットを大量に搭載して中東で作戦任務を飛行してきた。これまでに確認されている典型的なドローン迎撃用の搭載形態は、両翼下のパイロンに各3基、7発入りポッドを計6基搭載し、ロケットは合計42発となるものである。これらの機体はさらに、それらのパイロンの両側に取り付けられた一対の発射レールに、AIM-9サイドワインダーとAIM-120先進中距離空対空ミサイル（AMRAAM）を組み合わせた従来型空対空ミサイルを最大4発搭載する。ストライクイーグルのコンフォーマル燃料タンクにあるステーションには、さらに4発のAIM-120を追加で搭載できる。これだけでも、F-15Eは空中目標と交戦する機会を合計で驚異の50回分、既に手にしている。</p>
+<p>中東に前方展開し、7発入り70mmロケットポッド6基、AIM-9Xサイドワインダー4発、AIM-120 AMRAAM 4発を含むドローン迎撃用の搭載形態を採ったF-15Eストライクイーグル。<em>米中央軍（CENTCOM）</em></p>
+<p>F-15Eが、主翼下パイロンの両側にある発射レールに追加のロケットポッドを搭載することが認められれば、1ソーティあたりAIM-9および／またはAIM-120を4発減らす代わりにロケットを28発増やすという新しい搭載形態が可能になる。交戦機会の総数は74回に増える。</p>
+<p>F-15E（およびF-15C）で使われる主翼下発射レールは、より大きなミサイルレールランチャー（Missile Rail Launcher：MRL）系列の一部であり、その各型は米軍全体の他の戦術ジェット機でも使われている。これには現在、空軍の新しいF-15EXイーグルIIも含まれる。F-15EXはストライクイーグルと比べて主翼下ステーションが2か所多く、各ステーションは発射レール2本を備える構成にできる。外翼ステーションがポッドの重量と空力特性を支えられるのであれば、これは7発入りポッドを最大14基、ロケット98発という総搭載数につながる可能性がある。</p>
+<p>試験飛行中、不活性のAIM-120を満載したF-15EX。<em>米空軍（USAF）</em></p>
+<p>MRL系列の他の機種は、F-16バイパーのほか、F/A-18C/Dホーネット、F/A-18E/Fスーパーホーネット、EA-18Gグラウラーにも搭載されている。この一般的な概念は、他の種類のミサイル発射レールにも適応できる可能性がある。そのため、アダプター付きのロケットポッドは、米国の、さらには外国の多種多様な航空機での使用が認められる可能性が十分にあり、とりわけ対ドローンの役割において、それらの機体の弾倉容量を拡大することになる。</p>
+<p>AIM-9およびAIM-120ミサイルの空対空満載状態にある米海軍のF/A-18Eスーパーホーネット。<em>米海軍（USN）</em></p>
+<p>米空軍にとって、APKWS IIは既にドローンに対して使う定番の兵器となっており、空対空用途に特化して最適化した派生型も開発されている。これらのロケットはこの役割で、また地対空モードでも、米軍の他の部門や世界各地でますます人気を高めている。APKWS IIはもともと空対地兵器として設計されたが、地対地弾薬としても配備されており、その幅広い有用性を裏付けている。</p>
+<p>「米国の戦闘機が、AGR-20 FALCO先進精密攻撃兵器システム（APKWS）レーザー誘導2.75インチロケットで、イランが支援するフーシ派の片道攻撃型ドローンを撃墜した。#HouthisAreTerrorists」――米中央軍（@CENTCOM）、2025年3月19日</p>
+<p>F-15Eや他の戦術ジェット機における既存の作戦上の搭載選択肢だけでも、APKWS IIは明確な弾倉容量の大きさと、費用面の利点を提供する。対空用途に構成したこのロケット1発の価格は、約3万5,000ドルである。比較すると、現行世代のAIM-9XサイドワインダーとAIM-120の単価は、それぞれ約45万ドルと約100万ドルである。</p>
+<p>APKWS IIを対空迎撃体として使うことには、依然として限界もある。その中には、交戦の全過程を通じて目標にレーザーを照射し続けなければならないことや、発射後のロケットの機動性が乏しいことが含まれる。したがって、APKWS IIが適しているのは、ドローンや一部の亜音速巡航ミサイルのように、反応せず、性能が低く、比較的安定した飛行経路を取る目標に対してのみである。</p>
+<p>APKWS IIの主契約企業であるBAEシステムズは、ロケットに画像赤外線シーカーを追加する新しい二重モード誘導パッケージを開発した。これにより、疑似的な撃ち放し（ファイア・アンド・フォーゲット）能力が可能になる。ロケットは当初レーザーによって誘導の手がかりを与えられ、発射後に新しいシーカーへ切り替わる。</p>
+<p>APKWS II用の新しい二重モード誘導システムの模型。<em>ジェイミー・ハンター</em></p>
+<p>つい最近、L3ハリスは、70mmロケットポッドから発射できる新しい撃ち放し式の無線周波数誘導対空迎撃体を実証したと発表した。この兵器がAPKWS IIと関係があるのか、あるとすればどのような関係なのかは、現在のところ不明である。戦術ジェット機（および地上配備システム）のレーダーは、APKWS IIのための当初の誘導手がかりの提供を既に支援できる。それらのレーダーは、この新しい迎撃体とともに、目標により直接照準を合わせ、交戦するためにも使える可能性がある。</p>
+<p>左はL3ハリスの新しい無線周波数誘導迎撃体のシーカー、右は4発入り70mmロケットポッドに装填されたミサイル全体を示す写真。<em>L3ハリス経由の米陸軍</em></p>
+<p>対空用に最適化した他の70mmロケットも、世界各地で出現し始めている。個別のロケットポッドに、複数種類のロケットを一度に混載することもできる可能性がある。</p>
+<p>空軍が70mmロケットポッドに何を装填するにせよ、それを標準的な爆弾ラックだけでなく標準的なミサイルレールにも取り付けられることは、作戦上の柔軟性を高めることにしかならず、とりわけ飛来するドローンの波状攻撃を撃墜する場面ではそうである。</p>
+<p>著者への連絡先：joe@twz.com</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-251.html"><img src="images/251.jpg" alt="" loading="lazy"><span><span class="rel-t">サウジアラビアが砲弾市場で「すべてを買い尽くしている」、ウクライナの兵器メーカーが警告</span><br><span class="rel-m">The War Zone　登録 2026-12-12</span></span></a><a class="rel" href="article-250.html"><img src="images/250.jpg" alt="" loading="lazy"><span><span class="rel-t">中国、米国のバンカーバスターへの防護を狙う堅固な航空機シェルターを披露</span><br><span class="rel-m">The War Zone　登録 2026-12-12</span></span></a><a class="rel" href="article-248.html"><img src="images/248.jpg" alt="" loading="lazy"><span><span class="rel-t">オハイオ級潜水艦とE-6B、核抑止に全面的に特化した海軍の新たな艦隊へ移管</span><br><span class="rel-m">The War Zone　登録 2026-12-12</span></span></a><a class="rel" href="article-249.html"><img src="images/249.jpg" alt="" loading="lazy"><span><span class="rel-t">F-16の喪失、別の米戦闘機によるレーダー・ロックが関与した可能性</span><br><span class="rel-m">The War Zone　登録 2026-12-12</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/f-15s-could-carry-a-whopping-70-laser-guided-rockets-with-new-adapters">https://www.twz.com/air/f-15s-could-carry-a-whopping-70-laser-guided-rockets-with-new-adapters</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
