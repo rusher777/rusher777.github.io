@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>一般人のための暗号入門</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>一般人のための暗号入門</h1>
+<p class="title-en">Cryptography for normies</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2026-12-11</span><span>原文 2026-12-11</span><span>Yael Grauer</span><span>AI</span></div>
+<img class="hero" src="images/191.jpg" alt="一般人のための暗号入門">
+<button class="fav-btn fav-btn-text" type="button" data-id="191" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米政府は先週、AI企業がインターネットを守る暗号の一部に弱点を見つけたと発表したが、詳細は乏しい。本記事は、専門家が使う基本用語を平易に解説する入門編である。暗号には共通鍵方式と公開鍵方式があり、懸念の報告が指すのは公開鍵方式のみとみられる。量子コンピューターへの耐性を持つポスト量子暗号への移行はすでに進んでおり、専門家は、すべてが壊滅的に壊れている兆候はないと指摘する。12月2日の米政府の共同声明がいう「差し迫った広範な脅威ではない」とはどういう意味かも解説する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>懸念の対象は公開鍵暗号のみとみられる</li><li>共通鍵のAESは量子攻撃にも強い</li><li>ポスト量子暗号への移行は進行中</li><li>壊滅的に壊れている兆候はない</li><li>今収集し後で解読するリスクに注意</li></ul>
+<p>先週、連邦政府は、AI企業がインターネットを守る暗号の一部に弱点を見つけたと述べた。詳細は乏しい。</p>
+<p>政府の発表、プレスリリース、ニュース報道、そしてソーシャルメディアのうわさや憶測が終わりなく押し寄せる中で、AIが暗号化を破る可能性に不安を感じずにはいられない。そして、基本的な用語を知らなければ、本当の専門家、つまり何年も、時には何十年もこれらの問題を考えてきた暗号研究者が何を話しているのかを理解するのは、さらに難しい。これは大まかな入門編である。</p>
+<p>暗号には大きく分けて、共通鍵暗号と公開鍵暗号の2種類がある。これが重要なのは、これまでの懸念する報告が指しているのは公開鍵アルゴリズムのみであり、今回の発見が暗号化されたすべてのものに当てはまるわけではなさそうだからだ。</p>
+<p>共通鍵暗号では、データの暗号化と復号に同じ秘密鍵を使う。共通鍵暗号は、データベース、ファイル、ディスクドライブの暗号化や、Wi-Fiの通信に広く使われている。暗号化に加えて、共通鍵はメッセージ認証にも使える。広く使われている共通鍵暗号アルゴリズムが、高度暗号化標準（Advanced Encryption Standard、AES）である。AESはポスト量子アルゴリズムとして設計されたわけではないが、量子攻撃に対してもよく耐える。</p>
+<p>「暗号学的に意味のある量子コンピューターがいつ作られるのか、そもそも作られるのかは分からない。しかし、可能性はあるかもしれない」</p>
+<p>公開鍵暗号では、データの暗号化と復号に、公開鍵と秘密鍵のペアという2つの異なる鍵を使う。これにより、安全な経路で事前に秘密鍵を共有する必要がなくなる。公開鍵暗号は、電子署名、認証、暗号化、そして鍵交換に使われる。鍵交換では、2者が公開されたネットワーク上で共通の秘密鍵に合意できる。複雑な数学には立ち入らないが、公開鍵暗号は、一方向には計算が簡単だが、秘密鍵なしには逆転が難しい数学に依拠していると知ることが重要だ。よく知られた公開鍵アルゴリズムが2つある。RSA（Rivest–Shamir–Adleman）は古いアルゴリズムで、暗号化と署名に今も広く使われている。もう1つは電子署名アルゴリズム（Digital Signature Algorithm、DSA）で、署名のみを扱う。どちらも非常に大きな鍵を必要とし、その長さは数千ビットに及ぶ。</p>
+<p>楕円曲線暗号（elliptic curve cryptography、ECC）とは、楕円曲線を使うあらゆる種類の暗号を指す。楕円曲線とは、方程式 y² = x³ + ax + b を満たす点の集合である。楕円曲線暗号も公開鍵方式であり、秘密鍵と公開鍵のペアを使い、主に共通鍵への合意や、電子署名の作成と検証に用いる。楕円曲線暗号に関する米国国立標準技術研究所（National Institute of Standards and Technology、NIST）の標準には、電子署名（ECDSAとEdDSA）と鍵合意（ECDH）が含まれる。ビットコインは楕円曲線署名で取引に署名し、正当な所有者が取引を承認したことを誰でも検証できるようにしている。</p>
+<p>ECCの魅力は、鍵のサイズが短いことだ。「鍵を保管するのは難しい。だから鍵を短くできれば、ネットワークで送る必要のあるデータは少なくなり、鍵を保管するのに必要な容量も少なくなる。短い鍵で作業できれば、すべてが簡単になる」。暗号研究者でKeyCrypticの創設者であるNicky Mouha氏は、The Vergeにそう語った。</p>
+<p>最後に、RSAとECCを置き換えることを目的とした、より新しいポスト量子アルゴリズムがある。これにはML-KEMとML-DSAが含まれる。</p>
+<p>すべてにはニュアンスがある。バージニア大学のコンピューターサイエンス助教であるJack Doerner氏は、破られ方にも種類があることを素早く指摘する。実際の運用で差し迫った問題から、将来起こりうる問題まで幅がある。</p>
+<p>すべての問題が緊急というわけではない。そして暗号研究者は、はるか先まで考えることを好む。「これらの標準の一部は、使うことが推奨できなくなるかもしれない。明日使えばセキュリティが破られるからというわけではなく、我々が未来に向けた設計を重視するからだ」。Doerner氏はThe Vergeにそう語った。「我々は、今日行うことが50年後、100年後でも問題ないことを重視する」</p>
+<p>今のところ、すべてが壊滅的に壊れている兆候はない。</p>
+<p>国家サイバー長官室（Office of the National Cyber Director、ONCD）、国家安全保障局（National Security Agency、NSA）、サイバーセキュリティ・インフラセキュリティ庁（Cybersecurity and Infrastructure Security Agency、CISA）による12月2日の共同声明は、最近の進展は「その暗号に対する差し迫った広範な脅威にはならない」と述べた。しかし、それはどういう意味なのか。</p>
+<p>「広範とは、多数の人々、システム、組織が影響を受けることを意味するように思える。攻撃が1つの鍵を破るのに膨大な計算を必要とする場合、それには当てはまらない。だから攻撃者は現実的にはすべての鍵を破ることはできず、価値の高い標的の鍵をいくつか破るだけだ」。Mouha氏はそう述べた。そして、その計算が今日では容易に行えないのであれば、脅威は「差し迫って」もいない、と同氏は述べた。対照的に、バッファオーバーフローのような脆弱性は、膨大な計算を伴わないため、差し迫っており広範である。</p>
+<p>古典コンピューターは、1か0のどちらかになるビットで動作する。一方、量子コンピューターは、0と1の重ね合わせになりうる量子ビットで動作する。つまり、量子コンピューターは一部の数学問題をはるかに速く解けるはずであり、一部の古いアルゴリズムが脆弱になる。それにはRSAと楕円曲線暗号が含まれる。</p>
+<p>ある程度は存在する。「量子コンピューターは存在するが、非常に単純な計算しかできない」。Mouha氏はそう述べた。「だから米政府は『暗号学的に意味のある量子コンピューター』という言葉を使い、他の人々は、こうした脅威をもたらしうる将来の機械を指して『大規模量子コンピューター』と言う」</p>
+<p>古いアルゴリズムを、量子攻撃に耐えるアルゴリズムへ置き換える移行は、すでに進行中である。一部の組織は、将来の脅威に備えるため、あるいは、販売する機器がNIST標準に準拠していることを求める米政府へ販売したいために、その移行を加速している。ポスト量子暗号（post-quantum cryptography）は、多くの暗号アルゴリズムを破る将来のコンピューターを想定して作られた。RSA、DSA、ECCはいずれも、まだ存在しない「暗号学的に意味のある量子コンピューター」からの攻撃に対しては安全でなくなる。</p>
+<p>「暗号学的に意味のある量子コンピューターがいつ作られるのか、そもそも作られるのかは分からない。しかし、技術が進歩し続ければ、可能性はあるかもしれない」。Mouha氏はそう述べた。</p>
+<p>大規模な量子コンピューターが、Shorのアルゴリズム（大きな数の素因数分解と離散対数問題の求解が可能な量子アルゴリズムであり、RSAとECCが依拠する数学である）を実行できるほど強力なものとして決して作られなかったとしても、古典コンピューターが他の方法で古いアルゴリズムを破れる可能性はある。</p>
+<p>多くの情報が公開されておらず、誰もが異なることを言っているため、何が起きているのかを読み解くのは容易ではない。ONCD、NSA、CISAによる12月2日の共同声明は、AI企業が「現在使われている一部の暗号」に影響する発見を開示したと述べたが、アルゴリズムの名前は挙げなかった。その夜、CloudflareのMatthew Prince最高経営責任者（CEO）はRSAとECCを名指しした。匿名の情報源を引用した12月7日のニューヨーク・タイムズの記事は、楕円曲線暗号を名指しし、その弱点の悪用には量子コンピューターは必要ないと述べた。「攻撃が何なのか我々は知らない。どのアルゴリズムと鍵サイズが影響を受けるのかについて一貫した情報はない。だから、結果についての憶測は根拠がなく、おそらく誤りだろう」。Mouha氏はそう述べた。</p>
+<p>発見の詳細が明らかになれば、鍵の強度に言及する可能性が高い。だから、その意味を基本的に理解しておく価値がある。</p>
+<p>NISTはその標準の中にビット強度という概念を持ち、鍵の強度をそのサイズに対応付けている。</p>
+<p>「機微なデータが収集されているなら、将来の復号のために収集されている可能性がある」</p>
+<p>AES、すなわち高度暗号化標準では、128ビットの鍵サイズは128ビットの強度である。セキュリティを破るには2の128乗回の演算が必要だという意味である。RSAとDSAでは、3072ビットの鍵が128ビットの強度に対応する。だから、はるかに長い。</p>
+<p>NISTの主なセキュリティレベルは、128ビット、192ビット、256ビットの強度である。RSA-2048のような112ビット強度の鍵は今のところまだ許容されているが、段階的に廃止されつつある。楕円曲線暗号では、各レベルが1つの曲線に対応する。ECDSA署名アルゴリズムとECDH鍵合意で使われるP-256曲線は、256ビットの鍵を使い、128ビットの強度を与える。P-384は192ビットの強度を与え、P-521（512ではない）は521ビットの鍵を使い、256ビットの強度を与える。</p>
+<p>128ビットセキュリティ曲線とは、鍵の長さが約256ビットで、128ビットの強度を提供する楕円曲線である。これらはインターネットで最も広く使われている曲線である。NISTのP-256、Curve25519（X25519鍵交換とEd25519署名で使われる）、secp256k1が含まれる。secp256k1は、ビットコインが取引への署名に使う楕円曲線である。P-256と同じ128ビットの強度を持つが、NIST標準の曲線ではない。</p>
+<p>「今収集し、後で解読する（harvest now, decrypt later）」とは、人々や政府が暗号文、つまり復号鍵なしには現在読めない暗号化データを収集し、将来暗号化を破って読めるようになることを期待するという考えである。「機微なデータが収集されているなら、将来の復号のために収集されている可能性がある」。Mouha氏はそう述べた。</p>
+<p>「うまくいけば、ほこりが落ち着いたとき、これを解釈する1つの方法は、実は暗号という分野がうまく機能しているということだ」。Doerner氏はそう述べた。「昔は、誰かにメッセージを復号されて初めて、自分が間違っていたと知った。うまくいけば、長年の多大な人的努力と不安、多くの思考と内省を経て、我々は、そうしたことが二度と起きないよう暗号の理論を構築してきた。今、計算能力、問題の解き方、どの問題が難しいかについての理解を変える新しい情報を得たとき、我々は、それが我々に害を及ぼす前にそれを知る」</p>
+<p>ポスト量子暗号への移行はすでに進行中であるため、日常の利用者がしなければならないことはあまりない。例えば、Cloudflareの統計では、同社の人間によるトラフィックの72.9パーセントがすでにポスト量子暗号化を使っている。そしてエンドユーザーは、ブラウザーとオペレーティングシステムを最新の状態に保つ以外、何もする必要はなかった。</p>
+<p>「暗号を使う何かを構築する会社で働いている場合、あるいは暗号を使う何かを構築する研究者である場合、つまり誰かの安全が依存するかもしれない何かを作っている場合は、自分が使っている標準の名前を知っているべきだろう」。Doerner氏はそう述べた。自分が作っているものに何が含まれているかを理解すれば、関連する発見を聞いたときに行動できる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-192.html"><img src="images/192.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropicの異例な企業構造を設計した人物――長期利益トラストは利益動機に勝てるか</span><br><span class="rel-m">The Verge　登録 2026-12-11</span></span></a><a class="rel" href="article-188.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">メタ、ビジネスプランでMuseのテストを開始</span><br><span class="rel-m">The Verge　登録 2026-12-11</span></span></a><a class="rel" href="article-187.html"><img src="images/187.jpg" alt="" loading="lazy"><span><span class="rel-t">ジェンスン・フアン氏、半導体密輸対策でNvidiaがAIクラウドシステムの「所有権を保持する」と表明</span><br><span class="rel-m">The Verge　登録 2026-12-11</span></span></a><a class="rel" href="article-186.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">「われわれはひどい目に遭うだろう」</span><br><span class="rel-m">The Verge　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai">https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
