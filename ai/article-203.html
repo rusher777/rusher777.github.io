@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Gemini Transcribe 1：精度を高めたAI音声テキスト変換</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Gemini Transcribe 1：精度を高めたAI音声テキスト変換</h1>
+<p class="title-en">Gemini Transcribe 1: Higher-accuracy AI speech-to-text</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-11</span><span>原文 2026-12-11</span><span>Parisa Haghani、Anton Beckerman</span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="203" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Googleは、音声テキスト変換モデル「Gemini Transcribe Live 1」と「Gemini Transcribe 1」を発表した。両モデルは従来モデルから精度を大きく高め、最大1,000語のカスタム用語による認識の調整に対応する。Live 1はリアルタイムの音声エージェントや8kHzの電話音声に、Transcribe 1は最大8時間のバッチ文字起こしや最大8人の話者分離に適している。開発者、企業、一般利用者向けに、Gemini APIやGoogle AI Studio、Geminiアプリ、YouTubeなどでの提供が始まる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Gemini Transcribe Live 1とGemini Transcribe 1を発表し、新しい命名体系を用いる初のGemini Audioモデルとした</li><li>Artificial AnalysisではLive 1のストリーミング単語誤り率（WER）が2.6％、Transcribe 1の非ストリーミングWERが2.2％で、従来の2.6％から改善した</li><li>対応言語はLive 1が88言語、Transcribe 1が93言語で、話された言語のタグを自動で識別して返す</li><li>Transcribe 1は最大8時間の音声を単語レベルのタイムスタンプ付きで処理でき、15分未満の録音では最大8人の話者を分離できる</li><li>1回のリクエストで最大1,000語のドメイン固有のカスタム用語を渡し、専門用語の綴りを正しく認識させられる</li><li>開発者向けはGemini APIとGoogle AI Studio、企業向けはGemini for business、一般向けはGeminiアプリとYouTubeなどで提供を開始した</li></ul>
+<p>本日、以前に発表した文字起こしモデルを基盤とする「Gemini Transcribe Live 1」と「Gemini Transcribe 1」を発表する。両モデルは新しい命名体系を用いる初のGemini Audioモデルであり、この分野の研究が加速を続ける中で、オーディオモデルの新しい時代を示すものである。両モデルとも精度を高め、最大1,000語のカスタム用語を追加して認識を改善できる。対象とする中核的な文字起こしのワークフローは、次の2つである。</p>
+<ul><li><strong>Gemini Transcribe Live 1</strong>：リアルタイムのストリーミングによるカスケード型音声エージェントと、ライブの電話通話（8kHzの電話音声）向けに構築した。短く、騒がしい環境での発話による返答や、英数字の認識を強化した。</li><li><strong>Gemini Transcribe 1</strong>：最長8時間の音声のバッチ文字起こし向けに構築した。単語レベルのタイムスタンプを提供し、15分未満の録音では最大8人の話者を認識できる。</li></ul>
+<h2>実世界の音声に対する精度の向上</h2>
+<p>文字起こしの品質は細部に現れる。医薬品の名称を正しく綴ること、口座番号を正しい順序で捉えること、背景雑音の中でも返答を理解することである。外部ベンチマーク全体で、Gemini Transcribe Live 1とGemini Transcribe 1の両モデルは、ストリーミングと録音済み音声のどちらの用途でも、従来の文字起こしモデルに対して明確な精度向上を示した。</p>
+<p>Voice Arenaでは、Gemini Transcribe Live 1はストリーミングで単語誤り率（Word Error Rate、WER）とエンティティ精度の両方で1位となり、背景の話し声がある中でも精度を保ち、録音済み音声では3位となった。両モデルはArtificial Analysisでも、前世代のGemini 3.5 Transcribe LiveとGemini 3.5 Transcribeに対して大きな精度向上を示した。Artificial Analysisでは、Gemini Transcribe Live 1はストリーミングWERで2.6％（全体3位）に達し、Gemini Transcribe 1は非ストリーミングWERで2.2％を達成した。これは従来の2.6％からの低下である。</p>
+<p><em>図：Voice ArenaのストリーミングにおけるGemini Transcribe Live 1のベンチマークグラフ。</em></p>
+<p><em>図：Artificial Analysisのストリーミング精度のベンチマークグラフ。</em></p>
+<p><em>図：Artificial Analysisのバッチ精度のベンチマークグラフ。</em></p>
+<p>Gemini Transcribe Live 1は、日常的な背景雑音の下でも性能を保つ。12ロケールを対象とするSimple Voice Queries（SVQ）ストリーミングベンチマークでは、競合製品を上回って首位に立ち、実世界の音響条件全体で従来の文字起こしモデルであるGemini 3.5 Transcribe Liveを上回り、クリーンな音声での精度に近い水準を維持した。</p>
+<p><em>図：Gemini Transcribe Live 1の雑音耐性を示す評価グラフ。</em></p>
+<h2>言語とアクセントをまたぐ一貫した精度</h2>
+<p>Gemini Transcribe Live 1は88言語に対応し、Gemini Transcribe 1は93言語に対応する。Voice Arenaでは、Gemini Transcribe Live 1は評価対象となった7つのアクセントすべてで、WERとエンティティ精度において最高の性能を達成した。FLEURSでは、両モデルは主要25言語全体で一貫して低い単語誤り率を示し、そのうち19言語でWER／文字誤り率（Character Error Rate、CER）が5％未満となった。</p>
+<p>両モデルは、話された音声の言語タグを自動で識別して返す。そのため、下流のアプリケーションは手動での言語選択を省略でき、通話の自動ルーティング、地域ごとの書式の選択、地域のコンプライアンス・ワークフローの起動を行える。</p>
+<p><em>図：Voice Arenaのアクセント別WERを示す評価グラフ。</em></p>
+<p><em>図：FLEURSを示す評価グラフ。</em></p>
+<h2>騒がしい電話回線上のリアルタイム音声エージェント</h2>
+<p>コンタクトセンターとライブサポートセンターは、ライブの音声テキスト変換が試される場である。圧縮された8kHzの電話音声、背景の話し声、そして短い「はい」や数語だけで答える発信者がいる。Gemini Transcribe Live 1は、騒がしい電話回線上で音声エージェントの速い応答のやり取りについて行き、話者を途中で遮ることがない。また、読み上げられた英数字の口座コードも正確に捉える。</p>
+<p>騒がしい8kHzの電話音声、背景の話し声、速い音声エージェントの応答のやり取りをGemini Transcribe Live 1が処理する様子をご覧いただきたい。</p>
+<h2>単語レベルのタイムスタンプ付きで最大8時間の文字起こし</h2>
+<p>会議、決算説明会、ポッドキャストは、しばしば数時間に及ぶ。Gemini Transcribe 1は、最長8時間の連続音声を、録音を見失うことなく処理できる。録音済み音声の処理はGemini 3.5 Transcribeより約30％速い。単語レベルのタイムスタンプにより、チームは同期した字幕、字幕の位置合わせ、コンプライアンス審査のツールをそのまま構築できる。</p>
+<p>6時間37分の録音を1回のリクエストで文字起こしし、単語レベルのタイムスタンプと正確なエンティティを得られる。Gemini Transcribe 1は最長8時間の録音に対応する。</p>
+<h2>最大1,000語の文脈バイアスのためのカスタム語彙</h2>
+<p>金融、法務、カスタマーサポートなどの分野では、1つの用語の綴りの誤りが記録の意味を変えかねない。医薬品の名称、ティッカーシンボル、法令の引用のいずれであっても同じである。カスタム語彙によるバイアスを用いると、チームは1回のリクエストで最大1,000語のドメイン固有の用語を渡せる。そのため、Gemini Transcribe Live 1とGemini Transcribe 1の両モデルは、それらの用語が話されたときには正しく綴り、話されていないときには含めない。</p>
+<p>Gemini Transcribe 1で、カスタムの医療用語集（最大1,000語に対応）を用いて、複雑な医薬品名を正確に綴ることができる。</p>
+<h2>最大8人までの話者認識の高度化</h2>
+<p>異なる話者を正確に分離することは、動画を文字起こしする上で不可欠である。15分未満の録音については、Gemini Transcribe 1は1回のリクエストで最大8人の話者をきれいに分離できる。</p>
+<p>単語レベルのタイムスタンプ付きで、最大8人の話者の発言をきれいに帰属させることができる。</p>
+<h2>パートナー、開発者、企業による初期の成果</h2>
+<p>新しいカスケード型音声エージェントを構築する場合でも、大量のコンタクトセンターやメディアの文字起こしパイプラインを拡大する場合でも、Gemini Transcribe 1とGemini Transcribe Live 1は、Google AI StudioとGemini for business上で、既存の本番スタックに直接組み込める。Pipecat、Agora、LiveKit、Streamといったリアルタイム音声プラットフォームは、すでにGemini Transcribe Live 1の統合を進めている。そのため、チームはストリーミング文字起こしを音声エージェント、電話パイプライン、ウェブアプリに直接組み込める。</p>
+<p>早期アクセスのチームはすでに、多言語の言語療法、オーディオブックの品質管理、コンタクトセンター、リアルタイム音声エージェントの字幕などに、Gemini Transcribe 1とGemini Transcribe Live 1を活用している。</p>
+<h3>最新の文字起こしモデルの利用開始</h3>
+<p>Gemini Transcribe Live 1とGemini Transcribe 1は、本日から順次提供を開始する。</p>
+<ul><li><strong>開発者向け：</strong> Gemini APIとGoogle AI Studioを通じて本日から利用できる。</li><li><strong>企業向け：</strong> Gemini for businessにおいて、APIとコンソールを通じて一般提供する。</li><li><strong>一般利用者向け：</strong> Geminiアプリと、Shortsを含むすべての動画の自動字幕のためのYouTubeで本日から利用でき、ChromeとGoogle Antigravityでも順次提供する。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-202.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Chromeでもっと多くのことをこなす ― スキルへの3つのアップデート</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-201.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">米国医師会が医療従事者にGoogleのAI研修を提供</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-200.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">SynthID Detectorの新しい更新</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-199.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Geminiの新しい連携アプリで、もっと多くの用事を任せられるように</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
