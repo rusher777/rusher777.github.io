@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2027年に向けた7つの大きな問い</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2027年に向けた7つの大きな問い</h1>
+<p class="title-en">7 Big Questions for 2027</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-12</span><span>原文 2026-12-11</span><span>Microsoft</span><span>Microsoft</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="225" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>人工知能（AI）は急速に進化し、それが投げかける問いも変化している。2027年に向けて議論の焦点は、AIに何ができるかから、働き方、科学的発見、医療、安全をどう変えるかへ移っている。本記事ではMicrosoftの幹部7名が、エージェントの信頼、仕事の一日の形、量子コンピューティングと科学的発見、ソフトウェア開発、医療スーパーインテリジェンス、研究の加速、サイバー犯罪対策という7つの大きな問いに答える。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>エージェントの信頼は一回限りの判断ではなく、継続的な可視化、リスク評価、方針の執行によって築かれる</li><li>AIは24時間働けるが、人間の判断が必要な問いを集め、適切なタイミングで提示すべきであり、協働は人間の注意を中心に組織すべきである</li><li>エージェント型AIと量子コンピューティングの組み合わせは、科学的方法そのものを進化させ、発見のフロンティアを広げる</li><li>ソフトウェア開発ではコード生成量ではなく、検証、判断、信頼を獲得し長期的に価値を提供できるかが問われる</li><li>医療スーパーインテリジェンスは、深い医学知識と高度な推論、個人の経時的な理解を統合し、世界40億人超が必須の保健サービスを受けられない現状の改善を目指す</li><li>研究が人間の理解より速く進む時代には、問題を解く速さではなく、解法を理解し信頼できる速さが制約要因になる</li><li>AIで自動化されるサイバー犯罪・詐欺に対抗するには、基本的な防御の徹底と、AIを使った捜査・攪乱、業界や国境を超えた協力が不可欠である</li></ul>
+<p>AIは速く進み、AIが投げかける問いも一緒に速く動いている。2027年を迎えるにあたり、議論はAIに何ができるかよりも、AIが私たちの働き方、発見の仕方、健康の守り方、安全の保ち方にとって何を意味するかに重心が移っている。私たちはMicrosoftのリーダー7名に、来年に向けた最大の問いの一部を取り上げてもらった。</p>
+<h2>1. エージェントを安全にし、信頼するには何が必要か</h2>
+<p>「エージェントは本質的に悪意があるわけではない。エージェントは有能な道具であり、間違いを犯すことも、操作されたり侵害されたりすることもある。意図したとおりに作業を始めたエージェントでも、入力や文脈が変われば異なる反応を示すことがある。しかもエージェントは、機械の速度と規模で継続的に動作する」</p>
+<p>「したがって、本当の問いはエージェントが信頼に値するかどうかではない。エージェントの振る舞いを刻一刻と観察し評価できる、信頼できる環境を作れるかどうかである」</p>
+<p>――ナディム・アブド（Nadim Abdo）／Microsoft、アイデンティティ＋ネットワークアクセス担当コーポレートバイスプレジデント（CVP）</p>
+<p>エージェントは、あなたの組織における最新の内部者である。エージェントは製品を調べ、コードを書き、収益を分析し、ビジネスを動かすシステム全体にわたって行動する。有用であるためには、エージェントは企業のデータ、アプリケーション、ツール、そして他のエージェントへのアクセスを必要とする。しかし、エージェントを有能にするそのアクセスこそが、エージェントを内部者リスクにもする。</p>
+<p>エージェントを信頼することは、一回限りの判断ではない。エージェントが取り込む作業、入力、新しい文脈のたびに再評価するものである。エージェントを継続的に観察し、監視できるときにのみ、エージェントを信頼できる。</p>
+<p>エージェントは本質的に悪意があるわけではない。エージェントは有能な道具であり、間違いを犯すことも、操作されたり侵害されたりすることもある。意図したとおりに作業を始めたエージェントでも、入力や文脈が変われば異なる反応を示すことがある。しかもエージェントは、機械の速度と規模で継続的に動作する。</p>
+<p>したがって、本当の問いはエージェントが信頼に値するかどうかではない。エージェントの振る舞いを刻一刻と観察し評価できる、信頼できる環境を作れるかどうかである。原則は単純である。非決定的な知能を、決定的な制御、独立した証拠、封じ込めの境界で囲むことである。これは、セキュリティシステムに対する4つの継続的な責任に帰着する。</p>
+<p><strong>すべてのエージェントを知ること。</strong> 見えないものは守れない。システムは、どのエージェントが存在し、誰が所有し、なぜ存在し、何をしているかを発見しなければならない。中央で展開されたことのないローカルなエージェントも含む。そのうえで、すべてのエージェントに、それを導入した人物とは異なる固有の身元（アイデンティティ）を与える。これにより、人物が行ったことと、エージェントがその人物に代わって行ったことを区別できる。</p>
+<p><strong>エージェントが行動する前に、できることを封じ込めること。</strong> いかなるエージェントも、利用者の常設アクセスのすべてを継承すべきではない。エージェントは権限ゼロから始めるべきであり、承認された作業に必要なものだけを、その作業が必要とする期間だけ受け取るべきである。各エージェントは管理された環境の中で実行し、エージェントが呼び出せるツール、アプリケーションプログラミングインターフェース（API）、他のエージェントは仲介して制御する。</p>
+<p><strong>エージェントがアクセスするものを守ること。</strong> エージェントとの間で流れるデータとコンテンツも観察し理解しなければならない。信頼できない情報がエージェントの振る舞いに影響を与えているかどうかも含む。そして、エージェントが何にアクセスできるか、エージェントが動き続けるかどうかを決める制御は、モデルの外に置かなければならない。これは、エージェントがその制御を回避したり改ざんしたりできないようにするためである。</p>
+<p><strong>リスクの変化に適応すること。</strong> 経費承認エージェントを思い浮かべてほしい。そのエージェントは適切なアクセスで作業を始めるが、その後、外部文書の中のプロンプトインジェクションに遭遇する。設定は変わっていないが、振る舞いとリスクは変わる。だからこそ、エージェントを観察することが非常に重要である。危険なエージェントの振る舞いが検知されれば、エージェントに許可される範囲を変える方針が発動する。対応は釣り合いの取れたものであるべきである。安全な読み取りは保ちながら書き込みを遮断する、重大な結果を伴う行動の前に人間の承認を求める、あるいはリスク水準が十分に高ければエージェントを隔離する、といった対応である。</p>
+<p>これらのシステムの責任は、4つの連続した段階ではない。それらは常に一緒に動作し、それぞれがエージェントとその振る舞いを継続的に観察することに依存する。</p>
+<p>目標は、モデルが予期せぬ振る舞いをしても安全であり続けるシステムを構築することである。モデルが知能を提供し、人と組織が制御を保持する。独立したセキュリティシステムが、エージェントの速度でエージェントの振る舞いを観察し、統治し、封じ込める。</p>
+<p>では、エージェントを信頼できるか。見ることができ、何をしているか分かれば、信頼できる。継続的な可視性、リスク評価、方針の執行を組み込む必要がある。そうすれば、自信を持ってエージェントに仕事をさせることができる。</p>
+<h2>2. AIは仕事の一日の形をどう変えるか</h2>
+<p>「AIは、すでに書き留められた仕事について推論することが得意である。しかしAIは、私たちの頭の中でまだ形になりつつある考え、私たちが達成しようとしていること、結果が良いかどうかを私たちがどう判断するかを知らない」</p>
+<p>「次の段階は、AIが人間の注意を中心にその協働を組織することである。AIは、私たちの判断を必要とする少数の問いを集め、私たちが準備できたときに尋ねるべきである。できるからという理由で私たちの邪魔をすべきではない」</p>
+<p>――ジェイミー・ティーバン（Jaime Teevan）／Microsoft、チーフサイエンティスト兼テクニカルフェロー</p>
+<p>AIは一晩中働ける。幸いなことに、人間は眠ることができる。</p>
+<p>仕事の一日は長く、人間のリズムを中心に組織されてきた。私たちは睡眠を必要とし、考える時間を必要とし、協働するために一緒にいる時間を必要とする。AIはそれを変え始めている。AIは異なる時計で動くからである。AIはどの時間でも応答でき、多くの複雑な作業を単独で実行できる。</p>
+<p>しかし、AIと人は異なる種類の知識を提供する。AIは、すでに書き留められた仕事について推論することが得意である。しかしAIは、私たちの頭の中でまだ形になりつつある考え、私たちが達成しようとしていること、結果が良いかどうかを私たちがどう判断するかを知らない。その知識は、私たちが働く中で、会話、実験、省察、学習を通じて現れる。そしてそれは人間の速度で作られる。</p>
+<p>Microsoft 365のテレメトリに関する新しい研究は、この違いがすでに仕事のリズムを再形成していることを示す。人々はCoworkの作業をスケジュールし始めており、そうして予約された作業のほぼ半数は、平日の勤務時間外に行われている。AIは文字どおり、24時間体制で動き始めている。同時に、私たちの仕事の一日はより混み合っている。最も忙しい人は102秒に1回通知を受け、チャット活動の伸びが最も速く、仕事は週末にも及んでいる。特に電子メールと文書である。</p>
+<p>課題は、単にAIが生み出すものが多すぎることではない。コンテンツを作り送ることがほぼ無料になりつつある一方で、それを理解することには依然として人間の時間と注意がかかることである。ソフトウェア開発は、これがどう展開するかを示す。50万人を超えるGitHub開発者を対象とした研究では、近く公表される私たちの2026年版『New Future of Work』報告書でも取り上げられているが、研究者らは、自動補完から自律型エージェントまでAIコーディングツールの全範囲を採用することで、ソフトウェア生成が約240％押し上げられたことを見いだした。実際のソフトウェアリリースは約30％しか増えなかった。研究者らは、その先にある人間のボトルネックを指摘する。もっともらしく聞こえる出力を継続的に作ることが可能になると、仕事の難しい部分は、情報を生み出すことから、何が重要か、何が真実か、次に何をすべきかを決めることへ移る。</p>
+<p>だからこそ私たちは、単により多くを行うだけでなく、私たちがより良く考えることを助けるAIを設計し始めている。良い思考は、一緒に働くことと一人で省察することの間を行き来する。AIは、会話の準備を助け、議論が行き詰まったときに一時停止し、会議の後に現れるアイデアを捉えることができる。AIは勤務時間後も仕事を前に進めることができるが、それでも人だけが答えられる問いのために人に戻る必要がある。</p>
+<p>私が最近の『Seven Predictions for the future of work』で探求したとおり、次の段階は、AIが人間の注意を中心にその協働を組織することである。AIは、私たちの判断を必要とする少数の問いを集め、私たちが準備できたときに尋ねるべきである。できるからという理由で私たちの邪魔をすべきではない。うまく行えば、AIは生産的な摩擦を加えることができる。良い判断を下し、次に何をすべきかを見極めるために適切な文脈を育てることを助ける摩擦である。</p>
+<p>AIと人は、互いを形作る学習システムである。私たちの2026年版『New Future of Work』報告書は、AIと並んで働く人々にとってこれが何を意味するかを探る。機会は、仕事のあらゆる瞬間をより速くしたり、より詰め込んだりすることではない。機会は、AIを使って人々がより明確に考え、より自由に行動し、より有意義に貢献できるよう助けることである。</p>
+<h2>3. AIと量子コンピューティングは科学的発見をどう再形成するか</h2>
+<p>「エージェント型発見は、私たちがすでにしていることをより速くすることだけではない。以前は単にできなかったことをすることである。それは科学的方法の根本的な進化であり、発見の新しい時代を切り開く」</p>
+<p>「発見の仕組みが加速するにつれて、人間の判断と舵取りはより重要になる。科学者は、最も難しい問いを投げかけ、前提に挑戦し、つながりを作り、どの問題が私たちの注意に最も値するかを決めることに、より多くの時間を費やすことができる」</p>
+<p>――アシーム・ダタール（Aseem Datar）／Microsoft Discovery &amp; Quantum（MDQ）、プロダクトイノベーション担当CVP</p>
+<p>人類の進歩のあらゆる時代は、それまで見えなかった何かを発見する能力によって形作られてきた。熱力学と電気は産業革命の基盤を提供した。現代化学は新しい材料と医薬品を与えた。いずれの場合も、科学的発見は人類が可能だと信じることを広げ、産業全体がそれに続いた。私たちは、そのようなもう一つの瞬間に近づいていると信じる。</p>
+<p>人工知能はすでに、私たちの働き方、創造の仕方、問題の解き方を変えている。しかし、その最も重大な影響は、最終的にはさらに根本的なもの、すなわち私たちの発見する能力に及ぶかもしれない。</p>
+<p>今日、科学の進歩は依然として身近な現実に制約されている。探求すべき仮説、評価すべき分子、設計すべき材料、実行すべき実験は、人間が追求する時間や資源をはるかに上回る。科学的知識の量は、私たちがそれを完全に理解し、その上に築き、ましてや分野を超えて点と点をつなぐ能力を超えて増えた。エージェント型AIは、その方程式を変え始める。</p>
+<p>科学者が、専門化したAIエージェントのチームと並んで働く姿を想像してほしい。そのチームは、何世代にもわたる科学的知識にわたって推論し、仮説を生み出し、シミュレーションを実行し、現実の世界で実験を設計して各反復から学ぶことができる。一度に一つの有望なアイデアを追うのではなく、エージェント型AIは可能性の膨大な宇宙へ規模を拡大し、結果を分析して新しく根本的に異なるアプローチを探求し、最も重要なものへ絞り込むことができる。</p>
+<p>科学者はこの過程から消えるわけではない。まったく逆である。発見の仕組みが加速するにつれて、人間の判断と舵取りはより重要になる。科学者は、最も難しい問いを投げかけ、前提に挑戦し、つながりを作り、どの問題が私たちの注意に最も値するかを決めることに、より多くの時間を費やすことができる。</p>
+<p>そしてAIは、この物語の一部にすぎない。</p>
+<p>量子コンピューティングは、もう一つの根本的に異なる能力を与えることを約束する。最も強力な古典コンピューターでも正確に表現することが難しい自然の側面をモデル化する能力である。拡張可能な量子コンピューターが現れるにつれて、それはますます複雑な化学反応、材料、生物学的システムを、今日の私たちの手の届かない水準と精度で理解することを助ける。</p>
+<p>これらの能力を組み合わせると、新しい科学的発見のループを想像し始めることができる。</p>
+<p>AIエージェントは知識にわたって推論し、新しいアイデアを提案する。高度なコンピューティング、そして最終的には量子コンピューティングは、最も複雑な可能性をモデル化し理解することを助け、それらを探求すべき新しいアイデアと仮説に変える。科学者は判断、創造性、方向性を提供する。そして、ますます高度化する自動化とロボティクスは、デジタルの推論を物理的な実験につなぐことができる。</p>
+<p>結果は、単により速い研究開発（R&amp;D）ではない。エージェント型発見は、私たちがすでにしていることをより速くすることだけではない。以前は単にできなかったことをすることである。それは科学的方法の根本的な進化であり、発見の新しい時代を切り開く。</p>
+<p>今世紀の決定的な課題の多くは、最終的には科学的課題である。豊富なクリーンエネルギーを作ること、より良い医薬品を開発すること、より持続可能な材料を生み出すこと、食料システムを強化すること、変化する気候を理解することである。進歩は、まだ存在しない解決策を発見する能力にかかっている。</p>
+<p>エージェント型AIと量子コンピューティングの大きな機会は、機械が私たちのために科学を行うことではない。科学者が探求できるフロンティアを劇的に広げることができることである。そして、人類の発見する能力を広げるとき、私たちは人類が築き、解き、なり得るものを広げる。</p>
+<h2>4. AIはソフトウェア開発をどう再形成し続けるか</h2>
+<p>「開発者は、コーディングエージェントを使ってアイデアからアプリへ数分で進み、これまでになく速く出荷してきた。それらは有用な尺度である。しかし、それらはソフトウェアの次の時代を定義する尺度ではない」</p>
+<p>「未来は、最も多くのコードを生成する者のものにはならない。未来は、最初のプロンプトのずっと後まで、ソフトウェアを動かし、信頼を獲得し、価値を提供できる人々のものになる」</p>
+<p>――カイル・デイグル（Kyle Daigle）／GitHub最高執行責任者（COO）兼Microsoft開発者担当最高マーケティング責任者（CMO）</p>
+<p>過去数年間、私たちはAIの進歩を、AIが私たちのソフトウェア作成をどれだけ助けられるかで測ってきた。開発者は、コーディングエージェントを使ってアイデアからアプリへ数分で進み、これまでになく速く出荷してきた。それらは有用な尺度である。しかし、それらはソフトウェアの次の時代を定義する尺度ではない。本当の試練は、コーディングエージェントが私たちの見いだす最も難しい問題を解けるようにし、そのソフトウェアを本番環境で安全に動かし続けられるかどうかである。</p>
+<p><strong>第一に、検証が本当の速度を引き出す唯一の方法になる。</strong> 2026年、開発者はGitHubへほぼ180億回コードをプッシュした。これは2024年と2025年を合わせた数より多い。エージェントは貢献の量を加速しているが、コードが増えることは、動くソフトウェアが増えることを自動的には意味しない。課題は、単に何かが本番対応かどうかを知ることではない。それが実際に、あなたが必要とすることをするかどうかである。</p>
+<p>開発者は、変更をテストし、実行を検証し、アプリケーションがエンドツーエンドで安全であることを保証する自動化された方法を必要とする。私たちは、コードネームMDASHを通じてそのアプローチをテストした。そこでは、AIを活用したトリアージと7名の研究者が、何千もの潜在的な問題を、修正案付きの99件の報告へ絞り込んだ。問題を見つけることは始まりにすぎない。目標は、ソフトウェアをより安全でより信頼できるものにする、検証された改善である。テスト、レビュー、セキュリティ、検証は、最初から開発に組み込む必要がある。</p>
+<p><strong>第二に、築くことの価値は、コードを書くことから判断を行使することへ移る。</strong> 私は、ソフトウェア開発が安くなることが、企業が必要とする開発者を減らすとは信じない。ほとんどの企業には、取り組む時間や資源がなかったアイデアと問題の滞留がある。ほぼすべての答えを手元に持てるようになると、何を築くかが、どう築くかより重要になる。</p>
+<p>私は自身の仕事の中でこの変化を見ている。私はGitHub CopilotエージェントであるBaxterを毎日使い、メモを整理し、Work IQから文脈を引き出し、チームのフィードバックを浮かび上がらせる。それにより、情報を集める時間が減り、意思決定に費やす時間が増える。私は仕事でも週末でも、これまでになく多くのソフトウェアを作っており、これまでになく微妙な問題に取り組んでいる。</p>
+<p>キャリアを始める人々への私の助言はこうである。今、物を作ることである。すべての言語やフレームワークを習得するまで待たないことである。AIを使ってアイデアをアプリに変え、エージェントの検証ループを理解し、より大きく、より大胆なアイデアに取り組み続けることである。速く学ぶことは、構文を暗記することより重要になる。</p>
+<p><strong>第三に、ソフトウェアはより多くの人々によって、より多くの用途のために、世界のより多くの場所のために築かれる。</strong> 私たちは、数十人、家族、あるいは非常に具体的なビジネスの問題のために設計されたアプリケーションをはるかに多く見るだろう。AIは、以前は小さすぎたり専門的すぎたりしたニーズのためにソフトウェアを築くことを経済的に成り立つものにする。私たちはすでにGitHubでこれを見ている。開発者は、研究者がデジタルの組織スキャンを分析することを助けるツールや、産業プラントが再利用可能な熱を特定することを助けるツールを築いた。これらは大企業による実験ではない。問題に最も近い人々が解決策を築いているのである。</p>
+<p>これが私が最も楽しみにしている未来である。ソフトウェアが歴史的に十分にサービスを提供してこなかった分野やコミュニティで問題を解く、はるかに大きな築き手の集団である。しかし、ソフトウェアを作ることは方程式の半分にすぎない。誰かが依然として、それが動くかどうか、それが安全かどうか、それが良いかどうかを決める必要がある。</p>
+<p>それが私たちの前にある機会である。AIは、誰がソフトウェアを築けるかと、私たちが何を築けるかを広げる。私たちの責任は、それらの築き手を取り巻くインフラ、ツール、コミュニティが同じ速さで進化することを確実にすることである。未来は、最も多くのコードを生成する者のものにはならない。未来は、最初のプロンプトのずっと後まで、ソフトウェアを動かし、信頼を獲得し、価値を提供できる人々のものになる。</p>
+<h2>5. 医療スーパーインテリジェンスとは何か、それはあなたの医療をどう変えるか</h2>
+<p>「これは、医師よりも医学教科書の試験にうまく答えるAIを築くことではない。医療はそれよりはるかに複雑である」</p>
+<p>「Microsoftにおける私たちの野心は、医療スーパーインテリジェンスを築くことである。深い医学知識、高度な推論、そして時間の経過に伴う各個人の理解を結び付けるAIである」</p>
+<p>――ドミニク・キング（Dominic King）医師／Microsoft AI Health担当CVP</p>
+<p>私たちは、驚くべき医学の進歩の世界に生きている。しかし、多くの人々は依然として必要なケアにアクセスできない。世界保健機関（WHO）によると、世界中で40億人を超える人々が依然として必須の保健サービスへのアクセスを欠く。医師として、私はこの課題のもう一つの側面も見てきた。最良の医療システムでも、医学的専門知識は乏しい資源である。臨床医は不完全な情報で、膨大な時間的圧力の下で働く。一方、医学知識は、個人が到底吸収できないペースで増え続けている。</p>
+<p>Microsoftにおける私たちの野心は、医療スーパーインテリジェンスを築くことである。深い医学知識、高度な推論、そして時間の経過に伴う各個人の理解を結び付けるAIである。最終的に、私たちはこれらのシステムが、今日の最も強力な医療システムの能力を補完し、臨床医と並んで働き、医学が必要とする人間の判断と思いやりを保つことができると信じる。これは、医師よりも医学教科書の試験にうまく答えるAIを築くことではない。医療はそれよりはるかに複雑である。</p>
+<p>それは、病気をより早く特定することを意味する。人の病歴と、その人の健康がどう変化しているかを理解することである。難しい診断を検討することである。治療の決定を支援することである。そして、異なる臨床医や環境にわたってケアを調整することを助けることである。私たちは、それらの能力の一部がどのようなものになり得るかを見始めている。</p>
+<p>私たちが最近『Science』に発表した研究では、私たちはAIシステムを、臨床医がするように医療事例を検討するよう訓練した。限られた情報から始め、どの質問をし、どの検査を指示するかを決め、新しい証拠が現れるにつれて診断を改訂するやり方である。私たちのMicrosoft AI Diagnostic Orchestrator（MAI-DxO）は、検査のコストも考慮しながら、高度に複雑な事例とより典型的な事例の両方で、研究における医師よりも大幅に高い診断精度を示した。</p>
+<p>しかし、ベンチマークは患者の転帰ではない。そしてフロンティアAIは、ケアを提供する現実を理解する人々や医療システムから孤立して開発することはできない。</p>
+<p>だからこそ、大手医療システムとの提携が非常に重要である。Mayo Clinicとは、私たちは補完的な専門知識を結集し、現実の医学の複雑さに根差したフロンティア医療モデルを開発している。そしてBeth Israel Deaconess Medical Centerでは、私たちはベンチマークを超えて、現実の臨床環境におけるAIシステムの前向き評価へ移っている。これにより、これらの能力がどこで機能し、どこで不足し、患者と臨床医をどう安全に支援できるかを理解することが助けられる。医療システムと共に築き、医療システムでテストすることは、フロンティアAIをより良いケアに変えるために不可欠である。</p>
+<p>患者にとって、機会は、より早く始まり、より個人的で、世界水準の専門知識をはるかに利用しやすくする医療である。臨床医にとって、それは、増大する複雑さを理解することを助ける知的なパートナーを意味し得る。同時に、医学の独特に人間的な部分、すなわち聞くこと、説明すること、ケアすることに、より多くの時間を与えるパートナーである。</p>
+<p>私たちが最近の『BMJ Digital Health &amp; AI』論文で述べたとおり、医療スーパーインテリジェンスは依然として目指すべき目標であり、達成された成果ではない。</p>
+<p>しかし、これを正しく実現できれば、その最大の影響は単純かもしれない。最良の医学的専門知識を、どこにいてもすべての人が利用できるようにすることである。</p>
+<h2>6. 研究が人間の理解より速く進むとき、何が起きるか</h2>
+<p>「ごく最近まで、私たちの進歩は、個々の人間の専門家と人間の専門家のチームが働ける速度に縛られてきた。しかし、その制約が解けるにつれて、制約要因は、問題を解く速さから、解法を理解し信頼する速さへ移る」</p>
+<p>――ダグ・バーガー（Doug Burger）／Microsoft Research担当CVP</p>
+<p>人類の能力は、良くも悪くも、人口が増え、より多くの人々が専門知識を培い、技術が私たちにより多くを達成させ、互いの発明の上に築くにつれて、指数関数的に増えてきた。ごく最近まで、私たちの進歩は、個々の人間の専門家やそのチームが働ける速度に縛られてきた。その制約が解けるにつれて、制約要因は、問題を解く速さから、解法を理解し信頼する速さへ移る。</p>
+<p>振り返ると、私たちは2026年を、技術が人類の能力を拡大する方法にとっての転換の年と見なすと考える。今年は、フロンティアモデル、マルチエージェントシステム、検索、ツール使用、推論、高度なハーネスから成るAIシステムが、探求できるようになった年である。探求が可能であるためには、AIシステムは人々から高レベルの指示や目的を受け取り、新しい統合を含むアプローチの集まりをまとめ、実験を築き、実行し、判断を適用し、反復し、報告する。</p>
+<p>進歩は信じられないほど速かった。そして、これらすべての進歩の根底には、モデルの能力の絶え間ない改善と、アルゴリズムとハードウェアの進歩の組み合わせによる、所与のモデルに対する計算コストの桁違いの低下があった。</p>
+<p>長年未解決だった数学の問題が解かれる数が加速していることは、おそらく始まりにすぎない。AIシステムがより安く、より速く、より強力になるにつれて、AIシステムははるかに多くのデジタル実験を実行し、より速くアプローチを試し、より速く新しい組み合わせを統合し、より良い判断を適用し、より少ない指導で問題に進歩をもたらすことができるようになる。この「高密度化」は、問題のはるかに完全な空間を試すことを可能にする。離散的な人間の専門家の有限の帯域幅に、より縛られなくなる。しかし、新しい解法の増加した割合を私たちがどうアーカイブし、索引付けし、管理するかは未知である。人間が進歩を追跡し、このフロンティアと個々の解法の両方を理解する方法も、私たちの有限の注意を考えると、もう一つの課題である。</p>
+<p>しかし、私たちは、人間がモデルと共に働くことで、人類にとって難しすぎた問題に取り組めるようになる地点に近づいている。Microsoft Researchはすでに、AIシステムが複雑な制約システムを解くために最適化プログラムを実行できること（OptiMind）、電力網のような複雑なシステムを迅速にモデル化できること（GridFM）、複数ターンにわたる目的を解くために相互作用を操ることができること（CollabLLM）を示した。Transformerは、私たちがその根底にある構造を理解しているかどうかによらず、非構造化データから構造を抽出する能力を示した。AIシステムはやがて、都市、生態系、経済の運営といった複雑なシステムのモデル化と最適化を、私たちが進める助けになる地点に到達するだろう。</p>
+<p>私自身の仕事の一部では、私は最先端のエージェントを使い、最適化されたソフトウェアを築くための抽象化と構造の新しい階層が何になるかを考えている。古い、人間が設計した層と抽象化は、AIシステムの探索空間を制限する。しかし、私は、システムが犯した間違いを直すことではなく、エージェントが何をしたかを理解しようとすること、そしてそれを私にとって解釈可能にする抽象化を築くためにエージェントと共に働くことに、時間の割合を増やして費やしていることに気づく。</p>
+<p>AIシステムがこの探求能力を超えて発見へ移るにつれて、人間の運用者と案内者としての私たちの課題は非常に異なるものになる。解法が機能することを私たちはどう理解するのか。解法をどう信頼し、安全に展開できることを検証し、現実の世界に触れる前にテストできるのか。特に私たち自身がボトルネックにならないよう、それらを理解するための構造と過程をどう築けるのか。発見の指数関数的な加速と「高密度」な解法空間を、私たちがフロンティアを追跡できるよう、どう索引付けし組織化できるのか。</p>
+<p>トランジスタとソフトウェアに根差して駆動される技術の加速は、私たちに驚くべき能力を与えたが、複雑なシステム（私たち自身を含む）に対する技術の影響を予期してこなかったために、重大な意図しない問題を引き起こす能力も与えた。AIシステムは、これらの複雑なシステムを理解し、より良く管理し、新しい化学物質、材料、生物、システム、政策を展開する前に問題を予期する約束を提供する。この新しい時代における私たちの最大の課題は、私たちが解けなかった問題に対するこれらの説得力のある解法を理解する能力を維持することである。</p>
+<h2>7. AIはサイバー犯罪、詐欺、詐欺的行為との戦いをどう変えているか</h2>
+<p>「犯罪者がAIを活用したエージェントを使い、この仕事の多くを自動化し始めるにつれて、かつて多大な時間、資源、専門知識を必要とした手口は、実行しやすくなる」</p>
+<p>「これにより、基本を正しく行うことがこれまでになく重要になる」</p>
+<p>――スティーブン・マサダ（Steven Masada）／Microsoft、デジタル犯罪対策ユニット（Digital Crimes Unit）ゼネラルマネージャー</p>
+<p>AIを活用したサイバー犯罪へのあらゆる注目にもかかわらず、Microsoftのデジタル犯罪対策ユニット（DCU）で私たちが学んだ最も重要なことの一つは、犯罪者が依然として欺瞞や詐欺のような身近な戦術に頼っていることである。変わっているのは、AIがそれらの手口の実行をどう助けるかである。非常に説得力のあるメッセージを作成することから、信頼する個人や組織になりすますこと、意図した被害者に合わせて詐欺を仕立てることまでである。</p>
+<p>犯罪者がAIを活用したエージェントを使い、この仕事の多くを自動化し始めるにつれて、かつて多大な時間、資源、専門知識を必要とした手口は、実行しやすくなる。だからこそ、2027年に私たちのチームは、AIを使う犯罪者に対してAIを転用することに注力する。</p>
+<p>私たちが最近行ったEvilTokensの解体作戦は、その初期の例である。そのサイバー犯罪サービスはAIを使い、説得力のあるフィッシングキャンペーンを作成し、侵害された電子メールアカウントを分析し、信頼する関係や財務上の責任を特定し、詐欺の機会を推奨した。開始から数か月以内に、それは世界中の1万を超える組織にわたる1万2,000件を超える侵害された受信箱に関連付けられた。際立っていたのは、犯罪の過程がどの程度自動化され、月額料金で犯罪者が広く利用できる違法なサブスクリプションサービスにパッケージ化されていたかである。</p>
+<p>EvilTokensは、AIがサイバー犯罪をどう再形成し続け、高度な詐欺への障壁を下げ、人々を守るための新しい課題を作り出しているかを垣間見せる。</p>
+<p>それは、私たちが自らをどう守るかについて重要な意味を持つ。犯罪者が盗んだ情報を迅速に分析し武器化して、同僚、取引先、あるいは私たちが知り信頼する組織になりすますことができるとき、詐欺の警告サインは見つけにくくなることがある。</p>
+<p>これにより、基本を正しく行うことがこれまでになく重要になる。</p>
+<p>強力なアカウント保護と安全策は依然として不可欠である。企業はまた、支払い詳細の変更や資金移動の要求を独立に検証するための信頼できる過程を必要とする。その要求が信頼する同僚から来たように見える場合でもである。個人は、どれほど正当に見えても、予期しない金銭や機密情報の要求には注意すべきである。</p>
+<p>これらの予防策は常時重要だった。新年において課題は、犯罪者が間違いをはるかに速く悪用できる環境で、それらを一貫して適用することである。</p>
+<p>私たちはまた、予防だけでは十分ではないため、これらの攻撃の背後にある犯罪組織をどう捜査し攪乱するかも変える必要がある。</p>
+<p>AIはすでに、DCUの捜査官が証拠を分析し、犯罪インフラ全体にわたるつながりをより効率的に特定することを助けている。DCUでは、私たちはAIを使って、AIを活用した詐欺と戦っている。パターンを表面化させ、証拠をつなぎ、捜査と解体活動を加速するためにAIを適用し、私たちもより速く動けるようにしている。犯罪サービスがより高度化し相互につながるにつれて、これらの能力はますます重要になる。</p>
+<p>同じく重要になるのは協力である。サイバー犯罪者は、業界と国境にまたがるサービスとプロバイダーのネットワークに依存する。それらの作戦を解体するには、技術企業、セキュリティ組織、金融機関、法執行機関が情報を共有し、行動を調整することが必要である。</p>
+<p>2027年を見据えると、私たちの最大の機会は、オンラインフラウドをそもそも実行しにくくすることである。それは、日々の保護を強化し、AIを使って捜査を加速しながら、犯罪者が大規模に活動できるサービスとインフラを解体するために協力することを意味する。</p>
+<p>※すべてのイラストはAIで生成された。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-28.html"><img src="images/28.jpg" alt="" loading="lazy"><span><span class="rel-t">AIをめぐる哲学者の見解——責任は人間の手に</span><br><span class="rel-m">公式発表　登録 2026-12-04</span></span></a><a class="rel" href="article-224.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">健康AI研究の10年から得た教訓</span><br><span class="rel-m">公式発表　登録 2026-12-12</span></span></a><a class="rel" href="article-222.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">GPT-6.3 Astraを発表</span><br><span class="rel-m">公式発表　登録 2026-12-12</span></span></a><a class="rel" href="article-223.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">CANOS-PSTとCANOS-Switchで電力網の混雑を緩和する</span><br><span class="rel-m">公式発表　登録 2026-12-12</span></span></a></div>
+<p class="orig">原文：<a href="https://news.microsoft.com/source/features/innovation/7-big-questions-for-2027/">https://news.microsoft.com/source/features/innovation/7-big-questions-for-2027/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
