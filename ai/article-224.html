@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>健康AI研究の10年から得た教訓</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>健康AI研究の10年から得た教訓</h1>
+<p class="title-en">Lessons from a decade of health AI research</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-12</span><span>原文 2026-12-12</span><span>Google</span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="224" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Googleは、深層学習で糖尿病網膜症を検出する論文を『JAMA』に発表してから10年を迎え、査読を通じた透明な研究公開の歩みを振り返った。この10年で研究は、単一課題に特化したツールから、再学習なしに多様な課題を担う汎用的な医療AIへと広がり、発表論文は300件を超えた。今後は、静的なベンチマークと模擬試験、そして実際の臨床現場での評価を明確に区切り、安全な検証の仕組みを段階的に築くことが課題だとする。目指すのは、患者と臨床医を第一に置き、より多くの人がより健康に暮らせるようにすることである。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>糖尿病網膜症検出の『JAMA』論文から10年が経ち、閲覧は50万回超、引用は1万件を超えた。査読で手法・データ・限界を公開する姿勢がGoogleの健康AI研究を形づくってきた</li><li>過去10年の健康関連の科学論文は300件を超え、『JAMA』『Science』『Nature』『The Lancet』などに掲載された</li><li>研究は単一課題型の深層学習から汎用・マルチモーダルな臨床AIへ移行し、臨床知覚・スクリーニング・予測、科学的ブレークスルーの短縮、汎用臨床AIの3つの流れが際立つ</li><li>AlphaFold 2は約5万7,000件引用され、2024年のノーベル化学賞でも認められた。Med-PaLMやAMIEなどが臨床推論と対話の研究を押し広げた</li><li>今後の課題は、能力が急速に変わる中でエビデンス基盤と安全な検証の仕組みを築くことであり、模擬評価から前向きな実臨床評価へ慎重に進む必要がある</li><li>予防・治療・治癒の方法が既に知られている疾患で年間約1,560万人が亡くなっており、技術ではなく患者・家族・臨床医が主役である</li></ul>
+<h2>健康AI研究の10年から得た教訓</h2>
+<p>Googleが10年前、深層学習を用いて糖尿病網膜症を検出する論文を『JAMA』に発表したとき、臨床医たちは注目した。糖尿病網膜症は、予防可能な失明の主要な原因の一つである。</p>
+<p>チームは、医療を外側から破壊すると約束するのではなく、自分たちの手法、データセットの詳細、そして限界を、医学の査読者の前に直接提示した。それから10年が経ち、閲覧は50万回を超え、引用は1万件を超えた。厳密なエビデンスを集め、自分たちの方法論と限界を共有するという選択は、今も健康分野における人工知能（AI）への私たちの考え方を定義している。</p>
+<p>医療で信頼を得るには、AIが役立つ点についてと同じくらい、AIが及ばない点についても明確にしなければならない。だからこそ健康分野では、私たちは物事を検証し、その結果を共有する。過去10年間、Google社内のチームと社外の臨床パートナーは、慎重に、開かれた形で、そして査読と自由にアクセスできるプレプリントを通じて、自分たちの仕事を示してきた。その数は今や300件を超える科学論文に及ぶ。</p>
+<h2>単一課題のツールから汎用的な医療AIへ</h2>
+<p>10年間の公表された仕事を振り返ると、明確な変化が見える。『JAMA』で述べられた課題特化型の深層学習、つまり一つのことを非常にうまくこなすものから、再学習なしに多くの課題を処理できる汎用的な研究モデルへの変化である。</p>
+<p>この10年間で、『JAMA』『Science』『Nature』『The Lancet』を含む学術誌に掲載された私たちの仕事の中では、3つの大きな研究の流れが際立っている。</p>
+<ul><li><strong>臨床知覚、スクリーニング、予測：</strong> 2016年の画期的な成果の後、この分野は私たちのチームでも業界全体でも急速に広がった。私たちの研究者は多くの重要な発見をした。臨床医と協力し、ムーアフィールズ眼科病院との3次元網膜スキャン、低線量コンピュータ断層撮影（CT）による肺がんスクリーニング、皮膚科、乳がんスクリーニングなど、さまざまな領域で深層学習を評価した。この仕事は、英国の国民保健サービス（NHS）のスクリーニングにおける判定ワークフローでも研究された。電子健康記録に基づく予測モデリングや急性腎障害の研究と並行して、研究者は臨床医が通常は自力では見られない生物学的信号も明らかにした。網膜写真から直接、心血管リスク要因を推定することで、「オキュロミクス」と呼ばれる分野のきっかけづくりにも貢献した。</li></ul>
+<ul><li><strong>科学的ブレークスルーまでの時間を短縮する：</strong> ゲノミクスと構造生物学の分野では、DeepVariant、ヒト・パンゲノム参照配列の草案、AlphaMissenseといった基盤的なツールが、科学者が遺伝的変異を解釈する方法を鋭くした。一方、AlphaFoldの仕事は、AlphaFold 2、公開されたAlphaFoldデータベース、AlphaFold 3に及ぶ。AlphaFold 2は約5万7,000件引用され、2024年のノーベル化学賞でも認められた。これらの仕事は、研究者がタンパク質と生体分子の相互作用を地図化する速度を速めた。</li></ul>
+<ul><li><strong>汎用的でマルチモーダルな臨床AI：</strong> より最近では、研究は単一目的のアルゴリズムから、幅広い臨床推論と協働へと広がった。Med-PaLMとMed-PaLM 2から、胸部X線レポートにおける放射線科医とAIの協働の研究（Flamingo-CXR）、そしてAMIEによる実験的な臨床対話の研究までが含まれる。</li></ul>
+<h2>査読を通じて研究の透明性を保つ</h2>
+<p>医療において、本質的な問いは単純である。効くのか、ということだ。</p>
+<p>私たちは、査読付きの論文発表を単なる学術的な営みとは見ていない。その核心において、査読は透明性への約束である。より広い科学界と臨床界に、私たちのデータセット、評価方法、そして失敗の様式を検証してもらうことだ。それが私たちの仕事をより良いものにする。</p>
+<p>回顧的なベンチマークで良いスコアを出すアルゴリズムと、実在の患者へのケアを改善することは、大きく異なる。私たち自身の同僚は2019年に『BMC Medicine』で、この橋渡しにおける隔たりをはっきりと示した。アルゴリズムは真空の中に存在するわけではない。だからこそ、アルゴリズムが臨床医や他の人々とどう関わり合うかを研究することが、とても重要なのである。それは、臨床的に重要な胸部X線の誤りを臨床医とモデルが一緒にどれだけ捉えられるかを測ることや、乳がんスクリーニングのワークフローでAIが放射線科医をどう支援できるかを検証することを意味しうる。私たちは、Google Healthアプリにおける日常的なウェアラブル端末と消費者向けの一般的なウェルネス機能の背後にある基盤研究のエビデンスも公表してきた。パーソナル・ヘルス・コーチ、個人健康記録、症状の理解、受診準備、そしてHealth Guardianの機能である。Health Guardianには、血圧の傾向とインスリン抵抗性の傾向が含まれる。</p>
+<p>自分自身の健康をより良く守ろうと試みたことのある私たち全員が、推測ではなく、実際のエビデンスに基づいたツールを持つに値する。</p>
+<h2>次に来るものを検証する安全な方法を築く</h2>
+<p>過去10年が、厳密さがどれほど重要かを私たちに教えたとすれば、次の10年は、その規律をさらに強く試すことになるだろう。</p>
+<p>能力は急速に進歩している。Med-PaLMは、医師国家試験形式の問いに説得力のある良い出来で初めて答えたモデルとなり、その最先端を定義した。これは画期的な成果だった。しかし、わずか13カ月後には、それが当たり前になっていた。そしてAMIEは、新たな研究の最先端を定義した。テキスト形式で複数回やり取りする、自由形式の疾患管理の対話において、標準化患者役の俳優を用い、複数の評価軸でプライマリケア医に匹敵するか、それを上回ったのである。こうした標準化患者は、客観的臨床能力試験（OSCE）など、医学研修生の教育で用いられるものである。エージェント型システムと新たな人間とAIのチームが登場する中で、進歩のペースは速まる一方だと私たちは見ている。</p>
+<p>そこから、今後の決定的な研究課題が見えてくる。エビデンス基盤を築くことは、本当に難しい。能力が急速に変わる中で、安全な検証の仕組みを設計することも難しい。それをさらに難しくしているのは、数十年にわたる努力の後でも、臨床医の質を測る私たちの能力が、依然として完全にはほど遠いという現実である。</p>
+<p>この問題を解くには、段階的で誠実な取り組みが必要である。静的なベンチマーク、模擬の検証の仕組み（標準化患者役の俳優を用いた盲検化されたOSCEなど）、そして実際の臨床ケアの間に、明確な線を引かなければならない。そのうえで、管理されたシミュレーションから、前向きな実世界の臨床評価へと、慎重に進まなければならない。私たちにとってそれは、実際のバーチャルケアにおけるAIを評価する全国規模の無作為化研究について、臨床パートナーと協力することも含む。</p>
+<h2>患者と臨床医を第一に置く</h2>
+<p>こうした方法論上の厳密さがなぜ重要なのか、その理由を見失うことは容易である。公衆衛生と医療が既に予防、治療、あるいは治癒の方法を知っている病態によって、毎年約1,560万人が亡くなっている。そして米国では、待ち時間の長さによって、米国人の55%がケアを受けるのを遅らせたり、まったく受けなかったりするようになり、8,700万人を超える米国人が、単に費用を払えないという理由で、自分や家族のケアを諦めたことがある。</p>
+<p>技術は、物語の英雄では決してない。患者、家族、そして臨床医が英雄である。私たちの北極星は単純である。何十億もの人々がより健康に暮らせるよう支援することだ。私たちは、過去10年間にわたり、この分野のエビデンス体系を築く一翼を担えたことに感謝している。そして、次に来るものに期待している。</p>
+<p>詳しくは、私たちが公表した健康研究の全ライブラリをご覧いただきたい。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-223.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">CANOS-PSTとCANOS-Switchで電力網の混雑を緩和する</span><br><span class="rel-m">公式発表　登録 2026-12-12</span></span></a><a class="rel" href="article-203.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Gemini Transcribe 1：精度を高めたAI音声テキスト変換</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-202.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Chromeでもっと多くのことをこなす ― スキルへの3つのアップデート</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-201.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">米国医師会が医療従事者にGoogleのAI研修を提供</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/technology/health/10-years-health-ai-research/">https://blog.google/innovation-and-ai/technology/health/10-years-health-ai-research/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
