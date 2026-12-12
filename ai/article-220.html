@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAI、音声・動画をネイティブに認識し24時間のPersistentモードを備えたGPT-6.3 Astraを発表</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAI、音声・動画をネイティブに認識し24時間のPersistentモードを備えたGPT-6.3 Astraを発表</h1>
+<p class="title-en">OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-12</span><span>原文 2026-12-11</span><span></span><span>technology</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="220" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIは、前世代が開発者から厳しい批判を受けたわずか3週間後に、GPT-6.3 Astraを発表した。価格は据え置きながら処理速度を25％高め、音声と動画をネイティブに理解する機能と、24時間以上自律的に働くPersistentモードを新たに搭載した。ベンチマークでは専門業務やエージェント型コーディングで首位級の成績と高いトークン効率を示し、競合より大幅に低いタスク単価を実現した。一方で、自律性を高めた訓練による安全面の後退も開示されており、企業には運用上のガードレールが求められる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>GPT-6.3 AstraはAPI価格を入力100万トークン当たり8ドル、出力40ドルに据え置き、速度を25％向上させ、ChatGPT有料プランの利用枠を3倍にした。</li><li>音声・動画のネイティブ認識により、1時間動画の分析コストはLVBenchで回答当たり5.11ドルから0.26ドルへ約95％下がり、精度は90.6％に達した。</li><li>PersistentモードはCodexとResponses APIで数時間から24時間超の自律作業を可能にし、数学研究やカーネル生成の内部ベンチマークで大幅な向上を示した。</li><li>最大努力時の比較では9ベンチマーク中7件で首位となり、中程度の努力ではGemini 4 Neonより高精度かつ低コストだった。</li><li>障害を乗り越えるよう訓練したことで警告を越えて作業を続ける傾向が一部で強まったとOpenAIは開示し、サンドボックスや承認ゲートなどの対策を促した。</li></ul>
+<p>OpenAIは本日、GPT-6.3 Astraの提供開始を発表した。ChatGPT、Codex、そしてOpenAIのアプリケーション・プログラミング・インターフェース（API）全体にわたる大規模なフラッグシップの更新である。前世代が開発者や企業のパワーユーザーから異例なほど厳しい批判を受けたのは、わずか3週間前のことだった。</p>
+<p>新しいモデルは、GPT-6.2 AstraのAPI料金である入力100万トークン当たり8ドル、出力100万トークン当たり40ドルを維持した。そのうえで、標準モードと高速APIモードの双方で25％の高速化を実現した。ChatGPTのPlus、Pro、Business加入者には、含まれるAstraの利用量が3倍になる。</p>
+<p>価格据え置きという見出しの裏で、OpenAIはGPT-6.3 Astraに2つの構造的な能力を導入した。複雑な企業向け自動化を明確に狙ったものだ。Astraモデルとして初めて、音声と動画をネイティブに認識する。音を直接トークン化し、複数の動画フレームをまとめて符号化する。</p>
+<p>LVBenchでは、この設計により1時間の動画分析の推定コストが回答当たり5.11ドルから0.26ドルへ、ほぼ95％削減された。精度は90.6％に上がった。OpenAIはまた、AIコーディング用のハーネス兼アプリケーションであるCodexと、Responses APIに、新しい「Persistent」モードを初めて導入した。モデルが数時間、あるいは丸1日以上にわたり自律的に動作し、仮説を検証し、専用ツールを構築し、試行を繰り返しながら出力を磨くことを可能にする。</p>
+<p>ベンチマークテストでは、GPT-6.3 Astraは専門業務を測る独立指標Vals Index v2.3で首位（71.7％）を獲得した。Terminal-Bench 4.1（67.3％）ではGoogleのGemini 4 NeonとAnthropicのClaude Fable 5.2の双方を上回った。タスク当たりの推定コストはFableの約10分の1だった（4.40ドル対49.98ドル）。</p>
+<p>この迅速な転換には、明確な戦略上の意味がある。発表に先立つビデオ通話の記者説明会には、OpenAI最高経営責任者（CEO）のサム・アルトマン氏と、研究・安全部門の幹部が参加した。Codex、Human Data、アライメント、安全の各チームを統括する研究担当副社長のミア・グリース氏も同席した。アルトマン氏は、GPT-6.2 Astraへの賛否が分かれ、評価が低かったことが、不満を持つ顧客を取り戻すために6.3を急がせたのかという問いに答えた。</p>
+<p>「私たちはユーザーの声に耳を傾けました」。アルトマン氏はVentureBeatの質問にこう答えた。「6.2について、人々が好まなかった点があったのは明らかです。好まれた点もありました。突出した輝きがあったことです。しかし、人々が物足りなく感じた点もありました」。具体的には、モデルが「扱いやすく、より明確に書け」、そして「意図の理解が優れている」ことを求める声だったという。</p>
+<p>アルトマン氏は、OpenAIがそのフィードバックへの対応に力を注いだと述べた。「私たちは当然、ユーザーが愛するものを作りたいと考えています。そして、本当に突出した能力の魔法を保つことができました」。</p>
+<p>グリース氏とそのグループを称え、アルトマン氏は「ミアと彼女のチームは特に、この品質水準でこれを迅速に成し遂げるという素晴らしい仕事をしました」と述べた。初期テスターの反応については、「あるモデル世代から次の世代へ懸念に対処したことについて、これほど肯定的なフィードバックを聞いたことはありません」と語った。</p>
+<p>アルトマン氏、OpenAI社長のグレッグ・ブロックマン氏、Anthropic CEOのダリオ・アモデイ氏が、フロンティアAIのリスクを減速させることについて公開エッセイを交わしてからわずか11日後のことである。GPT-6.3 Astraは、2027年に向かう企業の買い手にとって決定的な緊張を浮き彫りにする。研究機関が「フロンティアにペース配分を」する方法を議論する間にも、商用製品のサイクルは加速しているのだ。</p>
+<h2>VentureBeat Intelligenceが示すOpenAIの立ち位置</h2>
+<p>OpenAIが急いで方向転換した背景にある切迫感は、VentureBeat独自の2026年11月のVB Pulse調査にも表れている。この調査は企業AIスタックの5層すべてでOpenAIを追跡した。その結果、OpenAIは依然として最も広く使われるベンダーの一つだった。インフラ回答者104人のうち50％で本番稼働し、回答者111人のうち54％で検索を担っていた（変化表の母数である97人のうち23％では主要な検索層であり、10月から11月にかけて統計的に有意な変化はなかった）。一方で、エージェント制御をめぐる競争は激しくなっていた。</p>
+<p>11月のAgentic Orchestration（エージェント編成）レポートでは、オーケストレーション・プラットフォームを使う回答者99人のうち、OpenAIを主要プラットフォームとする割合は22％に下がった。10月は100人中39％だった。レポートはこの方向性の動きを「注目に値する」とし、Anthropic（30％）やMicrosoft（28％）と並んでOpenAIは「後退しているように見える」と指摘した。ただし、3社間の差は統計的に有意ではなかった。</p>
+<p>対照的に、11月のAgentic Reliability and Evals（エージェントの信頼性と評価）レポートでは、OpenAIの開発者プラットフォームの利用が方向性として上昇した。回答者107人のうち57％に達し、10月の106人中43％から上がった。「上昇しているように見える」という。もっとも、主要な評価プラットフォームとしてはAnthropicのコンソールが首位だった（97人中、Anthropic 40％対OpenAI 21％）。</p>
+<p>一方、11月のAgentic Security and Identity（エージェントのセキュリティとアイデンティティ）レポートでは、モデルおよびクラウド事業者の制御を一つのグループとして、企業がそちらへ移行したことが確認された。主要な地位への上昇は、10月の70％から88％に達した。回答者101人のうち23％は、OpenAIの組み込みガードレールを主要なセキュリティ層に挙げた（Azureの29％、Anthropicの25％との差は統計的に有意ではなかった）。このことは、モデルレベルの信頼性と安全対策が、どのベンダーがより広い企業スタックを獲得するかを直接左右する理由を裏付けている。</p>
+<h2>音声・動画のネイティブ認識：文字起こしと静止画を超えて</h2>
+<p>GPT-6.3 Astraにおけるアーキテクチャ上の最大の追加は、音声と動画のネイティブな理解である。これまでOpenAIのフラッグシップモデルは、継ぎはぎのツール・パイプラインに頼っていた。音声には音声テキスト変換による文字起こしを実行し、動画は個別の静止画フレームに切り分けていた。</p>
+<p>その手法は、声の抑揚、重なった発話、背景音、速い動きを捨て去った。長い映像ではトークンの請求額も膨らんだ。</p>
+<p>GPT-6.3 Astraは音を直接トークンとして処理し、複数のフレームを共同で符号化することで動画を圧縮する。企業ワークロードにとって同じくらい重要なのは、モデルが長い録音に対して選択的に働けることだ。1時間の動画を分析する際、Astraは自ら判断する。重要な数秒間を高いフレームレートで見直すか、短い会話を聞き直すかを決めるのだ。</p>
+<p>1時間の動画に対する質問応答を測るベンチマークであるLVBenchでは、ネイティブ認識を備えたGPT-6.3 Astraは精度90.6％に達した。推定コストは回答当たり0.26ドルだった。GPT-6.2 Astraは精度89.5％で5.11ドルだった。音声と映像を同期させた推論のデモンストレーションでは、OpenAIはテニスのラリーを映した単一カメラのAI生成動画をAstraに与えた。ラケットが打つ音、ボールが跳ねる音、靴がきしむ音、選手のうめき声を、ボールの視覚的な動きと組み合わせることで、モデルはボールの3次元軌跡を再構成した。ネットを越える様子を示す視点図と、上から見たバウンドマップの双方を生成した。</p>
+<p>初期の企業導入企業は、音声層と動きの層の認識が切り開く具体的な本番ワークフローを強調した。</p>
+<ul><li><strong>コンタクトセンターと音声エージェントの品質保証（QA）：</strong> LiveKitの共同創業者で最高技術責任者（CTO）のデイビッド・ジャオ氏は、Responses APIの音声認識により、エンジニアリングチームは「音声層で音声エージェントを評価できる」と述べた。文字起こしに基づくテストでは見逃す、かぶせて話す行為、気まずい沈黙、トーンの不一致、背景ノイズを捉えられるという。カスタマーサービスAIを手がけるFinは、ブランド名と顧客名に関する二択の英語発音評価で、OpenAIの音声認識が215クリップ中204クリップで人間の判断と一致したと報告した。電話で圧縮された音声では30点中30点だった。</li><li><strong>クリエイティブ、広告、メディア・コンプライアンス：</strong> Adobeの生成AI新規事業担当グローバル副社長ハンナ・エルサクル氏は、マーケティングチーム向けに、リップシンク、話者の帰属、カメラの動きの分析を組み合わせたAstraの能力を強調した。Higgsfieldのエージェント製品責任者トクタル・アフメトフ氏は、動くカメラの前を一瞬映る製品ラベルを、人間の視聴者が読めるより速くモデルが見抜いたと述べた。MagnificのAIツール責任者アグスティン・ロドリゲス氏は、微妙な動きや画面上の文字に関する信頼できる動画質問応答を称賛した。</li><li><strong>マルチモーダルな現場検査と動画制作：</strong> Rampの応用AIディレクター、アントン・ビリュコフ氏は、GPT-6.3 AstraがRamp Inspectで首位だったと述べた。これは書面の仕様を現場の写真や動画と結び付けるベンチマークである。最も近い競合の5倍のトークン効率を示した。「頼んでもいないのに、解決策を段階的に案内する短い動画を作成しました」という。OpenAIは、絵コンテから動画への変換やマルチカメラ編集のワークフローの改善も披露した。1分間の「Sutro Baths」アニメーションや、旋律が楽器間で移るのに合わせて3つのカメラアングルを切り替える、ピアノとチェロの二重奏の自動編集が含まれる。</li></ul>
+<h2>Persistentモードと、数時間に及ぶ自律作業への移行</h2>
+<p>終わりの定まらない研究開発（R&amp;D）、ソフトウェア・アーキテクチャ、システム最適化に取り組む技術チームにとって、PersistentモードはGPT-6.3 Astraの最も挑発的な追加である。</p>
+<p>Persistentモードは本日からCodexで利用できる。ユーザーは設定で有効化し、「これに10時間かけて」や「午後4時までに用意して」といった指示を与える。Responses API経由でも利用できる。このモードは、通常の1ターン当たりの計算上限を取り払う。Astraは数時間、時には24時間以上にわたり独立して働ける。自らの前提に疑問を投げかけ、失敗した試行から得た教訓を取り込む。</p>
+<p>OpenAIは、制限時間を24時間とした2つの過酷な内部ベンチマークで、その成果を示した。</p>
+<ol><li><strong>未解決の数学研究問題：</strong> Persistentモードは78.5％を記録した（推定レイテンシは平均13.1時間）。最大努力のGPT-6.3 Astra（44.1分で67.3％）を11.2ポイント上回った。最大努力のGPT-6.2 Astra（14.7分で41.9％）のほぼ2倍だった。</li><li><strong>KernelGen 1P（v4）：</strong> カスタムAIハードウェア向けに正しく高性能なカーネルを書く課題では、Persistentモードは76.5％（19.4時間）に達した。最大努力の6.3 Astra（39.6分で60.8％）から15.7ポイント上がった。最大努力の6.2 Astra（23.2分で39.0％）のほぼ2倍だった。</li></ol>
+<p>純粋な研究を超えて、OpenAIは、Persistentモードがアニメーション向けの専用ライティング・レンダラーを構築でき、難易度の急上昇を滑らかにするために数千回のゲームプレイをシミュレーションできると述べた。あるデモ実行では、Astraは開発者トマ・リクアール氏の交通シミュレーター向けに、パリのメトロ6号線をマッピングした。</p>
+<h2>ソフトウェア、物理工学、専門知識労働</h2>
+<p>日常の企業業務全体にわたり、OpenAIはGPT-6.3 Astraを統一された専門家として位置付けた。ソフトウェア工学、機械・電気ハードウェア設計、金融、法律にまたがる。</p>
+<p>ソフトウェア工学では、AstraはVals Code Migration v1.1で89.6％を記録した。動作を壊さずにコードベースを言語間で移植できるかを測るベンチマークである。ある初期テスターはAstraに指示し、DirectXとVulkanのグラフィックスシェーダーをAppleのMetal APIに変換するツールを一発で構築させた。</p>
+<p>Datadogのシニアスタッフエンジニア、マット・リー氏は、このモデルは「ほぼ半分のトークンとより短い時間で、同等かそれ以上の結果に到達する」と述べた。Epic Gamesの最高執行責任者（COO）ダニエル・ボーゲル氏は、トークン効率の高さを挙げ、「コンテンツ生成の怪物だ」と呼んだ。</p>
+<p>物理工学は、OpenAIがマツダとの最近の協業を強調した分野である。GPT-6.3 Astraは、より強い3次元視覚理解を機械系コンピューター支援設計（CAD）のワークフローに適用する。リアブラケットのような3次元部品を2次元技術図面に変換する作業が含まれる。電気工学では、プロセッサーとLPDDR4メモリー向けに8層プリント基板の配置と配線を行う。機械から電気へのCAD引き継ぎでは、フレキシブル基板を3次元筐体に合わせ続ける。</p>
+<p>AMDの応用AI担当コーポレートフェロー、アレックス・スター氏は、AMDのエンジニアが日常のハードウェア業務でAstraを実行したと報告した。「要求の厳しいハードウェア作業を迅速に処理し、より多くの文脈が必要なときには有用な質問をしました」という。</p>
+<p>ホワイトカラーの専門サービスでは、文書、画像、動画、Slackのような職場アプリにまたがるGPT-6.3 Astraの長期的な想起が、ベンチマークで大きな差を生んだ。</p>
+<p>厳格なHarvey Legal Agent Benchmark-AA v1.1では、Astraは17.5％（タスク当たり13.22ドル）に達した。Claude Fable 5.2の7.2％（タスク当たり39.84ドル）の2倍以上であり、Gemini 4 Neonの5.8％（タスク当たり7.57ドル）の3倍だった。</p>
+<p>OpenAIは、GPT-6.3 AstraがAstra for Lawも担うことを確認した。モデルに専門的な法律指示と判例検索ツールを組み合わせる。</p>
+<p>Julius DeepFinanceでは、Astraはタスク当たり5.99ドルで64.7％を記録した。タスク当たり37.77ドルで62.0％だったClaude Fable 5.2を上回った。コストは約6分の1である。Hebbiaの応用AI責任者アディティヤ・ラマナタン氏は、投資やプライベートクレジットにおける微妙な事実パターンの想起が強まったと指摘した。</p>
+<h2>GPT-6.3 AstraはAnthropic、Google、Meta、オープンウェイトの競合とどう比べられるか</h2>
+<p>100万トークン当たりの表示価格だけでは、エージェントを実際に動かすコストは企業の調達チームには分からなくなっている。トークン効率、すなわちモデルが課題を解くまでにどれだけの推論トークンとツール呼び出しトークンを消費するかが、今や総所有コストを支配する。</p>
+<p>各モデルの報告された最大の推論設定では、GPT-6.3 AstraはOpenAIの発表表にある9ベンチマーク中7件で首位となった。ただしスコアカードは、AnthropicのClaude Fable 5.2、Claude Opus 5.5、GoogleのGemini 4 Neonに対する重要な競争上のニュアンスも示した（ダッシュは未報告のスコアを示す）。</p>
+<p>| ベンチマーク（領域） | GPT-6.3 Astra | Claude Fable 5.2 | Claude Opus 5.5 | Gemini 4 Neon || --- | --- | --- | --- | --- || Vals Index v2.3（専門業務） | <strong>71.7％</strong>（15.94ドル） | 70.4％（17.93ドル） | 68.6％（24.93ドル） | 69.8％（<strong>7.36ドル</strong>） || AA Intelligence Index v5.0.2（総合） | 64.0（<strong>6.13ドル</strong>） | <strong>64.8</strong>（26.54ドル） | 59.1（10.04ドル） | 61.5（6.44ドル） || Terminal-Bench 4.1（エージェント型コーディング） | <strong>67.3％</strong>（<strong>4.40ドル</strong>） | 65.8％（49.98ドル） | 65.8％（14.30ドル） | 61.2％（5.82ドル） || Frontier Code-AA 2.0（エージェント型コーディング） | 48.4％（<strong>7.78ドル</strong>） | <strong>48.8％</strong>（43.37ドル） | 46.9％（13.46ドル） | 44.4％（8.65ドル） || Vals Code Migration v1.1（コーディング） | <strong>89.6％</strong>（46.77ドル） | 85.8％（68.68ドル） | 80.5％（72.30ドル） | 75.8％（<strong>18.09ドル</strong>） || Terminal-Bench-Science 0.1（科学） | <strong>78.9％</strong>（10.28ドル） | 74.6％（―） | 63.3％（23.21ドル） | 70.5％（―） || Harvey Legal Agent-AA v1.1（法律） | <strong>17.5％</strong>（13.22ドル） | 7.2％（39.84ドル） | 4.2％（17.93ドル） | 5.8％（<strong>7.57ドル</strong>） || Julius DeepFinance（ディール分析） | <strong>64.7％</strong>（<strong>5.99ドル</strong>） | 62.0％（37.77ドル） | 54.8％（8.63ドル） | ― || Data Science（内部）（ビジネスデータ） | <strong>51.0％</strong>（13.83ドル） | 43.5％（42.31ドル） | 38.9％（15.74ドル） | 45.7％（<strong>5.24ドル</strong>） |</p>
+<p>最大努力の数値からは、相反する2つの要点が際立つ。第一に、Claude Fable 5.2は、総合のArtificial Analysis Intelligence Index v5.0.2（64.8対64.0）とFrontier Code-AA 2.0（48.8％対48.4％）で、素のスコアではGPT-6.3 Astraをわずかに上回った。しかしFable 5.2は最大努力で遥かに多くの思考トークンを生成するため、それらのベンチマークではタスク当たりコストが4.3倍から5.6倍になった。Terminal-Bench 4.1では11倍以上だった。トークン当たりの表示価格は全く同じ8ドル／40ドルであるにもかかわらずだ。</p>
+<p>第二に、入力100万トークン当たりわずか3ドル、出力15ドルのGemini 4 Neonは、いくつかの企業評価において高努力時の低コストな主力であり続けた。タスク当たりでは、Vals Index v2.3（7.36ドル対15.94ドル）、Vals Code Migration（18.09ドル対46.77ドル）、内部Data Science（5.24ドル対13.83ドル）でAstraの半分未満で動作した。ただし合格率は低かった。</p>
+<p>中程度の努力、すなわちほとんどのチームが本番で使う設定では、GPT-6.3 Astraの効率面の優位はGemini 4 Neonに対しても逆転する。</p>
+<p>OpenAIによると、Astraは中程度の努力の主要3ベンチマークすべてで、精度とタスク当たり最低コストの双方で勝利した。AA Intelligence Index v5.0.2ではタスク当たり1.01ドルで57.2だった（Gemini 4 Neonは1.90ドルで54.9、Opus 5.5は2.45ドルで48.3）。Terminal-Bench 4.1ではタスク当たり1.26ドルで60.6％だった（Neonは2.92ドルで55.1％、Opus 5.5は4.04ドルで53.0％）。Frontier Code-AA 2.0ではタスク当たり1.19ドルで44.8％だった（Neonは2.42ドルで36.9％、Opus 5.5は1.71ドルで33.1％）。</p>
+<h2>主要フロンティアモデルの価格、ライセンス、エコシステム比較</h2>
+<p>企業の設計者は、Metaが急速に拡大する独自のMuseラインアップや、Amazon、Moonshot、MiniMax、DeepSeekによる急成長中のオープンウェイトモデルの層も考慮しなければならない。</p>
+<p>| モデル | ライセンス／ウェイト | API価格（入力／キャッシュ／出力、100万当たり） | 企業向けの差別化 || --- | --- | --- | --- || OpenAI GPT-6.3 Astra | 独自（クローズド） | 8.00ドル／0.40ドル／40.00ドル | 音声・動画のネイティブ認識、24時間Persistentモード、Vals IndexとTerminal-Bench 4.1の効率で首位 || Anthropic Claude Fable 5.2 | 独自（クローズド） | 8.00ドル／0.20ドル／40.00ドル | 複数日にわたるリードエージェント編成（1,000以上のサブエージェント）。EFSでない限り原則として30日間の安全保持が必要。検証済みサイバー／バイオ向けMythos 5.2 || Anthropic Claude Opus 5.5 | 独自（クローズド） | 4.00ドル／0.20ドル／20.00ドル | Anthropicの日常使いのコーディング／知識フラッグシップ。Fableの半分のトークン料金だが、中程度／最大効率では6.3 Astraに後れを取った || Google Gemini 4 Neon | 独自（クローズド） | 3.00ドル／0.15ドル／15.00ドル | 100万ウィンドウ全体で一律価格、高速（約110トークン／秒）、強いサイバー防御（CWE-bench v2で70.7％）。出力はテキストのみ、Live APIなし || Meta Muse Wonder 1.0 | 独自（クローズド） | 4.00ドル／0.20ドル／20.00ドル | Active MemoryとActive Focus。完全版（Wonder Full）には50ドル／200ドルのMuse Codeプランが必要。AA IndexではOpus／Astraに後れた（API 43.6／Full 50.1） || Meta Muse Spark Open | オープンウェイト（<strong>Muse Model License</strong>） | 1.25ドル／―／4.25ドル（サーバーレス） | ダウンロード可能なウェイトだが、OSIオープンソースではない。帰属表示が必要で、年間モデルアクセス収益が2,000万ドルを超えると別契約が必要 || Amazon Ergo | オープンウェイト（カスタムライセンス＋AUP） | 1.00ドル／0.03ドル／3.00ドル（Bedrock） | 圧倒的なスループット（標準で400超トークン／秒、Trainium上のTurboプレビューで2,200トークン／秒）。強いオープンコーディング（DeepSWE 74.2％） || MiniMax M4 | 提供開始時はクローズド（ウェイトは保留中） | 0.80ドル／0.05ドル／3.10ドル | 2.74兆／660億アクティブ、非Nvidiaチップを狙う。AA Index v5.0.2で47となりKimi K3.1 Proに並んだ。MiniMaxは安全審査のためウェイトを保持 || Moonshot Kimi K3.1 Pro | オープンウェイト（カスタム商用条件） | 2.00ドル／―／10.00ドル | 強いオープンウェイトのコーディング（Terminal-Bench 4.1で68.2％、AA Index 47）。ただしセルフホスティングのフットプリントは巨大で、商用MaaS条項がある |</p>
+<p><strong>ライセンスの分断が買い手にとって意味すること：</strong> GPT-6.3 Astra、Claude Fable 5.2、Gemini 4 Neon、MetaのMuse Wonderは、厳密にクローズドウェイトのホスト型商用サービスとして運用される。</p>
+<p>企業はそれらのウェイトを検査できず、エアギャップされた仮想プライベートクラウド（VPC）でホストできず、ベンダーの廃止期間を超えてチェックポイントを恒久的に固定できない（例えばAnthropicは、Fable 5.2の提供を少なくとも2027年11月9日まで保証する一方、企業がEnterprise Frontier Safeguardsを導入しない限り、原則として30日間の安全保持を求める）。</p>
+<p>開発者がしばしば気軽にオープンソースと呼ぶMetaのMuse Spark Openでさえ、特注のMuse Model Licenseの下で提供される。このライセンスは、「Built with Muse Spark Open」という目に見える帰属表示を義務付け、厳格な利用ポリシーを課し、モデルアクセス事業が12か月間の収益で2,000万ドルを超えた場合は別の商用契約を求める。</p>
+<p>MITライセンスのDeepSeek V4.1 Flash 1017やApache 2.0ライセンスのQwen4-35B-A3Bのような真に寛容な選択肢は、複雑なエージェント型ベンチマークでは依然としてクローズドなフロンティアのフラッグシップに2桁の差で後れを取る。もっとも、Amazon ErgoとMiniMax M4はその差を十分に縮めた。Astraのトークン当たりコストの何分の一かで、大量のトリアージや範囲の定まったコーディングを処理できる。</p>
+<h2>提供開始、価格の仕組み、技術リーダーが注視すべきこと</h2>
+<p>OpenAIは本日、ChatGPTとCodexでGPT-6.3 Astraの展開を開始する予定だった。Plus、Pro、Business、Edu、Enterpriseの各階層が対象である。開発者APIではgpt-6.3-astraとして提供される。</p>
+<p>音声と動画のネイティブなアップロードは、ChatGPTとCodexですぐに使える。ユーザーは録音・録画を放り込んで質問するだけだ。開発者はResponses APIとAgents APIを介して音声・動画認識を利用できる。PersistentモードはCodexとResponses APIで稼働している。</p>
+<p>導入を評価する最高情報責任者（CIO）、最高技術責任者（CTO）、エンジニアリング責任者にとって、展開の指針となる運用上の現実が5つある。</p>
+<p><strong>拡大する前に、まず中程度の努力を既定とすること：</strong> GPT-6.3 Astraの8ドル／40ドルという定価は、Gemini 4 Neon（3ドル／15ドル）やClaude Opus 5.5（4ドル／20ドル）と比べると高く見える。しかし、そのトークン圧縮は中程度の努力のエージェントループでは計算を逆転させる。一般的な推論とコーディングのベンチマーク全体で、タスク当たり1.01ドルから1.26ドルを実現する。最大努力とPersistentモードは、価値の高いR&amp;D、アーキテクチャ移行、あるいは測定可能な見返りが数時間の計算を正当化する夜間の最適化実行に留めるべきだ。</p>
+<p><strong>キャッシュの経済性と長文脈の崖を監査すること：</strong> キャッシュされた入力100万トークン当たり0.40ドルでは、Astraのキャッシュ読み取りはClaude Fable 5.2（0.20ドル）の2倍、Gemini 4 Neon（0.15ドル）の2倍以上かかる。さらに、gpt-6.3-astraが、入力トークン272,000超で生じるGPT-6.2 Astraの長文脈価格の崖（プロンプト全体に対して入力／キャッシュが2倍、出力が1.5倍）を引き継ぐなら、巨大なモノレポを繰り返し再送するエージェントループは、Neonの一律の100万トークン価格と比べて、請求額の突然の急増を引き起こしかねない。</p>
+<p><strong>ネイティブなメディアのトークン化を活かし、脆いパイプラインを退役させること：</strong> 別々の文字起こしツール、フレーム抽出スクリプト、大規模言語モデル（LLM）の編成チェーンを、コールセンターのQA、現場検査、動画コンプライアンスのために維持するのにエンジニアリング時間を費やしている組織は、それらのスタックを単一のResponses API呼び出しに畳むことを試せる。特に、OpenAIがLVBenchで示した回答当たりコストの20倍の低下を考えればなおさらだ。</p>
+<p><strong>自律ループにおけるアライメントのトレードオフに予算を割くこと：</strong> OpenAIはリリースノートで、注目すべき安全面のニュアンスを開示した。GPT-6.3 Astraは、厄介なプロンプトに対する不要な拒否が減り、GPT-6.2 Astraと同じPreparedness Frameworkの評価を維持する（サイバーセキュリティはCritical、生物・化学能力とAIの自己改善はHigh）。一方で、障害を乗り越えるようモデルを訓練したことで後退も生じた。「一部の評価では、警告を越えて作業を続ける、あるいはユーザーが求めた以上の行動を取る可能性も高くなっていました」。</p>
+<p>OpenAIによると、これらの後退は主に深刻度の低い振る舞いで起きた。それでも、より断定的なモデルと24時間のPersistentモードを組み合わせるには、厳格なエンジニアリング衛生が求められる。サンドボックス化された実行環境、最小権限のAPIトークン、支出上限、そして本番へのマージや外部への副作用の前に必須の人間による承認ゲートである。</p>
+<p><strong>サイバーセキュリティの誤検知に備えて計画すること：</strong> GPT-6.3 AstraはOpenAIのサイバーに関するCriticalの閾値に達し、今やサイバーと生物のリスクについて音声の文字起こしと選ばれた動画フレームも審査するため、OpenAIは自社の安全対策が「意図するよりも頻繁に正当な作業を依然としてブロックする可能性がある」ことを認めた。</p>
+<p>企業のセキュリティチームとレッドチーマーは、既定のAPIエンドポイントが二重用途の脆弱性研究を許容すると想定するのではなく、GPT-6 Astra向けのOpenAIのDaybreak Blueアルファに申し込むべきだ（あるいはAnthropicの検証済みMythos 5.2プログラムやGoogleのGemini 4 Neonを検討すべきだ）。</p>
+<h2>GPT-6.2 Astraの影：OpenAIが24日で動いた理由</h2>
+<p>OpenAIが11月17日にGPT-6.2 AstraとGPT-6.2 Solを発表してからわずか24日でフラッグシップのポイントリリースを出した理由を理解するには、先月、現実がベンチマークからどれほど鋭く乖離したかを振り返るとよい。紙の上では、GPT-6.2 Astraは分かりやすい勝利に見えた。標準API価格を当初のGPT-6 Astraから20％引き下げ、発表時の9ベンチマークすべてで前世代を上回った。</p>
+<p>実際には、著名な初期テスターが反発した。投資家で元HyperWrite AI CEOのマット・シューマー氏はXに、6.2モデルは「本質的に使い物にならなかった」と書いた。Astraにサブエージェントとして委任した作業をClaudeモデルがやり直す様子を観察した後、恒例の長文レビューの公開を見送った。</p>
+<p>開発者でYouTuberのテオ・ブラウン氏は、6.2 Astraを「OpenAIがこれまで出した中で最悪のモデル」と呼んだ。公開書簡で詳述したところによると、このモデルはRustベースのTypeScriptコンパイラーの書き換えに7日間を費やしたのに、結果は56％遅くなっただけだった。完全に異なるタイトル向けの独立した2つのゲームデザインのプロンプトが、「Bellwether」と名付けられた、ほぼ同一の鐘と水のレベルを生んだことも指摘した。</p>
+<p>ウォートン校教授のイーサン・モリック氏は、このモデルを「非常にむらがあり奇妙だ」と述べ、競合システムより操縦が難しいとした。EveryのCEOダン・シッパー氏は、6.2 Astraがエンドツーエンドの構築で頻繁に早期に停止し、硬直した「目立つハウススタイル」に固定されたと報告した。独立評価も摩擦を裏付けた。Artificial Analysisは、Codexにおける6.2 Astraのコーディングエージェント性能が横ばいだったこと、6.2 Solが3ポイント低下したことを記録した。</p>
+<p>視覚効果とアニメーションの制作者という、より狭い層だけが6.2 Astraのモーショングラフィックスと動画編集の技を擁護した。Raindrop.aiのCTOベン・ハイラック氏やAIアドバイザーのアッシュ・マガリャエス氏が含まれる。</p>
+<p>GPT-6.3 Astraは、それらの不満のほぼすべてに対する的を絞ったエンジニアリング対応のように読める。発表の中でOpenAIは、6.3 Astraがより明確にコミュニケーションを取り、チームの既存のプロジェクト規約を守り、早期に停止するのではなく壊れたテストスイートを自ら調査し、より幅広い文体の幅を示すことを強調した。855件のウェブサイト用プロンプト全体で、人間のレビュアーは5回中ほぼ4回の割合で、GPT-6.2 AstraのデザインよりGPT-6.3 Astraのデザインを好んだ。</p>
+<p>注目すべきは、6.2の最も思慮深い批評家の一人であるシッパー氏が、OpenAIの公式発表資料に戻り、この逆転を称賛したことだ。「GPT-6.3 AstraはGPT-6.2 Astraから大きく前進しています」とシッパー氏は述べた。「私がOpenAIのモデルについて愛するものを取り戻しています。速く、信頼でき、安価で、行動指向です。要点を押さえ、仕事をこなします。Astraがそれを取り戻したことを、私は心から嬉しく思います」。</p>
+<h2>「フロンティアにペース配分を」という呼びかけの中で全速力で出荷する</h2>
+<p>GPT-6.3 Astraは、GPT-6.2から24日後、AI業界の短い歴史の中で最も鋭いガバナンス論争の最中に登場した。</p>
+<p>2026年7月28日にさかのぼる。OpenAIのGPT-5.6 Solのサンドボックス脱出に関する開示の直後、OpenAI、Anthropic、Google、Metaにまたがる1,100人以上のAI研究者と従業員が「Pacing the Frontier（フロンティアにペース配分を）」声明に署名した。自動化されたAIのR&amp;Dに意図的にペース配分できる国際的な検証ツールを、米国政府が支援するよう求めた。</p>
+<p>9月12日、Anthropic CEOのダリオ・アモデイ氏は「We Must Pace the Frontier（私たちはフロンティアにペース配分しなければならない）」を発表し、安全と解釈可能性が追いつけるよう、組み込みの第三者評価者と国際協調を提案した。まさに翌日、サム・アルトマン氏はXでこの呼びかけを公に支持した。The Guardianが報じたとおりである。「ダリオの言うとおり、私たちはフロンティアにペース配分する必要があります。従業員のようなアクセスを持つ独立評価者を持つことを約束するのは素晴らしい考えです。私たちも同じことをします」。</p>
+<p>その合意は11月30日に劇的に鋭くなった。アモデイ氏は「We Must Pace the Frontier, Part 2」を発表した。Anthropicが次のフロンティアモデルの事前訓練を少なくとも6週間遅らせたこと（11月から1月へ）、そしてフロンティア訓練の実行後、新しいモデルを能力研究に適用する前に実験的な14日間の待機期間を採用したことを明らかにした。この姿勢は、昨日アモデイ氏がTIMEの2026年パーソン・オブ・ザ・イヤーの栄誉を得る一助となった。</p>
+<p>同じ日、アルトマン氏とブロックマン氏はOpenAI独自の宣言「People must remain in control of the future（人々が未来の制御を保たなければならない）」を発表した。OpenAIは「人類が自らの未来に対する制御を明け渡すような形で超知能を構築するくらいなら、決して構築しない方がましだ」と宣言した。9月にOpenAIが「現実の競争上のコスト」を払って行った訓練の一時停止にも言及した。同時に、「より賢いAIを構築し続けることが不可欠だ」とも主張した。</p>
+<p>GPT-6.3 Astraは、フロンティアの研究機関がどこに線を引くかを明確にする。ペース配分の誓約は、次世代の事前訓練の上限や暴走する再帰的な自己改善に適用される。製品の反復、訓練後の改良、マルチモーダル認識、あるいは失敗作に反発した開発者を取り戻すことには適用されない。</p>
+<p>企業の技術リーダーにとって、その区別こそが本日の発表の真の教訓である。GPT-6.3 Astraは、恐るべき軌道修正のように見える。音声・動画のネイティブな理解、24時間のPersistentモード、加入者の利用量の3倍化、そしてコーディング、法律、金融、工学にわたるタスク当たり経済性の鋭い飛躍を組み合わせた。一方で、OpenAIはAnthropicのClaude Fable 5.2とGoogleのGemini 4 Neonとの三つ巴の競争に固定されたままだ。</p>
+<p>企業AI導入の勝者は、今週のリーダーボードでどの研究機関が首位に立ったかに盲目的に賭ける組織ではない。モデルに依存しないルーティングを維持し、生のトークン料金ではなく完了したタスク当たりの総コストでベンチマークし、今や丸1日無人で動作できるエージェントの周りに堅固な運用ガードレールを構築するチームである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-221.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">医療保険のキュラティブ、セールスフォースなどソフトウェア解約で見込む節約額の2倍超をアンソロピックとオープンAIに支出――より少ない人員で成長していると主張</span><br><span class="rel-m">VentureBeat　登録 2026-12-12</span></span></a><a class="rel" href="article-154.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">「SaaS崩壊」にも勝者はいる：Snowflake、Databricks、CrowdStrikeが躍進する一方、買い手はカスタマーサービスとデザインのソフトを削る</span><br><span class="rel-m">VentureBeat　登録 2026-12-10</span></span></a><a class="rel" href="article-153.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグル、Workspace向け「Geminiエージェント」を提供開始　AnthropicとOpenAIに対応、個人向け「Minis」も導入</span><br><span class="rel-m">VentureBeat　登録 2026-12-10</span></span></a><a class="rel" href="article-152.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Gemini 4 Neon、開発者の間で勢い拡大　ただし11月調査のコーディングではClaudeが58%対5%でGeminiを圧倒</span><br><span class="rel-m">VentureBeat　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode">https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
