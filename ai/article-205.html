@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIが体外受精に浸透している。本当に役立っているかは分からない</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px}
+.card-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#edf1f5;border-radius:8px}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%}.card-media img{aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIが体外受精に浸透している。本当に役立っているかは分からない</h1>
+<p class="title-en">AI is infiltrating IVF. We don’t know if it’s actually helping.</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-12</span><span>原文 2026-12-11</span><span>Jessica Hamzelou</span><span>Biotechnology and health / The Checkup</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="205" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>AIは精子の選別や胚の評価など体外受精（IVF）の現場に急速に広がっているが、妊娠率を本当に改善する証拠はまだない。ロンドンで開かれた専門家会議では、胚評価AIが無作為化試験で人間の胚培養士を上回らなかった事例、非劣性を繰り返すことで性能が少しずつ劣化する「バイオクリープ」の懸念、チャットボットによる不妊治療の誤情報（ハルシネーション率85％）などが報告された。体外受精の自動化を主導する当事者でさえ「まだ証明されていない」と認めており、導入の効果検証が追いついていない現状が浮かび上がる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>AIは体外受精の精子選別・卵子解析・胚評価などにすでに広く使われているが、結果を改善する証拠は乏しい</li><li>胚評価AI「Ivy」は試験では完璧に近かったが、1,066人の無作為化試験では妊娠率46.5％と不使用群の48.2％を下回り、非劣性も証明できなかった</li><li>非劣性を根拠に導入を繰り返すと性能が少しずつ劣化する「バイオクリープ」の恐れがある</li><li>AIチャットボットは不妊治療の質問に85％の率で数字を作り上げ、女性の健康情報でも高いハルシネーションが報告された</li><li>自動化を推進するコンシーバブル・ライフ・サイエンシズの最高科学責任者も「まだ証明されていない」「初期段階」と認めた</li></ul>
+<p>人工知能（AI）は医療の現場に急速に浸透している。AIツールは医師の診察記録の作成、患者のトリアージ（優先順位付け）、画像検査の解析に使われている。さらには、人が子どもを授かる手助けさえできるかもしれない。</p>
+<p>精子を選別し、卵子を解析し、受精を助け、不妊治療を一人ひとりに合わせて調整するなど、AIと自動化によって体外受精（IVF）を改善する方法を探る医師や科学者は多く、そうした取り組みに期待を寄せている。「ロボットによって受精した」赤ちゃんはすでに生まれており、体外受精の過程のほぼ全体を自動化しようとする企業も現れている。</p>
+<p>懸かっているものは大きい。技術の支持者は、AIによって体外受精の効果が高まり、費用が下がることを期待する。どのクリニックを利用しても患者が同程度の結果を期待できるよう、格差がならされることも期待する。問題は、現時点ではAIが本当に状況を改善しているかどうかが分かっていないことだ。かえって悪くしている可能性さえある。</p>
+<p>それが、水曜日にロンドンで開かれた慈善団体プログレス・エデュケーショナル・トラストの年次会議から私が得た最大の教訓だった。テーマは体外受精におけるAIだった（もっとも、ほぼすべての発表にAI生成画像らしい痕跡も見られた）。</p>
+<p>医師、胚培養士、遺伝学者、その他の科学者といった登壇者の大半は、AIへの期待を強調した。私たちが持つツールの多くはパターンを見つけることに優れている。人間が同じことをするのにかかる時間のほんの一部で、科学者が膨大なデータを理解する手助けをし、研究を加速できる。</p>
+<p>そしてAIは、すでに研究室やクリニックで使われている。「現時点で、いずれ何らかの形でAIについて主張することのない体外受精や生殖補助医療（ART）のクリニックは、ほとんどない」。ギリシャのアリストテレス大学テッサロニキ校の教授で婦人科医のクリストス・ヴェネティス氏は、発表でそう述べた。</p>
+<p>2010年代、ヴェネティス氏は胚を評価するAIツールの開発チームの一員だった。通常、体外受精を1回行うと数個の胚ができ、どれを子宮に戻すかは胚培養士が決める。その判断は見た目の良し悪しに基づく場合がある（もっとも、クリニックが遺伝子解析を提供することも増えている）。決して完璧な科学ではない。</p>
+<p>ヴェネティス氏らは、AIが役立つのではないかと考えた。発育する胚の動画と、その胚が妊娠に至ったかどうかという情報でツールを訓練した。彼らが「Ivy」と呼んだそのツールは、胚が妊娠に至るかどうかを、胚培養士に期待できる水準をはるかに超える精度で判別できた。実際、それは「疑わしいほど優秀」で「完璧に近かった」とヴェネティス氏は述べた。</p>
+<p>しかしチームがその後、1,066人を対象に無作為化試験を行ったところ、まったく異なる結果が出た。ツールを使った医療従事者のもとで治療を受けた女性の妊娠率は、わずか46.5％だった。ツールを使わなかった場合の妊娠率は48.2％だった。ツールは人間より速かったが、より良い結果は生まなかった。</p>
+<p>ヴェネティス氏らは「非劣性」と呼ばれる手法で、人間とAIという二つのアプローチを比較した。自分たちのツールが、標準的な人間による方法と比べて、少なくとも劣ってはいないことを示そうとしたのである。それを証明することはできなかった。</p>
+<p>他のチームはもっとうまくいくかもしれない。しかし、それは彼らのAIツールが不妊治療の結果を改善するという意味ではない。「非劣性は、必ずしも『同じくらい良い』ことを意味しない」とヴェネティス氏は述べた。</p>
+<p>この指標を根拠に体外受精へAIツールを導入することは、有効性が少しずつ下がっていく悪循環を引き起こす恐れがある。あるAIツールが人間の胚培養士に対して非劣性を示したとする。しかし、その差はわずかだったとする。そのツールは一部の人間より優れているかもしれないが、大半の人間よりはわずかに劣るかもしれない。次に二つ目のAIツールでも同じことが起き、やはり従来よりわずかに劣っていたとする。さらに三つ目、四つ目と続く場面を想像してほしい。</p>
+<p>「この過程を数回繰り返すと、最終的に（出発点より）著しく劣るAIモデルに行き着く」。ヴェネティス氏はそう述べ、これを「バイオクリープ（biocreep、少しずつの劣化）」と表現した。</p>
+<p>ヴェネティス氏らは、AIチャットボットがまき散らす不妊治療に関する誤情報も懸念している。まだ発表されていない最近の研究で、ヴェネティス氏らは体外受精を検討する患者を装い、15種類のボットに、年齢と凍結した卵子の数に基づく妊娠の可能性を尋ねた。ボットは数字をでたらめに作り出しているように見えた。「ハルシネーション（幻覚）の率は85％だった」とヴェネティス氏は述べた。</p>
+<p>ヘレン・オニール氏もハルシネーションを懸念している。同氏らは、女性の健康障害を診断する独自のAIモデルを構築している。訓練には、100万人近い女性から集めた健康データを使った。会議で講演したユニバーシティ・カレッジ・ロンドンの生殖遺伝学者であるオニール氏によれば、チームは公表された研究でもモデルを訓練し、強い証拠が、たとえば観察や意見よりも重みを持つよう調整したという。</p>
+<p>同氏によれば、自分たちのAIは物事を作り上げない。一方、比較研究では、グーグルの「Mistral」とアンソロピックの「Claude」は、女性の健康症状について尋ねられた際に、それぞれ59％と83％の割合で証拠を作り上げたという。「私たちがこれらのモデルを使い、ましてや患者が使っていることが、かなり怖くなった」と同氏は述べた。</p>
+<p>その日は、他にもさまざまな懸念が提起された。英国の国民保健サービス（NHS）におけるAIの可能性を探るアレックス・デン氏は、AIは道具にすぎず、限界があると指摘した。同氏は、病気のスクリーニングにAIツールを使う例を挙げた。スクリーニングの過程は速くなるかもしれない。しかし、その病気の治療となれば、たとえば従来の薬や手術に頼らざるを得ない。「AIが介入そのものになることはできない」と同氏は述べた。同氏はまた、英国の医師らが、結果を十分に確認せずにAIスクライブ（診療記録の作成支援ツール）を使って患者記録を更新した件で調査を受けているという噂にも触れた。ただし、それ以上の詳細は明かさなかった。</p>
+<p>ジャック・コーエン氏は、体外受精におけるAIと自動化の活用を主導していると言ってよい人物である。同氏は、体外受精の過程のほぼ全体の自動化を目指す企業、コンシーバブル・ライフ・サイエンシズの最高科学責任者である。同氏らはメキシコのクリニックですでに成功を収めており、米国でこの手法の試験を行うことを目指している。</p>
+<p>しかし、そのコーエン氏でさえ、体外受精におけるAIの限界について聴衆に注意を促した。同氏は、AIと自動化が結果を改善することを期待すると述べた。一方で、「そのどれもまだ証明されていない」と何度も付け加えた。</p>
+<p>「まだ本当に初期の段階だ」と同氏は付け加えた。「それ以上のことは、ほとんど言えない」。</p>
+<p>〔訳注：本記事は、MIT Technology Reviewの週刊バイオテクノロジー・ニュースレター「The Checkup」に最初に掲載された。原文では、毎週木曜日に受信箱で受け取るための登録が案内されている。〕</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-126.html"><img src="images/126.jpg" alt="" loading="lazy"><span><span class="rel-t">2030年のAI破滅を描いた報告書「AI 2027」――予測どおりに進んでいるか検証した</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-10</span></span></a><a class="rel" href="article-88.html"><img src="images/88.jpg" alt="" loading="lazy"><span><span class="rel-t">『Pokémon Go』の生みの親が、現実世界を映し出すAIモデルを開発した</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-09</span></span></a><a class="rel" href="article-65.html"><img src="images/65.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIのチーフサイエンティスト「停止点を定めなければならない」</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-08</span></span></a><a class="rel" href="article-64.html"><img src="images/64.jpg" alt="" loading="lazy"><span><span class="rel-t">AIの暗号をめぐる騒ぎがあぶり出した、消えないコミュニケーションの問題</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/">https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
