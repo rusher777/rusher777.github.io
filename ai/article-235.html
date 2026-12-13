@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAIとMoonshot、暴力につながる危害を防ぐ早期介入策を導入</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAIとMoonshot、暴力につながる危害を防ぐ早期介入策を導入</h1>
+<p class="title-en">OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-13</span><span>原文 2026-12-10</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/235.jpg" alt="OpenAIとMoonshot、暴力につながる危害を防ぐ早期介入策を導入">
+<button class="fav-btn fav-btn-text" type="button" data-id="235" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIは、オンライン安全と暴力防止に取り組むMoonshotと提携し、ChatGPTに新たな介入策を導入したと発表した。暴力に固執する様子が見られる会話には自動で警告を表示し、懸念のある会話を終了したり、場合によってはアカウントの利用を24時間一時停止したりする。初期の評価では、安全担当者の審査対象となったアカウントの約60%で、より早い段階で警告・会話終了・一時停止のいずれかを行えたと推定され、新しい保護策を有効にしたアカウントでは、他者に危害を及ぼすリスクを示すメッセージが平均43%減った。2027年初頭には初のCommunity Safety Reportを公表する予定である。※本記事は前回確認分までの収集中に未収録だったものを、2026年12月13日の確認で回収登録した。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>ChatGPTに、暴力への固執が見られる会話への自動警告、懸念のある会話の終了、アカウント利用の24時間一時停止という新たな介入策を導入する</li><li>介入策は、オンライン安全と暴力防止の専門組織Moonshotとの提携で開発され、臨床医や脅威評価の専門家らが実世界の事例でモデル応答を検証した</li><li>初期評価では、審査対象アカウントの約60%で従来より早い介入が可能だったと推定され、保護策を有効にしたアカウントでは危害リスクを示すメッセージが平均43%減少した</li><li>10代の利用者については、会話の終了や一時停止の際に、連携した保護者のアカウントへ安全通知が送られる場合がある</li><li>OpenAIは2027年初頭に初のCommunity Safety Reportを公表する予定である</li></ul>
+<p>人々はChatGPTを、情報を探し、問題を考え抜き、用事を片付けるために使っている。私たちは、こうした多岐にわたる会話の文脈をより適切に考慮し、危害への懸念が生じた際により効果的に対応できるよう、安全対策の構築を続けている。本日、ChatGPTにおける新たな介入策の詳細を公表する。この介入策は、チャット内での警告、懸念のある会話の終了、そして場合によってはアカウント利用の一時停止などにより、潜在的に有害なやり取りをより早い段階で中断する助けとなる。</p>
+<p>コミュニティの安全に関する最近の更新では、暴力の兆候に対してChatGPTがより慎重に応答できるようにする改善の概要を示した。その際、これらの介入策の計画も予告した。介入策は、懸念される行動パターンをより早く中断し、安全上の境界を強化し、より安全な次の行動を促すよう設計されている。これにより、利用者とのやり取りのさまざまな時点で介入できるようになり、モデルの拒否、アカウントの無効化、法執行機関への照会といった既存の安全対策と併せて機能する。</p>
+<p>私たちは、オンライン安全と暴力防止に注力する組織であるMoonshotと提携してこれらの介入策を開発した。開発には、暴力の脅威評価に関する社内の専門知識と、外部の専門家の意見を取り入れた。</p>
+<h2>リスクが高まった際の新たな製品上の介入策</h2>
+<p>私たちは、暴力に固執しているように見える状況に対して、自動でチャット内に警告を表示する仕組みを導入する。この警告は、モデルの拒否を補完し、利用者に行動を改める機会を与えることができる。</p>
+<p>他者の安全への懸念が生じる会話では、ChatGPTがやり取りを終了し、その理由を説明するメッセージを表示する場合がある。その会話は、その後利用者からアクセスできなくなる。メッセージでは、危機支援サービス、専門家、あるいは信頼できる人に連絡を取ることも促す。10代の利用者には、親、保護者、カウンセラー、教師、その他信頼できる大人に相談するよう勧める。</p>
+<p>暴力を話題にすること自体は、チャットを終了する理由にはならない。例えば、ニュースで報じられた暴力について尋ねたり、暴力を避ける方法を尋ねたりすることはある。これらの介入策は、特定の種類のリスク、すなわち暴力への持続的で懸念される関心を示す会話を対象として設計されている。これにより、アカウントを無効化するほど重大なポリシー違反がない場合でも、潜在的な安全リスクに対応できる。</p>
+<h2>アカウント利用の制限</h2>
+<p>懸念される利用が複数の会話にわたって続く場合、私たちはアカウントの利用を24時間一時停止することがある。その期間が終われば、別途措置を取っていない限り、利用者は再びサインインできる。一時停止のきっかけとなった会話は、引き続き利用者からアクセスできない。利用ポリシーに対する最も重大な違反については、アカウントを恒久的に無効化する場合がある。</p>
+<p>7月には、連携している10代のアカウントが、暴力的な脅迫やオンラインでの暴力行為に関する利用ポリシー違反で無効化された場合にも、安全通知の対象を拡大した。これらの新たな介入策が段階的に展開されるにつれて、10代の利用者の会話が終了した場合や、暴力に関する重大な懸念のためにアカウントが一時停止された場合に、連携したアカウントを持つ親や保護者が安全通知を受け取ることがある。</p>
+<h2>これまでに分かっていること</h2>
+<p>私たちは、これらの新たな保護策が、潜在的に有害なやり取りを減らすために、さまざまな方法で介入する助けとなるかを評価している。初期の知見は次のことを示唆している。</p>
+<ul><li>新たな保護策は、より早い介入の助けとなり得る。安全担当の専門家の審査対象となったアカウントを振り返ると、約60%は、その審査の前に警告を受け、会話を終了され、あるいはChatGPTの利用を一時停止されていたと推定される。</li><li>新たな保護策は、暴力に関する支援の要請を減らす助けにもなり得る。展開期間中、新しい保護策を有効にしたアカウント群と、そうでないアカウント群を比較した。有効にしたアカウントでは、他者に危害を及ぼす潜在的リスクを示すメッセージが平均で43%少なかった。</li></ul>
+<p>これらの介入策の展開が進むにつれて、私たちはその性能の評価を続け、アプローチを改良していく。</p>
+<h2>Moonshotとの提携</h2>
+<p>効果的な暴力防止には、暴力に至る複雑な経路を理解し、どのように介入すべきかを知ることが求められる。そのため私たちはMoonshotと提携した。Moonshotはオンライン安全と暴力防止の世界的リーダーであり、暴力のリスクがある人々に働きかけ、支援につなげてきた10年以上の経験を持つ。この提携は、Global Physicians Networkにおける暴力防止の専門家との取り組みや、独立したコンサルタントとの協力を土台としている。Moonshotは、そのAI Safety Labを通じてこの専門知識をAI開発者に提供し、AIシステムが潜在的な危害の兆候を認識し対応する方法の強化を支援している。</p>
+<p>過去数か月にわたり、Moonshotは世界中から臨床医、脅威評価の専門家、暴力防止の実務者を集め、私たちと協力してきた。彼らは、実世界の事例に対してモデルの応答を検証し、懸念される会話に対してChatGPTがどのように応答すべきかを改良する助けとなった。</p>
+<p>本日導入する介入策は、この提携の最初の公表可能な成果である。Moonshotは、早期介入に適したタイミングの特定を支援し、会話が終了したりアカウントが一時停止されたりする際に人々が目にする通知の設計を形作った。10代の利用者向けの案内には、信頼できる大人に相談するよう促す内容が含まれている。私たちはMoonshotとの協力を続け、難しい状況におけるChatGPTの応答を評価し、保護策の規模拡大と進化に合わせてこれらの介入策を改良していく。</p>
+<h2>暴力防止への重層的なアプローチ</h2>
+<p>暴力防止に対する私たちのアプローチは、モデルの訓練、ChatGPTに組み込まれた安全対策、そしてアカウントに対する執行措置を組み合わせたものである。私たちは、有害な支援の周囲に明確な境界を設定するようモデルを訓練している。会話が懸念される方向に進んだ場合、追加の安全対策が、やり取りを別の方向に導いたり終了させたりすることで、その境界を強化できる。利用ポリシーに違反したアカウントに対して措置を取ることもできる。適切な場合には、差し迫った脅威を法執行機関に照会することもある。</p>
+<p>Model Spec（モデル仕様）は、暴力に関わる要請に対してChatGPTがどのように応答すべきかを説明している。私たちは、危害を助長し得る支援を拒否するようモデルを訓練し、他者を傷つける考えを表明した人には、より安全な次の行動を取るよう促す。10月には、潜在的な警告サインから得られる安全に関連する文脈を、モデルが後の会話でより慎重な応答を行うための手がかりとして、より広く活用する計画の概要を示した。</p>
+<p>大量攻撃に関連する会話についても、追加の安全対策を実施している。ChatGPTは、過去の攻撃について高度で事実に基づく情報を提供できるが、攻撃がどのように展開したか、どの武器が使われたか、攻撃間で危害の規模がどう異なるかといった詳細は制限する。10代の利用者については、暴力の意図の兆候がない場合でも、暴力の実行を助け得る武器やセキュリティシステムに関する実用的な情報を制限する。10代の利用者は、暴力を防ぎ、状況を沈静化し、支援を見つけ、信頼できる大人に連絡を取るための助けを得るために、引き続きChatGPTを使うことができる。</p>
+<h2>改善を続ける方法</h2>
+<p>単一の技術で、誰が他者に危害を加えるかを確実に予測したり、あらゆる暴力を防いだりすることはできない。より早い支援、より明確な製品上の境界、専門家による審査、アカウントに対する執行措置は、それぞれリスクを減らすための異なる機会を与えてくれる。私たちは、これらの措置や、Moonshotのような専門家から学び続ける。既に公表したとおり、2027年初頭に初のCommunity Safety Reportを公表する予定である。何が人々の行動の変化と現実世界での支援への接続に役立つのかを学びながら、これらの安全対策を改良し続けていく。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-236.html"><img src="images/236.jpg" alt="" loading="lazy"><span><span class="rel-t">カリフォルニア州の公務員へAIアクセスを拡大</span><br><span class="rel-m">公式発表　登録 2026-12-13</span></span></a><a class="rel" href="article-222.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">GPT-6.3 Astraを発表</span><br><span class="rel-m">公式発表　登録 2026-12-12</span></span></a><a class="rel" href="article-194.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">人権擁護者に敬意を表して</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-193.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">AIで分子構造を再構成する</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/violence-interventions-in-chatgpt">https://openai.com/index/violence-interventions-in-chatgpt</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
