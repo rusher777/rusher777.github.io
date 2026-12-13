@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ロッキード、ドローン群の自律運用を実証、スティンガー後継候補の誘導試験も実施</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ロッキード、ドローン群の自律運用を実証、スティンガー後継候補の誘導試験も実施</h1>
+<p class="title-en">Lockheed demonstrates drone swarm autonomy, guided test of potential Stinger replacement</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-14</span><span>原文 2026-12-11</span><span>Cristina Stassis</span><span></span></div>
+<img class="hero" src="images/257.jpg" alt="ロッキード、ドローン群の自律運用を実証、スティンガー後継候補の誘導試験も実施">
+<button class="fav-btn fav-btn-text" type="button" data-id="257" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ロッキード・マーチンは、ドローンとの戦いの両面を対象とする2つの試験を発表した。一つでは単一のオペレーターが30機を超える小型無人機の群を指揮し、対ドローン・システムに連動した防御群も含まれた。もう一つでは、米陸軍のFIM-92スティンガーの後継候補であるクアッドスターが誘導飛行試験を完了した。陸軍はドローンへの対処能力を高めたスティンガー後継を求めている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>単一のオペレーターがライオン群自律ソフトウェアで30機超の小型無人機を5つの任務にわたり制御した</li><li>群は自律的な捜索、目標認識、位置特定、追尾、攻撃を実施し、サンクトゥム対ドローン・システムに連動した防御群も含まれた</li><li>スティンガー後継候補クアッドスターはユタ州ダグウェイで3日間の誘導飛行試験を完了した</li><li>陸軍は2028会計年度から次世代短距離迎撃ミサイル11,000発の納入を求める情報提供依頼を発出している</li></ul>
+<p>ロッキード・マーチンは木曜日、ドローンとの戦いの両面を対象とする2つの試験を発表した。一つでは、単一のオペレーターが30機を超える小型無人航空機の群を指揮し、その中には対ドローン・システムによって誘導される防御用の群も含まれていた。もう一つでは、同社の米陸軍FIM-92スティンガー・ミサイル後継候補が誘導飛行試験を完了した。陸軍は、ドローンを撃墜する能力がより高いスティンガーの後継を求めている。</p>
+<p>群の実証では、ロッキードのライオン群自律（Lion Swarm Autonomy）ソフトウェアを用いて、クアッドコプターと固定翼ドローンを「つながったチームとして」5つの任務にわたって制御したと、同社はノースダコタ州グランド・スカイから発表したリリースで述べた。群は自律的な捜索、目標認識、位置特定と追尾、そして攻撃を実施したが、ロッキードはそれらに実弾が含まれていたかどうかは明らかにしなかった。</p>
+<p>この実証には、ロッキードのサンクトゥム（Sanctum）対ドローン・システムによって誘導される防御用の群も含まれていた。今回の実証のために、ロッキードのスカンクワークス部門は、同部門のインダゴ4クアッドコプター、複数のより大型のグループIIドローン、およびVCSi地上管制ステーションを提供した。</p>
+<p>外部企業6社も参加した。その中には、攻撃ドローンとしての一人称視点ドローン――航空機からのライブカメラ映像を通じて操縦するタイプ――に攻撃能力を付加したスウォーマー（Swarmer）が含まれる。他の企業は、音声制御、GPSなしで機能する航法、通信、および追加のドローンを提供した。</p>
+<p>「ライオンはオペレーターとともに成長するよう設計されている」と、ロッキードの主任プログラム・マネージャーであるケイティ・ギルモア氏は述べた。「それは直接制御から始まり、オペレーターが戦闘空間を監督し、攻撃を承認し、群が任務の枠組みの中で自律的に任務を割り当てることを可能にする段階へと進化する」</p>
+<p>「プラットフォームが質量、到達距離、効果を提供し、ライオン自律がそれらが一つの協調した部隊として感知し、判断し、行動することを可能にする」と、スカンクワークスの無人航空機およびアトリタブル担当ディレクターであるダン・バレンティ氏は述べた。</p>
+<p>バレンティ氏はこの実証を、ピート・ヘグセス国防長官が9月に立ち上げた、自律型戦争のための新たな四つ星司令部の創設に備えるプロジェクト・アジャンクール（Project Agincourt）に関連付けた。同プロジェクトを創設したメモは、その司令部の目標時期を2027年10月1日と定めた。</p>
+<p>「われわれは、ロッキード・マーチンの無人航空機からスウォーマーのユーザー・インターフェースへ、1秒以内に目標情報を渡すことができ、完全に自律的な群における攻撃ドローンによる正確な攻撃につながることを実証した」と、スウォーマーの社長兼米国最高経営責任者（CEO）であるアレックス・フィンク氏は述べた。ウクライナ軍はすでにスウォーマーのソフトウェアを実戦で使用している。フィンク氏は、スウォーマーとロッキードは、ウクライナから得られた戦闘技術を米軍および同盟軍に届けるために協力する計画であると述べた。</p>
+<p>ロッキードは、来年には電子戦と攻撃の実証をさらに行う計画であると述べた。</p>
+<h2>クアッドスター</h2>
+<p>これとは別に、ロッキードは、同社のクアッドスター（QuadStar）ミサイルがユタ州のダグウェイ試験場で3日間の誘導飛行試験を完了したと発表した。クアッドスターは、レイセオン製スティンガーを置き換えるための陸軍の次世代短距離迎撃ミサイル（Next-Generation Short-Range Interceptor、NGSRI）競争における同社の提案である。今回の試験では、発射、シーカーがロックオンしたことの確認、そして目標への交戦を単一の任務の中で組み合わせた。</p>
+<p>「今回の試験は、米陸軍の近代的な迎撃ミサイルに対する緊急の必要性を支援するクアッドスターの能力を実証する上で重要な一歩である」と、ロッキード・マーチン・アドバンスト・プログラムズの副社長兼ゼネラルマネージャーであるランディ・クライツ氏は述べた。</p>
+<p>ロッキードは、クアッドスターはスティンガーよりも高い精度で、かつより低コストで目標を攻撃すると主張したが、数値は示さなかった。</p>
+<p>陸軍は2023年、スティンガーよりも高速で妨害を受けにくい迎撃ミサイルの競合設計を開発するため、ロッキードとRTXのレイセオンに契約を授与した。ロッキードは1月にニューメキシコ州ホワイトサンズ・ミサイル実験場でクアッドスターを初めて発射し、続いて5月にシーカー試験を行った。レイセオンは7月にダグウェイで、同社の兵士携帯型発射装置から複数の誘導ミサイルを発射したと同社は述べた。</p>
+<p>6月、陸軍は、2028会計年度からNGSRIミサイル11,000発を納入できる企業を求める情報提供依頼を発出した。これは、増大するドローンの脅威に対して移動式短距離防空を再構築するより広範な取り組みの一環である。8月、陸軍はこの競争を、代替の迎撃ミサイルを提供できるロッキードとレイセオン以外の企業にも開放した。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-260.html"><img src="images/260.jpg" alt="" loading="lazy"><span><span class="rel-t">新たな、より高い死傷者数が明らかになる中で敵対勢力のドローン協力が拡大</span><br><span class="rel-m">Defense News　登録 2026-12-14</span></span></a><a class="rel" href="article-259.html"><img src="images/259.jpg" alt="" loading="lazy"><span><span class="rel-t">イタリア、アイシーによるアヴィオ買収の主権への影響を検討、レオナルドは出資比率引き上げへ</span><br><span class="rel-m">Defense News　登録 2026-12-14</span></span></a><a class="rel" href="article-258.html"><img src="images/258.jpg" alt="" loading="lazy"><span><span class="rel-t">トランプ級戦艦を駆逐艦に置き換えれば660億ドル削減可能、CBOが試算</span><br><span class="rel-m">Defense News　登録 2026-12-14</span></span></a><a class="rel" href="article-256.html"><img src="images/256.jpg" alt="" loading="lazy"><span><span class="rel-t">エストニア、国内の爆薬工場建設にCSGを選定</span><br><span class="rel-m">Defense News　登録 2026-12-14</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/industry/techwatch/2026/12/11/lockheed-demonstrates-drone-swarm-autonomy-guided-test-of-potential-stinger-replacement/">https://www.defensenews.com/industry/techwatch/2026/12/11/lockheed-demonstrates-drone-swarm-autonomy-guided-test-of-potential-stinger-replacement/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
