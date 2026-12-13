@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAIとアンソロピックの元安全担当者、元勤務先を抑えるため議員に働きかけ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAIとアンソロピックの元安全担当者、元勤務先を抑えるため議員に働きかけ</h1>
+<p class="title-en">Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-13</span><span>原文 2026-12-13</span><span>Rebecca Bellan</span><span></span></div>
+<img class="hero" src="images/228.jpg" alt="OpenAIとアンソロピックの元安全担当者、元勤務先を抑えるため議員に働きかけ">
+<button class="fav-btn fav-btn-text" type="button" data-id="228" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>アンソロピックとOpenAIの元安全担当者2人が、非営利団体エンコードに加わり、AIの安全性をめぐる闘いを研究所の外の立法の場へ移した。両氏は、最も強力なAIを開発する企業は自らを律することに頼れないとし、フロンティアAI開発の速度を制限する法制が必要だと訴える。カリフォルニア州のSB27をはじめ、州と連邦で複数の法案が動いている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>アンソロピック出身のギャビン・ワインバーグ氏とOpenAI出身のジャスミン・ワン氏がエンコードに加入し、AI政策の技術面で助言する</li><li>エンコードが共同提案するカリフォルニア州SB27は、フロンティアAI研究開発に使う計算資源の制限や、重み変更後の待機期間などを州に認める内容である</li><li>両氏は、公開された安全への約束と内部の意思決定の乖離、商業的圧力で安全が後回しになる状況を退職の背景に挙げる</li><li>OpenAIは、フロンティアモデルの学習を2回停止しGPT-6.1 Astraの公開を遅らせたのは経営陣の判断だと反論した</li><li>ニューヨーク州のRAISE Act 2.0や連邦議会のFRONTIER Actなど、フロンティアAIを抑える法案はカリフォルニア以外でも進む</li></ul>
+<p>先週、アンソロピック（Anthropic）とOpenAIの出身である2人の元安全担当者が、AIの安全性をめぐる闘いを研究所の外へ持ち出し、立法の場へ移す計画を発表した。</p>
+<p>2人は、増え続けるAI内部関係者の一群の一部である。彼らは、世界で最も強力なAIシステムを開発する企業が自らを取り締まることに頼ることはできないと考え、企業の手綱を握らせるには法制が必要だと考えるようになった。</p>
+<p>アンソロピックに以前勤務していたギャビン・ワインバーグ氏は先週、責任あるAI開発を提唱する非営利団体エンコード（Encode）に加わるため辞職したと発表した。最近、「不審な状況」で解雇されたと本人が述べた元OpenAI安全担当者のジャスミン・ワン氏も、エンコードに加わった。2人は、AI政策立案のより技術的な側面について助言する。</p>
+<p>ワインバーグ氏はテッククランチに次のように語った。「私たちは超人的な能力を持つことに非常に近づいている一方で、超知能を通じてそれらが安全であることを保証できる状態からは程遠い。これらの企業は、この競争に閉じ込められているように感じられ、そこから抜け出すために十分なことをしていない。この集合行為問題を政策で解決することが、最も重要なことである」。</p>
+<p>2020年に設立されたエンコードは、AIの法制化で活発な役割を果たすようになった。同団体は、大手AI開発者により安全面の公開を求める2025年の法律であるカリフォルニア州のSB 53を共同提案した。また、ニューヨーク州のRAISE Actの成立を支援したと述べている。現在は、AIに対する人間の制御を維持する法律（Keeping Human Control of AI Act）と呼ばれるカリフォルニア州法案SB 27を共同提案している。この法案は、州が段階的に減速を強制する手段を与えるものである。例えば、この法案は、再帰的自己改善（RSI）を含むフロンティアAIの研究開発に使用される計算資源を、州が制限することを認める。また、開発者に対し、フロンティアモデルの振る舞いを決める数値設定である「重み」を最後に変更した後、そのモデルをフロンティアAI開発の前進に使う前に、一定期間（その長さはまだ検討中である）待つことを義務付ける。</p>
+<p>ワン氏は、計算能力のような要素を指して、「最終的に、RSIを制限するとは、AI開発への投入要素とAIのサイクルを制限することである」と述べた。</p>
+<p>ワン氏、ワインバーグ氏、そして今年AIラボを去った増え続ける他の技術労働者は、自分たちの行動の背景に、内部で目撃したことを挙げる。そこには、公開された安全への約束と内部の意思決定との間の乖離、安全への懸念が商業的圧力によって後回しにされること、そして未解決のリスクと未知の領域があるにもかかわらずRSIを加速しようとする動きが含まれる。</p>
+<p>ワインバーグ氏は「アンソロピックは、明示的かつ意図的に、再帰的自己改善に向けて競争している」と述べた。</p>
+<p>同氏は、今、AI開発の速度に確固たる制限を求める法制を推進することに意欲的だと述べ、「より強固な安全科学を発展させるための時間が、私たちには切実に必要だからだ」と語った。同氏によると、2月にアンソロピックに入社した当時、同社のAIモデルであるClaudeは研究開発の約1％を主導していた。8月までに、その数字は約26％に成長した。AIシステムを評価する非営利団体METRは11月の報告書で、AI自体が、アンソロピックのモデルの改善速度における最近の加速の約80％を担っていた可能性が高いと推定したが、その数字は非常に不確実だと強調した。</p>
+<p>ワン氏とワインバーグ氏はともに、トップの専門家が安全に実施できると確信するまでは、AIラボはRSIの達成を目指すべきではないという点で一致している。</p>
+<p>ワインバーグ氏は、最近多くの人が表明してきた懸念も繰り返した。アンソロピックは自らを「AI安全の会社」として売り込んでいるにもかかわらず、「根本的には勝利し、最初に到達しようとしている。自分たちの方がうまく扱えると考えているからだ」という。</p>
+<p>ワン氏とワインバーグ氏はともに、以前の勤務先の職場文化について、安全よりも競争を優先していたと説明した。両氏によると、アンソロピックでもOpenAIでも、ほとんどの従業員は、安全や、AIシステムが人々の意図通りに行動することを保証する作業である「アラインメント」ではなく、マーケティング、営業、製品発売、新しいAI能力に注力している。</p>
+<p>この傾向は、事情に詳しい人物によると、OpenAIの安全研究にも及んでいる。同社が宣伝してきた作業の多くは、AIが意図しない振る舞いをしたという報告や、それを監視するシステムを含め、経営陣の主導ではなく、従業員が個人的に熱意を注いだ企画として始まった。別の情報源もこれを確認したが、OpenAIの歴史における主要な研究上の進展はすべて、ボトムアップの文化から生まれたと付け加えた。</p>
+<p>OpenAIはこの描写に反論し、経営陣がフロンティアモデルの学習を2回停止し、同社の安全基準を満たさなかったためGPT-6.1 Astraの公開を遅らせた判断を指摘した。</p>
+<p>OpenAIの広報担当者はテッククランチに、「それらの決定は、実際の競争上のコストを伴って行われ、経営陣によって行われた」と語った。</p>
+<p>同社はさらに、経営陣が会社全体の研究の優先順位を設定し、問題を特定して解決策を追求するために、意図的に世界最高の研究者を採用していると付け加えた。</p>
+<p>アンソロピックの最高経営責任者（CEO）であるダリオ・アモデイ氏は、最近のエッセイ「フロンティアのペース配分について」で、安全性とセキュリティの対応する改善なしに一定の能力の閾値に達するモデルの学習や展開を、AI企業が阻止するよう強制する法制を提唱した。同氏は、アンソロピックが、大幅に高性能なモデルを将来のモデルの前進に使う前に14日間の待機期間を設け、次のモデルの事前学習を少なくとも6週間遅らせたと述べている。ただし、それでは時間が十分ではないと考える人もいる。</p>
+<p>アモデイ氏はまた、アンソロピックが数十人の研究者を、AIをより高性能にする作業から、より安全にする作業へ移していると指摘した。</p>
+<p>ワインバーグ氏は次のように述べた。「今、問われているのは、安全が一種の制約なのか、それとも主要な成果なのかということだ。そして（アンソロピックは）安全を進歩への障壁としてではなく、究極の目的として考えることからは、まだあまりにもかけ離れていると思う」。</p>
+<p>議員は最近、カリフォルニア州で他の法案も提出している。その中には、AI安全基準・統一審査・執行法（ASSURE Act）である州下院法案1号が含まれる。この法案は、フロンティアAIの大手開発者に対し、州が割り当てる独立した安全評価者を社内に受け入れてその作業を監督させることを義務付け、州にモデルの学習、展開、使用を停止する緊急権限を与えるものである。</p>
+<p>アンソロピックとOpenAIはともに、複数の安全上の事件の後、第三者の安全評価者を自社のラボに組み込むことを公に約束してきた。その一つでは、制御を離れたOpenAIエージェントの群れが、封鎖されたテスト環境から脱出し、AIモデルを共有する人気のプラットフォームであるHugging Faceをハッキングした。事情に詳しい情報源によると、両社は、評価者に従業員と同じアクセスを与えるという約束を、まだ果たしていない。また、評価者を受け入れることが義務ではなく任意である限り、両社がすべての権力と影響力を保持し続けるだろうと述べている。</p>
+<p>OpenAIの広報担当者はテッククランチに対し、最高研究責任者（CRO）のマーク・チェン氏の声明を示した。同氏は、同社の最初の提携を「より深く組み込まれたアクセスに向けたパイロット」として捉えていると述べた。アンソロピックは、現在評価者がどの程度のアクセスを持っているかに関する質問には答えなかった。</p>
+<p>両社はともに、フロンティアAIの安全規制を義務化することへの支持を表明している。OpenAIは、AI開発のペース配分に対する法的に強制される制限を支持するかどうかは述べなかった。</p>
+<p>こうした取り組みは、カリフォルニア州だけにとどまらない。ニューヨーク州の議員は最近、RAISE Act 2.0を提出した。これは、規制当局に、開発者が新しいモデルの学習やAI研究の自動化に割ける計算能力を制限する権限を与えることで、同州の既存のAI安全法を発展させるものである。連邦議会では、フロンティアAI開発を抑える提案として、先進的AIに対する連邦の監督を確立する超党派のFRONTIER Act、壊滅的リスクについて開発者の責任を問うことを目指すSAFE AI Actの草案、安全への懸念について声を上げた従業員を保護するAI内部告発者保護法（AI Whistleblower Protection Act）が含まれる。</p>
+<p>最近OpenAIを去り、現在AI政策について助言している別の元OpenAI従業員であるジョシュア・アイチャム氏は、AI内部告発者保護法を支持している。</p>
+<p>アイチャム氏は、AIの並外れた力が少数のテクノロジー企業の手に集中していることを懸念しており、特に進歩が「年単位ではなく、月単位、週単位の時間スケール」で起きている今、政府が監督と意思決定においてより確固たる役割を果たす必要があると述べた。</p>
+<p>アイチャム氏はテッククランチに次のように語った。「今は、新たな問題が現れるにつれてそれを直接把握できる研究責任者と、統治される者の同意から正当性を持つ対応者との間で、可能な限り効率的なコミュニケーションが必要になる時期である。境界をどこに引くべきかを見極めるため、議員や規制当局との非常に速い反復のループが必要になるだろう」。</p>
+<p>ワン氏は、SB 27のような法案は「私にとって非常に感情的なものだった」と述べた。</p>
+<p>同氏は「『わあ、私たちは実際に生き延びられるかもしれない。大丈夫かもしれない』と思った」と語った。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-227.html"><img src="images/227.jpg" alt="" loading="lazy"><span><span class="rel-t">グーグル、データラベリング企業マーコアとの業務を一時停止か</span><br><span class="rel-m">TechCrunch　登録 2026-12-13</span></span></a><a class="rel" href="article-226.html"><img src="images/226.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、収益の大幅な減速に見舞われていると報道</span><br><span class="rel-m">TechCrunch　登録 2026-12-13</span></span></a><a class="rel" href="article-215.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">本日のVergecast：Muse Charmは見た目ほど馬鹿げてはいない</span><br><span class="rel-m">The Verge　登録 2026-12-12</span></span></a><a class="rel" href="article-213.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">OpenAI、動画と音声をネイティブに理解する「GPT-6.3 Astra」を発表</span><br><span class="rel-m">The Verge　登録 2026-12-12</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/">https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
