@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>火力、シグネチャー、持続力：海軍プラットフォーム設計の主要要素</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>火力、シグネチャー、持続力：海軍プラットフォーム設計の主要要素</h1>
+<p class="title-en">Firepower, Signature, Endurance: Primary Factors in Naval Platform Design</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-14</span><span>原文 2026-12-11</span><span>Jeff Vandenengel</span><span>Commentary</span></div>
+<img class="hero" src="images/261.jpg" alt="火力、シグネチャー、持続力：海軍プラットフォーム設計の主要要素">
+<button class="fav-btn fav-btn-text" type="button" data-id="261" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>アメリカによる制海は80年ぶりの低水準に落ち込み、最も一般的な処方箋である艦隊の量的拡大だけでは不十分だと著者は論じる。今日の海軍プラットフォーム設計を決める主要要素は、第一次世界大戦期の火力・装甲・速度に代わり、火力（ミサイル等の数・破壊力・射程）、シグネチャー（小ささが生存性を決める）、持続力（基地も兵站も脆弱な中、自力で戦場に到達し続ける能力）の三つであり、三者は互いに相殺し合う。したがって資源配分は、戦闘寿命の間に届けられる兵器の量を消費資源で割った「兵器対コスト比率」を最大化する観点で行うべきであり、この基準では空母等の主力艦や極小のロボット・プラットフォームは資源配分の観点では不利になりやすく、コルベットやミサイル搭載無人水上艦艇など小型・低シグネチャーのミサイル中心プラットフォームが最良のバランスを示すと結論づける。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>アメリカによる制海は80年ぶりの低水準にまで低下しており、艦隊を大きくするだけでは不十分で、どのプラットフォームを建造するかの選択が不可欠である</li><li>今日のプラットフォーム設計の主要要素は火力・シグネチャー・持続力の三つであり、火力は兵器の数・破壊力・射程、とりわけ敵と相対的に見た実効兵器射程で測られる</li><li>現代の軍艦は超音速の特殊弾頭に対する抗堪性がほとんどなく、能動防御にも物理・数・時間の不利があるため、小さなシグネチャーによる生存性が最も信頼できる対処となる</li><li>前方基地も兵站艦隊も中国の長射程ミサイル等の射程内にあるため、プラットフォーム自体が燃料・食料・資材の信頼性を含む大きな持続力を持つ必要があるが、約1,000トン以下でも大洋横断の持続力は実現可能である</li><li>三要素は互いに相殺し合うため、評価はプラットフォームのキルチェーン全体と、消費する財政・産業・人的資源を分母とする「兵器対コスト比率」で行うべきである</li><li>主力艦は巨大なシグネチャーのため実効兵器射程が敵より短くなりがちで兵器対コスト比率が低下し、極小のロボット・プラットフォームは火力と持続力が不足する</li><li>コルベット、ミサイル搭載無人水上艦艇、低プロファイルの武装艦、中型揚陸艦のような小型・低シグネチャーの水上艦は三要素と資源要求のバランスが最も良く、安く大量に建造できるため大きな艦隊への現実的な道となる</li></ul>
+<p>アメリカによる制海は、80年ぶりの低水準にまで落ち込んだ。<a href="https://media.defense.gov/2025/Dec/23/2003849070/-1/-1/1/ANNUAL-REPORT-TO-CONGRESS-MILITARY-AND-SECURITY-DEVELOPMENTS-INVOLVING-THE-PEOPLES-REPUBLIC-OF-CHINA-2025.PDF">中国は世界最大の艦隊を保有し</a>、海軍の戦い方を根本的に変えた対艦弾道ミサイルに支えられている。<a href="https://news.usni.org/2026/09/11/houthis-make-moves-on-red-sea-u-s-iran-go-tanker-for-warship">三流の大陸勢力が、地域的にアメリカの制海に挑戦している</a>。友軍の軍事力と貿易のために海を開放し続ける米海軍の能力の衰退は、アメリカの安全保障、経済的繁栄、そして世界的な影響力を弱めている。</p>
+<p>最も一般的に推奨される解決策は、<a href="https://www.whitehouse.gov/presidential-actions/2026/08/rebuilding-the-united-states-navy-and-americas-shipbuilding-industrial-base/">防衛産業基盤を世代的に拡大し</a>、アメリカの利益をよりよく守れる<a href="https://www.congress.gov/crs_external_products/RL/PDF/RL32665/RL32665.427.pdf#page=7">より大きな艦隊を建造する</a>ことである。それは立派で必要な取り組みである。同時に政治的にも魅力的な取り組みであり、<a href="https://api.pageplace.de/preview/DT0400.9781000662979_A39395519/preview-9781000662979_A39395519.pdf">防衛調達の鉄の三角形</a>の各辺が利益を得る。提督はより多くの艦艇を手に入れ、防衛請負業者はより多くの資金を手に入れ、選出された指導者は有権者のためのより多くの雇用を手に入れる。私の海軍士官の同僚の多くは、産業能力を我々の問題の根源として喜んで指摘する。それは<a href="https://uscode.house.gov/us/usc/119-121/t10/s8013/">解決することが我々の責任ではない調達上の課題</a>であり、我々の責任である<a href="https://cimsec.org/fighting-dmo-pt-1-defining-distributed-maritime-operations-and-the-future-of-naval-warfare/">重大な戦術的問題</a>と<a href="https://digital-commons.usnwc.edu/nwc-review/vol75/iss2/6/">戦略的問題</a>を覆い隠す。</p>
+<p>しかし、海で戦術的にも戦略的にも成功するには、単に艦艇の数を<em>増やす</em>だけでは足りない。アメリカは、どの艦艇を建造するかも決めなければならない。米政府が資源の増大に努める中でも、限られた防衛産業能力をどのように使うかについて慎重でなければならないことは確かに理解している。当然ながら、そのためには指導者が困難な決断を下す必要がある。</p>
+<p>これらの決断のための容易な指針はない。トン数、速度、兵装、コスト、乗員数、装甲、センサー、推進など、考慮すべき要素は無数にある。艦艇数、出撃生成率、ミサイルセルの数といった、単純だが人を惑わせる指標もある。<a href="https://media.defense.gov/2026/May/11/2003928909/-1/-1/1/NAVY%20SHIPBUILDING%20PLAN%20MAY%202026.PDF#page=42">海軍の造船計画</a>はこの問題を体現している。指導者は、航空母艦、原子力戦艦、弾道ミサイル潜水艦に艦隊の能力を集中させて<a href="https://media.defense.gov/2026/May/11/2003928909/-1/-1/1/NAVY%20SHIPBUILDING%20PLAN%20MAY%202026.PDF#page=21">保険をかける</a>と同時に、無人水上艦艇、中型揚陸艦、フリゲートへも能力を分散させている。</p>
+<p>今日、プラットフォームの戦術的有効性を決める要素を理解すれば、混乱を切り抜け、指導者による産業・財政資源の配分を導く助けとなり得る。軍艦の要素は、脅威、戦略、技術の変化とともに時代によって変化してきた。例えば、<a href="https://www.usni.org/magazines/proceedings/1918/november/some-reflections-three-factors-battleship-design">第一次世界大戦期の戦艦設計で最も重要だった要素</a>は、火力、装甲、速度であった。これらの要素はすべて互いを制約した。例えば火力を増すと重量が増え、装甲か速度のいずれかを削減しなければならなかった。</p>
+<p>今日、海軍プラットフォームの設計で最も重要な要素は――海面の上、海面、海面の下を問わず、有人か無人かを問わず――火力、シグネチャー、持続力である。問題を複雑にするのは、各要素がやはり互いに影響し合うことである。これらを合わせれば、海軍と国家の指導者に、アメリカがどのプラットフォームを建造すべきで、どのプラットフォームを建造すべきでないかを決める枠組みを提供する。</p>
+<p>本分析は、<a href="https://calhoun.nps.edu/server/api/core/bitstreams/f6c38a6c-d56e-4dab-b045-8284411f8672/content#page=2">先駆的な研究</a>を行った<a href="https://digital-commons.usnwc.edu/cgi/viewcontent.cgi?article=1047&amp;context=usnwc-newport-papers#page=2">ウェイン・ヒューズ</a>、ならびに<a href="https://faculty.nps.edu/jekline/klinepa.htm">ジェフ・クライン</a>、<a href="https://www.usni.org/people/robert-c-rubel">ロバート・ルーベル</a>、<a href="https://cimsec.org/how-the-fleet-forgot-to-fight-pt-1-combat-training/">ドミトリー・フィリポフ</a>、そして<a href="https://www.usni.org/press/books/questioning-carrier">私自身の過去の研究</a>に基づいている。本分析は、<a href="https://warontherocks.com/the-calm-before-the-swarm-drone-warfare-at-sea-in-the-age-of-the-missile/">ミサイルとロボティクスの時代の海戦</a>において、兵站と資源の制約が艦隊設計に与える影響をさらに説明しようとするものである。</p>
+<p>##### <strong>火力</strong></p>
+<p><a href="https://digital-commons.usnwc.edu/nwc-review/vol78/iss2/4/">任務と兵器がプラットフォームと艦隊の設計を駆動する</a>。海軍は歴史的に、意図する任務を特定し、その任務を最もよく達成できる兵器を決め、次にその兵器を効果的に届けるために必要な最小限のセンサー、システム、乗員を特定してきた。出来上がったプラットフォームは、その任務を達成するために必要な財政・産業資源を最も少なく消費した。</p>
+<p>今日、その過程はしばしば逆転している。海軍は望むプラットフォームから始め、何が必要かを導く<a href="https://www.twz.com/sea/navys-new-frigate-will-not-have-vertical-launch-systems-for-missiles">中心となる任務や兵器が存在しない</a>ため、多数の利害関係者がそのセンサー、システム、能力を最大化する。設計者は後に<a href="https://news.usni.org/2022/03/16/latest-zumwalt-hypersonic-missile-installation-plan-calls-for-removing-gun-mounts">兵器を追加したり変更したり</a>するか、<a href="https://www.dote.osd.mil/Portals/97/pub/reports/FY2015/navy/2015lcs.pdf?ver=2019-08-22-105642-770">ほとんど兵器を含めなかったり</a>する。彼らは、<a href="https://www.usni.org/FailuresAndFuture#:~:text=The%20ship%E2%80%99s%20light,at%20unnecessary%20risk.">兵器を望むプラットフォームに合わせ</a>、<a href="https://man.fas.org/dod-101/sys/ship/docs/rsnlship.htm">本来あるべき逆のやり方</a>は取らない。最後に、<a href="https://www.militaryaerospace.com/home/article/14033488/after-three-years-in-service-navys-uss-zumwalt-mission-changes-from-land-attack-to-surface-warfare">提唱者は任務を探し求め</a>、<a href="https://www.usni.org/magazines/proceedings/2013/january/littoral-combat-ship-all-ahead-full#:~:text=Littoral%20Combat%20Ship,U.S.%20Navy">自らが生み出したものを正当化しようとする</a>。出来上がったプラットフォームは多大な資源を必要とするが、疑わしい結果しかもたらさない。</p>
+<p>海軍の戦略的課題と<a href="https://www.gao.gov/blog/u.s.-navy-shipbuilding-consistently-over-budget-and-delayed-despite-billions-invested-industry#:~:text=Despite%20nearly%20doubling%20its%20shipbuilding%20budget%20over%20the%20last%202%20decades%2C%20the%20U.S.%20Navy%20hasn%E2%80%99t%20increased%20its%20number%20of%20ships">停滞する艦隊規模</a>は、しばしば調達上の問題と造船の遅延に帰せられる。しかし、それらは本当の根本原因の症状にすぎない。<a href="https://centerformaritimestrategy.org/publications/roadblock-to-strategy-and-fleet-design-platform-centric-thinking/">海軍は艦隊設計の過程を、兵器ではなくプラットフォームを中心に据えてきた</a>のである。</p>
+<p>代わりに、海軍の指導者は、プラットフォームが兵器を支え、兵器が任務を達成することを認識すべきである。軍艦、潜水艦、航空機を建造する目的はすべて、兵器のためのプラットフォームとして機能することであり、したがってプラットフォームはその火力によって判断されるべきである。通常、考慮すべきは攻撃兵器のみであるが、それは割り当てられた任務による。例えば、駆逐艦は、他の艦艇を守れる防御兵器の数によっても判断でき（その制海能力に影響する）、揚陸艦と兵站艦艇については搭載能力が火力の代わりとなる（それぞれ戦力投射能力や補給能力に影響する）。</p>
+<p>最前線の戦闘艦に焦点を当てると、火力は、兵器の数、破壊力、射程に分解できる広い用語である。</p>
+<p>「数」は単純である。そのプラットフォームはどれだけの兵器を保有しているか。<a href="https://www.rmg.co.uk/stories/maritime-history/rated-navy-ships-17th-19th-centuries">戦列艦</a>は搭載する大砲の数によって等級付けされ、それが全体の戦闘能力を決めた。<a href="https://www.csp.navy.mil/subpac-commands/submarines/guided-missile-submarines/">誘導ミサイル潜水艦</a>は<a href="https://www.csp.navy.mil/SUBPAC-Commands/Submarines/Attack-Submarines/">攻撃型潜水艦</a>よりもはるかに多くのトマホーク・ミサイルを搭載し、したがって戦力投射の任務により適している。</p>
+<p>破壊力は、目標を戦闘不能にする兵器の能力を評価する。1812年、米艦エセックスの艦長デイヴィッド・ポーターは、その<a href="https://www.usni.org/magazines/naval-history-magazine/2014/december/armaments-and-innovations-us-navys-smashers#:~:text=Carronades%20figured%20prominently,in%20the%20war.">カロネード砲</a>、すなわち「スマッシャー（粉砕者）」と呼ばれた強力な大砲を使って、英艦アラートを破った。20世紀初頭、各国海軍は、戦艦の厚い装甲に対して十分な水準の破壊力を達成するために、ますます大きな砲を使用した。逆に、<a href="https://www.history.navy.mil/content/history/nhhc/about-us/leadership/director/directors-corner/h-grams/h-gram-008/h-008-3.html">第二次世界大戦の開始時点では、米潜水艦は効果のない魚雷を使用していたため、効果のない軍艦であった</a>。</p>
+<p>兵器の射程は最後の、そしてしばしば最も重要な要素であり、プラットフォームが攻撃を受ける前に敵を攻撃することを可能にする。ポーターはその後、米英戦争のさなかに敗れた。2隻の英国艦が、<a href="https://www.usni.org/magazines/naval-history-magazine/2014/december/armaments-and-innovations-us-navys-smashers#:~:text=The%20War%20of%201812%20also,fire%20ultimately%20forced%20Porter%E2%80%99s%20surrender.">長砲を使ってエセックスのカロネード砲を射程で上回り</a>、反撃を避けながら彼の艦を戦闘不能にしたのである。第一次世界大戦に至るまで、戦艦のますます大きな砲は、敵を射程で上回ることを可能にした。そして航空母艦は戦艦を射程で上回る傾向があった。戦艦は多数の破壊的な砲弾を保有していたが、それを使うのに十分な距離まで近づくのに苦労した。</p>
+<p>しかし、生の兵器射程だけでは話の一部しか分からない。より良い指標は<a href="https://www.google.com/books/edition/Fleet_Tactics_and_Naval_Operations_Third/F-C5DwAAQBAJ?hl=en&amp;gbpv=0"><em>実効</em>兵器射程</a>である。すなわち、兵器の射程と探知射程の組み合わせであり、プラットフォームが確実に敵を目標とし、その防御を克服し、撃破を達成できる射程である。プラットフォームの戦術と、それを支える技術――センサー、通信、推進システム、防御、船体設計――はすべて、その実効射程に影響する。しかし、すべてはその兵器から始まる。</p>
+<p>最も単純に言えば、兵器の数はプラットフォームが攻撃できる目標の数を決め、兵器の破壊力はそれらの目標を戦闘不能にできるかどうかを決め、兵器の射程は自らが破壊される前にそれらの目標を破壊できるかどうかに影響する。</p>
+<p>今日、<a href="https://www.usni.org/NationalPolicy_PanoceanicNavy#:~:text=Thus%2C%20while%20sea,force%20structure%20right.">海軍の主要な任務は、可能なところでは制海を確立し、必要なところでは制海拒否（シー・デナイアル）を行うことである</a>（<a href="https://www.usni.org/magazines/proceedings/2013/november/getting-sea-control-right">制海は作戦上の任務であり</a>、貿易や戦力投射部隊の移動など、自らの目的を支えるために海の一部を限られた時間使用することに焦点を当てるのに対し、制海拒否は、港を守るために機雷原を敷設するように、自らは海を使わずに敵が海を使うことを防ぐことだけに焦点を当てる）。それらの任務を実行する最良の兵器はミサイルであり、次いで魚雷と片道攻撃型のロボット自律システムである。任務と兵器が艦隊設計を駆動する以上、プラットフォームは、その火力、すなわちミサイル、魚雷、ロボットシステムの数、破壊力、射程によって判断されるべきである。</p>
+<p>##### <strong>シグネチャー</strong></p>
+<p>海軍プラットフォームにとって本当に重要なのは、敵のそれと<em>相対的に見た</em>実効兵器射程である。それが、海上戦闘の戦術的格言である<a href="https://digital-commons.usnwc.edu/usnwc-newport-papers/48/">効果的に先制攻撃する</a>ことを誰ができるかを決め、したがってプラットフォームの致死性と生存性の双方に影響する。</p>
+<p>各国海軍は、自らの実効兵器射程を最大化し、敵のそれを低下させるようにプラットフォームと艦隊を設計する。例えば、観測機を使う同一の戦艦同士の戦いを考えてみよう。青側の戦艦が対空兵器を追加すれば、赤側の観測機を抑止でき、赤側の戦艦のセンサー射程と実効兵器射程を低下させることができる。青側の戦艦は、赤側が正確に反撃できる前に勝利する可能性が高くなるだろう。</p>
+<p>歴史的に、各国海軍は、その射程競争に勝つために、機動、ステルス、対偵察、防御、装甲のさまざまな組み合わせを使ってきた。しかし今日、それらの選択肢のうち、敵の長い兵器射程を信頼できる形で低下させられるものはほとんどない。つまり、現代のプラットフォームには、自らが破壊される前に敵を破壊するための時間を稼ぐ信頼できる方法がほとんどない。</p>
+<p>一つの選択肢は、装甲、区画化、ダメージコントロールによって敵の攻撃の効果を低下させることである。残念ながら、<a href="https://calhoun.nps.edu/server/api/core/bitstreams/f6c38a6c-d56e-4dab-b045-8284411f8672/content#page=2">現代の軍艦は、音速を超える速度で移動する現代の特殊な弾頭に対して、ほとんど抗堪性を持たない</a>（命中を受けても戦闘を続けられる能力）。<a href="https://www.usni.org/magazines/proceedings/1969/october/aftermath-elath#:~:text=All%20of%20this,infrared%20homing%20capability">ほとんどの軍艦は</a>、<a href="https://news.usni.org/2017/05/17/the-attack-uss-stark-at-30">命中を受ければ</a>、<a href="https://www.theguardian.com/uk-news/2017/oct/15/revealed-full-story-behind-sinking-of-falklands-warship-hms-sheffield">たとえ単発の</a><a href="https://www.usni.org/magazines/naval-history-magazine/2022/april/failure-falklands">ミサイルであっても</a>、<a href="https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-034.html#:~:text=Atop%20the%20monument,B.%20Roberts">戦闘不能となり</a>、<a href="https://www.nytimes.com/2022/04/15/us/politics/russia-moskva-ship-sunk-ukraine.html">あるいは破壊されてきた</a>。</p>
+<p>命中を生き延びることが難しいのであれば、別の選択肢は、防御システムを使って命中を防ぐことである。しかし、能動防御は、飛来するミサイルに対して、物理、数、時間の面で大きな不利を抱えている。さらに悪いことに、両者は異なる基準で機能しなければならない。<a href="https://www.usni.org/magazines/proceedings/2014/june/single-purpose-warships-littorals#:~:text=The%20same%20weight,of%20action.5">軍艦への単発のミサイル命中</a>は、<a href="https://www.usni.org/magazines/proceedings/the-proceedings-podcast/proceedings-podcast-episode-171-adm-winnefeld-warns">主力艦</a>への命中も含め、任務上の撃破や沈没につながる可能性が高いため、攻撃側の兵器の一斉射撃は勝利するために0パーセントを超える命中率で十分かもしれないのに対し、防御側には100パーセントの迎撃率や回避率が期待される。</p>
+<p>海軍は近年、それらの不利を克服してきた。<a href="https://x.com/CENTCOM/status/2097625485450543588">イラン</a>と<a href="https://news.usni.org/2025/04/29/operation-rough-rider">フーシ派</a>に対しては命中を受けていない。その成果を誇るべきであるが、同時に<a href="https://www.usni.org/magazines/proceedings/2026/january/red-sea-operations-offer-wrong-lessons-pacific">それらの敵と中国の間の大きな違い</a>を認めるべきである。<a href="https://www.usni.org/magazines/proceedings/2017/april/break-out-or-fail#:~:text=The%20result%20is,bar%20even%20further.">元統合参謀本部副議長ジェームズ・ウィネフェルド・ジュニア退役大将が書いた</a>ように、「率直に言おう。我々はまだ戦闘において、高度な多モード・シーカーと独自のデジタル無線周波数変調ジャミングを備えた、シースキミングで超音速で蛇行する巡航ミサイルに遭遇していない」。物理学、海軍の歴史、常識のすべてが、<a href="https://www.usni.org/magazines/proceedings/2018/may/how-we-lost-great-pacific-war">我々がそれに遭遇したとき、結果は壊滅的になることを示している</a>。ロボット自律システムに対しては、物理の問題はより容易であるが、<a href="https://www.foreignaffairs.com/world/battles-precise-mass-technology-war-horowitz">数の問題はそうではない</a>。</p>
+<p>期待されているのは、レーザーと高出力マイクロ波が、プラットフォームのミサイル在庫を枯渇させることなく防御を強化することである。配備されたシステムもいくつかあるが、現実には、指向性エネルギー防御は<a href="https://www.congress.gov/crs-product/R44175#:~:text=finally%20causing%20disabling%20damage.-,Potential%20Limitations,in%20the%20air%20can%20pose%20a%20risk%20to%20exposed%20eyes.57,-Potential%20Costs%20and%20Cost">同じ制約と課題の多く</a>を、<a href="https://www.history.navy.mil/content/dam/nhhc/research/library/online-reading-room/technology/navyshipboardlasers/navy%20shipboard%20lasers.pdf#page=8">10年前</a>と同様に抱えており、主に作戦システムではなく<a href="https://www.fastcompany.com/91525120/the-pentagon-is-doubling-down-on-laser-weapons-research">研究開発プロジェクト</a>にとどまっている。</p>
+<p>キルチェーンをさらに遡ると、最後の選択肢は、敵がそもそもプラットフォームを目標に捉えることを遅らせるか、防ぐことである。プラットフォームが目標にされなければ、撃たれることはなく、命中することはなく、破壊されることはない。それを実現する唯一の信頼できる方法は、小さなシグネチャーを持つことである。ステルス、分散、分布による生存性は、<a href="https://faculty.nps.edu/jekline/docs/Impacts-of-the-Robotics-Age-on-Naval-Force-Design.pdf">ミサイルとロボティクスの時代の海戦</a>に対処する唯一の信頼できる方法であるように思われる。この時代について、<a href="https://www.youtube.com/live/Ec94kwkQb7c?si=moioRzXqykLDIxt3&amp;t=6668">海兵隊総司令官エリック・スミス大将は</a>「感知されれば、目標にされ得る。そして目標にされれば、殺され得る」と述べた。</p>
+<p><a href="https://media.defense.gov/2026/Feb/06/2003871752/-1/-1/1/CNO%20FIGHTING%20INSTRUCTIONS.PDF/CNO%20FIGHTING%20INSTRUCTIONS.PDF#page=14">海軍は対目標化システムを開発しており</a>、「敵を混乱させ、曖昧にし、回避する」ことを目的とした<a href="https://www.marineinsight.com/u-s-navy-plans-long-lasting-electronic-warfare-decoys-to-fight-large-scale-attacks/">デコイと電子戦システム</a>に支えられている。それは有益であることが判明するかもしれないが、センサーとネットワークの拡散が可能なことを制限する。遍在する探知の時代に、<a href="https://media.defense.gov/2026/May/11/2003928909/-1/-1/1/NAVY%20SHIPBUILDING%20PLAN%20MAY%202026.PDF#page=42">少数の大きなシグネチャーを持つプラットフォームに集中した艦隊</a>を隠すことは、信じられないほど困難であるように思われる。</p>
+<p>全体として、隠れることは良い選択肢ではなく、最もましな選択肢にすぎない。目標は、敵の目標化を無期限に防ぐことではない。それは不可能である。代わりに、目標は<a href="https://www.defensenews.com/opinion/2025/07/03/whats-in-a-name-fighters-bombers-and-modern-aerial-combat/#:~:text=From%20the%20earliest,more%20than%20aircraft.">敵を発見し、先に攻撃できるまで十分に長く隠れること</a>である。その結果、生存性は依然として攻撃兵器に依存する。<a href="https://www.usni.org/magazines/proceedings/1922/march/military-conservatism">ウィリアム・シムズ大将が1世紀以上前に述べた</a>ように、</p>
+<p>&gt; 私の意見では、我々は今、ある時代に入りつつある。その時代は、莫大な破壊力を持ち、同種の兵器の決定的な優越による場合を除いて効果的な抵抗に対して相対的に免疫を持つ、根本的に新しい兵器の急速な発展の意義を正しく解釈することに失敗すれば、さらに危険なものになり得る。</p>
+<p>これらの現実を踏まえれば、現代のプラットフォームは、そのシグネチャーによって判断されるべきである。それがその生存性を決めるからである。</p>
+<p>##### <strong>持続力</strong></p>
+<p><a href="https://loveman.sdsu.edu/docs/1922Navaldisarmamenttreay.pdf">1922年のワシントン海軍軍縮条約</a>は、アメリカが指定された太平洋の島々を要塞化することを禁じた。その結果、<a href="https://www.google.com/books/edition/Agents_of_Innovation/UNgM1XB9zgUC?hl=en&amp;gbpv=0">米海軍は、前方基地が占領されるか破壊され</a>、艦隊を支援するために利用できなくなると想定しなければならなかった。海軍は、長距離にわたって艦隊を持続させるために、多数の給油艦、母艦、補給艦を建造することで対応した。</p>
+<p>海軍は今日、同様の課題に直面している。<a href="https://warontherocks.com/the-united-states-cant-afford-to-not-harden-its-air-bases/">アメリカが基地を要塞化したとしても</a>、長射程ミサイルと<a href="https://www.navalnews.com/naval-news/2025/12/ukraine-strikes-russian-submarine-with-sub-sea-baby-drone/">ロボット自律システム</a>のために、紛争地域の近くの海軍施設が運用を続け、艦隊を支援できる状態にとどまる可能性は低い。<a href="https://breakingdefense.com/2026/10/pentagon-weighs-force-posture-costs-of-rebuilding-middle-east-bases/#:~:text=The%20US%20Navy%E2%80%99s,Bahrain%20%E2%80%9Canytime%20soon.%E2%80%9D">イランの米基地への攻撃</a>が<a href="https://www.nytimes.com/interactive/2026/09/02/us/iran-war-us-navy-carriers-supply.html">艦隊の兵站と作戦を混乱させる</a>ことができたのであれば、中国は確かに同じことができる。</p>
+<p>それは再び、海軍がその<a href="https://www.msc.usff.navy.mil/MSC-Ships/Ship-Inventory/">兵站艦隊</a>に頼ることにつながるだろう。問題は、<a href="https://media.defense.gov/2025/Dec/23/2003849070/-1/-1/1/ANNUAL-REPORT-TO-CONGRESS-MILITARY-AND-SECURITY-DEVELOPMENTS-INVOLVING-THE-PEOPLES-REPUBLIC-OF-CHINA-2025.PDF#page=87">中国の対艦弾道ミサイルと対空ミサイルが太平洋の広大な部分に射程を及ぼしている</a>ため、大型で脆弱な兵站艦や空中給油機が、戦闘艦隊に補給するために生き延びられる可能性が低いことである。</p>
+<p>運用可能な基地も、安全な兵站支援もなければ、残る最良の選択肢は、海軍プラットフォームが、自力で戦いに赴くために、燃料、食料、資材の信頼性を含め、多大な持続力を持つことである。それは、「<a href="https://www.brookings.edu/wp-content/uploads/2024/12/fp_20241119_admiral_paparo_indopacom_transcript.pdf#page=13">物理法則</a>」を尊重するために、海軍プラットフォームに最小限の大きさを課す。しかし、それらは依然として巨大である必要はない。<a href="https://cimsec.org/corvette-next/">コルベット</a>、<a href="https://www.darpa.mil/news/features/nomars">無人水上艦艇</a>、<a href="https://www.uscg.mil/Portals/0/documents/CG_Cutters-Boats-Aircraft_2015-2016_edition.pdf?ver=2018-06-14-092150-230#page=9">沿岸警備隊のカッター</a>はすべて、約1,000トン以下で建造されながら、大洋を横断する持続力を備えてきた。</p>
+<p>現代の戦場の広大な射程と、固定基地と兵站部隊の双方の脆弱性を踏まえれば、持続力は今日、海軍プラットフォームの価値に影響する第三の主要要素である。</p>
+<p>##### <strong>要素のバランスを取る</strong></p>
+<p>火力、シグネチャー、持続力が今日、プラットフォームの有効性に影響する主要要素であるなら、自然な対応は、三つすべてを最大化するプラットフォームを設計することである。問題は、20世紀の戦艦の火力、装甲、速度とちょうど同じように、今日の要素もすべて互いに相殺し合うことである。例えば、火力を増す（ミサイルの数や大きさを増やす）ことは、より大きなプラットフォーム（したがっておそらくより大きなシグネチャー）を意味するか、燃料搭載量の減少（したがって航続距離の低下）を意味するかのいずれかである。<a href="https://calhoun.nps.edu/server/api/core/bitstreams/f6c38a6c-d56e-4dab-b045-8284411f8672/content#page=3">アルフレッド・セイヤー・マハンが書いた</a>ように、</p>
+<p>すべてを手に入れることはできない。それを試みれば、すべてを失うだろう……所与のトン数では……最高の速度と、最も重い砲列と、最も厚い装甲と、最も長い石炭持続力を同時に持つことはできない。</p>
+<p>その分析は、プラットフォームの<a href="https://www.google.com/books/edition/The_Kill_Chain/CW-nDwAAQBAJ?hl=en&amp;gbpv=0">キルチェーン全体</a>を考慮すべきである。F-47、FA-XX、無人潜水艦艇はステルスであるかもしれない。それらを近くの飛行場、航空母艦、揚陸艦から発進させることを含むキルチェーンはそうではない。同様に、大洋を横断するために数十隻の給油艦や給油機に頼るプラットフォームは、本当の持続力を持たない。</p>
+<p>このバランスを崩す理想的な方法は、画期的な技術によるものである。<a href="https://www.usni.org/magazines/proceedings/1966/march/submarines-long-shadow#:~:text=When%20the%20strategist,a%20few%20hours.">原子力は、シグネチャーへの影響を最小限にしながら、潜水艦の持続力と火力を大きく向上させた</a>。<a href="https://www.darpa.mil/research/programs/no-manning-required-ship">無人技術は、乗員の空間とシステムを転用することを可能にする</a>ため、一定の大きさとシグネチャーのプラットフォームが、火力や持続力を増すことができる。探知と終末誘導における画期的進歩は対艦弾道ミサイルにつながり、その結果、<a href="https://missilethreat.csis.org/wp-content/uploads/2018/01/DF-26.jpg">トラックが今世紀最も重要な海軍プラットフォームの一つ</a>になった――それは優れた火力、シグネチャー、持続力を持ち、<a href="https://defensescoop.com/2025/01/31/navy-marines-proliferation-sensors-make-operating-close-to-enemy-challenging/">センサーとネットワークの拡散</a>の恩恵を受けるキルチェーンを持つ。</p>
+<p>しかし、プラットフォームを改善する主要な方法は、より多くの資源を投入することである。何を建造するかを決める際、当然ながら巡洋艦は駆逐艦を上回り、駆逐艦はフリゲートを上回る――それぞれ、より多くのコストがかかり、より大きな乗員を持ち、建造により多くの時間と造船所能力を要する。資源は、他のすべての要素を測るべきプラットフォーム分析の共通分母である。火力、シグネチャー、持続力はプラットフォームの戦闘能力に影響し、財政・産業上の要求はその生産可能性を決める。</p>
+<p>海軍が各プラットフォームにより多くの財政・産業資源を投入すればするほど、より多くのプラットフォームを建造するための資源は少なくなり、全体としてより小さな艦隊しか持てなくなる。<a href="https://cimsec.org/questioning-the-carrier-with-jeff-vandenengel/#:~:text=The%20effectiveness%20of,on%20those%20carriers.">目標は、最も印象的なプラットフォームを建造することではなく、最も有能な艦隊を建造することであり</a>、<a href="https://calhoun.nps.edu/server/api/core/bitstreams/f6c38a6c-d56e-4dab-b045-8284411f8672/content#page=12">部隊対部隊の交戦で最も一貫して有利な要素はプラットフォームの数である</a>。今日の海軍にとっての課題は、限られた財政・産業資源を最もよく配分し、火力、シグネチャー、持続力を最もよくバランスさせ、アメリカの制海権を回復できる艦隊を生み出すプラットフォームを建造することである。</p>
+<p>それらの定性的な要素を、少なくとも概念的な定量化に変えるために、そして<a href="https://calhoun.nps.edu/server/api/core/bitstreams/f6c38a6c-d56e-4dab-b045-8284411f8672/content#page=13">ヒューズの研究</a>に基づき、海軍は、戦闘寿命の間に届けられる兵器（ミサイル、魚雷、ロボットシステム）の、その寿命の間に消費される財政、産業、人的資源に対する比率を最大化するプラットフォームを建造すべきである。分子は、プラットフォームの火力、シグネチャー、持続力、したがって兵器を届ける全体的な能力、したがって海軍の任務を達成する全体的な能力を説明する。分母は、金銭、造船所能力、人という観点で、それを行うコストを説明する。それは単に兵器対コスト比率と呼ぶことができる。分子も分母も知ることは不可能であるが、できる限り正確に推定することは不可欠である。</p>
+<p>##### <strong>枠組みの適用</strong></p>
+<p><a href="https://www.cbo.gov/publication/62884">海軍の造船計画</a>におけるこれらの要素の緊張を考えてみよう。航空母艦や原子力戦艦のような主力艦は、膨大な数の破壊兵器を搭載できる。大型揚陸艦もそうである（この場合、それらの兵器は海兵隊員としても知られる）。それらは優れた持続力も持ち得るが、巨大なシグネチャーを持ち、そのために<a href="https://media.defense.gov/2025/Dec/23/2003849070/-1/-1/1/ANNUAL-REPORT-TO-CONGRESS-MILITARY-AND-SECURITY-DEVELOPMENTS-INVOLVING-THE-PEOPLES-REPUBLIC-OF-CHINA-2025.PDF#PAGE=87">実効兵器射程が信頼できる敵のそれよりも短くなる傾向がある</a>。<a href="https://www.usni.org/magazines/proceedings/1954/may/national-policy-and-transoceanic-navy">アメリカの制海権が保証されていた時代</a>には、主力艦の規模の経済性は、それらが良好な兵器対コスト比率を持ち、優れたプラットフォームであることを意味した。<a href="https://www.usni.org/NationalPolicy_PanoceanicNavy">今日の海上での競争の時代</a>には、<a href="https://www.usni.org/magazines/proceedings/2024/july/aircraft-carriers-still-indispensable#:~:text=Rates%20will%20vary%20according%20to%20the%20combat%20environment">それらが届けられる兵器の数は減少する</a>一方で、<a href="https://www.usni.org/magazines/proceedings/2026/march/uxs-priority-one-defend-carrier">その防御上の要求、したがってコストは増大し</a>、両者が組み合わさってその兵器対コスト比率を急激に低下させる。それらのプラットフォームは大きな価値を提供するが、火力、シグネチャー、持続力のバランスを取っていないため、<a href="https://youtu.be/CgHiBQAxyQI?t=1631">それらが消費する財政・産業資源は、他の場所に使った方がよいかもしれない</a>。同様にバランスを欠いて、<a href="https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/4288613/small-unmanned-surface-vehicles-susv-family-of-systems-fos/">多くの小型ロボット・プラットフォーム</a>は優れたシグネチャーを持つが、火力と持続力があまりに小さいため、作戦上の有用性は限られる。</p>
+<p>潜水艦は、大きな持続力と<a href="https://news.usni.org/2026/03/04/video-u-s-attack-boat-torpedoes-iranian-frigate-off-sri-lanka">破壊力の高い兵器</a>を備え、それが優れたシグネチャーと組み合わさっているため、よりバランスの取れた代替案である（<a href="https://www.csp.navy.mil/Media/News-Admin/Article/4390831/uss-illinois-ssn-786-holds-change-of-command-ceremony/">もちろん、私には偏りがある</a>）。しかし、潜水艦は少数の兵器しか搭載できず、コストが高く、<a href="https://www.gao.gov/products/gao-26-109256">大量の希少な産業資源</a>を必要とする。したがって、<a href="https://www.congress.gov/crs-product/RL32418#:~:text=is%20not%20clear.-,Funding,to%20enhance%20the%20submarine%20construction%20industrial%20base%2C%20see%20Appendix%20B.,-SSN%20Maintenance%20Backlog">生産能力を拡大する継続中の取り組みは不可欠である</a>が、<a href="https://www.congress.gov/crs-product/RL32418#:~:text=Although%20Virginia%2Dclass,to%20correct.14">潜水艦の生産にさらに多くの資源を投入することは、収穫逓減を生む可能性が高いだろう</a>。</p>
+<p>代わりに、コルベット、<a href="https://news.usni.org/2026/05/22/navy-selects-7-musv-designs-to-enter-prototype-phase">ミサイルを搭載した無人水上艦艇</a>、<a href="https://www.usni.org/magazines/proceedings/2026/january/revisit-arsenal-ship-barge">低プロファイルの武装艦（アーセナル・シップ）</a>、<a href="https://www.congress.gov/crs-product/R46374">中型揚陸艦</a>のような小型またはステルス性の水上艦が、最良のバランスを取るように思われる。それらは主力艦と同じ種類のミサイルと海兵隊員を搭載できるが、より小さなシグネチャーを持ち、それが<a href="https://www.usni.org/magazines/proceedings/2015/july/deadly-future-littoral-sea-control?check_logged_in=1#:~:text=Ironically%2C%20smaller%20ships,two%20ASCMs.17">その生存性を高める</a>ことができる。しかし、非常に小型のロボットシステムとは異なり、それらは依然として意味を持つだけの十分な持続力を持つ。</p>
+<p>それらのより小型のプラットフォームには、それら自身の課題がある。それらは少数の兵器しか搭載できず、兵站部隊の生存性の課題を考えれば、再装填のために撤退する必要がおそらくあるだろう。加えて、それらは能動センサーと通信を制限することでシグネチャーを最もよく管理でき、そのため艦外の目標情報に依存する。しかし、長射程兵器を発射するほとんどのプラットフォームも、おそらく同様に依存するだろう。魚雷や航空爆弾のような短射程兵器は、発射するプラットフォーム自身による目標化（オーガニックな目標化）に適しているが、<a href="https://www.google.com/books/edition/Fleet_Tactics_and_Naval_Operations_Third/F-C5DwAAQBAJ?hl=en&amp;gbpv=0">ミサイルの射程が長くなればなるほど、センサーの制約のために、それが主力艦から発射されようと無人水上艦艇から発射されようと、艦外の目標情報への依存度は高くなる</a>。</p>
+<p>最も重要なことに、それらははるかに<a href="https://news.usni.org/2026/09/29/3-louisiana-shipyards-to-build-30-drone-ships-in-navy-musv-deal">安く、建造が容易である</a>ため、小型プラットフォームは――主力艦や潜水艦とは異なり――大量に生産できる。個々のプラットフォームの兵器対コスト比率に、それらを建造するために利用可能な総資源を掛けると、大量の兵器を届けられる大きな艦隊を構築することが可能になる。その艦隊は、<a href="https://cimsec.org/distributed-maritime-operations-a-salvo-equation-analysis/">追跡がより困難で、損失に対してより強靭で、戦闘で勝利する可能性がより高くなるだろう</a>。</p>
+<p>小型またはステルス性のミサイル中心のプラットフォームは、火力、シグネチャー、持続力と資源要求のバランスを最もよく取り、大きな艦隊への実行可能な道を提供するように思われる。しかし、枠組みを艦隊設計に変えるためには、多大な<a href="https://cimsec.org/a-fleet-adrift-the-mounting-risks-of-the-u-s-navys-force-development/">分析、ウォーゲーム、海上での試験</a>が必要である。</p>
+<p>##### <strong>資源の配分</strong></p>
+<p>アメリカの財政・産業資源は大きいが限られている。今日の脅威、戦略、技術を踏まえれば、海軍と国家の指導者は、プラットフォームの火力、シグネチャー、持続力に基づいてそれらの資源を配分すべきである。考慮すべき他の要素は数多くあるが、火力のないプラットフォームは無意味であり、小さなシグネチャーを持たないプラットフォームは信頼できる敵に対して生存できず、持続力のないプラットフォームは使用できない。</p>
+<p>指導者の資源配分の決断は、出来上がる艦隊が海を支配する能力に影響する。アメリカの安全保障と繁栄がその成否にかかっている。</p>
+<p><em>ジェフ・ヴァンデネンゲルは米海軍の士官である。ハワイ州真珠湾を母港とするバージニア級潜水艦、米艦イリノイ（SSN 786）の艦長である。著書に</em> <a href="https://www.usni.org/press/books/questioning-carrier">Questioning the Carrier: Opportunities in Fleet Design for the United States Navy</a> <em>（Naval Institute Press、2023年）がある。本稿で表明された見解は著者のものであり、米政府機関の公式政策や立場を反映するものではない。</em></p>
+<p>画像：Alexander Puga、<a href="https://www.dvidshub.net/image/8086140/unmanned-surface-vessels-steam-with-uss-oakland%5C">Wikimedia Commons</a>経由</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-243.html"><img src="images/243.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年 War on the Rocks ホリデー読書リスト</span><br><span class="rel-m">War on the Rocks　登録 2026-12-11</span></span></a><a class="rel" href="article-224.html"><img src="images/224.jpg" alt="" loading="lazy"><span><span class="rel-t">米国への依存を減らす形で欧州の集団防衛を再考する</span><br><span class="rel-m">War on the Rocks　登録 2026-12-10</span></span></a><a class="rel" href="article-206.html"><img src="images/206.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、F-16撃墜後に「誤った標定」を採用し「友軍誤射」を廃止</span><br><span class="rel-m">Defense News　登録 2026-12-10</span></span></a><a class="rel" href="article-177.html"><img src="images/177.jpg" alt="" loading="lazy"><span><span class="rel-t">敵意を強めるイラクにイランはどう適応しているか</span><br><span class="rel-m">War on the Rocks　登録 2026-12-08</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/firepower-signature-endurance-primary-factors-in-naval-platform-design/">https://warontherocks.com/firepower-signature-endurance-primary-factors-in-naval-platform-design/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
