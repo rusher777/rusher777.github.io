@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>スーパーマーケットをハッキングすれば、農場が傷つく</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>スーパーマーケットをハッキングすれば、農場が傷つく</h1>
+<p class="title-en">Hack a supermarket, hurt the farm</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-14</span><span>原文 2026-12-11</span><span>Andrew Henderson</span><span>The Strategist</span></div>
+<img class="hero" src="images/263.jpg" alt="スーパーマーケットをハッキングすれば、農場が傷つく">
+<button class="fav-btn fav-btn-text" type="button" data-id="263" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>ウールワースのサイバー攻撃とシステム停止は、店舗の営業継続とは裏腹に、倉庫・配送・処理の停止を通じて農家と処理業者に大きなコストを転嫁した。生鮮食品と家畜は停止できず、失われた処理能力は1月まで回復しない可能性がある。過去5年の相次ぐ攻撃はオーストラリアの食料システムの脆弱性を露呈しており、重要インフラ規則の対象外にある供給業者を含め、システム全体で脆弱性の特定と緩和を最優先すべきであると論じられる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>ウールワースの停止で配送・発注が止まり、供給業者と農家が配送停止と代替市場探しを強いられた</li><li>生鮮食品と家畜は保管や一時停止ができず、処理業者と生産者が生物学的リスクと飼養コストを負う</li><li>JBS、ヘーゼルディーンズ、コールズなど過去5年の攻撃が食料システムの脆弱箇所を明らかにしてきた</li><li>重要インフラ規則は小売業者の配送網を対象とするが、依存先の処理業者・生産者の多くは対象外である</li><li>紙と手作業による対応は強靭性戦略ではなく、国家食料安全保障戦略でシステム全体の対策を最優先すべきである</li></ul>
+<p>ウールワースが12月8日にオンライン事業を停止して以来、同社と政府は、店舗は営業しており、棚には在庫があり、補給路は開いているという一つの基準で我々を安心させてきた。その基準が測っているのはサプライチェーンの末端だけである。本稿執筆時点では、倉庫システムは停止し、配送センターは手作業で注文を処理し、農家を含む供給業者は配送を停止し、代替の市場手段を見つけるよう告げられている。『ウィークリー・タイムズ』紙は、ウールワースが食肉処理と家畜のと畜を取りやめたと報じた。</p>
+<p>我々は、スーパーマーケットに対するサイバー攻撃を、顧客データと、同社が修復すべきコンピュータ・システムの問題として扱う傾向があった。今週の事態は、損害がサプライチェーンを真っ直ぐ遡って処理業者と農場に及ぶことを示している。農場や処理業者は、対応に対するいかなる支配権も持たないまま、ヘッジされていない生物学的リスクを負っている。スーパーマーケットは侵害を封じ込めるために数秒でサーバーを停止できるが、農家は成熟しつつある作物や、と畜の準備が整った肥育場の去勢牛を一時停止することはできない。オーストラリアにとってより深刻なのは、攻撃のたびに我々の食料システムがどこで壊れるかが明らかになることであり、現時点では、攻撃者が我々よりも先にそれらの弱点を見つけていることである。</p>
+<p>配送センターや処理センターが在庫を受け入れ、ピッキングし、梱包し、追跡できなくなると、供給業者に対して次の荷の搬入を遅らせるよう求める。長く保管できない生鮮食品と家畜が最初に打撃を受ける。生鮮農産物は冷蔵室に滞留し、処理業者はと畜を取りやめ、予約されていた家畜は牧場や肥育場にとどまる。次に処理業者はシフトを失い、生産者は生産物を失うか、割引価格で販売する。クイーンズランド果物・野菜生産者協会によれば、発注は紙に戻り、供給業者は混乱が今週いっぱい、あるいはそれ以上続く可能性があると告げられたという。</p>
+<p>多くの食肉処理業者は12月17日と18日頃にクリスマスのため閉鎖するか操業を縮小するため、今週失われた処理能力は1月まで取り戻せない可能性がある。それまでの間、行き場のない家畜を飼養し、抱え続けるコストは生産者が負担する。</p>
+<p>オーストラリアの食品事業は過去5年間、システムのほぼあらゆる地点で打撃を受けてきた。2021年には、ランサムウェア攻撃により、世界的食肉大手JBSのオーストラリアにおける食肉処理が混乱し、クイーンズランド州における牛の委託が直前に取りやめられた。今年2月には、攻撃によりビクトリア州の鶏肉処理業者ヘーゼルディーンズがオフラインとなった。コールズは11月に自社の事案を開示し、ウールワースは今や1週間に2回打撃を受けた。</p>
+<p>これらの攻撃は、オーストラリアの食料システムがどこに脆弱性を抱えているか、事業がそれなしでは運営できないシステムはどれか、そしてそれらが機能しなくなったときに損害が上流と下流にどこまで及ぶかについての調査に等しい。最近の攻撃が協調されたものであることを示す公的な証拠はないが、教訓は協調の有無に依存しない。攻撃のたびに、見ている者すべてに対して、何が壊れるか、それがどれだけ長く壊れたままになるか、そして誰がコストを負うかが示される。トニー・バーク・サイバーセキュリティ担当大臣によれば、人工知能（AI）は、かつて発見に最大2年を要した脆弱性を今や31分で見つけることができるという。したがって、それらの教訓を学ぶことはより速く、より安価になっている。</p>
+<p>ウールワースがシステムを迅速に停止したのは正しかったし、迅速に行動し専門家に作業を委ねるという政府の助言も妥当である。しかし、迅速な停止は、生鮮食品の供給業者が依存する発注・受入システムも取り除くため、コストの多くは、結果に対していかなる支配権も持たない生産者と処理業者に降りかかる。ウールワースの停止は事業継続に関する決定であるが、食料システムの継続は、食料が農場と処理業者から店舗へ移動することにかかっており、それこそが小売業者の計画が守っていないサプライチェーンの部分である。</p>
+<p>オーストラリアの重要インフラ規則は小売業者を対象とするが、それらに供給する事業者は対象としていない。重要インフラ安全保障法（Security of Critical Infrastructure Act）の下では、食品・食料品部門の重要資産は、スーパーマーケットチェーンであるウールワース、コールズ、アルディと、卸売業者メットキャッシュの配送ネットワークであり、それぞれがリスク管理プログラムを維持し、サイバー事案を報告しなければならない。それらのネットワークが依存する処理業者と生産者の多くは、その制度の外に置かれている。液体燃料に関する国家食料サプライチェーン評価の中間報告は今年、配送の失敗が物理的な不足よりも燃料供給に対するより大きな当面の脅威をもたらすことを明らかにしたが、今週は食料においても同じパターンが示された。</p>
+<p>教訓は、脆弱性は各事業者の内部だけでなく、食料システム全体にわたって特定され、優先順位を付けられ、緩和される必要があるということである。農林水産省（Department of Agriculture, Fisheries and Forestry）が策定している初の国家食料安全保障戦略である「フィーディング・オーストラリア（Feeding Australia）」は、戦略的リスクがこれほど急速に高まっている間、その作業を最優先事項とすべきである。</p>
+<p>今週、ほとんどの棚に在庫が維持されたのは、倉庫職員、トラック運転手、供給業者がクリップボードと手作業による回避策に頼ったからにすぎないが、紙に依存した英雄的努力に頼ることは強靭性戦略ではない。見ている者は皆、その努力がどこまで及ぶか、そしてコストがどれほど速く農場の入り口に到達するかを見てきた。データを守ることと、食料を移動させ続けることは別であり、後者こそが真の試金石である。そして、我々の食料システムの脆弱性を、次の攻撃から学ぶよりも、自ら見つける方がよい。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-266.html"><img src="images/266.jpg" alt="" loading="lazy"><span><span class="rel-t">地域のケーブル安全保障事案に備えるオーストラリア</span><br><span class="rel-m">ASPI　登録 2026-12-14</span></span></a><a class="rel" href="article-262.html"><img src="images/262.jpg" alt="" loading="lazy"><span><span class="rel-t">オーストラリアは太平洋におけるAIの第一のパートナーとなるべきである</span><br><span class="rel-m">ASPI　登録 2026-12-14</span></span></a><a class="rel" href="article-267.html"><img src="images/267.jpg" alt="" loading="lazy"><span><span class="rel-t">怪物級FPV：ウクライナ、フラミンゴ巡航ミサイルにテレビ誘導を搭載</span><br><span class="rel-m">ASPI　登録 2026-12-14</span></span></a><a class="rel" href="article-265.html"><img src="images/265.jpg" alt="" loading="lazy"><span><span class="rel-t">ボンダイのテロから1年、オーストラリアがなお学ぶべき3つの厳しい教訓</span><br><span class="rel-m">ASPI　登録 2026-12-14</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/hack-a-supermarket-hurt-the-farm/">https://www.aspistrategist.org.au/hack-a-supermarket-hurt-the-farm/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
