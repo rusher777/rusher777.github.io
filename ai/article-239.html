@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Claudeの利用者が最も望むのはAIの安全性だった</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Claudeの利用者が最も望むのはAIの安全性だった</h1>
+<p class="title-en">Claude users’ biggest request is AI safety</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-14</span><span>原文 2026-12-13</span><span></span><span></span></div>
+<img class="hero" src="images/239.jpg" alt="Claudeの利用者が最も望むのはAIの安全性だった">
+<button class="fav-btn fav-btn-text" type="button" data-id="239" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>アンソロピックがClaudeとClaude Codeの利用者49万74人を対象に実施した調査結果を公表した。同社への要望として最も多かったのは「AIをより安全に開発すること」で32％を占め、「AIへのアクセス改善」の27％を上回った。自分の生活への経済的影響は肯定的に捉える一方、周囲への影響は8割超が否定的と答えるなど、受け止めには立場による差が表れた。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>調査対象は49万74人で、アンソロピックは「これまでで最大規模の質的調査」と説明する一方、自社利用者に限られ一般の代表性はないと認めた</li><li>同社への要望は「AIをより安全に開発する」が32％で最多、「アクセス改善」が27％で続いた。国が豊かなほど安全を求め、貧しいほど価格の高さを挙げた</li><li>AI開発の減速・一時停止への支持は北米・西欧・オセアニアで多く、加速への支持は中部・東アジアで多かった</li><li>職業別では肉体労働・サービス職で肯定的な回答が大きく上回った一方、メディア・デザイン・芸術分野では否定的な回答が上回った</li><li>AIに変えてほしくない分野は仕事・雇用、友人関係・社会生活、芸術。変えてほしい分野は教育、仕事・経済、政府・政治が上位だった</li></ul>
+<p>アンソロピックは、調査結果を公表した。同調査では、ClaudeとClaude Codeの利用者49万74人を対象に、AIが自分たちの生活にどのような影響を与えたか、そして同社に何を求めるかを尋ねた。</p>
+<p>参加者は非常に多い。アンソロピックはこれを「これまで実施された中で最大規模の質的調査」と表現した。ただし結果は、おそらく一般の人々を代表するものではない。回答はアンソロピックの利用者だけから得られたものだからである。</p>
+<p>同社は「この調査はClaudeとClaude Code上で実施したため、当社のプラットフォームを利用する人々からしか回答を得られなかった。彼らは一般の人々を代表する標本ではない」と認めた。「Claudeを利用する人は、AIを有益だと感じたり、この技術について肯定的な経験をしたりしている可能性が高い」。</p>
+<p>アンソロピックはまた、参加者は15分のインタビューへの参加を自ら選ばなければならなかったため、自己選択バイアスがあることも認めた。「例えば、時間に余裕がある人や、AIについて強い意見を持つ人のほうが、参加しやすかった可能性がある」。</p>
+<p>では、参加者は何を望んだのか。アンソロピックによると、「アンソロピックに何を求めるか、何を変えるべきだと思うか」と尋ねたところ、最も多かった回答は、AIをより安全に開発することだった（回答者の32％）。次いで、AIへのアクセスの改善が27％だった。</p>
+<p>アンソロピックによると、回答は180カ国から寄せられ、この質問への答えは国の豊かさによって異なった。「国が豊かであるほど、より安全なAIを求める人が多く、国が貧しいほど、AIは高すぎると答える人が多かった」。この格差はそれほど意外ではないかもしれない。ただ、アンソロピックが大幅な、そして拡大を続ける赤字を抱えていることを考えると、同社が価格の手頃さについて実際にどれほどのことができるかは、今後の課題である。</p>
+<p>安全性のためにAI開発を遅らせるべきだという考えも浮上した。アンソロピックは「AI開発の減速や一時停止への支持は、北米、西欧、オセアニアでより多く見られた。一方、開発の加速への支持は、中央アジアと東アジアでより多かった」と述べた。</p>
+<p>北米では、回答者の5.9％がAI開発を減速させるか一時停止してほしいと答え、加速してほしいと答えた4.0％を上回った。一方、東アジアでは、減速を望む人は2.3％で、一時停止を望む人は8.0％だった（訳注：原文はここで「一時停止（paused）」と記しているが、前後の文脈からは「加速（sped up）」の誤記とみられる）。「フロンティアのペース配分」は、アンソロピックの最高経営責任者（CEO）ダリオ・アモデイ氏をはじめとするAI幹部の大きなテーマになってきた。</p>
+<p>AIが人々の生計や家計に与える影響については、アンソロピックによると、回答者は「AIが自分自身の生活に与える経済的影響についてはおおむね肯定的だったが、周囲の人々への経済的影響については、80％を超える割合で否定的だと述べた」という。</p>
+<p>当然ながら、職業による差は大きかった。肉体労働やサービス業に従事する回答者では、AIの恩恵を受けたと答えた人が、害を受けたと答えた人より79％多かった。退職した人や働いていない人も、非常に肯定的な回答をした。</p>
+<p>一方、ソフトウェアやITの専門職では、自己申告による恩恵ははるかに小さかった。恩恵を受けたと答えた人は、害を受けたと答えた人よりわずか5％多いだけだった。自営のソフトウェア・IT専門職では、否定的な回答が肯定的な回答を3％上回った。メディア、デザイン、芸術の分野で働く人々が最も大きな打撃を受けたようで、否定的な回答は肯定的な回答より14％多く、自営業者では39％も多かった。</p>
+<p>調査では、AIによって変えてほしい分野と、変えてほしくない分野も尋ねた。「変えてほしくない」の上位は、仕事と雇用（回答者の12％）、友人関係と社会生活（12％）、芸術（10％）だった。変えてほしい分野では、教育と学習（29％）、仕事と経済（29％）、政府と政治（27％）が挙がった。教育や仕事といったテーマは、「変えてほしい」と「変えてほしくない」の両方で高いスコアとなった。</p>
+<p>アンソロピックは直接尋ねたわけではないとしながらも、「多くの人が、AIに頼りすぎることを心配していると語り、その大半は、自分自身や周囲の人にそれが起きているのを見ていた」という。例えば、ドイツの親のある人は、AIが書いた寝かしつけの物語を息子に読み聞かせたことを後悔し、その後は二度としないと決めたと語った。</p>
+<p>アンソロピックは2025年12月にも同様の調査を実施した。質問が十分に異なるため、完全な同条件の比較はできないものの、AIに対する全体的な感情は比較的安定している（あるいはわずかに改善している）ようだ。肯定的に感じている回答者は2025年には67％、2026年10月には70％だった。</p>
+<p>これは、米国の一般の人々を対象とした調査が示す傾向とは大きく異なる。米国では、AIに対してますます否定的になっているように見える。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-240.html"><img src="images/240.jpg" alt="" loading="lazy"><span><span class="rel-t">ネットに広がるAI生成「バイキング・スロップ」には、もっと深い背景がある</span><br><span class="rel-m">TechCrunch　登録 2026-12-14</span></span></a><a class="rel" href="article-238.html"><img src="images/238.jpg" alt="" loading="lazy"><span><span class="rel-t">テトリスのようなビデオゲームがAIのサイバー攻撃を妨げうる、研究者が発見</span><br><span class="rel-m">TechCrunch　登録 2026-12-14</span></span></a><a class="rel" href="article-237.html"><img src="images/237.jpg" alt="" loading="lazy"><span><span class="rel-t">2027年、アップルはスマートグラスと大量のiPhoneを投入する可能性</span><br><span class="rel-m">TechCrunch　登録 2026-12-14</span></span></a><a class="rel" href="article-228.html"><img src="images/228.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとアンソロピックの元安全担当者、元勤務先を抑えるため議員に働きかけ</span><br><span class="rel-m">TechCrunch　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/">https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
