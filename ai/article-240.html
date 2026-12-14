@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ネットに広がるAI生成「バイキング・スロップ」には、もっと深い背景がある</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ネットに広がるAI生成「バイキング・スロップ」には、もっと深い背景がある</h1>
+<p class="title-en">There’s more to the AI viking slop that’s circulating the internet</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-14</span><span>原文 2026-12-13</span><span></span><span></span></div>
+<img class="hero" src="images/240.jpg" alt="ネットに広がるAI生成「バイキング・スロップ」には、もっと深い背景がある">
+<button class="fav-btn fav-btn-text" type="button" data-id="240" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>AIが生成したバイキングの父子が歌う動画や楽曲、いわゆる「バイキング・スロップ」がネットで拡散している。専門家は、バイキングのイメージが白人至上主義やファシズムの運動に繰り返し利用されてきた歴史を指摘し、この種のコンテンツが、男らしさをめぐる特定の観念や、実在しなかった過去への郷愁を広げかねないと警告する。生成AIは歴史的に不正確なコンテンツの拡散を加速させている。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>AI生成のバイキング動画・楽曲が拡散し、AIペルソナ「ビョルン・ボーンブレイカー」はSpotifyで月間85万人超のリスナーを持つ</li><li>バージニア工科大学のガブリエレ教授は、バイキングのイメージが白人至上主義やファシズムの運動に繰り返し取り込まれてきたと指摘した</li><li>このジャンルは、家長としての男性像を前面に出し、パロディも生むほど浸透している</li><li>イェール大学のオーバン氏は、生成AIによって過激な側の歴史コンテンツ制作が容易になり、娯楽の形で思想が広がりやすくなったと警告した</li><li>AIの画像・動画生成には歴史的正確さを最適化する動機がなく、拡散モデルと学習データの偏りから過去の描写はゆがみやすい</li></ul>
+<p>「父さん、僕も連れて行って」と、金髪の編み込み髪に毛皮のベストを着た幼い少年が父親に言う。「盾なら持てるよ」。</p>
+<p>「海は、お前がどれほど勇敢かなんて気にしないんだ、小さなオオカミよ」と、イヴァルは息子のクヌートに言い、その青い目をまっすぐに見つめながらひざまずく。「海が気にするのは、お前が準備できているかどうかだけだ」。</p>
+<p>AIが生成したこの父と息子は、「ワン・デイ・リトル・バイキング」の演奏を始める。壮大な響きのアンセムで、これもAIが生成したものだ。演奏の場は音楽フェスティバルの観衆の前で、その観衆もAIが生成した人々であり、たまたま全員が白人である。</p>
+<p>こうした動画と音楽のジャンル、「バイキング・スロップ」は、ネット上を流通するAI生成ミームの最近の形である。自身を「モダンなダーク・バイキング・ヒップホップとフォーク・トラップの融合における決定的な存在」と称するAIペルソナ、ビョルン・ボーンブレイカーは、Spotifyで月間85万人を超えるリスナーを持ち、TikTokのフォロワーは50万人近くに上る。</p>
+<p>これらの動画は、AIの登場人物たち、しばしば親と子を描く。彼らは、まるで勇敢なバイキングの民謡歌手が戦いへと導いているかのように、歓声を上げ、すすり泣く観衆を盛り上げる。</p>
+<p>動画の中の人々が、いったい何に対して勇敢に結束しているのかは、決してはっきりしない。しかし、彼らがバイキングを称揚する様子は、その手がかりになるかもしれない。</p>
+<p>聴く人の中には、単に曲が耳に残ると感じる人もいるだろう。耳に残りやすい曲ではある。しかし、バージニア工科大学の中世史の教授であるマシュー・ガブリエレ博士は、バイキングのイメージが白人至上主義やファシズムの運動に繰り返し利用されてきたと指摘する。ナチスやアーリアン・ネーションズのような集団が、バイキングから美的インスピレーションを得てきたのである。</p>
+<p>「バイキングには、スカンディナビア系の人々の伝統と結びついた、実に豊かな伝統があります。ですから、バイキングのタトゥーを入れた男を見ても、その人が白人至上主義者などであるとは、すぐには分かりません」と、ガブリエレ博士はテッククランチに語った。しかし、このイメージは右翼活動家に受け入れられ、シャーロッツビルの「ユナイト・ザ・ライト」集会や、米国議会議事堂での1月6日の暴動といった過激派の集まりにも現れてきた。</p>
+<p>「バイキングのAIスロップは特に、ある種の男らしさを求めています。それは、バイキングを呼び起こす白人至上主義のあり方と、実は非常に密接に関係していると思います」とガブリエレ博士は言う。「それは、家族と子どもを守る家長としての男性という、ステレオタイプな理解です。彼らの頭の中にある、いわゆる西洋に対する重大な存亡の脅威に直面して、というわけです」。</p>
+<p>このAIスロップのジャンルはあまりに広まったため、パロディまで生んでいる。パロディは、これらのバイキング動画が有害な男らしさに由来するという前提で成り立っている。あるパロディ動画では、バイキングの男が息子に向けて歌う。自分の人生でうまくいかなかったことのすべて、妻への浮気も、「ファート・コイン」で全財産を失ったことも、すべては「ウォーク」のせいだ、という内容である。</p>
+<p>「AIの要素も、男らしさの要素も、バイキングの要素も、男性が、本来あるべき姿の何かを失い、それを奪われ、取り戻さなければならないという考えを呼び起こしています」とガブリエレ博士は語った。</p>
+<p>とはいえ、バイキング・スロップを楽しむ人が皆、MAGAに近い層に属するというわけではない。しかし、このコンテンツの拡散は、AIが生成したコンテンツが、誤った情報を真実として受動的に受け入れる流れを、いかに加速させうるかを示している。</p>
+<p>「生成AIのツールによって、インターネットの暗い部分にいる人々が、自分たちの主張により多くの注目を集めるよう設計された歴史コンテンツを作ることが、はるかに容易になったと思います」と、イェール大学の博士研究員でナチズムの歴史家であるクレア・オーバン博士はテッククランチに語った。「彼らは実際に、こうしたツールを使って自分たちの空想に命を吹き込んでいます。それも、批判的でないインターネット利用者にとって口当たりがよく、楽しくさえある形で。目を引く芸術や音楽といったギミックや、自分を『理解してくれる』誰かに『見てもらえている』という感覚に、彼らは引き寄せられるのです。これは通常の勧誘の手口です。本当に狡猾です」。</p>
+<p>AIの動画生成モデルには、歴史的正確さを最適化する動機はない。モデルは、何が事実であるかすら理解していないからだ。画像や動画の生成器は通常、何らかの形の拡散モデルに依拠している。これは、ピクセルを変換し、利用者のプロンプトに合う何かを作り出す仕組みである。遠い過去についてのAIの近似は、本質的にゆがんでいる。その時代の実際の写真や動画は存在せず、現代の解釈しかないからである。例えば、バイキングの動画を作るよう指示すると、モデルは実際の歴史的記録よりも、中世に着想を得たファンタジー大作「ゲーム・オブ・スローンズ」から強い影響を受けるかもしれない。</p>
+<p>こうしたバイキング・スロップの楽曲がTikTokで流通する一方で、実際の歴史について視聴者を誤解させることの多い、もう一つのトレンドが続いている。AIが生成したPOV（視点）動画である。</p>
+<p>300万回以上再生されたあるAI生成動画では、英国なまりの男性が、後にニューヨーク市となる場所にある17世紀の先住民の村を歩き回り、まるでInstagramのリール動画を作っているかのように、のぞき見するように場面を語る。AIのバイキング音楽と同様、対応するバイキングPOV動画は、その時代を、男同士の仲間意識と豊かさが頂点に達した時代として描く。緑の山々に囲まれて船を漕ぎ、豪華な宴を楽しむ姿である。</p>
+<p>「こういうAI動画、学校で役立ちそう」と、あるコメント投稿者はTikTokに書いた。しかし、こうしたAIスロップ動画には不正確な点が多く、歴史の恐怖を、より口当たりのよいものへと平たくしてしまうことがしばしばある。それは教育コンテンツを装った誤情報であり、視聴者に、ほとんど事実に基づかない動画を見ながら、何かを学んだような気分にさせる。（イーロン・マスク氏が、自身のチャットボットGrokを使って「歴史的に正確な」版の「オデュッセイア」を作ろうとしている取り組みにも、同様の衝動が見られるようだ。）</p>
+<p>やがて、バイキング・スロップや歴史POV動画を作り、楽しむ人々は、実在したことのない歴史のイメージへの郷愁を育てることになるだろう。</p>
+<p>「ローマ人の目を通して見ること、バイキングの目を通して見ることは、まさに今起きていることの一部です」とガブリエレ博士は言う。「人は過去を想像しようとしています。その過去をもとに、現在の瞬間に行動できるようにするためです」。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-239.html"><img src="images/239.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeの利用者が最も望むのはAIの安全性だった</span><br><span class="rel-m">TechCrunch　登録 2026-12-14</span></span></a><a class="rel" href="article-238.html"><img src="images/238.jpg" alt="" loading="lazy"><span><span class="rel-t">テトリスのようなビデオゲームがAIのサイバー攻撃を妨げうる、研究者が発見</span><br><span class="rel-m">TechCrunch　登録 2026-12-14</span></span></a><a class="rel" href="article-237.html"><img src="images/237.jpg" alt="" loading="lazy"><span><span class="rel-t">2027年、アップルはスマートグラスと大量のiPhoneを投入する可能性</span><br><span class="rel-m">TechCrunch　登録 2026-12-14</span></span></a><a class="rel" href="article-228.html"><img src="images/228.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとアンソロピックの元安全担当者、元勤務先を抑えるため議員に働きかけ</span><br><span class="rel-m">TechCrunch　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/">https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
