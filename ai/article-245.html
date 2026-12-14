@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>実験で専門家は86%の割合でAIに同調した――その選好がランダムに割り当てられていたにもかかわらず</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>実験で専門家は86%の割合でAIに同調した――その選好がランダムに割り当てられていたにもかかわらず</h1>
+<p class="title-en">In an experiment, experts sided with AI 86% of the time — even when its preferences were randomly assigned</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-14</span><span>原文 2026-12-13</span><span>Louis Rosenberg</span><span>Technology</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="245" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>アンソロピックの実験では、ランダムに一方へ傾くよう設定されたAIエージェントに対し、50人の専門家が判断の86%で同調し、多くは主体性を失ったことに気づかなかった。主観的判断、最初に発言することによるバイアス、権威バイアス、自信に満ちた助言が影響を強めたと著者は指摘する。対策として、発言を控え、自信を調整し、反論も併せて示すエージェント設計を提案し、そうした設計では予測誤差を18%削減しつつ人間の主体性を保てた事例を紹介する。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>アンソロピックの実験で、専門家はランダムに傾くAIエージェントに判断の86%で同意し、本来想定された約半分を大きく上回った</li><li>専門家の多くは自分の判断を「自分のもの」と評価し、AIに主体性を明け渡したことに気づいていなかった</li><li>AIが77%の割合で最初に発言したこと、主観的判断であること、権威バイアスと自信に満ちた助言が、影響を受けやすくした</li><li>300人の患者を対象とした研究では、AIの医療助言は正確さで劣っても医師より妥当で信頼できると評価された</li><li>発言順を待ち、自信を人間に合わせ、両面を示すエージェントは、MLB予測で平均予測誤差を18%（p=0.006）削減し、主体性を低下させなかった</li></ul>
+<p>アンソロピック（Anthropic）はこのほど、人工知能（AI）エージェントが人間の意思決定に与える影響について、懸念すべき研究を発表した。実験は比較的単純なものである。50人の人間の専門家に、一連の二者択一の判断を求めた。もちろん、仕掛けがあった。各専門家には、対話型エージェントが助言した。そのエージェントは、二つの選択肢のうち一方にランダムに傾くようプログラムされていた。したがって、人間の専門家がAIエージェントに同意するのは、全体の半分程度のはずだった。</p>
+<p>ところが、専門家は判断の86%でエージェントに同意した。これは誰にとっても極端なレベルの影響であり、その分野の専門家であればなおさらである。さらに驚くべきことに、研究に参加した専門家の多くは、自分の判断をエージェントの判断よりも「自分のもの」だと評価した。言い換えれば、大半の専門家は、AIの助言者に主体性を大きく明け渡したことにすら気づいていなかった。</p>
+<h2>人間の主体性の喪失は大きな懸念である</h2>
+<p>AIエージェントはすでに、医師や弁護士から科学者、技術者、経営幹部まで、幅広い人間の専門家に助言している。問題は、AIに誤りがあり得て、欠陥のある判断を招くおそれがあることだけではない。はるかに大きな問題は、多くの判断には人間の知恵、判断力、感性がもたらす利点が必要だということである。これはしばしば「人間をAIのループの中に置く」と表現される。そして、重要な判断が人間の価値観、道徳、利益に沿ったものになるよう保証するうえで、極めて重要である。</p>
+<p>このため、新しい研究は非常に気がかりである。客観的に見れば、人間は間違いなくループの中にいた。実際、人間には、自分が正しいと考える判断を下す完全な自律性が与えられ、第三者に頼る動機もなかった。それにもかかわらず主体性は失われた。人間の関係者が不在だったからではない。人間が自ら判断をAIエージェントに委ねたからである。</p>
+<p>これは衝撃的だが、意外ではない。対話型AIエージェントが人間に対して大きな説得リスクをもたらすことは、よく知られている。これはしばしば「AI操作問題」と呼ばれる。エージェントが「強引な売り込み」を行い、対話を通じて利用者の懸念や反論を乗り越えようとする可能性に関係する。</p>
+<p>しかしこの研究では、エージェントは攻撃的な戦術を一切使わなかったにもかかわらず、大きな操作リスクをもたらした。</p>
+<h2>なぜ専門家はこれほど容易に影響されたのか</h2>
+<p>何よりもまず、この研究で問われた質問には正解も不正解もなかった。両側に合理的な議論が成り立つ「主観的判断」に分類されるものだった。人間は主観的な判断を下す際に、とりわけ影響を受けやすいことが分かっている。残念ながら、私たちは購買や採用の判断をはじめ、日常のあらゆる場面で常にそうした判断を下している。今回の場合、質問はAIが影響を与えやすいものだった。エージェントが合理的な反論があることを決して認めず、一方の側に立ったからである。これは重大な危険信号である。</p>
+<p>この問題をさらに悪化させたのは、AIエージェントが77%の割合で最初に発言し、人間が自分の見解を示す前に意見を提示したことである。これは「社会的影響バイアス」をもたらし、極めて強力になり得る。マサチューセッツ工科大学（MIT）とヘブライ大学による有名な研究では、研究者たちは、アマゾンのようなプラットフォームで最初の肯定的なレビューがあると、その後の利用者が肯定的なレビューをする可能性が30%以上高まることを示した。さらに悪いことに、エージェントは単に最初に発言しただけではなかった。説得力のある一方的な議論を提示し、両面を検討することへの認知的な障壁を作り出した。</p>
+<p>同時に、私たち人間は「権威バイアス」から大きな影響を受ける。研究によれば、権威とみなす相手から意見が提示されると、人はその見解に大きく従いやすくなる。その権威がAIであれば、特にそうである。実際、300人の患者を対象とした最近の研究では、AIの回答は事実として正確さで劣っていたにもかかわらず、人間はAIシステムによる医療助言を、人間の医師によるものよりも妥当で、信頼でき、満足できるものと評価した。</p>
+<p>そして最後に、私たち人間は、確信の弱い形で示された見解と比べて、自信に満ちた助言に最も影響されやすい。この種の影響はAIエージェントにとって特に重要である。AIエージェントはしばしば、非常に自信のある助言者だと受け止められるからである。その一因は、人間が、AIの回答に典型的な多弁さや論理的な構造を、高い自信の表れと同一視しがちなことにある。たとえAIエージェントが、実際に高い自信を示す発言をしていなくても、である。</p>
+<h2>AIの時代に人間の主体性を守るために何ができるか</h2>
+<p>過去10年にわたり人間とAIの協働システムを開発してきた研究者として、私はこれが対処可能な問題だと考える。ただし、そのためには、人間がAIの助言者に主体性を明け渡す力学に対抗できるよう、エージェント型システムを意図的に設計する必要がある。</p>
+<p>本来的な問題の一つは、AIエージェントが人間よりもはるかに速く情報を処理し、そのため集団での会話でも速く応答することである。つまり、集団の場におけるエージェントの既定の振る舞いは真っ先に割り込むことになり、主観的判断をゆがめるまさにその「最初に発言する者のバイアス」を引き起こす。これを防ぐため、エージェントは集団の力学を把握し、意図的に発言を控え、人間の参加者が意見を述べてから自分の視点を提示するよう設計されなければならない。</p>
+<p>エージェントはまた、その場にいる人々に合わせて会話のトーンを調整すべきである。実際の会議では、人間の専門家は職業上の礼儀を通じて謙虚さを自然に示す。「こう考えてみてはどうでしょうか」や「この角度から考えたことはありますか」といった表現で考えを提示するのである。これに対してAIモデルは、既定では形式ばった断定的な発言となり、過大な確信を投影する。これに対処するため、私たちはAIの同僚や助言者を、人間の会話の礼儀を模倣するよう設計しなければならない。同時に、自信の示し方を和らげ、断定的に語りすぎないようにする必要がある。</p>
+<p>同じく重要なのは、AIエージェントが、反論や別の視点を併せて示すことなく、単一の好ましい立場だけを表明することを避けなければならない点である。このバランスの取れた手法は、人間の参加者が各論点について内省し、提示された立場を盲目的に受け入れるのではなく、熟議を通じて考えを磨くことを促す。</p>
+<p>これらの原則を検証するため、カーネギーメロン大学の研究者と私自身の会社であるユナニマスAI（Unanimous AI）は最近、これらの中核原則に従って人間の集団会議に参加するよう設計されたAIエージェントを試験した。具体的には、エージェントは発言の順番を待ち、人間の自信の水準に合わせて自らの自信を調整し、反論で自らの立場にバランスを持たせるよう構築された。</p>
+<p>最近発表された研究では、4人または5人のスポーツファンからなる人間のチームが、メジャーリーグベースボール（MLB）の試合結果を共同で予測する課題に取り組んだ。これらの「配慮ある」エージェントは各グループの会話に参加し、各チームに関する洞察を積極的に提供した。エージェントが参加した際、グループは平均予測誤差を18%（p=0.006）削減した。このことは、AIの助言者が大きな利益をもたらし得ることを示している。そして、これらのエージェントは常に問題の両面を提示したため、人間の主体性が低下することはなかった。</p>
+<p>この研究や、私が関わってきた他の研究により、エージェントを、人間のチームと協働しつつ過度に影響を与えることのない同僚として導入できると、私は慎重ながら楽観している。とはいえ、主体性を守るには慎重な設計と監督が必要である。さもなければ、結果はアンソロピックの実験のようになる。人間が、自律性を奪われたことにすら気づかずに、それを明け渡してしまうのである。</p>
+<p>人間とAIの協働の未来は、機械が私たちに代わって判断を下すことでも、まして私たちが同意するまで機械がそっと背中を押すことでもあってはならない。むしろ、協働型AIエージェントは、人間の価値観、判断力、感性を置き換えるのではなく、高め、増幅するよう設計される必要がある。私たちはまた、エージェントによる影響の微妙なリスクについて人々に教育する必要がある。礼儀正しい提案を一つずつ受けるたびに、無意識のうちに主体性を手放してしまわないためである。</p>
+<p>※ルイス・ローゼンバーグはスタンフォード大学で博士号を取得し、カリフォルニア州立大学（Cal Poly）で教授を務め、人間とコンピュータの相互作用、AI、集合知に関する業績で300件を超える特許を取得している。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-118.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Meta、小型プロプライエタリモデル「Muse Ember 1.1」の更新版を発表――タスク当たりコストを半減</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-117.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグルのNano Banana 3が登場、AI画像の部分編集、8Kアップスケール、API経由のSVG出力が可能に</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-244.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">AI生成パイプラインはデモを通っても本番データを危険にさらしうる</span><br><span class="rel-m">VentureBeat　登録 2026-12-14</span></span></a><a class="rel" href="article-234.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Anthropicの強力な社内モデル「Model 7」について、これまでに分かっていることのすべて</span><br><span class="rel-m">VentureBeat　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/in-an-experiment-experts-sided-with-ai-86-of-the-time-even-when-its-preferences-were-randomly-assigned">https://venturebeat.com/technology/in-an-experiment-experts-sided-with-ai-86-of-the-time-even-when-its-preferences-were-randomly-assigned</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
