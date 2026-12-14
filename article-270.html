@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>スペインが右傾化。その外交政策はどうなるのか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>スペインが右傾化。その外交政策はどうなるのか</h1>
+<p class="title-en">Spain Turns Right. What About Its Foreign Policy?</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-15</span><span>原文 2026-12-14</span><span>Carlota G. Encina</span><span>Europe, Russia, and Eurasia Program (Critical Questions)</span></div>
+<img class="hero" src="images/270.jpg" alt="スペインが右傾化。その外交政策はどうなるのか">
+<button class="fav-btn fav-btn-text" type="button" data-id="270" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>11月29日のスペイン総選挙で、国民党（PP）と極右Voxが合わせて186議席を確保し、8年以上続いたサンチェス社会党政権に代わる右派政権への道が開けました。PP主導の政権は欧州統合とNATOへの関与を維持する見通しですが、防衛費（NATOのGDP比5％目標への対応）、移民・気候政策、対米関係、南方近隣地域や中国への対応で、Voxとの調整と変化する国際秩序への適応が課題となります。全文翻訳をOBJECTに保存しました。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>PPとVoxで186議席、絶対多数176議席を上回り右派政権が可能に</li><li>Voxは33議席から52議席へ躍進し、政権形成での影響力が拡大</li><li>PP政権でも欧州統合・大西洋同盟への関与は継続の見通し</li><li>防衛費のGDP比5％目標は明示的に支持されず、次期政権の試金石に</li><li>対米関係は防衛協力など構造的基盤は安定、政治面での変化が焦点</li></ul>
+<h2>スペインが右傾化。その外交政策はどうなるのか</h2>
+<p>著者：カルロタ・G・エンシーナ</p>
+<p>掲載日：2026年12月14日</p>
+<p>カテゴリー：重要な論点（欧州・ロシア・ユーラシア・プログラム）</p>
+<p>出典：<a href="https://www.csis.org/analysis/spain-turns-right-what-about-its-foreign-policy">CSIS掲載の原文</a></p>
+<p>11月29日のスペイン総選挙は、2023年7月の選挙が実現できなかったもの、すなわち明確な議会過半数を、今回は右派にもたらした。ペドロ・サンチェス率いる社会党主導の政権が8年以上続いた後、アルベルト・ヌニェス・フェイホー率いる保守系の国民党（PP）が政権獲得への道筋をつけた。ただし、新政権はサンティアゴ・アバスカル率いる極右政党Voxの支持に頼ることになる。</p>
+<p><strong>Q1：選挙結果は新たなスペイン政府の形成にどのような影響を与えるのか。</strong></p>
+<p><strong>A1：</strong> 逆説的だが、PPは5議席を失い、下院（定数350）の議席数が137から132に減ったにもかかわらず、勝利した。一方、得票数は100万票以上伸ばし、総得票の32％を獲得した。伝統的な社会党の地盤、とりわけセビリアで好成績を収め、同市では1977年のスペイン初の自由選挙以来初めて、スペイン社会労働党（PSOE）を上回った。この一見した逆説の背景には、過去最高水準の投票率に加え、県を単位とするスペインの選挙制度がある。この制度では、票の地理的な分布と各党間の競争が議席配分を左右する。</p>
+<p>PSOEは議席を121から116に減らしたものの、得票率は29％を維持した。大きな変化としては、極右Voxが33議席から52議席へと躍進し、得票率16％を獲得したこと、そして極左勢力が分裂したことが挙げられる。投票率は80％近くに達し、1982年以来の高さとなった。今回の選挙でVoxは2023年の後退を挽回し、中道右派・極右政権の樹立に向けた交渉での影響力を大きく高めた。PPとVoxは合わせて186議席を確保し、絶対多数に必要な176議席を10議席上回っている。</p>
+<p>議会の新たな勢力図によって、主にカタルーニャとバスクの地域主義政党・分離独立派政党は、交渉力を事実上失った。これらの政党は、ペドロ・サンチェスの緊密な同盟者だった。一部の政党は選挙での成績を伸ばしたものの、政府を樹立するうえで、もはやその支持は必要ない。これは近年の政治力学からの大きな転換である。</p>
+<p>今後の焦点は、ヌニェス・フェイホーがどのような条件のもとで政権を運営するのか、またVoxが内政だけでなく、欧州・外交・安全保障政策においても新政権の課題をどの程度左右するのかに移る。Voxが議会内からPPの少数政権を支えるのか、それとも正式な連立相手となるのか、さらに後者の場合には閣僚ポストがどう配分されるのかが、大きな鍵となる。</p>
+<p>選挙当夜の各党首の演説は、両党の政治姿勢の違いを早くも示していた。ヌニェス・フェイホーは、民主的な制度への敬意、国民の結束、政治的穏健さを強調し、すべてのスペイン国民のために政権を運営し、近年の分断を乗り越えると誓った。一方、アバスカルはより対決的な口調で、サンチェス政権を退陣させることや、昨夏のセウタ危機への対応など、物議を醸した政策・決定の一部についてPSOEに責任を問う必要性を訴えた。</p>
+<p>スペインの政治的転換は、同国の外交政策が過去数十年にわたって展開されてきた国際環境が大きく変化するなかで起きている。PPが直面する課題は、Voxの影響力を抑えることやサンチェスの外交政策を見直すことにとどまらない。長年にわたるスペインの戦略的コミットメントを、大きく様変わりした国際秩序に適応させることにある。</p>
+<p><strong>Q2：選挙結果はスペイン政治の現状について何を物語っているのか。</strong></p>
+<p><strong>A2：</strong> 今回の選挙はサンチェス時代に終止符を打つとともに、PSOEが刷新の時期を迎えることを示している。サンチェスは党首を退き、社会主義インターナショナルの会長も辞任する決断をした。社会党が比較的健闘したことから、退陣する連立政権の敗北を、党の崩壊と取り違えるべきではない。</p>
+<p>スペイン経済はEUの主要加盟国を上回る実績を上げるなど比較的好調だったにもかかわらず、有権者は政権を退陣させた。しかし、良好なマクロ経済指標と並行して、住宅問題、生活費の負担、移民、インフラ、公的医療・教育制度への負荷をめぐる懸念も強まっていた。今回の選挙結果は、PSOEの左派色の強い連立相手の影響を受けた政策路線への拒否だけでは説明できず、むしろ議会の膠着状態、政令法への大きな依存、新たな国家予算を成立させられなかったこと、行政府と司法府の間で緊張が繰り返されたことなど、統治スタイルへの反発としても解釈できる。</p>
+<p>2023年の選挙とのもう一つの大きな違いは、Voxへの反対を掲げて有権者を大規模に動員することに、左派が失敗した点である。2013年に主にPPの元関係者によって設立されたVoxは、2017年のカタルーニャ分離危機を機に政治的な勢いを得た。Voxが自治州・自治体レベルでPPと連立して政権を担った経験も、一部の有権者の警戒感を和らげた可能性がある。ただし、これはVoxのイデオロギーや政策への支持が広がったことを必ずしも意味しない。現政権への不満が、将来の保守政権にVoxが加わることへの懸念を上回った可能性がある。</p>
+<p>今後は、PPとVoxが異なる政治文化を乗り越え、議会の多数を実効的な政権運営につなげられるかが問われる。自治州レベルでの両党の経験は有望な先例となるが、国政運営には、特に欧州政策や外交政策で、さらなる複雑さが伴う。</p>
+<p>スペインの選挙は、国外にも影響を及ぼす可能性がある。サンチェス政権下のスペインは、保守・国家主義勢力の影響力が強まるEUにおいて、最も目立つ中道左派主導国の一つとなっていた。PP主導の政権は欧州人民党を強化し、Voxが政権に加われば、欧州議会の「欧州の愛国者」会派の影響力も高まるだろう。2027年のフランス大統領選挙を前に、欧州の政治バランスが変化しているかを測る指標として、スペインの動向が注目されている。ただし、この結果を欧州全体の右傾化の単なる表れとみなすべきではないことを、スペイン政治の特性は示している。</p>
+<p><strong>Q3：選挙結果は欧州連合とNATOにとって何を意味するのか。</strong></p>
+<p><strong>A3：</strong> PP主導の政権は、欧州統合と大西洋同盟に対するスペインのコミットメントが継続することを示唆する。ただし、PPとVoxの選挙公約からは、両党が国際政策上の優先事項をどう調整するのかを読み取る手掛かりは限られている。</p>
+<p>サンチェスが在任中に国際的な存在感を高めてきたのに対し、ヌニェス・フェイホーは主に国内問題や国内政治を軸に政治経歴を築いてきた。そのため、次期外相の人選、そのポストに与えられる政治的な比重、そしてヌニェス・フェイホー自身が国際問題にどの程度関与するかが、スペイン外交の今後を占う重要な指標となる。</p>
+<p>欧州レベルでは、PPが加盟する欧州人民党の存在が、EUの中道右派色をいっそう強める流れにつながる可能性がある。一方、Voxの立場は、移民、気候・エネルギー政策、各国政府と欧州機関の間の権限配分をめぐって、緊張を招く可能性がある。</p>
+<p>防衛政策は、最も差し迫った試金石の一つとなる。スペインの防衛支出をめぐる公約は、米国や欧州の複数の同盟国との緊張の火種となっている。とりわけ、2035年までにGDP比5％を投じるという合意がNATOの2025年ハーグ首脳会議でまとまって以降、緊張が高まっている。PPもVoxも防衛費の増額を掲げるが、選挙公約ではどちらもこの目標を明示的に支持しなかった。</p>
+<p>防衛費の額だけでなく、スペインが現在直面する防衛上の必要性について、次期政権は政党間の合意を築かなければならない。近年の大きな問題の一つが、防衛上のコミットメントが長期的にもたらす財政面・戦略面の影響について、真剣な議会審議が行われてこなかったことだ。複数年の防衛計画を法制化し、議会の監視を強化するというPPの提案は、防衛政策の制度面・財政面の双方で予見可能性を高める可能性がある。</p>
+<p>こうした決定は、NATO自体が大きな変革期にあるなかで下される。米国が欧州の同盟国に自国の安全保障により大きな責任を負うよう求めるなか、スペインは、軍事能力、作戦上の責任、防衛産業協力、そしてNATOとEUが整備を進める防衛関連の枠組みとの関係という観点から、自国の貢献を明確にする必要がある。右派政党のいずれも、変化する安全保障体制におけるスペインの役割について、包括的な構想をまだ示していない。</p>
+<p>したがって議論の焦点は、スペインがいくら支出するかだけでなく、その資金をどのように、どこに投じるかにも及ぶ。最近のセウタ危機も一因となり、両党は領土防衛とスペインの南方近隣地域を重視している。特にVoxは、セウタ、メリリャ、カナリア諸島の防衛を含む国家安全保障上の優先事項と、スペインのNATOへの貢献との整合性を高めようとする可能性がある。</p>
+<p>ウクライナ戦争への姿勢は、こうした優先事項がどのように調整されるかを示す早期の指標となりうる。PPはウクライナ支援と対ロシア制裁を維持すると明言しており、直近ではゼレンスキー大統領との電話会談でヌニェス・フェイホーが改めてその立場を示した。Voxは過去にロシアの侵略を非難し、ウクライナの主権を擁護してきたものの、「欧州の愛国者」会派に属することで、ウクライナへの欧州の関与強化にやや消極的な潮流の一角を占めている。スペインのウクライナ支援は、そのさまざまな側面において、両党間の摩擦の火種となる可能性がある。</p>
+<p><strong>Q4：選挙結果はスペインと米国の関係にどのような影響を与えるのか。</strong></p>
+<p><strong>A4：</strong> スペインと米国の関係の将来を考える際には、その構造的な基盤と、政治情勢に左右される側面を区別することが重要である。サンチェスとトランプ大統領の間に緊張があったにもかかわらず、目先の政治状況を超えた関係の基盤は、驚くほど安定し、強固なままだった。</p>
+<p>米国はスペインにとって最大の投資元であり、スペインの対外投資先としても主要国の一つである。特に銀行、インフラ、エネルギー分野で結びつきが強い。二国間のエネルギー関係は、ウクライナ戦争が始まる前から大きく深まっており、米国は石油と液化天然ガスの主要供給国となった。教育、科学、文化、社会の各分野における幅広い交流も、この関係をさらに強めている。</p>
+<p>防衛協力は、両国関係における継続性を最も明確に示す例だろう。サンチェス政権下でスペインは、ロタのスペイン海軍基地に前方配備する米海軍駆逐艦を4隻から6隻に増やすことに合意した。米軍がモロン空軍基地を利用できることと合わせ、これらの取り決めはスペインの近隣地域をはるかに超える戦略関係を支えている。その関係は、欧州の集団防衛に加え、北アフリカ、サハラ以南のアフリカ、中東における海洋安全保障と安定にも寄与している。一方、イランとの最近の交戦をめぐる意見の相違は、政治関係を防衛協力から常に切り離せるわけではないことも浮き彫りにした。</p>
+<p>二国間関係が最も変化しうるのは、まさに政治の分野である。サンチェス首相とトランプ大統領の関係は、政治的な親和性の欠如に加え、防衛費、貿易、ガザ、対イラン戦争をめぐる実質的な意見の相違に特徴づけられてきた。PP主導の政権はワシントンとのより建設的な政治対話を築く可能性があり、Voxと米国の保守運動とのつながりが、新たな接点となる可能性もある。しかし、政治関係の改善を両政権の完全な足並みの一致と混同してはならない。国際関係に対するトランプの取引的な姿勢、同盟国により大きな防衛負担を求める要求、関税を通じて従来のパートナーに経済的圧力をかける姿勢は、マドリードの指導者にとって引き続き課題となる。</p>
+<p>ラテンアメリカは、両国の立場が近づくことの限界を示す例となりうる。PP主導の政権は、特にVoxの支持を得て、ベネズエラやキューバへの対応で米国と共通点を見いだす可能性がある。しかし、政治目標で一致しても、それを実現する手段まで受け入れるとは限らない。同地域におけるスペインの幅広い経済的・政治的・社会的利害に加え、多国間主義と国際法を重視してきた伝統があるため、スペインは独自の優先課題を追求し続けるだろう。</p>
+<p>スペインの政治地図が塗り替えられるのと時を同じくして、米国の政治情勢も変化している。2026年11月の中間選挙後に民主党が議会で多数派を取り戻したこと、そして大統領選挙戦が始まりつつあることから、スペインはホワイトハウスだけでなく、幅広く目を向けることがとりわけ重要になる。連邦議会との関係を強化し、州政府や州議会と連携し、米国でスペインの企業・機関が築いてきた大きな存在感を生かせば、将来の政治変動が二国間関係に及ぼす影響を抑えられる可能性がある。新政権にとっての好機は、対米政策を根本から作り変えることではなく、自らの政治的選好を二国間関係の構造的な基盤により近づけることにある。</p>
+<p><strong>Q5：PP主導の政権は、変化する国際秩序にスペイン外交をどのように適応させるのか。</strong></p>
+<p><strong>A5：</strong> 民主主義の定着以降、スペイン外交を特徴づけてきたのは、特に欧州統合と大西洋同盟への関与における継続性である。しかし、国際環境が変化するなかで、継続性を保つことは、優先事項や手段を同じままにすることを意味しない。</p>
+<p>総じて、スペイン外交の欧州化は、同国の国際的な影響力を高めてきた。しかし、国際秩序の分断が進むなかでは、欧州の関与を、スペインにとって特に戦略的重要性を持つ国々との二国間関係で補う必要がある。地理的な近さ、領土・海上安全保障、移民、エネルギー、経済的相互依存がモロッコやアルジェリアとの関係を形づくる、スペインの南方近隣地域では、これがとりわけ重要となる。西サハラ政策をめぐる2022年のサンチェスの方針転換を維持するかどうかの判断にとどまらず、次期政権は、モロッコの地域的な野心の高まり、サヘルの不安定化、中国やロシアなど域外大国の影響力拡大を踏まえた、より包括的な地域戦略を策定する必要がある。</p>
+<p>同様に、欧州とラテンアメリカの橋渡し役というスペインの伝統的な役割は、イデオロギー的な親和性ではなく、共通の利益に基づく主要国との二国間関係によって補完されるべきである。同地域が地政学的競争の重要な舞台となりつつある現在、この点は特に重要だ。</p>
+<p>中国は新政権に別の課題を突きつける。中国との経済関係の強化は、サンチェス政権だけが進めたものではない。PPが率いる自治州政府を含む各地の自治州政府も、中国からの産業投資を誘致しようとしてきた。新政権は、中国がもたらす経済的機会と、技術依存、重要インフラの脆弱性、産業競争に伴うリスクとの均衡を図る必要がある。同時に、欧州の経済安全保障上の目標やスペインの大西洋関係におけるコミットメントとの整合性も確保しなければならない。</p>
+<p>地政学的競争がますます強まる世界において、スペインに必要なのは新たな外交政策だけではない。国益をより明確に捉え、優先課題をより戦略的に選び、それを実行するための手段を整えることも必要だ。</p>
+<p><em>カルロタ・G・エンシーナは、ワシントンD.C.の戦略国際問題研究所（CSIS）欧州・ロシア・ユーラシア・プログラムの非常勤上級研究員である。</em></p>
+<p>概要：スペインでの右派の勝利はサンチェス時代に終止符を打ったが、政権運営という、より難しい試練はこれからだ。カルロタ・エンシーナが、Voxの支持に頼るPP主導の政権が、防衛費、欧州、米国、そして変化する国際秩序にどう向き合うかを分析する。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-269.html"><img src="images/269.jpg" alt="" loading="lazy"><span><span class="rel-t">新たな防衛予算で日本の防衛力整備は拡大するが、国内の制約も浮き彫りに</span><br><span class="rel-m">CSIS　登録 2026-12-15</span></span></a><a class="rel" href="article-252.html"><img src="images/252.jpg" alt="" loading="lazy"><span><span class="rel-t">歴史的権利、ですよね――北京の調査活動がその主張を明確にしつつある</span><br><span class="rel-m">CSIS　登録 2026-12-12</span></span></a><a class="rel" href="article-241.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">外国敵対勢力がAI・テクノロジー企業を標的としている――防御を固めるべき時である</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a><a class="rel" href="article-240.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">英国の国家サイバー行動計画は過去を見ている——いまこそ未来を見据えるべき時である</span><br><span class="rel-m">CSIS　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/spain-turns-right-what-about-its-foreign-policy">https://www.csis.org/analysis/spain-turns-right-what-about-its-foreign-policy</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
