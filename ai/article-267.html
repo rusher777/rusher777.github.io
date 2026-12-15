@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>超知能の時代に人間の理解を守る</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>超知能の時代に人間の理解を守る</h1>
+<p class="title-en">Preserving human understanding in the age of superintelligence</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-15</span><span>原文 2026-12-14</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/267.jpg" alt="超知能の時代に人間の理解を守る">
+<button class="fav-btn fav-btn-text" type="button" data-id="267" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIは、超知能の時代に人間の理解と主体性を守ることを明示的な目標にすべきだと論じた。モデルへの委任が依存に変われば、独立した判断力と制御が損なわれる。同社は、弱い監督の下での訓練、説明可能性、解釈可能性、研究監督ツールへの投資を拡大し、人間の責任と説明責任を維持する。完全な再帰的自己改善は追求せず、人間が研究を理解し判断する能力を守るためなら進展が遅くなることも受け入れる、とした。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>モデルへの委任が依存に変われば、独立した判断力と、人間が制御を保つ能力が損なわれる危険がある</li><li>人間の理解を明示的な目標とし、理解を守れるなら効率の低いシステムと遅い進展も受け入れるべきだとする</li><li>投資を拡大する分野：弱い監督の下での訓練、可読性とコミュニケーション、テスト時計算の透明な拡大、解釈可能性と監視、研究監督ツール</li><li>安全ケースの所有者に説明責任を求めるなど、人間の説明責任を維持することで理解へのインセンティブを保つ</li><li>完全な再帰的自己改善（RSI）は追求しない。人間が研究を提示・審査し、訓練や展開の判断を支える体制を維持する</li></ul>
+<p>AIが科学的発見と広範な物質的繁栄の時代をもたらすことについては、多くが語られてきた。しかし、これはAIが人類に利益をもたらすことの意味の一部でしかない。モデルがより有能になるにつれて、ますます重大な判断をモデルに委ねる個人や組織は競争優位を得るだろう。この委任は、同じ時間枠で人間や人間の集団が達成できるよりも良い結果を生みうる。やがて、委任は依存に変わり、制御を保つために必要な独立した判断の能力を損ないうる。</p>
+<p>人類が、より効率的で強力な何かに手厚く世話される依存者となり、快適で、娯楽を与えられ、もはや文明の方向に影響しない営みを奨励される未来は、目指すべき未来ではない。私たちの知的・道徳的な発展の継続は、AIが提供する物質的利益を追求する際に、明示的な目標である必要がある。私たちが住む世界を理解し形作る能力を守れるなら、効率の低いシステムによる遅い進展を受け入れる意思を持つべきである。</p>
+<p>これらの懸念は、悪用、経済的混乱、不整合なモデルの振る舞いによる潜在的リスクと並んで存在する。それらのリスクへの対処は、私たちの研究と政策の取り組み全体で緊急の優先事項であり続けている。本稿は、それらのリスクを管理できたとしてもなお何が懸かっているかに焦点を当てる。超知能のある世界で人間の主体性を守るという、より根本的な課題である。</p>
+<p>歴史を通じて、科学的進歩も道徳的進歩も、以前は理解できなかったものを理解することに依存してきた。モデルの能力を拡大し続ける一方で、その仕事を理解し方向づける能力を守らなければ、私たちがもはや参加しない進歩の、停滞した受益者になる危険がある。</p>
+<p>これは、完全な理解が常に適用に先行しなければならないという意味ではない。臨床試験は、正確な作用機序を知らなくても、治療が有効である証拠を提供できる。技術者たちは、熱力学の基礎が確立される数十年前に、蒸気機関の効率を大幅に改善した。</p>
+<p>結果をどのように使うつもりか、そして間違えた場合の帰結に応じて、検証で十分な場合がある。しかし、そのような場合でも、理解への投資を続けるべきである。モデルは、その出力を説明し、その解法がどのように、なぜ機能するかを考えるための有用な抽象化を私たちが発展させる助けとなるべきである。</p>
+<p>特にAI研究は、有意味な人間の監督を守るために、より高い理解の基準を要求する。深層学習の理論的理解は依然として限られており、これらのシステムがどのように機能するかについて、より厳密な説明を発展させることは重要な研究目標である。</p>
+<p>進歩を理解し方向づける能力を守ることは、AIで可能なことを制限すると主張する者もいるかもしれない。それに対して私たちは2つ言う。</p>
+<ol><li><strong>人間の理解力は固定されていない。</strong> モデルは、私たちの認知を拡大するための概念と思考ツールを発展させる助けとなるよう訓練されるべきである。</li><li><strong>理解可能な未来も、変革的でありうる。</strong> 今日私たちが夢見ることしかできない多くの進歩は、AIで拡張された人間の理解の限界の中で達成できる可能性が高い。解法は、発見するよりも理解する方が大幅に簡単でありうる。がんの治癒、生物学的老化の逆転、普遍的な物質的豊かさの達成、銀河の果ての探査が、人間の理解を根本的に超えたアイデアを必要とするとしたら驚くべきことだろう。</li></ol>
+<p>私たちは人間の理解力を拡大し、それとの関係でAIの能力を制限するよう取り組むべきである。</p>
+<p>未解決の問いがいくつかある。</p>
+<ul><li><strong>誰の理解が必要か。</strong> 一人の個人が全てを理解する必要はない。知識はすでに専門家や機関に分散している。しかし、部分を理解するだけでは全体を評価するには不十分かもしれない。</li><li><strong>専門性をどう維持するか。</strong> 研究がより自動化されるにつれて、新しい研究者は独立した判断を行うために必要な経験をどう得るのか。仕事を委任する方が速く安かったとしても、訓練、指導、実質的な研究参加の機会を維持する必要がある。</li><li><strong>理解はどのように主体性に結びつくか。</strong> エリート集団が理解を保持しても、他の人々が自らの生活を形作る判断に有意味に影響できることを保証しない。理解を守るだけでは、権力が集中する世界で民主的統治を維持するという問いは解決しない。</li></ul>
+<p>人間の理解を明示的な目標として確立することは、どの研究を優先し、内部で何にインセンティブを与えるかに影響しうる。</p>
+<p>人間の理解の信頼できる測定と、その限界が開発の減速を正当化する明確な基準を確立するために取り組む中で、この目標がなぜ重要で、どう追求するのが最善かについて、より広い議論を招くため、現在の私たちのアプローチを共有する。</p>
+<p>モデルとその出力が、既定で人間にとって可読なままであり続けると想定すべきではない。私たちは、人間の理解と効果的な監督を明示的な目標とする研究への投資を拡大する。</p>
+<ul><li><strong>弱い監督の下での訓練。</strong> より能力の低いAIや人間が確実に評価できる仕事をモデルに生み出させることを要求する訓練方法を開発する。</li><li><strong>可読性とコミュニケーション。</strong> モデルの説明が、基盤となる仕事について人間が考える助けになるかどうかでモデルを訓練し評価する。内部ではすでに、モデルが冗長で低質な文章や成果物を生み出し、基盤となる仕事の評価を難しくすることに苦労している。</li><li><strong>テスト時計算の透明な拡大。</strong> マルチエージェントの協調と推論計算の増加による能力向上を追求しつつ、各エージェントの仕事と全体の過程を検査可能に保つ。</li><li><strong>解釈可能性と監視。</strong> モデルの内部を調べ、出力や自己申告の推論からは明らかでない失敗を検出する方法に投資する。</li><li><strong>研究監督のためのツール。</strong> 実験を検査し、結果を裏付ける証拠までたどり、モデルが提案するコードや訓練設定をレビューするための内部ツールを改善する。</li></ul>
+<p>この分野には、AIシステムが生み出せるものと、人間が理解したり確実に検証したりできるものとの間の隔たりを測るベンチマークが必要である。これらの測定は、さらなる開発を減速または一時停止しなければならない時期を知らせるべきだが、それらを具体的な制限にどう結びつけるかは未解決の問いのままである。</p>
+<h3>2. 人間の説明責任を維持することで、理解にインセンティブを与えている</h3>
+<p>モデルがより速く有能になるにつれて、より多くの推論と意思決定をモデルに委任する誘惑は強まる。私たちは、重大なモデルの出力を徹底的に精査し、独立した判断を行うよう人々を駆り立てる、対抗するインセンティブが必要である。</p>
+<p>OpenAIでは、安全ケースの人間の著者性と明示的なレビューを通じて、これらのインセンティブを維持している。所有者は、証拠が自らの評価をなぜ支えるのか、何が考えを変えるかを説明できなければならない。正確な文言は変わるかもしれないが、執筆時点では、作業負荷の所有者に次の誓約を求めている。</p>
+<p>&gt; 私は、この安全ケースが対象とする仕事の種類を明確に理解している。この安全ケースが義務付ける保護措置を理解している。この安全ケースの下で誠実に実行される仕事は、サンドボックスからの脱出を含む安全上の事故を引き起こさないと信じている。［…］</p>
+<p>事故が発生した場合、所有者は何が悪かったかを調査し、ケースの欠陥に対処する責任を負う。</p>
+<p>完全な再帰的自己改善とは、AIシステムが、人間が研究を評価し、どの結果を採用または拡大するかを決めることなく、後継世代のモデルを設計、訓練、使用する閉じた開発ループである。</p>
+<p>人間が定義しレビューした制限の中で実験や合成データ生成を自動化することは、それ自体では完全な再帰的自己改善（RSI）を構成しないが、それでも重大なリスクを生み、ペース調整を必要としうる。人間の関与は有意味な制御に必要だが十分ではない。私たちが理解する研究でさえ、私たちが確実に評価、整合、安全確保できないシステムを急速に生みうる。</p>
+<p>私たちは完全な再帰的自己改善を追求していない。現在の自動化の水準でも、AI支援研究に対する人間の理解を維持することは、既定では起こらない。私たちの目標は、進展を遅らせる場合でも、研究者が研究についていき、能力の進歩について慎重で情報に基づいた判断を下す能力を守ることである。</p>
+<p>私たちは、大規模な実験を行い、AI開発への新しいアプローチを提案できるモデルを訓練したい。しかし、大規模な訓練に方法を取り入れる前に、人間の研究所有者が実験的証拠を提示し、関連する専門性を持つ研究者からの質問に答えるべきである。その結果生じるシステムを訓練または展開する判断も、人間が批判的にレビューした安全ケースに支えられなければならない。この監督が実際にどれだけ効果的かを評価する助けとして、AI支援研究に対する研究者の理解と制御の定量的指標を開発している。</p>
+<p>これは、業界として足並みをそろえて進むべき分野であり、そのため開発者間で共有された基準が必要である。私たちは、「Perplexity and Intelligence」で概説したように、進捗の測定を共有し続け、開発のペース調整に関する共有ルールに向けて取り組む。</p>
+<p>人間の理解は、有意味な監督に必要であると同時に、それ自体が目標である。理解可能な未来も、変革的でありうる。ここで概説したアプローチは、理解する能力を拡大する研究と、情報に基づいた人間の判断と説明責任を組み合わせた出発点である。</p>
+<p>以前述べたように、私たちは、人類が自らの未来に対する制御を明け渡すような方法で超知能を構築するくらいなら、超知能を決して構築しない方がよい。これは、全てのフロンティア研究所が進んで行うべき約束である。</p>
+<p>（訳注：原文の脚注1・2の本文はページの取得範囲に含まれていなかった。脚注1は「理解可能な未来も変革的でありうる」という本文中の主張に付されたもの、脚注2は「完全な再帰的自己改善は追求しない」という記述に付されたものである）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-268.html"><img src="images/268.jpg" alt="" loading="lazy"><span><span class="rel-t">保険は答えになるか？</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-265.html"><img src="images/265.jpg" alt="" loading="lazy"><span><span class="rel-t">「Skydive」を発表：言葉をコンピューター上の操作に変える新しいインターフェース</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-263.html"><img src="images/263.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとNORAD、「NORAD Tracks Santa」により多くのホリデーの魔法を</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-235.html"><img src="images/235.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとMoonshot、暴力につながる危害を防ぐ早期介入策を導入</span><br><span class="rel-m">公式発表　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/preserving-human-understanding">https://openai.com/index/preserving-human-understanding</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
