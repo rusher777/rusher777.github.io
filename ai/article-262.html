@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>DeepSeek V4.1-Flash-1214がMITライセンスのオープンウェイトとして登場、自律的なデスクトップ制御を備える</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>DeepSeek V4.1-Flash-1214がMITライセンスのオープンウェイトとして登場、自律的なデスクトップ制御を備える</h1>
+<p class="title-en">DeepSeek V4.1-Flash-1214 arrives as open weights under MIT License with autonomous desktop control</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-15</span><span>原文 2026-12-14</span><span></span><span>Technology</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="262" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>DeepSeekは2026年12月14日、高速マルチモーダルモデルの中間アップグレードであるV4.1-Flash-1214をMITライセンスで公開した。並列ツール呼び出しによりTerminal-Bench 4.1で61.1%などエージェント性能が大幅に向上し、価格はオフピークで入力100万トークン当たり0.15ドルと主力級モデルを大きく下回る。一方、総パラメータは7630億に達し、セルフホストには複数GPUのエンタープライズ基盤が必要である。科学的推論ではプロプライエタリなフラッグシップとの差が残り、米連邦調達ではFASCSAによる排除も企業判断の制約となる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>2026年12月14日公開、MITライセンスのオープンウェイト。総計7630億パラメータ（MoEコア5520億＋Engramハッシュテーブル1966億）で、活性化はプリフィル80億／デコード160億、コンテキストは100万トークンである。</li><li>並列ツール呼び出しが目玉であり、Terminal-Bench 4.1は39.2%から61.1%、Terminal-Bench Science 0.1は11.3%から46.5%、OSWorld V2.1は74.9%から83.3%へ向上した。</li><li>長期間のコンピュータ利用エージェント（CUA）によるデスクトップ自動化、動画からの3Dシーン再構成、Huawei Ascend 950DT向けカーネル作成を含む再帰的自己改善（RSI）ベンチマークの向上が示された。学習にはNVIDIA GPUとAscend 950DTを併用した。</li><li>API価格は据え置きで、オフピークは入力0.15ドル／出力0.60ドル（100万トークン当たり）、ピーク時はその2倍。Claude Sonnet 5.5比でオフピークは93.75%安い水準である。</li><li>セルフホストには大規模基盤が必要であり、検証済みの最小構成は4基のNVIDIA H200ノード（CPUオフロード併用）または2基のAMD Instinct MI325Xサーバーである。重みはディスクで500GB超、Q4_K_Mでも約571.6GBを要する。</li><li>主力級のGemini 4 HydrogenやGPT-6.2 Solとベンチマークで互角以上でありながらAPIコストは約10分の1である一方、GPT-6.3 Astraなどフロンティアモデルとは科学的推論で30ポイント以上の差が残る。</li><li>MITライセンスは商用利用の自由度が高いが、米連邦調達ではFASCSAの2026年排除・除去命令第2026-01号により、オープンウェイトを組み込んだ製品も対象となり、連邦請負業者は隔離が必要である。</li></ul>
+<p>DeepSeekは2026年12月14日、DeepSeek-V4.1-Flash-1214をリリースした。高速なマルチモーダルモデル群に対する大規模な中間サイクルのアップグレードであり、寛容なMITライセンスの下で提供される。</p>
+<p>2026年後半の混み合った市場でこのモデルの位置付けを把握しようとするエンタープライズ技術のリーダーにとって、V4.1-Flash-1214は従来の階層の境界を破る存在である。価格面では、OpenAIのGPT-6 Luna、AnthropicのClaude Haiku 5.5、Metaが新たにリリースしたMuse Ember 1.1と並ぶ、手頃で日常的に使えるフロンティア未満の主力モデルとして位置付けられる。一方で、コーディング、ターミナル実行、自律的なデスクトップ制御では、Gemini 4 Hydrogen、GPT-6.2 Sol、Claude Sonnet 5.5、Gemini 4 Neonに匹敵するか、それらを上回る中位から上位の主力級エージェント性能を発揮する。</p>
+<p>生のパラメータ規模とオープンウェイトのアーキテクチャで最も近い西側の類似モデルは、Metaの8160億パラメータのMuse Spark Openである。ただしDeepSeekはソフトウェアエンジニアリングでSpark Openを上回り、より少ないライセンス制限の下で、Sparkのホスト型アプリケーション・プログラミング・インターフェース（API）コストの何分の一かで提供される。</p>
+<p>12月14日のチェックポイントは、本番環境のAIエージェントを停滞させる遅延と信頼性のボトルネックを体系的に狙う。</p>
+<p>同等の出力トークン長で並列ツール呼び出しを導入することにより、V4.1-Flash-1214はエンドツーエンドの実時間の完了時間を大幅に短縮する。同時に、Terminal-Bench 4.1では39.2%から61.1%へ、Terminal-Bench Science 0.1では11.3%から46.5%へ、SWE-sweepでは4.9%から13.1%へ、OSWorld V2.1では74.9%から83.3%へ、清華大学の非公開のTHU-ResearchMathスイートでは42.7%から65.7%へと跳ね上がった。</p>
+<p>ソフトウェアエンジニアリングを超えて、このアップデートは、より強力な長期間のコンピュータ利用エージェント（CUA）によるデスクトップ自動化、動画の参照からの3次元（3D）シーン再構成、そして再帰的自己改善（RSI）を目指した専用のシステムエンジニアリングの向上をもたらす。これには、HuaweiのAscend 950DTアクセラレータ向けの計算カーネルの作成も含まれる。DeepSeekはこのモデルの学習に、NVIDIAのグラフィックス・プロセッシング・ユニット（GPU）と並んでAscend 950DTを共同で使用した。</p>
+<p>「Flash」というラベルを冠し、プリフィル時に80億パラメータ、デコード時に160億パラメータしか活性化しないにもかかわらず、DeepSeek-V4.1-Flash-1214はノートパソコンや単一GPUワークステーション向けのモデルではない。</p>
+<p>総計7630億パラメータのフットプリントは、5520億パラメータの混合エキスパート（MoE）コアと、1966億パラメータのハッシュテーブルメモリを組み合わせたものである。本番速度でセルフホストするには、エンタープライズ向けの複数GPUインフラが必要である。例えば、中央演算処理装置（CPU）メモリオフロードを備えた4枚構成のNVIDIA H200ノード、2枚構成のAMD Instinct MI325Xサーバー、または8基の80GBのH100によるクラスターである。</p>
+<p>導入するか、ファインチューニングするか、見送るかを決めるチームにとって、判断は、業界をリードするコスト効率とオープンウェイトの柔軟性を、データセンターでのホスティング需要、GPT-6.3 Astraのようなプロプライエタリなフラッグシップとの間に残る科学的推論の差、そして政府調達におけるDeepSeekのコードを制限する米連邦政府のサプライチェーン禁止措置と、どう天秤にかけるかに帰着する。</p>
+<h2>内側の仕組み：アーキテクチャ、並列ツール呼び出し、自己改善</h2>
+<p>DeepSeek-V4.1-Flash-1214は、2026年9月に導入された斬新なV4.1アーキテクチャを維持しつつ、より高速で並列化されたエージェント実行のために事後学習の重みを全面的に見直した。vLLMの公式のDeepSeek-V4.1-Flashエンジニアリング文書によれば、7630億パラメータのモデルが予算階級の推論速度と100万トークンのコンテキストウィンドウを実現する理由は、6つの構造上の選択で説明できる。</p>
+<p><strong>因果的エンコーダ・デコーダ分割：</strong> モデルの40層のトランスフォーマー層は、20層のエンコーダと20層のデコーダに分かれる。デコーダは、層ごとに再計算するのではなく、エンコーダの最終的な隠れ状態からグローバルなキー・バリュー（KV）状態を射影する。プロンプトのプリフィルはエンコーダ側だけで実行されるため、モデルはプリフィル時にトークン当たり80億パラメータ、デコード時に160億パラメータしか活性化しない。</p>
+<p><strong>2階層のスパースアテンションとKV圧縮：</strong> すべての層は128トークンの局所的なスライディングウィンドウに対してアテンションを行う。一方、4層だけ（第2層、第8層、第14層、第20層）が、より長距離の検索のために自らのKV潜在表現を圧縮する。これは、DeepSeek-V3.2-Expから継承した軽量なサイドアテンションのインデクサに導かれる。ハードウェアベンチマークサイトのcanitrun.devの計算によれば、これにより、モデルの100万トークン全体のFP16 KVキャッシュは約2.3GBに抑えられる。これは、同じコンテキスト長におけるMiniMax M4の36.5GBのKVキャッシュのほぼ16分の1である。</p>
+<p><strong>Engram Nグラムメモリ：</strong> 第1層と第14層はそれぞれ、約3億8400万行×256次元という巨大なルックアップテーブルを収める。入力テキストの2グラム、3グラム、4グラムのハッシュで索引付けされ、残差ストリームへゲートされる。この2つのテーブルだけで1966億パラメータ（約183GiB）を占める。追加の行列乗算の浮動小数点演算（FLOPs）を消費することなく、高速な事実想起のためにメモリ容量を交換する仕組みである。</p>
+<p><strong>ハイパーコネクションと組み込みの投機的ドラフティング：</strong> 残差ストリームは、学習された二重確率的な結合行列を持つ4つの並列コピーとして動作する。出力端では、組み込みの3段階のDSparkドラフトヘッドが5トークンのブロックを同時に予測し、生成をネイティブに高速化する。</p>
+<p><strong>MXFP4/MXFP8混在の重み：</strong> DeepSeekはチェックポイントを、ルーティングされるMoEエキスパートをMXFP4に量子化し、エキスパート以外の重みをブロック量子化したMXFP8とし、埋め込みと言語モデルのヘッドをBF16で保持して配布する。</p>
+<p>このアーキテクチャの上に、1214チェックポイントの目玉となる振る舞いのアップグレードが<strong>並列ツール呼び出し</strong>である。従来のコーディングエージェントやターミナルエージェントは逐次的に動作し、1つのシェルコマンド、ファイル検索、API応答が戻るのを待ってから次を送る。V4.1-Flash-1214は、複数の診断チェックを同時に起動するベテランのシステムエンジニアのように振る舞う。</p>
+<p>DeepSeekのDeepSWE v1.1の実時間チャートでは、低（Low）の推論努力におけるV4.1-Flash-1214は、約0.24時間で約80.5%のPass@1に達する。これは、10月の1017モデルが最大（Max）の努力と0.79時間を要して達成した80.5%の精度に匹敵する。高（High）の努力では、V4.1-Flash-1214は0.32時間で83%近くに達する。一方、Terminal-Bench 4.1では、1.46時間で39.2%だったものが、0.97時間で61.1%へ上昇する。</p>
+<p>DeepSeekはまた、異種混在の学習インフラと再帰的自己改善（RSI）ベンチマークにも注目を集める。</p>
+<p>APIの変更履歴の中で、DeepSeekは、V4.1-Flash-1214をNVIDIAのGPUとHuawei Ascend 950DTチップで共同学習したと開示している。ただしAI Weeklyは、同社が正確な計算比率を明らかにしていないと指摘する。中国の金融報道とDeepSeekが公表したチャートで詳述されているように、このモデルは2つの内部自己学習ベンチマークで急激な向上を示す。</p>
+<ol><li><strong>Internal-RSI-Infra-Bench：</strong> 分散並列処理と通信、強化学習インフラ、エージェントハーネス開発、耐障害性ストレージ、大規模クラスターの障害トラブルシューティングなど、中核的なAIシステムエンジニアリングを評価する。V4.1-Flash-1214はPass@1で48.1%を記録し、V4.1-Flash-1017の41.5%、DeepSeek-V4-Proの28.8%から上昇した。</li></ol>
+<ol><li><strong>Internal-Ascend-Kernel-Bench：</strong> Huawei Ascend 950DTシリコン専用の複雑で低水準な計算カーネルを書くモデルの能力をテストする。V4.1-Flash-1214はPass@1で65.3%に達し、V4.1-Flash-1017（50.0%、ベースライン1.00倍）に対して幾何平均で3.57倍の演算子高速化を達成する。DeepSeek-V4-Proの6.7%の解決率（0.73倍の速度）を大きく引き離す。</li></ol>
+<h2>能力と開発者体験</h2>
+<p>DeepSeekはV4.1-Flash-1214を、DeepSeek Web、モバイルアプリ、開発者API全体にわたるゼロダウンタイムの置き換えとして提供する。deepseek-flashへの既存の呼び出しは、廃止された旧識別子であるdeepseek-v4-flashとdeepseek-v4-flash-vision-expも含め、自動的に12月14日の重みにルーティングされる。</p>
+<p>APIは、OpenAIのChat Completions／Responses形式とAnthropicのMessages API形式の両方に対応する。切り替え可能な思考（デフォルト）モードと非思考モード、JSON構造化出力、視覚入力、最大38万4000出力トークン、そして非思考モードでのFill-in-the-Middle（FIM）補完にも対応する。</p>
+<p>本番環境のセルフホスター向けに、DeepSeekは、更新されたPythonリファレンスエンコーダ（encoding.py。プロンプトインジェクションの不具合を防ぐため、ユーザープロンプトやツール出力の中の特殊トークンの綴りを通常のテキストとしてエンコードするようになった）、リファレンスのJinjaテンプレート（chat_template.jinja）、そしてプロトコルを意識したプロンプトエンコーディングとストリーミング出力解析のためのPythonバインディングを持つオープンソースのRustライブラリであるdeepseek-recipeを追加する。</p>
+<p>製品リリースの目玉となる、アップグレードされた2つのワークフローがある。</p>
+<ol><li><strong>長期間のコンピュータ利用エージェント（CUA）：</strong> DeepSeekのComputer Useガイドは、V4.1-Flash-1214がデスクトップ画面を検査し、DeepSeek Harness、OpenAI Codex、Anthropic Claude Code、OpenCodeにわたってバックグラウンドでアプリケーションを操作する方法を概説する。DSH CUA、Trycua、Codex CUAを含むCUAバックエンドと組み合わせる。DeepSeek V4 Hubが分析したXでのローンチデモでは、このエージェントは静止したリビングルームの写真を取り込み、Blender 5.2.1 LTSの中で3Dインテリアを構築して陰影を付け、フレームをレンダリングし、Photoshopで宣伝ポスターをデザインする。2つ目のデモでは、モデルがJD.comで3000人民元未満のモニターを閲覧し、顧客レビューを読み、サポートにメッセージを送り、注文する様子が示される。</li></ol>
+<ol><li><strong>エンドツーエンドのプロジェクト構築と3D動画再構成：</strong> 最小限のプロンプトと視覚的な参照により、V4.1-Flash-1214は動画から動的な3Dシーンを再構成する。ローンチクリップでは、モデルがダイヤモンドの自転車に乗る金属製のペリカンのインタラクティブな3Dウェブショーケースを生成し、ルービックキューブを解くロボットハンドを3Dで再現する様子が示される。</li></ol>
+<p>API価格は据え置きである。DeepSeekは、オフピーク時間帯（月曜日から金曜日の01:00～04:00 UTCと06:00～10:00 UTC以外のすべての時間に、週末と中国の祝日を加えたもの）には、入力トークン100万当たり0.15ドル（キャッシュヒット時は0.003ドル）、出力トークン100万当たり0.60ドルを課金する。ピーク時間帯には入力0.30ドル（キャッシュヒット0.006ドル）、出力1.20ドルへと倍増し、同時実行リクエスト数の上限は2500である。</p>
+<h2>フロンティアAIモデルのAPI価格比較 ― 2026年12月14日</h2>
+<p>| モデル | 入力（ドル／100万） | 出力（ドル／100万） | 合計（ドル／100万） | 出典 || --- | --- | --- | --- | --- || Muse Ember 1.1 ― 2026年12月15日（太平洋時間）まで無料 | 0.00 | 0.00 | 0.00 | Meta || Muse Spark 1.2／1.3 Contributor | 0.10 | 0.20 | 0.30 | Meta || MiMo-V2.6-Flash | 0.14 | 0.28 | 0.42 | Xiaomi || Muse Ember 1.1 ― 2026年12月16日（太平洋時間）開始 | 0.07 | 0.35 | 0.42 | Meta || Claude Haiku 5.5 ― プロンプトトークン10万以下 | 0.10 | 0.50 | 0.60 | Anthropic || <strong>DeepSeek-V4.1-Flash-1214 ― オフピーク</strong> | <strong>0.15</strong> | <strong>0.60</strong> | <strong>0.75</strong> | <strong>DeepSeek</strong> || MiniMax-M3.1-Flash | 0.15 | 0.60 | 0.75 | MiniMax || MiMo-V2.6-Pro | 0.435 | 0.87 | 1.305 | Xiaomi || MiniMax-M3 | 0.30 | 1.20 | 1.50 | MiniMax || LongCat-2.5 ― Vercel経由の割引料金 | 0.30 | 1.20 | 1.50 | Vercel || <strong>DeepSeek-V4.1-Flash-1214 ― ピーク時間帯</strong> | <strong>0.30</strong> | <strong>1.20</strong> | <strong>1.50</strong> | <strong>DeepSeek</strong> || Claude Haiku 5.5 ― プロンプトトークン10万超 | 0.50 | 2.50 | 3.00 | Anthropic || Amazon Ergo-1.0 ― グローバル推論 | 1.00 | 3.00 | 4.00 | Amazon AWS || Amazon Ergo-1.0 ― 米国内のみの推論 | 1.10 | 3.30 | 4.40 | Amazon AWS || Muse Spark 1.1／1.2／1.3 | 1.25 | 4.25 | 5.50 | Meta || Muse Spark Open ― Together AIサーバーレス | 1.25 | 4.25 | 5.50 | Together AI || GLM-5.3 | 1.40 | 4.40 | 5.80 | Z.AI || Grok 4.7 ― プロンプトトークン20万以下 | 2.00 | 6.00 | 8.00 | xAI || Qwen3.8-Max | 2.00 | 6.00 | 8.00 | QwenCloud || Gemini 4 Hydrogen | 1.50 | 7.50 | 9.00 | Google || Claude Sonnet 5.5 | 2.00 | 10.00 | 12.00 | Anthropic || Kimi K3.1 Pro | 2.00 | 10.00 | 12.00 | Moonshot AI || Grok 4.7 ― プロンプトトークン20万超 | 4.00 | 12.00 | 16.00 | xAI || Grok 4.7 Fast（Cursor）― 入力25万6000以下 | 4.00 | 12.00 | 16.00 | Cursor || GPT-5.4 | 2.50 | 15.00 | 17.50 | OpenAI || Gemini 4 Neon | 3.00 | 15.00 | 18.00 | Google || Claude Opus 5.5 | 4.00 | 20.00 | 24.00 | Anthropic || Grok 4.7 Fast（Cursor）― 入力25万6000超、最大50万 | 6.00 | 18.00 | 24.00 | Cursor || Gemini 4 Argon | 4.00 | 20.00 | 24.00 | Google || Muse Wonder 1.0 | 4.00 | 20.00 | 24.00 | Meta || Gemini 4 Carbon | 4.00 | 20.00 | 24.00 | Google || Sakana Fugu Ultra（27万2000以下） | 5.00 | 30.00 | 35.00 | Sakana AI || Claude Opus 5.5 ― Fastモード | 8.00 | 40.00 | 48.00 | Anthropic || Claude Fable 5.2／Claude Mythos 5.2 | 8.00 | 40.00 | 48.00 | Anthropic || GPT-6.3 Astra ― Standard、入力27万2000以下 | 8.00 | 40.00 | 48.00 | OpenAI || Claude Fable 5.1／Claude Mythos 5.1 | 10.00 | 50.00 | 60.00 | Anthropic || GPT-6.3 Astra ― Standard、入力27万2000超 | 16.00 | 60.00 | 76.00 | OpenAI || GPT-6.3 Astra ― Fast、入力27万2000以下 | 16.00 | 80.00 | 96.00 | OpenAI || GPT-6 Cyber ― 短いコンテキスト | 20.00 | 100.00 | 120.00 | OpenAI || GPT-6.3 Astra ― Fast、入力27万2000超 | 32.00 | 120.00 | 152.00 | OpenAI || GPT-6 Cyber ― 長いコンテキスト | 40.00 | 150.00 | 190.00 | OpenAI |</p>
+<p>モデル経由でトリガーされるサーバー側のウェブ検索とURL取得のツール呼び出しには、呼び出しごとの追加料金はかからない（2026年11月18日以降、コンテキストトークンとしてのみ課金される）。一方、Cloudflareを含むOpenRouterに掲載されたサードパーティのホストは、入力0.075ドル、出力0.30ドルという低価格（100万トークン当たり）でこのモデルを提供する。</p>
+<p>DeepSeek-V4.1-Flash-1214は、世界の市場で最も積極的な価格設定のモデルの1つであり続ける。そのオフピーク料金は、Claude Sonnet 5.5より93.75%低く、Gemini 4 Neonより95.8%低く、GPT-6.3 Astraのベースライン料金より98.4%低い。</p>
+<p>リサーチエージェントにとっては、経済性はさらに魅力的になる可能性がある。DeepSeekの価格文書は、モデルが開始するサーバー側検索とURL取得にはもはや個別の呼び出し料金がかからないことを確認している。ただし、取得したコンテンツは課金対象トークンに依然として算入される。スタンドアロンの検索・取得APIは、成功したリクエスト1000件当たり0.75ドルのままである。</p>
+<h2>ハードウェア要件、デプロイメント、ファインチューニングの選択肢</h2>
+<p>プライベートまたはオンプレミスでのデプロイメントを評価するエンタープライズチームは、活性化される計算量と総メモリフットプリントを切り分ける必要がある。</p>
+<p>V4.1-Flash-1214はプリフィル時に80億パラメータ、デコード時に160億パラメータしか活性化しないため、トークン当たりの計算コストはごく小さい。しかし、48個のSafetensors重みシャードはディスク上で500GBを超える。これは5520億のMoE重みと約183GiBのEngram Nグラムハッシュテーブルによるものである。canitrun.devが文書化しているように、4ビットのQ4_K_Mビルドでも約571.6GBのメモリが必要であり、コンシューマー向けGPUや単一カードのワークステーションはリアルタイム提供の対象外となる。</p>
+<p>vLLM Recipesによる検証済みの本番ベンチマークと、モデルの測定された常駐メモリフットプリントからの外挿に基づき、エンタープライズのインフラチームには4つの主要なセルフホスティング構成がある。</p>
+<p><strong>4基のNVIDIA H200（各141GB、VRAM合計564GB）― 検証済みの最小NVIDIAノード：</strong> テンソル並列処理（TP4）と、Engramテーブルに対するvLLM組み込みのCPUオフロード（VLLM_PLE_CPU_OFFLOAD）を用いると、各H200は23.6GiBをホストのシステムRAMへオフロードする。その結果、GPU当たり81.2GiBの常駐重みと38.5GiBの空きKVキャッシュが残る。これは、スケジューラの上限なしで約2000万の同時KVキャッシュトークンに十分な量である。（vLLMは、2基のH200によるTP2構成はKVキャッシュメモリが負になって失敗することを確認した。）</p>
+<p><strong>2基のAMD Instinct MI325X（各256GB、VRAM合計512GB）― 検証済みの最小2カードサーバー：</strong> MI325Xのカード当たり256GBのHBM3e容量のおかげで、vLLMはわずか2基のGPUでTP2を問題なく実行する。ROCmサポートはMI300X、MI350X、MI355Xクラスターもカバーする。</p>
+<p><strong>8基のNVIDIA H100またはA100（各80GB、VRAM合計640GB）― 外挿による標準的なエンタープライズノード：</strong> vLLMの公表レシピはH200、GB300、MI325X／MI355XのSKUに焦点を当てているが、検証済みの約325GiBの常駐GPU重み（EngramのCPUオフロードあり）、あるいは完全に常駐させる場合の500GiB超から外挿すると、8基の80GB H100ノードはTP8での提供に十分なメモリを提供し、同時の100万コンテキストのエージェントセッションにも余裕のあるKVキャッシュの余地を備える。4基の80GBノード（VRAM合計320GB）は常駐重みの下限をわずかに下回り、積極的な量子化か大量のCPUオフロードが必要になる。</p>
+<p><strong>8基のNVIDIA B200／GB300（高スループットの分離型提供）：</strong> 大規模な内部プラットフォーム向けに、vLLMは複数GPUノードにわたるプリフィル／デコードの分離をサポートする。エンコーダのみの80億プリフィル経路を活用し、両方のプールでDSpark投機的デコーディングを有効にする。</p>
+<p>デプロイメントツールは、vLLM（--tokenizer-mode deepseek_v41フラグを使用）、SGLang、Docker Model Runner、そしてハイブリッドなCPU／GPU実験向けにUnslothが提供する初日対応の量子化GGUFビルドにわたって、直ちに利用可能である。</p>
+<p>プロプライエタリなコードベースやドメイン固有のワークフローでモデルをカスタマイズしたい組織向けに、Hugging Faceリポジトリは、マネージドなファインチューニング、バッチ推論、カスタム4ビット量子化のための、すぐに実行できるHF JobsとTRLのレシピを同梱する。</p>
+<p>EngramテーブルとMoEルーティングが事実の保存を活性な推論層から分離しているため、パラメータ効率の良いファインチューニング（アテンションと活性エキスパートの射影を対象とするLoRA／QLoRAなど）は、全パラメータの再学習よりも、エンタープライズチームにとってはるかに実用的なカスタマイズ経路を提供する。</p>
+<h2>競合環境：V4.1-Flash-1214はモデル階層のどこに位置するか</h2>
+<p>DeepSeek-V4.1-Flash-1214がエンジニアリング投資に値するかを評価するには、意思決定者は、2026年後半の5つの異なる同等グループと比較すべきである。<strong>予算／ボリューム</strong>、<strong>高速／主力</strong>、<strong>MetaのMuseオープンウェイト製品群</strong>、<strong>中国のオープンウェイト巨大MoE</strong>、<strong>プロプライエタリなフロンティアフラッグシップ</strong>である。</p>
+<p>| モデル | 分類／アクセス | API価格（入力／出力、100万当たり） | Terminal-Bench 4.1 | Terminal-Bench Science 0.1 | SWE-sweep | OSWorld V2.1 | THU-ResearchMath || --- | --- | --- | --- | --- | --- | --- | --- || <strong>DeepSeek-V4.1-Flash-1214</strong> | 予算価格の主力（MIT） | 0.15～0.30ドル／0.60～1.20ドル | 61.1 | 46.5 | 13.1 | 83.3 | 65.7 || <strong>Meta Muse Ember 1.1</strong> | 予算／サブエージェント（プロプライエタリ） | 0.07ドル／0.35ドル <em>（12月15日まで無料）</em> | 47.3～54.0 | ― | ― | 75.7 | ― || <strong>Claude Haiku 5.5</strong> | 予算／ボリューム（プロプライエタリ） | 0.10ドル／0.50ドル | 40.0 | ― | ― | 68.9 | ― || <strong>GPT-6 Luna</strong> | 予算／ボリューム（プロプライエタリ） | 0.10ドル／0.50ドル | 12.6 | ― | ― | 50.5 | ― || <strong>Meta Muse Glimmer 30B</strong> | ローカルオープンウェイト（Apache 2.0） | 0.30ドル／1.20ドル <em>（ホスト型）</em> | 0.5 | ― | ― | ― | ― || <strong>Meta Muse Spark Open</strong> | オープンウェイト主力（816B、Museライセンス） | 1.25ドル／4.25ドル <em>（ホスト型）</em> | ― | ― | ― | ― | ― || <strong>Gemini 4 Hydrogen</strong> | 高速／中位階層（プロプライエタリ） | 1.50ドル／7.50ドル | 57.0 | ― | 13.5 | 77.6 | ― || <strong>GPT-6.2 Sol</strong> | 主力（プロプライエタリ） | 2.00ドル／10.00ドル | 61.5 | 67.1 | 11.6 | 75.5 | 86.2 || <strong>Claude Sonnet 5.5</strong> | 主力（プロプライエタリ） | 2.00ドル／10.00ドル | 63.9 | ― | ― | ― | ― || <strong>Gemini 4 Neon</strong> | 上位主力（プロプライエタリ） | 3.00ドル／15.00ドル | 61.2～63.6 | ― | ― | ― | ― || <strong>MiniMax M4</strong> | オープンウェイト巨大MoE（2.74T、今のところAPIのみ） | 0.80ドル／3.10ドル | 56.6 | 42.9 | 3.9 | 80.0 | 44.3 || <strong>Kimi K3.1 Pro</strong> | オープンウェイト巨大MoE（2.8T、制限付き） | 2.00ドル／10.00ドル | 68.2 | 38.1 | 2.9 | 79.6 | 53.9 || <strong>Claude Opus 5.5</strong> | 上位フロンティア（プロプライエタリ） | 4.00ドル／20.00ドル | 65.8～66.4 | 63.3 | 10.1 | 87.2 | 81.3 || <strong>Claude Fable 5.2</strong> | フロンティアフラッグシップ（プロプライエタリ） | 8.00ドル／40.00ドル | 65.8 | ― | ― | ― | ― || <strong>GPT-6.3 Astra</strong> | フロンティアフラッグシップ（プロプライエタリ） | 8.00ドル／40.00ドル | 67.3～71.7 | 78.9～81.4 | ― | ― | ― |</p>
+<p><em>注：DeepSeekのベンチマーク行は、ベンダーが報告したClaude Codeハーネスによる評価を用いる。競合の数値は、Artificial Analysis、BenchLM、Atomic Agent、Straitly、AI Pricing Guru、OpenRouter、OpenAIによるベンダー開示と独立評価を組み合わせたものである（ハーネスと努力の設定は公表者によって異なる）。</em></p>
+<h3>予算／ボリュームの競合に対して（Meta Muse Ember 1.1、Claude Haiku 5.5、GPT-6 Luna、GPT-6.1 Terra）</h3>
+<p>APIの定価では、DeepSeek-V4.1-Flash-1214（オフピークで0.15ドル／0.60ドル）は、Metaが12月8日にリリースしたMuse Ember 1.1（12月15日まで無料、その後は100万トークンのウィンドウ全体で一律0.07ドル／0.35ドル、キャッシュ入力は0.002ドル）、AnthropicのClaude Haiku 5.5（0.10ドル／0.50ドル）、OpenAIのGPT-6 Luna（0.10ドル／0.50ドル）のすぐ上に位置し、OpenAIの高速な中位階層であるGPT-6.1 Terra（1.00ドル／5.00ドル）を大きく下回る。</p>
+<p>Ember 1.1は、API価格と大量処理のサブエージェントとしての役割で最も近いMetaの対応モデルであり、その一律価格はDeepSeekの直接APIを下回る。しかしEmber 1.1はクローズドウェイト／APIのみであり、Terminal-Bench 4.1（47.3%～54.0%対61.1%）とOSWorld V2.1（75.7%の部分点対83.3%）の両方でV4.1-Flash-1214に後れを取る。Haiku 5.5（40.0%）とLuna（12.6%）はさらに後方にある。</p>
+<h3>Metaのオープンウェイト製品群に対して（Muse Spark Open、Muse Spark 1.3、Muse Glimmer 30B）</h3>
+<p>Metaのより広いMuseポートフォリオ全体では、Muse Spark Open（8160億パラメータ、NVFP4で約530～700GB）が、DeepSeek-V4.1-Flash-1214に最も直接的に対応するアーキテクチャ上・ハードウェア階級上の類似モデルである。</p>
+<p>Spark OpenはMCPツール呼び出しベンチマーク（MCP-Atlasで89.2%）と厳格な安全性チューニングで輝く一方、独立評価では、長期間のコーディングでDeepSeekに大きく後れを取ることが示される。DeepSWE v1.1で60%を記録し、V4.1-Flash-1214の80.5%～83%に及ばない。また、OpenRouterの主要なホストはすべてSpark Openを入力1.25ドル／出力4.25ドル（100万トークン当たり）と価格設定している。これはクローズドなMuse Spark 1.3のStandard階層（ユーザープロンプトで学習する0.10ドル／0.20ドルのContributor階層も提供する）に一致し、DeepSeekのAPIのおよそ4倍から8倍高い。</p>
+<p>コンパクトな側では、Metaの真に寛容なApache 2.0リリースであるMuse Glimmer 30B（296億の密なパラメータ、131Kコンテキスト）はコンシューマー向けハードウェアに収まる。しかしホストプロバイダーは、OpenRouter／Artificial AnalysisによればTerminal-Bench 4.1でわずか0.5%しか記録していないにもかかわらず、DeepSeekのピーク料金と同じ0.30ドル／1.20ドルで価格設定している。</p>
+<h3>主力の競合に対して（Gemini 4 Hydrogen、GPT-6.2 Sol、Claude Sonnet 5.5、Gemini 4 Neon）</h3>
+<p>ここがV4.1-Flash-1214の真の能力上の同等グループであり、最も鋭いエンタープライズ価値提案である。GoogleのGemini 4 Hydrogen（1.50ドル／7.50ドル）、OpenAIのGPT-6.2 Sol（2.00ドル／10.00ドル）、AnthropicのClaude Sonnet 5.5（2.00ドル／10.00ドル）のおよそ10分の1のAPIコストで、Gemini 4 Neon（3.00ドル／15.00ドル）のおよそ20分の1のコストで、DeepSeekはTerminal-Bench 4.1（61.1%対57.0%）とOSWorld V2.1（83.3%対77.6%）でGemini 4 Hydrogenを上回る。Terminal-Bench 4.1ではGPT-6.2 SolとGemini 4 Neonと実質的に互角であり、SWE-sweep（13.1%対11.6%）とOSWorld V2.1（83.3%対75.5%）の両方でGPT-6.2 Solを上回る。</p>
+<h3>中国のオープンウェイト巨大MoEの競合に対して（Kimi K3.1 Pro、MiniMax M4）</h3>
+<p>DeepSeekの、V4.1-Flash-1214が「自らの数倍の規模のオープンソースモデルに匹敵する」という主張は、きれいに裏付けられる。Moonshot AIのKimi K3.1 Pro（合計2.8兆／活性1040億）とMiniMax M4（合計2.74兆／活性660億）は3.5倍以上大きく、ホストするにははるかに多くのVRAMを必要とする（canitrun.devによれば、MiniMax M4はNVFP4で1743GB）。</p>
+<p>それでもV4.1-Flash-1214は、5つのベンチマークのうち4つで両者を上回る。SWE-sweep（13.1%対3.9%と2.9%）、OSWorld V2.1（83.3%対80.0%と79.6%）、THU-ResearchMath（65.7%対44.3%と53.9%）でリードし、Terminal-Bench 4.1ではKimi K3.1 Proの68.2%にのみ後れを取る。MiniMax M4の重みもまだリリースされていないため、今日においてDeepSeekの方がより実用的なセルフホスト可能な選択肢である。</p>
+<h3>プロプライエタリなフロンティアフラッグシップに対して（GPT-6.3 Astra、Claude Opus 5.5、Claude Fable 5.2）</h3>
+<p>DeepSeekは「主要なプロプライエタリモデルとの差は残る」と明示的に認めている。12月11日にネイティブな音声／動画知覚と持続的推論モードを備えてローンチされたOpenAIのGPT-6.3 Astraは、Terminal-Bench 4.1で67.3%から71.7%、Terminal-Bench Science 0.1で78.9%から81.4%を記録し、科学研究ではDeepSeekを30ポイント以上上回る。</p>
+<p>同様に、Claude Opus 5.5（OSWorld 87.2%、THU-ResearchMath 81.3%）とClaude Fable 5.2（8ドル／40ドル）は、深いリサーチと複雑な数学で明確なリードを保持する。</p>
+<p>しかし、GPT-6.3 Astraの入力8.00ドル／出力40.00ドルの価格（27万2000トークン超では16ドル／60ドル、ベンチマークタスク当たり平均でおよそ4.40ドルから6.13ドル）は、トークン当たりでV4.1-Flash-1214の26倍から67倍高価である。継続的で大量のコーディングとGUI自動化のパイプラインにとって、DeepSeekは計算コストの何分の一かで、実行の信頼性の大半を獲得する。</p>
+<h3>エンタープライズに優しいMITライセンスの下でのオープンウェイト</h3>
+<p>DeepSeekは、DeepSeek-V4.1-Flash-1214のコードリポジトリとモデルの重みの両方を、MITライセンスの下で配布する。</p>
+<p>実務的なエンタープライズの観点では、MITライセンスはオープンソースソフトウェアで最も商業的に寛容な標準である。</p>
+<p>派生物もオープンソースのままにすることを求めるGNU一般公衆利用許諾書（GPL）のようなコピーレフトライセンスや、収益上限や帰属表示のブランディング義務を伴うカスタムのソースアベイラブル契約とは異なり、MITは、どの企業にも、Hugging FaceやModelScopeから重みをダウンロードし、プロプライエタリなデータでファインチューニングし、より小さいタスク固有のモデルを蒸留し、クローズドソースの商用ソフトウェアの中に組み込み、あるいはロイヤルティなしにホスト型API推論を再販することを認め、求めるのは元の著作権表示をそのまま残すことだけである。こうしたカスタム契約の例としては、Kimi K3.1 Proの制限付きライセンスや、Muse Spark Openに対するMetaのMuse Model Licenseがある。後者は「built with Muse Spark Open」というブランディングを義務付け、年間収益が2000万ドルを超えるモデル・アズ・ア・サービス事業には別途の商用契約を求める。</p>
+<p>Metaの製品群の中では、はるかに小さい30BのMuse Glimmerだけが、Apache 2.0の下でその水準の商業的自由に匹敵する。一方、Muse Spark 1.3とMuse Ember 1.1はクローズドウェイトのAPIのままである。</p>
+<h2>エンタープライズリスク：米連邦政府の禁止とサプライチェーンの精査</h2>
+<p>規制された公共部門のサプライチェーンの外で事業を行う商業企業にとって、西側のプライベートクラウドインフラ上でMITライセンスのDeepSeekの重みをセルフホストすることは、DeepSeekの中国でホストされるAPIを呼び出すことに伴うデータレジデンシーの懸念を取り除く。しかし、米連邦政府の請負業者と防衛サプライヤーにとっては、法的制限は今やオープンウェイト自体にまで及ぶ。</p>
+<p>精査は、DeepSeek-R1の画期的なローンチに続いて2025年1月に始まった。当時、米海軍、国防総省の国防情報システム局、米下院、NASA、商務省、そしてテキサス州、ニューヨーク州、バージニア州を含む州が、政府のデバイスからDeepSeekアプリを速やかに禁止した。</p>
+<p>2026年には、それらの禁止は、連邦調達サプライチェーンセキュリティ法（FASCSA）の下での拘束力のある政府全体のサプライチェーン排除へと固まった。国土安全保障長官Markwayne Mullinが署名した2026年6月の指令と、2026年9月の国防総省および情報機関のFASCSA命令を受けて、国土安全保障省（DHS）は2026年10月20日、連邦官報に排除・除去命令第2026-01号を公表した。</p>
+<p>Wiley Reinの政府契約弁護士とCIOが詳述するように、2026年のFASCSA命令は、DeepSeekのホスト型サービスだけでなく、連邦システムや契約履行においてDeepSeekのオープンソースモデルを組み込んだサードパーティ製品も対象とする。FAR 52.204-30の下にある請負業者には、発見したDeepSeekコンポーネントを3営業日以内に報告することが求められる。</p>
+<p>エンタープライズの最高情報セキュリティ責任者（CISO）と調達担当者にとって、実務的な要点は明確である。連邦契約との結び付きがない商業チームは、セルフホスティングやCloudflareのような西側のAPIプロバイダーを通じてV4.1-Flash-1214を自由に評価できる。一方、連邦請負業者はDeepSeekの重みを政府向け環境から厳格に隔離しなければならない。</p>
+<h2>コミュニティの反応</h2>
+<p>Redditのr/LocalLLaMAでは、実務家たちは直ちにハードウェアの現実とベンチマークへの懐疑に焦点を当てた。ローカルAIの愛好家たちに、活性パラメータ数がRAMの請求額を縮小させないことを思い出させ、ユーザーTV4ELPはこう書いた。「重みは手に入る。そして、コンシューマー向けGPUでは無理だ。これは700Bモデルだ。だからエキスパートはGPUに収まるかもしれないが、絶え間ないスワッピングで得られるのはトークン毎秒ではなく、秒毎トークンだ。」</p>
+<p>コメント投稿者のRogerRamjet999は、10月の1017チェックポイントからの2か月での急激なベンチマークの跳ね上がりを指摘し、こう警告した。「君が間違っていることを願うが、1017から1214へのベンチマークスコアの増加は、本当に極端なベンチマックス（ベンチマークの最大化）に見える。」</p>
+<p>一方、ユーザーThe_man_69420360は、DeepSeekの最終的なフラッグシップリリースに対する業界全体のより広い期待を捉えた。「Flashだけを出し続けながらこれだけの話題を集めているのは興味深い。各リリースが素晴らしいのだから。いよいよProが出てきたら、その能力がどうなるのか想像もつかない。」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-245.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">実験で専門家は86%の割合でAIに同調した――その選好がランダムに割り当てられていたにもかかわらず</span><br><span class="rel-m">VentureBeat　登録 2026-12-14</span></span></a><a class="rel" href="article-118.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Meta、小型プロプライエタリモデル「Muse Ember 1.1」の更新版を発表――タスク当たりコストを半減</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-117.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグルのNano Banana 3が登場、AI画像の部分編集、8Kアップスケール、API経由のSVG出力が可能に</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a><a class="rel" href="article-261.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">OpenAI、Skydiveを発表 ― 音声でパソコン全体をほぼリアルタイムに操作する常駐型の音声・映像エージェント</span><br><span class="rel-m">VentureBeat　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control">https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
