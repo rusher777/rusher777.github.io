@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>オラクル、AI弱気派を一蹴　AIインフラ構築は2030年度まで「資金調達済み」と主張</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>オラクル、AI弱気派を一蹴　AIインフラ構築は2030年度まで「資金調達済み」と主張</h1>
+<p class="title-en">Oracle thumbs its nose at AI bears, says its ‘fully funded’ through 2030 for its AI build out</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-15</span><span>原文 2026-12-14</span><span></span><span>AI</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="248" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>オラクルは月曜日、巨額のAIインフラ構築への投資について、2027年度から2030年度までの投資サイクルは既存債務の借り換えを除き資金調達済みであると発表した。テキサス州アビリーンでギガワット級のAIデータセンター拠点が予定より早く完成したことも明らかにした。第2四半期決算は売上高が前年同期比38%増の221億ドルと市場予想を上回った一方、フリーキャッシュフローはマイナス244億ドルとなった。残存履行義務（RPO）は6,380億ドルと巨額だが、一部アナリストの予想6,890億ドルには届かなかった。同社は顧客の前払いや顧客提供のハードウェア、ベンダー融資を活用して先行支出を抑える方針であり、資金繰りへの懸念とAIバブルへの警戒がなお残る。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>オラクルは2027年度から2030年度までの投資サイクルについて、既存債務の借り換えを除き資金調達済みであると表明し、テキサス州アビリーンのギガワット級AIデータセンター拠点の完成を予定より早く達成したと発表した</li><li>第2四半期の売上高は前年同期比38%増の221億ドルで市場予想213億ドルを上回り、純利益は50億ドル弱で前年同期比19%減となった</li><li>残存履行義務（RPO）は6,380億ドルで前年同期比1,150億ドル増だが、一部アナリストが予想した6,890億ドルには届かなかった</li><li>同社は顧客前払い400億ドル、顧客提供ハードウェア450億ドル、ベンダー融資250億ドルを活用し、約1,100億ドルの先行現金支出を繰り延べる見通しである</li><li>四半期のフリーキャッシュフローはマイナス244億ドルとなり、株価は52週安値付近で推移している</li></ul>
+<p>オラクルは月曜日、巨額のAIインフラ構築への約束が管理下にあるだけでなく、2030年度まで資金調達済みであることを投資家に示すため、できる限りの対応を取った。</p>
+<p>同社は「オラクルは、既存債務の借り換えを除き、2027年度から2030年度までの投資サイクルについて資金調達済みであることを確認する」と述べた。同社はあわせて、テキサス州アビリーンで進めるギガワット級のAIデータセンター拠点が予定より早く完成したことも発表した。</p>
+<p>ただし、決算を詳しく見ると、AIバブルを予測する人々がおそらく指摘する数字が一つある。</p>
+<p>同社はこれらの発表を、2027年度第2四半期決算報告の一部として行った。売上高はアナリスト予想を上回った。四半期の売上高は38%増の221億ドルとなり、ウォール街の予想213億ドルを超えた。純利益は50億ドル弱で、前年同期比19%減となった。前年同期には、半導体企業アンペア（Ampere）におけるオラクルの保有株式の売却に伴う、税引前で27億ドルという一回限りの利益が含まれていた。</p>
+<p>オラクルは2027年度通期の見通しを再確認した。売上高は900億ドル超、非GAAP（一般に公正妥当と認められた会計原則）ベースの1株当たり利益は8.10ドル超とする見通しである。</p>
+<p>オラクルの「残存履行義務（Remaining Performance Obligations、RPO）」は6,380億ドルと依然として巨額であり、前年同期比で1,150億ドル増えた。RPOは、オラクルがまだ収益として認識していないクラウドサービスの契約済み売上高である。その多くは、新たなデータセンター容量を構築し、提供できるかどうかにかかっている。ただし、一部のアナリストはこの数字がもっと大きいと予想していた。その予想は6,890億ドルであった。</p>
+<p>このRPOの数字は、オラクルがAIブームの持続可能性、あるいは弾ける寸前のバブルの兆候を探す人々にとっての象徴的な存在となった大きな理由である。長年黒字を維持し、歴史的に規律ある財政運営をしてきたオラクルは、AIインフラ構築全体の先行指標となった。</p>
+<p>背景を説明する。2025年初め、オラクルはOpenAIとソフトバンクとともに、AIインフラに5,000億ドルを投資する計画を発表した。その後、同年にはOpenAIからの3,000億ドルという巨額の契約が報じられ、オラクルの株価は急騰した。しかし、その収益を実現するには、オラクルが数十億ドルを投じてデータセンターを建設する必要がある。あわせて、OpenAIがその支払い義務を果たせるほど成長できるかも問われる。その義務はオラクル以外にも広く及ぶ。</p>
+<p>OpenAIの財務状況と長期的な支払い能力への懸念、AIインフラ構築が過剰ではないかという疑問、そしてデータセンターに対する米国の有権者の反発の高まりが重なり、オラクルの株価はそれまでの上昇分をすべて失った。</p>
+<p>こうした懸念は広く拡散した。11月20日、オラクルはX上で声明を出し、OpenAIへの供給に必要な資金を確保したと約束した。さらに「逆の内容を報じるメディア報道が出てくるとしても、それは不正確であり誤りである」と非難した。</p>
+<p>しかし、その資金を確保するには、かなりの財務上の工夫が必要であった。データベースソフトウェアや企業向けSaaS（サービスとしてのソフトウェア）アプリケーションの販売といった、その他の事業で得る現金を食い潰さないようにするため、オラクルは今年初めにさらに200億ドルを調達した。半分は債務、半分は株式による調達である。</p>
+<p>しかも、それは同社の先行支出を減らす取り組みのごく一部にすぎない。オラクルは、契約済みの顧客前払い400億ドルを通じて、約1,100億ドルの先行現金支出を繰り延べる見通しだと述べた。さらに、顧客は450億ドル相当の自社ハードウェアを提供することに同意している。オラクルは250億ドルのベンダー融資も確保した。</p>
+<p>言い換えれば、オラクルはAIインフラ構築の資金調達を、顧客と供給業者に依存している。</p>
+<p>ベンダー融資は特に目を引く。オラクルの最高財務責任者（Chief Financial Officer、CFO）であるヒラリー・マクソン氏は「ベンダー融資の取り決めの一つについては、明日提出するForm 10-Q（四半期報告書）で開示する。あまり詳しくは述べないが、これは157億ドルのコミット済み融資枠である」と述べた。</p>
+<p>注目すべきは、同氏がこの157億ドルの融資契約の背後にいるベンダーの名前を挙げなかったことである。</p>
+<p>こうした取り決めがあっても、オラクルは四半期中にマイナス244億ドルのフリーキャッシュフローを報告した。同社はその理由を、データセンター建設の加速に求めた。同社は2027年度通期の設備投資ガイダンスを900億ドルから950億ドルとし、その設備投資に対する正味の現金支出は約700億ドルとする見通しを再確認した。</p>
+<p>それでも、オラクルの共同最高経営責任者（Chief Executive Officer、CEO）であるクレイ・マグワイアク氏は「データセンター建設は信じられないほど順調に進んでいる」と主張した。</p>
+<p>同氏は「これらすべての大規模拠点を建設し始めたとき、100%が何の障害もなく進むほど私たちは甘く考えていなかった。だから、私たちの戦略は当初から、問題が起きることを前提としており、私たちの仕事はそれらを管理することだという考えに基づいていた。財務面だけでなく、顧客への提供に関する約束の面でも、私たちはうまくやってきたと思う」と述べた。</p>
+<p>今のところ、投資家は様子見の姿勢を取っている。株価は依然として52週安値付近で取引されている。</p>
+<p>※本記事内のリンクを通じて購入した場合、当社は少額の手数料を得ることがある。これは編集上の独立性に影響しない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-253.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">グーグルの新しいGeminiエージェント、MuseやInstinctに対抗</span><br><span class="rel-m">TechCrunch　登録 2026-12-15</span></span></a><a class="rel" href="article-252.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">Kara、人工ダイヤモンドでAIチップを冷やす技術で820万ドルを調達</span><br><span class="rel-m">TechCrunch　登録 2026-12-15</span></span></a><a class="rel" href="article-251.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">Apple、Siri RecapとLive Rewindは最新のソフトウェアアップデートに搭載しないと発表</span><br><span class="rel-m">TechCrunch　登録 2026-12-15</span></span></a><a class="rel" href="article-250.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">OpenAIの「Skydive」、音声で操作する高速なコンピューター利用を提供</span><br><span class="rel-m">TechCrunch　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/">https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
