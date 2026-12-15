@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>「虫よ、あっちへ行け」：米陸軍、虫を寄せ付けない軍服を求める</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>「虫よ、あっちへ行け」：米陸軍、虫を寄せ付けない軍服を求める</h1>
+<p class="title-en">Buzz off: US Army wants uniforms to repel insects</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-16</span><span>原文 2026-12-14</span><span>Michael Peck</span><span>industry</span></div>
+<img class="hero" src="images/286.jpg" alt="「虫よ、あっちへ行け」：米陸軍、虫を寄せ付けない軍服を求める">
+<button class="fav-btn fav-btn-text" type="button" data-id="286" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米陸軍は、虫刺され防止、水分管理、撥水・撥油、難燃性などの性能を備えた軍服用素材を募集する情報提供依頼（RFI）を公表した。締め切りは12月23日。従来の殺虫剤ペルメトリン塗布に代わり、虫が着地したり吸血したりしにくい素材自体の機能が求められ、PFAS不使用が条件とされた。少なくとも二つの性能を兼ね備えた素材が理想とされ、長期的には媒介生物を物理的に遮断する構造など新素材の導入も検討されている。全文翻訳をOBJECTに保存しました。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>米陸軍が虫刺され防止機能を含む軍服用素材のRFIを公表、締め切りは12月23日</li><li>ペルメトリン塗布に代わる素材自体の防虫機能が求められ、PFAS不使用が条件</li><li>水分管理・速乾・撥水撥油・難燃性・保温性など複合性能を要求し、少なくとも二つの性能の両立が理想</li><li>長期的には媒介生物を物理的に遮断する構造や生物模倣型の水分輸送経路など新素材を検討</li></ul>
+<h2>「虫よ、あっちへ行け」：米陸軍、虫を寄せ付けない軍服を求める</h2>
+<p>著者：Michael Peck</p>
+<p>掲載日：2026年12月14日 10:56:37</p>
+<p>出典：https://www.defensenews.com/industry/techwatch/2026/12/14/buzz-off-us-army-wants-uniforms-to-repel-insects/</p>
+<p>米陸軍は、兵士を濡らさず、暖かく保ち、血に飢えた虫から守る軍服を求めている。</p>
+<p>これを実現するため、同軍は金曜日に公表した<a href="https://sam.gov/workspace/contract/opp/0911a0c2dcba4df88b82f0344f4ed408/view">情報提供依頼（RFI）</a>で、「新たな繊維、糸、生地、コーティング、仕上げ加工」を募集している。締め切りは12月23日だ。</p>
+<p>目標は、既存の軍服に取り入れられる素材や、厳しい気象条件にさらされる兵士向けの新たな衣服の設計に使える素材を見つけることである。</p>
+<p>陸軍は、「徒歩で行動する兵士は、激しい身体活動（代謝が高まり、大量の汗や水蒸気が生じる）と、長時間にわたって姿勢を変えずにいる状態（伏せた姿勢での射撃、氷点下の地面に膝をつくこと、監視所や蛸壺壕に座ること）の間を、急速に行き来することが多い」と指摘した。</p>
+<p>RFIには素材に求める性能の一覧があり、虫刺されを防ぐ機能も含まれている。米軍は長年、<a href="https://npic.orst.edu/pest/mosquito/ptc.html">ペルメトリン</a>という殺虫剤を軍服に塗布してきた。ペルメトリンは民間向けのキャンプ用品にも使われている。</p>
+<p>新たな衣服は、「虫が吸血対象を見つけにくくする」ことが求められる。具体的には、虫が衣服に着地したり、その上を這い回ったりするのを防ぎ、生地を口吻で探る行動も阻む。</p>
+<p>RFIはペルメトリンには触れていない。一方、「永遠に残る化学物質」とも呼ばれるPFASを含まないことを条件としている。PFASについては、一部の規制当局が<a href="https://www.theguardian.com/environment/2026/oct/18/epa-pfas-compounds-toxins">禁止を目指している</a>。</p>
+<p>求められるもう一つの性能は水分管理であり、気温や湿度を問わず速やかに乾くことも含まれる。また、汗を皮膚から生地の外側へ移動させる機能も必要だ。</p>
+<p>RFIは、「氷点下の環境では、寒冷障害を防ぐため、皮膚表面での水分の蒸発を最小限に抑えなければならない」と指摘した。</p>
+<p>素材には撥水性が求められ、兵士の軍服に氷が生じるのも防がなければならない。また、薄く軽量で、難燃性を備え、小さく畳んで収納でき、洗濯後も機能を保つ一方、寒冷環境で十分な保温性を発揮する必要がある。</p>
+<p>陸軍は、兵士の衣服を汚れにくくすることも求めている。素材には、燃料（JP8など）、油類、潤滑剤をはじく撥油性が必要だ。</p>
+<p>理想的には、生地はこれらの性能のうち少なくとも二つを備えるべきである。例えば、水分管理機能を持つ繊維を媒介生物（ベクター）を防ぐ構造に編み込む方法や、難燃性生地に撥油性のコーティングまたは仕上げ加工を施す方法が挙げられる。</p>
+<p>陸軍はさらに、「ここに列挙されていない機能であっても、軍事上有用なものがあれば提案を歓迎する」と付け加えた。</p>
+<p>当面、陸軍は既存の軍服に取り入れられる生地に関心を寄せている。長期的には、「新たな繊維断面形状、溝付きまたは星形の毛細管、リエントラント形状（内側に折れ込む形状）、媒介生物を物理的に遮断する構造、媒介生物を防護する化学処理、生物模倣型の水分輸送経路、衣服内気候を調整する高度な仕上げ加工」といった新素材を検討したい考えだ。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-287.html"><img src="images/287.jpg" alt="" loading="lazy"><span><span class="rel-t">イランでのC-130喪失を受け、米空軍が航空機の自力回収能力の獲得を目指す</span><br><span class="rel-m">Defense News　登録 2026-12-16</span></span></a><a class="rel" href="article-276.html"><img src="images/276.jpg" alt="" loading="lazy"><span><span class="rel-t">政府予算法案、軍向けに270億ドルを追加計上</span><br><span class="rel-m">Defense News　登録 2026-12-15</span></span></a><a class="rel" href="article-294.html"><img src="images/294.jpg" alt="" loading="lazy"><span><span class="rel-t">中国製「翼竜III」戦闘無人機、エチオピアの空軍基地で確認</span><br><span class="rel-m">Defense News　登録 2026-12-16</span></span></a><a class="rel" href="article-284.html"><img src="images/284.jpg" alt="" loading="lazy"><span><span class="rel-t">トランプ氏、トルコがロシア製S-400ミサイル防衛システムを手放すことで合意したと発言</span><br><span class="rel-m">Defense News　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/industry/techwatch/2026/12/14/buzz-off-us-army-wants-uniforms-to-repel-insects/">https://www.defensenews.com/industry/techwatch/2026/12/14/buzz-off-us-army-wants-uniforms-to-repel-insects/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
