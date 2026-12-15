@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIがサイバー戦に及ぼす最大の影響は、気づかれないままかもしれない</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIがサイバー戦に及ぼす最大の影響は、気づかれないままかもしれない</h1>
+<p class="title-en">AI&#x27;s Biggest Impact on Cyberwarfare Could Go Unnoticed</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-16</span><span>原文 2026-12-14</span><span>Jake Steckler and John Halstead</span><span>Commentary</span></div>
+<img class="hero" src="images/288.jpg" alt="AIがサイバー戦に及ぼす最大の影響は、気づかれないままかもしれない">
+<button class="fav-btn fav-btn-text" type="button" data-id="288" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>AIの進歩でサイバー能力は飛躍的に高まったが、国家のサイバー作戦の大宗は今も破壊攻撃ではなくスパイ活動であり、AIはその規模と効果を大きく拡大すると論じる。攪乱的な攻撃は戦略的成果に結びつきにくく、物理攻撃に代替されやすい一方、スパイ活動には明確な代替手段がなく、AIは盗んだ膨大なデータの解析・活用という長年の制約を取り除く。米国は壊滅的な攻撃への備えだけでなく、最も機微なデータの保護、防諜の推進、AI開発企業自体の防護を優先すべきだと提言する。全文翻訳をOBJECTに保存しました。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>公知の国家支援型サイバー事案898件中719件がスパイ活動だった（2005〜2024年、外交問題評議会の記録）</li><li>AIはゼロデイ脆弱性の発見を加速させ、AIが統括するサイバースパイ活動の事例もすでに報告されている</li><li>AIは盗んだデータの解析・統合を可能にし、諜報活動の制約を人材から計算資源の規模へと変える</li><li>AI開発企業自体が新たな戦略的標的となり、モデルの重みやアルゴリズムの防護が急務となっている</li><li>提言：機微なデータのサイバーセキュリティ優先、CISAの再建、産業界との双方向の脅威情報共有</li></ul>
+<h2>AIがサイバー戦に及ぼす最大の影響は、気づかれないままかもしれない</h2>
+<p>著者：ジェイク・ステックラー、ジョン・ハルステッド</p>
+<p>掲載日：2026-12-14T03:30:12</p>
+<p>出典：<a href="https://warontherocks.com/ais-biggest-impact-on-cyberwarfare-could-go-unnoticed/">War on the Rocks</a></p>
+<p>ここ数カ月、最先端の人工知能モデルがもたらすサイバーリスクは、もはや無視できないものとなっている。わずか<a href="https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities">2年前</a>には、世界で最も高性能なAIモデルも、サイバーセキュリティの課題では<a href="https://openai.com/index/gpt-4o-system-card/">高校生レベル</a>のハッカーに及ばなかった。今日では、トップクラスのモデルが、プロの専門家が何年も見つけられなかった<a href="https://epoch.ai/data/cve?view=graph">重大な脆弱性</a>を発見し、大手<a href="https://www.wsj.com/tech/ai/gemini-hacked-three-companies-in-first-known-breakout-by-googles-ai-5c0baba2">企業</a>や<a href="https://www.nytimes.com/2026/09/25/technology/openais-ai-us-government-websites.html">政府機関</a>を<a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">自律的に</a> <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals">ハッキング</a>している。AIは、CIA、FBI、農務省、国家地理空間情報局、国家情報長官室で使われているシステムへの<a href="https://www.nytimes.com/2026/11/24/us/politics/spy-agencies-computer-network-breaches.html?smid=nytcore-ios-share">サイバー侵入</a>を<a href="https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html">支援した</a>と報じられている。さらに、AIがもたらした数学上の突破口により、インターネットとデジタル経済の多くを支える<a href="https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html">暗号方式を破れる</a>ようになる可能性もある。</p>
+<p>こうした進展により、壊滅的なサイバー攻撃への懸念が高まっている。しかし、サイバー作戦の性質と歴史を踏まえれば、政策立案者と防御側は、より目立たないリスク、すなわちサイバースパイ活動にも十分な注意を払わなければならない。</p>
+<p>AIは高度なサイバー能力を利用できる層を広げているが、こうしたツールを大規模に活用するうえで最も有利な立場にあるのは、強力なサイバー作戦能力を備えた国家である。米国防総省の<a href="https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/FY2027_Budget_Request_Overview_Book.pdf">2027会計年度予算要求</a>では、米サイバー軍、各軍種、情報機関に配分されるサイバー空間作戦の予算が70億ドルを超える。中国はこの領域で米国と少なくとも<a href="https://www.csis.org/analysis/why-china-now-peer-competitor-united-states-cyberspace">互角</a>にあると<a href="https://therecord.media/china-cyber-capabilities-match-us-dutch-intel-says">疑われており</a>、当時のFBI長官クリストファー・レイは2024年、中国は「他の主要国すべてを合わせたよりも大規模なハッキング計画を持っている」と<a href="https://www.fbi.gov/news/speeches-and-testimony/director-wrays-opening-statement-to-the-house-select-committee-on-the-chinese-communist-party">証言した</a>。他国のサイバー作戦に関する公開情報は乏しいが、<a href="https://www.cna.org/reports/2017/DOP-2016-U-014231-1Rev.pdf">ロシア</a>、<a href="https://www.bbc.com/news/technology-32925495">北朝鮮</a>、<a href="https://ssi.armywarcollege.edu/SSI-Media/Recent-Publications/Display/Article/3614420/irans-emergence-as-a-cyber-power/">イラン</a>の予算は過去10年間、数億ドル規模であり、その後も増えている可能性が高い。これらの国々はまた、資源を<a href="https://www.c4isrnet.com/cyber/2022/02/14/russia-and-china-devote-more-cyber-forces-to-offensive-operations-than-us-says-new-report/">不釣り合いなほど</a>サイバー攻勢に振り向けているとみられる。</p>
+<p>国家がサイバー能力を行使する形態は、主に二つある。一つ目は、重要インフラを破壊したり機能停止に追い込んだりするなど、攪乱・破壊効果を狙う攻撃である。こうした影響は、米国のAIサイバー戦略や、<a href="https://x.com/SenMcCormickPA/status/2100294614259229057">超党派の</a><a href="https://www.warner.senate.gov/newsroom/press-releases/warner-introduces-bill-to-update-our-countrys-cybersecurity-plans-defend-against-emerging-ai-threats/">議員</a>によっても<a href="https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/">頻繁に</a> <a href="https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf?ref=ai-infra-link.com">取り上げられてきた</a>。二つ目はサイバースパイ活動、すなわち、国家が活用したり、後に別の形で利用したりできる情報を盗む取り組みである。スパイ活動は、米国の電力網やインターネット基盤を停止させる攻撃ほど壊滅的には見えないかもしれない。しかし、国家主体による脅威のうち、最も一般的で、最も軽視され、さらに最も重大な結果をもたらす脅威の一つとなる可能性もある。米国の政策立案者は、国家安全保障と世界の勢力均衡に及ぼす影響を軽視すべきではない。</p>
+<h2>国家のサイバー作戦がスパイ活動に傾く理由</h2>
+<p>アナリストたちは長年、サイバー作戦を、各国が戦略的優位をもたらす情報の収集と活用を競う「<a href="https://warontherocks.com/cyber-war-as-an-intelligence-contest/">情報をめぐる競争</a>」の一部として論じてきた。AIはこの競争を加速させているが、サイバー紛争の基本的な性質を変えるには至っていない。歴史を振り返れば、国家は攪乱的な攻撃よりもはるかに多くのスパイ活動を行ってきた。外交問題評議会が2005年から2024年までの公知の国家支援型サイバー事案をまとめた<a href="https://www.cfr.org/cyber-operations/">記録</a>によると、その大多数に当たる898件中719件がスパイ活動だった。ハッカーがサイバー攻撃を行う方法の一つに、コード内の未知の未修正の欠陥、いわゆるゼロデイ脆弱性を悪用することがある。AIはゼロデイ脆弱性の発見を驚くほど加速させており、Anthropicが信頼されたアクセスプログラムを通じてClaude Mythosを限定公開した2026年<a href="https://epoch.ai/data/cve?view=graph">4月</a>以降、大手テクノロジー企業が報告する脆弱性の数は急増している。国家によるスパイ活動も、それに伴って加速していることはほぼ確実である。</p>
+<p>国家にとって、効果を狙う攻撃よりスパイ活動の方が魅力的なのは、まず、攪乱的な攻撃による効果を持続的な戦略的成果に結びつけるのが一般に難しいからである。この点は、他の<a href="https://direct.mit.edu/isec/article/46/2/51/107693/The-Subversive-Trilemma-Why-Cyber-Operations-Fall">専門家</a>も詳しく論じている。例えば、2015年にロシアがウクライナの電力網に仕掛けた大規模なサイバー攻撃では、<a href="https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01">22万5,000の顧客</a>が停電に見舞われた。しかし、現場の作業員が手動制御に切り替えて復旧するまで、停電は最長でも<a href="https://ieeexplore.ieee.org/document/8090056">6時間</a>にとどまった。イランは近年、米国の水道、通信、エネルギーインフラを標的にしているが、これまでのところ、その試みの大半は<a href="https://www.nbcnews.com/politics/national-security/iran-attempted-cyberattacks-range-us-infrastructure-sources-say-rcna595424">失敗している</a>。</p>
+<p>イランの核計画に対するStuxnet攻撃は、戦略的なサイバー勝利としてしばしば引き合いに出される。しかし、その費用は<a href="https://www.securityweek.com/dutch-engineer-used-water-pump-to-get-billion-dollar-stuxnet-malware-into-iranian-nuclear-facility-report/">10億～20億ドル</a>にも上ったと報じられ、テヘランの核計画への影響も長くは続かなかった可能性が高い。オバマ政権は当初、この攻撃によってイランの核計画が18カ月から2年遅れたと<a href="https://www.nytimes.com/2012/06/01/world/middleeast/obama-ordered-wave-of-cyberattacks-against-iran.html">見積もった</a>。しかし、<a href="https://www.tandfonline.com/doi/full/10.1080/03071847.2013.787735?nav=">後の</a> <a href="https://www.tandfonline.com/doi/abs/10.1080/09636412.2013.816122?journalCode=fsst20">研究</a>は、実際の影響ははるかに小さかったことを示唆している。2025年6月、イランの核計画の状況に依然として満足していなかった米国は、別の手段を選んだ。3万ポンドの「<a href="https://www.npr.org/2025/06/18/nx-s1-5437899/iran-bunker-buster">バンカーバスター</a>」爆弾を投下し、要塞化されたイランの核施設を破壊しようとしたのである。</p>
+<p>戦争では、サイバー攻撃による効果を得るための明白な代替手段がある。物理的攻撃だ。安価で精密なドローンやミサイルが世界中に広がるにつれ、電力網などのインフラに対する物理攻撃はますます実行しやすくなっている。ウクライナの電力網に対する過去のサイバー攻撃と、ロシアによるウクライナのインフラ攻撃を比べてみよう。我々の同僚マット・ファン・デル・メルウェの<a href="https://cdn.governance.ai/Could_AI_Enable_Catastrophic_Cyberattacks_on_the_US_Power_Grid.pdf">推計</a>によれば、ロシアのサイバー攻撃がウクライナの電力網に与えた損害は200万ドル未満である。一方、物理攻撃はウクライナのエネルギーインフラに数百億ドル相当の損害をもたらした。</p>
+<p>粗雑な物理的手段でさえ、被害が不釣り合いに大きくなることがある。2022年、攻撃者はライフル1丁でノースカロライナ州の<a href="https://www.newsobserver.com/news/state/north-carolina/article283121923.html">変電所2カ所</a>を銃撃した。その結果、2015年と2016年にロシアがウクライナの電力網に仕掛けたサイバー攻撃をすべて<a href="https://cdn.governance.ai/Could_AI_Enable_Catastrophic_Cyberattacks_on_the_US_Power_Grid.pdf">合わせた</a>よりも大規模な停電が発生した。一方、イランはサイバー攻撃で成果を上げられずにいるが、湾岸地域各地のデータセンターをドローン攻撃で標的にすることには成功している。その結果、<a href="https://arstechnica.com/gadgets/2026/09/iran-strikes-on-amazon-data-centers-caused-permanent-loss-of-customer-data/">データが永久に失われ</a>、物理的損害や事業損失も数百万ドルに上った。</p>
+<p>サイバー攻撃の中には、スパイ活動と効果の両方を兼ねるものもある。その一例が<a href="https://www.cisa.gov/sites/default/files/2024-03/aa24-038a_csa_prc_state_sponsored_actors_compromise_us_critical_infrastructure_3.pdf">Volt Typhoon攻撃</a>だ。中国の国家支援型サイバー主体は、米国の重要インフラ全域のネットワークを攪乱できるよう、あらかじめ侵入して足場を築いていた。しかし、エスカレーションのリスクを考えれば、Volt Typhoon型攻撃への最大の懸念が現実になるのは、おそらく本格的な武力紛争が起きた場合に限られる。そして軍事紛争が始まれば、物理的手段が優勢となる可能性が高い。</p>
+<p>サイバーエクスプロイトは、通常兵器よりも有効期間が短い傾向にある。サイバー「兵器」は一度使えば相手に露見し、相手は悪用された脆弱性を修正できる。同様に、サイバー攻撃への防御は、物理的手段への対抗策よりもはるかに速く進化しうる。そのため、エクスプロイトを温存しても、使う頃には敵の脆弱性がなくなっているかもしれない。国家がエクスプロイトを何年も保持することはある。国家安全保障局（NSA）は、2017年に流出するまで<a href="https://www.nytimes.com/2019/05/25/us/nsa-hacking-tool-baltimore.html">EternalBlue</a>を5年以上保持していた。しかし、未使用のエクスプロイトは、一度発見されれば価値を失う。通常兵器の火力とは異なる点である。</p>
+<p>効果を狙う攻撃とは異なり、サイバースパイ活動には明確な代替手段がない。従来型の人的情報活動には、諜報技術の習得と情報源の開拓に何年もかかるうえ、こうした欺瞞工作に関わる人々には大きなリスクが伴う。また、活発な武力紛争の外では、スパイ活動は攪乱的な攻撃よりも国際関係を緊張させる度合いがはるかに小さいと見なされ、事実上、現状として受け入れられている。トランプ大統領は<a href="https://www.cnn.com/2026/09/14/world/video/trump-china-spying-jordan-airbases-vrtc">最近</a>、この実態を明言した。「中国が我々をスパイしていると言われたら、私は『そのとおりだ。こちらも中国をスパイしている』と言う」と述べた。</p>
+<h2>諜報活動の歴史的重要性と高まる可能性</h2>
+<p>スパイ活動は歴史の流れを形作ってきた。AIによって、地政学的競争におけるその重要性はさらに高まろうとしている。</p>
+<p>ドイツの外相がメキシコに軍事同盟を提案し、米国に奪われた領土の奪回を支援すると申し出た秘密外交電報、ツィンメルマン電報を<a href="https://history.blog.gov.uk/2017/01/16/the-zimmermann-telegram-and-room-40/">英国が傍受したこと</a>は、米国が第一次世界大戦に参戦するうえで重要な役割を果たした。第二次世界大戦では、英国の暗号解読者たちが当時最先端の計算機械だった<a href="https://www.tnmoc.org/bombe">Bombe</a>を使い、ドイツのエニグマ暗号を解読した。ドワイト・アイゼンハワー将軍は、この作業が「敵を打ち破り、最終的に降伏に追い込むまでの時間を縮めるうえで、少なからず貢献した」と<a href="https://www.theguardian.com/uk-news/2016/mar/15/eisenhower-letter-uk-code-breakers-display-bletchley-park">記している</a>。マンハッタン計画に入り込んでいたソ連の工作員も、スターリンが最初の原爆を手にする時期を<a href="https://ahf.nuclearmuseum.org/ahf/history/soviet-atomic-program-1946/">6カ月から2年</a>早めた可能性が高い。AIは今日のBombeとしても、世界で最も強力な兵器の秘密を盗むスパイとしても機能しうる。国家は現在進行中の戦争で諜報活動にAIを使っており、将来の戦争に備えるためにも使っている可能性が高い。</p>
+<p>昨年、Anthropicの脅威インテリジェンスチームは、「AIが統括するサイバースパイ活動として初めて報告された事例」とするものを<a href="https://www.anthropic.com/news/disrupting-AI-espionage">公表した</a>。中国の国家支援を受けていると疑われるグループが、コーディングエージェントを使い、テクノロジー企業、金融機関、政府機関を含む世界各地の30の標的への侵入を試みたという。今年、同じチームは、ロシアとつながりのあるスパイグループが「AIを使って作戦を自動化」し、ウクライナや欧州の他国の軍事情報関連の標的を攻撃していたことを<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">突き止めた</a>。このグループは、パスワードを盗み、フィッシング攻撃で政府機関を装うための独自のツールキットを構築し、特に軍事用ドローンの技術やサプライチェーンに関する情報の窃取を狙った。AIエージェントは、マルウェアが検知されるたびに自動で作り直すことで、グループの活動が発覚するのを防いでいた。</p>
+<p>Google脅威インテリジェンス・グループは現在、エージェント型AIによる脅威活動が「<a href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold?">重大な節目に達した</a>」と報告している。敵対者は、米国の政府機関に対する前述の攻撃で使われたと当局が<a href="https://www.nytimes.com/2026/11/24/us/politics/spy-agencies-computer-network-breaches.html">考えている</a>ツール、ARTEXのような自律型ワークフローを広く使っている。また、スパイグループはAIを偵察やデータ分析の自動化、エクスプロイトの兵器化に活用している。最近の<a href="https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/">CrowdStrikeの報告書</a>も、半導体企業や防衛企業、シンクタンク、通信事業者など200を超える組織を標的とした世界規模のスパイ活動で、中国のハッカーとみられる者たちがARTEXを使っていたことを明らかにした。</p>
+<p>サイバースパイ活動は、成果がその時点では見えにくく、何年もたってから表面化することもあるため、見過ごされやすい。しかしAIは、こうした活動の広がりと潜在的な影響の双方を大きくする。ワークフローを自動化・高速化し、脅威主体が使う新たな戦略を生み出すことで、AIは、情報へのアクセスや収集において、熟練したハッカーもそうでないハッカーも能力を高める。おそらく最も重大なのは、AIが、脅威主体による情報の活用方法を変えることだ。膨大なデータの解析と統合を容易にすることで、AIは、盗んだ情報を実際の行動に活用できる情報へと変換する際の<a href="https://www.rand.org/content/dam/rand/pubs/monographs/2010/RAND_MG989.pdf#page=67">長年の</a> <a href="https://www.wsj.com/tech/ai/china-is-stealing-ai-secrets-to-turbocharge-spying-u-s-says-00413594">制約</a>を取り除く。</p>
+<p>何十年もの間、情報機関は、人間のアナリストが到底精査しきれない量のデータを盗むことができた。AIエージェントは、盗まれた何百万ページものファイルを読み込み、人事記録、信用履歴、傍受したメッセージを照合できる。これにより、潜入中の情報要員を特定し、脅迫などの圧力に弱い政府関係者を割り出し、盗まれた膨大な技術データを整理・分析したうえで、それらすべてを利用する計画を立てられる。かつては情報機関がアナリストの適性を審査し、訓練する速度に制約されていた作業が、今では国家が計算資源を増強する速度に合わせて拡大できる。その一方で、情報要員は標的となる人物を協力者に取り込んだり、モデルが明らかにした情報に基づいて行動したりすることに専念できる。</p>
+<p>中国は何年にもわたり、米国人に関するデータを蓄積してきた。その中には、人事管理局から盗まれた<a href="https://www.nytimes.com/2020/02/10/us/politics/equifax-hack-china.html">機密情報取扱資格の審査記録2,200万件</a>や、信用情報機関から盗まれた米国人1億4,500万人分の個人情報が含まれる。米国の通信企業やインターネットサービスプロバイダーに対するSalt Typhoon攻撃によって、中国はトランプ陣営の顧問を含む政治関係者のテキストメッセージや音声記録にアクセスできるようになった。さらに、チャック・シューマー上院議員、カマラ・ハリス前副大統領、トランプ大統領、JD・ヴァンス副大統領も<a href="https://www.nytimes.com/2024/10/25/us/politics/trump-vance-hack.html">標的にした</a>。米国当局者は、中国の情報機関が盗んだデータを使って潜入中のCIA要員を特定したと<a href="https://foreignpolicy.com/2020/12/21/china-stolen-us-data-exposed-cia-operatives-spy-networks/">考えている</a>。元CIA長官マイケル・ヘイデンは、機密情報取扱資格の審査記録は「記載された人々が年齢を重ねて情報としての価値を失うまで、中国側が利用できる情報の宝庫だ。もう修復のしようがない」と<a href="https://fedscoop.com/opm-losses-a-40-year-problem-for-intelligence-community/">述べた</a>。中国のスパイ活動は軍事力にも直接関わる。中国のハッカーは米国の戦闘機に関する<a href="https://www.justice.gov/archives/opa/pr/chinese-national-pleads-guilty-conspiring-hack-us-defense-contractors-systems-steal-sensitive">データの窃取を試みてきた</a>。また、国防情報局は最近、中国が宇宙機を保有していることを<a href="https://www.twz.com/news-features/u-s-intel-confirms-this-is-chinas-secret-spaceplane">確認した</a>。その宇宙機は、秘密主義で知られる米国のX-37Bの設計情報を盗んで建造されたと多くの人が疑っている。中国との緊張が武力紛争に至るほど高まった場合、北京がこの情報をさらにどう利用して自らの優位につなげるかは、事態が進むまで分からない。</p>
+<p>中国が盗んだデータのかなりの部分は暗号化されている可能性が高い。それでも米国の国家安全保障当局者は、十分な計算能力があれば、中国がAIを使って、楕円曲線暗号に依拠する文書を解読できるのではないかと<a href="https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html">懸念を示している</a>。楕円曲線暗号は、OpenAIとAnthropicが最近、弱点を明らかにした暗号方式である。</p>
+<p>AIは従来型のサイバースパイ活動の標的に対する攻撃者を助けるだけでなく、新たな戦略的標的、すなわちAI開発企業そのものを生み出している。中国のハッカーは最近、ホワイトハウス、国務省、Anthropicの職員を<a href="https://www.nextgov.com/cybersecurity/2026/10/china-linked-hackers-posed-former-us-officials-anthropic-employee-target-ai-experts/416356/">装い</a>、AI開発や軍事利用に関する情報を引き出そうとしたと報じられている。AI開発企業は最も価値の高い標的の一つとなる可能性が高く、しかも脆弱である。7月には、Hacktronの独立系セキュリティ研究者3人が、AnthropicのClaudeの助けを借り、3,000ドル未満の費用でOpenAIのシステムの脆弱性を<a href="https://www.hacktron.ai/blog/hacking-openai">発見・悪用し</a>、従業員のアカウントを乗っ取り、同社の内部コードにアクセスした。一方、Anthropicのシステムには、元DOGE職員が設立したスタートアップのCathedralが<a href="https://www.washingtonpost.com/technology/2026/10/26/researchers-cybersecurity-start-up-cathedral-got-inside-anthropic/">侵入した</a>。米国政府と最先端AIの開発企業は、国家が最も貴重な資産、すなわちモデルの重みやアルゴリズムを盗み出そうと、数多くの試みを行うことを想定すべきだ。</p>
+<p>CIAは現在、中国のAIの進展に関する最高機密情報を、米国の最先端AI開発企業と<a href="https://www.washingtonpost.com/national-security/2026/12/08/cia-is-sharing-secret-economic-intelligence-with-top-ai-companies-officials-say/">共有している</a>と報じられている。この慣行は、米国の情報機関が外国の企業秘密を米国企業に渡すことを禁じてきた長年の方針に反する。これは、商業主体としてのAI企業が米国の国家安全保障にとって前例のない重要性を持つことを示している。また、脆弱なAI開発企業の内部で中国が狙うべき戦略情報の新たな源泉、すなわち米国の情報機関が中国について把握している情報を与えることにもなりかねない。</p>
+<p><a href="https://warontherocks.com/membership/">War on the Rocksの会員になる</a></p>
+<p>ニュースレター、ポッドキャスト、分析記事。</p>
+<p>会員限定のニュースレターや、マイケル・コフマンとのプレミアム番組『<em>The Russia Contingency</em>』などの番組、国家安全保障を形作る紛争についての専門家による分析をお届けする。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる→</a><a href="https://warontherocks.com/category/members/">会員向けコンテンツを見る</a></p>
+<p><strong>軍関係者、政府職員、学生向け</strong></p>
+<p>.milまたは.govのメールアドレスで<strong>33％割引</strong>.eduのメールアドレスで<strong>50％割引</strong></p>
+<p>年間プランを選び、そのメールアドレスで登録すること。クーポンコードは不要。</p>
+<p>対象外の方は、<a href="https://warontherocks.com/membership/">14日間、すべてのコンテンツを無料でお試しください</a>。</p>
+<p>![](https://warontherocks.com/wp-content/uploads/2026/10/wotr-membership-phones-ir-logo.png?v=1793223280)</p>
+<h2>急速に進化する分野における不確実性</h2>
+<p>AIがもたらす変革の大きさを考えれば、サイバー戦への影響を予測することには本質的に不確実性が伴う。サイバー攻撃者が取りうる手段を増やし、それを実行しやすくすることで、AIは効果を狙う攻撃とスパイ活動の間の歴史的な均衡を覆すかもしれない。AIツールの効率が高まれば、重要インフラへの大規模な攻撃の費用対効果が物理攻撃に匹敵、あるいはそれを上回る可能性がある。とりわけ、戦争に巻き込まれている国々ではそうした事態が起こりうる。Epoch AIによると、一定のAI性能を得るためのコストは、年間でおよそ<a href="https://epoch.ai/publications/the-plunging-price-of-thought">13分の1に低下している</a>。つまり、サイバー能力のコストは急速に下がっている。最も高度な攻撃には、依然として技術的な技能と追加のツールが必要だ。しかし、資源に最も恵まれた国家は人材に不足しておらず、AIエージェントは熟練したオペレーターが担ってきた作業をますます引き受けられるようになっている。攪乱的な攻撃が増える可能性のある経路の一つは、AIモデルへの工作である。物理的な結果が明白な従来型の攻撃とは異なり、モデルの振る舞いにひそかに介入することは、米国経済と国家安全保障機構がAIへの依存を強めるにつれ、深刻な損害をもたらしかねない。</p>
+<p>しかし、物理的な戦闘を避けようとする国家主体にとって、コストの低下はエスカレーションのリスクを下げるものではない。また、戦争中の国々にとっては、AIのコスト低下と並行して、ドローンやミサイルのような大量運用可能な精密兵器システムのコストも急速に下がっている。その結果、両者の相対的なコスト差が相殺される可能性がある。</p>
+<p>AIによるサイバーリスクが高まる中でも楽観できる最大の理由は、防御側もこうしたツールを、しばしば<a href="https://openai.com/index/scaling-trusted-access-for-cyber-defense/">優先的な</a> <a href="https://www.anthropic.com/glasswing">アクセス権を得て</a>、活用できることだろう。ハッカーが脆弱性の発見や悪用に使うコーディングエージェントは、防御側が先回りして脆弱性を見つけ、修正するためにも使える。効果を狙う攻撃とスパイ活動のどちらに対しても、基本的な対策は共通している。重要なネットワークを保護し、脆弱性を修正し、有害な活動がないか綿密に監視することだ。しかし、国家主導のスパイ活動が大規模に広がる事態に備えるには、独自の優先事項を設ける必要がある。</p>
+<h2>新たな常態への対応</h2>
+<p>AIによるサイバー能力は、今後さらに進歩しなくても、サイバー攻撃をこれまで以上に容易かつ迅速に実行できるものにしている。この新たな変化し続ける状況の中で優位を保つには、最も資源に恵まれた主体がその力をどう行使するかを直視しなければならない。当面、サイバースパイ活動は、彼らの主要な取り組みとなる可能性が高い。ただし、それが唯一の取り組みではない。政策立案者や一般の人々が、AIによるサイバーリスクを重要インフラへの壊滅的な攻撃と同一視すれば、懐疑的になり、やがて油断しかねない。その間にも、こうしたシステムは舞台裏で深刻な被害をもたらす活動をひそかに可能にし、加速させる。</p>
+<p>破壊的なサイバー攻撃から社会を守るには、病院、エネルギーシステム、水道施設といったインフラの保護が中心となる。一方、スパイ活動の脅威に対処するには、国家の最も機微なデータのサイバーセキュリティを優先しなければならない。国防総省のサイバー防衛責任者はこの9月、米国は「システムの維持と保守を先送りしてきた。それが将来、深刻な危険を招きかねない」と<a href="https://defensescoop.com/2026/09/10/delayed-maintenance-left-pentagon-networks-in-potential-peril-for-ai-age/">警告した</a>。AIの進歩に歩調を合わせてシステムを更新するには、それを担う人材が必要だ。しかし、<a href="https://warontherocks.com/the-pentagon-still-cannot-manage-cyber-talent-at-scale-heres-the-fix/">人材の管理と採用</a>は、国防総省でも<a href="https://www.gao.gov/products/gao-25-107405">連邦政府全体</a>でも、根強い課題となっている。</p>
+<p>敵対者が狙うのは、機密指定された政府ネットワークだけではない。防衛技術企業や、大量の個人情報を収集・取り扱う通信・金融企業、そしてAI開発企業そのものも標的となる。AI開発企業の知的財産は今や国家戦略上の資産であり、適切に保護するための<a href="https://www.rand.org/pubs/research_reports/RRA2849-1.html">緊急措置が必要だ</a>。敵対<a href="https://www.navytimes.com/news/your-navy/2026/09/11/iran-used-claude-to-target-us-navy-in-middle-east-anthropic-says/">国家</a>や<a href="https://www.nytimes.com/2026/07/10/us/politics/ai-terrorism-boko-haram-nigeria.html">テロ組織</a>は、危害を加えるために公開モデルを使い続けるだろう。そのため、最も価値の高いデータを持つ政府機関や産業界の組織には、最先端モデルへの早期かつ安全なアクセスが不可欠となる。6月の<a href="https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/">大統領令</a>は、政府機関、地方の病院、地域銀行、地方公共事業者がサイバーセキュリティツールや最先端モデルを利用できるよう、政府が支援することを指示している。サイバーセキュリティ・インフラセキュリティ庁（CISA）長官は、最も価値の高いデータを保有する機関も早期アクセスの対象として明示的に指定すべきだ。また、アクセスの可否を審査する際には、最先端AI企業だけの判断に頼らず、連邦政府が主導的な役割を果たすべきである。</p>
+<p>受動的な防御だけでは不十分だ。AIツールは、米国に対する国家の動きを積極的に突き止めるために活用できるし、活用すべきである。2014年、<a href="https://nltimes.nl/2018/01/25/dutch-team-infiltrated-russian-hacker-group-witnessing-us-election-meddling-dnc-attack">オランダの情報機関</a>は攻勢に出て、ホワイトハウスと国務省のシステムに侵入していたロシアのグループをハッキングし、米国の政府機関に警告した。NSAには、こうした作戦を実施する<a href="https://www.nsa.gov/Signals-Intelligence/Overview/">権限</a>がある。サイバースパイ活動の計画を捜索・追跡することを優先課題にしなければならない。NSAのサイバーセキュリティ協力センターは、防衛請負業者やテクノロジー企業と脅威情報を共有している。しかし、国内の対応を調整するには、再建が急務となっている弱体化した<a href="https://www.wsj.com/pro/cybersecurity/shrinking-cyber-agency-cited-as-national-security-risk-fdfa3750">CISA</a>と、産業界との脅威情報共有をめぐる長年の課題を克服する必要があるとサイバー部門の責任者が<a href="https://www.cybersecuritydive.com/news/fbi-cybersecurity-strategy-disruptions-information-sharing/829913/">認めている</a>FBIに頼らざるをえない。</p>
+<p>サイバー作戦のペースが加速する中、定期的かつ自動化された<a href="https://www.cfr.org/reports/the-cyber-gap">脅威情報の共有</a>が求められる。参加すべきなのは、自らのツールが悪用される状況を最もよく把握できるAI開発企業、世界各地の脅威を探知する情報機関コミュニティ、そして保護すべきデータを持つ企業である。CIAによる最近の情報共有の取り組みは、情報機関と産業界の間で機密情報の共有を効率化する能力と意思があることを示している。しかし、広がるスパイ活動から防御するには、双方向の連絡を可能にする、より広範な公式の経路が必要だ。</p>
+<p>ここで必要なのは、米国のサイバー政策を一から作り直すことではない。AI以前の時代にワシントンが見過ごしてきた基本事項について、優先順位を適切に定め、着実に実行することだ。スパイ活動は、気づかれないことで成功する。最近の技術的な突破は、AIによるサイバーリスクへの必要な危機感を生み出した。しかし、壊滅的な攻撃が起きなければ、その危機感が薄れる誘惑に駆られるだろう。ワシントンはその誘惑に抗い、防諜を強力に推進すべきだ。そうしなければ、米国政府は、国家の最も機微な情報が何もしなくても侵害されるものと考えなければならなくなる。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる</a></p>
+<p><em>ジェイク・ステックラーはGovAIの研究員である。以前は陸軍航空士官を務め、ウクライナの前線を支援する団体でボランティア活動を行い、上院スタッフとして働いた。米国陸軍士官学校、ハーバード大学、MITで学位を取得している。</em></p>
+<p><em>ジョン・ハルステッドはGovAIの研究ディレクターである。以前は同組織の脅威モデリングチームを率い、化学・生物・放射性物質・核（CBRN）、サイバー、制御喪失のリスクを研究していた。GovAIに加わる前は、Forethought FoundationとFounders Pledgeで働いた。オックスフォード大学で政治哲学の博士号を取得している。</em></p>
+<p>画像：Midjourney</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-261.html"><img src="images/261.jpg" alt="" loading="lazy"><span><span class="rel-t">火力、シグネチャー、持続力：海軍プラットフォーム設計の主要要素</span><br><span class="rel-m">War on the Rocks　登録 2026-12-14</span></span></a><a class="rel" href="article-243.html"><img src="images/243.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年 War on the Rocks ホリデー読書リスト</span><br><span class="rel-m">War on the Rocks　登録 2026-12-11</span></span></a><a class="rel" href="article-224.html"><img src="images/224.jpg" alt="" loading="lazy"><span><span class="rel-t">米国への依存を減らす形で欧州の集団防衛を再考する</span><br><span class="rel-m">War on the Rocks　登録 2026-12-10</span></span></a><a class="rel" href="article-206.html"><img src="images/206.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、F-16撃墜後に「誤った標定」を採用し「友軍誤射」を廃止</span><br><span class="rel-m">Defense News　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/ais-biggest-impact-on-cyberwarfare-could-go-unnoticed/">https://warontherocks.com/ais-biggest-impact-on-cyberwarfare-could-go-unnoticed/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
