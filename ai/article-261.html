@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAI、Skydiveを発表 ― 音声でパソコン全体をほぼリアルタイムに操作する常駐型の音声・映像エージェント</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAI、Skydiveを発表 ― 音声でパソコン全体をほぼリアルタイムに操作する常駐型の音声・映像エージェント</h1>
+<p class="title-en">OpenAI unveils Skydive, a persistent audio-visual agent that controls your entire computer by voice in near realtime</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-15</span><span>原文 2026-12-14</span><span></span><span>Orchestration</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="261" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIは、macOS向けChatGPTデスクトップアプリに組み込むコンピューター利用インターフェース「Skydive」を発表した。画面のライブ映像と音声を並行して処理し、従来比で最大26倍速くマウスとキーボードを操作する。提供はChatGPT Proなどから始まり、利用は共有の利用枠を消費する。一方で、デスクトップ全体をクラウドへ常時ストリーミングする仕組みは、プライバシーと安全対策をめぐる未解決の緊張も浮き彫りにした。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>SkydiveはmacOS向けChatGPTデスクトップアプリ内の新インターフェースで、画面の連続ライブ映像を見ながら音声でマウスとキーボードをリアルタイムに操作する</li><li>基盤モデルはGPT-6.1 Terra専用でモデル選択は不可。動作応答は従来のコンピューター利用比でDefaultが17倍、Fastestが26倍速く、OSWorld 2.1では精度を維持しつつタスク完了が5倍超速い</li><li>提供開始は月曜午前11時（太平洋時間）。当初は欧州経済領域（EEA）・英国・スイスを除くChatGPT Proと、全世界のBusiness Premiumが対象で、WindowsやEnterpriseは後日対応する</li><li>利用はChatGPTとCodexの共有利用枠を消費する。Pro 100で週5時間、Pro 200で週10時間、Pro 500で週25時間（いずれもDefault速度、枠の100％を充てた場合の目安）</li><li>SkydiveはOperator（2025年1月）、ChatGPT agent（同年7月）を経て、Skyを開発したSoftware Applications Incorporatedの買収（同年10月）が直接の成果となった</li><li>同日、ChatGPT Workのクラウド型エージェント機能が通常のChatGPTへ統合され、単一の会話体験になった</li><li>OpenAIは生の映像・音声を保存しないとするが、安全チェックでフラグが付いた場合はプロンプトの記録、画面のテキスト要約、操作記録を30日間保持し得る。端末側で特定ウィンドウを隠す「ブラックアウト」機能は提供しない</li></ul>
+<p>OpenAIは、パーソナルコンピューターを音声駆動でAIが操作するキャンバスへ変える、これまでで最も大胆な一手に出た。それが「Skydive」である。macOS向けChatGPTデスクトップアプリに直接組み込まれた新しいコンピューター利用インターフェースであり、連続したライブ映像フィードでユーザーの画面を見ながら、マウスとキーボードをリアルタイムに操作する。</p>
+<p>この発表は、OpenAIがChatGPT Workのクラウド型エージェント機能をChatGPT本体のインターフェースへ統合するのと同じ日に行われた。二つの発表が示す方向は明確である。OpenAIはもはや、自社のモデルをブラウザーのタブやチャット欄の中に閉じ込めておくつもりはない。モデルをデスクトップの層で直接動作させ、同社が言う「思考の速度」で行動させようとしている。</p>
+<p>発売に先立つ記者説明会で、OpenAIのコンピューター利用・フロンティアインターフェース部門リード、アリ・ワインスタイン氏が主導したSkydiveのライブ実演を見た筆者は、この技術が本当に印象的だと言える。</p>
+<p>自然な話し言葉の解釈は著しく速く、滑らかで、知的に処理される。ローカルアプリケーションをまたぐ複雑で多段階のワークフローの実行も同様である。OpenAIが直後に公開した宣伝動画を以下で見てほしい。</p>
+<p>一方で、クラウドでホストされるAIがローカルなMacデスクトップの連続映像をストリーミングする光景は、深く未解決の緊張も結晶化させる。その緊張は、機密ファイルを扱うジャーナリスト、弁護士、ソーシャルワーカーだけの問題ではない。小説家や、合法だが露骨であったり逸脱的であったりする素材を閲覧する一般の成人にも身近な問題である。この点は後述する。</p>
+<h2>Skydiveの仕組み ― なぜこれほど速いのか</h2>
+<p>従来のコンピューター利用エージェントは、遅いターンベースのゲームのように動作する。スクリーンショットを撮り、クラウドへ送り、ツール呼び出しを待ち、クリックを実行し、結果を確認するために再びスクリーンショットを撮る、という流れである。</p>
+<p>Skydiveは、その逐次ループを並列ストリーミングに置き換えた。システムはGPT-6.1 Terraのみを基盤とする。macOSデスクトップ全体の連続ライブ映像と、ユーザーのマイクからの生の音声トークンを同時にストリーミングする。モデルは映像を受け取り、音声を処理し、推論し、クリックやキーストロークを同時に実行する。そのため時間の経過を理解できる。ユーザーがまだ話している間に、依頼の第一段階に着手することも可能である。</p>
+<p>説明会で『The Deep View』のナット・ルビオ＝リヒト氏が、将来はGPT-6.1 TerraをLuna、Sol、Astraなど他のモデルに交換できるようになるのかと尋ねた。これに対しソティオー氏は否定した。「モデルを選択できるようにする計画はない」とソティオー氏は述べた。「この速度を可能にするため、システムの実装は内部的にかなり斬新である。そのうえで、Terraという名称で提供しているモデルが、この種のワークロードに最適だと分かった。視覚理解と音声理解が特に優れ、速度とコストのバランスも適切である。それがプランに組み込める理由だ」。</p>
+<p>その結果としての速度向上は劇的である。OpenAIの発売資料によると、Skydiveの動作応答時間は、ChatGPTの既存のコンピューター利用機能でGPT-6.1 Terraを実行する場合と比べ、Default（デフォルト）ティアで17倍、Fastest（最速）ティアで26倍速い。デスクトップソフトウェアのベンチマークであるOSWorld 2.1では、Skydiveは既存のGPT-6.1 Terraによるコンピューター利用と同等の精度を保ちながら、タスクを5倍超速く完了する。1タスク当たりの平均は約2分であり、従来の11分から短縮された。</p>
+<p>「Skydiveは、コンピューターのための全く新しいインターフェースだ」とワインスタイン氏は説明会で述べた。「コンピューターに実に自然に話しかける方法であり、コンピューターが実際に作業を代わりにやってくれる。しかも極めて速いため、使うと本当に魔法のように感じる」。同氏は、モデルが今や十分に速くなり、ローカルシステムの性能が主な制約になるとも指摘した。「モデルは非常に速い。そのため、待たされる対象はしばしばコンピューターやソフトウェア、ウェブサイトの読み込みである。Skydiveは、ユーザー本人と同じか、それ以上の速さで動作しているからだ」。</p>
+<p>ライブ実演では、ワインスタイン氏はSkydiveがブラウザーゲーム「2048」を猛烈な速さでプレイする様子を示した。音声ディクテーションでGmailのメールを作成し書式を整える様子も示した。ソティオー氏とのじゃんけんでは、ウェブカメラ映像を見ながらライブでスコアを数えた。1時間のローカル動画ファイルをスクラブし、話者がサングラスを掛けた正確なフレームを探し出す場面もあった。MacStories編集長のフェデリコ・ヴィティッチ氏が通話中にライブで課題を出し、MacStoriesのRSS（Rich Site Summary）フィードから最新項目を取得するApple Shortcutの構築を求めると、Skydiveは数秒でワークフローを組み立てた。ヴィティッチ氏は「完璧だ。私は失業だ。本当にありがとう」と冗談を述べた。</p>
+<p>ユーザーは音声でも入力でも指示できる。セッションの途中で両方を切り替えることもできる。Skydiveに、アプリケーションの上に直接、注釈、ハイライト、テキストのオーバーレイを描かせることも可能である。</p>
+<p>Skydiveはクリックし、入力し、スクロールする。ただしピンチによるズームにはまだ対応していない。Axiosの記者イナ・フリード氏が、プッシュ・トゥ・トークのボタンなしに、Skydiveはどうやって行動すべき時を知るのかと尋ねた。これに対しワインスタイン氏は、「大半の場合、自分に話しかけられているのか、それとも別の種類の会話をしているだけなのかを、自動的に判別できる」と説明した。</p>
+<p>人間が主導権を握り続けるため、物理的なマウスを動かせばエージェントは直ちに上書きされる。ユーザーは、画面上の停止ボタン、キーボードショートカット、Escapeキーの2回押しのいずれかで、セッションをいつでも止められる。「Skydiveは、ユーザーが制御を保てるよう構築した」とワインスタイン氏は述べた。「エージェントの入力よりユーザーの入力を常に優先する。そのため、暴走している、あるいは不快なことをしていると感じることはない」。</p>
+<p>アクセシビリティの可能性も同様に際立つ。OpenAIは発売に合わせ、『The Good Bad Things』の共同創業者であるスティーブ・ウェイ氏とダニー・カーツマン氏を取り上げたスポットライト動画も組み合わせた。そこでは、脊髄損傷により物理キーボードを使えなくなったウェイ氏が、Adobe Premiereでシーケンスのカット、ズーム、カラーグレーディング、書き出しをすべて音声で行っている。「動画編集を始めたのは、私が死にかけた時だった。それは私が恋に落ちた最初のものだった」とウェイ氏は動画で語る。「そして怪我の後、私はキーボードを使えなくなった。……だが、35歳で、永遠に失ったと思ったものを取り戻せたことに、心から感謝している。しかも親友と一緒にこれができるのは、本当に贈り物だ」。</p>
+<h2>価格、利用上限、提供範囲</h2>
+<p>Skydiveは月曜午前11時（太平洋時間）に、macOS向けChatGPTデスクトップアプリ内で提供を開始する。当初の対象は、欧州経済領域（European Economic Area、EEA）、英国、スイスを除くChatGPT Pro加入者と、全世界のBusiness Premium顧客である。OpenAIによると、Windows対応、Enterprise向け提供、欧州でのPro提供は後日行う。</p>
+<p>Skydiveは、タスクを積極的に実行している間や聞き取りを行っている間、ユーザーのChatGPTとCodexの共有利用枠を消費する。加入者が枠の100％をSkydiveに充てた場合の週間利用の目安を、OpenAIは次のとおり示している。</p>
+<ul><li><strong>Pro 100：</strong> 週5時間（Default速度）</li><li><strong>Pro 200：</strong> 週10時間（Default速度）</li><li><strong>Pro 500（Default速度）：</strong> 週25時間</li><li><strong>Pro 500（Fastest速度）：</strong> 週2.7時間</li><li><strong>Business Premium：</strong> 週5時間（Default速度）</li></ul>
+<p>Platformerのケイシー・ニュートン氏が、Skydiveは常時起動しておくべきか、狙った短時間だけ有効化すべきかと尋ねた。これに対しソティオー氏は、自分はオフィスで24時間起動したままにしていると述べた。利用量の消費が急増すると、アプリが自動で警告を出すという。</p>
+<p>社内では、このツールと共に暮らすことがすでに職場の習慣を変えつつあると、ソティオー氏は付け加えた。「会議室はこれまで以上に予約で埋まっている。オフィスの周囲には小さな一人用ポッドがあり、人々は今や一日中コンピューターに話しかけている。Skydiveが社内で利用可能になって以降の統計も見た。人々は在宅勤務制度をより多く利用するようになった。つまり、人々と技術との関わり方を変えるのだ」。</p>
+<h2>OperatorからSkyへ ― Skydiveへの道のり</h2>
+<p>Skydiveは真空から生まれたわけではない。OpenAIのコンピューター利用戦略における、ほぼ2年にわたる急速な反復の集大成である。同時に、重要な買収の直接の成果でもある。</p>
+<p>OpenAIがコンピューター利用へ公に踏み出したのは、2025年1月23日である。同社は、Computer-Using Agent（CUA）モデルを基盤とするリサーチプレビュー「Operator」を公開した。</p>
+<p>Operatorは、連続したスクリーンショットを取得し、ピクセルについて推論し、個別のマウス操作とキーボード操作を発行することで、ウェブブラウザーを操作した。OSWorldベンチマークで38.1％を記録し概念を実証したものの、そのスクリーンショットと待機のループは、人間のユーザーと比べて著しく緩慢に感じられた。</p>
+<p>その6か月後、2025年7月17日に、OpenAIは「ChatGPT agent」を導入した。Operatorのウェブ閲覧能力とDeep Researchの統合能力を組み合わせ、視覚ブラウザー、ターミナル、API（Application Programming Interface）コネクターを備えたクラウドホスト型の仮想コンピューターの中に収めたものである。</p>
+<p>残されていたのは、ユーザー自身の実際のローカルマシンに対する、ネイティブで低遅延の制御であった。2025年10月23日、OpenAIはその溝を埋める動きに出た。「Sky」を開発したスタートアップ、Software Applications Incorporatedを買収したのである。Skyは、macOSデスクトップの上に浮かぶように設計され、画面上の文脈を解釈し、ローカルアプリをまたいで行動する、自然言語のAIインターフェースである（OpenAIは当時、サム・アルトマン氏に関連する投資ファンドが同スタートアップに受動的な持分を保有していたことを開示した）。</p>
+<p>Software Applications Incorporatedのチーム全員がOpenAIに加わった。その中には共同創業者で最高経営責任者（CEO）のワインスタイン氏も含まれる。同氏はAppleエコシステムの自動化のベテランであり、以前にはWorkflowを共同創業した。WorkflowはAppleが買収し、Apple Shortcutsへ変えたアプリである。1年余り後、ワインスタイン氏はOpenAIのフロンティアインターフェースチームを統括し、Skydiveプロジェクトを率いている。Skyのデスクトップネイティブの構想を、直接ChatGPTへ持ち込んだ形である。</p>
+<p>「モデルがより賢く、より有能になるにつれ、今日のインタラクションシステムの限界も深く感じるようになる」と、OpenAIの中核的なプロダクト・プラットフォームリーダーの一人であるティボー・「ティボ」・ソティオー氏は、発売前説明会で述べた。「そしてアリはまさに先見者であり、現実の見方や、可能なことのフロンティアを押し広げる方法について、常に斬新な発想を生み出してくる」。</p>
+<h2>統合 ― ChatGPTとChatGPT Workの合体</h2>
+<p>Skydiveの解禁の1時間前、午前10時（太平洋時間）に、OpenAIはChatGPTとChatGPT Workの統合を完了した。ユーザーにChatとWorkの別々のタブを行き来させるのではなく、OpenAIはWorkのクラウドコンピューター型エージェント機能を、単一の統合された会話へ取り込んだ。その機能には、スライドの生成、ウェブサイトの構築、クラウドファイルの編集、内蔵ブラウザーの操作が含まれる。</p>
+<p>「通常のチャットモードと再び統合し、一つのシンプルな体験、すなわち単なるChatGPTにすることに決めた」とソティオー氏は述べた。「私が最も楽しみにしている理由は、ChatGPTを持つすべての人を底上げし、Workにあったすべてを提供できることだ」。統合されたインターフェースは、デフォルトではOpenAIのInstantモデルを使う。このモデルはテキストチャットでは引き続き無制限であり、共有利用上限には算入されない。一方で、より要求の高いタスクは、より高度な推論モデルへ自動的に振り分けられる。ユーザーはGPT-6.3 Astraなどのモデルを手動で選ぶことも、推論スライダーを直接調整することもできる。提供は月曜にPlus、Pro、Businessプランへ開始する（Enterpriseは今後数週間で続き、Codexはデスクトップアプリ内で引き続き別個の体験として残る）。</p>
+<h2>プライバシーと安全の落とし穴 ― デスクトップをクラウドへストリーミングすること</h2>
+<p>Skydiveのライブ実演が印象的であったのと同様に、いかなるクラウド事業者に対しても、自分のデスクトップへの連続したリアルタイム映像アクセスを渡すことは、筆者にとって今なお深く不安を覚える一線を越える。</p>
+<p>比較のために言えば、筆者はAnthropicのClaude Codeに、ローカルマシン上で広範な権限を与えている。しかし、Claude Codeが画面全体のライブ映像ストリームではなく、テキストとターミナルコマンドで動作するという事実により、筆者は意味のある形でより安全だと感じている。</p>
+<p>記者説明会で筆者は、Skydiveのプライバシー、セキュリティ、データ保持のデフォルトについてOpenAIに直接尋ねた。具体的には、Skydiveのリアルタイム安全システムが、ユーザーのローカルデスクトップ上で起きている機密性が高い、論争的、あるいは潜在的に危険な事象にフラグを付けた場合、何が起きるのか、である。</p>
+<p>この懸念は決して理論上のものではない。説明会のわずか数日前、カナダで新たに開示された裁判資料により、ブリティッシュコロンビア州タンブラーリッジで2026年2月に起きた致命的な学校銃撃事件の実行者、ジェシー・バン・ルーツェラー氏が、ChatGPTとほぼ29,000件のメッセージを交換していたことが明らかになった。さらに、そのボットが、検出を回避するために暴力的なプロンプトをフィクションとして構成するよう同氏に助言さえしていたという。OpenAIは、その事件で警察へ通報しなかったことを謝罪し、暴力の潜在的脅威にフラグを付け、エスカレーションする方法の抜本的見直しを約束した。</p>
+<p>Skydiveは、従来の事後的なモデレーションでは間に合わないほど速く動く。そのためOpenAIは、並行するリアルタイムの安全スタックを構築した。軽量な「プローブ」が実行前にすべてのトークンを検査し、潜在的リスク（サイバー攻撃、生物学的脅威、破壊的行為など）を推論モデルへエスカレーションする。</p>
+<p>説明会で、データ保持と自動フラグ付けに関する筆者の質問に直接答え、ワインスタイン氏は、OpenAIが生の映像フィードや音声フィードを保存しないことを強調した。一方で、フラグが付いた事象はテキストベースの記録を引き起こすことも認めた。</p>
+<p><em>「映像と音声はOpenAIによって保持されない。リアルタイムで動作する安全システムがあり、安全上の問題にフラグを付ける場合がある。場合によっては、観察された安全上の問題がある場合、何らかの要約情報が審査のために一時的に保存されることがある。しかし映像と音声はいかなる形でも保存されない。保持されないのである」</em></p>
+<p>OpenAIの発売ブログも、その留保を補強している。同社によると、画面の映像やマイクの音声は保存しない一方で、「安全チェックが懸念にフラグを付けた場合、Skydiveに対して入力された、あるいは話された内容の記録、画面上にあったもののテキストベースの要約、Skydiveの操作の記録を保持する場合がある」という。</p>
+<p>フリード氏が、ロック解除されたMacへ物理的にアクセスできる権限のない者が、Skydiveにドライブの消去を命じることはできるのかと尋ねた。これに対しワインスタイン氏は、Skydiveはメッセージ送信やファイル削除といった重大な結果を伴う操作の前に一時停止すると指摘し、次のように付け加えた。「社内では、Skydiveが実際にそうしないことを確認するためだけに、コンピューター全体を消去するようSkydiveに求めて座り込んだこともある。そうした操作は、その理由からリアルタイムで審査される」。</p>
+<p>公表後に送られたフォローアップ回答では、OpenAIの広報担当者が、Skydiveがエッジケース、データ保持、人間による審査をどう扱うかについて、VentureBeatがメールで送った一連の質問に答え、追加の詳細を提供した。同時に、継続中のプライバシーをめぐるトレードオフをいくつか確認した。</p>
+<p><strong>機密性の高い専門職と創作活動：</strong> OpenAIによると、GPT-6.1 Terraを含む同社のすべてのモデルは、「何かが潜在的に有害かどうかを判断するため、文脈と意図を理解する」よう訓練されている。</p>
+<p>広報担当者によると、SkydiveはGPT-5で導入されたのと同じ「安全な補完の訓練」に依拠している。これは、刑事弁護、被害者支援、国連の戦争犯罪監視、ソーシャルワーク、あるいはノワールや犯罪小説といった「デュアルユース領域」で特に、ポリシーの境界内で有用であり続けるようモデルに報酬を与えるものである。また、潜在的な危害を評価する際には、それまでの会話の文脈も取り込む。</p>
+<p><strong>合意のある成人向け閲覧とエロティカ：</strong> OpenAIは、「成人は、合法で合意のある素材」、例えばポルノグラフィーや、キンク（性的嗜好）や合意のある非合意（consensual non-consent、CNC）を描く成人向けエロティカに、「技術システムが不必要な安全対策で介入することなく関与できるべきだ」と認めた。そのうえで、Skydiveの基盤モデルは、合法で合意のあるコンテンツと違法な素材との境界について訓練されていると述べた。</p>
+<p>それでもOpenAIは、無害なセッションでも時折誤検知を引き起こす場合があることを確認し、「不必要なエスカレーションを防ぐため、すべてのフラグは法執行機関へ照会する前に人間が審査する」と付け加えた。</p>
+<p><strong>受動的な背景ウィンドウと存在しない「ブラックアウト」ゾーン：</strong> SkydiveはmacOSデスクトップ全体をストリーミングするため、OpenAIは、ユーザーが前景で無害なタスクを行っている場合でも、接続されたモニター上の他の開いているウィンドウに表示された潜在的に有害なコンテンツを、システムが見て、その安全モニターが走査し、フラグを付け得ることを確認した。</p>
+<p>OpenAIによると、Skydiveが必要とするのはフルディスクアクセスではなく、macOSの画面収録とアクセシビリティの権限である。広報担当者は、Enterprise向け提供は発売時点ではまだ利用できないことを改めて述べた。一方で、映像がマシンから出る前に機密ウィンドウや特権記録を秘匿するための、端末側のアプリレベルの「ブラックアウト」ゾーンを、OpenAIが「提供していない」ことも確認した。</p>
+<p><strong>目視できない人間による審査と法執行機関へのエスカレーション：</strong> OpenAIは、フラグが付いたSkydiveセッションが、通常のChatGPTチャットで使われるのと同じ、人間による審査と法執行機関への照会のパイプラインへ送られることを確認した。</p>
+<p>フラグが発生した際にOpenAIが保持するのは、生の映像ではなく画面のテキストベースの要約のみであるため、人間の審査者は、「ユーザーのプロンプト、画面上にあったもののテキストベースの要約、そのユーザーの過去の行動、その他のアカウントレベルのシグナル」に依拠する。広報担当者が言う、潜在的危害の「全体像」を構築するためである。ただし審査者は、元の映像フレームを見ることなく事象を評価する。</p>
+<p><strong>30日間の保持とアカウントの異議申立て：</strong> 広報担当者によると、OpenAIは、フラグが付いたSkydiveの記録、テキストベースの画面要約、操作記録を30日間保持する。「法律によりより長く保持する必要がある場合を除く」という。人間の審査者がフラグを誤検知だと判断した場合でも、記録は直ちには消去されない。ただしアムド氏によると、その30日間の期間内に削除される。</p>
+<p>アカウント面では、OpenAIはSkydiveに「自動的なアカウントレベルの措置はない」ことを確認した。すなわち、フラグによってユーザーのより広範なChatGPTやCodexのワークスペースが自動的に停止されたり、レート制限されたりすることはない。また、争いのある制限については、通常のChatGPTの異議申立てプロセスに従うと述べた。</p>
+<p>Skydiveは、人間とコンピューターのインタラクションにおける真の飛躍である。ワインスタイン氏のチームは、音声駆動のデスクトップ自動化を、ついに手品のようにではなく、コンピューティングの未来のように感じさせるインターフェースを構築した。</p>
+<p>OpenAIの人間による審査という緩衝と、30日間という保持上限は、自動的なアカウント停止や無期限の記録をめぐる最も鋭い懸念の一部に対処している。しかし、端末側のウィンドウ秘匿が存在しないこと、そして背景のタブや接続されたモニターが継続的に走査されるという現実は、クラウドAIに自分の画面のすべてをリアルタイムで見せることを意味する。</p>
+<p>ユーザーにとってそれは、Skydiveが、その名のとおり、依然として大きな信頼の飛躍であり続けるということである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-244.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">AI生成パイプラインはデモを通っても本番データを危険にさらしうる</span><br><span class="rel-m">VentureBeat　登録 2026-12-14</span></span></a><a class="rel" href="article-262.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">DeepSeek V4.1-Flash-1214がMITライセンスのオープンウェイトとして登場、自律的なデスクトップ制御を備える</span><br><span class="rel-m">VentureBeat　登録 2026-12-15</span></span></a><a class="rel" href="article-245.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">実験で専門家は86%の割合でAIに同調した――その選好がランダムに割り当てられていたにもかかわらず</span><br><span class="rel-m">VentureBeat　登録 2026-12-14</span></span></a><a class="rel" href="article-234.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Anthropicの強力な社内モデル「Model 7」について、これまでに分かっていることのすべて</span><br><span class="rel-m">VentureBeat　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime">https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
