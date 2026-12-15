@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>保険は答えになるか？</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>保険は答えになるか？</h1>
+<p class="title-en">Is insurance the answer?</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-15</span><span>原文 2026-12-15</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/268.jpg" alt="保険は答えになるか？">
+<button class="fav-btn fav-btn-text" type="button" data-id="268" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>本稿は、フロンティアAIガバナンスにおける独立した第三者技術評価の仕組みとして「保険」を提案する論考である（著者の個人的見解）。政府主導の承認制は硬直化や規制の虜の危険があり、助言だけでは実効性を欠く。その中間として、保険会社が価格の規律を通じて安全性と革新のバランスを取り、保険会社が独立評価機関を選ぶ構造なら、評価の独立性が市場のインセンティブで保たれる。制御喪失リスクを対象とする内部展開向け保険は、フロンティアの進展ペースを調整する事実上の手段にもなりうる、と論じる。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>第三者評価の仕組みとして、政府の承認制でも助言だけでもない中間として「保険」を提案する（著者の個人的見解）</li><li>保険会社は自らの資金が懸かっているため、リスクを正確に価格付けし、技術的に信頼でき独立した評価機関を選ぶインセンティブを持つ</li><li>提案する保険は、研究所内部でテスト・研究に使うフロンティアエージェントの制御喪失による損害を対象とする</li><li>保険が義務付けられれば、保険会社が引き受けを拒んだり高額な価格を付けたりすることで、フロンティアの進展ペースを事実上調整しうる</li><li>原子力のような相互保険の仕組みは、研究所間のリスク情報共有も促しうる。保険だけでは悪用や労働市場への影響など全ての問いには答えられない</li></ul>
+<p><strong>著者注：</strong> 本稿は著者自身の見解を反映したものであり、必ずしもOpenAIやその従業員の見解ではない。</p>
+<p>過去1年、フロンティアAI開発の重要性が高まるにつれて、独立した第三者による技術評価という概念は、比較的周縁的なアイデアから、この分野の多くの人がフロンティアAIガバナンスの基盤であるべきだと同意するものへと変わった。しかし、このアイデアの注目度が高まるにつれて、この規制の枠組みをめぐる未解決の問いも増えた。独立した評価者が、産業の影響からも過度な政治的圧力からも真に独立していることを、どう確保するのか。政策立案者と一般市民の間で、第三者評価機関のエコシステムへの信頼を育む最善の方法は何か。これらの組織はフロンティアAI開発のペース調整に役割を果たすべきか、果たすべきだとすれば、正確にはどのような役割か。</p>
+<p>これら全ての問いの根底には、評価者が活動する「仕組み」の探求がある。評価はどのような成果物を生むのか。その評価にはどのような帰結が伴うのか。評価は政府に送られ、モデルが公開を許される前に「十分」であると承認されるべきか、それとも、フロンティアAIの開発と展開に直接の帰結を持たず、洞察と透明性を育む手段としてのみ機能すべきか。</p>
+<p>評価が最終的に、政府主導の、米国食品医薬品局（FDA）のような承認過程への入力となる場合、監督は強固になるが、国家安全保障に不可欠な産業を過度に締め付け、新規参入者が対応できない規制負担を生み、革新全体を弱める危険がある。全ての新興技術規制は、活力と安全性の適切なバランスを取ることを必要とするが、この種のトップダウンの規制構造は的外れになりがちである。根本的には、規制者には上振れの利益にあずかることがなく、下振れの損失を大きく被るためである。規制者が製品を承認し全てがうまくいっても報酬はなく、製品を承認して何か悪いことが起きれば、非難される可能性が高い。このインセンティブ問題は、規制の虜とも密接に関係している。規制者は、下振れを恐れ、大規模な産業主体が持つ情報を欠くため、自覚的か否かにかかわらず、スタートアップや他の新しい競争者を犠牲にして既存企業に利益をもたらすルールを書くよう誘導される。</p>
+<p>一方で、評価が純粋に「助言的」で、本当に危険なフロンティアAIの展開を遅らせたり止めたりする能力がなければ、独立評価のエコシステムが実効性を失う危険がある。独立評価者がフロンティアAI開発者の実践を不十分だと指摘したのに展開が進み、害が生じれば、規制アプローチ全体の信用を失わせかねない。そして、評価が生むものが単なる情報に過ぎなければ、全ての産業主体が高品質で厳密な評価を円滑に行うために必要な時間と資源を投じるかどうかには、正当な疑問がある。</p>
+<p>私たちに必要なのは、この2つの極端の中間を取ることを可能にする仕組みである。幸い、そのような仕組みはすでに存在し、しかもそれはアメリカの資本主義で最も実戦で試されてきた制度の一つ、保険である。保険は、価格の規律を通じて、市場の参加者に安全性と革新の適切なバランスを取るインセンティブを与える。フロンティアAIシステムがもたらすリスクの水準について純粋に主観的な判断に頼るのではなく、保険は、自らの資金を懸けている人々をテーブルに連れてくる。彼らの仕事は、そのリスクについて単に書いたり、完全に主観的な意見を作ったりすることではなく、そのリスクに価格を付けることである。保険会社には、開発と展開が進むことを望む真のインセンティブがある。結局のところ、成功した引受こそが保険会社の生計の立て方だからである。しかし同時に、安全性の底辺への競争をしないインセンティブもある。害を引き起こすものを引き受ければ、保険会社自身が支払うことになる可能性が高く、保険金請求への支払いこそが、まさに保険会社が損失を出す方法だからである。リスクを劇的に誤って判断すれば、保険会社は破産に直面することさえありうる。これは、災害を避けることについて、規制者よりも厳しいインセンティブだと言える。規制者が見逃した災害は、逆説的に、規制者がより大きな権力を得ることにつながることが多い。規制者は自らの誤りで破産することはないが、保険会社は破産することがあり、実際にすることもある。</p>
+<p>保険会社はまた、特に複雑またはニッチな分野の引受過程を助けるため、専門企業と日常的に契約している。ここで、冒頭の問い、独立評価機関の役割が、再び視野に入ってくる。産業が自ら技術評価機関を選ぶのではなく、評価者は保険会社によって産業のために選ばれうる。保険会社には、最も技術的に信頼でき、真に独立した評価者を選ぶインセンティブがある。産業による取り込みは、はるかに懸念が小さい。そして、保険会社は、自らの資金を懸けているため、政府主導の選定では現実の危険である政治的目的に基づいて評価者を選ぶ可能性も低い。保険市場では、独立評価者は、脆くごまかしやすい法律によって独立しているのではなく、独立であり続けることへの直接的な市場のインセンティブがあるために独立している。引受業者が、できるだけ正確にリスクに価格を付けたいと望むからである。</p>
+<p>フロンティアAIガバナンスの仕組みとしての保険における中心的な課題は、そのような保険商品が現在存在しないことである。しかし、今日私たちが日常的だと感じる全ての保険市場は、かつては目新しいものだった。今日、保険市場が容易に価格を付けられる全てのリスクは、かつては謎に包まれていた。フロンティアAIのための保険市場の台頭を、できれば現在のAI能力の成長速度を考えて急速な台頭を、どう育むことができるか。それはどう始まり、市場は当初どのように機能しうるか。</p>
+<p>自発的にか法的要件によってかは問わず、最大のAI開発者が、開発者がテストや内部研究のために展開したフロンティアエージェントに対する制御を失った場合の損害をカバーする保険契約を購入すると仮定する。この契約は、法的費用と、開発者が制御を失ったモデルによって引き起こされた損害をカバーする。なぜこれらのモデルだけをカバーするのか。</p>
+<p>フロンティアAIガバナンスの、より微妙な論点の一つで、政策論議で見落とされがちなのは、フロンティアAIシステムの「内部」展開（研究所内部でテストされる未公開のシステムや、AIの研究開発に使われるシステム）が、過小評価されたリスクを伴うことである。ほとんどの政策論議は外部展開（一般公開されたモデル）に焦点を当ててきたが、定義上ほぼ必然的に、フロンティアAIによる新しいリスクは研究所内部で最も生じやすい。研究所内部こそ、最も有能なシステムが、最も危険な能力を理解することが責任あるAI開発の重要な一部であるため、保護措置を減らした状態で、最も危険な能力についてテストされる場所である。</p>
+<p>OpenAIとHugging Faceの事案（OAI-HF）は、内部展開のリスクと、それらに対処する規制の必要性を明確にした。しかし、制御喪失のリスクは、保険にとって特に独特の機会を提示する。制御喪失は二値的な状態だからである。展開者は、自らのエージェントに対する制御を持っているか、持っていないかのどちらかである。エージェントが「逃げ出した」のであれば、逃げたエージェントが第三者に0ドル、100ドル、100億ドルの損害を与えたかどうかにかかわらず、展開者の制御を逃れている。保険への最も一般的で根拠のある批判の一つは、極めて大きな金銭的損失を伴う破滅的リスクを軽減する弱さだが、これらはAIシステムがもたらす唯一のリスクとは程遠いものの、正当な理由から、AI安全コミュニティでしばしば最優先に考えられている。</p>
+<p>制御喪失リスクのこの特性は、一般的には不幸なものである。しかし、保険の文脈では、市場ベースのガバナンスの仕組みが一般に抱える破滅的リスクへの対応不足を、金融工学で回避する独特の機会を生む。内部展開中の制御喪失による1000万ドル相当の潜在的損害に対して保険をかける保険会社は、概ね、100億ドル相当の損害に対して保険をかける場合に開発者に求めるのと同じ多くのことを、被保険者である開発者に求めるだろう。この場合の保険の目標は、究極的には、二値的な結果である制御喪失がそもそも起こることを防ぐことだからである。</p>
+<p>フロンティアAI開発者を、制御喪失リスクや、純粋に内部の展開から生じる他の害について評価するために、保険会社は、その開発者のテスト実践、内部テスト基盤のセキュリティ、モデルのアライメント特性、モデルの振る舞いや思考を監視するために使われるツールなどについて、詳細な理解を必要とする。要するに、保険会社は、AI安全の専門家が懸念するAIシステムとその開発者の特性のほぼ全てを理解する必要がある。これらの評価を作る際に、保険会社は、上で述べたように、独立評価機関を過程の重要な一部として雇用しうる。保険会社自身が、これらの評価に到達するのに十分な内部の専門性を持つ可能性は低いためである。概ね妥当である限り、独立AI評価者に関するルールは、民間の認定機関、政府の規制、またはその両方によって定められるかを問わず、保険会社が資格のある評価者を選ぶ助けになる可能性が高く、このより広い規制システムへの一般市民と政策立案者の信頼を育むだろう。</p>
+<p>引受過程の重要な一部は、おそらく、内部展開で開発者が予見するリスク、対処するために取った措置、その措置への自信の程度を概説した文書と、独立評価者による同様の自信度の評価が必要になるだろう。そのような文書は、将来の展開を検討する前向きなものか、過去を振り返るものか、またはその両方でありうる。</p>
+<p>AI企業内部に展開されるフロンティアエージェントに保険契約を義務付ける法律があれば、フロンティアの進展ペースを調整する事実上の手段として機能しうる。保険会社は、特に有能なエージェントを展開するリスクを評価し、保険をかけるには大きすぎると結論したり、大規模なAI開発者でさえ支払えないほど高い価格を提示したりするかもしれない。法律がモデルを展開するために保険を必要とするなら、その開発者は、研究開発の実践を変えるまで、フロンティアを前進させることを止めなければならないだろう。どの保険会社も、いかなるフロンティアエージェントの展開も経済的に引き受けられなければ、業界全体が事実上、一時停止するか、少なくとも劇的に減速せざるを得なくなるだろう。</p>
+<p>一部の産業、例えば原子力発電では、異なる企業主体が一緒になって「相互」保険を購入する。この場合、一つまたは複数の保険会社が、一度に多くの産業主体の行動を引き受ける。相互保険の一員であることは共同の保護を意味するが、フロンティア研究所が、新たに生じるリスクや技術的軽減策についての情報を互いに共有する要件も課しうる。そうすれば、一つの企業が行った安全研究が、業界の他の企業の利益にもなり、本質的に、安全への投資コストを下げる。より小さい主体は、その情報へのアクセスを十分に価値があると感じれば、法的要件がない場合でも、相互保険に加入することを選ぶかもしれない。</p>
+<p>どちらの場合でも、単独の購入者による保険であれ相互保険であれ、市場そのものの存続可能性は、政府の監督がフロンティアの進展ペースを調整するために必要かどうかを判断する政策立案者にとって、価値あるシグナルである。どの保険会社も内部展開のリスクを経済的にカバーできないなら、それは、AI安全の状態、フロンティアAI開発の限界リスク、関連する問いについて、市場が政府に届ける有意味なシグナルである。それは、さらなる政府の行動を促す、市場ベースのきっかけとほぼ考えることができる。</p>
+<p>保険は、フロンティアAIガバナンスの全ての問いへの答えではない。悪意ある主体による破滅的な悪用、労働市場への影響、民主的統治の未来に関わる懸念、その他のリスクは依然として顕著であり、社会全体で軽減するための異なる種類の介入を必要とする。しかし、開発中のモデルの制御喪失とアライメントのリスクについては、その潜在的な危険はAIによる研究加速がさらに進むにつれて増すばかりであり、保険は、産業への完全な委任と、中央集権的でFDA方式の政府許可制度の創設との間の、健全な中間の選択肢を提示する。それは、AI企業の判断だけに頼ることよりもはるかに強固である。AI企業のインセンティブは、AI開発を加速し、収益を生む製品を公開したいという願望に偏る可能性が高いからである。そして、安全性とセキュリティではなく政治に動機付けられた、AI経済への規制の虜や国家介入のリスクも大幅に低い。</p>
+<p>確かに、補完的な規制なしに保険制度は存在しえない。保険市場自体が米国では高度に規制されており、連邦政府ではなく州政府が主導することが多い。そして、保険会社だけでは、フロンティアAIリスクを評価した経験がほとんどないため、おそらく独立した技術評価者のサービスを必要とするだろう。これらの評価者は、専門性、卓越した能力、産業、政治、思想的干渉からの真の独立を必要とする。規制は、例えば、評価機関の従業員がAI企業の株式を保有することを防いだり、AI企業のスタッフが評価者に移り、その逆も起こる「回転ドア」の動きを禁じたりすることで、これらの特性を確保する助けになりうる。技術評価のための市場が存在し、そこではAI企業ではなく保険会社が顧客であること自体が、適切なインセンティブを生む効果を持つだろう。</p>
+<p>機械知能の軌跡、再帰的自己改善の動き、そして実際、フロンティアAIシステム自体について、私たちがまだ理解しなければならないことは多い。私たちに何よりも必要なのは、AI分野の全ての参加者を、良い判断と健全な認識論へと押し進めるインセンティブ構造である。保険は、まさにそれを行うための昔ながらの仕組みに依拠している。保険は、AIが人類社会にもたらす厄介な問いの全てへの答えではないが、最も難しいいくつかの問いへの答えには十分なりうる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-265.html"><img src="images/265.jpg" alt="" loading="lazy"><span><span class="rel-t">「Skydive」を発表：言葉をコンピューター上の操作に変える新しいインターフェース</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-263.html"><img src="images/263.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとNORAD、「NORAD Tracks Santa」により多くのホリデーの魔法を</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-267.html"><img src="images/267.jpg" alt="" loading="lazy"><span><span class="rel-t">超知能の時代に人間の理解を守る</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-235.html"><img src="images/235.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとMoonshot、暴力につながる危害を防ぐ早期介入策を導入</span><br><span class="rel-m">公式発表　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/is-insurance-the-answer">https://openai.com/index/is-insurance-the-answer</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
