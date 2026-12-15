@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>「Skydive」を発表：言葉をコンピューター上の操作に変える新しいインターフェース</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>「Skydive」を発表：言葉をコンピューター上の操作に変える新しいインターフェース</h1>
+<p class="title-en">Meet Skydive</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-15</span><span>原文 2026-12-15</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/265.jpg" alt="「Skydive」を発表：言葉をコンピューター上の操作に変える新しいインターフェース">
+<button class="fav-btn fav-btn-text" type="button" data-id="265" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>OpenAIは、言葉をコンピューター上の操作に変える新しいインターフェース「Skydive」を発表した。話すか入力するかで指示すると、ChatGPTの既存のコンピューター利用機能より10倍超速く、リアルタイムに操作を実行する。macOS版ChatGPTデスクトップアプリで、欧州経済領域（EEA）・英国・スイスを除く全世界のProユーザーと、全世界のBusiness Premiumユーザー向けに提供を開始した。OSWorld 2.1ではタスク所要時間が従来の約11分から約2分へ短縮された。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>Skydiveは画面を見てクリック・入力・アプリ操作を行う。音声でも操作でき、作業を見ながらフィードバックや方向転換ができる</li><li>応答時間はDefaultティアで17倍、Fastestティアで26倍高速。OSWorld 2.1のタスクは約11分から約2分へ短縮（人間の中央値は1.6時間）</li><li>基盤はGPT-6モデルファミリーのコンピューター利用の速度・精度・アライメントの進歩。スクリーンショット往復方式ではなくデスクトップのライブ映像を連続送信する</li><li>画面・映像・音声は保存しない。安全対策はリアルタイムにチェックし、不安全な操作を事前に止められる</li><li>利用枠：Pro 100は週5時間、Pro 200は週10時間、Pro 500はDefaultで週25時間・Fastestで週2.7時間、Business Premiumは週5時間</li></ul>
+<p>Skydiveは、言葉を操作に変える、コンピューターのための新しいインターフェースである。話すか入力するかでやりたいことを伝えるだけで、それがリアルタイムに実行される様子を見られる。速度はChatGPTの既存のコンピューター利用機能の10倍超である。SkydiveはmacOS版ChatGPTデスクトップアプリから利用できる。</p>
+<p>Skydiveを使えば、画面に何が表示されているかを見て、クリックし、入力し、デスクトップ上のアプリを移動できる。何をしているかを見守り、フィードバックを与え、途中で方向を変えることもできる。音声で使う場合は、話しかけるだけでコンピューター上のあらゆるタスクを実行できる。</p>
+<p>Skydiveの速度により、アイデアの速さで作業できる。創造的な判断は利用者が下し、実行はSkydiveが担う。アイデアが形になっていく様子を見ながら、いつでも介入して誘導したり、磨き上げたり、全く新しい方向へ進めたりできる。Skydiveは画面の上にグラフィックスを重ねて表示し、自分が何をしているかを知らせたり、簡単なビジュアルを描いたり、共同作業中のアプリに注釈を付けたりもできる。</p>
+<p>これを可能にしたのは、GPT-6モデルファミリーによる、コンピューター利用の速度、精度、アライメントにおける最近の進歩である。これらのブレークスルーにより、Skydiveは複雑なタスクを人間が要する時間の何分の一かで完了できる。</p>
+<p>Skydiveは本日、macOS版ChatGPTデスクトップアプリで提供を開始する。対象は、欧州経済領域（EEA）、英国、スイスを除く全てのProユーザーと、全世界のBusiness Premiumユーザーである。これらの地域のProユーザーとWindowsへの提供にも取り組んでいる。</p>
+<h2>ライブストリームでSkydiveの詳細を知る</h2>
+<p>Skydiveを初めて使うには、ChatGPTデスクトップアプリの左下隅、プロフィールの右にある新しいアイコンをクリックする。</p>
+<p>その後は、ChatGPT内のSkydiveアイコン、ドック内の同じアイコン、またはキーボードショートカットのいずれかで、いつでもセッションを開始できる。</p>
+<p>作業を始めるには、やってほしいことを伝えるだけである。入力でも音声でもよく、素早く自然な共同作業ができる。Skydiveは利用者のペースについてこられ、リクエスト全体を説明し終える前に、タスクの最初のステップに着手し始めることも多い。同じセッションの中でテキストと音声を切り替えることもできるため、どちらか一方のやり方に縛られることはない。</p>
+<p>Skydiveは、画面の上に重ねて表示されるテキスト、描画、注釈でも利用者とコミュニケーションできる。これによりソフトウェアとの全く新しい関わり方が可能になる。例えば、写真編集ツールでレイヤーマスクの使い方を教えてほしいと頼めば、画面上のどこをクリックすべきかを丸で囲んで示せる。画面上のテキストで応答することもでき、ターン制の音声よりも速く反復できる。言葉の表示方法をカスタマイズすることも可能で、背景やテキストの色を変えるようSkydiveに頼むだけである。</p>
+<p>Skydiveは、画面上の停止ボタンをクリックするか、エスケープキーを2回押すか、セッション開始時と同じキーボードショートカットを使うことで、いつでも即座に停止して終了できる。</p>
+<p>発売時点で、Skydiveにアクセスできる全てのChatGPTユーザーは、Defaultのモデル速度でこの機能を使える。ChatGPT Pro 500のユーザーは、コストは増えるがさらに高速なFastestも利用できる。Skydiveは、操作を実行している間や聞き取りをしている間、既存のChatGPTとCodexの利用枠を消費する。各プランで割り当ての全てをSkydiveに使った場合に利用できる時間は次の通りである。</p>
+<ul><li><strong>Pro 100：</strong> 週5時間</li><li><strong>Pro 200：</strong> 週10時間</li><li><strong>Pro 500（Default）：</strong> 週25時間</li><li><strong>Pro 500（Fastest）：</strong> 週2.7時間</li><li><strong>Business Premium：</strong> 週5時間</li></ul>
+<p>詳細はヘルプセンターを参照されたい。</p>
+<p>Skydiveのマウスの速度もカスタマイズできる。カーソルの動きやクリックなどの活動を追いやすいよう遅くしたり、Skydiveが可能な限り速くマウスを動かせるよう速くしたりできる。</p>
+<p>Skydiveは、AIがコンピューターを操作する最速の方法であり、フロンティアモデルに期待される高い精度と知能を維持している。操作速度を測るため、モデルが新しい情報を見て、それに基づいてどれだけ速くクリックできるかをテストした。その結果、Skydiveの応答時間は、既存のChatGPTのコンピューター利用（FastティアのGPT-6.1 Terra）で同じモデルを使う場合と比べて、Defaultティアで17倍、Fastestティアで26倍高速だった。</p>
+<p>実作業をどれだけこなせるかを理解するため、デスクトップソフトウェアでタスクを完了するようAIに求めるベンチマーク、OSWorld 2.1で評価した。タスクにかかる時間と、タスクが正常に完了したかの両方を見た。</p>
+<p>精度は既存のChatGPTのコンピューター利用機能における同じモデル（GPT-6.1 Terra）と同程度だった一方、Skydiveは1タスクあたり約2分で、従来の11分と比べて5倍超速くタスクを完了した。参考までに、報告されている人間の所要時間の中央値は1タスクあたり1.6時間である。</p>
+<p>Skydiveを可能な限り速くするため、コンピューター利用の実装のあらゆる部分を土台から作り直した。推論スタックを最適化し、リアルタイムの音声と画像を可能な限り速くモデルへストリーミングできるようにした。また、モデルとコンピューターをつなぐソフトウェアも、速度とリアルタイム制御を重視して再構築した。</p>
+<p>従来のコンピューター利用では、モデルはスクリーンショットを求め、それをモデルへ送り、操作の後に何が起きたかを見るために新しいスクリーンショットを求める、というループで動作していた。Skydiveは代わりに、デスクトップ全体のライブ映像フィードを送るため、モデルは操作の実行中も含め、画面を継続的に見られる。Skydiveに声で話しかけると、声は音声トークンのストリームとしてそのままモデルに入る。Skydiveアプリからの画像、映像、音声は、決して保存も保持もされない。</p>
+<p>これらの更新により速度が大幅に向上し、モデルに時間の経過の理解が与えられ、リアルタイムの音声・映像による共同作業の新しい機会が生まれる。</p>
+<p>Skydiveは非常に速く操作できるため、安全システムもそれに追いつけるよう再設計した。セーフガードは、Skydiveが言おうとしていることや行おうとしていることをリアルタイムでチェックできる。何か安全でないものが見えれば、セーフガードは応答をブロックしたり、操作が起こる前に止めたりできる。</p>
+<p>プライバシー保護のため、Skydiveアプリの利用中、画面の画像や映像、マイクからの音声は、いかなる理由でも保存しない。ただし、Skydiveへの指示や発言のトランスクリプト、画面にあったもののテキストベースの要約、安全チェックが懸念を示した場合のSkydiveの操作の記録は保持する場合がある。</p>
+<p>Skydiveは利用者と一緒に働くよう作られている。カーソルの速度を調整したり、割り込んだりできる。Skydiveは常にエージェントの入力より利用者の入力を優先するため、マウスを動かせばいつでも主導権を取り戻せる。また、メッセージの送信やファイルの完全な削除など、特定の操作を行う前には、利用者の確認を求めて数秒間停止する。</p>
+<p>詳細は、GPT-6.1 TerraシステムカードのSkydiveの付録で確認できる。</p>
+<p>Skydiveも、利用者と同様に、アプリやウェブサイトの応答を待たなければならない。ページの読み込みが遅かったり、アプリのプレビューの描画に時間がかかったりすれば、Skydiveの速さが制限される場合がある。一部のアプリは、利用者が操作できる速さに制限を設けている場合もある。今後も製品の改良と改善を続けていく計画である。</p>
+<p>Skydiveは本日、macOS版ChatGPTデスクトップアプリで提供を開始する。対象は、欧州経済領域、スイス、英国を除く全てのProユーザーと、全世界のBusiness Premiumユーザーである。</p>
+<p>試すには、Mac版ChatGPTデスクトップアプリを最新版に更新されたい。</p>
+<p>長い間、アイデアを画面に載せるには、どのソフトウェアを開き、どのボタンをクリックし、どのショートカットを使うかを知っている必要があった。Skydiveは、誰もがコンピューターを操作し、あらゆるソフトウェアを使えるようにする。暗記している手順を担ってワークフローを加速し、試したことのない手順を教え、まさに望むときに主導権を握る自由を与える。</p>
+<p>Skydiveが人々をどう力づけるかについては、ダニー・カーツマンとスティーブ・ウェイの話を聞いてほしい。2人は親友でありクリエイターで、障害の物語を書き換えることに取り組むプラットフォーム「The Good Bad Things」の共同創設者である。2人はユーモアとストーリーテリング、臆することのない対話を通じて、世界が障害を見る目を変え、未来は障害者のものであることを示そうとしている。（訳注：原文末尾の紹介文はここで終わっている）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-268.html"><img src="images/268.jpg" alt="" loading="lazy"><span><span class="rel-t">保険は答えになるか？</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-263.html"><img src="images/263.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとNORAD、「NORAD Tracks Santa」により多くのホリデーの魔法を</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-267.html"><img src="images/267.jpg" alt="" loading="lazy"><span><span class="rel-t">超知能の時代に人間の理解を守る</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-235.html"><img src="images/235.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAIとMoonshot、暴力につながる危害を防ぐ早期介入策を導入</span><br><span class="rel-m">公式発表　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/meet-skydive">https://openai.com/index/meet-skydive</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
