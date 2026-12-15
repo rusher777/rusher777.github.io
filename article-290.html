@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米空軍、射程1,000マイルの空対空ミサイル計画を加速</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米空軍、射程1,000マイルの空対空ミサイル計画を加速</h1>
+<p class="title-en">USAF Accelerating 1,000-Mile-Range Air-To-Air Missile Program</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-16</span><span>原文 2026-12-14</span><span>Joseph Trevithick</span><span>air</span></div>
+<img class="hero" src="images/290.jpg" alt="米空軍、射程1,000マイルの空対空ミサイル計画を加速">
+<button class="fav-btn fav-btn-text" type="button" data-id="290" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>米空軍は、最低でも射程1,000海里の新型空対空ミサイル「空軍長射程兵器（AFLRW）」計画について、非伝統的な防衛企業やサブシステム・部品の供給企業の参入障壁を下げ、供給企業の裾野を広げるため、2027年2月9日に非機密の産業界連携会合を開催すると発表した。射程は現行のAIM-120の約10倍に相当し、発射母機を敵の長射程防空網の外にとどめたまま、早期警戒管制機や空中給油機などの高価値な航空資産を攻撃する能力が期待される。主契約企業、サブシステム供給企業、重要技術要素の供給企業の3階層で参加を募っており、インクリメント2の存在も明らかになった。全文翻訳をOBJECTに保存しました。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>AFLRWの最低射程は1,000海里で、現行AIM-120の約10倍、開発中のAIM-260をもはるかに上回る</li><li>2027年2月9日に非機密の産業界連携会合を開催し、非伝統的企業を含む供給企業の裾野拡大を図る</li><li>推進分野では空気吸入式エンジンと固体ロケットモーターの双方が対象で、推力偏向能力も重視される</li><li>GPSが使えない環境での航法のため、天測・光学追尾補助装置や受動RF方向探知も求められている</li><li>標的は早期警戒管制機や給油機などの高価値資産で、中国のA2/AD圏への対処と長距離キルチェーンの構築が前提となる</li></ul>
+<h2>米空軍、射程1,000マイルの空対空ミサイル計画を加速</h2>
+<p>著者：Joseph Trevithick</p>
+<p>掲載日：2026-12-14T18:38:11</p>
+<p>出典：https://www.twz.com/air/usaf-accelerating-1000-mile-range-air-to-air-missile-program</p>
+<p>米空軍は、最低でも1,000海里先の目標に到達できる新型空対空ミサイルの一部を担当する、潜在的な供給企業の裾野を広げようとしている。これにより、現在「<a href="https://www.twz.com/air/usaf-wants-air-to-air-missile-with-a-whopping-1000-mile-range">空軍長射程兵器</a>」（AFLRW）と呼ばれる計画の実用化に向けた「意欲的な」日程を達成したい考えだ。少なくとも、第2の開発スパイラルに関する計画も明らかになった。超長射程のAFLRWは、発射母機を敵の長射程防空網の射程外にとどめたまま、<a href="https://www.twz.com/air/hunt-for-anti-radiation-missile-that-can-down-enemy-radar-planes-kicked-off-by-navy">重要な空中早期警戒管制機</a>のほか、空中給油機などの高価値な航空資産を攻撃する新たな機会をもたらす。</p>
+<p>「空軍長射程兵器（AFLRW）計画室は、非伝統的な防衛関連企業やサブシステム／部品の供給企業の参入障壁を下げ、納入までの期間を可能な限り短縮して、空軍長官（SecAF）が掲げる意欲的な調達日程の目標を達成するため、2027年2月9日に非機密の産業界連携会合を開催する」と、<a href="https://sam.gov/workspace/contract/opp/84e5626fc16b447e883867403732ab3a/view">本日オンラインで公開された調達公告</a>は述べている。AFLRW計画の具体的な日程は、まだ公表されていない。</p>
+<p>まず射程を比較すると、少なくとも1,000海里の射程を持つ空対空ミサイルは、現行型の<a href="https://www.twz.com/category/aim-120-amraam">AIM-120先進中距離空対空ミサイル</a>（AMRAAM）の約10倍の射程を持つことになる。主力のAIM-120は、われわれが把握する限り、現在米空軍が保有する空対空ミサイルの中で最も射程が長い。空軍と米海軍がAMRAAMの後継として共同開発中の<a href="https://www.twz.com/air/secretive-aim-260-air-to-air-missile-finally-breaks-cover">AIM-260A統合先進戦術ミサイル（JATM）</a>は射程が延びるものの、AFLRWが目指す1,000海里には遠く及ばない。</p>
+<p>試験でAIM-120 AMRAAMを発射する米空軍のF-35A戦闘機。<em>USAF</em></p>
+<p>AFLRWが<a href="https://www.twz.com/air/usaf-wants-air-to-air-missile-with-a-whopping-1000-mile-range">初めて公になったのは6月</a>だった。空軍ライフサイクル管理センター（AFLCMC）の兵装総局（EB）が、産業界の代表者を集めた機密会合を開く計画を発表したのである。その会合は8月に予定されていた。発表ではミサイルの空対地型の可能性にも触れられたが、計画の当初の焦点は空対空能力だとされていた。当時公表された要件は、最低射程を1,000海里とすることだけだった。AFLCMCは11月にも要件に関するAFLRWの調達公告を出したが、その詳細は管理対象非機密情報（CUI）に指定され、一般には公開されなかった。</p>
+<p>今回の公告によれば、「AFLRWチームは、複雑なシステムを個別のハードウェア部品に分け、供給企業が主契約企業に自社の能力を直接示しやすくすることを目指している。AFLRW計画室は企業間の連携を仲介したり、提携先を指定したりするのではない。所定の様式によるプレゼンテーションを用意した、枠組みのある非機密の場を提供し、企業同士が直接つながるのを後押しするだけだ」。</p>
+<p>付属文書では、「参加者の区分と技術上の重点分野」が3つの「優先階層」に分けられている。対象は、主契約企業、サブシステム供給企業、重要技術要素（CTE）の供給企業だ。</p>
+<p>文書によれば、第1階層に属するのは「システム全体の納入、組み立て、統合を担う能力を実証した大手防衛企業およびシステムインテグレーター」である。「主契約企業は、システムの開発ロードマップと、インクリメント2に向けた現在のサプライチェーン上の需要動向を説明できるよう準備しておかなければならない」。</p>
+<p>第2階層で関心の対象となるサブシステム分野は、推進、通信・処理、弾頭・作動機構、そして他の3分野に該当しないその他の項目に分けられている。推進分野では、空気吸入式エンジンと固体ロケットモーターの双方が挙げられている。推力偏向能力も重視されている。これは迎撃の終末段階での機動性を高めるとともに、長距離を飛翔する間に必要となる軌道修正にも役立つ可能性がある。</p>
+<p>第2階層の全項目を以下に再掲する。</p>
+<p><em>USAF</em></p>
+<p>第3階層も、航法補助装置・慣性計測装置（IMU）、材料・構造、アンテナ・受動RF（無線周波数）、その他の4分野に分かれている。「高温対応の空力構造」や熱負荷に関する要求が挙げられていることから、超長射程に加え、極めて高速の兵器も想定していることがうかがえる。また、GPSを利用した航法が使えない状況でもミサイルを運用するための能力が具体的に求められており、<a href="https://www.twz.com/17207/sr-71s-r2-d2-could-be-the-key-to-winning-future-fights-in-gps-denied-environments">天測・光学追尾補助装置</a>や「受動RF方向探知／センシング」が含まれる。受動センシング能力があれば、長距離にわたるホーミングが可能になり、精密航法への依存をさらに抑えられる。敵に攻撃を察知される可能性を下げるとともに、敵が取り得る対抗手段も制限できる。</p>
+<p>第3階層の全項目を以下に再掲する。</p>
+<p><em>USAF</em></p>
+<p>今回明らかになったインクリメント2段階を含め、AFLRWに関する空軍の計画には、まだ不明な点が多い。6月にも指摘したように、空軍はこれまで、米海軍と協力する場合も含め、機密扱いの内外で<a href="https://www.twz.com/air/usaf-wants-air-to-air-missile-with-a-whopping-1000-mile-range">複数の超長射程空対空ミサイル計画</a>を進めてきた。<a href="https://www.twz.com/15692/the-pentagon-is-quietly-developing-an-next-generation-long-range-air-to-air-missile">空対空と空対地の両方の能力</a>を備えることも、そうした計画の一部で見られた特徴である。</p>
+<p>しかし、最低1,000海里という射程は、過去の計画について公に議論されてきた水準をはるかに上回る。前述のとおり、これはAIM-120の現行型を大きく上回り、新型AIM-260に期待される射程をもはるかに超える。</p>
+<p>AIM-260を搭載した米海軍のF/A-18Fスーパーホーネットを示す注釈付き画像。<em>Jonathan Tweedy/@flightline_visuals</em></p>
+<p>海軍は、地上発射型のスタンダード・ミサイル6（SM-6）を空対空用に派生させた<a href="https://www.twz.com/air/how-the-aim-174-could-pop-chinas-anti-access-bubble-in-the-pacific">AIM-174Bガンスリンガー</a>を、少なくとも限定的な規模で配備している。今年8月には、長射程空対空ミサイル（LRAAM）とも呼ばれる<a href="https://www.twz.com/air/aim-424-malice-very-long-range-air-to-air-missile-emerges-from-the-shadows">AIM-424マリス</a>の開発作業も明らかにした。<a href="https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/4580875/aim-174b-gunslinger-sm-6-air-launched-configuration/">AIM-174Bの射程は機密扱い</a>だが、<a href="https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/4580867/aim-424-lraam-malice/">海軍のファクトシート</a>によれば、AIM-424の最大射程は「250海里を超える」という。</p>
+<p>翼下にAIM-174Bミサイル4発を搭載したF/A-18Fスーパーホーネット。<em>USN</em></p>
+<p>飛行試験でAIM-424ミサイル4発を搭載したF/A-18Eスーパーホーネット。<em>USN</em></p>
+<p>AFLRWがもたらし得る作戦上の影響については、<a href="https://www.twz.com/air/usaf-wants-air-to-air-missile-with-a-whopping-1000-mile-range">TWZが以前に論じた</a>とおり、次のような点が挙げられる。</p>
+<p><em>「太平洋地域には、この種の射程が何を意味するのかを理解する手がかりとなる実例が数多くある。日本の沖縄にある米軍基地から台湾までの距離は約390海里だ。グアムの<a href="https://www.twz.com/32233/check-out-all-the-airpower-on-guam-for-exercise-cope-north-in-this-exclusive-satellite-image">アンダーセン空軍基地</a>から台湾までは約1,500海里ある。<a href="https://www.twz.com/42154/japanese-fighters-intercept-three-chinese-drones-in-as-many-days">東シナ海</a>上空や<a href="https://www.twz.com/chinas-manmade-island-fortresses-like-youve-never-seen-them-before">南シナ海</a>北部を飛行するAFLRW搭載機は、適切な目標情報が得られれば、中国本土の奥深く、海岸から数百マイル内陸にある目標を攻撃できる可能性がある。AFLRWの射程は、世界各地の他の潜在的な紛争地域でも意味を持つだろう」</em></p>
+<p><em>「AFLRWは空軍に、空中早期警戒管制機のほか、空中給油機、爆撃機、各種の監視・偵察機、さらには不意を突かれた戦術戦闘機さえも撃墜する手段をもたらす。少なくとも、回避が間に合わなくなるまでは、標的側に攻撃を受けていると必ずしも気づかせずに攻撃できる。これほど長い射程で目標を攻撃できる空対空ミサイルがあれば、対航空作戦のために戦術航空戦力や支援機を大きく前進させ、危険な地域の奥深くまで進出させる必要性は、少なくとも紛争勃発直後の段階では低下する。長射程兵器で戦力増幅効果をもたらす重要な航空機を排除すれば、従来型の対航空作戦部隊の生存性を高める条件が整う」</em></p>
+<p>太平洋の一角を、日本のF-35A戦闘機4機とともに飛行する米空軍のB-2爆撃機。<em>USAF</em></p>
+<p><em>「……空軍は、対空脅威の射程もますます延びていると見ている。したがって、スタンドオフ兵器全般に、発射母機のリスクを低減するため、より長い射程が必要となる。AFLRWの射程に関する推奨は、米軍が敵の接近阻止・領域拒否（A2/AD）圏を突破するうえで、困難が増していることを暗に認めるものだ。とりわけ、中国が<a href="https://www.twz.com/chinas-manmade-island-fortresses-like-youve-never-seen-them-before">構築し</a>、<a href="https://www.twz.com/land/china-building-sam-sites-that-allow-missiles-to-be-fired-from-within-bunkers">拡大を続けているA2/AD圏</a>が問題となる。それはまた、継続的な航空作戦に必要な味方の<a href="https://www.twz.com/air/mq-9-getting-airborne-early-warning-radar-is-a-huge-deal">空中早期警戒管制機</a>、<a href="https://www.twz.com/air/f-47-fighter-reveal-draws-new-attention-to-usaf-stealth-tanker-plans">空中給油機</a>、その他の支援航空資産へのリスクが高まっていることも浮き彫りにする。<a href="https://www.twz.com/a-guide-to-chinas-increasingly-impressive-air-to-air-missile-inventory">中国の空対空ミサイル</a>はすでに<a href="https://www.twz.com/air/chinas-massive-pl-17-air-to-air-missile-seen-up-close">米国の同種ミサイルを射程で上回っており</a>、米国はAIM-174やAIM-260をはじめとする計画を通じて、現状を変えようとしている」</em></p>
+<p>以前にも論じたとおり、射程1,000海里の空対空兵器を実用化するには、克服すべき大きな課題がある。</p>
+<p><em>「少なくとも1,000海里の射程を持つAFLRWを実現するには何が必要なのか、また、その射程のミサイルをどのような機体が搭載できるのかは、依然として明らかでない。ここで思い起こすべきなのは、空軍が将来、<a href="https://www.twz.com/air/b-21-raider-like-you-have-never-seen-it-before">B-21レイダー爆撃機</a>が<a href="https://www.twz.com/air/b-21-taking-on-some-of-ngad-fighters-missions-on-the-table-air-force-says">空対空戦闘でより大きな役割を担う</a>可能性を公に語ってきたことだ。その役割には、<a href="https://www.twz.com/29690/b-21s-with-air-to-air-capabilities-drones-not-6th-gen-fighters-to-dominate-future-air-combat">対空ミサイルを搭載した『兵器運搬機』としての運用</a>も含まれるかもしれない。前述のASALM、すなわち冷戦期の<a href="https://www.twz.com/34036/the-air-force-almost-got-a-near-hypersonic-radar-plane-killing-cruise-missile-decades-ago">先進戦略空中発射ミサイル</a>計画も、<a href="https://www.twz.com/34036/the-air-force-almost-got-a-near-hypersonic-radar-plane-killing-cruise-missile-decades-ago">主に爆撃機からの運用を想定していた</a>。B-21のような爆撃機にとって、AFLRWは、自ら搭載・運用できる兵器として、標的地域に到着する数時間前から空中・地上の脅威に対処する有効な手段にもなる」</em></p>
+<p>空中給油試験中の量産前B-21レイダー爆撃機。<em>USAF</em></p>
+<p><em>「AFLRWは、飛翔する非常に長い距離を、少なくとも比較的短時間で飛び切る必要もある。時間的制約の大きい目標や、短時間しか攻撃の機会がない目標を攻撃するには、特に重要な要件だ。そのためには、<a href="https://www.twz.com/42454/boeing-unveils-new-two-stage-long-range-air-to-air-missile-concept">多段式</a>や空中発射型弾道ミサイルに類する設計、あるいはさらに特殊な方式が必要になるかもしれない」</em></p>
+<p><em>「これほど遠距離で目標を捕捉・攻撃する方法も課題となる。これらの兵器は、発射母機のセンサーや、同機が生成する目標情報には依存しない。何よりも、AFLRWは基本的に、広範なネットワークを介して第三次センサーやその他の支援要素を結びつける<a href="https://www.twz.com/air/disclosure-of-new-aim-174b-missile-brings-navys-future-air-to-air-strategy-into-focus">高度にネットワーク化された『キルウェブ』</a>に接続されなければならない。この『ウェブ』は、空・陸・海・宇宙、さらにはサイバー空間にまたがり、空軍以外の米軍各軍種の資産も組み込むことになる」</em></p>
+<p><em>「何よりも、この兵器を実現するうえで、宇宙配備型の航空機追跡網が重要となる。空軍が2024年に公表した将来脅威に関する報告書も、この点を確認している。米軍は、まさにこの種の長距離キルチェーンを念頭に、世界規模で<a href="https://www.twz.com/space/pentagons-plans-to-track-aircraft-from-orbit-accelerated-with-new-4b-spacex-deal">航空移動目標指示（AMTI）</a>および<a href="https://www.twz.com/space/tracking-ground-air-targets-via-space-force-by-2030-but-aircraft-will-still-play-a-part">地上移動目標指示（GMTI）</a>を継続的に行う能力を実現する、新たな分散型衛星コンステレーションの配備に積極的に取り組んでいる。詳しくは<a href="https://www.twz.com/space/if-spacexs-secret-constellation-is-what-we-think-it-is-its-game-changing">こちら</a>を参照されたい。潜在的な目標との見通し線を確保できる位置まで前進して活動する、非常にステルス性の高い航空機を活用する方法もある。<a href="https://www.twz.com/39882/how-the-rq-180-drone-will-emerge-from-the-shadows-as-the-centerpiece-of-a-warfighting-revolution">米空軍には</a>、まさに<a href="https://www.twz.com/air/new-views-of-massive-rq-180-stealth-drone-flying-over-greece">そのような機体</a>がある」</em></p>
+<p><em>DARPA</em></p>
+<p>今回の調達公告の詳細から、空軍が将来の超長射程ミサイルに求める推進システムの種類や性能について、より多くのことが分かってきた。長距離攻撃に必要な目標捕捉の課題にどう対処しようとしているかについても、新たな手がかりが得られた。</p>
+<p>注目すべきは、米空軍が2024年12月に<a href="https://www.twz.com/air/air-force-predicts-enemy-anti-air-missiles-with-1000-mile-range-by-2050">公表した報告書</a>が、2050年までに射程1,000マイルの敵対国の対空ミサイルも含むよう、脅威の様相が拡大すると想定していたことだ。国防総省や議会議員は、中国が将来こうした兵器を支えることになる<a href="https://www.twz.com/news-features/chinas-surging-ai-fueled-kill-web-battle-networks-risk-eroding-key-u-s-military-advantage">独自のAI活用型「キルウェブ」</a>を開発しているとして、警鐘を鳴らす度合いを強めている。</p>
+<p>さらに、最新のAFLRW公告は、重要な弾薬やその他の注目度の高い調達計画をめぐり、防衛産業基盤の多様化を図る国防総省全体の取り組みを示している。空軍自身が指摘するように、供給企業の裾野を広げれば、重要なサブコンポーネントやシステム全体の生産を拡大し、コストを抑えるうえで大きな利点が得られる。単一の計画の各分野で起用できる供給企業を幅広く確保すれば、競争の機会が増え、さらなるコスト低減にもつながる。</p>
+<p><a href="https://www.twz.com/air/usaf-plans-to-buy-28000-low-cost-cruise-missiles-in-five-years-advance-with-new-deals">空軍</a>や<a href="https://www.twz.com/sea/10000-low-cost-cruise-missiles-in-three-years-procurement-plan-laid-out-by-pentagon">米軍の他軍種</a>も、他の計画で<a href="https://www.twz.com/sea/u-s-navy-is-seeking-a-submarine-launched-anti-air-missile">同様の調達方式をすでに採用している</a>。<a href="https://www.twz.com/air/new-gbu-57-massive-ordnance-penetrator-parts-reverse-engineered-from-atacms-ballistic-missile-tech">単一の供給企業に固定されるのを避け</a>、将来の新たな競争入札を容易にするため、知的財産権に対する政府の管理を強めることも、こうした取り組みの柱の一つである。</p>
+<p>空軍はAFLRWに関わる企業を増やし、計画のより多くの部分を非機密扱いに移そうとしている。これに伴い、同兵器に関する空軍の計画がさらに明らかになる可能性がある。</p>
+<p><em>著者への連絡先：joe@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-292.html"><img src="images/292.jpg" alt="" loading="lazy"><span><span class="rel-t">ロシアの新型ゲラン5K「ペラルゴニア」、重弾頭ジェットドローンをヘルソンの橋攻撃に使用か</span><br><span class="rel-m">The War Zone　登録 2026-12-16</span></span></a><a class="rel" href="article-284.html"><img src="images/284.jpg" alt="" loading="lazy"><span><span class="rel-t">トランプ氏、トルコがロシア製S-400ミサイル防衛システムを手放すことで合意したと発言</span><br><span class="rel-m">Defense News　登録 2026-12-16</span></span></a><a class="rel" href="article-274.html"><img src="images/274.jpg" alt="" loading="lazy"><span><span class="rel-t">F-15EX、FQ-44に実目標へのAIM-120発射を指示　CCA無人機計画の大きな節目に</span><br><span class="rel-m">The War Zone　登録 2026-12-15</span></span></a><a class="rel" href="article-273.html"><img src="images/273.jpg" alt="" loading="lazy"><span><span class="rel-t">F-47を生んだ次世代航空優勢（NGAD）計画、その創設者が語る誕生の経緯</span><br><span class="rel-m">The War Zone　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/air/usaf-accelerating-1000-mile-range-air-to-air-missile-program">https://www.twz.com/air/usaf-accelerating-1000-mile-range-air-to-air-missile-program</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
