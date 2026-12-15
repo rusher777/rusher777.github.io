@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AI規制：抑制的な規制と、広い視野に立った自己利益の論拠</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AI規制：抑制的な規制と、広い視野に立った自己利益の論拠</h1>
+<p class="title-en">AI regulation: the case for light touch and enlightened self-interest</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-15</span><span>原文 2026-12-14</span><span>Simeon Gilding, Justin Bassi</span><span>General</span></div>
+<img class="hero" src="images/278.jpg" alt="AI規制：抑制的な規制と、広い視野に立った自己利益の論拠">
+<button class="fav-btn fav-btn-text" type="button" data-id="278" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>フロンティアAIの危険な能力の拡散を抑えるには、米中両超大国を含む国際合意が必要ですが、その対象は大幅に絞るべきだと論じます。米中の戦略的競争を障害とみなすのではなく、技術・諜報面の優位を保つ共通利害を逆手に取り、大規模な脆弱性発見と高度な暗号解読という二つの能力に絞り、一般公開モデルの継続的検証で履行を確保すべきだと提案します。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>実効的なAI規制には米中合意が不可欠で、対象を特に危険な少数の能力の拡散防止に大幅に絞るべきである</li><li>米中で利害が一致しつつあるのは、エージェント型AIによる大規模な脆弱性発見と、暗号を破り得る高度な暗号解読の二つである</li><li>規制は開発そのものではなく一般利用可能化を対象とし、一般公開モデルをAIで継続的に試験して検証できる</li><li>独立検証は維持しつつ、検証の担い手や研究所へのアクセスは各国政府の判断に委ねるべきである</li></ul>
+<h2>AI規制：抑制的な規制と、広い視野に立った自己利益の論拠</h2>
+<p>著者：サイモン・ギルディング、ジャスティン・バッシ掲載日：2026年12月14日原文：<a href="https://www.aspistrategist.org.au/ai-regulation-the-case-for-light-touch-and-enlightened-self-interest/">掲載記事</a></p>
+<p>われわれにはフロンティアAIモデルが必要だ。同時に、その能力のうちどれを一般に利用可能にするかは、もっと慎重に見極めなければならない。この二つの目的を両立するには、世界の二つのAI超大国である中国と米国の双方を含む国際合意が必要だ。</p>
+<p>そのような合意の実現は極めて困難であり、成功の可能性を高めるには、AI規制を求める多くの論者が望むよりも、対象を大幅に絞る必要がある。</p>
+<p>若手俳優として舞台の稽古をしていたマイケル・ケインは、かつて、舞台に登場する際の導線を椅子が塞いでいることに気づいた。彼が不満を漏らすと、後の俳優人生を通じて役立つ助言を受けた。「その困難を逆手に取れ」というものだ。喜劇なら椅子につまずいて転べばいい。ドラマなら椅子をたたき壊せばいい。障害を利点に変えるのが肝心だった。</p>
+<p>AI規制に関する国際合意を目指す人々も、この助言に耳を傾けるべきだろう。中国と米国の戦略的競争は、実効的な国際AI規制にとって最大級の障害の一つだと一般にみなされている。その競争を乗り越えようとするのではなく、逆手に取る方法を探るべきだ。技術面と諜報面の優位を保つという共通の利害を持つ戦略的競争相手だからこそ、両超大国は何について合意できるだろうか。</p>
+<p>AIの急速な進歩により、そのような合意は急務となっている。フロンティアモデルはソフトウェアの脆弱性を発見し、悪用する能力を驚異的な速さで高めている一方、脆弱性を修正する側の対応は追いついていない。AIを活用した数学の進展は、デジタルインフラの多くが依存する暗号技術を脅かしている。かつては高度な国家情報機関しか扱えなかった能力が、まもなく、比較的高度な技能を持たないサイバー犯罪者にも利用可能になるかもしれない。こうした能力の拡散を抑える機会は、急速に失われつつある。</p>
+<p>最近の二つの動きは、そのような合意を実現する機会があるかもしれないことを示唆している。</p>
+<p>第一に、中国と米国のAI企業は、特定の能力を一般に利用可能にすることの是非について、同じような結論に達しつつあるように見える。中国のAI企業ミニマックス（MiniMax）は、暗号解析の画期的な進展を受け、最新のフロンティアモデルが持つ能力への一般利用者のアクセスを最近制限した。中国の大手AI企業であるテンセントとムーンショットAIも、公開に先立ち、モデルのサイバー攻撃能力を抑制したと報じられている。また、ディープシークは、最も強力なモデルの重みを一切公開しないことを検討している。</p>
+<p>こうした動きは、AIによって可能になる数学の進展が暗号技術にもたらす脅威への懸念が米国で高まるなかで起きている。以前からAI規制を求めてきたオープンAIとアンスロピックは最近、未公開の自社モデルが、インターネットを保護する暗号技術の一部にある弱点を、それぞれ独立に発見したと明らかにした。</p>
+<p>第二に、今週マイアミで開かれるG20サミットでは、AIの安全性が重要議題になると見込まれている。英国政府は、フロンティアAI研究所内に独立評価者を配置することを提案しており、2027年に英国がG20議長国を務める間に、AIの安全策をめぐる国際合意を実現したい考えだ。一方、カナダのマーク・カーニー首相は、金融安定理事会をモデルに、AIリスクを監督する世界技術安定理事会の設置を提案した。</p>
+<p>独立した監視の取り組みには意義がある。しかし、新たな国際機関の設置を提案したり、米中のフロンティアAI研究所に機密を世界に公開するよう求めたりしても、大々的な発表に終わり、実質的な成果をほとんど生まない恐れがある。</p>
+<p>AIセキュリティを実質的に高めるには、三つの修正が必要だ。</p>
+<p>第一に、多国間合意はまとまりを欠く寄せ集めになりかねないと認め、代わりに二つのAI超大国、米国と中国の間で合意する必要がある。核軍備管理が主として米ソ間の二国間交渉で進められたように、最先端を担ってはいないものの、その影響を受ける他の国々も、まず合意を後押しし、成立後は参加すべきだ。</p>
+<p>第二に、合意の対象を、特に危険な少数のAI能力の拡散防止に大幅に絞ることだ。</p>
+<p>第三に、英国案が求める独立検証を維持しつつ、誰が検証を担い、どの研究所に誰がアクセスできるかは、各国政府の判断に委ねることだ。</p>
+<p>出発点とすべきなのは、ワシントンと北京が自らの判断と利益に基づき、何を実行する用意があるのかを見極めることだ。どちらの政府に対しても、自国の利益に反すると判断する行動を強いることはできない。合意は、現実や利害に逆らうのではなく、それに沿うものでなければならない。</p>
+<p>現時点では、二つのAI能力をめぐり、米中の利害が一致しつつあるように見える。エージェント型AIを用いた大規模な脆弱性発見と、暗号システムを破り得る高度な暗号解読である。</p>
+<p>中国政府も米国政府と同じく、自国の銀行や通信網、電力網が犯罪組織によって停止に追い込まれる事態は望んでいないはずだ。</p>
+<p>中国のグレート・ファイアウォールは、一定の防御になるかもしれない。しかし、世界のインターネットへのアクセスを管理することは、脆弱性をなくすことと同じではない。また、中国国内で活動するサイバー犯罪者から中国を守るものでもない。</p>
+<p>もちろん、両政府とも、自国の情報活動や防衛のために、こうした能力を開発し、活用したいと考えるだろう。両国はこの分野で数十年にわたり競い合っており、今後も競争を続ける。そうした能力を開発・活用しないことを前提とする合意を交渉しても、ほとんど意味はない。しかし、能力を開発することと、拡散させることは別の問題だ。政府が高度なサイバー攻撃能力を保有することと、インターネットに接続し、手頃な料金のAIサブスクリプションを利用できる人なら誰でも同等の能力を使えることは、同じではない。</p>
+<p>国際合意は、後者の問題に焦点を当てるべきだ。</p>
+<p>ワシントンと北京は、一定の能力水準を超えたモデルについては、一般利用者による無制限のアクセスを認めないという基準に合意できるだろう。この基準は、商用サービスとして提供されるモデルにも、モデルの重みを一般公開する場合にも等しく適用される。自国のAI企業にどう遵守させるかは、基本的に各国政府の判断に委ねられる。</p>
+<p>重要なのは、検証のために互いのフロンティアAI研究所に踏み込んだ査察を行う必要はないという点だ。必要なのは、一般公開されているモデルの能力を監視することであり、その作業にも今後ますますAIを活用できるようになる。両政府はAIエージェントを使い、互いの一般公開モデルを、合意した基準に照らして継続的に試験できる。つまり、AI能力の拡散を取り締まるためにAIを使えるのだ。</p>
+<p>検証は完璧ではないだろう。しかし、開発そのものではなく、一般に利用可能にすることを規制すれば、遵守状況を確認しやすくなる。どちらの国も、最も機微な諜報能力を明らかにする必要はない。国際的な検証体制が対象とするのは、研究所の内部で何が行われているかではなく、研究所から何が出てくるかだ。</p>
+<p>ここでは、冷戦期の「信頼せよ、されど検証せよ」という格言は時代遅れであり、イラン核合意で実践された「信頼せず、検証する」という考え方が不可欠となる。合意への署名は出発点にすぎない。違反を特定し、制限の実効性を保つには、継続的な監視、独立した試験、そして違反に対する継続的な措置が必要だ。履行を担保する仕組みがなければ、合意は紙切れ同然である。</p>
+<p>規制対象とする能力をごく少数に絞って始め、利害の一致が実際に見られた場合に限って他の能力を加えるべきである。それには強い理由がある。対象を増やせば、そもそも合意に至る可能性が低くなる。仮に合意できたとしても、それが守られると考える根拠は乏しいことを歴史は示している。中国には、国際的なサイバー空間上の約束に繰り返し違反してきた実績がある。たとえば、中国は、商業上の利益を得る目的でサイバー手段を用いて知的財産を窃取しないとした2015年の米中合意に違反した。</p>
+<p>国際経済協力の歴史からも、もう一つ教訓を得られる。第二次世界大戦後、世界最大の工業・金融大国だった米国は、広い視野に立った自己利益に基づき、相当な負担を引き受けながら、<a href="https://history.state.gov/milestones/1937-1945/bretton-woods">戦後の国際経済秩序</a>を支え、他国が繁栄できる開放的な市場環境の整備に貢献した。中国が産業補助金、知的財産の窃取、市場アクセスの非対称性を通じて国際経済システムを自国に有利に利用しているとの見方を米国が強めるにつれ、自由貿易へのコミットメントを後退させ始めたのは偶然ではない。</p>
+<p>肝心なのは、AIをめぐる利害の一致を持続可能な形で見いだすことだ。</p>
+<p>中国と米国がAIの将来について合意する必要はない。まして、国際秩序の将来についてはなおさらだ。両国が合意すべきなのは、世界中の犯罪者の手に渡ることをどちらも望まない、極めて強力な能力がいくつかあるという点である。そして、その約束が守られているかを継続的に検証し、履行を確保する仕組みが必要だ。</p>
+<p>まずはそこから始めるのが妥当だろう。ドアをぶっ飛ばすまでもない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-279.html"><img src="images/279.jpg" alt="" loading="lazy"><span><span class="rel-t">社会を狙うサイバー攻撃への最善の防御は、備えのある市民である</span><br><span class="rel-m">ASPI　登録 2026-12-15</span></span></a><a class="rel" href="article-277.html"><img src="images/277.jpg" alt="" loading="lazy"><span><span class="rel-t">NSAの勧告が暗号技術に意味すること</span><br><span class="rel-m">ASPI　登録 2026-12-15</span></span></a><a class="rel" href="article-266.html"><img src="images/266.jpg" alt="" loading="lazy"><span><span class="rel-t">地域のケーブル安全保障事案に備えるオーストラリア</span><br><span class="rel-m">ASPI　登録 2026-12-14</span></span></a><a class="rel" href="article-262.html"><img src="images/262.jpg" alt="" loading="lazy"><span><span class="rel-t">オーストラリアは太平洋におけるAIの第一のパートナーとなるべきである</span><br><span class="rel-m">ASPI　登録 2026-12-14</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/ai-regulation-the-case-for-light-touch-and-enlightened-self-interest/">https://www.aspistrategist.org.au/ai-regulation-the-case-for-light-touch-and-enlightened-self-interest/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
