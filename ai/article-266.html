@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>先回りする新しいGeminiエージェントを発表</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>先回りする新しいGeminiエージェントを発表</h1>
+<p class="title-en">Meet the new Gemini agent, built to stay steps ahead</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-15</span><span>原文 2026-12-15</span><span>Josh Woodward</span><span>Google</span></div>
+<img class="hero" src="images/266.jpg" alt="先回りする新しいGeminiエージェントを発表">
+<button class="fav-btn fav-btn-text" type="button" data-id="266" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>Googleは、190カ国超で日常のタスクを無料で担うGeminiを土台に、一つの継続する会話の中で動く新しいGeminiエージェントを発表した。まず米国、カナダ、オーストラリア、韓国で提供し、Gemini Liveの新しいエージェント機能は70超の言語で世界的に展開する。朝の優先事項のまとめ、先回りの通知、GmailやカレンダーなどGoogleアプリ横断の作業、Google Payによる購入、事業者への電話などを担う。料金は無料である。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>新しいGeminiエージェントは「Agent」タブ内の一つの継続する会話で、質問・計画・裏側の用事をまとめて扱う</li><li>毎朝、受信箱とカレンダーから優先事項や予定の衝突をまとめて提示し、日中は重要な場合にのみ先回りして知らせる</li><li>Gmail、カレンダー、ドライブ、フォトなどと連携し、ログインやGoogle Payでの購入、事業者への電話も担う。重要な操作は音声や1タップの承認が必要</li><li>Gemini Liveの新しいエージェント機能はGemini 4 Liveモデルを基盤に、70超の言語で無料提供。会話を終えた後も作業を継続する</li><li>提供開始：エージェントは米国・カナダ・オーストラリア・韓国、Liveは世界展開。いずれも無料</li></ul>
+<p>Geminiはすでに、190カ国超で日常のタスクを無料で担える。今日、米国、カナダ、オーストラリア、韓国を皮切りに、一つの継続する会話の中で動く新しいGeminiエージェントを導入し、Gemini Liveの新しいエージェント機能を70超の言語で世界的に提供する。</p>
+<p>毎日、何百万もの人々が、素早い質問への回答、難しい問題の検討、用事の処理のためにGeminiを使っている。実生活はきれいな箱には収まらないため、それらの瞬間は一日を通じてつながっている。学校からのメールが午後のカレンダーを変え、素早い検索がかけなければならない電話になり、通勤中の粗いアイデアが実行に移したい計画になる。</p>
+<p>今日、Geminiを普遍的なAIアシスタントにするというビジョンに向けて大きな一歩を踏み出す。Geminiが190カ国超で日常のタスクを無料で完了できる能力を土台に、新しいGeminiエージェントを導入する。これは、一つの継続する会話の中で物事を成し遂げる、個人的で、先回りし、強力な方法であり、米国、カナダ、オーストラリア、韓国から開始する。あわせて、Gemini Liveの新しいエージェント機能を世界的に提供する（脚注1）。いずれも無料である。</p>
+<h2>新しいGeminiエージェントの紹介</h2>
+<p>Geminiの助けを得ることは、信頼できるアシスタントに話しかけるのと同じくらい簡単であるべきだ。そのため、一日の始まりから終わりまでついてこられるよう構築された、新しいGeminiの使い方を導入する。本日から米国、カナダ、オーストラリア、韓国で、新しいGeminiエージェントは、モバイル、ウェブ、macOS、Windowsを通じて、入力でも会話でも、一つの継続する会話の中に個人的で、先回りし、強力な助けをもたらす。</p>
+<ul><li><strong>中断したところを覚えている、一つの継続するスレッド：</strong> 一日が展開するにつれて最初から始めたりモードを切り替えたりする代わりに、素早い質問、進行中の計画、裏側の用事が、新しい「Agent」タブ内の一つの継続する会話の中に一緒に存在するようになった。美術館の開館時間を尋ね、チケットの取得を引き継がせ、その間にGeminiが裏側で実務を処理するのを見守れる。</li><li><strong>重要なときにだけ、先回りの助けを：</strong> 毎朝、会話の中にまさに合わせたまとめが届いて目覚める。受信箱とカレンダーから、最優先事項、予定の衝突、重要な更新をまとめたものである。日中、Geminiは何か知らせる価値がある場合を除いて静かにしている。延滞料が発生する前の未払いの請求書を知らせたり、二重予約に気づいたり、返信が必要な緊急のメールを浮かび上がらせたり、今後のホテル滞在にまだ必要なレンタカーのような未完了の用事を見つけたりする。Geminiに別の更新に集中してほしい場合は、平易な言葉で伝えれば調整する。</li><li><strong>一目で分かるリアルタイムの視覚的な手がかり：</strong> Geminiが知ることから行うことへ移るにつれて、Geminiのロゴがリアルタイムに生き生きと動き、聞いているのか、考えているのか、裏側で静かに働いているのか、入力を待って一時停止しているのかを示す。アプリを横断して作業する際には、Gmail、カレンダー、ショッピングのような身近なGoogleアイコンに姿を変えたりもする。</li></ul>
+<p>全ては、期待されるプライバシーとセキュリティの保護措置に支えられている。アクティビティでライブの進捗をいつでも確認でき、自分で画面を引き継ぐために介入でき、メッセージの送信や購入の完了のような重要な操作は、素早い音声や1タップの承認で確認できる。裏側のウェブ作業は、Google CloudのAgent Compute Engineを基盤とする、専用のハードウェアで分離された仮想マシンの中で実行される。更新されたプライバシー管理により、履歴と接続されたアプリを明確かつ独立して管理できる。</p>
+<p>個別の、集中したチャットがなくなるわけではない。複雑な問題を検討したり、意味のあるものを起草したり、コードを書いたり、ノートブックに深く入り込んだりするために白紙から始めたいときは、それらは置いた場所にそのままある。やがて、チャットとタスクもそこで一緒になり、切り替え操作をしなくても、Geminiがプロンプトから何をすべきかを自動的に分かるようになる。</p>
+<h2>実際の仕事を成し遂げるために構築</h2>
+<p>Geminiを独特なものにしているのは、初日からいかに楽に働くかである。Gmail、カレンダー、ドライブ、フォト、保存されたログイン情報などが、すでに一つのGoogleの屋根の下に安全に存在するため、複雑な設定は不要である。利用者が選択したGoogleアプリを横断して情報をつなぐPersonal Intelligenceにより、Geminiはすでに予定、好み、進行中の計画を理解している。</p>
+<p>一つのタスクに取り組む場合でも、複数を一度に引き継がせる場合でも、Geminiはアプリとウェブを横断して実務を処理する。</p>
+<ul><li><strong>日常のアプリを横断して働く：</strong> 締め切りや家庭のメールをGoogleカレンダーに載せ、Gmailに返信の下書きを用意し、何十もの開いたタブを行き来することなく、ウェブで製品と価格を調べる。</li><li><strong>利用者の条件でサインイン：</strong> 用事がログイン画面に行き当たった場合、許可があれば、Geminiはパスワードを露出させることなくGoogleパスワードマネージャー経由で安全にサインインし、自力で仕事を終えられる。</li><li><strong>適切なときに安全に購入：</strong> Geminiに任意の製品のセールを監視させ、プロモーションが来たらGoogle Payで安全にチェックアウトさせる（脚注2）。対象製品では、チェックアウトは間もなくユニバーサル・コマース・プロトコル（UCP）を基盤とするようになり、最初から最後までさらに速く信頼できる体験になる。カードの特典は保持でき、領収書はウォレットで追跡できる。</li><li><strong>保留の音楽を飛ばす：</strong> 地元の修理工場の見積もりを比較したり、店舗の在庫を確認したり、サービスの予約を取ったりする必要がある場合、Geminiは指示の下で事業者に電話をかけ、的確な要約をチャットに届けられる（脚注3）。</li><li><strong>テキストメッセージを把握し続ける：</strong> Androidで間もなくベータ版として展開される（脚注4）機能では、Googleメッセージを接続することも選択でき、Geminiがテキストから詳細を取り出したり、チャットの要点を伝えたり、返信の下書きと送信を手伝ったりできる。メッセージ履歴全体は引き続き利用者だけの非公開である。設定で、または次にAndroidでGeminiを開いたときに表示される案内で、有効化できる。</li></ul>
+<h2>Gemini Liveの新しいエージェント機能</h2>
+<p>音声は、特に手が離せない人生で最も忙しい瞬間に、助けを得る最も簡単で自然な方法の一つに急速になりつつある。</p>
+<p>本日から、AndroidとiOSのGemini Liveに、新しいGemini 4 Liveモデルを基盤とする新しいエージェント機能を開始する。Gemini Liveは今や、物事を話し合い、見ているものを見せ、電話を切った後も働き続けるタスクを引き継がせることができる唯一の場所となり、70超の言語と方言で無料で提供される。</p>
+<p>今や、ライブ映像と自然な会話から、Geminiが裏側で実際の操作を行うところへ直接進める。</p>
+<ul><li><strong>見ているものを見せ、それに基づいて行動させる：</strong> カメラを向けるか画面を共有して、目の前にあるものを整理された行動に変える。店舗の品物をスキャンしてホリデーのウィッシュリストにしたり、収納箱の棚をスキャンして中身をGoogleスプレッドシートに棚卸ししたり、オンラインで製品を比較してGoogleドキュメントに保存したりできる。</li><li><strong>話し続け、その場で誘導する：</strong> 一息に複数の用事を並べたり、声に出して考えるために一時停止したり、文の途中で方向を変えたりしながら、GeminiがGmail、カレンダー、ドライブ、ドキュメント、スプレッドシート、ウェブを横断して並行して働く。</li><li><strong>電話を切った後も続く進捗：</strong> スマートフォンをロックしたり会議に入ったりしても、Geminiは始めたことを終え続け、ドキュメント、スプレッドシート、下書きメール、調査が確認できる状態になったら知らせる。</li></ul>
+<h2>今すぐ試せる、無料で</h2>
+<ul><li><strong>新しいGeminiエージェント：</strong> 本日から数日かけて展開し、米国、カナダ、オーストラリア、韓国で、Android、iOS、ウェブ、macOS、Windowsの対象ユーザーに無料で提供する。来年初めにさらに多くの国へ拡大する。Geminiアプリを開き、左メニューから新しい「Agent」タブを選ぶ（またはホーム画面の案内をタップする）ことで始められる。</li><li><strong>アップグレードされたモバイル版Gemini Live：</strong> 本日から世界的に、AndroidとiOSで、Gemini Liveが利用可能な70超の言語で無料で展開する。GeminiアプリのLiveアイコンをタップして、話し始め、カメラや画面を共有し、ハンズフリーで用事を引き継がせる。</li></ul>
+<p>今週リストに溜まっているものが何であれ試してみて、感想を聞かせてほしい。</p>
+<p>（訳注：原文の脚注1〜4の本文はページの取得範囲に含まれていなかったため、脚注番号のみを訳文中に残した）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-264.html"><img src="images/264.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Live、先回りするパーソナルエージェントに</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-224.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">健康AI研究の10年から得た教訓</span><br><span class="rel-m">公式発表　登録 2026-12-12</span></span></a><a class="rel" href="article-223.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">CANOS-PSTとCANOS-Switchで電力網の混雑を緩和する</span><br><span class="rel-m">公式発表　登録 2026-12-12</span></span></a><a class="rel" href="article-203.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Gemini Transcribe 1：精度を高めたAI音声テキスト変換</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
