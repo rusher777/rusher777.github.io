@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>韓国のSSN取得はオーストラリアにとっても好材料だ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>韓国のSSN取得はオーストラリアにとっても好材料だ</h1>
+<p class="title-en">South Korea getting SSNs is good for Australia</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-16</span><span>原文 2026-12-15</span><span>Alex Bristow</span><span>General</span></div>
+<img class="hero" src="images/297.jpg" alt="韓国のSSN取得はオーストラリアにとっても好材料だ">
+<button class="fav-btn fav-btn-text" type="button" data-id="297" data-label="1">☆ お気に入りに追加</button>
+<h2>要旨</h2>
+<div class="summary"><p>韓国が米国の一定の支援を得て通常兵器搭載の原子力攻撃型潜水艦（SSN）を自国で建造する決定は、オーストラリアにとっても好機であるとする論考です。ASPIの報告書は、豪韓両国が核不拡散の保障措置や偽情報への対抗、シーレーンの安全保障で協力し、水中戦や造船、整備・修理・オーバーホールの分野でも協力の機会を探るよう提言しています。韓国の計画はAUKUSとは異なるため米国の関心や資源をめぐる競合リスクは低く、政治レベルの主導が協力加速の鍵だと指摘しています。</p></div>
+<h2>重要ポイント</h2>
+<ul class="keypoints"><li>ASPI報告書は、豪韓が核不拡散の保障措置について意見を交わし、潜水艦が核武装するとの虚偽の主張など偽情報への対抗で協力するよう提言しています。</li><li>シーレーンの安全保障では、潜水艦が海洋コモンズを守ることで地域の強靱性を高めると訴えることが両国にできるとしています。</li><li>原子力推進など機微な分野では協力が難しい一方、造船や軍艦・潜水艦の整備・修理・オーバーホールなど機微性の低い分野での互恵的交流は排除すべきではないとしています。</li><li>韓国のSSN計画「チャン・ボゴN計画」は潜水艦と原子炉を国内で建造し、1番艦を2030年代半ばまでに建造する予定で、AUKUSの最適経路とはまったく異なると説明しています。</li><li>首脳や閣僚が2027年の二国間訪問に合わせて互いの造船所を訪問すれば協力を加速できるとしています。</li></ul>
+<h2>韓国のSSN取得はオーストラリアにとっても好材料だ</h2>
+<p>著者：アレックス・ブリストウ掲載日：2026年12月15日原文：https://www.aspistrategist.org.au/south-korea-getting-ssns-is-good-for-australia/</p>
+<p>韓国が米国の一定の支援を得て、通常兵器を搭載する原子力攻撃型潜水艦（SSN）の艦隊を自国で建造する決定は、オーストラリアにとって好機である。</p>
+<p>本日公表されたASPIの報告書『<a href="https://www.aspi.org.au/report/what-south-koreas-acquisition-nuclear-powered-submarines-means-australia/">韓国による原子力潜水艦取得がオーストラリアにもたらすもの</a>』は、キャンベラとソウルが核不拡散に関する保障措置と偽情報への対抗で協力するよう提言している。また、シーレーンの安全保障に資するものとして潜水艦の意義を積極的に訴えるべきだとする。こうした訴えは、地域の強靱性への貢献として他国も支持できる。報告書はさらに、水中戦や造船、整備・修理・オーバーホールの分野で協力の機会を探ることも提言している。</p>
+<p>第一に、キャンベラとソウルは核不拡散に関する保障措置について意見を交わす必要がある。こうした保障措置は、日本など、艦艇への原子力推進の導入を検討する国々にも満たすことが期待される基準となるからだ。オーストラリアと韓国は、互いの計画の動向を把握し合うとともに、誤解の解消や偽情報への対抗にも努める必要がある。たとえば、潜水艦が核武装するとの虚偽の主張がある。</p>
+<p>第二に、オーストラリアと韓国は、シーレーンの安全保障で協力する方法を検討すべきである。ソウルは北朝鮮を抑止するためにSSNが必要だと述べているが、豪州の一部閣僚がすでに説明しているように、潜水艦が海洋コモンズを守ることで地域の強靱性を高めるのだと訴えることもできる。</p>
+<p>報告書の最後の部分では、韓国とオーストラリアが並行してSSNを取得することで、両国の防衛産業協力を深められるのか、また、深めるとすればどのような形になるのかを検討している。原子力艦艇推進や、韓国のSSN向けにオーストラリア産ウランを供給することなど、一部の分野では、輸出管理や技術機密を守る必要性から、協力が難しい可能性がある。しかし、機微性の低い造船分野での互恵的な交流まで排除すべきではない。軍艦や潜水艦の整備・修理・オーバーホールに関する協力も同様である。こうした協力は、同盟国やパートナー国がこれらの機能の統合を進める、より広範な取り組みを活用することにもつながり得る。その動きは、パースのヘンダーソン造船所の設計見直しにも表れている。</p>
+<p>両国がSSN計画を並行して進めつつ、完全に別個のものとして維持すると決めたとしても、潜水艦をめぐる協議をきっかけに、他の分野で大きな戦略的・産業的利益が生まれる可能性がある。たとえば、韓国のSSN取得は、キャンベラとそのパートナーが韓国と水中戦の構想や技術で協力すべきだという論拠を強める。この協力には、AUKUSの第2の柱の下で開発が進められている先進能力に、韓国をより深く関与させることも含まれ得る。その先進能力には、今後数十年にわたりSSNの攻撃力と生残性を保つのに役立つはずの自律型潜水艦やセンサーが含まれる。</p>
+<p>報告書が説明するように、「チャン・ボゴN計画」と呼ばれる韓国のSSN計画は、いくつかの重要な点でAUKUSとは異なる。米国の造船所が関与する可能性をめぐって当初一部に混乱があったが、ソウルは潜水艦とその原子炉を韓国国内で建造する。1番艦は2030年代半ばまでに建造され、同年代末までに配備される予定だ。この野心的な日程を実現するには、韓国は大規模で効率的な造船産業と民生用原子力産業に加え、高い能力を備えた潜水艦部隊を運用・維持してきた海軍の実績を生かす必要がある。</p>
+<p>それでも、報道によれば約4隻とされる小規模なSSN艦隊を設計・建造・運用し、安全に退役させることは、韓国の政治・産業両面の力量を試すことになる。ソウルは、燃料用の低濃縮ウランの調達でワシントンの支援を期待している。米国は、韓国が難しい設計上の問題を解決するのを助ける可能性もある。しかし、ワシントンによるソウルへの支援がどのような形を取ろうとも、AUKUSの「最適経路（Optimal Pathway）」とはまったく異なるものになるだろう。AUKUSの最適経路には、就役中のSSNのオーストラリアへの移転や、パース近郊のHMASスターリング海軍基地を拠点とする米海軍潜水艦部隊のローテーション運用が含まれる。</p>
+<p>韓国がAUKUSを再現しようとしていないことは、ソウルとキャンベラが米国の関心や資源をめぐって競合するリスクを低減する。また、両国の協力の幅を広げる。協力がどのような形になるにせよ、AUKUSにおけるオーストラリアのパートナーである米国と英国との協議が欠かせない。</p>
+<p>政治レベルの主導がなければ、何も実現しない。首脳や閣僚が2027年の二国間訪問に合わせて互いの造船所を訪問すれば、協力を加速させる弾みとなる。一方、政治家が沈黙し、実務を担当当局任せにすれば、本格的な協力の見通しは暗礁に乗り上げかねない。</p>
+<p><em>ASPIは、報告書に関するパネル討論会をキャンベラ事務所で午後5時30分から開催する。事前登録者は無料で参加できる。<a href="https://www.aspi.org.au/event/what-does-south-koreas-acquisition-of-nuclear-powered-submarines-mean-for-australia/">事前登録はこちら</a>。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-299.html"><img src="images/299.jpg" alt="" loading="lazy"><span><span class="rel-t">台湾の地方選挙が台湾海峡を越えて重要な理由</span><br><span class="rel-m">ASPI　登録 2026-12-16</span></span></a><a class="rel" href="article-298.html"><img src="images/298.jpg" alt="" loading="lazy"><span><span class="rel-t">インドネシアのタノト財団と中国共産党中央対外連絡部のつながり</span><br><span class="rel-m">ASPI　登録 2026-12-16</span></span></a><a class="rel" href="article-295.html"><img src="images/295.jpg" alt="" loading="lazy"><span><span class="rel-t">政治の場における女性への攻撃は国家安全保障上の問題である</span><br><span class="rel-m">ASPI　登録 2026-12-16</span></span></a><a class="rel" href="article-279.html"><img src="images/279.jpg" alt="" loading="lazy"><span><span class="rel-t">社会を狙うサイバー攻撃への最善の防御は、備えのある市民である</span><br><span class="rel-m">ASPI　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/south-korea-getting-ssns-is-good-for-australia/">https://www.aspistrategist.org.au/south-korea-getting-ssns-is-good-for-australia/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
