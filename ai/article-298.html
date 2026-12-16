@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Google、音楽版「Nano Banana」ことLyria 4を発表――企業向けにも提供開始</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Google、音楽版「Nano Banana」ことLyria 4を発表――企業向けにも提供開始</h1>
+<p class="title-en">Google unveils Lyria 4 the &#x27;Nano Banana&#x27; of music — and it&#x27;s available for enterprise use</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-16</span><span>原文 2026-12-15</span><span></span><span>Technology</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="298" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Lyria 4は潜在拡散モデルで、生成前にテンポや楽器編成などを含む楽曲プランを作り、48kHzステレオ音声（45秒〜5分、延長可能）を出力する</li><li>ステム分離・置換、区間限定のインペインティング、歌詞書き換え、ボーカルの他言語翻訳など、複数ターンにわたる細かな編集が可能である</li><li>提供先はFlow Music、GeminiアプリのUltra加入者、Gemini APIとGoogle AI Studioで、Gemini for businessではプライベートプレビューが行われる</li><li>API価格は1曲あたり一律0.10ドル（編集ターンごとに別途課金、無料枠なし）で、ElevenLabsの分単位課金より1曲全体では安い</li><li>Googleは生成物の所有権を主張せず、有料API入力は製品改善に使われない。出力にはC2PAメタデータとSynthID透かしが埋め込まれる</li><li>SunoとUdioには公式の公開開発者APIがなく、UdioはUMGとの契約後にダウンロードを無効化した点が、企業利用ではLyria 4との差になる</li></ul>
+<p>自社に企業ジングルがあればよいのに、と思ったことはないだろうか。以下は、このウェブサイト、すなわち筆者の雇用主であるVentureBeatのために、10分足らずで作ったジングルである。使用したのは、Google DeepMindが本日発表した新しい音楽生成・編集AIモデル、Lyria 4である。</p>
+<p>Lyria 4は、細かな反復制御のために設計されている。楽器編成やボーカルの生成に加え、曲の一部の区間への細かな編集や、テキストプロンプトだけで新しい楽器の変更・追加も可能である。たとえば、上記のジングルを作る際に行った、編集を含むプロンプトのやり取りは次のとおりである。</p>
+<p>Lyria 4は、刷新されたGoogle Flow Musicを動かし、GeminiアプリではUltra加入者向けに提供され、そしてスタジオ、代理店、ソフトウェア開発者にとって決定的に重要なこととして、開発者向けにはGemini APIとGoogle AI Studioを通じて同時に提供が始まる。あわせて、Gemini for businessではプライベートプレビューも行われる。</p>
+<p>GoogleのプロダクトリーダーであるMyriam Hamed Torres氏とSeth Forsgren氏は、発表ブログ記事の中でこの転換を次のように位置づける。「Lyria 4は、音楽生成におけるNano Bananaだと考えてほしい」。</p>
+<p>GoogleのNano Banana画像モデルが、AIによるビジュアル制作を、単なる生成からレイヤーの一貫性を保った部分編集へと移行させたのと同じように、Lyria 4は音声に外科手術のような複数ターンにわたる修正をもたらす。ユーザーはステムを分離し、楽器を入れ替え、個々の歌詞を書き換え、曲の残りをそのままに保ちながらボーカルを他言語へ翻訳できる。</p>
+<p>消費者向けの競合であるSunoやUdioは公式の公開開発者APIを持たない。また、ElevenLabsの分単位のAPIに比べると、1曲全体あたりの価格ははるかに安い。こうした中でLyria 4は、1曲あたり一律0.10ドルという価格で、初日からプログラマブルで権利に配慮したスタジオ基盤として動作するよう構築された、初のフロンティア音楽モデルとして登場する。</p>
+<p>企業のマーケティング、メディア、運用チームにとって、この組み合わせは、実用的でオンデマンドな商用音声制作の道を開く。カスタムの保留音、オフィスや小売空間向けの環境サウンドスケープ、専用の企業ジングル、広告スポット、プロモーション動画のスコア、社内コミュニケーションのサウンドトラックを生成できる。同時に、Flow Musicのエージェント型プロデューサーとGoogleの幅広いAPI群を活用し、Nano Banana 3によるキャンペーン画像や、Gemini Omniによる同期した動画と、それらのトラックを直接組み合わせることもできる。</p>
+<h2>内部構造：Lyria 4の技術アーキテクチャ</h2>
+<p>内部では、Lyria 4（lyria-4）は、時間方向の音声潜在表現上で動作する潜在拡散モデルである。テキストで注釈付けされた音声データセットを用い、JAXとML PathwaysによりGoogle TPU Pod上で学習された。プロンプトから生の波形を直ちにレンダリングするのではなく、このモデルはセッションのアレンジャーのように動作する。1音も生成する前に、Lyria 4はテンポ、楽器編成、スタイル、セクション構成、歌詞を網羅した、構造化されラベル付けされた楽曲プランを描き出す。この事前の設計図により、ユーザーが後に孤立した一節の修正を求めた場合でも、モデルはリズムとメロディーの連続性を保てる。</p>
+<p>音楽の専門家とともに開発した社内の人間評価と自動評価において、Googleは、Lyria 4が前任のLyria 3.5に対して、全体的な好み、音声の忠実度、一体感の面で大幅な改善を示し、ボーカルの幻覚（ハルシネーション）と発音エラーを減らしたと報告する。</p>
+<p>Gemini APIを通じてlyria-4を統合する開発者向けに（最近のGoogle Gen AI SDKはデフォルトでv1を使うため、APIバージョンをv1betaに固定する必要がある）、モデルは48kHzステレオ音声を出力する。デフォルトは192kbpsのMP3で、48kHz WAVも選択できる。あわせてテキストの楽曲プランと歌詞も出力される。各生成はおよそ45秒から5分にわたり（モデルカードではデフォルトの長さは最大3分と記されている）、トラックは先行する文脈を用いて最大5分単位で連続的に延長できる。</p>
+<p><strong>主な技術的能力は次のとおりである。</strong></p>
+<ul><li><strong>音声入力と参照：</strong> Flow Musicでは、クリエイターがボーカルサンプル、楽器のリフ、ドラムループ、口ずさんだメロディーをアップロードし、歌手と楽器編成の一貫性を保ちながら、トラックのスタイル、メロディー、ボーカルを誘導できる。Gemini APIでは、音声参照は純粋に器楽のみのWAVまたはMP3ファイルに制限される（最低3秒、アップロードは最大およそ5分、スタイルの対象範囲はおよそ30秒）。アップロードした器楽トラックの直接編集は、先行する生成ターンなしでも動作する。</li><li><strong>ステムの分離と置換：</strong> ユーザーは、ドラム、ベース、鍵盤、ボーカルといった特定の楽器を、ミックスの残りを乱すことなく、分離し、追加し、除去し、入れ替えられる。APIでは、単一ステムの編集は1回の呼び出しにつき1ステムで動作する。</li><li><strong>対象を絞ったインペインティングと歌詞の書き換え：</strong> クリエイターは、範囲を限定した時間区間を作り直したり、基になるメロディーとアレンジを固定したまま特定の歌詞の行を変更したりできる。</li><li><strong>ジャンル横断と言語横断の適応：</strong> Lyria 4は、元のメロディー、リズム、フレージングを保ちながら、ボーカルを他言語へ翻訳したり、トラック全体のジャンルを移したりする。</li><li><strong>複数ターンの状態保持：</strong> 開発者は、Interactions APIのprevious_interaction_id、またはgenerateContentのPart.thought_signatureを用いて、呼び出しをまたいで編集の連続性を維持する。これを支えるのは、1,048,576トークンの入力ウィンドウと65,536トークンの出力上限である。</li></ul>
+<p>このモデルには明確な境界がある。モデルレベルでは、入力はテキストと音声のみを受け付け、画像や動画の直接入力は受け付けない。またAPIは現在、Batch API、Flex推論やPriority推論（推論＝inference）、Function calling、Structured outputs、Thinking、Live APIをサポートしない。GoogleはLyria 4をGemini 3モデルファミリーに分類する。Gemini 3.1 ProとGemini 3.7 Flashに対するFrontier Safety Frameworkの評価に基づき、Googleは、このモデルがTrackedまたはCriticalのいずれのCapability Levelsにも到達する可能性は低いと述べる。</p>
+<h2>製品の提供状況、アクセス、Lyria 4の使い方</h2>
+<p>APIがカスタム音声パイプラインを構築する開発者や企業を対象とする一方、Googleはモデルの対話的な能力の全容を、再設計されたGoogle Flow Musicの中で披露する。Torres氏とForsgren氏は、その記事の中でFlow Musicを「音楽家のための私たちの拠点」と表現する。</p>
+<p>Googleは、音声に関する取り組みをFlow Musicに集約するため、約6か月前に以前のMusic AI Sandbox実験を終了させた。同時に、スライダーベースのMusicFX DJ体験を新しいスタジオの中に復活させた。</p>
+<p>刷新されたインターフェースの中心に座るのは、Geminiを動力とするエージェント型の「プロデューサー」である。</p>
+<p>昨日Google Meetのビデオ通話でVentureBeat向けに行われたライブデモンストレーションでは、Forsgren氏がマイクを通じて短いビートボックスのサンプルを録音し、元のテンポ、アタック、リリースを捉えながら、それをオーケストラスコアへ変換するようプロデューサーに指示した。</p>
+<p>そこから同氏はドラムを重ね、それをトラップビートに入れ替え、新しいバージョン管理されたエディタビューを開いて、基になるオーケストレーションを変更することなく、トラックの後半にのみトラップビートを選択的に適用した。</p>
+<p>Geminiのコーディング能力がFlow Musicの内部で直接動作するため、このスタジオはSpacesも導入する。Spacesは、自然言語を通じてその場で生成される、カスタムで「バイブコーディング」された音楽的成果物である。</p>
+<p>デモの中でForsgren氏は、バイブコーディングされたトランペットシンセを取り出し、自身のオーケストラとトラップのトラックの上でライブソロを録音した。</p>
+<p>定評あるデジタル・オーディオ・ワークステーション（DAW）に依存する現役のプロデューサーや社内クリエイティブチームにとって決定的に重要なこととして、Flow Musicは音声を壁に囲われた庭（ウォールドガーデン）の中に閉じ込めない。ユーザーはWAVファイルと分離されたステムをダウンロードし、バイブコーディングされた楽器をブラウザの外へエクスポートできる。</p>
+<p>「そして、それらをDAWプラグインとして生成し、実際にエクスポートして、Abletonや他のツールで開くことも実際にできる」とForsgren氏は述べた。</p>
+<p>このエージェント型プロデューサーは、単一のワークスペースの中で音声制作とビジュアル制作も橋渡しする。Forsgren氏はブリーフィングの中で、このプロデューサーが完成したトラックと並行してビジュアル資産も統括することを確認した。アルバムアートのカバーを作り、Googleのマルチモーダル動画生成・編集モデルであるGemini Omniを動力とする完全なミュージックビデオを生成する（FlowとFlow Musicの中ではGemini Omni Flashとして配備され、ビジュアルのスタイル、被写体、シーンをトラックの物語とペースに合わせる）。</p>
+<p>一方、Googleの幅広いFlowクリエイティブスイートとGemini APIは、Nano Banana 3を統合する。Nano Banana 3は12月8日にリリースされ、レイヤー化された部分編集、透明な背景、16進数コードによるブランドカラー制御、SVGエクスポートを備える。これによりチームは、カスタム音声と並行して、ブランドに一貫したカバーアートやキャンペーンのビジュアルを生成できる。</p>
+<p>開発者は、GoogleのAPI群を通じて、Lyria 4、Gemini、Nano Banana、Gemini Omni（またはVeo）に個別にアクセスでき、モデル呼び出しごとに支払う。</p>
+<p>Googleはlyria-4の価格を、Gemini APIのPaid Tierで1曲あたり0.10ドルと透明に設定し、リクエストごとに課金する。つまり、その後の編集、インペインティング、ステム入れ替えの各ターンは、それぞれ別個の0.10ドルのリクエストとして数えられる。ブロックされたリクエストは課金されず、APIにFree Tierはない。</p>
+<p>データガバナンスの観点からは、GoogleのAPIドキュメントは、有料リクエストはGoogleの製品改善には使われないと明記する。これは、未発表の商用資産や独自のキャンペーン企画を扱う代理店、ゲームスタジオ、メディア企業にとっての基本要件である。</p>
+<p>単一のモノリシックなモデルを待つのではなく、エンジニアリングチームは軽量なエージェント型オーケストレーション層を組み立て、各ステップを適切なメディアAPIへ振り分けることができると、Googleで生成メディアと音楽のエコシステムとパートナーシップを率いるJeff Chang氏は筆者に語った。</p>
+<p>「つまり、それはツールである。それは楽器にもなりうる。それはプラットフォームにもなりうる。そのすべてにもなりうる」とChang氏はデモの中で述べた。</p>
+<p>これは、大規模に最先端で効率的なクリエイティブAIワークフローを効率化し利用したい企業に最適である。ローカライズされたソーシャル広告を大量に生み出す代理店、季節の店内音声・映像ループを更新する小売ブランド、社内研修動画にスコアを付ける企業コミュニケーションチームを思い浮かべてほしい。</p>
+<h2>Lyria 4で作られた曲の知的財産権（IP）は誰が所有するのか</h2>
+<p>企業の法務チーム、音楽スーパーバイザー、商用開発者にとって、AI音声の経済性と知的財産の条件は、音の忠実度よりも重要なことが多い。</p>
+<p>著作権と出力の権利については、Googleは生成されたトラックの所有権に関して干渉しない姿勢を取る。</p>
+<p>「Googleはそのファイルに対する所有権を主張しない」とChang氏はVentureBeatに語り、出力物をリリースし、配信し、収益化するかどうか、またその方法を決めるのは、クリエイター、ブランド、スタジオに委ねられる。</p>
+<p>その商業的自由には、標準的なプラットフォームのガードレールが伴う。すべての利用は、第三者の知的財産権やプライバシー権の侵害を禁じるGoogleの利用規約と、生成AI禁止用途ポリシーの適用を受ける。（MITやGPLのようなオープンソースライセンスとは異なり、Lyria 4は独自の、APIで提供される商用サービスである。ユーザーは、モデルの重みへのアクセスを得るのではなく、適用される著作権法とGoogleの規約に従って、自身のワークフローの出力物を管理する。）</p>
+<p>学習データをめぐる音楽業界の継続的な監視に対応するため、Googleは、Lyria 4は、YouTubeとGoogleがそれぞれの利用規約、パートナー契約、適用法の下で使用する権利を持つ素材で学習されたと述べる。</p>
+<p>ユーザーがプロンプトで特定のアーティストを名指しした場合、モデルはそれを幅広い様式的なインスピレーションとしてのみ扱い、自動の出力フィルターが生成物を既存の著作権コンテンツと照合する。</p>
+<p>さらに、ボーカルのアップロードはAPIでは無効化され、Flow Musicでは地域と安全ポリシーによって制限される。これには未成年者の声に対する厳格なブロックも含まれる。</p>
+<p>生成または編集されたすべてのトラックは、デフォルトで来歴マーカーを持つ。APIでは、出力物にはC2PAの来歴メタデータと、知覚できないSynthID音声透かしの両方が埋め込まれる。Chang氏が指摘するように、SynthIDは「波形の聞こえない部分」に直接符号化される。これにより、プラットフォーム、レーベル、リスナーは、GeminiアプリやGoogleのSynthID検出ポータルを通じて、AI生成音声を検証できる。</p>
+<h2>Lyria 4は競合するAI音楽生成モデルと比べてどうか</h2>
+<p>| プラットフォーム／モデル | 価格 | APIアクセス | ライセンスと権利 | 主な機能 | 性能と市場での位置づけ || --- | --- | --- | --- | --- | --- || <strong>Google Lyria 4</strong> | API経由で1曲0.10ドル（リクエスト／編集ごとに課金。APIの無料枠なし）。Flow Music、Gemini Ultra、Gemini for business（プレビュー） | 公式の公開API（Gemini API v1betaとAI Studio経由のlyria-4） | 独自。Googleによる所有権主張なし。有料APIの入力は学習に使われない。SynthIDとC2PAの透かし | 48kHzステレオ（45秒〜5分、延長可能）、単一ステム編集、インペインティング、歌詞翻訳、DAWへエクスポート可能なFlow Spaces。APIは器楽アップロードに限定 | Lyria 3.5に対して忠実度、一体感、ボーカルの明瞭さで大幅な向上。反復的なスタジオ編集と企業パイプラインのために構築 || Suno（v6） | 無料（0ドル）。Proは月10ドル（年払い8ドル）。Premierは月30ドル（年払い24ドル）。Platinumは月120ドル（年払い100ドル） | 公式の公開APIなし（パートナープログラムは2026年7月に検討。サードパーティのラッパーは1生成あたり約0.11〜0.30ドル） | 独自。商用権は、加入中に作成したトラックについてのみ有料プランで付与 | Suno Studio（Premier／Platinum）はMIDI、オートメーション、カスタムプラグイン、3種のステム分割モード、Personas、最大30分の音声アップロードを追加 | 消費者／クリエイター向けウェブアプリで完全でキャッチーなボーカル曲に最も強いと広く評価されるが、企業の直接API統合には閉ざされている || Udio | 無料（0ドル）。Standardは月10ドル（年払い8ドル）。Proは月30ドル（年払い24ドル） | 公式の公開APIなし | 独自。有料プランで商用利用可（非独占的ライセンス）だが、UMGとの契約後、音声、動画、ステムのダウンロードは無効化 | Sessions Editor、インペインティング、Voice Control、スタイルブレンド、音声アップロード（最大約2〜4分のトラック） | 歴史的にはミックスの洗練さで称賛されたが、ダウンロードの無効化とAPIの欠如が商用とDAWのワークフローを大きく制限する || ElevenLabs Music | APIで1分0.15ドル（1分900クレジット）。プランは0ドル（商用権なし）から月6〜990ドル、加えてEnterprise | 公式の公開API（ボーカル音楽生成を持つ数少ないものの一つ） | 独自。Starter（月6ドル）以上のプランと有料APIプランから商用ライセンスを含む | 編集可能なボーカル曲と器楽曲、44.1kHz PCMのAPI出力（Pro以上）、ElevenLabsのTTS、SFX、吹き替えとのネイティブ統合 | 既存のElevenLabsの音声／音声パイプラインの中で編集可能なトラックに強く適合するが、分単位課金は長尺の曲では急激に膨らむ || MiniMax Music 3.0 | セルフホストは無料（最大24GB VRAM）。直接の有料API（1曲0.15ドル）は新規登録を終了。サードパーティホストでは約0.002ドル／秒（5分の曲で約0.60ドル） | オープンな重み（HuggingFace／ComfyUI）とサードパーティAPI（例：fal.ai）。公式の直接APIは新規ユーザーに終了 | MiniMax-Music3 Community License（帰属表示が必要。年商2,000万ドル超では書面による商用承認が必要）。透かしなし | 完全な5分のボーカル曲、セクションタグ付き歌詞、付随するMusic Coverスタイル転送モデル | 生の忠実度が強い主要なオープンウェイトの選択肢だが、ネイティブな複数ターンのステム編集、透かし、企業向け直接APIのオンボーディングを欠く |</p>
+<p>現在の生成音声市場に照らすと、Lyria 4のビジネスケースはより明確になる。Lyria 4は、閉ざされた消費者向けウェブアプリと、高価で編集できないAPIエンドポイントの間の隙間を狙う。</p>
+<p>Sunoのv6プラットフォームは、キャッチーでラジオにそのままかけられるボーカル曲のベンチマークであり続け、その月30ドルのPremierプランにはMIDI、オートメーション、カスタムプラグイン設計を備えた完全なブラウザワークステーションが含まれる。しかし、SunoもUdioも公式の公開開発者APIを提供しない。</p>
+<p>Suno流の生成を自動化しようとするチームは、1生成あたりおよそ0.11ドルから0.30ドルで動作する非公式のサードパーティラッパーに頼らなければならない。</p>
+<p>Udioはさらに急峻な商業的ハードルに直面する。Universal Music Groupとのパートナーシップの後、Udioは音声、動画、ステムのダウンロードを無効化し、トラックを実質的に自社のウェブプラットフォームの中に閉じ込め、AbletonやPro Toolsへステムを持ち込む代理店やプロデューサーの選択肢から外れた。</p>
+<p>ボーカル対応の音楽生成を、直接的で本番対応のAPIを通じて提供する数少ないプロバイダーの中で、Googleは1曲全体の経済性でこの分野を下回る。ElevenLabsは、そのEleven Musicモデルが、すでに同社の音声と吹き替えのスタックを使うメディアチームに自然に適合するが、音楽生成をAPIで1分あたり0.15ドルで課金する。そのため3分のトラックは0.45ドル、5分の曲は0.75ドルになる。</p>
+<p>対照的に、Lyria 4の一律1曲0.10ドルの料金は、開発者に最大5分の48kHzステレオ音声を、そのコストの何分の一かで提供する。そのため、ElevenLabsの1回のレンダリングに匹敵するまでに、0.10ドルのステム入れ替えやインペインティングのターンを3回か4回実行する財務的な余裕が残る。</p>
+<p>Lyria 4が譲る領域は、オープンウェイトの制御と、厳格なAPI入力のガードレールである。ローカルで透かしのない推論やカスタムのファインチューニングを必要とする開発者は、今後もMiniMax Music 3.0に目を向ける。MiniMax Music 3.0はオープンな重みから完全な5分のボーカル曲を生成する。ただし、MiniMaxは2026年8月に直接の有料Music APIの新規登録を終了し、年商2,000万ドルを超える企業をカスタムの書面ライセンスへ押しやり、Lyria 4の複数ターンのステム編集を欠く。</p>
+<p>一方、lyria-4を評価するエンジニアリングチームは、そのAPI固有のトレードオフを織り込まなければならない。Flow Musicのブラウザスタジオとは異なり、APIはボーカル参照のアップロードを完全にブロックし、自動化パイプラインを純粋に器楽のみの参照に制限する。</p>
+<h2>初期のコミュニティの反応</h2>
+<p>Lyria 4の情報解禁は、出版のわずか数分前だった。早朝に、TestingCatalogがGoogle Cloud Platformのクォータフィルターページにmodel:lyria-4が掲載されているのを発見したことでリークが起きた後だったため、より広範な開発者やソーシャルメディアの反応はまだ形成途上である。</p>
+<p>初期の実地フィードバックは、発売前にGoogleが提携したプロの音楽家から寄せられる。</p>
+<p>EmoTechのDJ・プロダクションデュオMathameのMatteo Giovanelli氏は、Lyria 4の音声参照ツールを使い、大まかなアイデアのスケッチを描き、メロディーをジャンルを越えて「変形（シェイプシフト）」させた。「AIツールは、視野を広げるよう求めてくる。通常行うこととは完全に異なるスタイルで同じアイデアを試すことができ、刺激を受けられる」とGiovanelli氏はGoogleの発表の中で述べた。</p>
+<p>プロデューサーでソングライターのPatrick Jordan-Patrikios氏は、Lyria 4への早期アクセスを、Flow Musicの会話型プロンプティング、Drum Machine Pro、Spacesとともに使い、新しいアルバム『Hallucinations』を構築した。このアルバムでは、完成したすべての曲に、その生のLyria 4ステムが付随し、リスナーはAIのスケッチから最終マスターへの移行を聞ける。</p>
+<p>「ボタンを押せば曲が出てくるような『AIアルバム』は作りたくなかった。それは私にとって面白くないし、私の仕事の仕方でもない。Lyriaがどれだけ多様な形で私と一緒に部屋に座れるかを見たかった」とJordan-Patrikios氏は述べた。「私の火花として、Lyriaは最初のアイデア、グルーヴや質感を与えてくれ、私はその周りに構築する。私の声として、Lyriaはアイデアを歌って返してくれるので、私は曲を聞ける。私のパートナーとして、Lyriaはメロディーや構造を投げかけてくれ、私はそれらを保持し、曲げ、壊す」。</p>
+<p>Lyria 4が懐疑的な音楽家を納得させるかどうかは未解決の問いとして残る。しかし、その戦略的な位置づけは明白である。1回の呼び出しあたり0.10ドルのAPI経済性、DAWへエクスポート可能なステムとプラグイン、学習に使わないという企業のデータに関するコミットメントを、クロスモーダルなビジュアル統括と組み合わせることで、Googleは、生成音声の次の段階は、独立した目新しさのための曲生成器にではなく、統合されたクリエイティブ基盤に属すると賭けている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-299.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">企業はDeepSeek V4.1-Flash-1214かOpenAI GPT-6.3 Astraか――主要AIモデル9種との比較で見えた実力</span><br><span class="rel-m">VentureBeat　登録 2026-12-16</span></span></a><a class="rel" href="article-262.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">DeepSeek V4.1-Flash-1214がMITライセンスのオープンウェイトとして登場、自律的なデスクトップ制御を備える</span><br><span class="rel-m">VentureBeat　登録 2026-12-15</span></span></a><a class="rel" href="article-245.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">実験で専門家は86%の割合でAIに同調した――その選好がランダムに割り当てられていたにもかかわらず</span><br><span class="rel-m">VentureBeat　登録 2026-12-14</span></span></a><a class="rel" href="article-118.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Meta、小型プロプライエタリモデル「Muse Ember 1.1」の更新版を発表――タスク当たりコストを半減</span><br><span class="rel-m">VentureBeat　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/google-unveils-lyria-4-the-nano-banana-of-music-and-its-available-for-enterprise-use">https://venturebeat.com/technology/google-unveils-lyria-4-the-nano-banana-of-music-and-its-available-for-enterprise-use</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
