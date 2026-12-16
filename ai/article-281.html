@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIエージェントが直面する「無駄な雑務」問題</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIエージェントが直面する「無駄な雑務」問題</h1>
+<p class="title-en">AI agents are running into a busywork problem</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-16</span><span>原文 2026-12-15</span><span>Russell Brandom</span><span>AI</span></div>
+<img class="hero" src="images/281.jpg" alt="AIエージェントが直面する「無駄な雑務」問題">
+<button class="fav-btn fav-btn-text" type="button" data-id="281" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>アンソロピックの社内では常時約4万3,000体のAIエージェントが稼働し、フルタイム従業員約5,300人を約8対1で上回り、公開チャンネルのメッセージの99％超がエージェントとの送受信になった。</li><li>あるエージェントチームは独自の官僚機構を作り、1日に61,435回の許可申請や計画メモ、フォローアップ報告書などの無駄な雑務を生み出していた。</li><li>ベースケース・キャピタルの実験では、5体のワーカーによるスウォームは単独エージェントに対する優位性を示せず、単独のコーデックスが最良の成績だった。</li><li>アンソロピックの研究でも規模拡大に伴う収穫逓減が確認され、チームスケーリング係数は数学の証明で約0.9、ソフトウェア開発では0.38〜0.69にとどまった。</li></ul>
+<p>アンソロピック（Anthropic）は、驚くほどの量の業務をAIエージェントのチームに委ねている。</p>
+<p>同AIラボは今朝、自社内でAIエージェントをどのように活用しているかに関する新しい報告書を公表した。その数字は驚異的だ。報告書によると、10月時点で、同社の最も利用されているエージェントプラットフォームでは、常時およそ4万3,000体のエージェントが稼働していた。これに対し、同社のフルタイム従業員は約5,300人だ。単純な人数で比べると、エージェントは人間の従業員をおよそ8対1で上回っていた。</p>
+<p>さらに驚くべきは、エージェント同士のコミュニケーションの膨大な量だ。報告書はこう説明する。「3月には、同社の公開チャンネルにおけるメッセージの97％が、人との間で送受信されたものだった。10月までには、99％超がエージェントとの間で送受信されたものになった」。</p>
+<p>それらのメッセージのすべてが有用なわけではない。報告書の後の部分では、通常より時間がかかって定型的な依頼を完了していた、あるエージェントチームについて言及されている。調査の結果、そのチームは自律的に存続する独自の官僚機構を作り上げていたことが判明した。</p>
+<p>エージェントたちは、単純な命令の一つひとつに、それぞれ専用のスクリプト、バージョン番号、計画メモ、練習実行、そしてフォローアップ報告書を必要とし始めていた。ある1日で、そのチームは別のエージェントに61,435回も許可を求めた。さらに、書類仕事を処理するために11体のエージェントを新たに加え、独自のソフトウェアリリースシステムまで構築していた。</p>
+<p>要するに、エージェントたちは無駄な雑務を行っていたのだ。彼らは多くの電子メールを送り、多くのメモを書いていたが、実際にはあまり物事を成し遂げていなかった。この種の時間の浪費は人間の労働者の間ではよくあることだが（少なくとも私はそう読んだことがある）、AIエージェントはそれを超人的な速度と規模で行うことができた。</p>
+<p>これは、エージェントスウォーム、すなわち共に働くエージェントの大規模な集団が持つ奇妙なパラドックスの一部だ。彼らは信じられないような成果を上げてきた。直近では、AIにおける2つの最大の数学的ブレークスルーの中心にいた。しかし、彼らが実際にどれだけのことを成し遂げているのかを見極めるのは難しい場合がある。</p>
+<p>スウォーム懐疑派は今週、後押しを得た。ベースケース・キャピタル（Basecase Capital）の創業者アラナ・ゴヤル氏が、エージェントスウォームの生産性に関する自身の非公式な調査を公表したのだ。その実験では、単独のコーデックス（Codex）、クロード（Claude）、ジェミニ（Gemini）の各エージェントと、それぞれ5体のワーカーエージェントを中心に構築された2種類の異なるスウォーム編成とを対決させ、それぞれが理論数学の問題のセットを解くことに挑んだ。各チームに問題ごとに100万トークンと4時間が与えられたが、スウォームは単独エージェントに対する優位性を示すのに苦戦し、単独のコーデックスエージェントが最も良い成績を収めた。</p>
+<p>そのテストは網羅的なものではなかったが、問題に対してより多くのエージェントを投入するという考えに水を差した。ゴヤル氏は結論でこう書いた。「スウォームは、数十体あるいは数百体のエージェントが、事実上無制限の時間と計算資源で未解決の問題に取り組むときには、本当にうまく機能すると思う。今のところ、私はほとんどの作業では単独エージェントを使い続けるつもりだ」。</p>
+<p>アンソロピックは自社のより網羅的な研究で、スウォームの規模が大きくなるにつれて同様に収穫逓減が見られることを発見した。ただし、その効果は作業によって大きく異なった。研究者たちはこれを「チームスケーリング係数」として枠組み化した。これは本質的に、チームが大きくなるにつれてどれだけ効率的に高速化するかを測るものだ。スコアが1であれば、チームを2倍にすると時間が半分になることを意味し、スコアが0であれば、エージェントを増やしても全く役に立たないことを意味する。</p>
+<p>数学の証明を伴う作業では、その係数は約0.9だった。つまり、チームを2倍にしても作業は約1.9倍速くなるだけで、2倍にはならなかった。しかしソフトウェア開発の作業では、係数は0.69から0.38の範囲だった。つまり、チームを2倍にしても作業は約1.3倍から1.6倍速くなるにすぎなかった。</p>
+<p>組織化が不十分な大規模な労働者集団が、結局多くの時間を浪費することになるのは、それほど驚くことではない。私たちは人間において常にこれを目にしている。（有名な話として、人間のソフトウェア開発者の小規模なチームは大規模なチームよりもしばしば良い成績を収める。これはフレッド・ブルックス氏の著書『人月の神話』で論じられていることだ。）結局のところ、真の生産性を測るのは難しく、「送信した電子メールの数」や「連絡したクライアントの数」のような代理指標に頼ると、多くの無駄な雑務を生み出すことになる。マネージャーたちはこの問題をよく知っている。だがAIエンジニアたちは今、それを初めて学びつつあるのかもしれない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-295.html"><img src="images/295.jpg" alt="" loading="lazy"><span><span class="rel-t">Neuralwatt、新たな発電所なしに推論能力を2倍にできると主張――その仕組み</span><br><span class="rel-m">TechCrunch　登録 2026-12-16</span></span></a><a class="rel" href="article-294.html"><img src="images/294.jpg" alt="" loading="lazy"><span><span class="rel-t">Claude、iOSとAndroidでウィジェットを作成できる新機能を公開</span><br><span class="rel-m">TechCrunch　登録 2026-12-16</span></span></a><a class="rel" href="article-292.html"><img src="images/292.jpg" alt="" loading="lazy"><span><span class="rel-t">英国CMA、Instinctを締め出したメタにWhatsAppで他社AIエージェントの受け入れを命令</span><br><span class="rel-m">TechCrunch　登録 2026-12-16</span></span></a><a class="rel" href="article-284.html"><img src="images/284.jpg" alt="" loading="lazy"><span><span class="rel-t">フリーバフ、広告で無料AIツールを賄う賭けで1,500万ドルを調達</span><br><span class="rel-m">TechCrunch　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/">https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
