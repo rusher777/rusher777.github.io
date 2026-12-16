@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>最先端AI企業に独立評価者を組み込むための政策原則</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>最先端AI企業に独立評価者を組み込むための政策原則</h1>
+<p class="title-en">Policy principles for embedding independent evaluators in frontier AI companies</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-16</span><span>原文 2026-12-15</span><span>Anthropic</span><span>Anthropic</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="311" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>組み込み型評価を業界全体で義務付け、2027年の法制化を政策立案者に促す</li><li>評価対象は制御の喪失、自動化されたAI研究開発、生物兵器、攻撃的サイバー作戦、モデルウェイトのセキュリティなど破滅的リスクに限定する</li><li>IVOは開発者の安全慣行を審査し、独自のリスク結論を出すべきである</li><li>政府はIVOの知見に基づき、罰金やモデル制限の裁判所命令を含め介入できる権限を持つべきである</li><li>IVOには内部安全スタッフとほぼ同等のアクセスを認め、機密情報には保護措置を設ける</li><li>IVO報告は公開・中立・証拠に基づくものとし、IVOの独立性と分野の育成・ライセンス制度を整備すべきである</li></ul>
+<p>AIモデルがより強力になるにつれて、一般の人々は、これらのシステムが安全であるという開発者の言葉を、そのまま信じる必要があってはならない。6月、当社の<a href="https://www.anthropic.com/news">政策枠組み</a>は、最先端モデルの独立した評価を義務付けるよう求めた。そして9月、当社の最高経営責任者（CEO）であるダリオ・アモデイは、これを発展させ、開発者に対し、内部の安全スタッフと同様のアクセスを持つ評価者を自社の内部に組み込むよう<a href="https://darioamodei.com">促した</a>。当社はその後、Anthropicに<a href="https://www.anthropic.com/news">METRのチームを組み込み</a>、他の独立した評価者との取り組みも拡大している。当社は、組み込み型の評価は業界全体で<a href="https://darioamodei.com">義務付けられるべきである</a>と考える。そして政策立案者に対し、2027年にそのような法律を成立させるよう促す。</p>
+<p>最も高性能なAIモデルは、十分なリスク緩和策を講じて訓練、保護、展開されなければ、世界の安全保障と安全に深刻なリスクをもたらす可能性がある。現在、Anthropicを含むごく少数の企業だけがこれらのモデルを構築しており、政府は、それらの企業がそれらのリスクをどれだけうまく管理しているかについて、限られた可視性しか持っていない。外部の評価者、別名で独立検証機関（IVO）として知られる組織に、継続的で組み込み型のアクセスを与えることは、政府が情報を得続けるのに役立つ。そして、行動が必要な場合に、経験的証拠と専門家の判断に基づいて意思決定を行うのに役立つ。</p>
+<p>この種の慣行はまだ実験的であり、セキュリティの詳細や企業秘密をどのように保護するのが最善か、より大規模な有資格のIVOの分野をどのように構築するかなど、解決すべき未解決の問題が多くある。しかし、AIの能力が急速に進歩しているため、政府は、法律を成立させる前にこの分野が成熟するのを待つ余裕はない。</p>
+<p>ここでは、優れた組み込み型評価法とはどのようなものかについての当社の考えを示す、7つの原則を提示する。最低限、そのような法律は、IVOに対し、開発者のモデルがもたらすリスクと、開発者の安全慣行がそれらをどれだけうまく管理しているかの双方を評価する任務を与えるべきである。また、そのような法律は、これらの評価が破滅的リスクの強い証拠を示した場合に、政府が介入する権限も与えるべきである。当社は、組み込み型評価法は、AI収益またはAI開発への支出について設定された閾値を超える最先端開発者に適用されるべきであり、10の25乗FLOPsを超える計算量で訓練されたモデルのいずれをも対象とすべきであると考える。ただし、当社は、これが不完全な指標であることを<a href="https://x.com">認めている</a>。</p>
+<p>それを超えて、当社は、その根拠が強いと考える箇所では具体的な提言を行い、複数の選択肢が機能すると予想される箇所や、当社の考えがまだ発展途上である箇所では、選択肢を概説する。これらの原則は、当社の現在の見解のスナップショットである。これらは、外部の評価者との当社の経験に基づいている。当社は彼らを組み込み始めたばかりであり、その作業の条件は、以下で提言するすべての内容と正確に一致するわけではない。当社は、当社の見解が、この作業からさらに学び、AIの能力が進歩し続けるにつれて、大きく変化する可能性があると予想している。</p>
+<h2>1. 組み込み型評価は、最先端モデルによる定義された破滅的リスクの集合に焦点を当てるべきである</h2>
+<p>組み込み型評価は、集中的な監督の形態である。IVOは、開発者のもとに継続的で現場に常駐する存在を持ち、訓練中や内部利用中、さらにはリリース後にも、そのモデルがもたらすリスクを評価する。これにより、外部の専門家は企業の内部システムや機密情報にアクセスできるようになり、企業のスタッフの多大な時間を必要とする。こうした理由から、当社は、組み込み型評価を義務付ける根拠は、潜在的な危害が深刻であり、証拠の多くが企業内部からしか見られないリスクについて、最も強いと考える。法律は、IVOが限られた集合のこうしたリスクに焦点を当てるようにすべきである。制御の喪失、自動化されたAI研究開発（再帰的自己改善を含む）、生物兵器、攻撃的なサイバー作戦、そして、盗まれた場合に破滅的リスクを大幅に高める可能性があるモデルウェイトやその他の重要技術のセキュリティである。</p>
+<p>今日、すべての最先端開発者について、これらのリスクのそれぞれを深く評価できる有資格のIVOは十分には存在しない。この分野が成長する間、政府は、業界全体でIVOがどのリスクを優先するかを選べるようにすべきであり、フロンティアで最も進んでいる開発者から始めるべきである。当社は、制御の喪失と自動化されたAI研究開発を最初に置くことを提言する。両者とも影響が非常に大きく、特に企業外部から評価することが難しいためである。要件はその後、この分野がそれらを評価する専門知識を構築するにつれて、上記の他のリスクへ拡大できる。</p>
+<h2>2. IVOは、開発者の安全慣行を審査し、リスクについて独自の評価を行うべきである</h2>
+<p>IVOは、開発者が自社の安全ポリシーを遵守しているかどうかを審査すべきである。また、IVOは、それらのポリシーやその他の安全慣行がリスクをどれだけうまく低減しているかを評価すべきである。最後に、IVOは、法律の対象となる分野において、開発者のモデルが依然としてどれだけの破滅的リスクをもたらすかについて、独自の結論に達するべきである。</p>
+<p>IVOがこの作業をどのように実施するかは、開発者を評価するための明確な基準が存在するかどうかに依存する。AIシステムの監視やモデルウェイトの保護といった一部の分野では、当社は、共有された基準は今日でも可能であると考える。ただし、その開発は難しいだろう。政府はその作業を支援すべきであり、強力な基準が存在するようになれば、IVOは、開発者がそれらを満たしているかどうかを検証すべきである。</p>
+<p>アライメントのような他の分野では、科学がまだ初期段階にあり、リスクをどのように測定するかについて合意がないため、基準はより先になる可能性が高い。そのような基準が存在するまでは、IVOは自らの判断により多く頼らなければならず、その作業は、例えば財務監査よりも主観的なものになるだろう。開発者は、IVOが結論付ける内容に、時に合理的に異議を唱える場合がある。IVOは、その結論の背後にある証拠と、その確信度を明確にすることで、他者がその結論を評価するのを支援すべきである。</p>
+<p>正式な基準以外にも、こうした評価に構造を与える方法はある。例えば、開発者は、IVOにテストすべき具体的な安全に関する主張を与えることができる。あるいは、政府は、IVOが答えるべき共通の質問を設定できる。これにより、企業間で結果をより比較しやすくなる。可能な限り多くの分野について基準を開発することは、依然として長期的な目標であるべきである。しかし、政府は、それらを待つことなく、組み込み型評価を義務付け、IVOが発見したことに基づいて行動できるようにすべきである。</p>
+<h2>3. 政府は、IVOが発見したことに基づいて行動できるようにすべきである</h2>
+<p>政府は、破滅的な事態が発生する前に介入する権限を持つべきであり、IVOは、行動が正当化されるかどうかを判断するための独立した証拠を政府に提供できる。そのためには、IVOは、その調査結果を政府と安全に、報復を恐れることなく共有できる必要がある。IVOの提言は、政府の意思決定に情報を提供できるが、それ自体が拘束力を持つべきではない。</p>
+<p>ほとんどの場合、開発者はまず、IVOの評価に対応し、それが特定した問題を修正する機会を持つべきである。当社が<a href="https://www.anthropic.com/news">過去に提唱してきた</a>ように、政府は、その対応が不十分であることが判明した場合、罰金を求めることにより、あるいは最も深刻な場合には、影響を受けるモデルの開発、内部利用、展開を制限する裁判所命令を求めることにより、介入できるようにすべきである。リスクがあまりに緊急で、開発者の対応を待てない場合には、IVOが政府に直ちに警告でき、政府が迅速に命令を求めることができる、より速い経路があるべきである。</p>
+<p>また、これらの権限が一貫して適用され、悪用されないようにするためのガードレールも必要である。政府は、公衆に対する破滅的リスクに対処するために直ちに行動が必要な場合にのみ、モデルを制限すべきである。そして開発者は、これらの決定に異議を唱えることができるようにすべきである。ただし、緊急時には、それは事後にならざるを得ない場合がある。</p>
+<h2>4. IVOは、内部の安全スタッフとほぼ同等のアクセスを持つべきであり、機密情報に対する保護措置を伴うべきである</h2>
+<p>リスクを効果的に評価するために、IVOは、同等のリスク評価を行う内部従業員と同様のアクセスを必要とする。政府は、最低限のアクセス水準を含め、これが実際には何を意味するかを定義する必要がある。当社のこれまでの経験では、いくつかのことが特に重要だった。</p>
+<ul><li><em>内部モデル：</em> IVOは、内部で展開されているモデルを使用し、テストできるべきであり、従業員が使うのと同じツールやエージェントの足場（スキャフォールド）を使うべきである。</li></ul>
+<ul><li><em>計算資源と時間：</em> IVOは、保護措置のテストや開発者の結果の確認といった実験を実施する必要がしばしばある。IVOは、この作業を行うために十分な計算資源と時間を得るべきであり、少なくとも内部チームと同程度は得るべきである。</li></ul>
+<ul><li><em>記録とコミュニケーション：</em> IVOは、関連する内部文書や議論にアクセスできるべきである。事前にそれらが何になるかを知ることは難しいため、これはおそらく、事前に承認された狭い集合ではなく、広範なアクセスを意味する。</li></ul>
+<ul><li><em>従業員との会話：</em> IVOは、どの従業員に対しても話しかけるよう求めることができるべきであり、従業員は、受け入れるか辞退するかを自由に選べるべきである。これらの会話は、開発者による追加の監視や制限の対象とされるべきではない。従業員は、その選択によって報復を受けるべきではなく、公開報告では彼らが誰であるかを明らかにすべきではない。</li></ul>
+<ul><li><em>アクセスの容易さ：</em> IVOは、煩雑な手続きなしに、内部の安全チームとほぼ同程度に容易に、関連情報を得ることができるべきである。また、IVOは、関連システムがどのように機能するかを説明できる連絡窓口を持つべきである。</li></ul>
+<p>このような広範なアクセスには、いくつかの保護が伴う必要がある。漏洩したり悪用されたりすれば、特定の情報は、ユーザーのプライバシーを損なったり、セキュリティの弱点を露呈させたり、他者が危険なAI能力を開発することを容易にしたりする可能性がある。開発者は、特権的な資料や顧客データといった、少数の狭いカテゴリーについては、完全に留保できるようにすべきである。セキュリティ脆弱性や機密性の高い研究といった他の高リスク情報については、開発者は、IVOがそれにアクセスする方法について合理的な条件を設定できるようにすべきである。例えば、追加の承認を求めたり、明確な必要性を持つ少数の評価者にアクセスを限定したりすることである。IVOが、必要とするアクセスを拒否されたと考える場合、IVOは、その旨を自らの報告で述べることができ、その紛争を、独立した委員会や裁判所といった中立的な機関に持ち込み、迅速な解決を図ることができるようにすべきである。</p>
+<p>IVO自体も、スタッフに対する身元調査やセキュリティ研修を含む、強固なセキュリティと機密保持の要件に服するべきである。IVOは、受け取った情報を、リスクを評価するためにのみ使うべきである。政府は、これらの要件の設定を支援すべきである。これらは、この分野における共有された基準へ発展し、ライセンス制度に情報を提供する可能性がある。また、機密性の高い知識が企業間を移動することを防ぐ規則も必要になる場合がある。例えば、個々の評価者が一度に複数の開発者で働くことを禁じたり、開発者で職に就く前に待機期間を義務付けたりすることである。ただし、短期的には、政府は、こうした規則と、有資格の評価者の限られた供給とのバランスを取る必要がある場合がある。過度に厳しい制限は、IVOの人員確保を難しくする可能性があるためである。</p>
+<h2>5. IVOの報告は、公開され、中立であり、証拠に基づくべきである</h2>
+<p>IVOは、内部モデルとリリース済みモデルの双方について、その主要な調査結果を、開発者の編集上の管理なしに公表できるようにすべきである。その調査結果が不利なものである場合でもである。それらを公表することは、研究者や一般の人々が、最先端モデルがもたらすリスクを理解するのに役立ち、開発者に問題に対処するよう圧力をかけるだろう。</p>
+<p>IVOの報告は、IVOが最も重要と考える調査結果に焦点を当て、その背後にある証拠を明確にし、その方法、確信度、アクセスの水準に関する実質的な情報を含むべきである。長期的には、これらの報告は、政府がIVO自体の質を評価するのにも役立つ可能性がある。</p>
+<p>報告が公表される前に、開発者は、それを審査し、不正確または誤解を招くと考えるものを指摘するために十分な時間を持つべきである。IVOは、事実誤認を訂正し、その他のフィードバックを検討すべきである。しかし、最終的な報告は、IVO自身の判断を反映すべきである。開発者が報告の結論に同意しない場合、開発者は公に反論できるようにすべきである。</p>
+<p>開発者はまた、機密情報を編集（リダクション）できるようにすべきである。しかし、不利な調査結果を隠すために編集できるべきではない。編集には、公共の安全、知的財産、法的義務、プライバシーといった、明確に定義された根拠があるべきであり、開発者は編集を最小限に抑えることを目指すべきである。報告は、何が編集され、なぜ編集されたかを一般的な言葉で述べるべきであり、IVOは、同意しない編集に対して異議を唱えることができるようにすべきである。調査結果を完全に公表することが危険な場合、例えば攻撃者が悪用できる保護措置の欠陥については、報告は依然として、その問題を一般的な言葉で説明し、その深刻さを示すべきであるが、危害を引き起こす可能性のある詳細は省くべきである。</p>
+<p>政府は、公開報告に含めることができるよりも多くの詳細を必要とする場合がある。その場合、政府は、編集の少ないバージョンを審査することを認められる可能性がある。ただし、強固な法的およびセキュリティ上の保護が整った場合に限る。漏洩は、攻撃者が開発者のシステムに侵入したり悪用したりするのに役立つ可能性がある。あるいは、権威主義体制や、これらの法律の対象とならない開発者が、制御不能な再帰的自己改善へ向かうのに役立つ可能性がある。したがって、政府にこのアクセスを与える法律は、最低限、それを少数の認可された職員に限定し、さらなる共有を制限し、その資料を情報公開請求の対象から除外し、開発者自身のシステムと少なくとも同程度に安全なシステム上でのみアクセスを許可すべきである。</p>
+<h2>6. IVOは、評価する開発者から独立しているべきである</h2>
+<p>組み込み型評価が機能するのは、政府や一般の人々が、IVOの調査結果がその独自の判断を反映していると信頼できる場合に限る。開発者が自らのIVOを選び、支払う場合、開発者は寛容なIVOを探し求める可能性がある。そしてIVOは、将来の仕事を獲得するために、その調査結果を和らげるよう動機付けられる可能性がある。理想的には、IVOは、評価する開発者から独立して資金提供を受け、選定されるべきである。例えば、共同の基金と、彼らを割り当てるための中立的なプロセスを通じてである。しかし、これは短期的にはどこでも可能とは限らない。そして、評価が遅延しないようにするためには、開発者が自らのIVOを直接選び、支払うことが必要になる場合がある。その場合、強固な利益相反の規則があるべきである。IVOの報酬やアクセスは、その調査結果に決して依存すべきではない。そして双方は、無料のモデルクレジットといった支援を含む、あらゆる金銭的つながりを開示すべきである。評価者はまた、開発者に金銭的な利害関係を持つべきではなく、IVOがその開発者のために行う他のいかなる作業からも分離されるべきである。</p>
+<p>開発者はまた、契約を終了できる必要もある。IVOのパフォーマンスやセキュリティ慣行について正当な懸念を持つ場合があるためである。報復を防ぐため、開発者は、政府にその理由を説明すること、退任するIVOが去る前に後任を用意すること、合理的な退職手当を提供することを求められる可能性がある。IVOがセキュリティ侵害や重大な不正行為に責任がある場合、開発者は直ちに契約を終了でき、その理由は事後に説明できるようにすべきである。</p>
+<p>組み込み型の評価者は、業界全体に均等に適用される法律の下で、政府から来ることもできる。これは肯定的なアプローチとなり得る。政府の評価者は、資金提供について開発者に依存せず、国家安全保障の専門知識を持ち込むことができるためである。しかし、当社は、それが実際にはどのような形になるかについて、まだ検討を続けている。機密情報が安全に保たれ、リスクを評価するためにのみ使われることをどのように確保するか、また、重複したり不必要に負担の大きい評価を避けるために政府がどのように連携できるかを含む。</p>
+<h2>7. 政策は、より大規模でより有能なIVOの分野の構築を支援すべきである</h2>
+<p>組み込み型評価の成功は、その作業を行うために十分に有能なIVOが存在することに依存する。そして今日、AI、監査、リスク固有の専門知識の適切な組み合わせを持つ組織は、ごくわずかしか存在しない。この作業のための市場を発展させることは、この分野が人材を惹きつけ、能力を構築するために極めて重要である。法的に義務付けられた評価は、安定した需要を生み出し、評価者に十分な経験を与えることで役立つ可能性がある。しかし、開発者は義務化を待つべきではない。当社はすでに、組み込み型の評価者との作業を開始しており、他の開発者にも同様にするよう奨励する。</p>
+<p>政府は、この分野がまだ小さいにもかかわらず、法律を迅速に成立させるべきである。AIの能力は急速に進歩しており、より多くのIVOが出現するのを待ってから行動すると、深刻なリスクが放置される可能性がある。最初から、IVOは懸念を提起できるようにすべきであり、政府はそれに基づいて行動できるようにすべきである。同時に、法律は、この分野が現実的に引き受けることができる以上の評価作業を求めるべきではない。代わりに、要件は、より多くの有資格のIVOが利用可能になるにつれて、段階的に導入されるべきである。当社が興味深いと考えるアイデアの1つは、政府が、開発者と交渉された条件でパイロットから始めることである。そうすることで、彼らが学んだことが要件を形作ることができる。</p>
+<p>政府はまた、新しい組織がこの分野に参入することを不必要に難しくすることなく、IVOが高品質で独立した作業を行えるようにする方法も必要になるだろう。当社は、これを行う最善の方法は、IVOが評価する資格を持つ特定のリスクについてIVOにライセンスを与えることであり、その作業の質に基づいてそれらのライセンスを更新することであると考える。これらのライセンスは価値のあるものになるため、それらを授与するプロセスは、政治的影響から保護されるべきであり、大企業と同様に、小規模だが有資格の評価者にも同等の優先を与えるべきである。助成金、研修プログラム、善意の調査結果に対する責任保護も、新しいIVOの立ち上げを支援する可能性がある。そして、同じ少数のIVOが複数の法域で同時に需要がある可能性があるため、政府は、互いのライセンスや評価を承認する方法を探すべきである。</p>
+<h2>今後の展望</h2>
+<p>どのような水準のリスクや証拠が、異なる種類の政府の行動を正当化すべきか、IVOの作業の質をどのように判断するか、アクセスや編集に関する紛争を誰が解決すべきかなど、多くの未解決の問題が残っている。また、ユーザーのプライバシーを損なうことなく、機密データを含むインシデントをIVOが調査し、保護措置をテストできるツールなど、当社がさらなる技術研究を見たいと考える分野も多くある。</p>
+<p>当社は、自らのプログラムから学ぶにつれて、これらに取り組み続け、政府、評価者、研究者、他の開発者からの意見を歓迎する。また当社は、最先端AI開発のペース配分に組み込み型評価がどのように適合するかについて、当社の<a href="https://www.anthropic.com/news">Frontier Safety Roadmap</a>の一部として、さらに共有する計画である。</p>
+<p>これらの未解決の問題は重要である。しかし、それらは政府が行動することを止めるべきではない。当社は、これらの原則が、政策立案者が2027年に強力な組み込み型評価法を成立させるのに役立つことを願う。</p>
+<h2>追加の詳細</h2>
+<ul><li><strong>説明：</strong> 最先端AI企業の内部に独立した評価者を組み込む法律のための7つの原則であり、アクセス、独立性、公開報告、政府の行動をカバーする。</li></ul>
+<ul><li><strong>公表：</strong> 2026-12-15T00:00:00.000Z</li></ul>
+<ul><li><strong>更新：</strong> 2026-12-15T21:35:30.333Z</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-312.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">ロシアのウクライナ戦争に向けた欺瞞的勧誘活動におけるClaudeの利用を妨害</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-196.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">AI能力の加速を理解する</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-195.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">8月のリスク報告書におけるアライメントとAI研究開発のリスク評価を更新</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-168.html"><img src="images/168.jpg" alt="" loading="lazy"><span><span class="rel-t">マルチエージェント・ガバナンスの政治経済学</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">https://www.anthropic.com/news/policy-principles-embedded-evaluators</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
