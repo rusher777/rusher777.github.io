@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>マイアミG20サミットの要点</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>マイアミG20サミットの要点</h1>
+<p class="title-en">Takeaways from the G20 Summit in Miami</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>CSIS Scholars (Brian Hart, Maria Snegovaya, Gregory B. Poling, Ilaria Mazzocco, Oge Onubogu, Aidan Powers-Riggs, Aman Thakker)</span><span>Geopolitics and Foreign Policy Department et al. (Commentary)</span></div>
+<img class="hero" src="images/304.jpg" alt="マイアミG20サミットの要点">
+<button class="fav-btn fav-btn-text" type="button" data-id="304" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>米中首脳の直接会談が重視されG20自体が脇役化する「G2」化が進行。米中関係は首脳会談依存で制度的基盤が脆弱であり、貿易休戦の期限（1月10日）と輸出管理法案が2027年の火種となる</li><li>プーチン大統領が招待されビデオ演説を行い、全面侵攻開始以来初めてG20宣言がウクライナに言及しなかったことはクレムリンにとって広報上の勝利となった</li><li>ベトナムは米国との貿易交渉の実質的妥結（関税20％見通し）とC-130購入など最大の成果を得た一方、シンガポールは関税回避が難航している</li><li>南アフリカが排除される中でもアフリカ連合とゲスト国（ケニア、ナイジェリア）の関与は続き、米印貿易は暫定妥結後も条文確定や5,000億ドルの数字をめぐる摩擦が残る</li></ul>
+<h2>マイアミG20サミットの要点</h2>
+<p>2026年のG20首脳サミットは、12月14、15日にマイアミ郊外のトランプ・ナショナル・ドラールで開催された。米国は今回のアジェンダを「原点回帰」と位置づけ、近年のようにグローバル・サウスを前面に押し出すのではなく、経済成長やサプライチェーンの強靭性など、米国の優先課題に焦点を当てる方針を示した。CSISの専門家が、サミットの要点と、各国が今後、米国との関係をどう捉えていくかについて論じる。</p>
+<h4>G20を脇に追いやるG2</h4>
+<p><em>ブライアン・ハート、チャイナ・ルームのエグゼクティブ・ディレクター、地政学・外交政策部門上級研究員</em></p>
+<p>中国では今、G20は「実質的にはG2にゼロを足しただけだ」と冗談交じりに言う人もいる。多くの点で、それが現実になりつつある。多国間首脳会議の際には、長らく世界各国の首脳による二国間会談が行われてきたが、いまや多国間会議そのものが脇役になっている。</p>
+<p>今週のG20サミットでは、トランプ大統領と習近平国家主席がしばしば並んで姿を見せ、火曜日に二人で囲んだ夕食は2時間半を超えた。一方、高市早苗首相とトランプ大統領の会談時間は35分にとどまり、しかも日本側が会談を申し入れた後にようやく実現した。</p>
+<p>ワシントンと北京が米中首脳の直接会談を重視するようになり、この傾向は強まっている。過去14カ月間に、トランプ氏と習氏は対面で5回会談した。そのうち3回は多国間会合に合わせて行われたもので、釜山と深圳でのAPEC会合、そして今回のマイアミG20である。2026年9月には、習氏は国連総会への出席を見送り、代わりにワシントンを国賓訪問した。</p>
+<p>トランプ氏と習氏が会談を通じて目に見える成果を上げていたなら、これはそれほど問題にならないかもしれない。だが実際には、会談は雰囲気づくりに終始し、実質的な成果に乏しく、米中関係の根幹は不安定なままである。中堅国は今も、G20のような会合を通じて自国の利益を追求し、グローバル・ガバナンスの大きな空白をいくらか埋めている。しかし、世界で最も強力な2カ国が互いに意識を向けるなか、喫緊の国際課題の多くは未解決のままだ。</p>
+<h4>クレムリンにとっての広報上の勝利</h4>
+<p><em>マリア・スネゴバヤ、欧州・ロシア・ユーラシア・プログラム上級研究員</em></p>
+<p>今回のG20会合は、クレムリンにとって全面的な広報上の勝利に映る。和平交渉がほとんど進展せず、クレムリンがウクライナの民間人への攻撃を激化させている一方で、ロシアのウラジーミル・プーチン大統領本人には会合への招待が届いた。ウクライナは、ウォロディミル・ゼレンスキー大統領が現地を訪れる意向を示していたにもかかわらず、参加に招かれなかった。</p>
+<p>プーチン氏自身は出席せず、セルゲイ・ラブロフ外相がロシア代表団を率いた。それでもプーチン氏は、トランプ大統領の招きでビデオ演説を行い、ロシアはウクライナに侵攻しておらず、ロシアの戦争はウクライナの占領地域に住む人々の自決権を守るものだと主張した。ロシアによる全面侵攻が始まって以来初めて、サミット後に発表されたG20宣言はウクライナにまったく言及しなかった。総じてロシアには、自国の政治的言説を広めるための目立つ場が与えられた一方、モスクワは見返りに実質的な譲歩をしなかった。</p>
+<h4>ディール成立か、不成立か――G20に臨む東南アジア首脳</h4>
+<p><em>グレゴリー・B・ポーリング、東南アジア・プログラムおよびアジア海洋透明性イニシアチブのディレクター兼上級研究員</em></p>
+<p>マイアミG20サミットには、東南アジアから3人の首脳が出席した。インドネシアのプラボウォ・スビアント大統領、シンガポールのローレンス・ウォン首相、そしてベトナムのトー・ラム大統領兼共産党書記長である。予想どおり、最も大きな成果を手にしたのはラム氏だった。米国との貿易交渉の「実質的な妥結」に関する共同声明に署名したのである。その結果、ベトナムの米国向け輸出の大半に適用される関税は20％となる見通しだ。これは、米通商代表部が14の貿易相手国における産業の過剰生産能力疑惑をめぐる最近の調査結果で警告していた35％を下回る。プラボウォ氏も、すでに締結済みの自国の相互貿易協定（ART）を修正する合意に署名したが、詳細は明らかでない。シンガポールは米国と20年来の自由貿易協定を結んでいるにもかかわらず、今後数カ月以内にARTを妥結できなければ20％の関税に直面する。もっとも、妥結は難しそうだ。</p>
+<p>G20開幕前夜、ベトナムのラム氏はエリック・トランプ主催の夕食会に出席した。その数日前、ベトナム当局はハノイに約10億ドル規模のトランプ・タワーを建設する計画を承認していた。完成すれば、首都で最も高い建物となる予定だ。ラム氏はまた、ベトナムの航空会社によるボーイング機の購入・リース額が160億ドルを超える契約など、複数の商業合意の署名にも立ち会った。翌日の署名式後にホワイトハウスが公表したファクトシートは、航空機関連の契約を強調した一方、タワー計画には触れなかった。</p>
+<p>ホワイトハウスはまた、ベトナムがロッキード・マーティンからC-130を3機購入する交渉が、ようやく妥結したと発表した。これは、ベトナムにとって米国からの過去最大の防衛装備調達である。ベトナムとのARTを正式に妥結するには、先月タイと「実質的に妥結した」協定と同様、今後も数カ月の交渉が必要であり、難航する可能性もある。</p>
+<h4>米中関係は2027年に一段と脆弱になる</h4>
+<p><em>イラリア・マッツォッコ、中国ビジネス・経済担当トラスティー・チェアの副ディレクター兼上級研究員</em></p>
+<p>中国情勢を追う専門家にとって、マイアミG20の注目の中心は、トランプ大統領と習近平国家主席が2026年に行う4回目にして最後の会談だった。さらに、この会談は、2025年10月に釜山で成立した貿易休戦が期限を迎える前の最後の会談でもある。休戦は今年9月に延長されたものの、1月10日に期限が切れる。双方が再延長に合意できなければ、世界経済は、米国の対中関税が一時145％に達した2025年春から夏にかけてのような激しい乱高下に備えなければならない。</p>
+<p>市場では、この1年間の米中関係が比較的良好に推移してきたとの見方が強まっている。トランプ大統領が再延長を見込むと繰り返し表明してきたことや、どちらの国も新たな貿易戦争を望んでいるようには見えないことが、その見方を支えてきた。だが現在の安定は、きわめて脆弱な制度的基盤の上に成り立っている。言い換えれば、米中関係はほぼ首脳会談に依存しており、実務者レベルの協議も、より広い合意形成もほとんどない。</p>
+<p>現状を揺るがしかねない最も差し迫った問題は、国防権限法（NDAA）案の一部として成立する可能性がある新たな輸出管理関連法案だ。具体的には、MATCH法案、AI Overwatch法案、Chip Security法案である。北京はすでに、これらの条項が法律になれば、重要資材の新たな輸出規制などの対抗措置を取ると警告している。米中間で新たなエスカレーションの応酬が始まり、休戦延長が実際に効力を発揮する前に、その合意を損なうおそれもある。2027年の台湾向け武器売却や、議会によるほかの措置も、今後数カ月の緊張を高める可能性がある。</p>
+<h4>G20におけるアフリカ：連帯、戦略、そして長期的な取り組み</h4>
+<p><em>オゲ・オヌボグ、アフリカ・プログラム所長兼上級研究員</em></p>
+<p>G20の創設メンバーであり、アフリカで唯一、国として恒久的な議席を持つ南アフリカが今週のサミットに出席しなかったことは、見過ごされなかった。アフリカ大陸で初めてG20サミットを開催してから1年後に、米国が南アフリカを参加対象から外したことは、国際経済協力の促進を目的とするフォーラムの信頼性に疑問を投げかける。</p>
+<p>しかし、南アフリカの排除がサミットにおけるアフリカの参加を決定づけたわけではない。トランプ大統領がケニアとナイジェリアをゲストとして招いたことで、両国は貿易と投資に関する優先課題を前進させることができた。両国の参加に加え、アフリカ連合もG20の正式メンバーとして出席した。これは南アフリカの恒久的なメンバーシップに代わるものではなく、同国の扱いをめぐる懸念を和らげるものでもない。しかし、アフリカの連帯と外交的関与の継続が両立することを示している。</p>
+<p>アフリカ連合がG20の常任メンバーとなったことは、大陸にとって重要な制度上の成果だが、影響力を保証するものではない。アフリカ諸国は長期的な視野に立ち、米国が南アフリカを脇に追いやったことに異議を唱えつつ、自国の経済・外交上の利益を追求できると認識する必要がある。2026年の出来事によってアフリカのG20への関与のあり方を決めつけられるのではなく、アフリカ各国政府はG20諸国との幅広い関係を築き、2027年に英国がG20議長国を務める際にアフリカの利益を前進させられるよう、基盤を整えようとしている。</p>
+<h4>重要鉱物をめぐる協調に、北京はなお応じない</h4>
+<p><em>エイダン・パワーズ＝リッグス、地政学・外交政策部門研究員</em></p>
+<p>トランプ大統領と習近平国家主席がG20サミット後に貿易休戦の再延長に合意したとしても、中国には米国向け重要鉱物の輸出規制を緩和する理由がほとんどない。</p>
+<p>ガリウムは先端半導体や軍用レーダーシステムに欠かせない素材であり、その事例は北京がほとんど譲歩していないことを如実に示している。1年以上前、ホワイトハウスは、韓国・釜山で中国と合意した内容により、ガリウムなど複数の重要鉱物に対する輸出規制が「事実上撤廃」されると強調した。ところが、北京が2023年以来初めて中国産ガリウムを米国に出荷することを承認したと報じられたのは、先月の深圳APECサミットの頃になってからだった。その出荷量は1トン未満で、米国の年間需要のおよそ5％にすぎなかった。</p>
+<p>北京に、いま輸出を大幅に拡大する理由はほとんどない。ワシントンは、中国企業による先端AIチップへの遠隔アクセスに対する規制を強化し、チップ密輸の取り締まりも強めている。一方、MATCH法案やAI Overwatch法案を含む、議会で審議中の法案は、中国による先端チップとその製造装置へのアクセスをさらに制限する可能性がある。米国が対中規制を一段と強化するなか、北京は最も強力な交渉カードの一つを手放すことには消極的だろう。</p>
+<p>さらに根本的には、北京は休戦延長を次々と実現させる一方、重要鉱物に関する約束はほとんど履行していない。いま方針を変える理由がどこにあるだろうか。</p>
+<h4>次に来るのは困難な局面：マイアミ後の米印貿易</h4>
+<p><em>アマン・タッカー、インド・新興アジア経済担当チェア研究員</em></p>
+<p>インドにとって、米印貿易協議で待望の突破口が開かれたことは、G20首脳サミットの公式議題を上回る注目を集めた。紆余曲折の22カ月を経て、双方は「暫定」二国間貿易協定の交渉が「実質的に妥結した」と発表した。しかし、最終合意の成立まではなお距離がある。過去の事例を見れば、「暫定」合意から「発効」までの道のりが平坦とは限らない。</p>
+<p>米国とカナダ、韓国との交渉は教訓となる。カナダとの合意は最終局面で崩れた。トランプ大統領は「文書の最終確定を条件とする」合意を発表したが、数日後には双方が条件をめぐって対立し、カナダ産品の一部に50％の関税が課された。インドも今、合意は発表されたものの、条文の最終確定を残すという同じ段階にある。</p>
+<p>韓国の例は、協定の最終確定後もリスクが残ることを示している。韓国議会が、貿易協定に盛り込まれた3,500億ドルの投資約束を実行に移すための法案の成立を遅らせると、トランプ大統領は関税を25％に引き上げると脅した。法案成立後も、投資の進捗をめぐる不満が防衛分野にも波及し、軍事演習の縮小につながったと報じられている。</p>
+<p>暫定合意の発表後わずか24時間の間にも、協定の目玉とされる5,000億ドルという数字が摩擦の火種になりうることが明らかになった。ワシントン側の発表文によれば、「インドは今後5年間で、米国のエネルギー製品、航空機と航空機部品、技術製品、石炭を総額5,000億ドル購入することを約束した」。一方、インド側の発表文では、この金額は購入義務ではなく、供給可能性や実現可能性、商業条件に左右される目標として示された。</p>
+<p>米印が貿易で協力する余地は大きいが、米印貿易は長年、両国の経済規模から期待される水準に達していない。実現すれば得られるものは具体的だ。インドの農家、製造業者、若年労働者には経済的機会が広がり、米国の産業にとっては、信頼できるパートナーと強靭なサプライチェーンを築き、米印両国の対中依存を減らすことにつながる。両政府とも、そうした将来像を望むと表明している。マイアミ後に問われるのは、その未来を現実にできるかどうかだ。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-307.html"><img src="images/307.jpg" alt="" loading="lazy"><span><span class="rel-t">核秩序のルール：大国間競争時代の説明責任</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-306.html"><img src="images/306.jpg" alt="" loading="lazy"><span><span class="rel-t">中国の経済報復への新たなアプローチ</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-305.html"><img src="images/305.jpg" alt="" loading="lazy"><span><span class="rel-t">ベネズエラの政治移行を遅らせる大きな代償</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-303.html"><img src="images/303.jpg" alt="" loading="lazy"><span><span class="rel-t">プライバシー保護の不備がAIを活用したサイバー脅威を深刻化させる</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/takeaways-g20-summit-miami">https://www.csis.org/analysis/takeaways-g20-summit-miami</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
