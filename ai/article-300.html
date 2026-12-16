@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>判断のバブル</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>判断のバブル</h1>
+<p class="title-en">The judgement bubble</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-16</span><span>原文 2026-12-16</span><span></span><span>OpenAI</span></div>
+<img class="hero" src="images/300.jpg" alt="判断のバブル">
+<button class="fav-btn fav-btn-text" type="button" data-id="300" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>助言は無料ではなく、細かい指示ほど時間と精神的帯域を消費する</li><li>伝達コストが利益を上回る領域が「判断のバブル」であり、操り人形化を防ぐ</li><li>非同期で分離可能な仕事ではバブルは縮み、現場の即時判断では守られる</li><li>優れた助言者は専門外の領域でも自ら判断する土台を与え、バブルを広げうる</li><li>バブルが残るため、人間の役割は名目だけにはならず、能力向上の動機が保たれる</li></ul>
+<p><strong>著者注：</strong> 本稿は「次の経済（next economy）」をテーマとする連載の第3回である。内容は筆者らの独立した見解であり、OpenAIや同僚の見解ではない。</p>
+<p>筆者ら2人を、世界最高の弁護士との通話につないで法廷に送り込んだとする。筆者らの力はかなり上がるだろう。しかし、それでも別の人を雇ったほうがよい。</p>
+<p>意思決定を外部に委ねることには、経済的な限界がある。筆者らは、この限界は超知能（superintelligence）に対しても当てはまると考える。生活の中でAIを使わないと自ら選ぶ領域の先にも、そもそも有益な形では委ねられないことが多くある。何をすべきかを指示される利益よりも、コストのほうが上回る領域である。</p>
+<p>AIが究極の意思決定者になり、想像できる最高の助言者になると仮定しよう。理論上、この「スーパーアドバイザー（superadvisor）」には何ができるのか。</p>
+<p>それほど賢い存在であれば、読者にとって最も分かりやすい文章を、筆者ら本人よりもうまく書けるかもしれない。実際、会話全体の進め方も演出できる。何を言い、どの冗談が受け、どの場面で声を和らげるかまで分かる。人生のあらゆる場面で行動を指示できそうに見える。合理的な判断の純粋な質では、あらゆる点で人間を上回る。</p>
+<p><strong>しかし、判断が優れていることは、常にお前の判断に取って代われることを意味しない。</strong> その理由の一つは、助言は決して無料ではないことである。</p>
+<p>人間同士では、これはかなり明白である。人間は希少であり、時間も限られている。世界最高の弁護士に助言を求めるだけでも非常に高くつく。ましてや一挙手一投足を指示してもらうとなれば、なおさらである。まず、自分の状況の背景を理解してもらわなければならない。弁護士の判断が自分の判断よりどれだけ優れているかも定かではない。弁護士も結局は人間である。</p>
+<p>超知能AIはより複雑である。それほど希少でも高価でもないだろう。AIは常に耳元にいられる。その能力と思考の速さは、最高の人間をはるかに上回る可能性がある。世界一の人間の弁護士でも、法廷で瞬きする間に100通りの言い回しを試作したり、1,000件の文書を検索したりはできない。</p>
+<p>それでも、スーパーアドバイザーの助言は実際には無料ではない。高品質の助言が手に入るからといって、それを聞く価値があるとは限らない。助言者の頭の中から自分の頭の中へ伝えるには、コミュニケーション・コストがかかる。</p>
+<p>未来の「ルネサンス的労働者」の立場に立ってみよう。AIはスマートグラスを通じて法廷にも同行する。発言するのは自分である。助言者は、自分が聞くものを聞き、見るものを見る。稲妻のような速さで、次に口にすべき完璧な一文を作る。正確な抑揚と、それに合わせる体の動きまで添える。イヤホンから必死に指示をささやき続ける中で、自分は弁論を進めようとする。うまく操り人形になれるだろうか。</p>
+<p>言語翻訳を考えてみよう。最高の技術があっても、通訳を介した会話はぎこちなく、間が悪い。冗談を聞くのは、相手の笑顔を見た後になる。親密さは失われる。思考を直接頭の中に入れる機械でもない限り、仲介にはコストがかかる。</p>
+<p>助言が細かくなるほど、時間と精神的な帯域幅（mental bandwidth）はより多く消費される。優れた助言者は綱渡りをする。大まかな方向を示す知恵は与えるが、それ以外は本人の意思に委ねる。細かすぎる助言は混乱を招き、時間の無駄になる。</p>
+<p>細かい指示にかかるコストが、それによって得られる利益を上回る場合、経済的に合理的なのは本人に裁量を残すことである。</p>
+<p>この守られた空間を<strong>判断のバブル（judgement bubble）</strong>と呼ぼう。助言を受けることと、操り人形になることの違いである。</p>
+<p>自分を中心とするある半径の内側では、「助言」を spoon-fed（口移しで与えられるように）される摩擦が、自分で判断した場合に対する限界的な改善を上回る。その半径の内側では、自分の判断が勝つ。それは判断が優れているからではない。すでに頭の中にあり、コミュニケーションの負担がないからである。</p>
+<p>超知能が判断のバブルに与える影響は、課題ごとに同じではない。成果物が非同期で、入念に準備でき、本人の立ち会いが本質的に必要でない場合、AIはバブルを縮める可能性がある。メモ、コードベース、税務申告、検査結果から一晩かけて作る診断などが該当する。「助言者」は完成した成果物を渡すだけでよい。本人が仕事から切り離せる場合、コミュニケーションの負担は小さい。助言者は何度も本人に戻る必要も、負担過多を心配する必要もない。</p>
+<p>一方で、本人のその場の意思決定が求められる、テンポの速い課題もある。場の空気を読むこと、患者を落ち着かせること、30人の思春期の若者（あるいは自分自身）の注意を引きつけること。どの準備書面でも完全には予測できない証人の答えに対応すること。こうした活動はより強く守られる。発言し、行動しなければならないのは本人であり、助言者は細かい舞台指示で圧倒することなく、大まかな指針しか与えられない。料理人には完成されたレシピを渡せる。しかし、認知的・身体的な局所の判断は1,000も残り、それこそが料理人の芸術である。</p>
+<p>最後に、スーパーアドバイザーが判断のバブルを広げ、以前はできなかった十分な情報に基づく判断を可能にする場面も多い。多くの場合、自分の判断を行使できないのは、前提となる専門知識が不足しているからである。病院では、医師と患者の間に非対称性がある。医師は患者よりはるかに情報を持ち、患者を教育する時間も限られている。そのため、自分で主張したり、医療上の選択をしたりできる範囲は限られる。人生を左右する多くの決定を、医師に盲目的に委ねざるを得ない。法律や医療の意思決定から、住宅の修理や食料品の買い物まで、人は常に他人に判断を委ねている。優れた助言者は、専門家でない領域でも自分で判断するための土台を与えられる。</p>
+<p>人の腕はアクチュエーターではない。会話は台本通りには進まない。人は少なくともエッジ・コンピューターである。指示することが非効率な部分は、本人の特権として残る。これは新しいことではない。人は長く、親や上司、政府、文化によるマイクロマネジメントや過干渉な「助言」に抵抗してきた。判断のバブルは常にある。月に1度会う不完全な助言者ではなく、全員が耳元にスーパーアドバイザーを持つようになれば、バブルは縮むかもしれない。助言者が十分に教育し、以前は他人に委ねていた判断を効率的に自分で下せるようになれば、バブルは広がるかもしれない。いずれにせよ、消えることはない。</p>
+<p>判断のバブルが汎用人工知能（AGI）後の世界にも残るかどうかが、なぜ重要なのか。</p>
+<p>その上には、機械の超知能に関するより実存的な問いが控えているからである。</p>
+<p><strong>誰もがより優れた頭脳を呼び出せるなら、なぜ自分の頭脳を鍛える努力をするのか。</strong></p>
+<p>専門性が求めれば手に入るなら、なぜ何かの専門性を身につけるのか。</p>
+<p>一つの答えは、人間の卓越性は経済的な成果だけではないことである。自動車はどのランナーよりも速くマラソンの距離を走れる。それでも人はランナーを称賛する。機械がより速く考えられるようになっても、機敏な頭脳の喜びが消える必要はない。</p>
+<p>超知能への反応として、社会は啓発された精神と鍛えられた身体を、より本質的に評価し、手段として評価する度合いは下がると筆者らは予想する。チェスの選手やエベレストの登山者を尊敬するように、社会は知性を、四半期の業績改善を求めずに称えることができる。</p>
+<p>しかし、知恵を追求する理由は、それ自体の喜びや称賛だけではないと筆者らは考える。<strong>判断のバブルこそが、知恵を追うことが実践的な必要であり続ける理由である。</strong> それは人間の専門性の集まり、すなわちAIにも他の誰にも効率的に委ねられないため、自ら能力を磨かなければならない決定の集合を捉えている。</p>
+<p>未来の世界がどう運営されるかを考えてみよう。大統領から親まで順に下り、どの意思決定者を喜んで超賢いロボットに置き換えるかを考える。</p>
+<p>多くの社会的役割は人間が担い続けると筆者らは予想する。しかし、それだけでは、その役割に人間の知恵が今も必要である保証にはならない。</p>
+<p>AIが人を支配しなくても、精神的な能力への意欲を奪うことはできる。助言するだけで十分である。</p>
+<p>スーパーアドバイザーが準備不足の候補者全員に何をすべきか正確に指示するなら、なぜ指導的立場のために懸命に技能を磨くのか。なぜ人間の専門家を、頼りになる人間の代弁者より選ぶのか。</p>
+<p>あらゆる決定をスーパーアドバイザーに委ねられるなら、未来の指導者は名目上だけ人間という可能性が開ける。天才が率いても愚か者が率いても、実践的な利益に差がなくなる。</p>
+<p>しかし、すべてを委ねることはできない。だからこそ判断のバブルは二重に強力である。個人生活へのAI介入に経済的な限界を設けるだけではない。未来の人間の役割が、誰でも楽にこなせる単なる肩書の受け皿にはならないことも意味する。</p>
+<p>非効率なコミュニケーションは、全知の助言者があらゆる人間をある課題で同等に有能にできる度合いを制限する。法廷でいくつか指針を得れば、優れた弁護士は卓越した弁護士になる。同じスーパーアドバイザーを受けても、筆者ら2人はひどい弁護士から平凡な弁護士になる程度である。高速で流れるささやきの指示に全面的に依存し、その結果、かなりぎこちなく見えるだろう。</p>
+<p>自らの統治に人間が必要な領域では、人は自分の人生の成功と失敗に責任を負う。それは人にやるべきことを与えるだけではない。<strong>より良くなる理由</strong>を与える。社会は、より優れた指導者、より良い父親、ひらめきに富む思想家から引き続き利益を得る。</p>
+<p>限られた時間と資源が拙く統治されれば、全員が損をする。別の誰かがよりうまくできたかもしれないし、現職者がより良く<strong>なれた</strong>かもしれない。</p>
+<p>この力はAGIの後も長く残ると筆者らは考える。消費財、結束した社会、次世代の育成など、人が大切にするものへの人間の権限を保持する場所では、誰もがその役割で可能な限り有能になる義務を負う。外交であれ家庭の問題であれ、もはや真に<strong>最高</strong>にはなれない領域でも、最善を尽くすことが求められる。</p>
+<p>判断のバブルは、卓越を目指すことで人が引き続き地域社会に貢献することを意味する。人間の専門性はその特別さを保ち、動機であり続ける。</p>
+<p><strong>では、人間のエンパワーメントの未来はどうなるのか。</strong></p>
+<p>筆者ら2人とも、経済的な必要がなくなっても、人は啓発を求めると考える。人間は生来好奇心が強い。より良い教師とより多くの自由時間が与えられれば、精神を豊かにする傾向がある。</p>
+<p>2人とも、多くの領域で人は主体性を好むと考える。人は子育てそのものを楽しむのであり、その成果だけではない。機知に富む一言は、自分が作り出したときにずっと気持ちがよい。</p>
+<p>判断のバブルは、人間の無力化に反対する、より具体的で別個の根拠も提供する。人はおそらく自動機械にならないことを<strong>選ぶ</strong>だろうが、バブルは人が単なる操り人形には<strong>なれない</strong>理由を捉えている。単純に非効率だからである。</p>
+<p>これは仕事に限らない。人生のあらゆる場面に当てはまる。今日の子どもは親の操り人形にはなれない。市民は国家の操り人形にはなれない。人のエンパワーメントは、ある程度、完全には統治され得ないことによって既に保証されている。</p>
+<p>未来の役割が何であれ、自分の精神の能力は価値を持ち続けると予想すべきである。経済的な生産では、才能が大きいほど成果も大きい。社会の指導力では、経験豊かな交渉役が繁栄を高める。子育てや人間関係では、台本がどれほど優れていても、そのまま読み上げるだけでは済まない。</p>
+<p>より正確には、これはどのような姿になるのか。人は今日の判断のバブルの中ですでに専門化している。しかし、<strong>明日のバブルの中では何をするのか。</strong></p>
+<p>人の動機は、外部に委ねられないことで自らを成長させることにある。</p>
+<p>手始めに、対人関係の才能を磨くことに、より重点を置く。生のコミュニケーションは、文章や準備した演説と違い、操り人形のように操ることが難しい。台本を読みながら生の会話でカリスマ性を維持できるのは、才能ある俳優だけである。</p>
+<p>優れた助言にうまく従うことで成果を上げることもできる。心配な姿は、人がより良い俳優になるよう自らを訓練し、言われたことを鸚鵡返しすることである。筆者らにとってより現実的なのは、人が学習者として成長し、大まかな助言をより真剣に受け止め、AIを使って、そうでなければ何の土台もなかった分野を探求することである。操り人形の道を進みすぎることは逆効果であり、楽しくもない。</p>
+<p>スーパーアドバイザーは、人がクォーターバックのままであっても、尊敬すべきコーチになるだろう。今日の法廷は、別の場所で生まれた思考に満ちている。法廷弁護士は、数カ月前に他人が準備した準備書面、調査、質問を持ち込む。それでも法廷は、機知と新しい思考の舞台でもある。敵との接触に耐える計画はなく、弁護士は新しい局面を巧みに切り抜けなければならない。</p>
+<p>スーパーアドバイザーは、この機知の一部を置き換える。耳元にいる、優れた即興の思考者としてである。心配なのは、それによって自分で深く考えなければならない範囲が狭まることである。</p>
+<p>しかし、良い助言は補完的でもある。準備が良くなれば、生の部分はより深くなる。双方の準備が整えば、難しい問いに早く到達する。台本にない部分は、台本が改善したからこそ、より知的に要求水準が高くなることがある。</p>
+<p>そして、法律をこれほど多くの人に身近にする恩恵もある。専門でない領域では、優れた助言者が、買い物や教育、医療など多くの場面で現在しばしば行うように外部の意思決定者を単に信頼するのではなく、自分で十分な情報に基づく判断を可能にする。以前は、こうした事柄について自分の理解を築こうとしなかったかもしれない。スーパーアドバイザーは、自分で判断できるだけの能力を得ることがより現実的になるため、より多く学ぶ動機を与えうる。</p>
+<p>同じ観点から、AIが専門性のない分野でもものを作れるようにしても（例えばビデオゲームのプログラミング）、幅広い教育は引き続き重要であると筆者らは予想する。学校は、大人が行うのと同じ方法で生産的な課題を教えるためだけに存在したことは決してない。基礎を理解することは、そうした課題にも不可欠である。大人が計算機を使うにもかかわらず、子どもには手で足し算をさせる。AIが大人向けに自動化するような文章作成や調査も、子どもにはさせるだろう。</p>
+<p>バブルが生のやり取りに狭まっていく場所でも、人は空虚な社交家ではいられない。純粋な社交家は、耳元に助言を絶えず流し込んでもらう必要がある。幅広く学んだ人なら、大まかな指針をいくつか受け取り、その出所を理解できる。バブルの外側の主題を理解することは、バブルの内側でより有能になることにつながる。教養教育（リベラルアーツ）を長く重んじてきたのは、まさにこの理由による。</p>
+<p>助言が安く伝わるあらゆる媒体では、完成度が高く優れた成果物を期待すべきである。しかし、一人ひとりの周りには、さらなる助言が経済的でなくなる領域が残る。そこでは、機械の限界的な卓越性は、伝達コストに食われてしまう。そこでは、訓練された自分の判断は、懐古的な贅沢ではなく、効率的な解決策である。</p>
+<p>歴史を通じて、これは人の統治の全体性を制限してきた。人は操り人形にはなれない。超知能は助言の費用をなくすことはできず、減らすことしかできない。人のエンパワーメントと、人間の自己改善への意欲は、人ができることだけが属するこの領域によって支えられる。それは常そうであった。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-301.html"><img src="images/301.jpg" alt="" loading="lazy"><span><span class="rel-t">動的ウィアード・マシン・プログラミング</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-302.html"><img src="images/302.jpg" alt="" loading="lazy"><span><span class="rel-t">AI利用は加速している。企業間の格差も広がっている</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-268.html"><img src="images/268.jpg" alt="" loading="lazy"><span><span class="rel-t">保険は答えになるか？</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-265.html"><img src="images/265.jpg" alt="" loading="lazy"><span><span class="rel-t">「Skydive」を発表：言葉をコンピューター上の操作に変える新しいインターフェース</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/the-judgement-bubble">https://openai.com/index/the-judgement-bubble</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
