@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ロシアのウクライナ戦争に向けた欺瞞的勧誘活動におけるClaudeの利用を妨害</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ロシアのウクライナ戦争に向けた欺瞞的勧誘活動におけるClaudeの利用を妨害</h1>
+<p class="title-en">Disrupting the use of Claude in a deceptive recruitment operation for Russia&#x27;s war in Ukraine</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-16</span><span>原文 2026-12-15</span><span>Anthropic</span><span>Anthropic</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="312" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Anthropic、OpenAI、Metaの3社が連携し、ロシア軍への欺瞞的外国人勧誘活動を検知・妨害した</li><li>運営主体はモスクワ登記Skala Technologies LLCとみられ、少なくとも52人が関与し、低所得国の経済的に脆弱な求職者を標的にした</li><li>非戦闘業務と一時金約1万5,000ドルを約束したが、全額支払う意図はなく、最前線兵士として入隊させる計画だった</li><li>ClaudeはCRM、3言語の勧誘台本、迂回渡航経路、給与表などに使われ、OneClickVisaアプリは位置・通話・SMSを監視する機能を持っていた</li><li>2026年9月時点で約190人が勧誘過程に入り、少なくとも61人がビザ処理され、少なくとも15人がロシアに到着した</li><li>Anthropicは専用のポリシー・検知・審査プロセスを導入し、他プラットフォームやINPACT等と指標を共有した</li></ul>
+<p>2026年、Anthropic、OpenAI、Metaはそれぞれ、自社のサービス上で、ロシアによるウクライナへの戦争を支援するために外国人を欺いて勧誘する取り組みの一部であった活動を検知し、妨害した。3社は共同で、この事例の詳細を共有する。他のプラットフォームが自社のサービス上で同様の活動を認識できるようにするためであり、政府や市民社会に、こうしたネットワークがどのように運営されているかをより明確に示すためであり、将来のこの種の活動を可能な限り早期に検知し妨害するために必要な連携した対応を支援するためである。</p>
+<p>以下の報告は、Claudeがこの活動でどのように使われたかに焦点を当てている。また、関係者がMetaのプラットフォームをどのように使い、Metaがどのように対応したかについて、Metaが寄稿したセクションも含む。OpenAIは、自社が発見し妨害した活動を詳述した<a href="https://oai.link">独自の報告</a>を公表している。</p>
+<h2>活動の概要</h2>
+<p>2026年9月、Anthropicの自動システムが、当社の利用ポリシーに違反したとして、あるアカウントにフラグを立てた。当社はそのアカウントを停止した。そのアカウントは約3カ月半にわたり活動していた。当社の脅威インテリジェンスチームがさらに調査したところ、そのアカウントは、外国人をロシア軍に勧誘するために使われていた少なくとも12のアカウントのうちの1つであることが分かった。この活動は、モスクワに登記されたソフトウェア企業で働く少なくとも52人からなるチームが運営していた。当社の調査では、その企業は勧誘活動の隠れみのとして機能していたことが分かった。関係者は、ジンバブエ、コンゴ民主共和国、エクアドルといった低所得国で、経済的に脆弱な立場にある求職者を標的にした。</p>
+<p>関係者は、運転手、配管工、技術者といった役割で、ロシア軍での非戦闘業務を提示した。一時金として約1万5,000米ドル、月給として約2,500米ドルを約束した。提示内容は欺瞞的なものだった。当社が確認した記録によれば、この活動は一時金を全額支払う意図を最初から持っていなかった。そして勧誘された人々は、ロシアに到着した時点で最前線の兵士として入隊させる計画だった。</p>
+<p>複数の報道機関が、アフリカ全域およびラテンアメリカにおける<a href="https://www.politico.com">ロシアによる外国人の勧誘</a>について報じてきた。またアムネスティ・インターナショナルは、この慣行は人身売買に当たると述べている。当社の報告は、こうした活動の1つの内側からの視点を提供し、その活動が勧誘キャンペーンの管理にClaudeをどのように使ったかを示す。本報告で特定する手口は広く見られるものであり、この活動は、デジタルプラットフォームやサービス、AIモデルを利用する多くの活動のうちの1つである。</p>
+<h3>この活動がAIとソーシャルメディアをどのように使ったか</h3>
+<p>本報告に調査結果を寄稿したMetaによれば、関係者はFacebook、Instagram、Threads、WhatsAppを使って、勧誘の対象となり得る人々を標的にした。関係者は、求人担当者、ビザや移住の仲介業者、民間の雇用主を装った。関係者は主にアフリカ南部の個人を標的にしたが、アジア、東ヨーロッパ、ラテンアメリカ、中東でも人々を勧誘しようとした。関係者は、人々をMetaのプラットフォームから、ウェブサイトやTelegramチャンネルへ誘導しようとした。その多くは、勧誘対象となり得る人々の質問に答え、応募を集めるために設計されたように見えた。この活動のFacebookページの大部分は、1日か2日しか投稿しなかった。これは、アカウントが削除されるとすぐに置き換えるという手口と一致する。</p>
+<p>Claudeは、この活動の「バックオフィス」の一部として使われた。主に、事業を運営するための技術的・事務的な作業に使われた。関係者はClaudeを使って、勧誘対象者が最初に接触されてからロシアに到着するまでを追跡するソフトウェアを構築し、維持した。この企業はまた、Claudeに指示して、勧誘担当者が標的を誘い込むために使う台本を作成させた。さらに、勧誘対象者を出身国からロシアへ運びながら目的地を隠すために設計された、迂回的な移動経路を計画させた。Claudeは、この活動のスタッフ向けの給与表、日次報告、業績ダッシュボードの作成にも使われた。</p>
+<p>最後に、関係者はClaudeに指示して、勧誘された人々の位置を監視し、関係者にその通話履歴やテキストメッセージへのアクセスを与えるモバイルアプリを構築させた。このアプリを通じて、勧誘された人々は文書にも署名した。その文書は、到着後に自分の名義で開設されるロシアの銀行口座へのアクセスをこの活動に与えるものであり、この活動はその口座から手数料を引き出すことになっていた。</p>
+<h3>当社の対応</h3>
+<p>この活動を検知した時点で、Anthropic、OpenAI、Metaは、関係するアカウントを停止または凍結した。Anthropicは、この活動が依存していた他のプラットフォームとも指標を共有した。</p>
+<p>Anthropicでは、当社のセーフガードチームが、この調査から学んだことを使い、このネットワークの活動にフラグを立てる新たな検知手法を開発した。当社はその後、これらの手法を使って、関係者が元のアカウントを閉鎖された後に作成した新しいアカウントを特定し、停止してきた。当社はこの分野における既存の取り組みも強化し、欺瞞的な勧誘活動専用のポリシー、検知、審査プロセスを導入した。</p>
+<p>Metaは、真正でない行為（Inauthentic Behavior）と人身搾取（Human Exploitation）に対するポリシーに違反したとして、このネットワークを自社プラットフォームから削除し、関連するWhatsAppアカウントを停止した。Metaのチームは、このネットワークによる復帰の試みを監視し、それに対して措置を講じた。新たな違反を検知するための自動システムの開発と維持も含む。Metaはまた、その調査結果を業界や研究のパートナーと共有した。</p>
+<p>1つずつのプロンプトとして観察した場合、この活動がClaude上で行ったことの大部分は、小規模なソフトウェア企業にとって日常的なものに見えただろう。その目的が明らかになったのは、活動全体として見たときに限られた。そして関係者は、当社がそうすることを難しくするため、自らの作業を複数のアカウントやチームに分散させていた。</p>
+<p>しかし、この活動や同様の活動は、悪意ある関係者が、ソーシャルメディアサイト、暗号資産や決済サービス、メッセージングアプリ、AIモデルを含む幅広いプラットフォームにアクセスできることにも依存している。その結果、単一の企業では活動全体の規模を見ることはできず、個別のアカウント停止だけでは、こうしたネットワークを止めるには不十分である。効果的に対抗するには、継続的な連携が必要になる。当社は、業界全体の他者と協力してそうすることに尽力する。</p>
+<p>本報告は、非個人的で、時に技術的な言葉で書かれている。しかし、当社は人的な影響を強調したい。本報告で論じる「標的」や「勧誘された人々」は、監視され、欺かれた実在の人々である。そして当社は、そのうち少なくとも15人がロシアへ渡航し、そこでロシア軍に入隊させられた可能性があることを示唆する証拠を持っている。Anthropicや他のサービスは、こうした活動が標的とする人々に到達する前に、それを検知し妨害する能力を向上させなければならない。</p>
+<p>Anthropicは、この活動の標的となった個人のいずれにも直接連絡していない。当社は、この活動の詳細を調査組織INPACTと共有した。INPACTは、こうした勧誘キャンペーンに関する報道を以前に公表しており、独自の調査も実施してきた。当社はまた、国際的な人権団体にもこの事案を知らせた。こうした種類の団体は、標的となった国々の市民コミュニティとよくつながっている。そして、起こり得る人権侵害についてこれらの活動を調査し、関係者の活動について認知を高めることで、この計画や将来の計画を妨害する能力を持っている。</p>
+<p>当社は、業界全体で、またINPACTのような独立した組織と協力して、このネットワークや同様のネットワークを調査し、妨害し続ける。</p>
+<p>より詳細な報告は以下で読むことができる。</p>
+<h2>GTG-23003：サービスとしての欺瞞的勧誘</h2>
+<h2>活動の詳細</h2>
+<p>今秋、Anthropicの脅威インテリジェンスチームは、ウクライナに対する戦争を支援するため、外国人とロシア軍との1年間の契約を結ばせようとする、ロシアを拠点とする活動によるClaudeの利用を検知し、妨害した。標的となった個人は、ジンバブエ、エスワティニ、コンゴ民主共和国、ボツワナ、エクアドル、その他少なくとも10カ国といった低所得国出身の、経済的に脆弱な求職者だった。当社は、この活動の背後にいる関係者をGTG-23003と呼称し、彼らがClaudeに戻ってこないよう、当社のサービスを監視している。（Generative Threat Groups、すなわちGTGは、当社のモデルを悪用していることが観察された関係者に対する当社の内部呼称である。）</p>
+<p>当社の調査を通じて、勧誘プロセスは一般に有料広告から始まることが分かった。有料広告は、人々を、人間を装ったAIチャットボットとの会話へ、そして次に人間の勧誘担当者との会話へと誘導する。勧誘担当者は、標的にOneClickVisaと呼ばれるAndroidアプリケーションをダウンロードするよう指示し、プロセスを完了させる。</p>
+<p>当社は、高い確度で、この特定の活動は、モスクワに登記されたソフトウェアサービス企業であるSkala Technologies LLCによって開発され、管理されていたと評価する。当社の調査では、この事業は軍事勧誘活動の隠れみのであることが分かった。当社が確認した文書によれば、Skalaは、ロシア軍への入隊に成功した候補者1人ごとに支払いを受ける。Skalaは、勧誘された人々の名義で開設されたロシアの銀行口座から資金を引き出す。そして、ボランティアの防衛協会から支払いを受ける。Skalaは、ロシアへ送り届ける人物1人につき、約240万～340万ロシア・ルーブル（RUB）、最近の換算レートに基づき約2万9,000～4万1,500米ドルを請求する。関係者はまた、特定のアフリカ諸国の聴衆の間で親ロシア感情を煽るために設計されたニュースサイトのネットワークを通じて、関連する影響工作キャンペーンも運営していた。</p>
+<p>当社が調べた記録に基づくと、2026年9月、当社が最初にこの活動を検知し妨害した時点で、約190人が勧誘パイプラインに入っていた。少なくとも61人がビザのために処理され、少なくとも15人がロシアに到着したと記録されていた。1人がロシア軍に入隊したと記録されていた。</p>
+<h2>この活動でClaudeがどのように使われたか</h2>
+<p>関係者は、Claudeを使って、この活動のソフトウェアシステムを構築し、その維持を支援させた。これには、勧誘パイプラインを追跡するために設計された、自社ホスト型の顧客関係管理（CRM）システムが含まれる。追跡は、標的が広告と最初に接触した時点から、ロシアへの到着とロシア軍への入隊まで及ぶ。このツールはまた、「渡航準備度」、例えばパスポートを持っているかどうかによって、勧誘対象となり得る人々にスコアを付け、タグ付けした。CRMの内部では、「Skala bot」と呼ばれるAIエージェントが、勧誘担当者が日々の業務でアカウントを管理するために使う顧客カードを作成した。主な勧誘基準は、国籍、関心の度合い、渡航準備度といった基準に基づいて個人に割り当てられた複合スコアであるように見えた。</p>
+<p>関係者は、CRMとそのバックエンドの構築と維持にClaudeを使うことに加えて、Claudeに、勧誘マネージャーが使うための台本を3言語（英語、フランス語、スペイン語）で作成するよう求めた。また、勧誘された人々が足止めされたり引き返させられたりする可能性がより低い通過経路を、勧誘担当者が見つけるのを支援するよう求めた。</p>
+<p>関係者はまた、Claudeを使ってOneClickVisaアプリを開発し、維持した。勧誘された人々は、このアプリにさまざまな許可を与えることを求められた。その許可により、アプリは彼らの位置を追跡し、彼らの画像を撮影し、通話履歴やSMSメッセージにアクセスできた。関係者はまた、Claudeに指示して、「Export to FSB（FSBへエクスポート）」と呼ばれる審査モジュールを構築させた。このモジュールは、勧誘された人々の氏名、生年月日、パスポートの詳細を、ロシア連邦保安庁（FSB）が維持するデータベースと照合した。さらに、TRONブロックチェーン上で発行されるTetherステーブルコイン（USDT）に基づく従業員ウォレットとバーチャルカードのシステムも構築させた。これらのツールはすべて、Skala CRMプラットフォームを通じて管理された。</p>
+<p>最後に、関係者はClaudeに、少なくとも52人のスタッフ（うち約30人はモスクワにある5つのオフィスを拠点とする給与制の従業員である）の業務管理を支援するよう求めた。これには、従業員向けの給与表の作成（従業員は暗号資産で支払いを受け、それは後に現金に換えられた）、チーム向けの日次計画、報告、指標の整形、各マネージャーが担当する勧誘者数を追跡するダッシュボードの作成が含まれた。</p>
+<p>いくつかの事例では、Claudeは要請の実行を拒否した。例えば、資金証明を示すためにジンバブエの銀行明細書を偽造するよう求められた場合（これは一部の国境機関で求められる）、ロシアの観光バウチャーの正確な写しを作成するよう求められた場合、勧誘された人々向けの偽の保証書を作成するよう求められた場合である。関係者は当初、Claudeに企業の宣伝資料を作成・編集させた。しかし、そうした資料に軍事的な内容を取り入れるよう求められた際、Claudeは拒否した。</p>
+<h2>Metaのプラットフォームがこの活動でどのように使われたか</h2>
+<p>Metaは、自社のサービスがこの活動でどのように使われたかについて、次の声明を当社と共有した。</p>
+<p>&gt; Metaのプラットフォーム上では、この取り組みは、Facebook、Instagram、WhatsApp、Threadsを使って、外国人をロシア軍で勤務させるために勧誘しようとした。このネットワークは、経済的に困窮した地域の男性、ロシアと既存のつながりを持つコミュニティ（ディアスポラのグループや外国人留学生など）、海外での仕事を求める個人が集まるオンラインフォーラムを標的にした。この活動は、複数の地域の聴衆を標的にした。主な焦点はアフリカ南部だったが、アジア、東ヨーロッパ、ラテンアメリカ、中東でも、このネットワークが個人を勧誘しようとする試みが観察された。焦点が移り変わることは、このキャンペーンの背後にいる人々が、Metaが彼らの活動を妨害する中で、新しい勧誘対象のプールを試していたことを示唆し得る。</p>
+<p>&gt; このキャンペーンのアカウントは、求人担当者、ビザや移住の仲介業者、民間の雇用主を自称した。彼らは、学生グループ、求職グループ、その他海外で仕事を探す人々が集まる場所に投稿した。同じ勧誘文と画像のバリエーションが、わずかな現地化の調整を加えられ、複数の言語で再投稿された。取り組みの大部分には、契約の軍事的な性質を隠そうとする欺瞞が含まれていた。代わりに、民間での仕事、1万～1万8,000ドルの契約ボーナス、月額2,500～3,000ドルの給与、有料の航空便とビザ、ロシア市民権への道を約束した。別のものは公然と軍事的なもので、非戦闘地域におけるロシア国防省との「契約勤務」を提示した。Metaが妨害する多くの執拗な関係者と同様に、このキャンペーンは、プロキシインフラの使用やテキストの難読化を含む方法で検知を回避しようとした。継続的な執行に直面しても存続できるようにするため、キャンペーンの資産は短命であることが意図されていた可能性が高い。例えば、そのFacebookページの大部分は1日か2日しか投稿しなかった。これは、他の報道で記録されている「焼却と置換（burn-and-replace）」戦略と一致する。</p>
+<p>&gt; このキャンペーンは、ユーザーをプラットフォーム外のウェブサイトやTelegramチャンネルへ勧誘のために誘導しようとした。こうしたサイトやチャンネルの多くは、候補者となり得る人々の質問に答え、応募を集めるために設計されたように見える。ウェブサイトの約半数は、勧誘のために特別に登録されたように見えるドメインを使用していた。複数の言語で勧誘をテーマとする名称を持ち、その大部分はクラウドベースのウェブサイト公開・展開サービス上に構築されていた。</p>
+<p>&gt; 当社は、真正でない行為と人身搾取に対する当社のポリシーに違反したとして、このネットワークを削除し、関連するWhatsAppアカウントを停止した。その直後、当社はこのネットワークに関する指標を脅威インテリジェンスの研究者と共有した。これは、年間を通じてより広範なセキュリティコミュニティが公表した報道に情報を提供するのに役立った。</p>
+<p>&gt; 当社はその後、AnthropicとOpenAIの双方から別々に接触を受けた。両社はそれぞれ、自社のサービス上で、インターネットプラットフォーム全体にわたる勧誘活動に従事していると彼らが考える活動にフラグを立てていた。当社は彼らの報告を裏付け、それまでにこのネットワークについて収集した情報を共有した。</p>
+<p>&gt; 単一の企業だけでは、この活動を止めることはできない。このような活動を妨害するには、インターネット全体での対応が必要である。プラットフォーム、メッセージングサービス、ホスティングやドメインのプロバイダー、研究者、市民社会、政府が、シグナルを迅速に共有し、連携してそれに基づいて行動することである。</p>
+<h2>勧誘パイプラインと手口</h2>
+<p>勧誘ファネルは、FacebookやInstagramを含むソーシャルメディアプラットフォーム上で、少なくとも9カ国で配信された有料の求人広告から始まった。標的となった個人はその後、WhatsApp、Facebook Messenger、Telegramでのダイレクトメッセージの会話へ誘導された。最初はSkala botと、次に人間の勧誘マネージャーとである。勧誘マネージャーはその後、勧誘対象となり得る人々にOneClickVisaアプリをインストールするよう指示した。そこで彼らはパスポートや支払いの詳細を提出することになっていた。</p>
+<p>関係者はまた、Claudeを使って、標的地域にあるトラフィックの多いWhatsApp、Facebook、Telegramのグループを探し、参加させた。そうしたグループで、勧誘担当者は欺瞞的な求人情報を投稿し、標的と会話することになっていた。例えば、2026年8月11日、勧誘担当者の1人がClaudeにボツワナで人々を見つける方法を尋ね、「Zimbabweans in Botswana（ボツワナのジンバブエ人）」と呼ばれるFacebookグループを含む、いくつかのグループに関する情報を受け取った。</p>
+<p>当社は、単一の日、2026年8月27日のマーケティング報告を確認した。それによれば、この活動は広告に390ドルを費やし、1件当たり0.34ドルのコストで1,153件のリードを生み出した。この1日だけで、2つのオフィス全体で、広告は2,326件のメッセージ、29件の勧誘ファイルの開設、16件のパスポートの収集、7件のアプリ登録につながった。スタッフダッシュボードの報告によれば、各マネージャーには1日当たり30件のリードのノルマがあり、月に少なくとも3人をロシアへ送り届ける必要があった。マーケティングチームには、1日当たり1,000件のリードという目標があった。</p>
+<h2>OneClickVisaアプリ</h2>
+<p>OneClickVisaのAndroidアプリは、この活動が勧誘対象となり得る人々から文書や支払いの詳細を収集する主要な方法であるように見える。勧誘された人々は、アプリで銀行口座の詳細を提出し、複数の文書に署名する。その中には、将来の銀行口座へのアクセスと委任状を組織に移転するものも含まれる。このアプリはまた、勧誘された人々に、ロシアに到着した時点で初めて「ロック解除」される約1万3,500～1万5,000ドルの残高を表示する。このアプリはGoogle Play Storeでは入手できない。勧誘された人々は、ストアの外でインストールする方法について詳細な指示を与えられる。</p>
+<p>当社の調査では、OneClickVisaは監視ツールとしても機能することが分かった。このアプリは、勧誘された人々が使う前に、位置情報、カメラ、マイク、連絡先、SMS、通話履歴を含むさまざまなアクセス許可を受け入れることを求める。ある時、このアプリは、「連絡が途絶えた」勧誘者の最後に判明した位置を、企業が特定するのに役立った。</p>
+<p>当社は、このアプリのインストールファイルのコピーを入手し、静的解析を実施した。静的解析では、コードを実行せずに調べた。この解析により、このアプリは、インストールされた電話を運営者が追跡し、制御できるように構築されていたことが示された。このアプリは35のコマンドに応答し、26の異なるアクションを引き起こす。ユーザーの位置、通話、SMSデータを取得することに加えて、運営者は、電話にインストールされたアプリの一覧を見ることができ、写真やスクリーンショットを撮影でき、一度に最大5分間の音声を録音できる。運営者はまた、電話を「紛失モード」にすることもできる。このモードでは、電話は約30秒ごとに位置を運営者に送信し、全画面の「DEVICE IS LOCKED（デバイスはロックされています）」というバナーを表示し、アラームを鳴らす。</p>
+<p>このアプリは、ユーザーがAndroidのアクセシビリティサービスへのアクセスを与えることを求めるように見える。アクセシビリティサービスは、障害のある人々がデバイスを使えるよう支援するために設計された機能であり、アプリが画面上の内容を読み取り、ユーザーに代わってアクションを実行することを可能にし得る。ただし、そのコードはこれを強制していない。このアクセスがあると、アプリは、アンインストールに必要な設定画面から自動的に戻ることで、自らを削除しにくくできる。ユーザーがデバイス管理者権限を与えた場合、運営者は電話を遠隔でロックしたり消去したりもできる。</p>
+<p>最後に、このアプリは電話のモーションセンサーを監視し、電話の現地時間で午前9時から午後6時の間に電話が90分間動いていない場合、そのバックエンドサーバーに報告を送信する。これはおそらく、ユーザーが電話を置き忘れた時点を特定するためである。</p>
+<p>当社は、セキュリティチームがこのアプリのファイルを検知するのに役立つよう、YARAルール（ファイルを特定し分類するために使われるパターンの集合）を本報告に添付した。</p>
+<h2>この活動の支払いの流れ</h2>
+<p>勧誘された人々には、ロシア到着時に支払われる1万5,000ドルの一時ボーナスと、月額少なくとも2,500ドルの給与が約束される（この活動の資料の一部は、年額4万5,000ドルの給与を宣伝していた）。勧誘担当者には、追加で勧誘しロシアへ送り届けた人物1人につき、1,000ドルのボーナスが約束される。支払いは、勧誘された人々がロシアに到着するまで留保される。当社が確認した財務モデリングの記録に基づくと、1万5,000ドルのボーナスは全額支払われることが最初から意図されていなかった。当社は、勧誘された人々が約束された給与を受け取ったかどうかを確認できなかった。</p>
+<p>この活動は、支払いを行うために通常の送金サービスやモバイルマネーサービスを使う。当社は、MoneyGram、Western Union、Paysend、Remitly、Orange Money、WorldRemit、Mukuru、EcoCashといったプラットフォームを通じて資金を移動させようとする取り組みを観察した。少額については、この活動はバーチャルカードも使う。</p>
+<p>この組織は、2つの方法で収益を得ているように見える。第1は、勧誘者1人当たり約240万～340万RUB（約2万9,000～4万1,500ドル）の「企業手数料」である。勧誘者がロシアに到着した後、企業が委任状を持つロシアの銀行口座が、その人物の名義で開設される。企業はこの口座から手数料を取る。当社は、資金を最初に預け入れるのが誰かを特定できなかった。手数料は、勧誘者のボーナス1万ドル（当初約束された1万3,500～1万5,000ドルより低い）、保険や渡航費用、勧誘マネージャー向けのボーナスをカバーする。第2は、軍事勤務への入隊に成功した候補者1人につき、DOSAAFと呼ばれるロシアのボランティア防衛協会を通じて支払われる50万RUB（約6,100ドル）の支払いである。これらの支払いは、2つの仲介有限責任会社（LLC）を通じて送られる。Consul Group LLCは、この活動のスタッフの1人が運営するモスクワ拠点の企業である。RamSar LLCは、DOSAAFのタタールスタン支部と契約を持つカザン拠点の勧誘仲介業者である。収益の両方の源泉は、当社が確認した文書に記載されている。しかし、当社は、これらの金額が企業に対して実際に行われた支払いに対応するかどうかを確認できなかった。</p>
+<p>自社の運営については、この企業は、TRONネットワーク上のUSDTウォレットを通じて支払いを集中させ、暗号資産を現金に換えるために店頭（OTC）の両替チャネルを使う。勧誘された人々の航空便は、複数の個人や企業の名義で保有される法人渡航予約アカウントを通じて支払われる。当社が確認した記録に基づくと、アカウント保有者とこの活動とのつながりや、彼らがこの活動について知っていたかどうかを特定することはできなかった。勧誘された人々のアプリ内文書は、インドネシア企業の名義で発行される。当社は、その企業はこの活動に関与するペーパーカンパニーであると考える。</p>
+<h2>勧誘された人々がロシアへどのように渡航するか</h2>
+<p>当社が確認した文書の1つで、関係者は、この活動が勧誘された人々をロシアへ運ぶために使う、異なる「マルチホップ」経路を提示していた。例えば、勧誘者は、ジンバブエから、南アフリカ、中国、ケニア、ルワンダ、ボツワナ、タンザニア、マラウイ、スリランカ、ラオス、モーリタニア、シンガポール、ベナン、トーゴといった国々を経由してロシアへ渡航する場合がある。いくつかの事例では、関係者はClaudeに、その旅程をモデル化するよう求めた。当社はこの情報を使い、以下の地図上で経路を再構築した。</p>
+<p>旅の間、勧誘された人々は、ジンバブエのハラレや南アフリカのヨハネスブルクといった場所のホテルで「自分の順番を待つ」。関係者はまた、勧誘された人々が渡航時の賄賂を出すための資金も確保した。当社が確認した文書は、この活動には約6～7本の「賄賂対応可能」な経路があったことを示唆した。そして、最近失敗した渡航に基づいて「ブロックされた」経路を記録した。（ただし、賄賂が支払われた証拠は見られなかった。）例えば、複数の勧誘者は、職員が彼らが本当に観光のために渡航していると疑ったため、ハラレからの出国を拒否された。2026年3月の時点で、ジンバブエ外務省は、ロシアの勧誘計画について市民に警告していた。2026年8月、地元メディアのCITEは、6月にロシア国籍の人物がハラレ空港で逮捕され、勧誘者が航空便に搭乗する前に止められたと報じた。</p>
+<p>この活動のメンバーは、Claudeを使って、勧誘された人々が国境職員に対して使うカバーストーリーをリハーサルさせた。OneClickVisaアプリもまた、勧誘された人々に「ロシアについて、特に軍事的な話題については言及するな」と伝える。勧誘された人々は付き添い者と共に渡航する。空港でのプロファイリングへの対抗策として、ビジネスクラスのチケットで予約されることもある。</p>
+<p>航空便の活動はCRMで追跡され、記録された。例えば、当社は、ヨハネスブルクからモスクワへの航空便の記録を観察した。また、少なくとも1人の勧誘者については、ケニアのナイロビからマレーシアのクアラルンプールを経由してモスクワへ向かう日付付きの旅程も観察した。当社はまた、ジンバブエ国内のバス移動の記録や、モスクワからハンティ・マンシ地域の2つの遠隔地の町、ニジネヴァルトフスクとラドゥジヌイへのその後の移動の記録も見た。ニジネヴァルトフスクは、軍事勧誘部門（コミッサリアート）の所在地であるように見える。ラドゥジヌイは、一部の勧誘者が税番号や年金番号、ロシアの銀行口座を受け取るために連れて行かれた場所であるように見える。</p>
+<h2>FSBやロシアの軍事勧誘機構との接触</h2>
+<p>当社が確認した記録は、この活動が、ロシアの軍事コミッサリアートやFSB国境警備局（国境パトロール）と頻繁に接触していたことを裏付けた。その大部分は、FSBの審査や国境入国のために提出された書類を通じてである。しかし、当社は、どちらの政府機関もこの企業を指揮したり資金を提供したりしている証拠は見つけなかった。</p>
+<p>関係者は、Claude Codeに指示して、CRMに保存されたパスポートデータに基づいて勧誘者のリストを作成させ、そのリストはFSBと特定の軍事コミッサリアートへの提出を意図したものだと説明した。当社は、軍事勧誘機関から発信されたように見える2通の手紙のスキャンを確認した。その手紙は、国境職員に対し、アフリカ系の名前を持つ特定の人々を「軍事勤務勧誘の選考のために」入国させるよう求めていた。関係者は、CRMによれば一部の勧誘者がモスクワに到着する予定だったのと同じ日に、これらのスキャンに取り組んでいた。当社は、これらの手紙が本物の政府文書であるかどうかを独自に確認できなかった。</p>
+<p>FSBと軍事勧誘活動との直接的な連携は、以前にも報じられている。2月、調査報道機関のThe Insiderは、傍受した通信を公表した。それは、こうした活動の1つの勧誘者が、シェレメーチエヴォ空港のFSB国境管理部門と直接通信していたことを示していた。その空港は、この活動の勧誘者が通過したのと同じ空港である。</p>
+<h2>この活動が検知を回避しようとした方法</h2>
+<p>関係者は、当社や他のプラットフォームから自らの活動を隠そうと、さまざまな方法を試みた。彼らは、暗号資産を使って第三者の再販業者から購入したFacebook BusinessおよびAdsアカウントを通じて広告キャンペーンを運営した。この活動のメンバーは、Claudeとのやり取りの中で、アカウントは「絶えず停止されている」と書いたが、新しいアカウントを購入し続けた。彼らはまた、レンタルされた仮想電話番号を使ってWhatsAppの番号を作成した。</p>
+<p>自分たちがどこから働いているかを隠すため、関係者は従業員のインターネットトラフィックを少なくとも40台の別々の中継サーバー（プロキシとして知られる）を経由させた。これにより、各従業員は異なる場所から接続しているように見えた。彼らはまた、「アンチディテクト」ブラウザーを使った。これにより、各アカウントは異なるデバイスで運用されているように見え、プラットフォームは、アカウントが同じコンピューターから操作されていることを判別できなかった。そして彼らはClaudeに、自らの活動を隠す他の方法を求めた。例えば、Facebookのページクローラーに関連付けられたIPアドレスにはエラーページを返し、通常の訪問者には実際の広告を返すといった方法である。8月頃、この活動は、対外的な企業名を「OneClickVisa」から「ReloCare」にリブランドし、ReloCareを別個の正当な事業として位置付ける広告を出した。これも自らの活動を隠す別の方法だった。</p>
+<h2>付随する影響工作キャンペーン</h2>
+<p>並行して、関係者はClaudeを使って、この活動が勧誘を行った国々（ジンバブエなど）の人々を標的とするニュースサイトのネットワークの構築を支援させた。当社は、これらのサイト向けの記事を書くためにClaudeが使われている様子は見ていない。これらのサイトが公表した記事は、大部分がロシアに友好的であり、ジンバブエや他のアフリカ諸国の政府に対して批判的ではなかった。すべてのウェブサイトは、ロシアとアフリカ諸国を結ぶ拡大する貿易、物流、金融ネットワークを強調するために設計された「ロシア・アフリカ回廊」というナラティブを共有していた。最近の見出しの例には、「トランプ氏、ディーゼル取引でロシアに感謝と言う（Trump Says Thanks to Russia for Diesel Deal）」、「ディーゼル外交、トランプ氏の予想外のモスクワへの転換（The Diesel Diplomacy, Trump&#x27;s Unexpected Pivot Towards Moscow）」、「流動する砂：中東におけるロシアの外交的影響力の増大（Shifting Sands: Russia&#x27;s Growing Diplomatic Weight in the Middle East）」が含まれる。</p>
+<p>当社は、これらの記事の著者が実在の人物であるとか、その地域の著名なジャーナリストであることを示唆する証拠は見つけなかった。当社は、想定されるジャーナリストの1人のプロフィール写真について逆画像検索を実施し、それがストック画像であることが分かった。その人物に関連付けられたXアカウントは、全く別の誰かのものだった。</p>
+<p>当社は、高い確度で、このウェブサイトのネットワークは、ロシアを肯定的な光で描き、アフリカ諸国の政府の友人として描くことを目的とする影響工作の一部であると評価する。これらのウェブサイト上の電子メール登録フォームにより、この活動は、こうしたナラティブに開かれた人々の聴衆を構築できる。そしてそうした人々は、勧誘の主要な標的となったり、自ら勧誘者として機能したりする可能性がある。</p>
+<p>当社が確認した投稿の1つは、OneClickVisaに関する「独立した」ニュース記事で、「OneClickVisaがモバイルアプリをローンチ、アフリカの旅行者のビザ待ち時間を短縮（OneClickVisa Launches Mobile App, Cuts Visa Wait Times for African Travellers）」というタイトルだった。これは当社に、このネットワークの機能の1つは、OneClickVisaブランドに第三者としての正当性を与えることだったことを示唆した。</p>
+<p>当社が確認した証拠は、この活動のすべてがOneClickVisaの活動によって調整されていたことを示した。当社が調べた3つのドメイン、zw-today[.]com（「Africa&#x27;s independent voice」）、zim-daily[.]com（「Daily dispatches from Africa」）、afri-beat[.]com（「The pulse of the continent」）はすべて、oneclickvisa[.]proドメインを提供するのと同じHostkeyサーバーである、オリジンサーバー158.255.3[.]189を共有している。zim-dailyとafri-beatのドメインはまた、同じ日に、数秒の間隔で登録された。これらのサイトはすべて、同じデザインテンプレートとセクションタイトル（Briefing、Africa、Russia、BRICS、Energy、Security、Trade、Research）を使う。そして、「Digital Sovereignty and the Global South: Lessons from the Moscow Forum」という記事のような一部の記事は、同一のURLスラッグとIDサフィックス（01d678）で、3つのウェブサイトすべてに掲載されている。</p>
+<h2>この活動の背後にある企業</h2>
+<p>当社の調査では、この活動の背後にある企業は、モスクワに登記されたソフトウェア企業であるSkala Technologies LLCであることが分かった。同社は、「Rybnikova Valentina Ivanovna」という名前の個人が全額出資しているように見える。勧誘活動は、企業自体よりも古い。登記記録によれば、OneClickVisaのインフラは、Skala Technologiesが正式に存在する約6カ月前に構築された。</p>
+<p>そのウェブサイト上で、OneClickVisaは、10年以上の経験を持つ旅行代理店を自称している。しかし、WHOIS記録によれば、この活動の主要ドメインであるoneclickvisa[.]proは、2026年1月18日に登録されたばかりである。2日後の1月20日、crmocv[.]ruがレジストラreg[.]ruで登録された。これは、勧誘担当者が、勧誘パイプラインを管理するために使うCRMにアクセスしたドメインである。</p>
+<p>Skala Technologies LLCは、2026年7月23日に企業として登録された。同社のSkalaブランドのドメインは、その後2カ月間で登録された。skalafoundation[.]ruは8月3日にreg[.]ruで登録され、続いてskalafoundation[.]comが8月20日に登録された。後者は、CRMを提供するモスクワの同じHostkeyサーバーである158.255.3[.]189に解決され、他のOneClickVisaやReloCareのドメインも同様である。</p>
+<p>同社の公開ウェブサイトであるskala-tech[.]comは、2026年9月29日に登録された。それは、企業向けのテクノロジープラットフォームについて説明しており、勧誘、ビザ、移住については一切言及していない。</p>
+<p>同社は、7つの製品を販売しているとされる。5つはSkalaブランド名で販売される。PC向けオペレーティングシステムと対応するAndroid OS、データアグリゲーター、安全なメッセンジャーシステム、ルーター向けのカスタムファームウェアである。他の2つの製品は、OneClickVisa（またはReloCare）ブランド名で販売される。1つは、金融サービスや金銭取引を支援するためにさまざまな金融テクノロジープラットフォームを集約する。もう1つは、企業間（B2B）サブスクリプションソフトウェアとして販売されるバックオフィスCRMシステムである。Skalaは、ロシア連邦知的財産サービスであるRospatentで、これらの製品の商標登録を進めている。</p>
+<p>当社は、この活動に関連する複数のドメインを発見した。8つのドメインがその中核インフラを支える。oneclickvisa[.]pro、oneclickvisa-app[.]pro、oneclickvisa[.]net、relocare[.]app、crmocv[.]ru、skalafoundation[.]com、skalafoundation[.]ru、skala-tech[.]comである。他の9つは、類似サイトの群れである。onevisa、allvisa、moveflow、primevisa、visapath、visanova、visaforge[.]click、さらにvisalinker[.]bizとvisiox[.]clubである。これらのドメインのうち6つは、モスクワにホストされる単一のサーバーにたどり着いた。そのサーバーの逆引きDNSは、この活動の主要ドメインであるoneclickvisa[.]proに解決される。</p>
+<p>この活動のモスクワのオフィスは、異なる所在地コードを持ち、それぞれに指定されたマネージャーと、マーケティング、ビザ処理、IT、出迎え担当者（ロシア到着時に勧誘者を歓迎する個人）、財務の部門がある。以下の組織図は、同社のCRMに基づいて、この活動がどのように構成されているかを示す。</p>
+<p>公開報道であるAll Eyes on Wagnerによる報道は、「Boris Malikov」という名前の関係者に言及している。この人物は、当社のスタッフ図にも登場する。この個人は、ケニアの求職者向けにWhatsAppでロシア軍への参加の申し出を投稿するロシア国籍の人物であるように見える。調査組織INPACTのメンバーは、こうしたチャンネルで、仕事を切望するアフリカ国籍の人物を装った。そしてMalikovは彼らに、入隊するか、現地勧誘者になるかの選択肢を提示した。これは、当社がここで詳述した運営上の手口と一致する。この調査と当社が確認した文書に基づき、当社は、当社の調査における「Boris Malikov」は、INPACTの調査における人物と同一人物であると考える。</p>
+<h2>緩和策と次のステップ</h2>
+<p>当社は、この活動に関連するアカウントを特定するにつれて停止してきた。そして、Claudeへの復帰の試みを監視し続けている。当社は、調査から得た指標を、政府当局や、この活動が依存していた他のプラットフォームと共有した。彼らが自社のサービス上で調査し、措置を講じられるようにするためである。そして当社は、本報告と併せて、侵害指標（IoC）を公表している。</p>
+<p>欺瞞的な活動が小さなタスクに分割されると、その1つ1つは単独では無害に見えることがある。この活動は、Metaのプラットフォームで広告を購入し、複数のアプリで勧誘者にメッセージを送り、送金サービスや暗号資産を通じて資金を移動させ、法人渡航アカウントを通じて航空便を予約し、複数のAIツールでソフトウェアを構築した。あるプロバイダーが活動の一部へのアクセスを遮断すると、関係者は適応した。例えば、古い広告アカウントが停止されると新しい広告アカウントを作成し、活動の途中でOneClickVisaからReloCareにリブランドした。</p>
+<p>関係者がClaudeに求めたことの多くは、小規模なソフトウェア企業にとって日常的な作業のように見えた。CRMの構築、Androidアプリのデバッグ、給与表の整形などである。Claudeは、銀行明細書の偽造や公的な渡航バウチャーの写しの作成といった一部の要請を拒否した。しかし、この活動の目的が明らかになったのは、活動全体として見たときに限られた。当社のセーフガードチームは、このネットワークの活動にフラグを立てる新たな検知手法を開発した。そして当社は、すでにそれらを使って、関係者が作成した新しいアカウントを停止してきた。当社は現在、欺瞞的な勧誘を、それ自体が執行の対象となる分野として扱っている。専用のポリシーと審査プロセスを備え、このようなネットワークに対してより迅速かつ一貫して行動できるようにするためである。</p>
+<p>こうしたネットワークを妨害するには、政府、テクノロジー企業、市民社会の間での連携した取り組みが必要になる。当社としては、関連する国家や市民の機関、テクノロジープラットフォームと脅威インテリジェンスを共有することに尽力する。そうすることで、それぞれがこれらの関係者を調査し、措置を講じ、彼らの手口に対してよりよく防御できるようになる。</p>
+<p>当社は、パートナーと協力して、この調査から学んだことに基づいて行動し、このネットワークや同様のネットワークを妨害し続ける。</p>
+<p><em>GTG-23003の<a href="https://assets.claude.com">侵害指標</a>と<a href="https://assets.claude.com">YARAルール</a>はこちらからダウンロードできる。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-311.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">最先端AI企業に独立評価者を組み込むための政策原則</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-196.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">AI能力の加速を理解する</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-195.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">8月のリスク報告書におけるアライメントとAI研究開発のリスク評価を更新</span><br><span class="rel-m">公式発表　登録 2026-12-11</span></span></a><a class="rel" href="article-168.html"><img src="images/168.jpg" alt="" loading="lazy"><span><span class="rel-t">マルチエージェント・ガバナンスの政治経済学</span><br><span class="rel-m">公式発表　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia">https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
