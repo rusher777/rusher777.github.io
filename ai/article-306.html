@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Google.org、AI評価のためのCultureSEEDSに資金提供</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Google.org、AI評価のためのCultureSEEDSに資金提供</h1>
+<p class="title-en">Google.org funds CultureSEEDS for AI evaluations</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-16</span><span>原文 2026-12-16</span><span>Helen King</span><span>Google</span></div>
+<img class="hero" src="images/306.jpg" alt="Google.org、AI評価のためのCultureSEEDSに資金提供">
+<button class="fav-btn fav-btn-text" type="button" data-id="306" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Google.orgがCultureSEEDSへ100万ドルを提供。参加は10の研究機関</li><li>翻訳だけでは捉えられない文化的なニュアンスを専門家が記録し、母語研究者が検証</li><li>2027年半ばまでにカルチャーシード500件以上の公開知識ベースと生成ツールを共有予定</li><li>日本からは国立情報学研究所が日本文化・言語の評価データを構築</li></ul>
+<p>本日、Google.orgは、CultureSEEDSへの100万ドルの資金提供を発表する。CultureSEEDS（多様な社会から得る、拡張可能で常緑の多言語AI評価、Scalable Evergreen Multilingual AI Evaluations from Diverse Societies）は、AI評価を文化的に包摂的なものにするために取り組む10機関の研究機関の集まりである。2027年半ばまで、各チームはヒンディー語、インドネシア語、日本語から、ハウサ語、スワヒリ語、ブラジルポルトガル語、ナワトゥル語に至る言語で評価を構築する。</p>
+<h2>翻訳だけでは不十分な理由を理解する</h2>
+<p>最先端のAIベンチマークの大半は、異なるAIモデルの性能を評価するものである。しかし、対象は世界の7000を超える言語のうち、ほんの一握りにすぎない。数十億人の話者が十分に代表されていない。さらに、多くは英語の質問を翻訳することに依存している。人々のコミュニケーションのあり方を形作る文化的なニュアンスや地域の文脈を取りこぼしている。言うまでもなく、静的なベンチマークはすぐに古くなる。訓練データに漏れ込む危険もある。モデルが真の理解を示すのではなく、テストの例を暗記してしまう恐れがある。</p>
+<p>CultureSEEDSは異なる手法を取る。「カルチャーシード（文化の種）」に基づく手法である。Google DeepMindと、Googleの責任・信頼・安全チームの研究者が開発した方法である。</p>
+<p>地域の有力な専門家が、翻訳で失われがちな文化的なニュアンスや配慮事項を記録する。ある国では許容されるが別の国では侮辱的となる手のジェスチャーから、地域特有の価値観や社会的な期待までが含まれる。次にAIが、専門家が精選したこれらの例を、思慮深いモデル評価へ変換する。そして母語の研究者が結果を検証する。文化的に根拠があり、正確であることを確保するためである。</p>
+<p>AIの回答は、従来の安全確認には合格しても、地域の文化的な期待を満たさない場合がある。そしてこの隔たりは、AIが音声、視覚、ロボティクス、自律エージェントへ広がるにつれて、ますます重要になっている。例えば、日本の顧客とやり取りするAIエージェントは、適切な敬語と丁寧さの水準を使うべきである。病院の視覚システムは、酸素ボンベを認識する必要がある。その色分けの慣行は国によって異なる。</p>
+<p>CultureSEEDSの集まりのデータセットとツールは公開される。そのため、世界中のAI研究者と開発者は、地域の文脈とニーズを反映したAIシステムを構築し、評価できる。医療のガイダンスから法律情報までが対象となる。</p>
+<p>2027年半ばまでに、研究チームは次を共有することを目指す。</p>
+<ul><li>専門家が検証したカルチャーシードを少なくとも500件集めた、公開知識ベース</li></ul>
+<ul><li>それらのシードから新たな評価を生成するオープンソースのツール</li></ul>
+<ul><li>AIエージェントやロボットが文化的な誤りを犯す場面に関する初期の知見</li></ul>
+<ul><li>他の地域の研究者がこの取り組みを発展させるためのプレイブックとワークショップ</li></ul>
+<h2>CultureSEEDSの参加機関を紹介する</h2>
+<p>この集まりは、地域のAI安全の専門家と母語の研究者を結集する。Googleの研究者からの技術支援も受ける。</p>
+<p>アフリカの言語</p>
+<ul><li>バイェロ大学カノ（ナイジェリア）とインペリアル・カレッジ・ロンドン（英国）は、ハウサ語を含むアフリカの言語向けAI安全の専門知識を提供している。</li></ul>
+<ul><li>インド工科大学マドラス校ザンジバル（タンザニア）の、農業と賢明な生計のための持続可能なAI（SAAIL）ラボは、評価を東アフリカの文脈に根拠付けている。スワヒリ語やアムハラ語から、農業や物理的な安全までが対象である。</li></ul>
+<ul><li>Mila ― ケベック人工知能研究所とマギル大学（カナダ）は、ヨルバ語やズールー語といったアフリカの言語に関する取り組みを主導している。</li></ul>
+<p>アジア太平洋の言語</p>
+<ul><li>インド工科大学マドラス校の責任あるAIセンター（CeRAI、インド）は、インドの文脈向け評価の取り組みを主導している。主にヒンディー語、タミル語、英語に焦点を当てる。</li></ul>
+<ul><li>バンガロールのインド科学研究所（IISc）のAI評価センター（インド）は、カンナダ語、テルグ語、グジャラーティー語にわたる評価を拡大している。</li></ul>
+<ul><li>モナシュ大学インドネシアは、インドネシア語と、ジャワ語やスンダ語といった地域言語で評価を開発している。</li></ul>
+<ul><li>国立情報学研究所（日本）は、地域に即した日本の文化・言語の評価データを構築している。</li></ul>
+<ul><li>シンガポール国立大学は、信頼できるAIと、東南アジアの言語と文化に関する専門知識を提供している。</li></ul>
+<p>ラテンアメリカの言語</p>
+<ul><li>サンパウロ大学（ブラジル）の人工知能センター（C4AI）と、USP―Google責任あるAI講座は、AIガバナンスとブラジルポルトガル語に関する専門知識を提供している。</li></ul>
+<ul><li>オープンな地域モデルLatamGPTを主導するチリ国立人工知能センター（CENIA、チリ）は、ラテンアメリカの文化知識を持ち寄っている。</li></ul>
+<ul><li>イベロアメリカーナ大学メキシコシティ校（メキシコ）は、スペイン語と、ナワトゥル語やケチュア語といった先住民言語に焦点を当てている。</li></ul>
+<h2>未来に向けて構築する</h2>
+<p>この取り組みは、業界のベストプラクティスや、AIベンチマークに関する新たな国際標準に知見を提供し得る。アジア太平洋における最近の多言語・マルチモーダルAI安全のパイロットを補完するものである。より多くの言語でAIを有用にするというGoogleのより広範な取り組みの上に成り立つ。言語ツールの構築から、言語包摂の研究までが含まれる。</p>
+<p>これらの地域の研究者を中心に据え、その成果をすべての人に開くことで、CultureSEEDSが、開発者による、人々が属するコミュニティを理解し尊重するAIの構築を助けることを、私たちは願っている。各チームが学ぶことを共有できるのを楽しみにしている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-310.html"><img src="images/310.jpg" alt="" loading="lazy"><span><span class="rel-t">Google Flow MusicにLyria 4を導入</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-309.html"><img src="images/309.jpg" alt="" loading="lazy"><span><span class="rel-t">Lyria 4：音楽生成を共同制作へ進化させる</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-308.html"><img src="images/308.jpg" alt="" loading="lazy"><span><span class="rel-t">6,000万件のAIのやり取りから分かった3つのこと</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-307.html"><img src="images/307.jpg" alt="" loading="lazy"><span><span class="rel-t">新たなデータが示す、科学者は実際にAIをどう使っているか</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/company-news/outreach-and-initiatives/google-org/cultureseeds/">https://blog.google/company-news/outreach-and-initiatives/google-org/cultureseeds/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
