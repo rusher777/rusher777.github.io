@@ -79,9 +79,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-04</span><span>原文 2026-12-04</span><span>Trey Nguyen、Daniel Kyme</span><span>Google</span></div>
 
 <button class="fav-btn fav-btn-text" type="button" data-id="26" data-label="1">☆ お気に入りに追加</button>
-<h2>要旨</h2>
-<div class="summary"><p>Gemini APIのInteractions APIで、会話の途中でシステム指示やツールを変更できる機能がプレビュー公開された。従来は指示やツールを変更するとプロンプトキャッシュが無効化され、会話履歴全体を再処理する必要があった。新機能では system_input ステップを任意のターンで送ることで、キャッシュを維持したまま指示やツールを更新できる。追加料金はなく、すべてのGemini 4モデルで利用できる。</p></div>
-<h2>重要ポイント</h2>
+<h2>ポイント</h2>
 <ul class="keypoints"><li>Interactions APIで会話中のシステム指示・ツール変更がプレビュー公開</li><li>system_input ステップは最上位のシステム指示と同じ権限を持ち、ユーザーメッセージより優先される</li><li>ツールは added_tools / removed_tools で更新し、最上位のツール一覧は変更しない</li><li>プロンプトキャッシュが維持され、コストと遅延を抑えられる</li><li>system_input のトークンに追加料金はなく、標準の入力トークン料金で課金される</li><li>すべてのGemini 4モデルで利用可能。Gemini Enterprise Agent Platformへの対応は近日中</li></ul>
 <p>本日、Gemini APIのInteractions API（Interactions API）において、会話の途中でのシステム指示とツールの変更がプレビューで利用できるようになった。エージェントは、会話全体を読み直したりコストを押し上げたりすることなく、セッションの途中で新たなルールやツールに適応できる。</p>
 <p>長時間稼働するエージェントは、数十ターン、ときには数百ターンにわたって作業する。その過程で、ルールや権限、利用可能なツールが変わる。これまでは、キャッシュを無効化せずにモデルへ新たなシステム指示を与えたり、ツールを更新したりすることはできなかった。</p>
