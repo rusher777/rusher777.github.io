@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Gemini 4は科学者の研究加速をどう助けているか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Gemini 4は科学者の研究加速をどう助けているか</h1>
+<p class="title-en">How Gemini 4 is helping scientists accelerate their research</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-16</span><span>原文 2026-12-16</span><span>Google DeepMind Science team</span><span>Google</span></div>
+<img class="hero" src="images/305.jpg" alt="Gemini 4は科学者の研究加速をどう助けているか">
+<button class="fav-btn fav-btn-text" type="button" data-id="305" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>3次元受動量子メモリが数学的に可能であることをLean 4で形式検証し、初めて示した</li><li>CASP17の15ターゲットでAlphaFold 3のTMスコアを0.66から0.84へ改善</li><li>800超の酵素を設計・実験検証。細菌ルビスコでは約3分の1が天然酵素より高速</li><li>オープンソースシミュレーター9件で63件のプルリクエストがマージ。実行時間は平均最大54％短縮</li></ul>
+<p>形式的に検証された量子の証明や、より高速なオープンソースのシミュレーターから、複雑なタンパク質構造やウェットラボでの酵素設計まで、Gemini 4とGoogle Antigravityが、科学者の研究加速をどう助けているかを見る。</p>
+<p>科学の進歩は長く、研究者が手にする道具に依存してきた。私たちの目標は単純である。AIエージェントプラットフォームであるGoogle Antigravityの中でGeminiモデルを通じて科学者を支援することである。世界で最も重要な科学的課題に取り組み、人類の利益につなげるためである。</p>
+<p>エージェント型ワークフローを最初に活用した研究者は、計算分野の出身だった。そこではコーディングエージェントが解析スクリプトを書き、シミュレーションを実行する。今日では、生物学、化学、材料科学といった分野の研究者も、エージェントと協力して発見を加速している。</p>
+<p>私たちは、量子コンピューティング、オープンソースのシミュレーションソフトウェア、タンパク質構造の予測・工学・設計にわたり、AntigravityでGeminiモデルを使う科学者の新たな事例を紹介する。さらに、世界中の研究者がこれらのツールをどう使っているかも紹介する。無償アクセスのパイロットに参加する1万人を超える研究者も含まれる。</p>
+<p>科学的な信頼は、検証可能な証拠に依存する。エージェント型AI（人工知能）がそれを変えることはない。私たちは専門分野の専門家やオープンソースのメンテナーと並んで取り組んできた。そして結果を、形式証明、上流へのマージ済みコード、ベンチマーク、そして決定的に、ウェットラボのベンチでの検証に根拠付けてきた。</p>
+<h2>量子物理学における数十年来の問いに答える</h2>
+<p>従来のハードドライブは、データを消極的に保護する。数兆個の隣り合う原子が磁気的に結び付くため、ファイルは電源なしでも何年もそのまま保たれる。量子ビット（キュービット）ははるかに壊れやすい。そのため、今日の量子コンピューターは能動的な誤り訂正を中心に設計されている。</p>
+<p>1990年代以来、物理学者は、受動的な量子メモリが4次元では数学的に可能だが、私たちが生きる3次元空間では不可能であることを証明してきた。今年初め、研究者は3次元モデルを設計した。臨界温度以下では、熱雑音、すなわち熱による無秩序な揺れに耐えるモデルである。しかし、物理的に実在するためには、受動的なメモリは小さな不完全性にも耐えなければならない。スタンフォード大学の物理学者で、Google DeepMindの客員研究者であるパトリック・ヘイデン教授は、AntigravityでGeminiと協力した。そして、両方に耐える3次元局所量子モデルの明示的な族を確立し、その証明をLean 4で形式的に検証した。査読に先立ってプレプリントとして共有されたこの結果は、受動的な3次元量子メモリが数学的に可能であることを初めて示した。</p>
+<h2>タンパク質構造に関するAlphaFoldの予測を改善する</h2>
+<p>AlphaFoldは3次元タンパク質構造予測を変革した。しかし、正確に予測することが難しい事例は依然として多い。最も難しい事例は、既知の進化的近縁種が少ない、希少なタンパク質や急速に進化するタンパク質であることが多い。あるいは、多数のタンパク質が結合してできた大きな集合体である。</p>
+<p>CASP17は、タンパク質構造予測コンペティションの2026年版である。結果と正解構造が11月末に公開される前に、私たちは困難なCASP17のターゲットに対して、Geminiエージェントの自律的な群れを実行した。AlphaFoldモデルは、入力として進化的に関連する配列を必要とする。Geminiは各ターゲットについて、これらを生成する独自の手法を取った。例えば、注釈のないデータセットを掘り下げ、遠い進化的近縁種を探した。無関係な配列を取り除いた。さらに進化的な推論を用い、同じゲノム内の近接する遺伝子から、共進化する配列のペアを組んだ。</p>
+<p>新たに公開された実験構造を持つ15件のCASP17ターゲット全体で、GeminiはAlphaFold 3使用時の平均3次元精度（TMスコア）を0.66から0.84へ引き上げた。実験に近い予測（TMスコア0.90以上）を持つターゲットの数は、5件から10件へ倍増した。これとは別に、17サブユニットのリングについては、ベースラインのAlphaFold 3では歪んで開いたままだった。GeminiはAlphaFold 3を指揮し、信頼度の高い4サブユニットの部分を折り畳んだ。その形状を用いて、衝突のない閉じたリングを組み立てた。予測の信頼度ははるかに高い。</p>
+<p>このエージェント型ワークフローは、特定の困難な事例に適している。研究者が再現し、発展させることができるよう、私たちは詳細をさらに共有している。</p>
+<p>全文レポートを読むことができる。</p>
+<p>H2423 — 流行性のディフィシル菌（C. difficile）R20291の表面コート</p>
+<h2>酵素を設計する ― 産業的な反応からルビスコまで</h2>
+<p>酵素は、分子触媒として働くタンパク質である。生命に不可欠な化学過程を可能にする。産業の現場でも広く使われる。例えば、医薬品の製造や食品生産である。酵素の設計や改良は、生物学で最も難しい試験の一つであり続けている。地球上で最も豊富な酵素はルビスコである。植物に含まれる酵素で、空気中の二酸化炭素を、地球上のほぼすべてのバイオマスに変える。ルビスコは、酸素がほとんどない古代の大気の中で進化した。そのため、今日の酸素豊富な空気の中ではうまく働かない。動作は遅く、酸素と二酸化炭素を取り違える。これが、作物が生産できる食料の量を制限している。</p>
+<p>私たちはAntigravityでGeminiモデルと協力した。複雑さが増す三つの反応にわたり、800を超える酵素を設計し、実験的に試験するためである。多様な手法を試した。生化学的な推論を用いて、既存の酵素への局所的な編集をGeminiに提案させる手法である。タンパク質配列に基づくツールを使わせ、より大規模な変更を行う手法もある。あるいは、生成型のタンパク質設計モデルを提供し、全く新しいタンパク質を作らせる手法もある。</p>
+<ul><li><strong>標準的なエステラーゼ反応での試験：</strong> 既存の酵素から出発し、Geminiは的を絞った編集を加えた30件の設計を生成した。すべてが活性を保ち、最良のものは速度が1.6倍に向上した。より大きな飛躍として、Geminiは、自然界の近縁種から90を超える変異を隔てた、働く酵素を生成した。単独でも、タンパク質言語モデル（pLM）と組み合わせても生成した。最後に、過去のデータを与えると、Geminiはより良い選別指標を学習した。既知の中で最速の、完全にデノボ（ゼロから構築された）セリンエステラーゼを生み出すためである。</li></ul>
+<ul><li><strong>有害なプラスチック添加剤DEHPの分解：</strong> 複数の変異を持つDEHP分解酵素の工学的変異体全体で、Geminiは92％の活性を保った（可溶性タンパク質の収量は最大2.6倍に増加した）。混乱を招くデータを与えられた際、Geminiはウェットラボの手順の改善点を特定した。測定ノイズを6分の1に削減した。</li></ul>
+<ul><li><strong>細菌のルビスコへの第一歩：</strong> 私たちは、細菌ロドスピリルム・ルブルム（R. rubrum）由来のルビスコの改変版を設計した。これらは植物に見られるものより効率は低いが、実験室で扱いやすい。全体として、約300件の設計のうちおよそ3分の1が、天然の酵素より速く二酸化炭素を変換した（最大で1.37倍速い）。初期の測定では、特異性は維持されていることが示唆される。これらは、はるかに複雑な植物版ではなく、細菌のルビスコへの初期の取り組みである。作物の収量における突破口には、複数の分野にわたる大幅な追加研究が必要になる。</li></ul>
+<p>全文レポートを読むことができる。</p>
+<p>Geminiを用いて酵素の配列―構造空間を探索する。A、三つの酵素設計手法。局所的な編集により近くの峰を登る手法（緑）、タンパク質言語モデルで配列空間を跳躍する手法（オレンジ）、デノボの折り畳みを生成する手法（青）である。B、三つの手法すべてでGeminiと協力する。C、サイズと複雑さが増す三つの標的酵素に取り組んだ。モデルエステラーゼ（25キロダルトン）、有害汚染物質を分解するDEHPエステラーゼ（34キロダルトン）、細菌のルビスコ（103キロダルトン）である。色付きの点は、各標的に用いた手法を示す。</p>
+<h2>オープンソースの科学シミュレーションを高速化する</h2>
+<p>メンテナーと並んで、私たちはAntigravityでGeminiモデルを使った。最も引用されるオープンソースのシミュレーションエンジン10件のうち9件を高速化するためである。このソフトウェアは、現代の計算科学の静かな共有基盤である。新薬や新材料の試験から、気象、気候、水システムのモデル化まで、あらゆる用途に使われる。この種のシミュレーターは、年間3万7000件を超える論文で引用される。年間で推定数百億時間のスーパーコンピューターのCPU（中央処理装置）コア時間を消費する。しかし、その大半は、自身の研究の傍らで、小規模な科学者チームが数十年にわたって維持している。そのため、速度のために調整する時間はほとんど残されていない。</p>
+<p>こうしたチームが私たちの貢献を採用しやすくするため、すべての高速化をコンパクトなパッチとしてまとめた。完全な回帰スイートに合格し、上流へマージできるよう構築したものである。これまでに、八つのパッケージ系統（CP2K、xTB／tblite、APBS／PDB2PQR、AutoDock Vina、LAMMPS、GROMACS、SWAT+、CESM）で63件のプルリクエストがマージされた。WRF向けのパッチなど、さらに多くがレビュー中である。代表的なワークフロー全体で、実行時間は平均で最大54％短縮した。個別の事例では最大96％短縮した。この作業すべてがマージされ採用されれば、中規模の国のスーパーコンピューターが常時稼働するのに相当する効果が加わると私たちは推定する。年間で数十億時間のCPUコア時間に相当する追加の研究能力である。</p>
+<p>より速い道具は、計算を節約するだけではない。研究室が問うことができる問いを広げる。標準的なxTBワークフローが平均で44％短縮すれば、2週間の立体配座探索はおよそ1週間になる。研究室は、より大きな化学ライブラリを探索できる。より高精度な手法へ進むこともできる。あるいは、機械学習（ML）モデルの訓練向けに、より大きなデータセットを生成することもできる。</p>
+<p>私たちは、科学分野のオープンソースのメンテナーにも、AntigravityでGeminiへのアクセスを提供した。より大きな工学プロジェクトに直接取り組めるようにするためである。SWAT+における全球流域シミュレーションの並列化から、RASPA3におけるエネルギーグリッド計算の2倍の高速化までが含まれる。</p>
+<p>全文レポートを読むことができる。</p>
+<h2>科学者は今日、AntigravityでGeminiをどう使っているか</h2>
+<p>10月、Gemini 4の公開と並行して、私たちはパイロットを開始した。Antigravityで最新のGeminiモデルを、最も高い利用枠で無償提供するものである。需要は約5万件の申請に達した。現在、100を超える国と地域、1800を超える機関から、1万人を超える学術・非営利の研究者を受け入れている。キャリア初期の科学者から、理論、計算、臨床研究、ウェットラボにわたる主任研究者までが含まれる。</p>
+<p>研究者はすでに、AntigravityでGeminiを活用し始めている。</p>
+<p>私たちは提供範囲の拡大方法を模索している。無償アクセスの順番待ちリストに参加するには、こちらから申請できる。</p>
+<h2>前を見据える ― エージェント時代の科学</h2>
+<p>研究者がすでにGeminiモデルとAntigravityで成し遂げていることに、私たちは力を得ている。これらの結果と、AIエージェントを研究室に取り入れる科学者の増加は、発見の新しい時代を示している。</p>
+<p>これらの道具をどう作るかは、何ができるかと同じくらい重要である。そのため、私たちには三つの優先事項がある。第一に、科学者を支援することである。私たちの使命は、研究者により良い道具を備えることである。日常的な摩擦を取り除き、各研究者ができる科学の上限を引き上げる。そうすれば、研究者はより多く、より野心的な問いに取り組める。第二に、信頼のために設計することである。科学のために作られた道具は、科学的な懐疑に耐えなければならない。作業を示し、レビュー可能なコードと検証可能な証明を生み出し、主張を証拠に根拠付けることである。第三に、コミュニティと共に責任を持って構築することである。単一の機関が、科学進歩の次の時代を所有することはできないし、すべきでもない。AntigravityでGeminiモデルをより多くの研究者に届けることは、強固な安全策、明確な来歴、責任あるデータ管理と一体である。</p>
+<p>これは科学にとって刺激的な瞬間である。同時に、研究がどう行われ、検証され、共有されるかについて重要な問いを投げかける移行期でもある。これらのモデルや道具を作る私たちの多くは、自らも科学者である。正しく進めるには、謙虚さ、厳密さ、緊密な協力が必要だと私たちは知っている。私たちは、世界の理解を深め、人々の生活を改善する発見に向けて、世界の研究コミュニティと共に、この変化を思慮深く進めていくことに尽力する。</p>
+<p>Google Antigravityで科学的ワークフローを探ることができる。</p>
+<p>（訳注：原文の「研究者はすでに活用し始めている」に続く箇条書きの事例は、取得した本文には具体的な内容が含まれていないため、推測で補完していない。）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-310.html"><img src="images/310.jpg" alt="" loading="lazy"><span><span class="rel-t">Google Flow MusicにLyria 4を導入</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-309.html"><img src="images/309.jpg" alt="" loading="lazy"><span><span class="rel-t">Lyria 4：音楽生成を共同制作へ進化させる</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-308.html"><img src="images/308.jpg" alt="" loading="lazy"><span><span class="rel-t">6,000万件のAIのやり取りから分かった3つのこと</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-307.html"><img src="images/307.jpg" alt="" loading="lazy"><span><span class="rel-t">新たなデータが示す、科学者は実際にAIをどう使っているか</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/">https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
