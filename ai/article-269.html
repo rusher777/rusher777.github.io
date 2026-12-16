@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIはロボットに考えることを教えた。今度は動くことを学ばせる番だ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIはロボットに考えることを教えた。今度は動くことを学ばせる番だ</h1>
+<p class="title-en">AI taught robots to think. Now they need to learn to move.</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-16</span><span>原文 2026-12-15</span><span>Pulkit Agrawal</span><span>Artificial intelligence / Opinion</span></div>
+<img class="hero" src="images/269.jpg" alt="AIはロボットに考えることを教えた。今度は動くことを学ばせる番だ">
+<button class="fav-btn fav-btn-text" type="button" data-id="269" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>計画を担うシステム2はフロンティアモデルで進歩したが、速く反応するシステム1に当たる実行・制御がボトルネックになっている</li><li>遠隔操作や動画による模倣学習では触覚やロボット固有の力を伝えられず、速さも失敗からの回復も学べない</li><li>シミュレーションにおける強化学習なら何千台ものコピーが並行して安全に試行錯誤でき、3時間で約100日分の経験が得られる</li><li>シミュレーションでは位置ずれや滑り、詰まりといった失敗を意図的に起こし、その回復方法まで学習できる</li><li>組み立て作業では模倣は10万回の実演でも成功率約80%で止まり、強化学習で接触を練習すると50回の実演から98%に達した</li><li>Googleの事例ではシミュレーション訓練で現実世界の成功率が56%から75%に向上し、シミュレーター構築はフロンティアモデル、制御訓練は今後の本丸と位置づけられる</li></ul>
+<p>今日のロボットは計画を立てるのは得意だ。しかし、その計画を確実に、十分な速さで実行できない。意味の理解を深めても、インターネットのデータを使っても、人間が作業する動画を見せても、この問題は解決しない。人間を見ているだけでも解決しない。各作業は、ロボット自身の体で練習しなければならない。</p>
+<p>なぜかを理解するには、人間が使う2種類の思考を見ればよい。ノーベル賞受賞心理学者ダニエル・カーネマンが著書『ファスト＆スロー』で説明した思考だ。システム2は遅く、思慮深い。システム1は速く、反応的だ。食卓を整える作業を考えてみよう。システム2は、皿やカトラリーをどこに置くべきかを計画するのに役立つ。一方、倒れそうなグラスを受け止めるのはシステム1だ。</p>
+<p>ロボット工学でも似た仕組みが働いている。プランナーは、作業を完了するためにロボットが取るべき一連の動作を決める。次にコントローラーがその計画を実行する。計画立案は今、新しいフロンティアモデルが登場するたびに向上している。しかし実行能力を進歩させるため、この分野の大半は模倣学習に目を向けてきた。</p>
+<p>模倣学習とは、人間から学ぶことだ。人間は遠隔操作の装置を使い、何百時間も、何千時間もロボットを操縦して作業を行わせる。ロボットはその動きを真似できるようになる。別の方法では、ロボットは人間が働く動画から学ぶ。あるいは、力を測定するセンサーを付けた手袋をはめた人間から学ぶ。こうした遠隔操作によるデータが、今日のロボット工学における主要な賭けだ。しかし私は、それでは到達できないと考える。私が共同創業したEka Roboticsは、模倣では実作業に必要な速さも、失敗から回復する能力も身につかないという点に賭けている。</p>
+<p>視覚は、物体がおよそどこにあるかをロボットに伝えることができる。しかしその後、ロボットは感触で操作しなければならない。動画は触覚を伝えられない。力センサーを付けた手袋でも、記録できるのは1人の人間の手からの力だけだ。ロボットの手はより重く、より硬く、形も異なる。そのため、人間の手から測定できる力は、ロボットの手にとっては正しくない。自転車と荷物を積んだトラックでは、同じようにブレーキを踏んでも同じようには止まらないのと同じだ。正しい力を測ることは、手がどれだけ速く動いているかにも依存する。遠隔操作が無料で無限にできたとしても、得られるのはやはり間違った種類のデータだ。</p>
+<p>正しいデータは練習から得られる。それはシミュレーションにおける強化学習を意味する。強化学習は、ロボットが上達するまで試行錯誤を繰り返すことで生まれる。実物のロボットでは、こうした学習は遅く、コストも高い。失敗するたびに、機械や物体、作業環境を損傷する危険がある。シミュレーターの中では、何千台ものロボットのコピーが同時に練習できる。実時間よりもはるかに速く練習でき、シミュレーション上の失敗が物理的な世界で何かを危険にさらすことはない。</p>
+<p>ロボットはシミュレーションを通じて歩くことを学んだ。歩くことを学ぶとは、転んで再び試すことだ。それを行う最も安全な場所はシミュレーターだ。そして、それが最良の場所でもあることが分かっている。ロボットは物理エンジンの中で何千回も転ぶことができる。そして自身の質量、寸法、強さをすでに知った状態で、安全に現実世界に出ていける。長年にわたり、シミュレーションは脚式ロボットやヒューマノイドロボットに歩行と走行を教えてきた。私たちがこうしたロボットに取り組んだ際、3時間のシミュレーションで約100日分の経験が得られた。同じ手法により、ロボットアームは異なる物体、重さ、摩擦、柔らかさで何百万回も作業を試みることができる。さらに、意図的に外乱や失敗を加えることもできる。そのためコントローラーは回復の仕方を学べる。</p>
+<p>成功は、ある機会に何がうまくいったかを教えてくれる。しかしシミュレーションは、なぜ失敗が起きるのか、どうすれば防げるのかを示してくれる。USBケーブルを毎回完璧に差し込める人はいない。プラグが傾くこともある。縁に引っかかることもある。途中で詰まることもある。人間はそうした違いを感じ取り、考えることなく自動的に調整する。機械がそうした反応を真似できなければ、信頼性は得られない。そして、それを成功した実演から学ぶことはできない。何千回の実演からでも学べない。実演だけで堅牢なロボットを作るには、人間が何百万回も位置ずれや滑り、詰まりを演出する必要がある。そして、その1つ1つについて修正方法を示さなければならない。</p>
+<p>模倣だけで改善できる段階は過ぎた。私たちの研究室では、組み立て作業を模倣で訓練した。実演が完璧でコストがほぼかからないシミュレーションの中で行った。これは模倣にとって最良の条件だ。改善は、10万回の実演の後、成功率約80%で止まった。一方、ロボットに自ら行動させ、自ら修正させると、成功率は約90%に達した。さらに、強化学習コントローラーが接触そのものを練習すると、50回の実演から出発して98%に到達した。</p>
+<p>よくある反論は、シミュレーターはモデルに過ぎないため、ロボットはシミュレーター特有の癖を学び、それが現実世界では通用しないというものだ。どのシミュレーターも接触を正確に再現できない。しかし、正確である必要はない。私たちは何百万回もの試行の中で摩擦、剛性、重さを変化させる。力を感知するコントローラーは、感じたものに反応する。これが、歩行ロボットが現実世界へ移行できた仕組みだ。この手法により、コントローラーは較正がより粗い、より安価なハードウェアにも耐えられるようになる。</p>
+<p>Googleによると、同社のGemini 4 Argonモデルは、1枚の写真から卓上の物理ベースのシミュレーションを構築し、その中で4,500件を超える訓練エピソードを生成できる。同社によると、この方法で訓練したロボットは、現実世界の作業で成功率が56%から75%に向上した。これは、シミュレーションによる経験が現実世界での改善をもたらすことを示している。シミュレーターを構築することは、フロンティアモデルにふさわしい仕事だ。しかしシミュレーターは練習する場所に過ぎない。私の研究室と、私が共同創業した会社に残された本当の仕事は、接触を感じながら進み、失敗から回復できるコントローラーを訓練することだ。本当の試練は、実際のロボットが全速力で働く場でこれを証明することにある。</p>
+<p>まず、ロボットに掴む、差し込むといった手作業の技能を、速く確実にできるよう訓練する必要がある。その後、フロンティアモデルをプランナーとして使い、次に何をするかという遅い部分を決めさせる。OpenAIとAnthropicの進歩は、ロボット工学のフロンティアを計画から制御へ、すなわちシステム2からシステム1へと移した。このフロンティアを前進させることが私の使命だ。このように作られたロボットは、人間が作業するのを見ているだけでは決して学べないことができる。プラグを差し込むロボットがソケットの縁に引っかかった場合、ロボットは力を緩め、傾け、再び試す。見ている人間が問題に気づく前にだ。</p>
+<p>プルキット・アグラワルはマサチューセッツ工科大学（MIT）の電気工学・コンピューターサイエンスの准教授であり、コンピューターサイエンス・人工知能研究所（CSAIL）でImprobable AI Labを率いている。また、Eka Roboticsの共同創業者でもある。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-247.html"><img src="images/247.jpg" alt="" loading="lazy"><span><span class="rel-t">AIクローン経済</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-15</span></span></a><a class="rel" href="article-246.html"><img src="images/246.jpg" alt="" loading="lazy"><span><span class="rel-t">医師たちは自分のAIクローンを作り、時給500ドルを受け取っている</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-15</span></span></a><a class="rel" href="article-205.html"><div class="rel-ph" style="background:#a6192e">MIT Technology Review</div><span><span class="rel-t">AIが体外受精に浸透している。本当に役立っているかは分からない</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-12</span></span></a><a class="rel" href="article-126.html"><img src="images/126.jpg" alt="" loading="lazy"><span><span class="rel-t">2030年のAI破滅を描いた報告書「AI 2027」――予測どおりに進んでいるか検証した</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-10</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/">https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
