@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>中国の経済報復への新たなアプローチ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>中国の経済報復への新たなアプローチ</h1>
+<p class="title-en">China’s New Approach to Economic Retaliation</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>Francesca Ghiretti</span><span>Geopolitics and Foreign Policy Department (Commentary)</span></div>
+<img class="hero" src="images/306.jpg" alt="中国の経済報復への新たなアプローチ">
+<button class="fav-btn fav-btn-text" type="button" data-id="306" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>中国は対外貿易法、輸出管理法、反外国制裁法、国務院令第834号・第835号などの正式な法的枠組みを整え、非公式措置から公表・法根拠のある制裁へ移行した</li><li>輸出許可制度を通じて外国サプライチェーンの情報を収集し、域外適用（中国由来含有分0.1％まで）で標的設定の精度を高めている</li><li>報復の有無を決めるのは相手国措置の法的厳密さではなく、EVなど中国の成長モデルや威信の中核分野への脅威と北京が認識するか否かである</li><li>対応策は、平穏期を備えの好機と捉えること、同盟国による負担分担を伴う対威圧メカニズムの構築、報復を織り込んだ事前計画の3点</li></ul>
+<h2>中国の経済報復への新たなアプローチ</h2>
+<p>フランチェスカ・ギレッティ2026年12月16日掲載</p>
+<p>2026年12月、欧州委員会は、欧州のサプライチェーン上の深刻な依存を減らし、貿易相手国が世界貿易機関（WTO）のルールに違反したり、差し迫った経済的脅威となったりした場合に、ブリュッセルが単一市場へのアクセスを迅速に制限できるようにし、27加盟国の対応を一体化する連帯メカニズムを設計するためのパッケージを発表した。中国は標的として名指しされていないが、北京の指導者たちは、これらの措置を中国に向けたものと受け止めるだろう。</p>
+<p>欧州各国の首都で問われているのは、新たな措置の発効後、中国が報復するのか、また、どのような報復に出るのかということだ。2010年以降に中国が実施した200件超の経済的制限をまとめたデータセットによると、北京による近隣諸国への制裁は2017年にピークを迎え、その後、関心が米欧に対する対抗制裁へ移るにつれて急減した。この傾向は、報復が起こる可能性の高さを示している。中国がどのように、またなぜ報復するのかを理解することは、新たなEUの手段の設計と運用に反映されなければならない。その中には、どの国も単独で中国に対峙することのないようにすることも含まれる。</p>
+<p>8月5日、中国商務部（MOFCOM）は、米国に対する新たな貿易措置をいくつか発表した。ドローンの輸出制限、中国の事業体が米国の6組織と取引することを禁じる措置、そして外国製ソフトウェアを搭載した輸入事務用プリンターや複写機を対象に、対外貿易法第41条に基づいて実施する国家安全保障調査である。この5日前、米国土安全保障省は、中国企業43社を強制労働関連事業体リストに追加すると発表していた。これは、同リストの一度の拡大としては過去最大だった。追加措置は、北京が応じる2日前に発効した。</p>
+<p>対応の速さ、標的の絞り込みの正確さ、複数の政策手段の活用は、いずれも注目に値する。これらは、今日の中国の経済報復がどのようなものかを示す好例である。中国の新たな経済的威圧の手法は、アナリストが解明に力を注ぎ、各国政府が見分け方を学んできた従来の手法とは異なる。北京は5年前よりはるかに多くの手段を持つだけでなく、それらを迅速に繰り出し、はるかに精度の高い情報に基づいて標的を定め、域外適用も含めて、より幅広い分野、事業体、国に適用するようになった。</p>
+<p>中国は、経済的威圧や報復の手法がますます予測しにくくなっていると評されることが多い。しかし、ある意味では、その逆もあり得る。各国政府や企業は長年、北京のレッドラインを見極め、それを越えないことでリスクを最小限に抑えようとしてきた。だが今日、そのやり方は有効性を失いつつある。最善の戦略は、痛手を避けるために中国のレッドラインを避けることではない。相対的に安定した時期を活用し、経済報復が直接、あるいは間接に及ぶ事態に備えることだ。</p>
+<h4>大まかな手段から精密な手段へ</h4>
+<p>振り返れば、かつての中国の対応は大まかで、責任を否認しやすいものだった。2010年、中国人船長が日本に拘束された際、日本の買い手向けのレアアースの通関が、公式発表なしに滞った。2020年には、オーストラリアが新型コロナウイルスの起源に関する独立調査を求めると、中国は大麦とワインに正式なアンチダンピング関税を課す一方、石炭、木材、ロブスターの通関を非公式に遅らせた。2021年、リトアニアがビリニュスに台湾代表処を開設することを認めると、同国は中国の税関システムから姿を消した。これも公式発表はなかった。</p>
+<p>ここに挙げた対応や、ほかの多くの事例には、三つの共通点がある。第一に、報復のきっかけとなった行為はいずれも、中国の有名なレッドラインの一つを越えていた。領土問題、新型コロナウイルス、台湾がそれに当たる。第二に、中国の措置はしばしば非公式であり、関与を否認できる余地を残す一方、措置の特定を難しくし、対抗も困難にした。第三に、対応は大まかなものだった。中国は、二国間の貿易や関係に関する概括的な情報を基に、分野全体を標的にした。</p>
+<p>しかし今や、中国は対応の手腕と手段の双方を向上させた。過去10年、中国は報復のための正式な法的枠組みを整えてきた。対外貿易法、輸出管理法、信頼できない事業体リスト、国務院令第835号、反外国制裁法、両用品目輸出管理条例などである。さらに2026年3月、国務院は国務院令第834号を制定した。産業・サプライチェーン安全保障に特化した初の規則である。全18条からなり、調査手続きを定めるとともに、外国政府や民間企業に対する広範な対抗措置の権限を認め、中国で活動する組織に義務を課している。こうした新たな法的枠組みと前述のデータセットは、公表され、法律に根拠を置く正式な制裁が、中国の主な制裁実施手段として非公式な措置に取って代わったことを示している。</p>
+<p>なぜこうした枠組みを構築するのか。理由の一つは正当性であり、北京は法に則って行動しているという外観を重視する。しかし、主な理由は迅速さと柔軟な運用性にある。対象を名指しするリスト、許認可制度、調査手続きからなる既成の仕組みなら、強度をさまざまに調整できる。標的を一企業に絞ることも、業界全体に広げることもできる。また、従来の非公式な手法を完全に捨てることなく、措置を自在に発動、停止、再発動できる。</p>
+<h4>情報の非対称性を利用する</h4>
+<p>新たなアプローチの中でも特に注目すべきなのは、北京が、いま標的にしているサプライチェーンについて把握するようになったことだ。中国は輸出許可制度を、輸出管理の仕組みであると同時に、情報収集の仕組みにも変えた。2023年7月にガリウムとゲルマニウムの輸出に許可要件を課すと、商務部は許可申請に記載された情報の収集を始めた。その後、黒鉛、アンチモン、2025年4月に対象となった7種類の重希土類と磁石、さらにその後追加された元素や加工技術へと重要鉱物の輸出管理が広がるたびに、情報収集の範囲も拡大した。</p>
+<p>現在、2027年1月まで停止されている2025年10月の輸出管理措置は、この取り組みを論理的な次の段階、すなわち域外適用へと進めた。告示第61号は、外国製レアアース磁石にも管轄権が及ぶと主張した。中国由来の含有分が価額ベースでわずか0.1％の製品まで対象に含めたほか、中国の採掘技術または磁石製造技術を用いて生産された製品にも及ぶ外国直接製品規則を盛り込んだ。製品を合法的に出荷するには、外国の製造業者は材料のサプライチェーン全体を通じてレアアースの原産地と用途を追跡し、その結果を北京に報告しなければならない。つまり、これらの規則は輸出を制限するだけではない。企業から情報を引き出し、中国にその脆弱性を示す地図を提供するのだ。注目すべきことに、サプライチェーン安全保障法とも呼ばれる国務院令第834号は、中国国内で行われる産業・サプライチェーン関連の調査や情報収集を制限している。中国が自国の許可制度を通じて外国のサプライチェーンを把握する一方、中国国内で同様に情報を集めようとする外国企業は、規制上の処分を受けることになる。</p>
+<p>これが、中国の標的設定が目に見えて改善した理由の一つだろう。ロシアに対するEUの最新の制裁パッケージには、中国の事業体14組織が含まれていた。EUは今回も、制裁対象となる中国の事業体について中国側に十分な事前通告を行っていた。しかし今回、中国は初めて、欧州の事業体14組織を標的に報復した。中国の措置が相手の措置に応じるという性格は変わらない。変わったのは標的の精度である。2021年、欧州連合が新疆における人権侵害を理由に制裁を科した際、中国は政治関連の組織や個人を制裁対象とするリストで応じた。7月に選ばれた14組織は、防衛分野とその関連サプライチェーンを標的としている。2021年の標的は政治的なもので、経済的な手段は使われなかった。2026年の標的も依然として象徴的ではあったが、北京は、特定の防衛関連企業向けの特定の投入財を規制したり、ある国の企業の許認可を遅らせる一方で、別の国の企業には手続きを簡素化した包括許可を出したりできることを示した。さらに効果的なのは、複数の分野でこうした措置を組み合わせて適用することだ。</p>
+<h4>レッドラインから脅威認識へ：より予測しやすい中国</h4>
+<p>かつて中国の経済的威圧は、レッドラインを越える行為への報復として行われていた。そうした問題に関わらない国や主体は、おおむね支障なく貿易を続けられると合理的に考えることができた。しかし、レッドラインは次第に曖昧になり、経済報復を招く分野や行為は拡大した。新型コロナウイルスの起源や対応に関わるあらゆる事柄が引き金となり、その境界が一度動くと、どこまで広がるのか見通せなくなった。データは、継続と変化の両方を示している。従来のレッドラインは消えていない。ただ、それだけが北京の反発を招く要因ではなくなったのだ。今日の中国は予測しにくくなったように見えるかもしれないが、ある意味では逆である。中国は、自国の利益に反すると中国が受け止める行為をある国が取れば、確実に報復する。</p>
+<p>よくある反論は、こうした見方はリスクを誇張しているというものだ。北京は、法的根拠が確かで、真に技術的な措置には報復しないというのである。2025年4月、英国政府は緊急立法に基づき、中国企業の敬業集団（Jingye）が所有するブリティッシュ・スチールのスカンソープ工場を管理下に置いた。中国の反応は言葉によるものにとどまり、それ以上の措置はなかった。ここから、法的な厳密さが報復を防ぐという結論が導かれる。</p>
+<p>しかし、その結論は、中国が報復しなかったことの意味を取り違えている。EUの貿易防衛措置の方が、より適切な検証材料となる。用いる手段、申立主体、対象国を一定に保ち、分野だけを変えて比較できるからだ。中国は、バッテリー電気自動車（BEV）に対するEUの反補助金調査と、それに続く相殺関税に報復し、ブランデー、豚肉、乳製品の調査を開始した後、最終的に3品目すべてに関税を課した。一方、欧州連合は2023年に中国製ステンレス鋼製樽、2024年に中国製PET樹脂にアンチダンピング関税を課したが、中国から目立った報復はなかった。二酸化チタン、エリスリトール、リジンを対象とする最近の措置についても、これらの案件に起因すると明確に言える北京の反応はなかった。いずれの案件でもブリュッセルは最終措置を採用しており、法的根拠の確かさは電気自動車の案件と同程度だった。</p>
+<p>なぜ、制限措置に至った調査の一部は中国の報復を招き、ほかは見過ごされるのか。両者を分けるのは措置の法的な質ではなく、中国の脅威認識である。北京の指導者が、その措置は中国の成長モデルや国家の威信の中核をなす分野に及ぶと受け止めるか、また、政治状況から見て報復を実行する価値があるかどうかだ。電気自動車は中国の産業政策の看板分野である。しかも、この調査は業界からの要請を受けてではなく、欧州委員会が自らの発意で開始したため、経済的な措置というより政治的な行為として受け止められやすかった。加えて、関税をめぐる交渉の余地が残されていたため、報復は中国に交渉材料を与えた。この見立ては絶対的な予測法ではないが、そこに示される傾向は一貫している。中国は、自国経済、ひいては中国共産党の安定が現実の脅威にさらされていると考えたときに対応する。</p>
+<h4>中国の新たなアプローチに対応する戦略</h4>
+<p>効果的な経済戦略を構築するためにまず必要なのは、地味だが欠かせないこと、すなわち中国をより深く理解することだ。その経済がどのような構造なのか、産業政策上どの分野が戦略的と位置づけられているのか、外国の措置がどの分野で攻撃と受け止められやすいのかを把握する必要がある。中国の産業構造、経済の実態、野心を理解する政府は、どこで報復が起きやすいかをより的確に予測できる。</p>
+<p>中国とその経済への理解を深めることに加え、効果的な経済戦略の基盤となるのは次の三つの取り組みである。</p>
+<ol><li>平穏な時期は、問題が解決した証しではなく、備えを進める好機と捉えること。中国の域外適用を伴うレアアース規則の停止期間は2027年1月に終了する（延長される可能性もある）。一方、2025年4月に導入された輸出管理措置は、一度も停止されていない。報復の枠組みはそのまま残り、発動が先送りされているだけだ。そして、再発動の脅しを維持しても北京にコストはかからないため、先送り自体が圧力となる。</li></ol>
+<ol><li>これまで存在しなかった集団的な防衛態勢を構築すること。中国の経済的威圧は、標的を孤立させることを当てにしている。輸入を拒まれた製品を同盟国が買い取り、代替供給の確保に共同で資金を拠出するような、実質的な負担分担を伴う対威圧メカニズムがあれば、どのような関税よりも中国側の計算を大きく変えられる。中国の威圧手段が頼みとする孤立を取り除けるからだ。</li></ol>
+<ol><li>中国の報復を予測し、計画しておくこと。レッドラインを見極め、その周囲を避けて通ることに頼るのではなく、北京が重要とみなす分野に関わる措置は、いずれも報復を招き得ると想定し、その前提を最初から意思決定に組み込むべきだ。コストを織り込み、影響を受けやすい産業を特定し、措置の発表前に対応を準備する。港で最初の貨物が人質に取られてから動くのでは遅い。</li></ol>
+<p>北京は、迅速に動き、法に根差し、情報面でもますます強化された報復の仕組みを築いた。これは長期にわたる国家運営の成果であり、その仕組みを理解できなかったことで、繰り返し過小評価してきたことは否定できない。しかし、この仕組みは二つのものに依存している。一つは、世界各国が依存を減らそうとする中で、弱まり始めている可能性のある依存関係。もう一つは、標的となった国々が、これからも単独で、一国ずつ中国に立ち向かうという想定である。中国への依存の低減は、あまりにも遅く、しかも高いコストを伴いながら進められている。しかし、二つ目の想定は明日にでも覆すことができる。</p>
+<p><em>フランチェスカ・ギレッティは、ワシントンD.C.にある戦略国際問題研究所（CSIS）の非常駐上級研究員である。</em></p>
+<p>説明：欧州委員会がサプライチェーン依存の低減に向けた新たな改革パッケージを進めるにあたり、迅速に動き、法に根差した経済的手段を持つ中国への備えが必要である。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-307.html"><img src="images/307.jpg" alt="" loading="lazy"><span><span class="rel-t">核秩序のルール：大国間競争時代の説明責任</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-305.html"><img src="images/305.jpg" alt="" loading="lazy"><span><span class="rel-t">ベネズエラの政治移行を遅らせる大きな代償</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-304.html"><img src="images/304.jpg" alt="" loading="lazy"><span><span class="rel-t">マイアミG20サミットの要点</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-303.html"><img src="images/303.jpg" alt="" loading="lazy"><span><span class="rel-t">プライバシー保護の不備がAIを活用したサイバー脅威を深刻化させる</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/chinas-new-approach-economic-retaliation">https://www.csis.org/analysis/chinas-new-approach-economic-retaliation</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
