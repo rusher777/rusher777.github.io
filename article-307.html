@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>核秩序のルール：大国間競争時代の説明責任</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>核秩序のルール：大国間競争時代の説明責任</h1>
+<p class="title-en">Nuclear Rules of the Road: Accountability in an Era of Great Power Competition</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>Heather Williams, Diya Ashtakala, Madeleine Riggs</span><span>Project on Nuclear Issues (PONI), Defense and Security Department (Brief)</span></div>
+<img class="hero" src="images/307.jpg" alt="核秩序のルール：大国間競争時代の説明責任">
+<button class="fav-btn fav-btn-text" type="button" data-id="307" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>ロシアと中国は言説上は核規範の支持者だが、行動面では挑戦者であり、他国（イラン、北朝鮮、相互）の規範侵食を後押しする動きが拡大している</li><li>中国のICBM発射機は2022年の122基から2025年には462基に増加し、ロシアはベラルーシへの戦術核配備やCTBT批准撤回などで規範に挑戦している</li><li>説明責任の鍵は透明性であり、透明性の欠如（中国の民生用プルトニウム報告停止、新START参加停止など）が規範をさらに損なう</li><li>米英への提言は、P5プロセスでの戦略対話から始め、証拠の公表を経て、基盤を整えたうえで「名指しと非難」に進む段階的アプローチ</li></ul>
+<h2>核秩序のルール：大国間競争時代の説明責任</h2>
+<p>ヘザー・ウィリアムズ、ディヤ・アシュタカラ、マデリーン・リッグス2026年12月16日掲載CSISブリーフ、核問題プロジェクト（PONI）</p>
+<h2>論点</h2>
+<p>大国間競争が核秩序を変容させつつある。ロシアはウクライナ戦争を通じて核の脅しに依存し、軍備管理合意を損なってきた。一方、中国は核戦力を急速に拡大してきた。しかし両国とも、核関連の制度に積極的に参加し続け、核兵器の使用、拡散、実験をめぐる規範、すなわち核秩序の「ルール」を支持すると主張している。これはロシアと中国に限らない課題を生む。核不拡散条約（NPT）のようにコンセンサスに依存する制度を損なうことなく、核秩序の下での義務について各国に説明責任を果たさせるにはどうすればよいのか。大国である両国の行動は、他国に前例を示すという点で格段に大きな重みを持つ。また、米国との競争は、イランや北朝鮮などの友好国を外交的に擁護することにもますます及んでいる。2022年から2026年までの事例をまとめたCSIS独自のデータセットに基づき、本ブリーフは、ロシアと中国は言説では核規範を支持する一方、実践ではそれに挑戦し、他国が同様の行動を取ることもますます後押ししていると指摘する。この状況に対処するため、米国と英国は情報共有の機会を活用し、核秩序をめぐる外交でロシアと中国を上回ることに注力できる。</p>
+<h2>序論</h2>
+<p>核秩序に規則が不足しているわけではない。足りないのは、その規則を外交的に履行させる手段である。2026年2月、米国のトーマス・ディナンノ軍備管理・国際安全保障担当国務次官は、軍縮会議（CD）で、中国が「核爆発実験を実施した」と主張した。その中には、2020年6月22日に核出力を伴う実験を行ったことや、地震波による監視を逃れるためにデカップリングを用いたことが含まれるという。しかし、この主張に対し、CDでも、その後の2026年NPT運用検討会議（RevCon）でも、他国から大きな外交的反応はなかった。反応がなかったのは、米国のデータが信頼されていないため、あるいはすぐに入手できる具体的な証拠がないためだと考える国もあるだろう。また、NPTやCDのようにコンセンサスで運営される制度を損ねたくないと考える国もあるかもしれない。さらに、ワシントンと北京の双方との関係を慎重に調整している国もあるだろう。</p>
+<p>各国は、核をめぐる説明責任の難題に直面している。一方では、義務を果たさない国はその結果を負うべきである。他方で、抜本的な措置はコンセンサスを損ない、各国が維持しようと努めている制度そのものを脅かしかねない。危機にさらされている核秩序のルールには、三つの重要な規範がある。核兵器の不使用、不拡散、核実験の禁止である。核規範を維持できなければ、NPTのような制度が関与も抑制力も乏しい「ゾンビ条約」となり、核のアナーキーが広がる傾向を強めるおそれがある。</p>
+<p>こうした規範を損なうおそれがあるのはロシアと中国だけではない。まず、米国の役割を明確にしておく必要がある。本研究でPONIチームがロシアと中国に焦点を当てるのは、両国の最近の行動を通じて、核規範全体の健全性や説明責任の難題をどう解決するかを検討できるためである。また、両国は拡大する大国間競争の主要な担い手であり、核規範への向き合い方は、米国と同盟国の政策や態勢に関する判断に影響する。米国の条約遵守状況や行動は、議会による監視や自由な報道などを通じ、歴史的に公に検証されてきた。一方、モスクワと北京の活動は十分に検討されてこなかった。同時に、透明性と核秩序の維持を主導する国としての米国の信頼性は変化しつつある。本研究の過程では、核実験に関する米国の発言や、国際機関への分担金の未払いなどを理由に、核秩序における米国の役割を懸念する声が、各国政府の専門家や政策立案者から数多く上がった。それでも、透明性を求め、核規範を維持する米国の役割は依然として重要である。ワシントンは、ほとんどの国が持たない情報収集・監視能力を備えており、米国の同盟関係は、多くの同盟国やパートナー国が不拡散を選択するうえで支えとなっている。</p>
+<p>ロシアと中国が核規範や関連制度にどう向き合っているかを把握するため、CSIS核問題プロジェクト（PONI）は、2022年以降の両国の核をめぐる言説と行動をまとめた独自のデータセットを作成した。このデータセットは、核規範を支持する行動と、それに挑戦する行動を特定するものだが、PONIチームは、規範遵守の評価には主観が伴うことを認めている。説明責任を促すには透明性が必要であり、説明責任がなければ規範は弱まり、損なわれていく。安全保障上の理由から透明性を避ける場合もある。たとえば、抑止力を高めるために曖昧さを維持する場合である。競争する大国にとっての課題は、このバランスを調整することだ。抑止に必要な曖昧さを保ちながら、義務を果たしていると示せるだけの透明性を確保しなければならない。しかし、法的義務の遵守や規範の維持を示すうえで透明性が有効な場合には、その欠如が規範をさらに損なうこともある。たとえば、中国は2017年以降、民生用プルトニウムの保有量に関するデータを国際原子力機関（IAEA）に報告していない。ロシアは2023年、新START条約への参加を停止し、同条約の検証・協議プロセスにも加わらなくなった。いずれも、両国の核に関する意図に疑問を投げかけている。</p>
+<p>本ブリーフは、ロシアと中国が言説では核規範を擁護する一方、実践ではそれに挑戦していると指摘する。まず、ロシアと中国、さらには大国間競争そのものが核秩序全体にもたらす説明責任上の難題を概説する。続いて、研究設計と主な知見を示し、最後に米国と英国が取り得る政策上の選択肢を論じる。</p>
+<h2>説明責任をめぐる難題</h2>
+<p>本ブリーフは、PONIが2024年に発表した報告書『House of Cards』の知見を踏まえている。同報告書はマイケル・クレポンの枠組みを用い、相互に補強し合う三つの核規範を次のように定義した。</p>
+<ul><li><strong>不拡散：</strong> 核兵器、核分裂性物質、核兵器に応用可能な技術や情報の拡散を防ぐことを目的とする、一連の原則、合意、国際的な取り組み。</li><li><strong>不使用：</strong> 核兵器を使用しないこと。核爆発がもたらす甚大な人道的被害や、核兵器の使用に伴うエスカレーションの可能性への認識に大きく基づく規範である。</li><li><strong>核実験の禁止：</strong> 大気圏内、水中、宇宙空間、地下など、地球上のいかなる場所でも、爆発を伴う核兵器実験を行わないという共通認識。</li></ul>
+<p>2024年の『House of Cards』は、核規範は相互依存しており、一つが弱まれば他の規範も弱まる可能性があると指摘した。そこには、規範の侵食が連鎖する逆向きの規範カスケードのリスクがある。地域情勢がこのリスクを高めることもある。各国が規範を守るかどうかは、近隣国からどのような脅威を受けていると認識するかに左右される。そのため、ある国が規範を弱めると、近隣国がヘッジに動いたり、自国の約束を見直したりし、規範の侵食が地域全体に広がる可能性がある。さらに、大国による規範への異議申し立ては、逆向きの規範カスケードにおいて格段に大きな影響を及ぼしうる。こうした圧力は規範ごとに均等ではない。2024年の報告書は、北朝鮮の核実験やロシアによる包括的核実験禁止条約（CTBT）の批准撤回への懸念を挙げ、核実験禁止規範が最も弱いと評価した。</p>
+<p>2024年以降、核関連の制度と規範はさらに弱まっている。中国は核実験疑惑に関する情報提供を拒み、疑惑を「根拠がない」と主張している。一方、トランプ大統領は、米国が核実験を再開する可能性を示唆した。ロシアは核の脅しを続けている。2026年9月、ベルギーのロシア大使館は、モスクワには「自国領土を守るため、全ての兵器を投入する用意がある」と警告した。核秩序へのリスクは大国に限らない。米国とイスラエルによる攻撃の後、イランの議員らはNPTからの脱退を勧告した。米国の拡大抑止の信頼性に疑念が広がるなか、インド太平洋から欧州に至るまで、同盟国の核拡散懸念が高まっている。2026年8月、日本の高市早苗首相は非核三原則を見直す可能性を否定しなかった。2026年3月には、ポーランドのドナルド・トゥスク首相が「核安全保障に関して、ポーランドは受け身ではいない」と述べた。核秩序を支える制度も同様の圧力にさらされている。2026年のNPT運用検討会議は合意された最終文書を採択できずに終わり、NPTは2010年以来、コンセンサスに基づく文書をまとめられていない。</p>
+<p>大国間競争は、こうした説明責任をめぐる難題をさらに深刻化させる。核保有国は安全保障態勢において核兵器への依存を強める一方、規範や核秩序を競争の手段として利用している。たとえばロシアと中国は、米国の拡大抑止を損なう狙いで、AUKUSやNATOの核共有を批判する際に不拡散を持ち出す。一方、多くの非核兵器国、とりわけグローバル・サウスの国々は、どちらかの陣営を選ぶのではなく、大国間でバランスを取っている。競争によって大国が後援国となり、外交的な庇護を与える側にもなる。ロシアによる北朝鮮とイランの軍事計画への支援がその例だ。ロシアと中国は国連安全保障理事会で拒否権を持ち、NPTやCDでコンセンサスを阻むことができる。つまり、核規範を損なう力を最も持つ国が、その維持に向けた取り組みを阻止する力も最も持っている。</p>
+<p>政治学者のグラントとコヘインは、説明責任を、「行為主体に一定の基準を守らせ、その基準に照らして責任を果たしたかを判断し、責任が果たされていないと判断した場合には制裁を科す能力」と定義している。大国間競争のさなかにこうした基準を維持するのは、とりわけ難しい。この課題は冷戦期から知られていた。当時、防衛専門家のフレッド・アイクルは、次のように警告した。「違反を検知する確率を極めて高くできる査察制度を開発できたとしても、違反を企てる国が、こちらの対応を阻止し、かわし、あるいは受け止めて切り抜けられると考えるなら、その国を抑止することはできない」。核保有国も非保有国も、核条約や規範の遵守を確保するという、純粋に技術的な問題ではなく政治的な課題に直面し続けている。</p>
+<p>冷戦の経験から得られた重要な教訓の一つは、意図を示す指標として、また説明責任をめぐる難題を解く手段として、透明性が有効だということだった。透明性は、国家が信頼に足ること、義務の履行に取り組んでいることを示す、コストを伴うシグナルとなりうる。透明性の確保に大がかりな措置は必要ない。小さくても検証可能な一歩が、意図を示すこともある。たとえば国際法の専門家であるチェイズ夫妻は、違反の大半は意図的ではないと論じている。透明性や協議の仕組みは、意図を明確にすることで、説明責任をめぐる難題そのものを回避する機会となる。部分的核実験禁止条約（LTBT）は、その歴史的な事例の一つである。1965年1月、ソ連の地下核実験で放射性物質が漏出し、米国の機関がソ連領外でそれを検出した。これを受け、国境を越える放射性物質の放出を禁じる条約にモスクワが違反したのかという疑問が生じた。1970年12月には、米国のベーンベリー実験でも放射性物質が米国の国境外に放出された。いずれの側も、こうした放出をLTBTの正式な違反とは扱わなかった。ワシントンとモスクワは外交ルートを通じて説明を交わした。米国務省は、ソ連の放出は計算違いによるものだと発表し、米国は調査結果をモスクワと共有した。その後、両国は、偶発的な放出については公の場ではなく非公開で提起するという非公式の慣行を確立した。つまり、説明責任は、意図を測る指標としての透明性と結び付いている。これらのやり取りは、非公開の場での説明と共通の利益が、遵守をめぐる対立を管理し、合意を維持する助けとなることを示している。</p>
+<p>国家に説明責任を果たさせられない場合のリスクは、外交にとどまらず、経済、軍事、戦略にも及ぶ。たとえば国際社会は、北朝鮮が核開発を続けるコストを高めるため、何十年にもわたって制裁を科してきた。より最近の例では、トランプ大統領は、ミッドナイト・ハンマー作戦（2025年6月の対イラン米軍攻撃）と、イランで続く戦争を、イランが決して核兵器を取得しないようにするための不拡散の取り組みだと繰り返し正当化してきた。したがって、説明責任をめぐる難題を外交的に解決できなければ、抑制力に乏しい条約、核拡散が進む世界、さらなる不確実性、あるいは対拡散を目的とした軍事力行使の増加につながりかねない。</p>
+<h2>規範の支持者、挑戦者、侵食の後押し役</h2>
+<p>規範に対する説明責任を確保する新たな手段を見つけるには、まず各国が核規範にどう向き合っているかを把握する必要がある。米国と英国の規範への関与については比較的よく知られている一方、大国間競争や核秩序全体の健全性を左右するロシアと中国の関与は、あまり注目されてこなかった。この空白を埋めるため、PONIチームは2022年から2026年までの41件の事例を集めたデータセットを作成した。情報源は三つである。ロシアと中国のNPT声明のサンプル（一般討論演説と作業文書）、ロシア、中国、イラン、北朝鮮の戦略的協力を追跡するデータセット、そして北京とモスクワの核開発計画に関する最新情報である。PONIチームは、ダイテルホフとツィンマーマンによる規範の頑健性に関する研究を基に、四つの規範指標を用いた。すなわち、規範との整合性、第三者の反応、遵守、実施である。本分析では、規範への挑戦を、規範が定める行動基準から逸脱する、またはそれに異議を唱える言説上・行動上の取り組みと定義する。付属書Aでは、各指標とコーディング項目を定義している。PONIチームは、事例ごとに規範、指標、頻度、方向性をコード化した。方向性は本研究で設けた分類であり、その事例が規範を支持するのか、規範に挑戦するのか、あるいは他国による規範の侵食を後押しするのかを示す。データセットが捉えるのは、観察可能な行動と国家の立場であり、意図ではない。確認済みの行動ではなく、見解が分かれる疑惑に基づく事例もある。また、規範に挑戦しているように見える行動が、戦略的利益を反映している場合もある。</p>
+<p>表1は、事例を規範、行為主体、方向性別にまとめたものである。事例の大半は不拡散に関するもので、核実験禁止規範をめぐって異議申し立てが集中している。各事例は、モスクワまたは北京の声明、行動、あるいは行動の方向性を示すものである。</p>
+<p>このデータセットから、ロシアと中国がいつ、なぜ、どのように核秩序のルールに向き合っているかについて、三つの主要な知見が得られた。</p>
+<h4>知見1：言説上の支持者</h4>
+<p>外交声明に限れば、ロシアと中国は一貫して核規範を支持している。両国は原則として不拡散規範を支持しており、規範が支持された事例15件のうち9件を不拡散が占める。その大半は、規範の正当性を認めるもの（規範との整合性）である。2026年NPT運用検討会議に提出した国家実施報告書で、北京は「あらゆる形態の核拡散に反対し、禁止する」との決意を表明した。一般討論演説でロシアは、「条約の文言と精神を厳格に遵守している」と述べた。ロシアと中国が規範を引き合いに出すのは、たとえ言説にとどまるとしても、規範の適用や遵守をめぐる意見の相違につながる場合であっても、規範を強化しうる。</p>
+<p>不拡散規範を支持する声明の大半は、米国の同盟国との核共有に関するものである。たとえば北京は、NPT声明でAUKUSの潜水艦パートナーシップへの懸念を示し、米韓の原子力潜水艦取引に反対し、核兵器をめぐる日本の発言を「日本が国際法上負う義務に重大な違反をしている」と批判してきた。モスクワも同様に、NATOの核共有や、非核同盟国の領土に配備された米国の核兵器を「NPT第1条および第2条に反する」と非難している。もちろん、ロシアと中国の言説は、規範を維持する決意よりも自国の利益を反映している可能性がある。</p>
+<p>不使用規範について、ロシアはNPTの場で、「ロシア連邦への侵攻その他の攻撃があった場合を除き」、非核兵器国に核兵器を使用しないと表明してきた。中国は先行不使用政策を外交的に擁護し、不使用規範を支持している。近年、各国はその誓約の信頼性を示すため、中国に透明性の確保を求めるようになった。たとえばベルギーは、2026年NPT運用検討会議で、「中国は他の核兵器国とともに核分裂性物質の生産モラトリアムを宣言し、軍備管理をめぐる協議に参加し、自国のドクトリンについてより高い透明性を示すべきだ」と主張した。核実験禁止規範について、中国はCTBTの早期発効を支持すると述べ、「国内での実施に向けた準備が大きく進展している」と説明している。2022年NPT運用検討会議でロシアは、CTBTが「核不拡散体制を強化する国際的な取り組みにおいて重要な役割を果たす」と述べたが、翌年には批准を撤回した。</p>
+<h4>知見2：行動面での挑戦者</h4>
+<p>実践では、ロシアと中国の行動は言説と矛盾し、核規範への挑戦を強めている。本研究では、老朽化したシステムを同等のものに置き換える核戦力の近代化と、それを超える核戦力の拡大を区別している。後者は不拡散規範への挑戦としてコード化した。不拡散をめぐっては、通常の同等更新を超える動きとして、中国の大陸間弾道ミサイル（ICBM）発射機が2022年の122基から2025年には462基に増加した。米国防総省は、中国が2030年までに1,000発を超える弾頭を配備すると予測している。ロシアも核戦力を質・量の両面で拡大し、配備済み戦略核弾頭を増やすとともに、原子力推進のブレヴェストニク巡航ミサイルなど新たな能力の実験を行っている。モスクワはNATOの核共有を批判する一方、ベラルーシに戦術核兵器を配備し、この配備を「核分野における補償的措置」と位置付けている。</p>
+<p>核実験について、米国はロシアと中国の双方が核出力を伴う核爆発実験を行ったと主張している。さらにワシントンは、中国が追加実験を準備しているとも主張する。北京はCTBTの早期発効を求める一方、条約を批准しておらず、実験を行ったとの疑惑は自国の実験モラトリアムを損なっている。モスクワによるCTBTの批准撤回も、条約を支持するとの自国の主張を損なう。両国が核実験の活動について説明を拒んでいることは、実践においてこの規範に挑戦していることを示唆する。</p>
+<p>不使用規範に関するロシアの記録には二重基準が表れている。モスクワはNPTの場で自制を表明しながら、西側への圧力手段として核の脅しを用いている。2024年11月に改定された核ドクトリンは核兵器を使用する条件を広げた。ウクライナをめぐる核のシグナリングも、使用の可能性を否定しない姿勢を含め、キーウへの西側の支援を抑止しようとしてきた。たとえば2022年秋、米国の情報機関は、ウクライナでロシア軍の戦線が崩壊した場合、ロシアが戦術核兵器を使用する可能性は「50％、あるいはそれ以上」と評価した。また、軍幹部が核兵器の使用の可能性を議論したとの報道もあり、不使用規範をさらに損なった。</p>
+<p>言説と実践の隔たりは、今に始まったことではない。冷笑的な見方をすれば、政策立案者はしばしば言うことと行うことが異なる。しかし、地政学情勢が急速に変化するなか、核規範への挑戦が野放しになれば、核秩序が何十年にもわたってもたらしてきた予測可能性が損なわれかねない。</p>
+<h4>知見3：規範への挑戦を後押しする動きの拡大</h4>
+<p>データセットは、ロシアと中国の規範への関与における懸念すべき新たな傾向を示している。両国は規範を支持したり、それに挑戦したりするだけでなく、他国が規範にどう向き合うかも形作っている。本稿では、モスクワと北京がイランや北朝鮮の核・ミサイル計画、あるいは互いの計画に対し、技術的、軍事的、外交的な支援を提供する行為を「後押し」と呼ぶ。後押しに分類された15件はすべて、不拡散規範に関するものだった。</p>
+<p>ロシアと中国が他国による規範への挑戦を後押しする形はさまざまだ。その一つが、イランと北朝鮮への直接支援である。2023年、米国はイランの弾道ミサイル計画に部品や技術を供給したとして、中国の企業・団体に制裁を科した。2025年、北朝鮮は初の原子力潜水艦を公開した。韓国当局は、モスクワが原子力潜水艦の原子炉モジュールを含む技術支援を平壌に提供した可能性が高いとみている。これらの国々の軍事協力は、ロシアが北京の核開発計画を支援する可能性についても懸念を生んでいる。米インド太平洋軍司令官のサミュエル・パパロ提督は2024年、「ロシアが中国に潜水艦技術を提供すると予想している」と述べた。2022年以降、ロシアと中国の戦略爆撃機は、日本、韓国、アラスカ近海で少なくとも7回の共同哨戒飛行を行っている。</p>
+<p>外交面では、ロシアと中国が他国による規範への挑戦を後押しする役割が特に明白である。2024年、ロシアは、核兵器その他の大量破壊兵器（WMD）を軌道上に配備しないよう各国に求める米国・日本起草の安全保障理事会決議案に拒否権を行使した。モスクワはこの決議案を「ロシア連邦を好ましくない形で描こうとする試み」と呼んだ。ロシアの拒否権行使は規範を強化する措置を阻み、中国の棄権はロシアに外交的な隠れ蓑を与えた。両国とも規範に公然と違反することはなかった。ロシアはまた2024年、北朝鮮に対する制裁の履行状況を監視する専門家パネルの任務を更新する国連決議案に拒否権を行使し、北朝鮮を擁護した。同様に、ロシアと中国はイランの核開発計画を繰り返し外交的に擁護してきた。2025年3月、両国はテヘランとともに、イランの核開発計画は平和目的だとする主張を歓迎した。2025年10月には、E3（フランス、ドイツ、英国）がスナップバック制裁を発動する権限を有するかどうかに異議を唱えた。</p>
+<p>こうした後押しは、NPTのような制度の精神を損なうとも言える。NPT第1条で、核兵器国である締約国は「いかなる非核兵器国に対しても、核兵器その他の核爆発装置の製造または取得を、いかなる方法によっても援助、奨励、誘導しない」ことを約束している。モスクワと北京に説明責任を果たさせること、あるいは少なくとも何らかの透明性措置を求めることは、核規範とNPTの将来を左右する。とりわけ米国と英国は、NPTの原寄託国として説明責任確保の取り組みを主導できるが、単独では実現できない。</p>
+<h2>政策上の含意と選択肢</h2>
+<p>データセットからは、ロシアと中国の核規範に関する実績が一様ではないことが分かる。両国は規範への賛同を表明する点では一貫しており、とりわけ不拡散を含む核規範の重要性を外交的に強調している。その一方で、核戦力の拡大や核実験をめぐり、規範への挑戦が疑われる行動を取っている。両国とも自国の行動について透明性を確保していない。より広い国々から行動の説明や遵守への復帰を求める圧力を受けず、意図的であれ偶発的であれ、核規範に挑戦できるという点で、両国は説明責任をめぐる難題の恩恵を受けている。</p>
+<p>大国間競争の時代には、核秩序を維持すること自体が競争の一形態となる。米国と英国は、非核兵器国との関係を築き、情報を共有し、特に拡大抑止の取り決めをめぐる透明性を高めて偽情報に対抗することで、NPTの場でロシアと中国を上回ることができる。</p>
+<p>核に関する説明責任を果たし、核規範を維持する責任は誰にあるのか。説明責任の確保は、NPT締約国すべてによる共同の取り組みであるべきだ。しかし、グローバル・サウスの非核兵器国や中堅国の多くは、説明責任を問う手段を持たないか、モスクワ、北京、ワシントンの間でバランスを取っている。NPTが核兵器国として認める国であり、条約の寄託国でもある米国と英国は、核秩序を維持し、手持ちの手段を活用するうえで、特別な責任を負う。強力な情報収集能力と外交ネットワークを持つワシントンとロンドンは、こうした取り組みを主導するのに適した立場にある。たとえば英国は、2025年5月の国連安全保障理事会で、「パートナーと緊密に協力して制裁逃れを監視し、ロシアと北朝鮮の双方に責任を問うとともに、北朝鮮による安保理決議違反に加担する者を公然と非難する」と表明した。ミッドナイト・ハンマー作戦を支持する人々も、イランの核開発計画を遅らせることで不拡散規範を維持したと主張する一方、批判する人々は同作戦が国際法に違反したと論じている。しかし、制裁や対拡散攻撃だけが説明責任を確保する手段ではない。</p>
+<p>外交的な説明責任の手段は、主にメッセージの発信に焦点を当てる。外交的圧力は、直接または間接に、公然とまたは非公開で伝えることができる。相手や疑惑の内容に応じて調整することも可能である。表2では、以下で詳しく論じる四つのメッセージ発信の手段を示している。</p>
+<p>第一の選択肢は「名指しと非難」である。CD、NPT準備委員会会合、国連総会第一委員会などの公的な場で、より広い政策上の主張の一部として、核規範への挑戦（または違反）の疑いに関する詳細な情報を提示する。狙いは、評判上のコストを高めて公の場での応答を迫るとともに、より広い国際社会を動かして透明性を求め、規範を維持するよう促すことだ。中国の核実験疑惑に関するディナンノの主張に対する反応が鈍かったことは、この手法の限界を示している。また、グローバル・サウスの国々や中堅国に、決断する準備が整う前に陣営を選ばせるという、難しい立場を強いるおそれもある。この手法の有効性は、情報の信頼性や発信主体の信頼性にも左右される。したがって「名指しと非難」は、情報共有や、グローバル・サウスの国々がより信頼を寄せる可能性のある包括的核実験禁止条約機関（CTBTO）など国際機関との連携と併用すべきである。また、規範に挑戦する行動をかえって固定化させるリスクもあるため、慎重に用いる必要がある。</p>
+<p>第二の選択肢は「事実のみ」を提示することだ。情報源や手法に関する機密上の制約に配慮しつつ、より広い政策上の主張に結び付けず、生データを示す。例として、米国務省が議会に提出する条約遵守状況に関する報告書や、IAEA、CTBTOの報告が挙げられる。ワシントンとロンドンは、主張を組み立てるのではなく、証拠を公表して判断を他国に委ねることができる。そうすれば、米国の同盟国やグローバル・サウスの国々を含む第三者が、各国に説明責任を果たさせる役割を分担しやすくなる。もっとも、モスクワは事実そのものに異議を唱えることもできる。オバマ政権が2014年から2016年にかけて示した、ロシアによる中距離核戦力（INF）条約の不遵守を示す証拠をロシアが退け、「事実のみ」の提示を政治的な対立に変えたようにである。</p>
+<p>第三の選択肢である戦略対話は、直接的かつ非公開のやり取りである。二国間または多国間の経路を通じて懸念を伝え、相手側に食い違いを説明する機会を与える。前述のLTBTの事例のように、関係国すべてに面目を保てる選択肢を用意することもできる。軍備管理の歴史が示すように、対立の原因は事故や情報の食い違いであることも多い。そのため、新STARTの二国間協議委員会のような紛争解決機関は非常に重要だった。新STARTが失効し、中国が対話に消極的な現在、利用できる場はP5プロセスと、深圳でのトランプ・プーチン・習近平会談後に新設された三者対話に限られている。</p>
+<p>最後の選択肢は戦略的沈黙である。コンセンサスを維持し、他の外交上の利害を守り、情報源や手法を保護するために沈黙を選ぶことがある。2022年のNPT運用検討会議では、コンセンサス方式のためとみられるが、最終文書案は、ウクライナ戦争中のロシアの核をめぐる言説や警戒態勢の引き上げに言及しなかった。いずれも不使用規範に対する挑戦だった。現在の環境では、四つの選択肢のうち、戦略的沈黙が最も大きなリスクを伴う可能性がある。規範への挑戦を常態化させ、ロシアと中国に、規範に違反しても代償を払わずに済むと示しかねないからだ。大国間競争はすでに核外交の場にも及んでおり、ワシントンとロンドンはそれを無視できない。</p>
+<p>いずれの選択肢も万能ではない。政策立案者は、状況や関係する行為主体に応じて手段を使い分けなければならない。ロシアは「名指しと非難」には動じないように見えるが、「事実のみ」の提示は第三者の圧力を高めるうえで有効かもしれない。2026年秋、核兵器廃絶国際キャンペーン（ICAN）は、カリーニングラードをめぐるロシアの核の脅しを「人質を取るような言辞」と非難した。また、オホーツク海での潜水艦発射弾道ミサイルの発射実験も非難した。いずれの非難も、見解が分かれる情報ではなく、ロシア自身の声明と確認可能な行動に基づいていた。これに対し中国は、グローバル・サウスにおける自国の地位と、責任ある核保有国としての立場を重視しており、戦略対話に応じやすい可能性がある。</p>
+<p>したがって当面は、米国と英国、場合によってはフランスが、いくつかの重要な方法で各国に説明責任を果たさせ、NPTの基礎にある原則を維持する取り組みを主導できるだろう。</p>
+<ul><li><strong>戦略対話から始める：</strong> P5プロセスを、核実験など規範への挑戦に関する懸念を明確にする場として活用する。成果が得られなくても、透明性を促す取り組みの記録を残すことができる。</li><li><strong>「事実のみ」の提示に進む：</strong> 遵守状況に関する報告書を通じて証拠を公表し、IAEAやCTBTOと連携する。直近の機会として、米国務省が議会の要請に基づいて作成する軍備管理遵守報告書を公表し、今後も期限どおりに提出し続けることが挙げられる。</li><li><strong>基盤を整えたうえで「名指しと非難」に踏み切る：</strong> 公の場での非難は、外交的な下準備と情報共有を先行させることで最も効果を発揮する。非公開で説明する機会を与えられた後も、ある国が自国の行動を明らかにすることを拒むなら、その行動は偶発的ではなく意図的である可能性を示す。</li></ul>
+<p>こうした取り組みを進めるうえで重要なパートナーとなるのは、グローバル・サウスの非核兵器国である。これらの国々は、ワシントンやロンドンよりも北京に強い影響力を持つ可能性がある。説明責任確保の取り組みが成功するかどうかは、P5の間だけでなく、とりわけアフリカ、ラテンアメリカ、東南アジアの地域指導者との間で、信頼を醸成し、関係を築き、透明性を高められるかにかかっている。したがって重要な政策の一つは、まずグローバル・サウスの指導者との関与を深め、核規範をどう解釈しているのか、どのような言説や行動を懸念しているのかを理解することである。そのうえで、規範への挑戦に関する情報を、特にそれが他国の核開発計画を後押ししている場合に共有し、共同で説明責任を確保する取り組みを築くべきである。</p>
+<h2>結論</h2>
+<p>核秩序のルールは、異なる時代の大国間競争のなかで作られ、現在の大国間競争のなかで試されている。ロシアと中国は言説では核規範を支持するが、透明性を拒み、核拡散につながりかねない動きを後押しすることは、規範とNPTを損なっている。実践では、両国とも不拡散と核実験禁止の規範に挑戦し、ロシアは不使用規範にも挑戦している。両国はイランと北朝鮮の核開発計画を後押しし、ロシアは中国の核戦力拡大も支援しているように見える。この状況を放置すれば、言説と実践の隔たりは、規範に違反しても代償を払わずに済むと核秩序全体に示すことになる。三つの規範は相互に依存しているため、一つの規範の侵食が他の規範にも広がるおそれがある。対応が難しいのは、説明責任をめぐる難題が、規範を維持することとコンセンサスを保つことの二者択一を迫るように見えるからだ。しかし、その選択は二者択一である必要はない。透明性を示すことも、それを拒むことも、各国が依拠する制度を損なうことなく意図を明らかにしうる。次のNPT運用検討サイクルと新START失効後の環境は、このアプローチの試金石となる。ロシアと中国が透明性を求める声に応じるか、第三国が負担を分かち合うかが明らかになるだろう。野放しの挑戦によって核秩序のルールが書き換えられる前に、各国がそれを守らせる取り組みをしなければ、ルールは維持できない。</p>
+<p><em>ヘザー・ウィリアムズは、戦略国際問題研究所（CSIS）の核問題プロジェクト（PONI）のディレクターであり、防衛・安全保障部門の上級研究員である。ディヤ・アシュタカラはCSISのPONIの研究員である。マデリーン・リッグスはCSISのPONIのインターンである。</em></p>
+<p><em>著者は、原稿のレビューとフィードバックを寄せたレベッカ・デイビス・ギボンズ、ルイス・ロドリゲス、スティーブン・ヘルツォークに感謝する。</em></p>
+<p><em>本ブリーフは、ワシントンD.C.の英国大使館から多大な支援を受けて作成された。本稿のデータの整形、整理、分析にはAIツールを使用した。分析結果はCSISの研究者が評価し、調査結果に対する責任を負う。</em></p>
+<p><strong><em>参考文献と付属書についてはPDFを参照されたい。</strong></em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-306.html"><img src="images/306.jpg" alt="" loading="lazy"><span><span class="rel-t">中国の経済報復への新たなアプローチ</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-305.html"><img src="images/305.jpg" alt="" loading="lazy"><span><span class="rel-t">ベネズエラの政治移行を遅らせる大きな代償</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-304.html"><img src="images/304.jpg" alt="" loading="lazy"><span><span class="rel-t">マイアミG20サミットの要点</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-303.html"><img src="images/303.jpg" alt="" loading="lazy"><span><span class="rel-t">プライバシー保護の不備がAIを活用したサイバー脅威を深刻化させる</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/nuclear-rules-road-accountability-era-great-power-competition">https://www.csis.org/analysis/nuclear-rules-road-accountability-era-great-power-competition</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
