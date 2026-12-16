@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>空軍、センチネルICBM計画で急膨張するコストの深刻な実態を明らかに</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>空軍、センチネルICBM計画で急膨張するコストの深刻な実態を明らかに</h1>
+<p class="title-en">Air Force Gives Sobering Details On Sentinel ICBM Program’s Dramatically Ballooning Cost</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>Joseph Trevithick</span><span>nuclear</span></div>
+<img class="hero" src="images/302.jpg" alt="空軍、センチネルICBM計画で急膨張するコストの深刻な実態を明らかに">
+<button class="fav-btn fav-btn-text" type="button" data-id="302" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>センチネル計画の再編が完了し、技術・製造開発（EMD）段階に戻った。総取得費は2020年ドルで目標達成可能コスト1,550億ドル、基準資源見積もり1,850億ドルの幅で示され、2020年時点の2倍を超えた。</li><li>取得単価はPAUC 2億8,100万ドル、APUC 1億5,000万ドルと見積もられ、取得予定は計659発。費用内訳はミサイル調達約31％、軍事建設約23％、指揮・発射関連装備約23％、その他約23％である。</li><li>費用増の主要因はサイロなどインフラであり、既存サイロや埋設銅線の再利用という当初の前提は楽観的すぎた。新設サイロ450基、発射管制センター24カ所、5,000マイル超の光ファイバー回線が計画されている。</li><li>新たな見積もりはミニットマンIIIではなくピースキーパーを基準に作成され、ソフトウェアや人員、政府側費用も含む包括的なものとなった。不確実性は依然残り、建設費上昇や人手不足が懸念されている。</li><li>ミサイル本体の開発は継続中で、第3段ブースター試験は来春、初の試験発射は来年夏を目指す。各ミサイルの核弾頭数やMIRV化は未確定である。</li><li>初期運用能力の獲得は当初目標の2029年から2030年代前半～半ばへ遅れ、ミニットマンIIIの少なくとも一部は2040年代まで運用される見通しとなった。</li></ul>
+<h2>空軍、センチネルICBM計画で急膨張するコストの深刻な実態を明らかに</h2>
+<p>著者：Joseph Trevithick</p>
+<p>掲載日時：2026-12-16T16:01:52</p>
+<p>出典：https://www.twz.com/nuclear/air-force-gives-sobering-details-on-sentinel-icbm-programs-dramatically-ballooning-cost</p>
+<p>米空軍は、<a href="https://www.twz.com/nuclear/number-of-nuclear-warheads-new-sentinel-icbms-will-carry-now-an-open-question">LGM-35Aセンチネル大陸間弾道ミサイル</a>（ICBM）計画の再編を完了した。このプロセスには約2年を要した。プログラム全体の総費用見積もりは1,850億ドルとされ、<a href="https://www.twz.com/nuclear/troubled-sentinel-icbm-program-still-being-restructured-nearly-two-years-after-cost-breach">2020年時点の2倍を超えている</a>。最終的な費用がいくらになるかについては、依然として大きな不確実性が残る。</p>
+<p>ミサイル本体よりもサイロやその他の重要インフラに関する作業が大きく影響した巨額のコスト超過を受け、2024年に<a href="https://www.twz.com/nuclear/troubled-sentinel-icbm-program-still-being-restructured-nearly-two-years-after-cost-breach">プログラムの全面的な見直しが始まった</a>。センチネルの初の試験発射が視野に入ってきた一方、老朽化した<a href="https://www.twz.com/category/lgm-30-minuteman-iii">LGM-30GミニットマンIII</a> ICBMを置き換えるため、最初のミサイルを配備する時期は計画より数年遅れている。</p>
+<p>サイロ内のミニットマンIII大陸間弾道ミサイル（ICBM）を整備する米空軍の隊員。<em>USAF</em></p>
+<p>再編の完了に伴い、センチネル計画は正式に技術・製造開発（EMD）段階に戻ったと、空軍は本日発表した。これは、いわゆるマイルストーンBの承認を受けたものだ。</p>
+<p>センチネルの当初のマイルストーンB承認は、正式な見直しの一環として取り消されていた。この計画の起源は2010年代初頭にさかのぼり、当初は<a href="https://www.twz.com/13715/usaf-awards-contractors-big-bucks-for-new-icbms-but-future-of-missiles-is-uncertain">地上配備戦略抑止（GBSD）計画</a>と呼ばれていた。ノースロップ・グラマンは2020年、正式に<a href="https://www.twz.com/13715/usaf-awards-contractors-big-bucks-for-new-icbms-but-future-of-missiles-is-uncertain">GBSD計画の競争に勝利した</a>。その前年には、<a href="https://www.twz.com/30602/boeing-fears-end-of-its-work-on-new-air-force-icbm-as-lockheed-wins-reentry-vehicle-deal">ボーイング</a>が競争から撤退していた。</p>
+<p>「今回のマイルストーンBの決定は、プログラムの課題に対処し、その基盤を強化し、わが国が必要とする能力を実現するための規律ある道筋に乗せるべく、空軍省と関係機関が約2年にわたり集中的に取り組んできた成果の集大成だ」と、空軍長官トロイ・マインクは本日、<em>TWZ</em>などの報道機関との記者懇談会で語った。「われわれは、これまでの不確実性を招いた前提や課題を厳しく検証し、必要な変更を加えた。この任務が求める規律と継続的な指導力をもって、センチネルを実現する決意に変わりはない」。</p>
+<p>「CAPE［国防総省コスト評価・プログラム評価局］、空軍コスト分析局、そしてOSW［戦争担当次官室（研究・工学担当）］などから独立したチームを招き、9カ月にわたって独立した評価を行った」と、空軍の重要主要兵器システム担当の直接報告ポートフォリオ・マネジャーであるデール・ホワイト空軍大将も記者懇談会で述べた。この作業には「現地視察17回が含まれ、CAPEがこれまでに派遣した中で最大のチームが参加した。また、CAPEの歴史上最大級、あるいは最大規模だった可能性もある見積もり作業だった」。</p>
+<p>「チームは、前提の一つ一つを掘り下げた」とホワイトは付け加えた。「プログラムの前提の多くが変わったため、われわれは基本的にプログラムを再構築しなければならなかった」。</p>
+<h2>センチネルとは何か、現在の費用はいくらか</h2>
+<p>センチネル計画の中核をなすのは、3段式固体燃料ICBMのLGM-35Aだ。ミニットマンIIIよりわずかに大型と説明されている。センチネルの能力に関する具体的な情報の大半は、依然として機密のベールに包まれている。ただし空軍は以前、冷戦時代に開発された前身と比べ、<a href="https://www.northropgrumman.com/what-we-do/advanced-weapons/sentinel/about">射程の延伸に加えて、信頼性や維持性の向上が見込まれる</a>と説明していた。一般に、次世代ICBMを開発すれば、生残性の向上を含め、より現代的な特徴や機能を取り入れる機会が生まれる。</p>
+<p>しかし、センチネル計画はミサイル本体にとどまらない。新たに450基のサイロを建設するほか、多数の大規模インフラ事業が計画されている。空軍の将来のICBM戦力は、5州にまたがる3万2,000平方マイルに展開することになる。</p>
+<p>本日の発表にあたり、空軍はセンチネル計画全体の新たな費用見積もりを公表した。総取得費は1,550億～1,850億ドルとされ、それぞれ「目標達成可能コスト」と「基準資源見積もり」に当たる。</p>
+<p>空軍によると、プログラム総費用の内訳は次のとおりだ。</p>
+<ul><li>ミサイル調達：約31％</li></ul>
+<ul><li>軍事建設（兵器システムおよび基地の建設を含む）：約23％</li></ul>
+<ul><li>指揮・発射関連装備の調達（指揮統制装備やミサイル航空団内の一部の兵器システム関連構造物を含む）：約23％</li></ul>
+<ul><li>その他の費用（支援・訓練システムの調達、暫定的な契約業者支援、契約手数料などを含むが、これらに限らない）：約23％</li></ul>
+<p>各ミサイルのプログラム取得単価（PAUC）と平均調達単価（APUC）は、それぞれ2億8,100万ドル、1億5,000万ドルと見積もられている。PAUCには開発費なども含まれるが、APUCには含まれない。センチネルの正式な計画では、合計659発のミサイルを取得する予定だ。</p>
+<p>ここで強調しておきたいのは、これらの数字がすべて2020暦年（CY2020）ドルで示されていることだ。これは過去の見積もりと比較できるようにするためで、インフレは考慮されていない。2026年のドル価値に換算すれば、見積額は数十億ドル単位で高くなる。</p>
+<p>空軍が2024年にセンチネル計画の見直しを発表した時点で、総費用の見積もりはすでに1,410億ドル近くまで膨らんでいた。当初の基準見積もりである777億ドルから大幅に増えていたことになる。LGM-35Aの1発当たりの価格も、当初の見積もり1億1,800万ドルから約2億1,400万ドルに上昇していた。これらの数字も2020年ドルだ。</p>
+<p>2024年以降のセンチネル計画の費用見積もりの推移を示す図。<em>USAF</em></p>
+<p>「従来のような単一の金額による見積もりではなく、空軍省は目標達成可能コストと基準資源見積もりを設定した」と、本日の空軍発表文は述べている。「この二つを組み合わせることで、数十年にわたって配備される計画の規模と期間をより適切に反映した費用幅が得られる。EMD段階で費用と計画遂行を管理するための詳細な手引きも用意した」。</p>
+<p>「目標達成可能コストの1,550億ドルは、規律ある計画遂行を通じて目指す実現可能な費用である。基準資源見積もりの1,850億ドルは、残る不確実性を考慮して、計画に資源を配分する際の基準となる金額だ」と発表文は続ける。「主に過去のデータに基づく単一の見積もりとは異なり、この費用幅は実際のプログラム上のリスクと機会に加え、変動する建設費、人件費、資材費を考慮している。計画の実施を通じて費用と日程を積極的に管理するため、責任者がより明確な範囲を把握できるようにするものだ」。</p>
+<p>この再編はノースロップ・グラマンとの契約条件にも影響する。契約内容は現在、別途見直しが進められており、来年夏に完了する予定だ。</p>
+<p>「基準を見直せば、基本的に契約も更新することになる」とホワイト大将は記者懇談会で説明した。「過去2年間の作業の多くは、システムズエンジニアリングを適切に行うことに重点を置いてきた。……その作業や更新内容を新しい契約に反映させる。新契約は、われわれが『統合ベースライン・レビュー』と呼ぶ手続きと並行してまとめることになる」。</p>
+<p>発射後のセンチネルICBMの想像図。<em>Northrop Grumman</em></p>
+<h2>インフラが費用を押し上げる要因に</h2>
+<p>空軍は、サイロやその他のインフラ関連作業がセンチネル計画の主要なコスト増要因になってきたと強調している。ただし、計画全体の見積費用の過半を占めるわけではない。本日の発表文によると、新たな見積もりは、こうした事業の規模を「より完全に把握した」ことを反映している。</p>
+<p>空軍は当初、既存のミニットマンIIIサイロを改修し、既存の埋設インフラ用ルートを活用してセンチネルを支える計画だった。しかしその後、実行可能な方針ではないと判断し、前述のとおり、サイロをすべて新設する計画に切り替えた。</p>
+<p>新しいセンチネル用サイロの設計イメージ。<em>USAF</em></p>
+<p>ミニットマンIIIの発射施設跡地を再利用して建設するセンチネル用サイロの想像図。ノースロップ・グラマンが以前公表したもの。<em>Northrop Grumman</em></p>
+<p>サイロに加え、空軍は新たに発射管制センター24カ所とミサイル航空団司令センター3カ所を建設する計画だ。センチネルを支えるインフラは、5,000マイルを超える新設の光ファイバー回線で結ばれる。</p>
+<p>将来のセンチネル用サイロのおおよその配置を示す図。<em>Northrop Grumman capture</em></p>
+<p>「振り返ってみれば、当初の見積もりを出すために、かなり楽観的な前提が数多く置かれていた。そうした前提は……実現しなかった」とマインク空軍長官は記者懇談会で述べた。「サイロを再利用する、地下に埋設された銅線を再利用するといった想定は、どれも非常に楽観的すぎた」。</p>
+<p>今後は、最新のモジュール式建設工法と規模の経済によって費用を抑えられることが期待されている。主契約企業のノースロップ・グラマンは、リスクをさらに低減するため、ユタ州の現場で試作サイロを建設中だ。光ファイバー回線と関連するインフラ用ルートの敷設計画を検証する試行事業は完了した。</p>
+<p>「この方法によって不確実性を減らし、安全性を高めるとともに、ミサイル基地全体で試験、改良、適用できる再現性のある設計が可能になる」と、本日の空軍発表文は述べている。「試作を通じて、土壌条件、天候、物流、建設方法など、現場ごとに異なる要素を測定可能なリスクに置き換えられる。建設を本格化する前に費用を見積もり、管理できるようになる」。</p>
+<p>空軍によると、新しいサイロと発射管制センターの設計は、それぞれ65％、35％まで進んでいる。ノースロップ・グラマンの下請け企業として、ベクテルが設計作業を主導してきた。センチネル計画の取得モデルには、実際の建設工事を競争入札にかける仕組みも組み込まれた。これも費用を抑えるための取り組みだ。</p>
+<p>米陸軍工兵隊もこの取り組みに深く関与し、大規模建設事業や用地管理で培った豊富な経験を生かしている。8月には、陸軍と空軍の合同組織である<a href="https://www.usace.army.mil/Media/News/NewsSearch/Article/4583876/joint-task-force-castle-activated-at-hill-afb/">Joint Task Force-Castle</a>がユタ州のヒル空軍基地に発足し、両軍の協力がさらに制度化された。</p>
+<p>2026年8月、Joint Task Force-Castleの発足式で旗が掲げられた。同タスクフォースの司令官、ウィリアム・C・ハンナン・ジュニア陸軍准将が右側に見える。<em>US Army</em></p>
+<p>「最後に建設する発射施設の費用は、最初の施設と同じにはならない」とホワイト大将は、発表文に掲載された声明でも述べた。「計画の実施が進むにつれて効率性は高まるだろう。しかし、より広範な経済状況は、計画の遂行期間を通じて費用と日程に影響し続ける。われわれには、透明性を保ち、早い段階で明確なリスクの範囲を設定し、計画の遂行を通じてリスクを積極的に管理する責任がある」。</p>
+<h2>その他の再評価と続く不確実性</h2>
+<p>本日の記者懇談会でホワイト大将は、インフラ以外の前提条件も再編作業の中で検証され、それが新たな費用見積もりに反映されたと強調した。</p>
+<p>「建設もコスト増の一因だが、ほかにも要因がある。たとえば、ソフトウェアが非常に大きな役割を果たす。もう一つは人員だ」と、ホワイトは計画の費用が増加し続けていることについて説明した。「多くの人が気づいていないのは、これはあらゆる費用を網羅した見積もりだということだ。この計画では、私がこれまで携わった多くの計画よりも、政府側が負担する費用が大きい」。</p>
+<p>「したがって、この金額には、試験や試験インフラなどにかかる政府側の費用も含まれている」と彼は続けた。「実に多くの費用が含まれている」。</p>
+<p>「これまでの［センチネルの］見積もりはすべて、ミニットマンIIIを比較対象とする類推見積もりに基づいていた。今回の見積もりはピースキーパーを基準に作成した」と彼は指摘した。「この計画は、ミニットマンIIIよりもピースキーパーとの類似性が高い」。</p>
+<p>LGM-118ピースキーパーは、1970年代に開発され、1980年代に配備された新型ICBMだ。ミニットマンIIIよりも<a href="https://www.twz.com/30254/this-isnt-a-sci-fi-prop-its-a-doomsday-navigator-for-americas-biggest-cold-war-icbm">はるかに近代的で高性能</a>だった一方、設計はより複雑で費用も高かった。米露間の軍備管理合意を受け、空軍は2005年に最後のピースキーパーを退役させた。</p>
+<p>ホワイト大将は、センチネル計画の将来の費用や日程に関する不確実性が依然として残ることにも言及した。</p>
+<p>「<a href="https://www.twz.com/category/b-21">B-21計画</a>で実現したのと同じ程度のソフトウェア開発ペースを達成できれば、センチネル計画の期間を4年短縮し、費用を50億ドル削減できる」と彼は述べた。「サイロの建設期間を3カ月短縮できれば、多数のサイロを建設するため、この計画の費用を数十億ドル削減できる」。</p>
+<p>「重要な指標の一つは、効率性を高めながら、計画全体のコード量をどう削減するかだ」と彼は説明した。「この計画で開発するコードの総量そのものを減らそうとしている」。</p>
+<p>一方で、「建設費は上昇し続けている。今後も下がらずに上昇を続ければ、われわれの手に負えない問題になる」と大将は付け加えた。「人手の問題も深刻に懸念している。他の大規模建設事業と、建設業界の人材を奪い合っている」。</p>
+<p>「マイクロプロセッサーも、引き続き懸念している分野だ」と彼は続けた。「こうした費用幅の中にも、考慮しなければならない不確実性がある」。</p>
+<h2>センチネルミサイルの開発は継続中</h2>
+<p>こうした状況の中でも、LGM-35Aミサイル本体の開発は再編作業と並行して2024年以降進展してきた。ノースロップ・グラマンは、第1段と第2段のロケットブースターの<a href="https://www.af.mil/News/Article-Display/Article/4112318/sentinel-icbm-achieves-modernization-milestone-with-stage-one-solid-rocket-moto/">静止燃焼試験を実施した</a>。第3段ブースターの静止燃焼試験は来春に予定されている。</p>
+<p>センチネルのブースター試験体。<em>USAF</em></p>
+<p>ミサイルの誘導システムの一部は、<a href="https://www.twz.com/holloman-rocket-sled-track-sets-recoverable-test-speed-record">高速ロケットスレッド</a>を用いて地上で試験されている。</p>
+<p>センチネルが搭載する<a href="https://www.airandspaceforces.com/air-force-test-launches-new-sentinel-icbm-nuclear-reentry-vehicle/">再突入体</a>や、ミサイル上部でそれらを覆う<a href="https://www.twz.com/nuclear/new-sentinel-icbms-nose-shroud-separation-test-a-flying-success">ノーズシュラウド</a>も試験されている。</p>
+<p>各センチネルが標準で何発の<a href="https://www.twz.com/nuclear/number-of-nuclear-warheads-new-sentinel-icbms-will-carry-now-an-open-question">核弾頭を搭載するのか</a>は、依然として未確定だ。空軍は以前、各ミサイルにW87-1弾頭を1発搭載する計画だと説明していたが、これは<a href="https://www.twz.com/nuclear/what-the-sunset-of-key-u-s-russia-nuclear-deal-could-mean-for-americas-stockpile">今年初めに失効した</a>ロシアとの新START軍備管理条約に沿ったものだった。その後、LGM-35A向けに、いわゆる複数個別誘導再突入体（MIRV）能力を開発・配備する可能性も残されている。空軍の現有するミニットマンIIIは、新STARTの条件を満たすため現在は弾頭を1発だけ搭載しているが、<a href="https://www.twz.com/35352/test-of-minuteman-iii-icbm-with-three-reentry-vehicles-sure-seems-like-a-warning-to-russia">当初はMIRV構成を想定して設計されていた</a>。運用中のLGM-30Gも、MIRV搭載状態に戻される可能性がある。</p>
+<p>定期試験発射中に赤外線カメラで捉えたミニットマンIII（LGM-30G）ICBM。<em>USAF</em></p>
+<p>その間も空軍とノースロップ・グラマンは、来年夏に地上発射台からセンチネルを初めて試験発射することを目指し、作業を進めている。9月には、その発射に向けた準備の一環として、完全に統合された非作動状態の<a href="https://news.northropgrumman.com/sentinel/us-air-force-and-northrop-grumman-assemble-inert-missile-progress-toward-sentinel-flight-testing">ミサイルが組み立てられ、直立させられた</a>。場所はカリフォルニア州のバンデンバーグ宇宙軍基地で、本稿冒頭の写真に写っている。先月、空軍はバンデンバーグにある<a href="https://www.af.mil/News/Article-Display/Article/4650746/afgsc-unveils-first-sentinel-icbm-facility-at-vandenberg-sfb/">センチネル段階処理施設を管理する部隊</a>を設置した。</p>
+<h2>遅延が続く中での今後の見通し</h2>
+<p>前述のとおり、再編やその他の進展があったにもかかわらず、最初のLGM-35Aが警戒態勢に入る時期は、当初の見込みより数年遅れる。空軍は現在、センチネルが2030年代前半から半ばに、少なくとも初期段階の運用能力を獲得すると予測している。当初は2029年にこの段階に達することを目指していた。</p>
+<p>日程の遅れはミニットマンIIIにも影響する。空軍は当初、2036年までに同ミサイルをすべて退役させる方針だったが、現在は冷戦時代のミサイルの少なくとも一部が2040年代まで運用されると見込んでいる。移行期間を通じて、常に一定数以上のICBMを警戒態勢に置くことは、米軍全体の核抑止態勢にとって極めて重要だ。</p>
+<p>「国として検討を重ねても、センチネルが大統領の意思決定の余地を確保し、戦略的抑止を維持するうえで不可欠だという結論は一貫して変わらなかった」と、米戦略軍（STRATCOM）司令官のリチャード・コーレル米海軍大将も本日の記者懇談会で述べた。ICBMは一般に、「即応性、迅速な目標変更、地理的分散、確実な指揮統制能力をもたらす」。</p>
+<p>「端的に言えば、ICBMは極めて重要で、代替できない役割を担い、米国の抑止力と国家安全保障の安定に大きく寄与している」と彼は続けた。「センチネルはミニットマンIIIを置き換え、核戦力の三本柱のうち陸上配備部門を維持するために不可欠だ。同時に、サイバー脅威、米国の宇宙能力に対抗する能力、新型ミサイルシステム、電磁スペクトラムをめぐる競争などを含む脅威環境の変化にも対応しなければならない」。</p>
+<p>センチネルの全ライフサイクルは、少なくとも2075年まで続く見通しだ。今後この計画がどう変化していくかは、まだ分からないことが多い。空軍と他軍種の協力機関は、すでに費用が大幅に増え、日程も遅れているうえ、なお克服すべき課題が残る中でも、計画は再び軌道に乗ったと確信していることを明らかにしている。</p>
+<p><em>著者への連絡先：joe@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-300.html"><img src="images/300.jpg" alt="" loading="lazy"><span><span class="rel-t">アーサ・メジャー、1発300万ドルを目指す極超音速ミサイルで再び飛行試験</span><br><span class="rel-m">The War Zone　登録 2026-12-17</span></span></a><a class="rel" href="article-301.html"><img src="images/301.jpg" alt="" loading="lazy"><span><span class="rel-t">中型無人水上艇、対イラン封鎖作戦で有人艦艇に取って代わり得ると海軍長官代行が主張</span><br><span class="rel-m">The War Zone　登録 2026-12-17</span></span></a><a class="rel" href="article-293.html"><img src="images/293.jpg" alt="" loading="lazy"><span><span class="rel-t">初のHIMARS発射試験後、ロッキードのラムジェット推進PrSMインクリメント4の姿がこれまでで最も鮮明に</span><br><span class="rel-m">The War Zone　登録 2026-12-16</span></span></a><a class="rel" href="article-292.html"><img src="images/292.jpg" alt="" loading="lazy"><span><span class="rel-t">ロシアの新型ゲラン5K「ペラルゴニア」、重弾頭ジェットドローンをヘルソンの橋攻撃に使用か</span><br><span class="rel-m">The War Zone　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/nuclear/air-force-gives-sobering-details-on-sentinel-icbm-programs-dramatically-ballooning-cost">https://www.twz.com/nuclear/air-force-gives-sobering-details-on-sentinel-icbm-programs-dramatically-ballooning-cost</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
