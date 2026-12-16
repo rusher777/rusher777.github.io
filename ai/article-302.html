@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AI利用は加速している。企業間の格差も広がっている</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AI利用は加速している。企業間の格差も広がっている</h1>
+<p class="title-en">AI use is accelerating. So is the gap between companies.</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-16</span><span>原文 2026-12-15</span><span></span><span>OpenAI</span></div>
+<img class="hero" src="images/302.jpg" alt="AI利用は加速している。企業間の格差も広がっている">
+<button class="fav-btn fav-btn-text" type="button" data-id="302" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>フロンティア企業と典型的な企業の利用格差は4.9倍から8.1倍へ拡大</li><li>エージェント型製品が企業出力トークンの76%を占め、全業界で半数超</li><li>AsanaはCodexで約5年見込みの移行を約2週間で完了、BNYは法務レビューを75%削減</li><li>OpenAI社内ではコンピューター利用75%超など、フロンティア企業にも導入深化の余地</li><li>2027年のエージェント型企業に向けた5つの準備ステップを提示</li></ul>
+<p>企業の間でのAI利用は2026年に急速に拡大した。中央値付近にある典型的な企業は、過去1年で利用量を2倍以上に増やした。この成長にもかかわらず、典型的な企業とフロンティア企業（上位10%）の間の格差は、5月の4.9倍から11月の8.1倍へ広がった。</p>
+<p>フロンティア企業は、AIが日常の仕事をどう作り替えているかを垣間見せる。例えば、ウェブサイトを操作しソフトウェアを動かすためにAIエージェントを日常的に使うことは、フロンティア企業では典型的な企業の7倍一般的だった。典型的な企業では、エンジニアがAIにコードの説明や修正案の提示を求めるかもしれない。フロンティア企業では、エンジニアが複数のエージェントを調整し、以前は資源集約的すぎて取り組めなかった仕事に取り組むかもしれない。</p>
+<p>仕事管理ソフトウェアを作るフロンティア企業であるAsanaのエンジニアは、最大で4つのCodexエージェントを並行して使い、古くなったテストシステムを置き換えた。そのシステムは、同社のコードのアップグレードを難しくしていた。Asanaは、従来のペースでは切り替えに約5年かかると予想していた。しかしCodexにより、移行を約2週間で終えた。</p>
+<p>初めて、企業顧客はChatGPTでサインインし、自組織が複数のベンチマークでフロンティア企業と比べてどの位置にあるかを確認できるようになった。（訳注：原文には脚注番号1、2が付されている。脚注1は典型的な企業の定義に関する注記であり、本文末尾付近に説明がある。脚注2の詳細な本文は取得範囲に含まれていない。）</p>
+<h2>2026年、エージェントは全ての業界と職種で主流になった</h2>
+<p>2026年11月末までに、エージェント型製品（ChatGPT Work、Codex、Dotsを含む）からのトークンの割合は2倍になり、企業の出力トークンの76%を占めた。半年前は38%だった。1年前はわずか3%で、その全てがCodexによるものだった。</p>
+<p>エージェントの導入はテクノロジー分野を超えて広がった。2026年11月、調査した全ての業界でエージェント型製品が出力トークンの半分以上を生み出した。その割合は、金融・保険の62%から製造業の82%まで幅があった。この広い導入は、エージェントが今日の仕事の中核をなすことを反映している。</p>
+<p>職種別では、エージェント型製品からの出力トークンの割合に43ポイントの差があった。これは業界間の幅のおよそ2倍である。コンピューティング、数学、エンジニアリングの従事者はエージェント型製品に大きく依存した。一方、ビジネス、事務、法務の職種では出力トークンのほぼ半分がChatGPTから生まれた。企業は、全ての事業機能がエージェントを効果的に使えるよう備えるべきである。</p>
+<p>筆者らは、製品の種類を、人がAIをどう使うかの代理指標として用いる。「エージェントを使う」にはCodex、ChatGPT Work、Dotsが含まれる。「尋ねる、またはチャットする」にはChatGPTが含まれる。他の製品は除外する。それらは2026年11月に測定された出力トークンの3.5%を占めた。</p>
+<h2>フロンティア企業は企業AIの未来を垣間見せる</h2>
+<p>AI利用はフロンティア企業でも典型的な企業でも急速に拡大した。しかし、フロンティア格差は過去半年でほぼ3分の2広がった。この傾向は、業界、地域、企業規模の違いを超えて当てはまる。</p>
+<p>2026年11月までに、フロンティア企業はアクティブユーザー1人当たり、典型的な企業の8.1倍の出力トークンを生み出した。5月は4.9倍だった。2025年9月の典型的な企業と比べると、今日のフロンティア企業は1人当たり20倍の出力トークンを生み出す。一方、典型的な企業は2.5倍にとどまる。ほとんどの組織には、AIに委ねる仕事の範囲と複雑さを広げる余地がある。</p>
+<p>フロンティア企業は、エンジニアリングをはるかに超えて、仕事の進め方も再設計している。典型的な企業では、弁護士がAIに契約書の要約を求めるかもしれない。BNYでは、法務チームがAIエージェントを使い、契約条件を同行の方針や変化する規制要件と照らして確認している。年間3,000件を超えるベンダー契約について、BNYは法務レビューの時間を75%削減した。</p>
+<p>筆者らは毎月、アクティブユーザー1人当たりの出力トークンで対象企業を順位付けする（1倍＝2025年9月の典型的な企業）。フロンティア企業は企業の上位10%であり、典型的な企業は企業の中位10%である。手法の更新：前回の発表以降、筆者らはより信頼性の高いデータでフロンティア格差の計算方法を改定した。</p>
+<p>ChatGPT Enterpriseアカウントでサインインすれば、自組織のAI利用を業界ベンチマークと比較できる。</p>
+<h2>フロンティア企業はAIでさらに先へ進める</h2>
+<p>フロンティア企業でさえ、AIで可能なことの表面をなぞっているにすぎない。</p>
+<p>OpenAIはほとんどの企業とは異なる制約のもとで運営されているが、その経験は、従業員が今日のAIにできることの境界を押し広げたときに何が可能になるかの未来を垣間見せる。顕著な違いの一つは、AIを仕事でより有用にする既存の能力を、従業員がどれほど広く使っているかである。</p>
+<p>コンピューター利用（computer use）は、最新のモデルの特筆すべき強みであり（最近のSkydiveの発表を参照）、エージェントが、専用の連携を持たないレガシーシステムを含むソフトウェアを操作できるようにする。OpenAIの従業員の75%超がブラウザーやコンピューターのツールを日常的に使った。一方、フロンティア企業では15%、典型的な企業ではわずか2%だった。</p>
+<p>OpenAIの従業員のほぼ90%がプラグインを日常的に使った。プラグインはエージェントを企業の情報やツールに接続する。フロンティア企業ではその割合は23%で、典型的な企業の4倍だった。OpenAIのほぼ全ての従業員がスキルを日常的に使った。スキルはエージェントに、タスクを完了するための再利用可能な指示を与える。フロンティア企業では42%で、典型的な企業の3倍だった。OpenAIのほとんどの従業員はDotsも日常的に使う。Dotsは、仮想の同僚のように、継続的な責任を引き受ける永続的なエージェントである。</p>
+<p>これらの格差は、主導的な企業でさえ既存能力の導入を深める余地がかなりあることを示唆する。OpenAIでは、これらの能力はすでに事業全体でチームの働き方を変えている。財務チームは予測ツールを構築し、カスタマーサポートチームは問題解決の方法を改善し、プロダクトチームは顧客フィードバックに埋もれた洞察を掘り起こした。OpenAIのチームが今日行っていることは、組織が事業全体にエージェントを広げるにつれて、2027年には当たり前になる可能性がある。</p>
+<p>1倍は、2026年11月の典型的な企業におけるアクティブユーザー1人当たりの1日の平均出力トークン数である。詳細はEnterprise Signalsを参照のこと。</p>
+<h2>2027年のエージェント型企業に備える</h2>
+<p>2027年はエージェント型企業の年になると筆者らは考える。そこでは組織が、人とAIエージェントが共に働くことを中心に、仕事の進め方を再設計する。</p>
+<p>AIは、概ね予測可能な道筋に沿って急速に進歩してきた。2022年にChatGPTが登場し、AIチャットボットの時代が始まった。2024年、OpenAIは複雑な問題を解ける推論モデルを導入した。2025年、エージェントがソフトウェアエンジニアリングに登場し、2026年には主流になった。エージェント型企業は、この進化の次の段階である。</p>
+<p>エージェント型企業では、従業員が方向を設定し、永続的なエージェントが時間をかけて目標を追求できる。明示的な指示がなくても、能動的に問題や機会を特定する。</p>
+<p>デジタル分析企業のAmplitudeでは、すでにその姿が見られる。同社のAIエージェントは、顧客が製品をどう使うかを継続的に分析し、改善の機会を特定し、解決策を提案する。プロダクトチームが毎朝出社すると、エージェントが顧客の問題を調査し、潜在的な解決策を開発し、夜の間に実験結果を評価しておいた、という姿を想像してほしい。</p>
+<p>Amplitudeは、以前は1カ月かかっていた製品改善が、今ではわずか1〜2日で届けられると見積もる。永続的なエージェントの能力が高まるにつれて、企業はより複雑な問題に取り組み、以前は提供コストが高すぎた製品やサービスを提供できる。</p>
+<p>始めるにはどうすればよいか。企業のリーダーが今日、エージェント型企業への移行に備えて取れる5つのステップを紹介する。</p>
+<ul><li><strong>エージェントを中心に仕事を再設計する。</strong> 身近な業務フローから始め、AIエージェントを念頭に今日設計し直すならどうなるかを考える。エージェントが担える仕事、人間の判断が最も価値を持つ場所、もはや必要でなくなるかもしれない工程を特定する。</li><li><strong>永続的なエージェントを導入する。</strong> Dotsのような常時稼働のエージェントが継続的な責任を担える場所を考える。事業実績の監視や競合動向の追跡など、エージェントが担える定型的な活動を特定する。明確な目標を与え、信頼性が証明されるにつれて責任を広げる。</li><li><strong>エージェントが仕事をできるよう備える。</strong> 新入社員が同じタスクを行うために何が必要かを考える。プロセスを文書化し、関連情報を整理し、エージェントを必要なツールに接続する。</li><li><strong>従業員がエージェントと協働できるよう支援する。</strong> 従業員に最新の能力へのアクセスと、試す時間を与える。同僚がエージェントをどう使っているかの事例を共有し、仕事の委任や結果の評価に関する指針を提供する。</li><li><strong>最初からガバナンスとセキュリティを組み込む。</strong> エージェントが自律的に行えること、人間の承認が必要な行動、成果に誰が責任を負うかを定義する。各エージェントに固有の識別子を与え、アクセスを必要なものに限定し、チームがその活動を監視し、必要なときに介入できるようにする。</li></ul>
+<p>フロンティア企業とOpenAI自身の経験は、AIエージェントで今日何が可能かを垣間見せる。エージェントの能力が高まり、2027年に利用が広がるにつれて、AIによって可能になる新しい働き方と、全く新しい製品やサービスが見られると筆者らは予想する。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-301.html"><img src="images/301.jpg" alt="" loading="lazy"><span><span class="rel-t">動的ウィアード・マシン・プログラミング</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-300.html"><img src="images/300.jpg" alt="" loading="lazy"><span><span class="rel-t">判断のバブル</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-268.html"><img src="images/268.jpg" alt="" loading="lazy"><span><span class="rel-t">保険は答えになるか？</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-265.html"><img src="images/265.jpg" alt="" loading="lazy"><span><span class="rel-t">「Skydive」を発表：言葉をコンピューター上の操作に変える新しいインターフェース</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/enterprise-ai-in-2027">https://openai.com/index/enterprise-ai-in-2027</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
