@@ -79,9 +79,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-15</span><span>原文 2026-12-14</span><span></span><span>Technology</span></div>
 
 <button class="fav-btn fav-btn-text" type="button" data-id="262" data-label="1">☆ お気に入りに追加</button>
-<h2>要旨</h2>
-<div class="summary"><p>DeepSeekは2026年12月14日、高速マルチモーダルモデルの中間アップグレードであるV4.1-Flash-1214をMITライセンスで公開した。並列ツール呼び出しによりTerminal-Bench 4.1で61.1%などエージェント性能が大幅に向上し、価格はオフピークで入力100万トークン当たり0.15ドルと主力級モデルを大きく下回る。一方、総パラメータは7630億に達し、セルフホストには複数GPUのエンタープライズ基盤が必要である。科学的推論ではプロプライエタリなフラッグシップとの差が残り、米連邦調達ではFASCSAによる排除も企業判断の制約となる。</p></div>
-<h2>重要ポイント</h2>
+<h2>ポイント</h2>
 <ul class="keypoints"><li>2026年12月14日公開、MITライセンスのオープンウェイト。総計7630億パラメータ（MoEコア5520億＋Engramハッシュテーブル1966億）で、活性化はプリフィル80億／デコード160億、コンテキストは100万トークンである。</li><li>並列ツール呼び出しが目玉であり、Terminal-Bench 4.1は39.2%から61.1%、Terminal-Bench Science 0.1は11.3%から46.5%、OSWorld V2.1は74.9%から83.3%へ向上した。</li><li>長期間のコンピュータ利用エージェント（CUA）によるデスクトップ自動化、動画からの3Dシーン再構成、Huawei Ascend 950DT向けカーネル作成を含む再帰的自己改善（RSI）ベンチマークの向上が示された。学習にはNVIDIA GPUとAscend 950DTを併用した。</li><li>API価格は据え置きで、オフピークは入力0.15ドル／出力0.60ドル（100万トークン当たり）、ピーク時はその2倍。Claude Sonnet 5.5比でオフピークは93.75%安い水準である。</li><li>セルフホストには大規模基盤が必要であり、検証済みの最小構成は4基のNVIDIA H200ノード（CPUオフロード併用）または2基のAMD Instinct MI325Xサーバーである。重みはディスクで500GB超、Q4_K_Mでも約571.6GBを要する。</li><li>主力級のGemini 4 HydrogenやGPT-6.2 Solとベンチマークで互角以上でありながらAPIコストは約10分の1である一方、GPT-6.3 Astraなどフロンティアモデルとは科学的推論で30ポイント以上の差が残る。</li><li>MITライセンスは商用利用の自由度が高いが、米連邦調達ではFASCSAの2026年排除・除去命令第2026-01号により、オープンウェイトを組み込んだ製品も対象となり、連邦請負業者は隔離が必要である。</li></ul>
 <p>DeepSeekは2026年12月14日、DeepSeek-V4.1-Flash-1214をリリースした。高速なマルチモーダルモデル群に対する大規模な中間サイクルのアップグレードであり、寛容なMITライセンスの下で提供される。</p>
 <p>2026年後半の混み合った市場でこのモデルの位置付けを把握しようとするエンタープライズ技術のリーダーにとって、V4.1-Flash-1214は従来の階層の境界を破る存在である。価格面では、OpenAIのGPT-6 Luna、AnthropicのClaude Haiku 5.5、Metaが新たにリリースしたMuse Ember 1.1と並ぶ、手頃で日常的に使えるフロンティア未満の主力モデルとして位置付けられる。一方で、コーディング、ターミナル実行、自律的なデスクトップ制御では、Gemini 4 Hydrogen、GPT-6.2 Sol、Claude Sonnet 5.5、Gemini 4 Neonに匹敵するか、それらを上回る中位から上位の主力級エージェント性能を発揮する。</p>
