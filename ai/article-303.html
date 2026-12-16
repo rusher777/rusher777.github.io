@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Gemini Decision 2：最先端の判定モデル</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Gemini Decision 2：最先端の判定モデル</h1>
+<p class="title-en">Gemini Decision 2: A frontier decision model</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-16</span><span>原文 2026-12-16</span><span>Felix Yu, Sarah McCarthy</span><span>Google</span></div>
+<img class="hero" src="images/303.jpg" alt="Gemini Decision 2：最先端の判定モデル">
+<button class="fav-btn fav-btn-text" type="button" data-id="303" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Artificial Analysis Decision Indexでスコア79、首位タイ。Gemini Decision 1より高速化</li><li>API遅延は120〜170ミリ秒。長文脈は最大25万6000トークンに対応</li><li>価格は入力100万トークンあたり0.10ドル、出力は0ドル。共有入力はリクエストごとに一回だけ課金</li><li>先月のAPI公開以来、処理された判定は300億件超</li></ul>
+<p>Gemini Decision 2は、Artificial Analysis Decision Indexで最先端の性能を示した。スコアは13ポイント上昇した。テキスト、画像、音声、動画、PDF（ポータブル・ドキュメント・フォーマット）にネイティブに対応する。Gemini Decision 1より高速でありながら、価格は入力トークン100万個あたり0.10ドルで据え置いた。Google AI Studioと、ビジネス向けGeminiで利用できる。</p>
+<p>本日、最新の判定モデルであるGemini Decision 2を公開する。Artificial Analysis Decision Indexで最先端の性能を示し、ネイティブなマルチモーダル処理と長文脈の精度が向上した。動作もGemini Decision 1より速い。本日から、Google AI StudioのGemini Decisions APIを通じて利用できる。ビジネス向けGeminiでもパブリックプレビューとして提供する。価格は従来と同じで、入力トークン100万個あたり0.10ドル、出力トークンは0ドルである。</p>
+<p>単語を一つずつ書き出す生成モデルとは異なる。判定モデルは、入力（テキスト、画像、音声、動画、PDF）と固定された質問を受け取る。そして各選択肢の確率スコアを一段階で直接返す。共有された一つの入力に対して、数百件のイエス／ノー形式、多肢選択式、ルーブリック採点式の質問を、数ミリ秒で投げることができる。先月Gemini Decisions APIを公開して以来、Google社内のチームと外部の開発者は、このAPIを通じて300億件を超える判定を処理してきた。</p>
+<h2>より速く、より正確に</h2>
+<p>Gemini Decision 2は、Artificial Analysis Decision Indexでスコア79を記録し、首位に並んだ。APIのエンドツーエンドの遅延も120〜170ミリ秒まで短縮した。評価全体を通じて、最も大きな伸びを示したのは、多段階推論、25万6000トークンの長文脈評価、ルーブリック採点、多言語理解、ネイティブなマルチモーダル課題である。</p>
+<h2>実務で何が改善するのか</h2>
+<p>実務上の伸びが最も大きいのは、次の五つの領域である。</p>
+<ol><li><strong>長文脈の文書・文字起こし評価：</strong> 推論性能の向上により、契約書やPDF、複数ターンにわたるエージェントの履歴に対して、数十件のコンプライアンス確認やルーブリック確認を一度のリクエストで実行できる。対応する文脈は最大25万6000トークンである。</li></ol>
+<ol><li><strong>画像と動画の判定：</strong> 視覚的な根拠付けと動画理解が強化された。これによりエージェントは、クリックする前に画面の状態を確認できる。動画のフレームを直接採点することもできる。</li></ol>
+<ol><li><strong>複雑で知識集約的な課題：</strong> AA-Omniscience-DecisionやMMLU-Proといったベンチマークでスコアが向上した。これにより、技術的なコンテンツの採点を高速に行い、複雑なクエリを振り分けることができる。</li></ol>
+<ol><li><strong>エージェントによるルーティングとツール選択：</strong> ツール利用の判断が改善した。エージェントは、ツールを呼び出すべきか、クエリをより高速なGeminiモデルに振り分けるべきか、より深い推論へ引き上げるべきかを判断できる。</li></ol>
+<ol><li><strong>文脈内ランキングと検索：</strong> ランキングの精度が強化された。検索やRAG（検索拡張生成）パイプラインは、候補となる文書や製品を一度のリクエストで再順位付けできる。</li></ol>
+<p>次に示すのは、一回のAPI呼び出しで、動画に対してイエス／ノー形式（noul）、多肢選択式（choice）、ルーブリック採点式（score）の質問を評価する方法である。</p>
+<p>```from google import genai</p>
+<p>client = genai.Client(http_options={&quot;api_version&quot;: &quot;v1beta&quot;})</p>
+<p>result = client.decisions.create(    model=&quot;gemini-decision-2&quot;,    input=[        {            &quot;type&quot;: &quot;video&quot;,            &quot;uri&quot;: &quot;https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4&quot;,            &quot;mime_type&quot;: &quot;video/mp4&quot;,            &quot;resolution&quot;: &quot;low&quot;,        },    ],    questions={        &quot;has_fire&quot;: {            &quot;type&quot;: &quot;noul&quot;,            &quot;instructions&quot;: &quot;Does the video show fire or flames?&quot;,        },        &quot;format&quot;: {            &quot;type&quot;: &quot;choice&quot;,            &quot;instructions&quot;: &quot;Classify the video format.&quot;,            &quot;criteria&quot;: {                &quot;advertisement&quot;: &quot;Product ad or commercial.&quot;,                &quot;tutorial&quot;: &quot;How-to guide or walkthrough.&quot;,                &quot;news&quot;: &quot;News report or interview.&quot;,            },        },        &quot;action_intensity&quot;: {            &quot;type&quot;: &quot;score&quot;,            &quot;instructions&quot;: &quot;Rate the visual action intensity of the clip.&quot;,            &quot;criteria&quot;: [                &quot;Calm scene with minimal motion.&quot;,                &quot;Moderate movement or cuts.&quot;,                &quot;Fast-paced action with dramatic effects.&quot;,            ],        },    },)</p>
+<p>print(&quot;has_fire:&quot;, round(result.answers[&quot;has_fire&quot;].noul, 2))print(&quot;format:&quot;, result.answers[&quot;format&quot;].choice)intensity = result.answers[&quot;action_intensity&quot;]print(f&quot;intensity={intensity.score:.2f} confidence={intensity.confidence:.2f}&quot;)```</p>
+<p>Gemini Decision 2の動作例は次のとおりである。</p>
+<p>Gemini Decision 2は、100件のPDF契約書を1秒未満で走査する。署名済みの97件と未署名の3件を抽出する。問題のある各ファイルを掘り下げ、不足しているベンダーの署名を強調表示する。</p>
+<p>Call Routerは、Gemini Decision 2を用いて、顧客サポートの着信音声を請求、IT（情報技術）、配送、営業に分類する。処理は一回のフォワードパスで完了する。別途の音声テキスト変換の工程なしに、担当への引き継ぎを振り分ける。</p>
+<p>Gemini Decision 2は、動画の中に赤い車があるかを調べる10件のイエス／ノー確認を並行して評価する。9.7秒で2330件の判定を処理し、赤い車が確認できた10件中10件すべてを数える。</p>
+<p>Gemini Decision 2は、四つのマルチモーダルなシナリオを評価する。イエス／ノー形式、4択の選択式、ルーブリック確認を並行して実行し、下流のツール呼び出しを引き起こす。</p>
+<h2>Google社内のチームはGemini Decision 2で何を作っているか</h2>
+<p>Google全体のチームがGemini Decision 2を採用している。大規模な本番システムにおいて、独自の分類器や、より遅い生成型の確認を置き換えるためである。</p>
+<ul><li><strong>YouTubeレコメンデーション向けのコンテンツ品質：</strong> YouTubeはDecisions APIを使い、レコメンデーションシステム向けにコンテンツ品質のシグナルを大規模に評価している。較正された確率により、生成型の呼び出しよりも速く、正確な品質シグナルが得られる。</li></ul>
+<ul><li><strong>ショッピングでより良いオファーを選ぶ：</strong> Googleショッピングの検索チームはDecisions APIを使う。送料が高い、あるいは合計価格が高い出品よりも、信頼でき、価格競争力のあるオファーを優先するためである。10項目を超える品質上の好みを含む長い指示を、一つの判定に変える。「このオファーは買い手にとって良いか」という判定である。</li></ul>
+<h2>早期利用者はGemini Decision 2をどう使っているか</h2>
+<p>Google AI Studioの早期アクセスプログラムを通じて、Gemini APIとビジネス向けGeminiで、チームはすでにGemini Decision 2を本番のワークフローで使っている。</p>
+<ul><li><strong>長く混在した文書の仕分け：</strong> チームは、チャットのスレッド、メール、スマートフォンの写真、複数ページのPDFに対して、ポリシー確認とトリアージ確認を一度に並行して実行する。信頼性の高い確信度スコアにより、明らかな不一致は自動的に除外される。手作業による追加確認も減る。</li></ul>
+<ul><li><strong>音声通話のレビュー：</strong> 運用チームは、顧客との通話を音声録音から直接採点する。品質確認、コンプライアンスのフラグ、通話の振り分けを一段階で得る。別途の音声テキスト変換システムを先に動かす必要はない。</li></ul>
+<ul><li><strong>視覚的な確認と深刻度の grading（格付け）：</strong> エンジニアリングチームは画像と動画を検査する。問題の深刻度を格付けし、誤報を減らすためである。</li></ul>
+<h2>今日から開発を始める</h2>
+<p>Gemini Decision 2の価格は、入力トークン100万個あたり0.10ドル、出力トークンは0ドルである。Google AI Studioにはプロトタイピング向けの無償枠がある。共有された入力は、評価する質問の数にかかわらず、リクエストごとに一回だけ課金される。出力トークンの料金も、変動する思考トークンの請求もない。</p>
+<ul><li><strong>Gemini Decisionを初めて使う場合：</strong> Google AI StudioでAPIキーを取得する。Decisions API Playgroundでプロンプトを試す。Decisions APIのドキュメントで、Python、JavaScript、REST（レプレゼンテーショナル・ステート・トランスファー）のガイドを読む。</li></ul>
+<ul><li><strong>既存のGemini Decision利用者：</strong> モデルのコードをgemini-decision-2に更新し、移行ガイドに従う。</li></ul>
+<ul><li><strong>エンタープライズチーム：</strong> Google Cloud上のGemini Decisions APIを通じて、ビジネス向けGeminiのパブリックプレビューでGemini Decision 2を試すことができる。</li></ul>
+<ul><li><strong>サードパーティ製フレームワークを使う開発者：</strong> Gemini Decision 2は、google-genai SDK（ソフトウェア開発キット）に加え、OpenRouter、LangChain、Vercel、LiteLLM、Pydantic AI、Pipecat、LiveKit、OpenCodeに対応する。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-310.html"><img src="images/310.jpg" alt="" loading="lazy"><span><span class="rel-t">Google Flow MusicにLyria 4を導入</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-309.html"><img src="images/309.jpg" alt="" loading="lazy"><span><span class="rel-t">Lyria 4：音楽生成を共同制作へ進化させる</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-308.html"><img src="images/308.jpg" alt="" loading="lazy"><span><span class="rel-t">6,000万件のAIのやり取りから分かった3つのこと</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-307.html"><img src="images/307.jpg" alt="" loading="lazy"><span><span class="rel-t">新たなデータが示す、科学者は実際にAIをどう使っているか</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
