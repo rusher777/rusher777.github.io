@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ペルシャ湾北部で石油タンカーに新たな脅威</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ペルシャ湾北部で石油タンカーに新たな脅威</h1>
+<p class="title-en">Oil Tankers Face New Threat In Northern Persian Gulf</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>Howard Altman</span><span>news-features</span></div>
+<img class="hero" src="images/310.jpg" alt="ペルシャ湾北部で石油タンカーに新たな脅威">
+<button class="fav-btn fav-btn-text" type="button" data-id="310" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>香港船籍の原油タンカーM/T Mulberryがペルシャ湾北部（サウジアラビアのラス・アル・ハフジ東方96海里、ホルムズ海峡の北西約400マイル）でイランの飛翔体による攻撃を受け、船尾左舷部に被弾して機関室で火災が発生した。これほど北方で確認されたイランによる攻撃は11月1日以降初めてである。</li><li>イラク領海内でも、イラク国営石油販売機構（SOMO）と契約するタンカーSumerや石油製品タンカーPure Pointがバスラ石油港付近でドローン攻撃を受けた。イラク当局は攻撃主体を明らかにしていない。</li><li>攻撃は、イラク政府がカタイブ・ヒズボラと関係する人民動員隊（PMF）の3個旅団の解散を進める中で起きた。イラク対テロ機関は、イラン製ジェットエンジン搭載ドローンHadid-110を6機、南部ムサンナー県で押収した。</li><li>合同海事情報センター（JMIC）によると、オマーン湾では11月22日から12月6日までの2週間にイランによる攻撃が6件あり、脅威レベルは依然として「SUBSTANTIAL（相当）」である。</li><li>イランは米海軍による港湾封鎖を打破する計画を策定したと改めて警告したが、米中央軍（CENTCOM）は「空疎であり、目新しいものでもない」と一蹴した。CENTCOMは封鎖確保のため12月11日時点で商船170隻の進路を変更させ、協力拒否の船舶7隻を7月以降に航行不能にしたとしている。</li><li>ワシントンとテヘランの和平交渉が停滞するなか、ブレント原油価格は1バレル86ドル近くまで上昇し、前日から3％以上値上がりした。</li></ul>
+<h2>ペルシャ湾北部で石油タンカーに新たな脅威</h2>
+<p>著者：Howard Altman</p>
+<p>掲載日時：2026-12-16T15:11:44</p>
+<p>出典：https://www.twz.com/news-features/oil-tankers-face-new-threat-in-northern-persian-gulf</p>
+<p>イランは、ホルムズ海峡から遠く離れたペルシャ湾北部の奥深くで原油タンカーを攻撃した。一方、ドローンはイラクのバスラ石油港で積み込み中のタンカーも攻撃した。イランはこれまでにも<a href="https://www.twz.com/news-features/iran-used-limpet-mine-placed-on-ships-hull-in-latest-strait-of-hormuz-attack-report">ホルムズ海峡内外の船舶を繰り返し攻撃してきた</a>が、M/T <em>Mulberry</em>への攻撃は、11月1日以降、<a href="https://www.ukmto.org/-/media/ukmto/products/20261102-ukmto_warning-192-26.pdf">これほど北方で確認された初のイランによる攻撃</a>となる。</p>
+<p>ペルシャ湾北部での攻撃に先立ち、ホルムズ海峡を挟んで反対側に位置するオマーン湾でも、イランによる船舶攻撃が増加していた。こうした事態は、ワシントンとテヘランの合意に至らないまま<a href="https://www.nytimes.com/live/2026/04/11/world/iran-war-trump-talks-pakistan">停滞する和平交渉</a>が続く中で起きている。</p>
+<p>ペルシャ湾、ホルムズ海峡、オマーン湾。（Google Earth）</p>
+<h3>タンカー攻撃の新たな波</h3>
+<p>水曜日、香港船籍の原油タンカーM/T <em>Mulberry</em>がイランの飛翔体による攻撃を受けたと、米当局者が<em>TWZ</em>に語った。この攻撃は「ドローンによるものだった可能性が高いが、確かなことは船側にしか分からない」と当局者は付け加えた。</p>
+<p>米当局者は、<em>Mulberry</em>がペルシャ湾北部で攻撃されたと述べるにとどめた。一方、<a href="https://www.ukmto.org/-/media/ukmto/products/20261216-ukmto_warning_248_26-1.pdf?rev=c83dd6f856234a1f8f9a69aed9786dc9">英国海事貿易オペレーションズ</a>（UKMTO）は、水曜日にサウジアラビアのラス・アル・ハフジの東方96海里で船舶が被弾したと発表した。現場はホルムズ海峡の北西約400マイルにあたる。両者が指すのは同じ船舶とみられる。</p>
+<p>「タンカーの会社保安担当者から、船尾左舷部に正体不明の飛翔体が命中し、機関室で火災が発生したとの報告があった」とUKMTOは発表した。</p>
+<p>（UKMTO）</p>
+<p><em>Mulberry</em>のほかにも、イラク当局者によると、石油タンカーを含む複数の船舶がイラク領海内でドローン攻撃を受けた。イラクは、攻撃を行った主体を明らかにしていない。</p>
+<p>「イラク領海内の積み込み地点で複数の石油タンカーを標的とした攻撃は、国家主権に対する重大な侵害であり、イラクの経済安全保障と海上の安全に対する直接的な脅威だ」と、イラク治安メディア・セルは水曜日、Xに投稿した。「これらの攻撃を、国益を脅かしたり、国家の主権を損なったりする手段として利用させることはない」</p>
+<p>攻撃は「身元不明のドローンによって行われ」、その標的には「国営石油販売機構（SOMO）と契約するタンカーが含まれ、イラク産原油を積んだタンカー<em>Sumer</em>もその一隻だった」と、同セルは付け加えた。</p>
+<p>&gt; 【声明】イラク政府は、イラク領海内の積み込み地点で、身元不明のドローンにより複数の石油タンカーが攻撃された件に対処している。標的には、イラク国営石油販売機構（SOMO）と契約するタンカーが含まれ、イラク産原油を積んだ<em>Sumer</em>もその一隻である。……&gt;&gt; —イラク治安メディア・セル（@SecMedCell）、<a href="https://x.com/SecMedCell/status/2133196462578127151?ref_src=twsrc%5Etfw">2026年12月16日</a></p>
+<p><em>Sumer</em>のほか、セントクリストファー・ネービス船籍の石油製品タンカー<em>Pure Point</em>も被弾したと、<a href="https://www.washingtoninstitute.org/menamaritime/?id=recXypL4Tn9BBSpv4">ワシントン研究所</a>は伝えている。</p>
+<p>同研究所によると、「イラク通信（<em>Iraqi News Agency</em>）は、イラク治安メディア・セルの当局者の話として、同タンカーがバスラ石油港の待機区域にいた際に『ドローン攻撃を受けた』と報じた」。</p>
+<p>海事安全保障会社Vanguardも攻撃を確認し、同タンカーは「［バスラ］石油港近くで燃料を積み込んでいる最中に被弾した」と述べたと、同研究所は付け加えた。「船首に軽微な損傷があった。乗組員は全員無事だったという」</p>
+<p>米当局者は、イラク領海内で被弾した船舶への攻撃主体について言及しなかった。なお、<a href="https://www.twz.com/news-features/france-sending-forces-to-help-defend-saudi-arabias-red-sea-oil-facilities">以前に報じたように</a>、イラクの親イラン民兵組織は、サウジアラビアの石油インフラ攻撃にドローンを使用してきた。今回の船舶攻撃は、イラク政府が、テヘランの支援を受けるカタイブ・ヒズボラと関係する人民動員隊（PMF）の3個旅団の<a href="https://www.aljazeera.com/news/2026/12/16/iraqi-pm-al-zaidi-orders-three-kataib-hezbollah-linked-brigades-to-disband">解散を進める</a>中で起きた。これは、重武装で大きな影響力を持つ同組織に対する、政府の最新の締め付け策である。</p>
+<p>水曜日、イラク対テロ機関は「ジェットエンジンを搭載したイラン製Hadid-110ドローン6機をイラク南部で押収した」と、イラク治安メディア・セルの情報を引用し、<a href="https://www.thenationalnews.com/news/mena/2026/12/16/iraqs-counter-terrorism-service-seizes-six-iranian-made-hadid-110-drones/?utm_source=twitter&amp;utm_medium=socialsharebtn&amp;related=TheNatWorld,NationalComment,LifeNationalUAE,NatSportUAE&amp;via=TheNationalNews">『The National』が報じた</a>。</p>
+<p>この作戦は、サウジアラビアと長い砂漠の国境を接するムサンナー県で実施されたと、同紙は付け加えた。治安メディア・セルの発表によると、作戦は「正確な情報」に基づいて行われた。詳しい内容は明らかにされていない。</p>
+<p>サウジアラビアと国境を接するムサンナー県で、イラク対テロ機関が押収したイラン製Hadid-110ドローンの1機。（写真：イラク治安メディア・セル）</p>
+<p>イラク治安メディア・セルは攻撃主体を明らかにしなかったが、実行者に対して措置を取る用意があると述べた。</p>
+<p>「イラク国家はこの方針のもと、いかなる勢力や集団にも、武器やドローンを使って自らの意思を押しつけたり、国の安全と利益を脅かしたりすることを許さない」と同セルは表明した。「イラクの安全を脅かしたり、経済資源を標的としたりする者には、その正体や背後にいる勢力を問わず、一切容赦しない」</p>
+<h3>オマーン湾でイランによる船舶攻撃が急増</h3>
+<p><a href="https://www.ukmto.org/-/media/ukmto/products/update-122-jmic-advisory-13-dec.pdf">合同海事情報センター</a>（JMIC）によると、11月22日から12月6日までの2週間に「イランによる攻撃が6件あった」ことから、「オマーン湾の脅威レベルは依然として『SUBSTANTIAL（相当）』」だという。JMICは、この地域で軍と商船業界との連絡調整を担っている。</p>
+<p>「われわれが目にする報告によると、ここ数週間で攻撃が増え、輸出量もかなり順調に回復した後、再び徐々に減少している」と、<a href="https://www.bloomberg.com/quote/CVX:US">シェブロン</a>のマイク・ワース最高経営責任者（CEO）は<a href="https://www.bloomberg.com/news/articles/2026-12-08/rising-attacks-outside-hormuz-heap-pressure-on-gulf-oil-and-gas">ブルームバーグTVのインタビューで述べた</a>。「攻撃が続き、サプライチェーンが現状のように大きく歪んだ状態にあることが、持続可能だとは思わない」</p>
+<h3>イラン、封鎖打破を改めて警告</h3>
+<p>ペルシャ湾北部での海運攻撃は、イラン当局者が<a href="https://www.twz.com/sea/medium-uncrewed-surface-vessels-could-replace-crewed-ships-for-iran-blockade-acting-navy-secretary-claims">イランの港湾に対する米海軍の封鎖</a>を打破すると改めて誓う中で起きた。</p>
+<p>イランは封鎖を打破する計画を策定したと、イラン陸軍の調整担当副司令官であるハビボラ・サヤリ少将が火曜日に述べたと、<a href="https://en.irna.ir/news/86351625/Blockade-breaking-plans-ready-to-be-implemented-when-due-Iran-s">国営IRNA通信が伝えた</a>。</p>
+<p>IRNAによると、水曜日に陸軍の優秀な研究者を表彰する式典に際し、サヤリは計画をすでに提示しており、措置はしかるべき時期に実行すると述べた。サヤリは詳細を明らかにしなかった。</p>
+<p>火曜日、イランの最高安全保障責任者モフセン・レザイは、封鎖打破に向けた取り組みはすでに進行中だと発表した。</p>
+<p>「封鎖を無力化する措置と並行して、封鎖を打破するための行動もすでに始まっている」とレザイはXに投稿した。「軍は命令を受けており、次の措置はあらかじめ定められた日程に従って実行される」</p>
+<p>&gt; 封鎖を無力化する措置と並行して、封鎖を打破するための行動もすでに始まっている。軍は命令を受けており、次の措置はあらかじめ定められた日程に従って実行される。&gt;&gt; —モフセン・レザイ（@ir_rezaee）、<a href="https://x.com/ir_rezaee/status/2132931213237137883?ref_src=twsrc%5Etfw">2026年12月15日</a></p>
+<p>サヤリと同様、レザイも実施時期や具体的な措置について明らかにしなかった。なお、<a href="https://sg.news.yahoo.com/iran-vows-every-means-counter-113405617.html">イランは先月も同様の脅しをしていた</a>。ただし、その発言をしたのは軍関係者ではなく、政府当局者だった。</p>
+<p>米中央軍（CENTCOM）の報道官は、封鎖をめぐるイランの最新の発言を一蹴した。</p>
+<p>「封鎖を打破するという脅しは空疎であり、目新しいものでもない」と、米海軍大佐のティム・ホーキンスは水曜日に<em>TWZ</em>に語った。</p>
+<p><a href="https://x.com/CENTCOM/status/2131424755546726827?a=mSdLWmWZZ_R7WOzMtoA&amp;s=20">CENTCOMは12月11日のX投稿で</a>、封鎖の遵守を確保するため「12月11日時点で商船170隻の進路を変更させた」と述べた。</p>
+<p>さらに同軍は、封鎖への協力を拒否した船舶7隻を、7月以降に航行不能にしたとしている。</p>
+<p><strong><em>以下の動画は、航行不能にされた船舶の一つ、アンゴラ船籍のM/T </em>Fogas<em>を映したものだ。</strong></em></p>
+<p>&gt; 12月6日、オマーン湾で商業タンカーを航行不能にした。イランに対する海上封鎖を破ろうとしていた同船の乗組員が、米軍の指示を繰り返し無視したためだ。米軍機は精密誘導弾を使用し、アンゴラ船籍のM/T <em>Fogas</em>を航行不能にした。［画像](https://t.co/QmHk2V7p6A)&gt;&gt; —米中央軍（@CENTCOM）、<a href="https://x.com/CENTCOM/status/2129665405647995047?ref_src=twsrc%5Etfw">2026年12月6日</a></p>
+<p>本稿の前段で述べたように、ワシントンとテヘランの和平合意に向けた取り組みはほとんど進展しておらず、海運問題は依然として大きな火種となっている。一方、最新の船舶攻撃を受け、ブレント原油価格は再び上昇傾向にある。</p>
+<p>水曜日の正午時点で、ブレント原油は1バレル86ドル近くまで上昇し、火曜日から3％以上値上がりしたと、<a href="http://oilprice.com">OilPrice.com</a>は伝えている。</p>
+<p><em>著者への連絡先：howard@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-291.html"><img src="images/291.jpg" alt="" loading="lazy"><span><span class="rel-t">MQ-9リーパー、大損耗を受けて生産再開　新型も開発中</span><br><span class="rel-m">The War Zone　登録 2026-12-16</span></span></a><a class="rel" href="article-302.html"><img src="images/302.jpg" alt="" loading="lazy"><span><span class="rel-t">空軍、センチネルICBM計画で急膨張するコストの深刻な実態を明らかに</span><br><span class="rel-m">The War Zone　登録 2026-12-17</span></span></a><a class="rel" href="article-300.html"><img src="images/300.jpg" alt="" loading="lazy"><span><span class="rel-t">アーサ・メジャー、1発300万ドルを目指す極超音速ミサイルで再び飛行試験</span><br><span class="rel-m">The War Zone　登録 2026-12-17</span></span></a><a class="rel" href="article-301.html"><img src="images/301.jpg" alt="" loading="lazy"><span><span class="rel-t">中型無人水上艇、対イラン封鎖作戦で有人艦艇に取って代わり得ると海軍長官代行が主張</span><br><span class="rel-m">The War Zone　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/news-features/oil-tankers-face-new-threat-in-northern-persian-gulf">https://www.twz.com/news-features/oil-tankers-face-new-threat-in-northern-persian-gulf</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
