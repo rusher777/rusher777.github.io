@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>プライバシー保護の不備がAIを活用したサイバー脅威を深刻化させる</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>プライバシー保護の不備がAIを活用したサイバー脅威を深刻化させる</h1>
+<p class="title-en">Privacy Gaps Make AI-Cyber Threats Worse</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>Justin Sherman</span><span>Intelligence, National Security, and Technology Program (Commentary)</span></div>
+<img class="hero" src="images/303.jpg" alt="プライバシー保護の不備がAIを活用したサイバー脅威を深刻化させる">
+<button class="fav-btn fav-btn-text" type="button" data-id="303" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>米国には企業に適用される包括的な連邦プライバシー法がなく、分野別法と弱い州法の継ぎはぎがデータの大量露出を招いている</li><li>露出したデータは、エージェント型AIによる標的の特定・偵察だけでなく、侵入後の横展開、恐喝交渉、盗難データの価値判定にも悪用される</li><li>データ最小化はプライバシー対策であると同時に先回りのサイバーセキュリティ対策でもある（収集されていないデータは盗めない）</li><li>提言は連邦レベルの包括的プライバシー法の制定を起点とし、必要に応じた国家安全保障上の追加的データ保護策を求める</li></ul>
+<h2>プライバシー保護の不備がAIを活用したサイバー脅威を深刻化させる</h2>
+<p>ジャスティン・シャーマン2026年12月16日掲載論考、情報・国家安全保障・技術プログラム</p>
+<p>先月、正体不明の攻撃者が、世界各地への送金に使われる国務省の決済システムに侵入し、その後、同システムの運用が妨げられたと報じられている。これは、米政府や企業の主要システムで相次ぐ侵害の最新例にすぎない。その一部では、大規模かつ自動化されたサイバー作戦や攻撃を可能にする、オープンソースの攻撃用AIサイバー・フレームワークの普及によって、攻撃の展開が加速している。</p>
+<p>しかし、米国にはもう一つの構造的な脆弱性があり、政府機関、企業、個人のいずれもがAIを活用したサイバー脅威にさらされるリスクを大きく高めている。データプライバシーの保護が不十分なことだ。プライバシーは、消費者保護を訴える人々が扱う領域とみなされることが多い。しかし、サイバー作戦の複数の段階で、商業分野や公開領域に米国関連のデータが大量に露出しているため、エージェント型システムやAI技術を使う人間のハッカーは、標的を把握し、情報が露出した要員を特定し、標的の内部事情に通じているかのように立ち回り、次の段階のサイバー作戦を可能にするAIシステムをより効果的に訓練できる。これは、米国でデータが脅威にさらされる範囲の広さを浮き彫りにしている。その広さに見合う強固で包括的な保護が必要だ。また、多くのAI関連のサイバー脅威は、社会全体を対象とする施策、デジタル・ガバナンス、レジリエンスといった、以前からある考え方によって軽減できることも示している。こうした包括的な保護策は、まず連邦レベルの包括的なプライバシー法を制定し、国家安全保障上必要であれば追加のデータ保護策を講じることから始めるのが最善である。AI、サイバー脅威、米国のシステムのレジリエンスをめぐる議会の超党派の関心が高まっている今、その機運を生かすべきだ。</p>
+<p>政策立案者や産業界のリーダーはまず、プライバシー法や規制が不十分なため、米国の個人、組織、活動、所在地などに関するデータがどれほど大量に露出しているかを理解すべきだ。米国は歴史的に、分野ごとにプライバシー法を制定するアプローチを取ってきた。例えば、議会は1970年に公正信用報告法を制定し、信用情報機関による消費者データの収集、取り扱い、販売の一部を規制した。また1996年には、医療保険の携行性と責任に関する法律を制定し、医療提供者、医療保険プラン、医療情報交換機関、およびそれらの業務提携先による一部の医療情報の取り扱い、相互運用性の確保、保護を規定した。しかし議会は、企業に適用される包括的な連邦プライバシー法を制定していない。その結果、内容の弱い州法が継ぎはぎ状に存在する一方、データの収集、集約、推論、分析、保存、移転、販売、利用、保持をあらゆる分野で規制する、強力な連邦規制はない。実際、人々のデータを扱う際、一部の連邦機関には民間企業の多くよりも多くの規則が適用されていることに、多くの米国人は驚くだろう。</p>
+<p>そのため、米国の個人や企業などに関するデータは、いくつもの面で露出している。婚姻証明書、不動産記録、有権者登録記録などの公的記録は、州法上「一般に公開されている情報」とみなされることが多く、州の消費者プライバシー法が定めるオプトアウト権や削除権の対象外とされている。ソーシャルメディア企業やAI企業は、ほとんど制約を受けずに人々に関する情報を収集・流通させられる。また、大規模言語モデル（LLM）を開発する企業やエージェント型システムによるウェブサイトのスクレイピングが増えているため、ハッカーに役立つ情報が実際に収集される可能性も、利用目的で収集できる状態にある可能性も、いっそう高まっている。データブローカーは、デジタル上に残る行動の痕跡や、パスワードの推測に役立ちうる情報など、個人を特定できる情報を含むデータを、法的・規制上の制限がほとんどないまま販売できる。</p>
+<p>もう一つの大きなリスクは、多くの企業がデータ最小化の原則を実践できていないことにある。データ最小化とは、消費者が求める製品やサービスの提供に合理的に必要で、かつ目的に見合う範囲に限って、データを収集、利用、移転することだ。データ最小化はプライバシー対策としてのみ扱われることが多いが、先回りのサイバーセキュリティ対策でもある。単純に聞こえるかもしれないが、そもそも収集されていないものを敵対者がハッキングして盗むことはできない。つまり、企業がデータを必要以上に収集したうえで侵害を受ければ、米国の個人や企業などに関する、さらに多くの悪用可能な情報が次の攻撃者に渡りかねない。</p>
+<p>エージェント型システムやAIを活用した攻撃用サイバー・フレームワーク、その他の技術は、露出した米国のデータを攻撃目的に利用できる。サイバー作戦の各段階をどう定義するかにかかわらず、ハッカーは個人や企業のデータを、偵察や標的の把握といった初期段階で利用できる。その後も、作戦のさまざまな段階で活用できる。より速く、大規模に動作するエージェント型システムは、公的記録、データブローカーが集めた企業情報、さらには適切なアクセス権があればダークウェブ上の漏えいデータまで利用して、企業の従業員の身元を確認し、メールアドレスの形式（社外向けと社内向けの違いを含む）を特定し、組織構造を把握できる。ハッカーはエージェント型システムに、「その企業には何人の従業員がいるか」「幹部が特定の携帯電話番号を使っているか」「どの職員が、職位の低さゆえに（偽の）『上位者からのメール』を深く考えずにクリックしそうか」といった質問を投げかけられる。答えが分からなかったり、作り上げたりするのではなく、米国内で入手可能な膨大なデータを照合すれば、実際の答えが得られる場合さえある。こうしたシステムは、人間だけで行う場合に比べ、はるかに速く、低コストで、大規模に実行できる。クラウド・セキュリティ・アライアンスが述べるように、規制当局への提出書類やプレスリリースまで調べて企業の業務上の弱点を特定することも含め、複数のデータソースを照合する作業は「何時間もではなく、数分で」行える。</p>
+<p>2024年には、マイクロソフトとOpenAIがすでに、脅威アクターはLLMを使って「潜在的な被害者の業界、所在地、人間関係」を調べ、その後、「標的の職務、職業上のネットワーク、その他の人間関係」に合わせて欺瞞的な連絡を作成していると報告していた。例えば、北朝鮮の脅威アクターであるエメラルド・スリートは、信頼性の高いシンクタンクや学術機関を装って被害者から情報を引き出そうとしていた。その過程で、標的とする北朝鮮専門家の特定にもLLMを使っていた。Googleが2026年11月に公表した、脅威アクターによるエージェント型システムの悪用に関する最新報告書も、サイバー諜報グループが標的調査や偵察にLLMを使っていると指摘した。LinkedInのデータもその一例だ。サイバー犯罪者も国家の支援を受けるハッカーも、過去にはAIを使わずに同プラットフォームから得た情報で標的企業の人物を特定し、その人物との連絡を通じて雇用先に侵入したと報じられている。エージェント型システムが広く導入され、合法・違法を問わずデータのスクレイピングが広く行われる時代であり、いずれの場合も通常、個人や組織の同意は得られていない。こうしたプラットフォーム上の情報をAI活用型の脅威アクターが悪用するリスクは、いっそう高まると考えられる。</p>
+<p>しかし、プライバシー保護の不備とAIを活用したサイバー作戦とのつながりは、偵察にとどまらない。ネットワークに侵入した後も、AIモデルやエージェント型システム、入手可能な情報を使って事前に得ていた組織情報――組織全体の構造や主要従業員のメールアドレスの形式など――は、ハッカーがネットワーク内で横展開し、長期的な足場を築こうとする際に役立つ。サイバーアクターが、盗んだデータをダークウェブに流出させない見返りに金銭を要求するなど、標的組織を恐喝しようとする場合、組織の会計帳簿に関する情報を事前に入手していれば、交渉で優位に立てる。2025年には、匿名の脅威アクターがまさにこれを行った。Claude Codeを使って標的の偵察を自動化し、被害者のシステムからどのデータを窃取するかを決めたうえで、「窃取した財務データを分析して適切な身代金額を決定し」、「視覚的に強い不安を与える」「心理的に標的を絞った」恐喝メッセージを作成したのだ。ハッカーはAIの支援がなくてもすでにこうしたことを実行できるかもしれない。それでも、AIモデルとAIを活用したサイバー能力を組み合わせれば、ハッカーは広く存在するデータを高速かつ大規模に悪用できる。</p>
+<p>侵害の最終段階でも、プライバシー保護の不備がもたらす影響は再び表れる。ハッカーはシステム内にとどまったまま、閲覧しているデータにAIモデルを適用して内容を解析できる。あるいは、すべてのデータを抜き取り、後からAIモデルで分析して、その価値を見極めることもできる。レコーデッド・フューチャーは、サイバー脅威アクターがLLMを使って盗んだデータを迅速に処理・評価し、「何が機微な情報か、何が規制対象か、どの情報の公表を被害者が最も高い代償を払ってでも防ごうとするか」を特定していると指摘する。そもそも、これらのモデルがこのようにデータを処理できるのは、膨大な情報で訓練されているからだ。その多くは、関係者の同意なく収集され、訓練に使われたものである。</p>
+<p>ここでの教訓は、AIとサイバーセキュリティをめぐるリスクが、すべて従来からの問題にすぎないということではない。実際、AIが作戦の速度や規模をどの程度変えるのか、サイバーインシデントの攻撃主体を特定する手順や、その判断の信頼性にどのような変化をもたらすのか、また検知、事前の妨害、パッチ適用など、防御側にもどれほどの速度と規模が求められるのかについては、重要な未解決の論点がある。AIとサイバーの能力を組み合わせることで、すでに「能力の上限が引き上げられ、参入障壁が引き下げられている」ように見える。すなわち、最上位の脅威アクターは従来より高速で、大規模かつ高度な作戦を実行できるようになる一方、これまで高度な能力を持たなかったサイバーアクターの参入障壁も下がっている。</p>
+<p>むしろ教訓は、多くのAI関連の安全保障上のリスクが、実際には根本的な問いや構造的な問題に行き着くということだ。米国では分野横断的なプライバシー保護の不備が数え切れない人々に影響し、国内の法制度や政策でも何年も対処されてこなかった。その結果、米国とその政府機関、企業、国民は、AIを活用したサイバー脅威に対して著しく脆弱になっている。対応には、包括的なプライバシー保護策やデータ最小化の義務付けをはじめ、さまざまな措置が必要だ。しかし、まずはデータが広く入手可能であることが、AIを活用したサイバー脅威を著しく大きくしていると認識することから始めなければならない。</p>
+<p><em>ジャスティン・シャーマンは、ワシントンD.C.の戦略国際問題研究所（CSIS）情報・国家安全保障・技術プログラムの上級研究員（非常勤）である。</em></p>
+<p>説明：米国の深刻なプライバシー保護の不備により、大量の機微なデータがAIモデルやエージェントにさらされ、AIを活用したサイバー脅威が深刻化している。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-307.html"><img src="images/307.jpg" alt="" loading="lazy"><span><span class="rel-t">核秩序のルール：大国間競争時代の説明責任</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-306.html"><img src="images/306.jpg" alt="" loading="lazy"><span><span class="rel-t">中国の経済報復への新たなアプローチ</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-305.html"><img src="images/305.jpg" alt="" loading="lazy"><span><span class="rel-t">ベネズエラの政治移行を遅らせる大きな代償</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a><a class="rel" href="article-304.html"><img src="images/304.jpg" alt="" loading="lazy"><span><span class="rel-t">マイアミG20サミットの要点</span><br><span class="rel-m">CSIS　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/privacy-gaps-make-ai-cyber-threats-worse">https://www.csis.org/analysis/privacy-gaps-make-ai-cyber-threats-worse</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
