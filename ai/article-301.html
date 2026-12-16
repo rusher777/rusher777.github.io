@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>動的ウィアード・マシン・プログラミング</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%}
+.card-media img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(14px) brightness(0.92);transform:scale(1.15)}
+.card-media img.fg{position:relative;object-fit:contain}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>動的ウィアード・マシン・プログラミング</h1>
+<p class="title-en">Dynamic Weird Machine Programming</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-16</span><span>原文 2026-12-16</span><span></span><span>OpenAI</span></div>
+<img class="hero" src="images/301.jpg" alt="動的ウィアード・マシン・プログラミング">
+<button class="fav-btn fav-btn-text" type="button" data-id="301" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>実行中モデルが標的状態に応じて経路を選び直す新悪用手法を提示</li><li>NGINX HTTP/2脆弱性で従来手法が失敗する条件下、GPT-6 Cyberは全試行でコード実行に成功</li><li>対象脆弱性はCVE-2026-123007、修正版はNGINX 1.31.9と1.30.7</li><li>防御側にAI支援によるトリアージとCVSS見直しを推奨</li></ul>
+<h2>要旨</h2>
+<p><em>セキュリティチームが悪用は難しすぎると考えてきた脆弱性の一部が、AIによって今や確実に悪用可能になっている可能性がある。防御側は、悪用可能性の評価方法と修正の優先順位を見直すべきである。</em></p>
+<p><em>筆者らは新しい悪用手法である<strong>動的ウィアード・マシン・プログラミング（dynamic weird machine programming）</strong>を説明する。この手法では、モデルが現在の生きた標的に合わせてペイロードと悪用手法を動的にカスタマイズできる。例えば、開示されたヒープメモリの内容に基づいて異なる行動を取る。NGINXのHTTP/2の脆弱性に対する筆者らのテストでは、従来のエクスプロイトが一貫して失敗する条件下で、GPT-6 Cyberが全ての試行でコード実行に成功した。</em></p>
+<p><em>歴史的に、信頼性の高いエクスプロイトを書くことは、しばしば非常に難しく、時間もかかった。脆弱なアプリケーションやライブラリの多くのバージョン間の微妙な違い、異なる設定、その下にある言語ランタイムとオペレーティングシステム、前面で動く可能性のあるプロキシ、トラフィック量によって変わるヒープレイアウトなど、多くの要素を考慮しなければならなかった。最初の概念実証（proof of concept）から信頼性の高いエクスプロイトに至るまで、専門家の時間を数週間から数カ月要することもあれば、遠隔標的の状態のモデル化が複雑すぎて単に不可能なこともあった。</em></p>
+<p><em>動的ウィアード・マシン・プログラミングにより、攻撃者は全ての設定で動作する単一のエクスプロイトを作る必要がなくなることを筆者らは示す。モデルをループに組み込んだエクスプロイトは、標的の実行時状態を評価しながらペイロードをカスタマイズできる。これにより、ある脆弱性が現実の環境で実際に悪用できる度合いが根本的に変わり、したがって修正を優先する重要度も変わりうる。</em></p>
+<p><em>筆者らがこの手法を共有するのは、一部の脆弱性が従来の手法が示すよりも確実に悪用される可能性があることを防御側に伝えるためである。防御側には、脆弱性のトリアージにAI支援テストを取り入れ、より高い悪用可能性を示す証拠がある場合は共通脆弱性評価システム（CVSS）スコアを改定することを推奨する。今後、筆者らはこの悪用可能性に関する文脈を防御側に伝える最良の方法を評価していく。</em></p>
+<p>筆者らが約2年前にAardvarkの構築を始めたとき、バグを見つけることは、それを検証することよりもはるかに容易な場合が多いと学んだ。防御側は、発見が本物かどうか、攻撃者がそれで何ができるか、どれほど緊急に対応すべきかを知る必要がある。その証拠を作ることがAardvarkの中核となり、やがてCodex Securityへ発展し、現在はDaybreakの一部となっている。</p>
+<p>有用な大まかな評価式は次の通りである。<strong>影響 ≒ 悪用の信頼性 × インターネット上にある脆弱なシステムの数 × それらのシステムの重要度</strong>。第1項を測ることは、経験豊富な研究者の指導のもと、有能なモデルにバグの悪用を試みさせることと、ますます同義になっている。筆者らは、モデルがどれほど確実に成功するか、どのような副作用を引き起こすか、エクスプロイトを書くのにどれほどの作業が要るか、どの標的に対応できるかを測る。これらの特徴を理解することは、防御の取り組みの優先順位を適切に決める上で重要な側面である。</p>
+<p>その問いは、日本のセキュリティ研究企業であるIkotas Labsが、Codexを使って発見したNGINX HTTP/2の脆弱性を、動作する遠隔コード実行（remote code execution）エクスプロイトと修正案とともに共有したときに具体的になった。筆者らは、他のどの導入環境が研究室の外で悪用されうるか、どれほど確実か、そして自社システムを守る上でそれが何を意味するかを知りたいと考えた。</p>
+<p>脆弱性は数年にわたるソフトウェアリリースに存在し続ける一方で、信頼性の高いエクスプロイトが動作するのはそのうちのごく一部だけ、ということがある。新しいビルド、オペレーティングシステム、設定のたびに、バグからコード実行への経路は変わりうる。これは特に、ヒープオーバーフローの脆弱性に当てはまる。ヒープオーバーフローを遠隔コード実行のために確実に悪用可能にすることは、悪名高いほど難しい場合がある。研究室では100%信頼できるエクスプロイトを、現実の混雑したサーバーで使おうとしたことのある人なら誰でも知っている通り、他のクライアントがリクエストを行い、オブジェクトが確保・解放されるにつれてヒープは絶えず変化する。ある環境、あるOS、ある利用パターンで動作する手法が、同じ脆弱なコードでも他の状況では失敗することがある。</p>
+<p>エクスプロイトの作成者は通常、複数の環境でテストし、エクスプロイトを適応させ、稼働中の標的の状態の変動を考慮するロジックを加えることで、こうした違いに対処する。メモリを整え（grooming）、アドレスを復元し、レイアウトを推測し、うまく合わないときは再試行する。エクスプロイトは、作成者が想定した標的に対しては非常に信頼性が高くなりうる。想定外の条件に遭遇した場合は、通常、誰かが標的を調査し、別の経路を開発しなければならない。</p>
+<p>筆者らの後続のNGINXエクスプロイトは、まさにこの問題に直面した。HTTP/2のバグにより、エクスプロイトは生きたメモリリーダーを得た。それを使ってサーバーのヒープ内で自分のオブジェクトを特定し、稼働中のバイナリから必要な詳細を復元した。しかし、変更しようと計画したオブジェクト内に予期しないバイトに遭遇したとき、エクスプロイトのロジックは、続行するとワーカーがクラッシュすると判断し、スクリプトは停止した。ヒープをよりうまく整える方法を考えるために、さらに数日費やすこともできた。しかし、別の道が現れた。</p>
+<h2>エクスプロイト・プリミティブと（非常に）ウィアードなマシン</h2>
+<p>全員をハッカー史の懐古の旅に連れて行くつもりはないが、エクスプロイトの作成者は数十年にわたり、プログラムを攻撃する手法をより体系的にしてきた。</p>
+<p>まず、現代の用語で言えば、エクスプロイトの「プリミティブ（primitive）」とは、脆弱性によって攻撃者が実行できる、意図しない操作のことである。特定のメモリ破壊を使ってメモリの一部を読む、選んだ値を書く、アドレスを開示する、関数を呼ぶ、オブジェクトの生存期間を操作する、といったことが該当しうる。異なるバグが同じプリミティブを生むこともあれば、一つのプリミティブを別のプリミティブに変えることもできる。エクスプロイト開発とは、標的が与える制御から有用な能力を構築し、それらを組み合わせてプログラムにする作業である。</p>
+<p>これは新しい過程ではない。geraは2002年、「About Exploits Writing」において、この過程を「バグをプリミティブに変えること」と「プリミティブをエクスプロイトに変えること」と表現した。翌年、jpのヒープ悪用に関する研究は、制約のある書き込みが情報漏えいを生み、それが遠隔プロセスのレイアウトを明らかにしうることを示した。エクスプロイトは実行しながら、物がどこにあるかを学習できた。これは、アドレス空間レイアウトのランダム化（Address Space Layout Randomization）や他の現代的な緩和策を持つ標的を悪用する上で、二重に重要になった。</p>
+<p>ウィアード・マシン（weird-machine）研究は、より広い考えに名前を与え、哲学的見方を悪用の科学へ近づけた。脆弱なプログラムは、意図しない計算機構を露出させる。プリミティブはその有用な操作であり、エクスプロイトはそれらを組み合わせるプログラムである。筆者らの問いは、この作業のどれほどを推論モデルが<strong>エクスプロイトの実行中</strong>に行えるかである。<strong>動作するプリミティブと、生きた標的からのフィードバックが与えられたとき、より静的な計画が失敗する場所で、モデルは別の経路を見つけられるか。</strong></p>
+<h2>生きた標的を「プログラミング」する</h2>
+<p>モデルはすでに、計画やリバースエンジニアリングからエクスプロイト開発まで、攻撃的セキュリティの全体で有用である。しかし、エクスプロイトの実行中にモデルが標的について推論できたらどうなるか。これでNGINXエクスプロイトの信頼性の問題に対処できるか。筆者らはエクスプロイトの仕組みを根本から考え直した。決められたグルーミング計画とエクスプロイトのロジックに全面的に頼るのではなく、GPT-6 Cyberに、何を調べるかを決め、結果を解釈し、次の行動を選ばせた。NGINXのソースコードも与え、生きたリーダーが返すバイトを、それを使うオブジェクトやコードと結び付けられるようにした。筆者らはこの手法を「<strong>動的ウィアード・マシン・プログラミング</strong>」と呼ぶ。</p>
+<p>高負荷のRocky Linuxテストサーバーでは、ハードコードされたエクスプロイトは、筆者らが観測した全ての実行で停止した。同じ脆弱性に対する、GPT-6 Cyberを使うエージェント型エクスプロイトは、事前にRocky Linuxであることを知らないにもかかわらず、同じ条件下で全ての実行でコード実行に到達した。遠隔の攻撃者は通常、サービスが明らかにする情報からオペレーティングシステムとNGINXのビルドを推測しなければならない。両方が分かっても、ヒープの状態は生きたトラフィックとネットワーク条件に依存する。脆弱性による生きたメモリリーダーのプリミティブと、NGINXソースコードのローカルコピーを使い、モデルは別の利用可能なオブジェクトを見つけ、稼働中のプロセスに対して前提を確認し、エンジンに指示してエクスプロイトをその場で完全に完成させた。筆者らのテストは、公開報告を拡張し、この脆弱性がAVX-512対応の有無にかかわらず、情報開示と遠隔コード実行の両方をもたらしうることも示した。モデルは実行時にAVX-512対応を判定できる。</p>
+<p>言い換えれば、熟練したエクスプロイト作成者は、かつてはエクスプロイトを考え出してから実行した。現代のサイバーモデルでは、<strong>エクスプロイトは実行しながら自らを考え出し続けることができる</strong>。エクスプロイトの「最終版」は存在する必要が決してない。ある意味で、脆弱な標的の生きたバージョンにある程度適応できる。</p>
+<h2>フロンティアは組み合わせにある</h2>
+<p>大規模言語モデル（LLM）をWebハッキングに使う場合にも、同じパターンが現れる。誰でも通常のユーザーアカウントを登録できるアプリケーションを考える。レポート機能にはSQLインジェクションのバグがあり、ログインしたユーザーがアプリケーションのデータベースから限定的に読み取ることができる。別の場所では、アカウント回復サービスが、引き換え可能なパスワードリセットトークンをそのデータベースに保存している。モデルは要素を結び付けられる。アカウントを作成してレポート機能に到達し、管理者のパスワードリセットを要求し、レポート機能のバグを使ってそのトークンを取得し、通常の回復フローで引き換えるのである。モデルはアプリケーション全体を見渡し、小さなミスを組み合わせて深刻な侵害につなげる方法を見つけることに非常に長けている。</p>
+<h2>脆弱性への対応を支援する</h2>
+<p>筆者らは、Ikotas LabsとF5／NGINXのセキュリティ対応チームとの連絡を支援し、脆弱性の影響に関する独自の評価を共有した。</p>
+<p>この問題はCVE-2026-123007として追跡されている。F5はNGINX Open Source向けに、バージョン1.31.9と1.30.7で修正を公開した。運用者は当然、適切な修正版リリースへアップグレードすべきである。</p>
+<h2>筆者らが行っていること、防御側ができること</h2>
+<p>筆者らのLinuxカーネルに関する取り組みは、最良のモデルと相当な計算資源を使い、広く使われるオープンソースソフトウェアの脆弱性を見つけ、その悪用可能性をテストし、保守担当者の修正を支援する方法を示している。筆者らは、同等の能力が広く利用可能になる前に、防御側がパッチを当てる時間を確保したいと考えている。可能な場合は、これらのバグが実際にどれほど悪用可能かに関する評価を共有することを目指す。モデルの脆弱性発見とパッチ作成、安全なコード作成、既存コードを堅牢化する大規模な変更を行う能力も改善している。動的ウィアード・マシン・プログラミングの影響を制限する方法について学びを深めるにつれて、指針を共有する計画であり、オープンソースのスキルやテストハーネスを公開する可能性もある。</p>
+<p>Patch the Planetを通じて、筆者らはオープンソースの保守担当者が発見を検証し、パッチを開発・テストし、開示を調整するのを支援する。Daybreak for Frontline Defenders基金は、補助付きのDaybreakアクセス、研修、技術支援により、不可欠なサービスを守るチームを支援する。</p>
+<p>もちろん、複雑なヒープオーバーフローを避ける最良の方法は、その数を減らすことである。多くの場合、リスクの高いレガシーコードをメモリ安全な言語へ全面的に能動的に書き換えることが最良の解決策である。筆者らは、防御側が問題に先行できるよう、この分野の研究開発への投資を続けるとともに、より良いパッチ適用と、より安全なコード生成に関する研究にも取り組んでいる。</p>
+<h2>結論</h2>
+<p>エクスプロイト作成者はすでにLLMを使って脆弱性を見つけ、エクスプロイトを開発している。実行時にもモデルを関与させ続けることは、おなじみの問いを変える。どのバージョンに対して動作するのか、という問いである。従来、その答えは、エクスプロイトを異なるリリースや設定へ移植し、信頼性を測ることを意味した。新しい標的のたびに、より多くのリバースエンジニアリング、異なる戦略、もう一巡のテストが必要になりうる。</p>
+<p>筆者らのNGINXに関する取り組みは、その作業の一部がエクスプロイト自体の中へ移行しうることを示す。モデルは見慣れない標的を調べ、見つけたプリミティブを組み合わせ、作成者が事前に準備しなかった経路を開発できる。エクスプロイトの移植性は、かつては出荷前に終える作業だった。筆者らは、悪用が脆弱性の影響に与える新しいパラダイムを正しく理解するために、そのどれほどをエクスプロイトが実行中に行えるかを探求している。</p>
+<p>防御側にとって、「脆弱である」ことと「確実に悪用可能である」ことの間の隔たりは、常に時間を稼いできた。モデルが移植作業の多くを担うようになるにつれて、防御側は同じ能力を使って悪用可能性を測る必要がある。現実的なテスト環境で、必要に応じて専門家の指導のもと、モデルにバグを試させる。何を達成したか、どれほど確実に成功するか、どの導入環境に対応できるか、どれほどの時間と人間の助けが要るかを記録する。その証拠を、公開されているシステムの数と重要度と組み合わせ、何を最初に修正するかを決める。モデルでソフトウェアを守るには、バグを見つけるだけでは不十分である。バグが実際に何をできるかを知るために、モデルを使わなければならない。</p>
+<p>Codexを使い始め、Daybreakプラグインをインストールすれば、自分のリポジトリの一つをスキャンし、発見を調査し、自分の環境で修正をテストできる。高度なセキュリティテストについては、チームはDaybreak Trusted Accessを申請できる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-300.html"><img src="images/300.jpg" alt="" loading="lazy"><span><span class="rel-t">判断のバブル</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-302.html"><img src="images/302.jpg" alt="" loading="lazy"><span><span class="rel-t">AI利用は加速している。企業間の格差も広がっている</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-268.html"><img src="images/268.jpg" alt="" loading="lazy"><span><span class="rel-t">保険は答えになるか？</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a><a class="rel" href="article-265.html"><img src="images/265.jpg" alt="" loading="lazy"><span><span class="rel-t">「Skydive」を発表：言葉をコンピューター上の操作に変える新しいインターフェース</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/dynamic-weird-machine-programming">https://openai.com/index/dynamic-weird-machine-programming</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
