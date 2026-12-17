@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ボットがインターネットを乗っ取った。データがそれを裏付けている</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ボットがインターネットを乗っ取った。データがそれを裏付けている</h1>
+<p class="title-en">Bots have taken over the internet. The data confirms it</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>Amit Katwala</span><span>Artificial intelligence</span></div>
+<img class="hero" src="images/313.jpg" alt="ボットがインターネットを乗っ取った。データがそれを裏付けている">
+<button class="fav-btn fav-btn-text" type="button" data-id="313" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>クラウドフレアの年次レビューで、ボットが初めて人間を数で上回り、HTTPリクエストの約5件に3件がボット由来だった</li><li>身元を明かすクローラーの中でグーグルのトラフィックの割合は1月の37％から11月の26％へ低下し、AI訓練用データ収集ボットが検索クローラーをほぼ追い抜いた</li><li>アンソロピックのクロードは9月にチャットGPTを追い抜き、第4四半期に入ってこれまでのところ、AIエージェントのリクエストの平均50％を占めている</li><li>2026年最大のニュースの瞬間は11月4日、前日の米国選挙で民主党が下院と上院を取り戻したことが示された場面で、ニュースサイトへのトラフィックが通常より94.7％増加した。8月12日の日食ではアイスランドでトラフィックが47％減少した</li><li>スターリンクは114の国と地域で最大手5社の一つとなった一方、全接続リクエストの半分を担うネットワークは約90に集中している</li></ul>
+<p>インターネットはこれまでになく賑わっている。だが同時に、ひどく寂しくも感じられる。その理由は、ボットが初めて人間を数で上回ったことにあるのかもしれない。</p>
+<p>これは、グローバルなインターネット企業クラウドフレア（Cloudflare）がまとめた最新の年次<a href="https://radar.cloudflare.com/year-in-review/2026">レビュー</a>の主要な調査結果である。世界全体の閲覧履歴を対象にした、いわばスポティファイ（Spotify）の「Wrapped」のようなものだ。クラウドフレアは世界最大級のコンテンツ配信ネットワーク（CDN）を運用している。ウェブ利用者とウェブサイトの間に位置する同社は、オンラインで誰が何を見ているかを調べるうえで、他にない視点を持っている。「グローバルなネットワークを持ち、インターネットのトラフィックの20％を担っていることで、結果的に人間の関心の兆候を数多く目にすることになります」と、<a href="https://radar.cloudflare.com/">クラウドフレア・レーダー（Cloudflare Radar）</a>の責任者であるライ・イー・オールセン氏は語る。</p>
+<p>インターネットにおけるボット軍団の優位は、ウェブがどう変わりつつあるかを示すこのレビューの調査結果の一つにすぎない。どのバイラルなトレンドが本当に世界中に広がったのか、そして人々が数分間ブラウジングをやめるきっかけとなったものは何か。読み進めてほしい。</p>
+<h2>ボットを送り込め</h2>
+<p>クラウドフレアは夏に初めて、独自のボット検出アルゴリズムによれば、HTTPリクエストの約5件に3件が人間ではなくボットからのものだったと明らかにした。</p>
+<p>そうしたボットのうち、特定可能なもののうち最大のグループは、実はグーグル（Google）から来ていた。同社は今も、数々のAI機能の陰で検索エンジンを運営しており、数十年にわたって行ってきたように、ウェブサイトをインデックス化するために検索クローラーを使っている。しかし、そのトラフィックの割合（身元を明かすウェブクローラーの中での割合）は1月の37％から11月には26％へ低下した。その間、オープンAI（OpenAI）とアップル（Apple）からのボットトラフィックが急増した。クラウドフレアによれば、ボットを目的別に分類したところ、際立った傾向が浮かび上がった。検索クローラーは、AIモデルを訓練するためのデータを求めてウェブを巡回するボットに、ほぼ追い抜かれつつあるという。</p>
+<p>人間のトラフィックも増加した。したがって、オンラインで人々がボットに取って代わられているわけではない。実際、AIエージェントの利用が増えるにつれ、そのボットトラフィックの多くは、結局のところ人間に代わって行われている可能性もある。休暇の予約で1人の人間が5つのウェブサイトを訪れる代わりに、1000台のボットが格安ホテルを求めてウェブを探し回るようになるだろう。「ボットは単に悪いものでも良いものでもありません。人々はますます、人間が行うようなことを、人間に代わってボットに行わせたいと望むようになっています」とオールセン氏は言う。</p>
+<p>そうしたエージェントのうち、ますます多くをアンソロピック（Anthropic）が運用している。クロード（Claude）は9月にチャットGPT（ChatGPT）を追い抜き、今年第4四半期に入ってこれまでのところ、AIエージェントのリクエストの平均50％を占めている。</p>
+<h2>現実世界は今も重要である</h2>
+<p>ウェブトラフィックから判断すると、今年世界で最大の話題は、終わりのない連続ドラマである米国政府だった。クラウドフレアは、世界中のニュースサイトに対する人間のHTTPリクエスト量が、同じ時間帯と比べて週ごとにどう変動したかを追跡し、最大の急増を探すことで、2026年最大のニュースの瞬間を特定しようとした。</p>
+<p>その結果、11月4日、前日の選挙で民主党が下院と上院の両方を取り戻したことが初期の結果で示されると、ニュースサイトへのトラフィックはほぼ倍増し、通常より94.7％増加したことが分かった。他の上位9つの瞬間のうち6つは、イランでの戦争に関連していた。この紛争の推移は、人々のウェブ訪問にも表れていた。当初、人々は旅行の混乱に関する情報を求めてアルジャジーラ（Al Jazeera）とフライトレーダー（FlightRadar）を訪れた。次に石油と金の価格を追跡するサイトを訪れ、最後に運航が再開されると<a href="http://booking.com">Booking.com</a>のような旅行サイトを訪れた。</p>
+<p>対照的に、8月12日にはインターネットトラフィックにまれな静けさが見られた。日食が欧州の広い範囲を横断し、皆既日食の経路がアイスランド、スペイン、ポルトガルを通過した日である。インターネットトラフィックはポルトガルで29％、スペインで36％、アイスランドで47％減少した。「これは純粋に、人々が外に出て眺めていたからです。太陽を直接見ていなかったことを願いますが、デバイスは見ていなかったのです」とオールセン氏は言う。</p>
+<p>文化的な出来事もウェブトラフィックを形作った。クラウドフレアは、グランド・セフト・オートVI（Grand Theft Auto VI）の深夜発売を追跡できた。それは日食のようにタイムゾーンを横断し、プレイステーション（PlayStation）のダウンロードサーバーへのアクセス急増を引き起こした。また、チャットGPTに「あなたが私について知っているすべてのことに基づいて、私と私の仕事の似顔絵を作って」と頼む流行は、世界210カ所でトレンドになった。</p>
+<h2>インターネットは今も作り替えられている</h2>
+<p>誕生から数十年が経っても、インターネットは今も作り替えられている。しかも、必ずしも良い方向ではない。良い面では、クラウドフレアのデータは、遠隔の島々や、以前は国家が独占していた場所に、より良いインフラとより多くの競争が到来し、ウェブへのアクセスが新しい地域に広がっていることを示している。イーロン・マスク氏のスターリンク（Starlink）は現在、114の国と地域で最大手5社に入るウェブプロバイダーの一つとなっている。2026年初めの84の国と地域から増加した。</p>
+<p>だが、アクセスは民主化された一方で、ウェブの多様性は打撃を受けた。クラウドフレアは、インターネット上の数万のネットワークのうち、すべての接続リクエストの半分を担っているのは約90にすぎないことを発見した。アマゾン・ウェブ・サービス（Amazon Web Services）のようなプラットフォームが、より大きな市場シェアを奪っているためである。これには、調整やセキュリティアップグレードの展開のしやすさという点で、良い影響もあるかもしれない。クラウドフレアのデータは、ウェブトラフィックのかなりの部分、しかも増え続けている部分が、現在は耐量子暗号（ポスト量子暗号）標準によって保護されていることを示している。しかし、最近目にしてきたように、一つのプロバイダーで問題が起きれば、あるいは実際、クラウドフレア自体に<a href="https://www.independent.co.uk/tech/cloudflare-down-chatgpt-google-meta-b2867578.html">問題</a>が起きれば、ウェブの広大な部分が一度に停止しかねないということも意味している。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-246.html"><img src="images/246.jpg" alt="" loading="lazy"><span><span class="rel-t">医師たちは自分のAIクローンを作り、時給500ドルを受け取っている</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-15</span></span></a><a class="rel" href="article-126.html"><img src="images/126.jpg" alt="" loading="lazy"><span><span class="rel-t">2030年のAI破滅を描いた報告書「AI 2027」――予測どおりに進んでいるか検証した</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-10</span></span></a><a class="rel" href="article-88.html"><img src="images/88.jpg" alt="" loading="lazy"><span><span class="rel-t">『Pokémon Go』の生みの親が、現実世界を映し出すAIモデルを開発した</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-09</span></span></a><a class="rel" href="article-269.html"><img src="images/269.jpg" alt="" loading="lazy"><span><span class="rel-t">AIはロボットに考えることを教えた。今度は動くことを学ばせる番だ</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/">https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
