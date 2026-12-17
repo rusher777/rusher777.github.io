@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIショッピングは不具合だらけで煩雑だが、ビジネスには好都合かもしれない</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIショッピングは不具合だらけで煩雑だが、ビジネスには好都合かもしれない</h1>
+<p class="title-en">AI shopping is glitchy, messy, and maybe great for business</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>Mia Sato</span><span></span></div>
+<img class="hero" src="images/335.jpg" alt="AIショッピングは不具合だらけで煩雑だが、ビジネスには好都合かもしれない">
+<button class="fav-btn fav-btn-text" type="button" data-id="335" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>AmazonはPerplexityやClaudeなどのAIエージェントを遮断し、銀行や航空会社などもプライバシーや規制を理由に追随している</li><li>エージェント経由の取引はまだ極めて少なく、Uberが第三者エージェントから受けた配車は第3四半期に4件、Uber Eatsの注文もハロウィーンの週に約500件だった</li><li>一方で購入前の調査へのAI活用は拡大し、ShopifyではAI由来の流入が前年比2.6倍、AI検索からの注文が3.3倍になった</li><li>Walmartのチャットボット利用者は1注文当たりの支出が40％多く、TargetでもAIチャット利用者の購入転換率は約2倍とされる</li><li>AIエージェントの当面の効用は買い物の煩雑さを解消することより、注文額や転換率を高めて消費を加速させることにある</li></ul>
+<p>エージェントは私たちに代わって何でもやってくれるはずだった。買い物もその一つである。しかし現実ははるかに複雑である。</p>
+<p>企業家精神は、1916年9月、テネシー州メンフィスに開店した新しい食料品店で息づいていた。そこでは、最初のピグリー・ウィグリーの開店に合わせて、新しい買い物の方式が導入された。客は通路を歩き、店の品ぞろえを吟味し、自分で食料品を選んで手に取った。それまで、私たちが理解するような食料品の買い物は、通常は店員が行っていた。店員が客に代わって実際に食料品を集めていたのである。今では当たり前に思えるが、当時は革命的だった。リサ・C・トルバートが著書『Beyond Piggly Wiggly: Inventing the American Self-Service Grocery Store』で書いているように、店員が担うカウンター方式からセルフサービスへの転換は利益を生んだ。店はより多くの商品を売り、運営費を削減することで、利益をほぼ4倍にした。ピグリー・ウィグリーはチェーンとなり、全米に拡大した。人々は、エージェントに代わりに買い物をしてもらうより、自分で食料品を選ぶことを実は好むのだと分かったのである。</p>
+<p>それから1世紀以上が過ぎ、私たちはお金の使い方の新しいパラダイムの夜明けにいる可能性がある。ただし今回は逆向きである。小売業者、決済処理業者、AI企業は、買い物という行為をボットに委ねる未来を提案している。「エージェント型」のAIシステムが、妻への完璧な贈り物を求めてウェブを探し回り、子ども向けのおもちゃを比較し、テキストの指示でピザを注文し、休暇の航空券の購入手続きまで完了させるというのである。ビル・ゲイツは2023年、エージェントが代わりにやってくれるのだから、もう二度とAmazonを訪れることはなくなると述べた。OpenAIの最高経営責任者（CEO）であるサム・アルトマンは、2025年9月にアプリ内決済機能を導入した際、自分は「今やたいていChatGPTから物を買っている」と述べた（同社は数か月後にその機能を終了した）。マーク・ザッカーバーグは、毎週のベーキング実験の材料を注文する際にエージェントが娘とのつながりを助けてくれると述べた。AIのある未来があるとすれば、買い物はその大きな部分を占めるように思える。2026年は、私たちの残りの人生の始まりになるはずだった。私たちは皆、文句も言わず、無給で、常時働くパーソナルショッパーまで、あとプロンプト一つというところにいる。</p>
+<p>AIショッピングのデモほど現実は滑らかではない</p>
+<p>しかし現実は、AIショッピングのデモほど滑らかではなかった。まず、テクノロジー企業は、実地に移る段階（言い換えれば、ショッピングカートが売り場に接する段階）で、競合する優先事項が数多くあることに気づいている。商品やサービスを提供する小売業者やブランドには、定期購入を売りたい、決済時に顧客に追加購入を勧めたい、広告を見せたいといった自らの利益があり、エージェントはそれらを妨げる。こうした力学により、電子商取引（EC）最大手のAmazonは、AIエージェントが自社サイトを閲覧し買い物することを遮断した。最初はPerplexityで、これは法廷闘争にまで発展した事例である。その後、注目すべきことにClaudeが続いた。</p>
+<p>実のところ、他の多くのウェブサイトも第三者のエージェントを遮断する動きに出ている。Amazonのような小売業者にとどまらず、銀行や航空会社のようなサービス提供者も、プライバシーや規制上の懸念を理由に同じことをした。AIエージェントが他の小売業者にアクセスできるかどうかも不安定で、eBayやTargetでは、ある日は入れるのに翌日にはサイトへのアクセスを制限される。AmazonのCEOであるアンディ・ジャシーは、同社は第三者のエージェントと協力することに前向きだが、それは顧客体験が良好で、Amazonが「価値の公正な交換」を得られる場合に限ると述べた。しかし当面、多くの利用者は、自分ならするような形で物を買うことすらできないエージェント型システムに甘んじており、人間よりも速く、簡単に、あるいは効率的に買えるという状況にはほど遠い。The Vergeは、ブラックフライデーやサイバーマンデーのような注目度の高い買い物期間でさえ、エージェント型の決済は煩雑で不満の多い体験だったことを確認した。</p>
+<p>買い物エージェントの技術的能力と、お金を使う立場の人間が少なくとも現時点で進んでやろうとすることの間には、ある種の不一致もある。これまでのところ、エージェントが実行した取引の件数について公表された数字は乏しい。Uberは、第3四半期に第三者のエージェントから受けた配車はわずか4件だったと述べた。Uber Eatsの食品注文の数字も大差はなく、ハロウィーンの週にエージェント経由で入った注文は「約500件」だったと同社は述べた。私はAI商取引に早期に参入した複数の小売業者に、顧客がエージェントをどう使っているか尋ねたが、各社はエージェント経由で入った取引の件数の共有を断った。ブラックフライデーやサイバーマンデー後の勝利宣言の中で、その数字が目立って欠けていた。</p>
+<p>繰り返し聞かれるのは、私たちはまだこの進化の初期段階にいるということである。Shopifyのプロダクト担当ディレクターであるアーロン・グレイザーは、第3四半期にShopifyが、顧客がAIに自分の代わりに何かを購入させる実験を初めて確認し、その件数は少ないと述べた。コンサルティング会社のUSTは、米国の年末商戦期に、AIエージェントが自律的に完了させる購入は総売上の1パーセントの何分の一かにとどまると推定した。</p>
+<p>ある意味、現代の買い物環境は、人間が利用可能な品ぞろえを理解するのを助けるエージェントのようなものを、ほとんど必要としている。それほどECのエコシステムは広大である。人々が選べるブランド、商品、定期購入、サービスは際限なく流れてくるようであり、それらへの関心を引くために作られた広告素材の山も存在する。一人の人間が仕分けするには、あまりに雑多である。</p>
+<p>その結果、少なくとも頻度を増しながら起きているように見えるのは、買い物の調査へのAIの活用である。膨大な商品カタログをAI商取引に開放したShopifyはThe Vergeに対し、AIが牽引する加盟店への流入は前年比2.6倍となり、AI検索からの注文は3.3倍になったと語った（ただし同社は基準となる数字は示さなかった）。全米小売業協会の調査では以前、世代を問わず買い物客のほぼ半数が、年末の買い物にAIを使う計画だと分かった（そのうち、実際に物の購入にAIを使うと述べたのはわずか6パーセントだった）。</p>
+<p>Shopifyのグレイザーは「買い物客の行動に見られるのは、人々の検索の仕方の変化だ」と述べた。「買い物客は商品名を挙げるのではなく、解決したい問題を説明し、AIがそのために作られた特定の商品と結びつけている。ShopifyでAIに帰属する購入の4分の3は、上位100カテゴリー以外から来ており、特定のニーズを中心に築かれた独立系ブランドが、自らのために作られた顧客を見つけている」。グレイザーは、低刺激性の衣料品会社であるCottoniqueが、AI経由の売上を276パーセント伸ばしたと述べた。Wayfairの最高技術責任者（CTO）であるフィオナ・タンも同様に、同社は購入前の調査過程に「AIツールが組み込まれ始める」のを見ていると述べた。AIが買い物調査に不可欠な要素となり、YouTubeのレビューやWirecutter流のレビュー媒体、Redditのスレッドといったリソースを集約し、それらに取って代わるようになれば、地球上のあらゆるブランドが大規模言語モデル（LLM）に取り上げられ、推薦されたいと望むだろう。多くはすでにそれを試みている。</p>
+<p>ある意味で、AIエージェントは2020年代の消費主義と手を取り合う存在に感じられる</p>
+<p>エージェント経由で出される注文の数がまだ少なくても、行間を読めば一つのパターンが浮かび上がる。AIは人々に物を買わせること、あるいは少なくとも、すでに必要な物をより多く買わせることがかなり得意だというパターンである。今年最大級の消費者向けAIリリースの一つであるMetaのMuseの最も一般的な用途は買い物であり、利用者は平均200ドル超の品物を注文していると同社は述べた。Amazonの防御的なボット遮断から潜在的に大いに利益を得る立場にあるWalmartは昨年、Sparkyというアプリ内チャットボットを導入した。これは「1週間分の夕食を計画して」や「8歳の女の子の誕生日パーティーの用品を集めて」といったテキストのプロンプトから買い物リストを作成するものである。同社は8月の決算説明会で、Sparkyを使う顧客は従来の方法で買い物する顧客より1注文当たり40パーセント多く支出すると述べた。Targetは11月の決算説明会で、自社のAIチャット機能を使う顧客は他の買い物客の「約2倍の割合で購入に至る」と述べた。</p>
+<p>1910年代のピグリー・ウィグリーのようなセルフサービス店は、食料品の買い物を能動的で魅力的なものにした。商品の列が買い物客に衝動買いを誘った。ブランドが棚での注目を競う中で、包装が突然重要になり、新しい広告やマーケティングの取り組みが生まれた。今や消費者としての私たちの選択肢は、オンラインショッピングの時代に新たな高みに達し、通路も陳列棚も距離も、私たちの小売への欲望を制限しない。ある意味で、AIエージェントは2020年代の消費主義と手を取り合う存在に感じられる。この時代は選択肢があまりに広大で、息苦しく感じられるほどである。</p>
+<p>買う価値のある物を見つけるために雑多な物の中を仕分けする仕事を担うパーソナルアシスタントがいればありがたい。買い物が陥った煩雑さから精神的に距離を置くためにもである。ところが、AIの当面の明白な効用は、別のところにあるように見える。何らかの形で私たちの消費を加速させること、つまり注文の大型化や高い転換率などである。その意味で、AIエージェントの到来とピグリー・ウィグリーの到来は、おそらくそれほど違わない。売る物を持っている者にとっては、非常に良い知らせである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-333.html"><img src="images/333.jpg" alt="" loading="lazy"><span><span class="rel-t">AIエージェントはもっとシンプルになるべきだ――OpenAIの考え</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-331.html"><img src="images/331.jpg" alt="" loading="lazy"><span><span class="rel-t">グーグル、学校にAI要約の利用を強制する計画を撤回――FTCと10億ドルで和解</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-330.html"><img src="images/330.jpg" alt="" loading="lazy"><span><span class="rel-t">PhotoshopとLightroomで生成AIを無効化できるように</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-329.html"><img src="images/329.jpg" alt="" loading="lazy"><span><span class="rel-t">メタのAIスマートグラスでMuseと話せるようになる</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/report/1054844/agentic-shopping-bots-blockers-capitalism">https://www.theverge.com/report/1054844/agentic-shopping-bots-blockers-capitalism</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
