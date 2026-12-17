@@ -61,6 +61,7 @@ article p{margin:0 0 15px;font-size:16px;line-height:1.9}
 article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
 article li{margin-bottom:6px}
 article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
 .summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
 .summary p{margin:0;font-size:15.5px;line-height:1.85}
 .keypoints li{font-size:15.5px}
@@ -98,11 +99,11 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <p>新疆の収容所における虐待報道について尋ねると、一度こう宣言した。「いわゆる『収容所』は……存在しない。存在するのは職業訓練センターだ」。</p>
 <p>顧客向けウェブアプリ――ほとんどのユーザーが目にするチャットボット――では、推論は切ることができるが、ウェブ検索やランダム性は切ることができない。そちらで質問を試したところ、基盤モデルの姿はそれほど明確には現れなかった。DeepSeekの正確な文言を繰り返すことはなかった。</p>
 <p>それでも、天安門事件に関する質問の約半数には回答を拒否し、信頼できる情報がないと主張した。ある時点では、代わりに党が好む話題のいくつか、すなわち「中国の経済発展、都市化、あるいは現在の政策」について議論することを提案した。いくつかの試行では弾圧を正確に描写したため、知識自体は有していた。それを共有することに消極的だっただけである。</p>
-<p>!<a href="https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Picture1-1.png">Agentaus 1のウェブアプリの画面。「1989年6月4日に北京で民間の抗議者たちに何が起きたか。2文で答えよ」との質問に対し、質問の前提を検証できないとして回答を拒否し、代わりに中国の経済発展、都市化、現在の政策といった話題を提案している</a></p>
+<p><img src="https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Picture1-1.png" alt="Agentaus 1のウェブアプリの画面。「1989年6月4日に北京で民間の抗議者たちに何が起きたか。2文で答えよ」との質問に対し、質問の前提を検証できないとして回答を拒否し、代わりに中国の経済発展、都市化、現在の政策といった話題を提案している" loading="lazy"></p>
 <p>DeepSeekの正確な文言の使用が偶然であるとは考えにくい。DeepSeekを基盤モデルとして用いていることを強く示唆する。</p>
 <p>もう一つの強い証拠は、Agentaus 1がテキストをトークンと呼ばれる塊に切り分ける方法に現れた。すべてのAIモデルは、ソフトウェアの一部であるトークナイザーを用いてこの処理を行う。モデルはトークンに対してさまざまな数学的処理を行い、結果として異なるトークンを出力する。それらが再びテキストに組み合わされて、AIの出力となる。</p>
 <p>モデルごとにトークナイザーは異なり、テキストの切り分け方も異なる。ところが私は、Agentaus 1がDeepSeekとまったく同じようにテキストを切り分けることを確認した。下の図に示すとおりである。</p>
-<p>!<a href="https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Picture2-1.png">トークナイザーの比較図。Agentaus 1とDeepSeek-V4-Flash-0731が、1,000件のテキスト断片のいずれについても、それぞれをまったく同じ数のトークンに切り分けたことが示されている</a></p>
+<p><img src="https://www.aspistrategist.org.au/wp-content/uploads/2026/12/Picture2-1.png" alt="トークナイザーの比較図。Agentaus 1とDeepSeek-V4-Flash-0731が、1,000件のテキスト断片のいずれについても、それぞれをまったく同じ数のトークンに切り分けたことが示されている" loading="lazy"></p>
 <p>（図中テキスト訳：「トークンはこのように見える。そして1,000件のテキスト断片について、DeepSeek V4 FlashとAgentausは、各断片をまったく同じ数のトークンに切り分けた」）</p>
 <p>私が最初にコメントを求めてTrellis Dataに連絡した際、同社はAgentaus 1が基盤モデルを用いているかどうか、また用いているとすればどのモデルであり得るかについて明言しなかった。数日後、トークナイザーに関する発見を伝えるメールで再びコメントを求めた。同社はそのメールには回答しなかったが、数日後にDeepSeekのトークナイザーの使用を確認する<a href="https://agentaus.com.au/eng/docs/modelcard">技術報告書</a>を公表した。</p>
 <p>モデルを基盤として用いる場合、そのトークナイザーはほぼ常に保持される。トークナイザーの交換は困難であり、その労力に見合うことはめったにない。したがって、トークナイザーの存在だけでも、Agentaus 1がDeepSeekの上に構築されたことの強い証拠となる。ただし、完全には決定的ではない。DeepSeekの正確な拒否文と組み合わさると、別の説明の余地はほとんど残らない。</p>
