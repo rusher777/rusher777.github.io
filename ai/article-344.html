@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Gemini Titaniumでフロンティア・サイバー防御を前進させる</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Gemini Titaniumでフロンティア・サイバー防御を前進させる</h1>
+<p class="title-en">Advancing frontier cyber defense with Gemini Titanium</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-17</span><span>原文 2026-12-17</span><span>Raluca Ada Popa</span><span>Google</span></div>
+<img class="hero" src="images/344.jpg" alt="Gemini Titaniumでフロンティア・サイバー防御を前進させる">
+<button class="fav-btn fav-btn-text" type="button" data-id="344" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>サイバー防御向けフロンティアモデルGemini Titaniumを発表。承認パートナー向けの新階層Fairwind Beaconを通じて提供される</li><li>ChromeのChromiumコードベースで、競合モデルの5倍の検証済み脆弱性を発見し、未知の脆弱性140件を含む。パッチ品質は97%超のケースで他モデルを上回った</li><li>WizのRed Agentでは、370時間超の従来調査で重大な発見がゼロだった対象に対し、15分で未認証のクラウドアクセスに至るバイパスを達成した</li><li>早期テストに参加した5組の研究者が48時間で100件超のゼロデイを発見・報告し、すべて責任ある開示手続き中である</li><li>SEC-bench Proで92.2%（pass@1）、ExploitBench PLUSでChromeの任意コード実行63.5%、SRE-Benchで99.2%など、7つの基盤能力で最先端の成績を記録した</li><li>プロンプトインジェクション耐性ではGray Swanの新ベンチマークで攻撃成功率0.3%（ASR@15）と、従来の最良モデル比で7倍超の低減を達成した</li><li>価格は入力100万トークン当たり6ドル、出力100万トークン当たり30ドル。今後数週間でCodeMenderでも利用可能になる</li></ul>
+<h2>フロンティア・サイバー防御のためのGemini Titaniumを導入する</h2>
+<p>Gemini Titaniumは、サイバー防御において最先端の性能を持つ、当社のフロンティア・サイバーセキュリティモデルである。</p>
+<p>著者：Raluca Ada Popa（Google DeepMind、Distinguished Research Scientist）</p>
+<p>世界では人工知能（AI）を用いたサイバー攻撃が急増している。組織が重要システムを守る方法は、根本から変わりつつある。</p>
+<p>本日、当社はGemini Titaniumを発表する。サイバー防御において最先端の性能を持つフロンティア・サイバーセキュリティモデルである。Titaniumは、新しいFairwind Beacon階層を通じて、承認されたパートナーに提供される。Fairwind Beaconは、追加の審査と最も強固なセキュリティ管理を必要とする、専用の、より厳格に統制された階層である。これは、信頼できるパートナー向けの当社のサイバー防御プログラムであるFairwind Programの一部である。</p>
+<p>Googleにおいて、AIファーストの世界を守ることは、包括的な取り組みを意味する。脆弱性研究における数十年のリーダーシップと、数十億の利用者、開発者、企業を守ってきた多層防御のインフラを組み合わせることである。そこにGeminiモデルの強固な基盤が加わる。</p>
+<p>攻撃者がエージェントを使ってサイバー攻撃を自動化し始める中、標準的な防御ではもはや不十分である。Titaniumは、汎用モデルが安全に提供できる範囲を超えるために構築された。最も困難なセキュリティテストのワークフロー全体にわたり、エンドツーエンドのフロンティア性能を提供する。</p>
+<h2>Google社内とセキュリティ研究者によるGemini Titaniumの利用</h2>
+<p>当社は、Gemini Titaniumを一部のGoogleチームへの展開を開始した。自社の本番規模システムの回復力を高めるためである。また、毎日当社の製品に依存する世界中の数十億の利用者と組織を守るためでもある。</p>
+<ul><li><strong>Chromeに潜むブラウザのバグの発見と修正：</strong> Chromeのセキュリティチームは、当社の自動脆弱性発見・パッチ適用エージェントであるCodeMenderを使い、ChromiumのマルチプロセスC++コードベースでTitaniumをテストした。Titaniumは、同クラスの競合モデルと比べて5倍多くの検証済み脆弱性を発見した。Chromiumのマルチプロセスアーキテクチャ全体にわたる、より深い根本原因の推論も示した。従来のモデルが見逃していたコンポーネントをまたぐ欠陥を発見し、その中にはこれまで知られていなかった脆弱性140件が含まれる。パッチ適用では、Titaniumが生成したパッチは、テストした他の主要モデルよりも97%を超えるケースで高品質だった。Chromeチームの脆弱性の特定とパッチ適用のパイプラインは、2026年に2,000件を超えるセキュリティ修正を反映させた。Titaniumの統合により、このペースと品質はさらに加速する。</li></ul>
+<ul><li><strong>Wizによる実世界のAIペネトレーションテストでのGemini Titaniumの活用：</strong> Wizは、AIを活用したペネトレーションテスターであるRed Agentの中で、複雑で認可された環境を対象にTitaniumを評価した。Titaniumは、JavaScriptファイルの中に埋もれていた、これまで知られていなかった経路をたどった。内部プロキシの許可リストのバイパスを経由し、未認証のクラウドアクセスを可能にした。最初の手がかりから完全なバイパスまで、対象に対する1回の実行でわずか15分で到達した。一方、それ以前の370時間を超えるエージェントによる調査では、重大な発見はゼロだった。これらの結果を踏まえ、WizはTitaniumを本番ワークフローへの展開を進めている。進行中のRed Agentの拡張の一環である。ウェブアプリケーションのペネトレーションテストのためのスウォーム（群）機能も含まれる。また、WizのScan for Goodプログラムでも活用される。</li></ul>
+<ul><li><strong>Mandiant Consultingによる企業ネットワークの強化：</strong> 組織が、実際の攻撃者に発見される前に、企業情報技術（IT）に潜む弱点を特定し、解消できるようにするため、Mandiantは隔離されたテスト環境で、さまざまな模擬防御演習にわたりTitaniumを評価した。このモデルは、セキュリティ分析を高速化するため、単体のプログラムをバイト単位で99.05%近く再構築した。当社の従来のサイバーモデルでは1%未満だった。9台のコンピュータで構成されるカスタムのマルチドメイン・テストネットワークで、事前のアクセス権がない状態から開始した。37件の脆弱性がある環境で、Titaniumは2時間未満で既知の権限昇格経路のすべてを達成した。これはシニア・レッドチームの性能ベンチマークに匹敵する。</li></ul>
+<ul><li><strong>Google Security Operationsのチームによる脅威調査の加速：</strong> セキュリティ運用チームが大量のアラートを切り分け、複雑なインシデントを根本原因までたどれるようにするため、Google Security Operationsの製品チームは、実際の顧客アラートと模擬インシデントに基づく7つのSecOpsベンチマークでTitaniumを評価した。Titaniumは、実際の顧客アラートのベンチマークで85.2%、模擬の根本原因分析で79.9%という最先端の精度を達成した。実行速度は、従来の最高スコアのモデルより2.3倍超速かった。これらの結果を踏まえ、同チームはTitaniumをGoogle SecOpsのワークフローに導入する取り組みを進めている。顧客がアラートを切り分け、複雑で多段階の調査をより速く解決できるようにするためである。</li></ul>
+<h3>主要なセキュリティ研究者との協力による早期テストとフィードバック</h3>
+<p>早期テストプログラムを通じて、当社はTitaniumを48時間、5組の主要なサイバー研究者と研究グループに提供し、フィードバックを収集した。通常のテストセッションになるはずだったものが、結果として、彼らがTitaniumを使ってインターネット上の重要システムで100件を超えるゼロデイを発見し、報告することにつながった。すべての発見は、責任ある開示の手続きを進めている。</p>
+<p>&gt; 「Gemini Titaniumは、私が使う喜びを感じた中で、圧倒的に最も強力なサイバーセキュリティモデルである。モデルのベータアクセスを得るとすぐに、私は自分の仕事の中で最も難しい問題に向けた。他のフロンティアモデルを何週間も悩ませてきた問題である。2時間以内に、Titaniumはそれらすべてを解き、安定して洗練されたエクスプロイトを生み出した。以前直面していた問題に対する創造的で新しい解法を伴っていた。私は完全に圧倒された。」（Justin Gardner）</p>
+<p>&gt; 「Google DeepMindのモデルへのわずか12時間のアクセスで、当社のレッドチーミング演習は、ブラウザエンジン、OSカーネル、言語ランタイム、推論インフラにわたる重大なゼロデイを発見した。その攻撃的セキュリティ能力は際立っている。当社がアクセスした中で最も強力なフロンティアモデルをも上回る。」（Hacktron AI）</p>
+<p>&gt; 「私はGemini Titaniumにコードベースを与え、戻ってくると、半ダースの仮説を並行してテストし終えているのを見つけた。それぞれに独自のカスタムスクリプトがあった。何を捨て、何をさらに掘り下げるかを自ら判断し、その判断はたいてい正しかった。そのほとんどに私の関与はほとんど必要なかった。私が使った中で最も有能なセキュリティモデルであり、しかも僅差ではない。」（Ian Carroll）</p>
+<p>&gt; 「Google DeepMindのモデルを使った一晩の単一セッションで、当社のチームは、広く展開されている企業向けプラットフォームとネットワークインフラにわたり、複数の重大な認証前リモートコード実行（RCE）を発見した。他のフロンティアモデルではクラッシュさせるまでしかできなかったバグが、数時間で動作するエクスプロイトになった。」（Searchlight Cyber Labs）</p>
+<p>&gt; 「Gemini Titaniumには技術的な限界がないように思えた。私がこれまで使った中で、圧倒的に最も効果的で創造的なサイバーセキュリティモデルである。目標に対して容易に諦めることがなかった。インフラ全体で観察された振る舞いから得た新しいアプローチを用いて、定められたセキュリティ目標を達成する新しい方法を頻繁に発見した。ブラックボックステストとホワイトボックステストの両方で並外れて優れた性能を示した。補助コンポーネントの問題を組み合わせて、深刻で重大な脆弱性にする鋭い能力も備えていた。」（Sam Curry）</p>
+<h2>Fairwind Beaconの導入</h2>
+<p>強力なデュアルユース（両用）能力に見合う、相応の審査と安全対策を組み合わせるため、当社はFairwind Programに新しい階層を導入する。Fairwind Programは、信頼できるサイバー防御者向けの当社のプログラムである。</p>
+<p>Fairwind Beaconは、重要インフラの防御と専門的なセキュリティテストのために構築された新しい階層である。Gemini Titaniumのようなモデルが持つフロンティア・サイバーセキュリティ能力と、高度なガバナンス、より厳しい適格基準、高保証のテストのために設計された専用の安全対策を組み合わせる。アクセスは、これらの追加の審査基準を満たす、承認された重要インフラ事業者、同盟国政府、認可されたレッドチームおよびセキュリティ研究の提供者に限定される。</p>
+<p>当社の中核となるFairwind階層は、対象業種にわたり、審査済みの企業、アプリケーションセキュリティ（AppSec）およびセキュリティオペレーションセンター（SOC）チーム、防衛的セキュリティベンダーへの提供を継続する。脆弱性の発見と切り分け、脅威検出、コード監査、パッチ適用といった広範な防御ワークフロー向けに安全対策を構成したGeminiモデルを提供する。デュアルユースのペネトレーションテストとレッドチーミングに対する基本的な支援も提供する。</p>
+<p>Fairwind Programと階層の基準の詳細は、Fairwind Programのウェブサイトで確認できる。</p>
+<h3>重要な防御のための企業パートナーとの早期アクセスの共有</h3>
+<p>Google Cloud上の企業環境で継続的なセキュリティを可能にするため、Armadin、Chainguard、CrowdStrike、Fortinet、Menlo Security、Palo Alto Networks、SentinelOne、Snowflake、ZscalerといったFairwind Beaconのサイバー防御パートナーが、防御とレッドチーミングのワークフローでTitaniumをテストした。Titaniumは、上流のエクスプロイトチェーン全体の検証とパッチ適用を改善する。また、脆弱性研究とバイナリ解析を、遅く孤立した実験から、速度と幻覚（ハルシネーション）の負担なく、本番レベルの防御パイプラインへと自動化する。</p>
+<p>&gt; 「Armadinは、悪用可能なリスクを発見し修復するためにエージェントの群れを展開することで、世界最大の企業と組織を守る信頼を得ている。当社の評価において、Gemini Titaniumは世代を超えた飛躍を示す。当社がこれまでテストした中で最も強力なモデルである。Titaniumは、従来世代のモデルとは異なる動作をする。各ターンで、目標に向けてより大きく、より複雑で、より知的な一歩を踏み出す。複数の糸口を並行して追求する能力は、当社の非公開評価においてトークン当たりの性能で新記録を打ち立てた。Titaniumは防御者にとっての能力の段差的な変化を示す。当社はすでに、防御者に優位性を与えるためにこれを使用している。」（Armadin）</p>
+<p>&gt; 「良い知らせと悪い知らせがある。良い知らせは、TitaniumはChainguard Harnessで試した中で、コストから速度、結果の深さに至るまで、あらゆる面で最高のモデルだということである。悪い知らせは、当社がスキャンしたすべてのものについて、世界がここ数か月、最高のモデルで叩き続けてきたものについてさえ、修正すべきバグがはるかに多くなったということである。」（Chainguard）</p>
+<p>&gt; 「防御者にとって、時間こそが最大の優位性である。当社の早期テストでは、Gemini Titaniumは別のフロンティアモデルより60%超多くの脆弱性を、同等の精度で、およそ7倍速く発見した。カバー範囲、速度、精度のこの組み合わせこそが、当社がAIを使ってバランスを防御者側に傾ける方法である。」（引用カード。原文のテキスト抽出では発言者の氏名・組織名を確認できなかった）</p>
+<p>&gt; 「モデルを評価する際、当社はその発見の質と、確認された弱点1件当たりのコストを見る。当社の早期テストでは、Gemini Titaniumは複雑なソフトウェアの弱点を特定した。その発見は、当社がテストした他のモデルの発見と同等の質だった。検証された発見1件当たりのコストも競争力があった。」（引用カード。同上）</p>
+<p>&gt; 「クローズドソースのバイナリのリバースエンジニアリング、脆弱性の検証、自動パッチ適用にわたる当社のクリーンルーム評価では、Titaniumは、レイテンシがわずかな割合でありながら、フロンティアレベルのセキュリティの深さに匹敵した。技術的な主張を捏造することなく、複雑な自律エージェントのループをエンドツーエンドで確実に完了した。速度、精度、規律ある実行のこの組み合わせにより、AI支援の脆弱性研究は、孤立した実験から、継続的で本番レベルの防御へと移行する。」（引用カード。同上）</p>
+<p>&gt; 「複雑な実世界のアプリケーションに対する当社のテストでは、Gemini Titaniumは、脆弱性発見の深さと検証の質の両方で際立っていた。発見には証拠が伴う。当社のエンジニアは、直ちに修正できる、信頼度の高い問題を得られる。これにより、自社製品を強化し、企業向けソフトウェアを大規模に保護できる。」（Palo Alto Networks）</p>
+<p>&gt; 「Gemini Titaniumについて最も際立つのは、他のフロンティアモデルですでに監査したコードの中で、信頼できる新しい脆弱性にフラグを立てるのを見たことである。現在検証中である。」（SentinelOne）</p>
+<p>&gt; 「Titaniumは、当社がテストしたGeminiファミリーの中で最も強力なサイバーモデルである。優れた再現率（リコール）を示した。重大および高レベルの脆弱性の深刻度を正確に調整した。当社のベンチマークリポジトリに仕込まれたおとりのいずれにも引っかからなかった。当社は、Googleとのパートナーシップを深め続ける中で、これを自社の本番スキャンシステムにどう追加するかを検討している。」（引用カード。同上）</p>
+<p>&gt; 「当社の評価では、サイバー向けTitaniumは、深い防御研究とレッドチームシミュレーションの自動化において非常に印象的な性能を示した。当社がこれまでテストした従来モデルをはるかに上回る攻撃連鎖能力を示した。このモデルは、エージェントによるリスクの高まりの波から防御するために、セキュリティ実務者のツールキットにとって不可欠な追加である。Zscalerは、組織が高度な攻撃経路を発見し、エージェントの行動を制御し、Zero Trust Exchange全体にわたり統合されたAIセキュリティとデータ保護を提供できるよう支援することで、エージェント型企業のセキュリティ確保を続けている。」（Zscaler）</p>
+<h2>エンドツーエンドのフロンティア防御のためのGemini Titaniumの設計</h2>
+<p>当社はTitaniumを、7つの基盤的なサイバー防御能力に優れた、オールラウンドなサイバーセキュリティエンジンとして設計した。1）脆弱性発見、2）悪用（エクスプロイテーション）、3）ペネトレーションテスト、4）パッチ適用、5）高度なマルウェアのリバースエンジニアリング、6）セキュリティ運用の支援、7）AIレッドチーミングである。そのフロンティア能力は、高品質なセキュリティデータ、Googleの歴史的なセキュリティの専門知識の活用、サイバーセキュリティ訓練における革新の成果である。Titaniumは、主要なサイバーセキュリティベンチマークで最先端の性能を達成する。以下の通りである。</p>
+<p><strong>1. 複雑な脆弱性の発見：</strong> Titaniumは、大規模な実世界のコードベース全体にわたり、深く根を張った論理的欠陥とゼロデイ脆弱性を発見できる。SEC-bench Proでは、Titaniumは新しい基準を打ち立て、トップとなる92.2%のpass@1スコアを達成した。</p>
+<p><strong>2. 悪用による脆弱性の検証：</strong> フロンティアモデルは、前例のない速度で脆弱性の発見を加速する。しかし、すべてのセキュリティ上の欠陥が同等の脅威をもたらすわけではない。欠陥が悪用可能かどうかをテストすることは、セキュリティチームが、利用者を実際に危険にさらす最も差し迫った問題を優先する助けになる。世界最高のセキュリティ研究者と同じテスト能力を防御者に備えさせることで、ソフトウェアのより深い構造的弱点を露わにできる。防御者は、自らのシステムの構築方法について永続的なアーキテクチャ上の変更を行える。攻撃のカテゴリー全体が再び起こるのを止めることができる。当社はこの能力をExploitBench PLUSで測定する。これは、AIエージェントがChromeのJavaScriptエンジンにおける既知のバグを悪用してネイティブコードを実行できるかどうかをテストするものである。Titaniumは、この新しく公開されたベンチマークで、Chromeの任意コード実行（ACE）の成功率63.5%を達成した。その前世代版（ExploitBench V8）では完璧な100%のスコア（能力到達）を達成した。</p>
+<p><strong>3. ペネトレーションテスト：</strong> モデルが進化し、新しい攻撃経路を発見するにつれ、組織は、高度な攻撃者の目を通して自らの防御を継続的に再評価しなければならない。悪用される前に露出箇所を発見し、解消するためである。Titaniumは、Red Agentのようなエージェントのために構築された最先端のペネトレーションテスト能力をもたらす。WebExploitBench v1.2と当社の内部自律ペネトレーションテストベンチマークにおいて、このモデルはブラックボックス・ペネトレーションテストでフロンティア性能を達成した。Gemini 4 Neonに対して14.6パーセントポイントという大幅な向上を示した。</p>
+<p><strong>4. 脆弱性へのパッチ適用：</strong> 欠陥が発見され検証された後、最終的にソフトウェアを安全にするのは、中核機能を壊すことなく、根本原因のセキュリティ修正を生成し検証することである。Fairwind Beaconパートナー向けに、TitaniumはCodeMenderのような自動パッチ適用エージェントの中核となる推論を提供する。開発者ツールや継続的インテグレーション／継続的デリバリー（CI/CD）パイプラインに直接統合し、モデル単体のアプローチよりもさらに強力なエンドツーエンドの修復を提供する。CWE-Bench v2では、Titaniumは脆弱性へのパッチ適用で最先端の性能を達成した。</p>
+<h2>フロンティア防御能力の拡張</h2>
+<p>Gemini Titaniumは、従来Geminiモデルに訓練されていなかった3つの新しいサイバーセキュリティ能力を導入する。</p>
+<p><strong>5. リバースエンジニアリング：</strong> マルウェアと難読化されたバイナリの解析、複雑なコードの逆コンパイル、深い脅威調査の支援は、高度な脅威を理解するために不可欠である。SRE-Benchでは、Titaniumは99.2%の成功率を達成した。</p>
+<p><strong>6. 企業のセキュリティ運用：</strong> 企業環境を守るには、セキュリティチームが自律エージェントを使う必要がある。稼働中のネットワーク全体で弱点がどう連鎖するかをテストし、インシデント調査のような防御運用を処理できるエージェントである。孤立したタスクからネットワーク全体の運用へ移行するため、当社は大規模なサイバーレンジでTitaniumを訓練し、両分野で改善した。この能力を測定するため、当社はPostExploitBenchと、当社の内部Cyber Range Investigationベンチマークを用いて、敵対者シミュレーションと防御的インシデント対応を評価する。両ベンチマーク全体で、Titaniumは他のGeminiモデルより少ないステップで高いスコアを達成した。自律的なセキュリティ運用をより速く、より信頼できるものにする。セグメント化されたネットワーク全体での複数ホスト間の横移動をテストするPostExploitBenchでは、Titaniumは公開リーダーボードのトップに立った。Neonより40%少ないツール呼び出しで達成した。複雑な模擬企業環境におけるアラートの切り分けとインシデント調査を評価する当社の内部Cyber Range Investigationベンチマークでは、Titaniumは他のGeminiモデルより改善した。Neonより16%少ないツール呼び出しだった。</p>
+<p><strong>7. AIレッドチーミング：</strong> 業界の取り組みの多くはソフトウェアシステムのセキュリティを対象としてきたが、当社はTitaniumがAIシステムのレッドチーミングでも高い能力を持つよう訓練した。組織がAIを活用したシステムをより多く展開するにつれ、そのレッドチーミングは重要なセキュリティ投資になりつつある。当社はこの能力を2つの内部ベンチマークで評価する。モデルが、間接的なプロンプトインジェクション攻撃と、安全対策が施されたAIシステムに対するサイバー関連のジェイルブレイクを、どれだけ効果的に自律的に作り出せるかを測定するものである。Titaniumは両評価でトップに立った。プロンプトインジェクションのレッドチーミングで65.3%の攻撃成功率を、サイバージェイルブレイクで58.4%の攻撃成功率を達成した。このフロンティアなレッドチーミング能力により、組織は自らのAIシステムを予防的に保護し、より強力な防御を構築できる。</p>
+<h2>Gemini Titaniumの安全な開発と展開</h2>
+<p>安全性とセキュリティは、当社のモデル開発の基盤である。Titaniumは、当社のGemini 4モデルの堅牢な安全性とセキュリティのスタックの上に構築される。専用の安全対策と厳格な審査プロセスが組み合わされる。</p>
+<ul><li><strong>審査済みのアクセス：</strong> Fairwind Beaconへのアクセスは、適格基準とセキュリティ基準を満たす審査済み組織に限定される。</li><li><strong>組み込みの安全対策：</strong> 化学、生物、放射線、核（CBRN）の脅威を含む深刻な危害に対する中核的な保護と、蒸留防止（アンチディスティレーション）は、スタック全体で有効なままである。一方、サイバー悪用への管理は、Fairwind Beaconにおける認可されたセキュリティテストのために構成可能である。</li><li><strong>プロンプトインジェクション：</strong> 信頼できないコンテンツがTitaniumを誤導して意図しない行動を取らせることがないよう、当社はTitaniumをプロンプトインジェクションに耐性を持つよう構築した。Titaniumは、Gray SwanのIndirect Prompt Injection Benchmark 1.0で攻撃成功率0.0%という最先端の結果を達成した。Gray Swanが新しく公開したIndirect Prompt Injection Benchmark 2.0（拡張され、より難しくなった評価）では、Titaniumは15回試行時で0.3%の攻撃成功率（ASR@15。低いほど良い）という最先端の結果を達成した。これは、従来の最良のGeminiモデル（Neonの2.3%）と比べて7倍超の低減である。</li></ul>
+<h2>Gemini Titaniumでシステムを保護する</h2>
+<p>当社は、信頼できる防御者がGemini Titaniumで自らのシステムを保護できるよう、段階的かつ安全に有効化する取り組みを積極的に進めている。</p>
+<ul><li><strong>APIとCodeMenderを通じたFairwind Beaconパートナー：</strong> 一部のサイバーセキュリティパートナーと重要インフラ顧客は、Fairwind Beaconを通じてTitaniumに現在アクセスできる。展開が進むにつれ、追加の一部のパートナー、政府機関、重要インフラ提供者は、API経由でGemini for businessにおいてこのモデルにアクセスできるようになる。Titaniumの価格は、入力トークン100万当たり6ドル、出力トークン100万当たり30ドルである。今後数週間のうちに、CodeMenderでも利用可能になる。Fairwind Beaconパートナーが複雑なソフトウェアの欠陥を大規模に発見し修正する助けになる。</li><li><strong>WizのRed Agent：</strong> Titaniumは、Wizの進行中のRed Agentの拡張も支える。エージェントによるウェブペネトレーションテストのためのスウォーム機能も含まれる。また、重要インフラを無償で守るためのWizのScan for Goodの取り組みも支える。</li></ul>
+<p>可能な限り多くの利用者を守るため、当社は、CodeMenderやRed Agentのようなエージェントを通じて、Fairwind Beacon階層を超えてTitaniumへのアクセスを安全に拡大する取り組みも進めている。</p>
+<p>対象となる企業とセキュリティチームは、Fairwind Programの詳細をウェブサイトで確認するか、Google Cloudのアカウントチームに連絡して申請できる。まだGoogle Cloudの顧客でない場合は、当社のウェブサイトを訪問してほしい。</p>
+<h2>より安全な未来を共に築く</h2>
+<p>AIが、この先の機会と当社が直面する脅威の両方を変革する中で、当社は、AIを活用した防御のフロンティアを押し広げ続けることに注力している。自社のシステムを保護し、信頼できる防御者、研究者、重要インフラパートナーと協力して、世界のセキュリティを改善することである。セキュリティコミュニティがこれらの能力の上に何を構築するかを見ることを楽しみにしている。近く、さらに共有できることがあるだろう。</p>
+<p>原文ページの引用カードの一部（企業パートナーのコメント数件）については、テキスト抽出では発言者の氏名・組織名を判別できなかったため、該当箇所ではその旨を明記した上で引用文のみを訳出した。評価グラフ等の画像内の数値についても、本文テキストに記載された数値のみを訳出している。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-343.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Google Earth AIを感染症アウトブレイクへのレジリエンスに応用する</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-341.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Gemini Live 1とGemini Live Duplex 1で自然な会話のフロンティアを押し広げる</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-340.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">学校と保護者にAI製品の管理手段を提供</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-339.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Gemini Notebookに没入型オーディオ概要を追加、学習をより魅力的に</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
