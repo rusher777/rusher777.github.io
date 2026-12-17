@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>スーダン紛争が映し出す世界</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>スーダン紛争が映し出す世界</h1>
+<p class="title-en">How Sudan&#x27;s Conflict Explains the World</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-18</span><span>原文 2026-12-16</span><span>Jonas Horner、Will Brown</span><span>Commentary</span></div>
+<img class="hero" src="images/332.jpg" alt="スーダン紛争が映し出す世界">
+<button class="fav-btn fav-btn-text" type="button" data-id="332" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>スーダンではモスクワ、テヘラン、リヤド、キーウが同じ側を支援するなど、イデオロギーではなく当面の利害に基づく流動的で取引型のパートナーシップが外交を左右している</li><li>国連、AUなどの多国間機関は紛争に対応できず、平和維持や多国間紛争管理が後退するなか、中堅国が自国の利益を追求する余地が広がっている</li><li>国連によれば2026年最初の10カ月に確認された民間人死者のほぼ4分の3はドローン攻撃によるもので、国際人道法をめぐる規範の侵食と不処罰が進んでいる</li></ul>
+<h2>スーダン紛争が映し出す世界</h2>
+<p>著者：Jonas Horner、Will Brown</p>
+<p>掲載日：2026-12-16T03:30:46</p>
+<p>原文：<a href="https://warontherocks.com/how-sudans-conflict-explains-the-world/">War on the Rocks</a></p>
+<p>スーダンをめぐる地政学的な矛盾に、一般の観察者は戸惑うかもしれない。グローバル・ノースの多くの人々は、世界を、境界が曖昧になりつつもなお見て取れる地政学的な勢力圏に分けて捉えている。しかし、その見方は今日<a href="https://www.csis.org/analysis/sudan-war-10-charts">世界で最も死者数の多い紛争</a>に当てはめると一変する。例えば、紛争が始まって3年半の間に、<a href="https://www.ft.com/content/e581fc02-ef80-4a00-bdf1-1be4b5e0a916?syn-25a6b1a6=1">モスクワ</a>、<a href="https://www.euaa.europa.eu/sites/default/files/publications/2025-02/2025_02_EUAA_COI_Report_Sudan_Security_Situation.pdf">テヘラン</a>、<a href="https://www.euaa.europa.eu/coi/12-actors-conflict/122-international-actors">リヤド</a>、<a href="https://www.euaa.europa.eu/sites/default/files/publications/2025-02/2025_02_EUAA_COI_Report_Sudan_Security_Situation.pdf">キーウ</a>の各政府が、なぜかスーダンの戦争で同じ側を支援している。そしてエジプトは、経済を持ちこたえさせるためにアラブ首長国連邦からの<a href="https://www.reuters.com/markets/deals/egypt-uae-sign-major-investment-deal-ras-al-hikma-peninsula-2024-02-23/">国内への巨額投資</a>に頼る一方、スーダンでは同国と<a href="https://responsiblestatecraft.org/sudan/">熾烈な代理戦争を繰り広げている</a>。</p>
+<p>世界各地で紛争に起因する人道的大惨事が相次ぐなか、スーダンは<a href="https://news.un.org/en/story/2026/09/1168331">国連によれば</a>世界最悪の危機として際立っている。しかし、観察者はこの紛争を、悲劇的ではあるもののほとんど語られることのない人道問題として扱いがちだ。恒常的に戦乱に見舞われ、世界の動きから大きく隔絶した国家の中だけに閉じ込められた問題だと見なしているのである。</p>
+<p>多くの国にとって、ウクライナ、ホルムズ海峡、ガザは<a href="https://thesoufancenter.org/intelbrief-2025-january-23/">より優先度の高い地政学的課題</a>とされてきた。外交官や経済学者、アナリストは、それらの紛争の細部を精査し、単極の時代が終わった後に現れた混乱した無秩序な時代に、権力がどこにあるのかを必死に探ろうとしている。それらの戦争に注目が集まるのは十分理解できるが、スーダンが顧みられないことは際立っている。表立っては語られないものの重要な地政学的含意を持つスーダンは、形を変えつつある国際秩序について、今日の他のどの紛争にも劣らず多くを物語る、混迷を深める世界を見通す窓となっている。</p>
+<p><strong>取引型多極化と流動的な同盟の新時代</strong></p>
+<p>スーダンは、<a href="https://www.swp-berlin.org/en/publication/multipolarities-the-world-order-visions-of-others">多極化</a>が進むなかで生まれつつある力学を体現している。ここでは、地域および世界の勢力間の対立、同盟、利害が、複雑でしばしば矛盾する網の目をなして展開している。二極または単極の秩序に伴う硬直した陣営配置とは異なり、この新たなシステムのもとでは、各国は競合する大国とも同時に関係を築き、異なる相手から利益を得ながら自国の利益を守り、直接的な衝突を抑える余地が広がっている。</p>
+<p>イデオロギーや共有する価値観に根差した一貫性のある正式な同盟は、もはやこの多極世界における各国の立ち位置を決めるものではない。代わってそれを左右するのは、当面の利害、軍事上の必要性、商機、外交上の都合に基づく、流動的で取引型のパートナーシップだ。つまり、各国は一つの陣営を選ぶ必要に迫られることが少ない。複数の関係を重ねて築くことができ、ときには一見矛盾する関係を並行して維持することもできる。</p>
+<p>トルコを例に取ろう。エジプトと同様、トルコも国内経済を支えるため、<a href="https://www.al-monitor.com/originals/2026/08/uae-egypt-ties-keep-growing-cairo-navigates-shifting-gulf-landscape">アラブ首長国連邦からの投資</a>に大きく依存している。同時にアンカラは、イスラエルと首長国連邦の連携に対抗する<a href="https://www.newarab.com/analysis/turkey-and-israels-growing-rivalry-horn-africa">地域的な勢力争い</a>を繰り広げている。双方とも、スーダンとその全長850キロメートルに及ぶ紅海沿岸を戦略的に重要と見ている。</p>
+<p><a href="https://warontherocks.com/how-sudan-became-a-laboratory-for-drone-warfare-thanks-to-abu-dhabi/">アンカラは主力のバイラクタル無人機</a>をはじめとする兵器を、スーダンの主要な交戦当事者の一方であるスーダン軍に直接販売している。しかし、準軍事組織の即応支援部隊（RSF）も、紛争のもう一方の側で<a href="https://acleddata.com/report/how-has-sudans-drone-war-adapted-shifting-supply-lines">同種のバイラクタル製無人機</a>を使用している。RSFの無人機の一部は<a href="https://www.reuters.com/world/africa/drones-shatter-months-relative-calm-khartoum-hit-airport-2026-05-04/">隣国エチオピアから発進した</a>とされ、状況をさらに複雑にしている。その結果、戦争の双方で殺傷力の高い高性能なトルコ製軍事装備が使われ、トルコの地政学的パートナーが<a href="https://www.military.africa/2026/08/turkish-air-defense-missile-wreckage-surfaces-in-sudans-drone-war/">トルコ製防空システム</a>を使って、武装型のトルコ製無人機に妨害を加え、撃墜するという奇妙な事態が生じている。</p>
+<p>アブダビ、カイロ、リヤドにも、同じような矛盾が見られる。エジプトとサウジアラビアは、<a href="https://www.nytimes.com/2023/09/29/world/africa/sudan-war-united-arab-emirates-chad.html?eafs_enabled=false">アラブ首長国連邦の支援を受ける</a>RSFに対抗して、<a href="https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan">スーダン軍を支援している</a>。しかし、3カ国はいずれもスーダンのイスラム主義者に反感を抱いている。イスラム主義者は紛争の双方に存在するが、とりわけ<a href="https://africacenter.org/spotlight/sudan-conflict-armed-actors/">スーダン軍の上層部で大きな影響力を持つ</a>。とはいえ、カイロとリヤドにとっては、スーダンのイスラム主義者への共通の敵意よりも、RSFの封じ込めが優先される。両国はこの戦争を、自らの当然の勢力圏と見なす地域での影響力を、地理的により遠いアラブ首長国連邦が主に武装・資金支援する民兵から守るための、存亡をかけた闘争と捉えている。こうした立場には、<a href="https://carnegieendowment.org/research/2025/09/saudi-arabia-in-africa-sound-economic-and-geopolitical-strategy-or-resource-exploitation">スーダンとアフリカの角</a>における影響力をめぐる<a href="https://ecfr.eu/article/power-struggle-what-the-saudi-uae-rivalry-means-for-the-red-sea-and-europe/">二つの湾岸大国の競争</a>も表れている。両国は、炭化水素に依存しない経済の多角化を進め、紅海に面する<a href="https://ecfr.eu/publication/diversification-nations-the-gulf-way-to-engage-with-africa/">資源豊富な国々に足場を築く</a>うえで、この地域が戦略的に重要だと見ている。</p>
+<p>チャドは、表向きは直観に反する多極的な力学の陰で、長年続いてきた歴史的・慣習的な結びつきが覆される、さらに顕著な例である。マハマト・デビ大統領は<a href="https://main.ushmm.org/genocide-prevention/blog/crackdowns-and-a-disputed-election-elevate-mass-atrocity-concerns-for-chad">民族的にはザガワ人</a>であり、<a href="https://www.worldpoliticsreview.com/?p=422685">チャドとスーダンの国境をまたいで暮らす</a>黒人ザガワ人の共同体とつながりがある。彼らはほぼ一貫してスーダン軍側で<a href="https://adf-magazine.com/2026/06/eastern-chad-an-emerging-frontline-in-sudan-war/">戦っている</a>。ところが、彼の政権は<a href="https://africacenter.org/spotlight/chad-instability-sudan-conflict/">RSFと連携している</a>。その大きな理由は、権力維持に欠かせない<a href="https://thearabweekly.com/describing-country-strategic-uae-signs-6-billion-deals-chad">アラブ首長国連邦の資金援助</a>にある。RSFは、アラブ至上主義的な言説を採用して兵員の募集や動員を進めてきた一方、数十年にわたりスーダン国内のザガワ人を<a href="https://www.euaa.europa.eu/print/pdf/node/26323">組織的に標的とし、殺害してきた</a>。その最も顕著な例が2025年10月のエル・ファーシルでの虐殺であり、<a href="https://www.ohchr.org/en/documents/thematic-reports/ahrc6177-sudan-hallmarks-genocide-el-fasher-report-independent">国連の事実調査ミッション</a>は「ジェノサイドの特徴を帯びていた」と述べた。首長国連邦から潤沢な資金援助を受けているにもかかわらず、イドリス・デビのRSF支持は、彼の中核的な国内支持層に大きな<a href="https://sudanwarmonitor.com/p/think-tank-warns-of-disaster-risk">不満</a>と分裂をもたらしている。ザガワ人の対立する派閥がスーダンの同胞を守るために動員されるなか、この反発はデビ自身の権力基盤を脅かしている。</p>
+<p>スーダン紛争では、超大国の不在が目立つ。仲介役としての存在感はほとんどない。調停に向けた<a href="https://www.accord.org.za/ajcr/the-failure-of-mediation-and-peacemaking-efforts-in-the-sudan-crisis/">いくつかの形ばかりの試み</a>があったものの、<a href="https://passblue.com/2025/10/31/how-us-uae-ties-weaken-washingtons-voice-on-sudan/">ワシントン</a>は、ブリュッセルや<a href="https://www.middleeasteye.net/news/uk-failed-act-el-fasher-genocide-because-uae-mps-told">ロンドン</a>と同様、スーダン紛争をより平和的かつ人道的に解決するようリヤドとアブダビに働きかけるために影響力を行使するよりも、両国との経済関係を守ることに関心があるように見える。</p>
+<p>2025年、ワシントンはエジプト、サウジアラビア、アラブ首長国連邦とともに<a href="https://www.dailysabah.com/world/mid-east/saudi-arabia-vows-to-pursue-sudan-peace-as-uae-quits-quad">四者協議（クアッド）を招集し</a>、紛争を止める責務を自らに課した。スーダン紛争に関与する主要な外部当事国に平和的解決を実現する責任を負わせたものの、残念ながら成果はなかった。むしろ、3つのアラブ諸国の間の地域的な競争がすぐに再燃し、ワシントンは同盟国に新たな方針を迫ることができなかったのか、あるいはその意思がなかった。2026年12月初め、アラブ首長国連邦が<a href="https://www.nytimes.com/2026/12/02/world/africa/uae-sudan-war-mediating-saudi.html">グループを離脱し</a>、クアッドは事実上の活動停止に追い込まれた。クアッドが事実上解体する一方で、サウジアラビアとアラブ首長国連邦はスーダン紛争の終結に向けて二国間協議を続けている。しかし、紛争後の移行のあり方をめぐる意見の相違が解消されず、合意を妨げている。</p>
+<p>これまでのワシントンの対応の失敗は、今日の取引型外交の限界を示すとともに、和平構想を招集し調整するための多国間の場が引き続き必要であることを浮き彫りにしている。首長国連邦の離脱に先立ち、クアッドは、アフリカ連合、アラブ連盟、欧州連合、東アフリカの政府間開発機構、国連からなる多国間枠組み「五者協議（クインテット）」との新たな連携に着手していた。実効的な影響力ははるかに小さいものの、クインテットは、スーダンでより公平な結果を実現するという<a href="https://sudantribune.com/article/319224">より広い使命</a>を果たそうと努めた。</p>
+<p><a href="https://www.middleeasteye.net/news/russia-sudan-war-saf-rsf-hedges-bets-both-sides-support">ロシア</a>は<a href="https://mwi.westpoint.edu/?p=25334">戦争</a>の<a href="https://adf-magazine.com/2024/06/sudanese-armed-forces-agrees-to-russian-red-sea-base-in-exchange-for-weapons/">双方に武器を売却しており</a>、紛争をめぐる混乱に拍車をかけている。一方、ワシントンが実質的な関与に消極的であり、<a href="https://gssr.georgetown.edu/the-forum/regions/africa/a-war-not-so-forgotten-how-external-powers-continue-to-prolong-sudans-civil-war/">北京が不干渉を貫いていること</a>で、中堅国がスーダンで自国の利益を追求する余地が生まれている。そうした国々は、スーダンの将来を左右する能力をしばしば過大評価している。その結果、国と隣国に壊滅的な影響を及ぼす、ますます断片化し混沌とした多極秩序が生まれている。</p>
+<p><strong>多国間紛争管理の崩壊</strong></p>
+<p>多極化する国際秩序のなかで、中堅国が大胆に自国の利益を追求するようになったのと時を同じくして、多国間機関の権威と実効性は損なわれてきた。スーダンの戦争は、その衰退を如実に示している。アラブ、アフリカ、国際社会の各機関は、紛争に効果的に対応できない、あるいは<a href="https://www.chathamhouse.org/2026/02/au-summit-opportunity-decisive-action-end-war-sudan">対応する意思がない</a>ことを繰り返し露呈してきた。その一因は、外交政策をますます利得追求型にする加盟国の姿勢に制約されていることにある。そうした姿勢は集団行動を損ない、人道的大惨事を止めようとする試みを押しのけてきた。中堅国が多国間の取り組みを避けようとするのは、地理、食料安全保障、天然資源の面での<a href="https://www.brookings.edu/articles/ending-sudans-civil-war-a-roadmap-to-peace-and-reconciliation/">スーダンの戦略的重要性</a>を認識しているからであり、同時に、そうした利益を軍事的手段で追求し続ける悲劇的な姿勢を反映している。</p>
+<p>世界のスーダンへの対応は、平和維持や自由主義的な平和構築から世界が後退していることも示している。戦争の規模と、それに伴う飢饉や人道的大惨事にもかかわらず、国際社会は新たな国連またはアフリカ連合の平和維持ミッションを真剣に検討していない。過去20年間に3つの主要な平和維持ミッションが実施された国であるにもかかわらず、そのようなミッションの可能性はほとんど議論されていない。ほんの数年前なら、この規模の紛争を受けて、武装した<a href="https://mg.co.za/thought-leader/2026-09-23-the-81st-united-nations-unga-and-future-of-un-peacekeeping/">国連またはアフリカ連合の部隊</a>が派遣されてもおかしくなかった。今日では、多国間機関をめぐる政治的駆け引きと機能不全により、そのような派遣はほとんど考えられなくなっている。</p>
+<p>スーダンに対する一貫性を欠いた国際社会の対応がもたらした深刻な結果は、集団的な行動を国際的な委任のもとで実施する場として、多国間機関が今なお重要であることを示している。スーダンの戦争への対応が相次いで失敗したことは、アフリカ諸国や西側諸国の政府、国連、少数の国際調停者が和平交渉を招集し、和平合意の形成を主導できた時代が終わりつつあることを示している。代わって台頭しているのは、より断片化し取引型の外交モデルだ。地域大国の多くは権威主義体制であり、自国の狭い利益を追求しながら、仲介役、支援者、保証人として行動している。</p>
+<p><strong>ドローンと民間人への壊滅的暴力の拡大</strong></p>
+<p>国際人道法を支える規範の目に見える侵食と、ガザ、イラン、サヘル、シリア、ウクライナで明らかな不処罰の急増は、多国間主義の明白な後退に伴って当然のように進んでいる。こうした動きは、理論上は標的の特定精度を高め、民間人と戦闘員をより正確に識別できるはずの高性能兵器の拡散と並行している。実際には、紛争当事者が民間人を標的とする事例が増えている。おそらくスーダンほど顕著な場所はない。国連によれば、2026年最初の10カ月に確認された民間人の死者の<a href="https://www.reuters.com/world/africa/drones-account-nearly-three-quarters-sudan-war-deaths-this-year-un-says-2026-11-17/">ほぼ4分の3</a>はドローン攻撃によるものであり、国際人道法で保護されているにもかかわらず、<a href="https://www.who.int/news/item/14-04-2026-after-three-years-of-conflict--sudan-faces-a-deeper-health-crisis">病院</a>や<a href="https://news.un.org/en/audio/2026/01/1166821">学校</a>の大半が廃墟と化している。11月には、スーダン軍が南スーダンとの国境近くにあるヌバ山地の学校を<a href="https://www.telegraph.co.uk/global-health/terror-and-security/sudanese-army-massacre-civilians-in-nuba-mountains/">ダブルタップ攻撃</a>したとみられ、約45人が死亡した。犠牲者の大半は子どもだった。</p>
+<p>双方による残虐行為が、<a href="https://www.ohchr.org/en/press-releases/2025/09/war-atrocities-sudan-civilians-deliberately-targeted-un-fact-finding-mission">スーダンの戦争ではほぼ毎日のように起きている</a>。民間人へのドローン攻撃に加え、昨年10月に北ダルフール州エル・ファーシルで起きた<a href="https://www.theguardian.com/global-development/2026/mar/25/heroism-horror-and-the-pits-of-hell-inside-the-last-days-of-el-fasher">事態</a>は、交戦当事者が処罰を受けることなく残虐行為を行う能力をいかに劇的に高めてきたかを、最も凄惨な形で示している。加害者自身がソーシャルメディアで証拠を記録し、拡散していることからも、彼らが司法の裁きを受けることを<a href="https://www.ungeneva.org/en/news-media/press-release/2026/12/secretary-general-remarks-high-level-conference-humanity-war">ほとんど恐れていない</a>ことがうかがえる。<a href="https://www.ecoi.net/en/file/local/2140714/n2610958.pdf">民間人に対するドローンの広範かつ継続的な使用</a>は、ほぼ確実に国際人道法違反の反復に当たり、スーダンの紛争に長く見られる特徴、すなわち民間人への犯罪の責任者がほぼ完全に処罰を免れている状況をさらに悪化させている。</p>
+<p>最も重大な違反の一つが、<a href="https://www.google.com/goto?url=CAESngEBxCJF1zhUnimJm1JUc6GwTzg8VuIFAv385wpDbX_7kZZPaEnKUfUpNg2yWMqoA12Bf8-cIfhloh257H3ImYcBaRHu3GpM5ZM0WU9K144WXZu5_j3vCR5xmPY1rDBRxfNVV7AIVXO8MXdmSJKxHjHRexs5TyFZ18LWSwzviQhm3uq6KacOKC-JxlAyAm7QW9ZinUDcvk0qCHI8oq2jNg">飢餓を戦争の手段として意図的に利用すること</a>であり、スーダンが<a href="https://www.who.int/news/item/09-01-2026-sudan-1000-days-of-war-deepen-the-world-s-worst-health-and-humanitarian-crisis">世界最大の保健・人道危機</a>にある状況をさらに深刻化させている。スーダン軍とRSFはともに、敵側に与しているとみなした住民から食料や人道支援を奪うため、支援を日常的に妨害し、略奪し、破壊している。住民が前線の敵側に暮らしているというだけで、標的にされるのだ。</p>
+<p>この点でもスーダンは、より広い世界的な傾向を反映している。武力紛争を律する最も基本的な規範に対する<a href="https://digitalcommons.csbsju.edu/cgi/viewcontent.cgi?article=1431&amp;context=social_encounters">同様の軽視</a>は、コンゴ民主共和国、<a href="https://www.ecoi.net/de/dokument/2136212.html">エチオピア</a>、<a href="https://www.un.org/unispal/document/gaza-aid-missions-face-denials-and-delays-ocha-press-release/">ガザ</a>、<a href="https://www.globalsecurity.org/wmd/library/news/myanmar/2026/myanmar-260811-unnews01.htm">ミャンマー</a>、<a href="https://www.hrw.org/news/2026/04/02/burkina-faso-crimes-against-humanity-by-all-sides">サヘル</a>、<a href="https://euvsdisinfo.eu/bucha-denial-at-unga-and-nazi-narratives-justifying-strikes-on-ukraine/">ウクライナ</a>、<a href="https://www.hrw.org/news/2026/08/26/update-on-the-human-rights-situation-in-yemen-and-the-need-to-secure-the-release-of">イエメン</a>でも見られる。交戦当事者は、<a href="https://news.un.org/en/story/2025/11/1166295">ガザ</a>、ハイチ、レバノン、<a href="https://www.hrw.org/news/2026/08/26/update-on-the-human-rights-situation-in-yemen-and-the-need-to-secure-the-release-of">イエメン</a>などの紛争でも、人道支援を妨害する同様の戦術を用いてきた。殺傷力の高い軍事技術へのアクセスが広がり、<a href="https://www.un.org/en/un75/new-era-conflict-and-violence">戦争が長期化し</a>、民間人を守る規範が弱まり続けるなか、国家も武装集団も、比較的処罰を受けずに残虐行為を行うことが<a href="https://theelders.org/news/defend-international-criminal-court-or-give-green-light-atrocity-crimes">ますます容易になっている</a>。</p>
+<p>War on the Rocks 会員案内</p>
+<p>ニュースレター、ポッドキャスト、分析記事。</p>
+<p>会員限定のレポート、マイケル・コフマンによる <em>The Russia Contingency</em> などのプレミアム番組、国家安全保障を左右する紛争についての専門家の分析を提供する。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる→</a>　<a href="https://warontherocks.com/category/members/">会員向けコンテンツを見る</a></p>
+<p>軍関係者、政府職員、学生向け</p>
+<p>.milまたは.govのメールアドレスで33％割引、.eduのメールアドレスで50％割引。</p>
+<p>年会費のプランを選び、該当するメールアドレスで登録すればよい。割引コードは不要。</p>
+<p>対象外の方は、<a href="https://warontherocks.com/membership/">14日間、すべてのコンテンツを無料で試せる</a>。</p>
+<p><strong>草の根から広がる偽情報</strong></p>
+<p>スーダンの戦争を受け、戦闘員の募集、不満の増幅、<a href="https://sudantransparency.org/wp-content/uploads/2024/06/SCM_14.pdf">敵対する陣営の集団の中傷</a>を目的とする偽情報が急増し、紛争には人種差別的で分断をあおる言説が持ち込まれている。公に報じられている情報や、偽情報対策に携わる関係者への取材によれば、ボットネットワークとAIが、こうした言説の拡散範囲を<a href="https://www.thomsonfoundation.org/latest/how-disinformation-is-shaping-sudan-s-conflict-a-new-report/">大幅に広げている</a>。拡散工作の多くは、<a href="https://www.barrons.com/news/anthropic-says-uae-linked-ai-op-targeted-un-experts-over-sudan-e5887d38">スーダン国外から発信されている</a>ようだ。</p>
+<p>こうした偽情報工作の影響は、<a href="https://www.cdacnetwork.org/library/sudan-information-war-2025">戦争の初期段階</a>から明らかだった。スーダンの市民社会関係者との対話によれば、紛争が始まって間もない<a href="https://sudantribune.com/article/315477">2023年5月</a>のある夜、攻撃が迫っているという虚偽のうわさがオンラインで組織的に流され、そのため約15,000人が首都ハルツームの一部地域から逃れた。その後、武装集団が住民のいなくなった家々を組織的に略奪した。状況はそれぞれ異なるものの、政府、企業、集団、個人は、<a href="https://theconversation.com/gaza-is-now-the-frontline-of-a-global-information-war-221356">ガザ</a>、<a href="https://multifactcheck.org/wp-content/uploads/2026/03/2026_MFC_Biweekly-Report_February.pdf">エチオピア</a>、<a href="https://www.newmandala.org/online-hate-endangers-the-rohingya-as-icj-rules/">ミャンマー</a>、<a href="https://dubawa.org/how-facebook-pages-use-ai-generated-videos-to-spread-false-security-narratives-in-nigeria/">ナイジェリア</a>、<a href="https://www.atlanticcouncil.org/blogs/menasource/syrias-kurds-could-be-al-sharaas-partners-in-rebuilding-why-did-damascus-assault-them-instead/">シリア</a>、<a href="https://www.eeas.europa.eu/sites/default/files/2026/documents/EEAS-CCD-Report.pdf">ウクライナ</a>の紛争でも、偽情報や外国による情報操作・干渉を、急速かつ大規模に武器として利用している。</p>
+<p>紛争が進むにつれ、交戦当事者はAIを使って偽情報工作を一気に加速させているようだ。Anthropicの脅威インテリジェンスチームは、特に注目すべき事例を記録した。2026年9月、<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">同社は</a>、首長国連邦政府当局者が関与したと高い確度で判断する影響工作を明らかにした。この工作は、スーダン紛争をめぐる言説と国連の責任追及の仕組みを標的としていた。正体不明の主体は、ClaudeのAIモデルを使って実在するスイスの人権団体になりすまし、プロパガンダを拡散し、数百のソーシャルメディアアカウントを運用し、虚偽の名義で首長国連邦政府が作成した人権報告書を公表したとされる。見かけ上の目的は、首長国連邦の利益に沿う形で、戦争をめぐる世論や外交上の言説を形成することだった。</p>
+<p>こうした偽情報工作の影響は、国際社会に限られない。偽情報対策に携わる関係者によれば、外部の主体は、スーダンの地域社会で虚偽情報やヘイトスピーチを広めるために<a href="https://www.cdacnetwork.org/library/sudan-information-war-2025">AIを活用した偽情報ネットワーク</a>を使う手法にますます長けている。そうした工作は、既存の緊張をあおり、特定の地域や共同体で暴力を扇動している。2026年初めの<a href="http://www.thomsonfoundation.org/latest/how-disinformation-is-shaping-sudan-s-conflict-a-new-report/">トムソン財団の分析</a>によれば、オンライン上のヘイトスピーチ工作は軍事作戦に先行することが多く、交戦当事者は民族、人種、地域をめぐる分断を意図的に利用して、敵を非人間化し、民間人を協力者として描いていた。</p>
+<p>こうした工作を支える契約関係の実態を確認するのは難しい。しかし複数の関係者は、政府から影響工作を請け負う民間企業が、こうした活動の一部を担っている可能性を示唆した。これは、ロシアが<a href="https://allafrica.com/stories/202604060005.html">サヘルで情報戦を外部委託してきた</a>ことにも通じる。</p>
+<p>RSFを支持するソーシャルメディアアカウントは、アラブ系と自認する集団に対し、黒人またはアフリカ系と見なされた共同体の<a href="https://www.ifri.org/en/studies/sudan-wartime-online-propaganda?">殺害や追放を促す</a>、人種に基づくヘイトスピーチを<a href="https://www.euaa.europa.eu/coi/sudan/2025/security-situation/13-impact-security-situation-civilian-population/132-communication-and-media-presence?">大量に発信してきた</a>。この点でスーダンは、将来の紛争がどのように展開するかを不穏な形で示している。物理的な暴力が、村落レベルから紛争をあおり、拡大させるよう綿密に標的を定めたデジタル工作と、ますます絡み合っているのだ。</p>
+<p><strong>地域に根差した相互扶助の台頭</strong></p>
+<p>スーダンに見られる新たな国際的傾向が、すべて懸念の種というわけではない。国際システムの弱体化は、人道支援を最も効果的に届ける方法について、組織に再考を迫ってもいる。スーダンでは、人道支援に対する外部資金が大幅に削減され、国際機関の活動が制限され、武装勢力による援助の掌握が進んだ。その結果、地域に根差した支援ネットワークが<a href="https://odi.org/en/insights/beyond-the-buzz-five-reasons-were-examining-locally-led-crisis-response-in-sudan/">活動に乗り出し</a>、より的確な支援配分、効率性、費用対効果を実現しながら<a href="https://www.cmi.no/publications/8866-mutual-aid-rethinking-international-humanitarian-engagement-in-sudan">支援の空白を埋めている</a>。</p>
+<p>相互扶助が人道対応の中核的な仕組みとして定着した例としては、ミャンマーとシリアがよく知られている。しかしスーダンでは、地元の活動家がそのモデルを大幅に<a href="https://www.bakerinstitute.org/research/aid-amid-conflict-learning-sudans-mutual-aid-networks">洗練し、発展させた</a>。地域レベルの支援活動の担い手は、地元住民との深いつながりを生かして、必要な人々により的確に支援を届け、機敏に対応している。また、大規模な国連や国際NGOの活動に比べて、はるかに低い費用で援助を提供できる。こうした大規模な活動は、暴力や詐欺などの不正を招くこともある。スーダンの緊急対応室は、数え切れないほど多くのスーダン人に食料を届け、ケアを提供してきた。また、スーダン軍とRSFに掌握された国際援助体制が周囲で機能不全に陥るなか、その穴を埋め、武装勢力による暴力的な活動妨害にも屈しなかった。その功績により、2025年と2026年のノーベル平和賞に<a href="https://www.npr.org/sections/goats-and-soda/2025/10/11/g-s1-92906/nobel-peace-prize-nominee-sudan-emergency-response-rooms">推薦された</a>。</p>
+<p><strong>結論</strong></p>
+<p>世界各地で戦争は、より血なまぐさく、終結させるのが難しくなっている。この傾向をもたらす要因は多い。複数の大国、中堅国、小国が、実利的で短期的な立場を取りながら自国の利益を追求する、変化する世界秩序。国際人道法をめぐる規範の侵食と、それが紛争地帯の民間人にもたらす壊滅的な影響。そして、ドローンやAIを活用した情報操作など、広く普及する技術の拡散である。これらの要因が重なり、国内および国際社会の分断が深まる一方、戦争法を含む国際規範に違反することは容易になり、違反を重ねる者の責任を問うことはますます難しくなっている。</p>
+<p>こうした新たな地政学的傾向が、これほど致死的かつ破壊的な形で重なり合っている場所は、おそらくスーダンをおいてほかにない。国家主体と非国家主体が、武力に加え、政治、情報発信、技術を駆使して国際秩序の仕組みを自らに有利なように利用し、掌握しようと激しく争うなか、スーダンはこれらの傾向とその避けがたい変化が展開する舞台となりつつある。スーダンをはじめ各地で、新たに得た力を誇示する中堅国が大国に加わり、こうした傾向は深まり、加速しているように見える。このような動きは、社会をさらに急進化させ、統治を損ない、大規模な人口移動を引き起こすおそれが大きい。</p>
+<p>現代で最も死者数の多い紛争であり、最も壊滅的な人道危機の現場でもあるスーダンから発せられる兆候は、長期的な平和と安全を重視するあらゆる場所で警鐘を鳴らすべきだ。スーダン紛争は、過去数十年であれば和平案を携えて確実に対応できたかもしれない関係者の手に負えないほど、すでに拡大している。同時に、違反を犯しても処罰されないという認識が武装勢力に定着していること、ソーシャルメディアなどを有害な形で利用した世論や態度の分極化、国内にある兵器の膨大な量と性能、経済成長の基盤の破壊が、この国を数十年にわたる戦争の連鎖に陥らせる可能性をますます高めている。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる</a></p>
+<p><em>Jonas Hornerは欧州外交評議会の客員フェローである。最近まで、スーダンにおける国連トップの顧問を務めていた。それ以前は、国際危機グループでアフリカの角地域担当副部長を務めた。</em></p>
+<p><em>Will Brownは欧州外交評議会の上級政策フェローである。それ以前は10年間ジャーナリストとして働き、スーダン、ウクライナ、マリ、コンゴ民主共和国をはじめ、30カ国以上で取材した。</em></p>
+<p>画像：WFP/Abubaker Garelnabei（<a href="https://commons.wikimedia.org/wiki/File:WF1845837_20240220_SDN_Abubaker-Garelnabei_067.jpg">Wikimedia Commons</a>経由）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-296.html"><img src="images/296.jpg" alt="" loading="lazy"><span><span class="rel-t">プラボウォ政権下で、インドネシアの外交政策は失敗している</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a><a class="rel" href="article-288.html"><img src="images/288.jpg" alt="" loading="lazy"><span><span class="rel-t">AIがサイバー戦に及ぼす最大の影響は、気づかれないままかもしれない</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a><a class="rel" href="article-261.html"><img src="images/261.jpg" alt="" loading="lazy"><span><span class="rel-t">火力、シグネチャー、持続力：海軍プラットフォーム設計の主要要素</span><br><span class="rel-m">War on the Rocks　登録 2026-12-14</span></span></a><a class="rel" href="article-243.html"><img src="images/243.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年 War on the Rocks ホリデー読書リスト</span><br><span class="rel-m">War on the Rocks　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/how-sudans-conflict-explains-the-world/">https://warontherocks.com/how-sudans-conflict-explains-the-world/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
