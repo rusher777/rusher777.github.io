@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Gemini Live 1とGemini Live Duplex 1で自然な会話のフロンティアを押し広げる</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Gemini Live 1とGemini Live Duplex 1で自然な会話のフロンティアを押し広げる</h1>
+<p class="title-en">Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-17</span><span>原文 2026-12-17</span><span>Slav Petrov、Tara Sainath</span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="341" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Gemini Live Duplex 1は見る・聞く・話すを同時に行う初の全二重モデルであり、Artificial Analysis Speech-to-Speech Indexで全体1位を獲得した</li><li>Gemini Live 1は70以上の言語と2,000以上の音声に対応する実運用向けモデルで、Tau-Bench 3.0 Voiceのタスク完了率は従来の79.2％から88.0％に向上した</li><li>両モデルとも暗黙的コンテキストキャッシュに対応し、キャッシュ済み入力トークンは95％割引となり、長時間の音声エージェント運用コストを下げる</li><li>Duplex 1はFull-Duplex-Bench v1.5で平均88.4％を記録し、割り込みや相づちへの対応で首位に立った。新たにリアルタイム音声・映像評価用のLiveAV-Benchも公開された</li><li>両モデルは本日からGoogle AI StudioとLive Interactions APIで利用可能であり、Live 1はGeminiアプリのモバイル版Gemini Liveでも提供される</li></ul>
+<p>本日、Gemini Live 1とGemini Live Duplex 1を発表する。両モデルは低遅延の音声・映像対話という共通の基盤の上に構築されている。Gemini Live Duplex 1は、見ること、聞くこと、話すことを同時に行える全二重モデルとしてデビューする。一方、Gemini Live 1は、世界規模での運用に向けた実運用エンジンをアップグレードしたモデルである。</p>
+<p>Slav Petrov（Google DeepMind、リサーチ担当バイスプレジデント）Tara Sainath（特別研究科学者、Gemini Audio and Vision Areasを代表して）</p>
+<p>本日、Gemini Live 1とGemini Live Duplex 1を導入し、自然でリアルタイムな音声・映像会話のフロンティアを押し広げる。</p>
+<p>両モデルは、Gemini 4 Liveモデルからアップグレードされた基盤を共有している。より温かく、より自然で、より表現豊かな音声と、リアルタイムの映像および画面の理解を備える。両モデルはまた、Gemini Transcribe 1のリリースで導入された新しい命名体系を採用し、音声モデルの新しい時代を示す。各モデルは異なる役割のために設計されている。</p>
+<p>・Gemini Live 1：実運用レベルのリアルタイム対話モデルの次世代版である。70以上の言語と2,000以上の音声で世界規模の音声エージェントを支える。多言語タスクの完了能力が強化され、多段階のツール呼び出しを考えながら実行する際のナレーションも滑らかになった。</p>
+<p>・Gemini Live Duplex 1：見ること、聞くこと、話すことを同時に行える初の全二重モデルである。リアルタイムの協働者として構築され、積極的に耳を傾け、相づちを打ち、見せられたものにその場で反応する。主に英語に最適化されているが、2,000以上の音声にも対応する。</p>
+<p>本日から、Google AI StudioでGemini Live 1とGemini Live Duplex 1を試すことができ、Live Interactions APIを通じて構築できる。Gemini Live 1は本日から、Geminiアプリのモバイル版Gemini Liveでも利用できる。</p>
+<p>音声対話モデルをタスク完了、推論、人間の嗜好（しこう）の観点で測定するArtificial Analysis Speech-to-Speech Indexにおいて、Gemini Live Duplex 1は全体1位でデビューし、Gemini Live 1は3位に上昇した。Gemini Live Duplex 1はまた、会話の質とタスク完了のパレートフロンティアにおいて新たな基準を設定した。人間の嗜好で首位に立ちながら、強いタスク精度を両立させたのである。両モデルは、困難で敵対的な条件下で音声の自然さと会話の質を維持する能力を測定するHumeのReal World VoiceEQリーダーボードの総合評価でも首位に立っている。</p>
+<p>両モデルで暗黙的コンテキストキャッシュ（implicit context caching）が新たにサポートされた。キャッシュ済み入力トークンには95％の割引が適用される。これにより、長時間にわたる多ターンの音声エージェントセッションのコストを下げることができる。</p>
+<p>（図表）Artificial Analysis Speech-to-Speech Indexは、音声会話モデルについて推論、タスク完了、ユーザーの嗜好を測定する。</p>
+<p>（図表）Tau 2.0（EN）のタスク精度とArena Eloの人間嗜好の関係。右上にあるほど優れている。</p>
+<p>（図表）Hume Real World VoiceEQにおける人間評価。音声の自然さ、表現の堅牢（けんろう）性、問題の方向転換、感情の理解、感情の整合という5つの会話要素について、1から5の尺度で総合平均を示す。</p>
+<p>ターンテイキングを超えることは、AIとの協働のあり方を変える。自分の番が来るのを待つのではなく、声に出して考え、見ているものを見せ、アイデアをリアルタイムに練り合うことができる。</p>
+<p>［会話のフロアを共有する］</p>
+<p>実際の人間の協働は、乱雑で、考えがまとまっておらず、重なり合うことがある。高速な音声AIであっても、依然として硬直したターンテイキングに依存している。利用者がリクエストを言い終え、返答を待ち、モデルが話している最中に「うん」や「分かった」と短く差しはさむと、モデルは突然停止し、間を強制される。</p>
+<p>Gemini Live Duplex 1は異なるアプローチを取る。利用者と会話のフロアを共有するリアルタイムの協働者として振る舞う。</p>
+<p>・自然な会話の流れ：声に出して考えたり、文の途中で間を置いたり、短い相づちを差しはさんだりしても、Geminiの思考の流れは止まらない。その上で、方向を変えたいときにはいつでも素早く会話を誘導できる。</p>
+<p>・積極的な傾聴：Geminiは利用者が話している間も関与し続ける。「うんうん」「そうですね」といった短い合いの手や短い笑いを返し、話についていっていることを伝える。そして、口をはさむ余地があるときには自然に発言する。</p>
+<p>・能動的で双方向の割り込み：Gemini Live Duplex 1は、思考の途中でも割り込むことができる。誤りを指摘したり、ライブの議論で反論したり、アイデアを一緒にブレインストーミングして批評する最中にその場で反応したりする。</p>
+<p>批評の例：Gemini Live Duplex 1は、利用者が話す間、短い傾聴の合図で話についていき、その後、その場での批評と反論を即座に差しはさむ。</p>
+<p>議論の例：Gemini Live Duplex 1は、速いターンテイキングについていき、利用者が主張する間は短い傾聴の合図を返し、利用者の素早い反応の中でも流れを維持する。</p>
+<p>この流暢さはベンチマークにも表れている。Gemini Live Duplex 1は、割り込み、傾聴の合図、背景の雑談への対応を測定するFull-Duplex-Bench v1.5で首位に立った。平均は88.4％である。</p>
+<p>（図表）Full-Duplex-Bench v1.5の4タスク平均。利用者の割り込み、聞き手の合図、背景音声、副次的な会話を対象とする。</p>
+<p>［見ること、聞くこと、話すことをすべて同時に行う］</p>
+<p>両方のGemini Liveモデルは、アクセスが許可されればカメラと画面を見ることができる。一方、Gemini Live Duplex 1は、話している間も見続ける。そのため、目の前にあるものを見せ合い、リアルタイムに一緒に反応できる。ビデオをオンにすると、鋭いリアルタイムの視覚理解により、会話は速く流暢に保たれる。</p>
+<p>Gemini Live Duplex 1はライブの推測ゲームを行う。海賊船のスケッチが描かれていく様子を話しながら見守り、推測をリアルタイムに更新する。</p>
+<p>Gemini Live Duplex 1は、リンゴの木の下にいる人物のスケッチが話しながら描かれていく様子を見守り、手がかりをリアルタイムにつなぎ合わせてアイザック・ニュートンだと推測する。</p>
+<p>内部では、Gemini Live Duplex 1は、入力される音声、ライブ映像、そして自身の音声を、1つの連続したストリームに織り込む。そのため、速度を落とすことなく、話しながら見続けることができる。</p>
+<p>ビデオ付き全二重とはどのようなものか。利用者の映像、利用者の音声、Geminiの音声という3つの連続したトラックが、順番を取るのではなく並行して流れる。どのストリームも一時停止する必要がないため、Gemini Live Duplex 1は話している間も見続け、聞き続ける。視覚的な誤りに気づき、合図を送り、利用者が方向を変えた瞬間に譲ることができる。</p>
+<p>［LiveAV-Benchの導入：リアルタイム音声・映像モデルをベンチマークする新しい方法］</p>
+<p>既存の全二重ベンチマークのほとんどは音声を単独でテストしており、ライブ映像はほとんど測定されていない。Gemini Live Duplex 1のリアルタイム音声・映像能力をテストするために、リアルタイムの音声会話と映像会話を一緒に評価するために構築された新しいベンチマーク、LiveAV-Benchも導入する。</p>
+<p>LiveAV-Benchは、ライブ映像がストリーミングされている間、話し言葉のターンテイキングと割り込み処理が成り立つかどうかをテストする。また、リアルタイムの視覚的な質疑応答、画面理解、場面が変化する中でモデルが視覚的な幻覚（ハルシネーション）をどの程度回避できるかも測定する。この取り組みを共有することで、研究者と開発者に、全二重の音声・映像AIを測定し前進させるための共通の基準を提供したいと考えている。手法と結果の詳細は研究論文を参照されたい。</p>
+<p>（図表）LiveAV-Benchの結果。ライブ映像がストリーミングされている間の会話の自然さ、応答速度、視覚的知能を測定する。</p>
+<p>Gemini Live Duplex 1に加えて、世界規模で実運用される音声エージェント向けに構築されたGemini Live 1も導入する。このモデルは、開発者から最も強く寄せられたフィードバックに対応する。より良い音声品質、よりスケーラブルな価格設定のためのキャッシュ、言語をまたいだより強いタスク完了である。</p>
+<p>・より高い音声品質：Gemini Live Duplex 1と同様に、Gemini Live 1は、テキスト読み上げ（text-to-speech、TTS）モデルに匹敵するリアルタイム対話の音声品質をもたらす。長い会話を通して、より温かく、より明瞭で、より一貫した音声を提供する。このモデルは、HumeのReal-World VoiceEQ評価で見られるように、音声の自然さと会話の流暢さも維持できる。</p>
+<p>・推論しながら滑らかにナレーションする：Gemini Live 1はより自然に話し、多段階の関数呼び出しを実行しながらも会話を前進させ続ける。「お調べします」といった定型句の繰り返しを避ける。</p>
+<p>・より強い多言語タスク完了：Gemini Live 1は、Tau-Bench 3.0 Voiceのタスク完了率を88.0％に引き上げた。従来モデルは79.2％であった。</p>
+<p>（図表）Sierra Tau-Bench 3.0 Voiceにおける多言語タスク完了。Gemini Live 1はフロンティア音声モデルの中で首位に立ち、従来のリリースから大きく跳躍した。</p>
+<p>Gemini Live 1は、GeminiアプリにおけるGemini Liveの大幅なアップデートも支えている。Gemini Liveがより流暢な会話を行いながら、タスクを非同期に処理できるようになる。見せられたものに基づいて行動すること、通話を終えた後に仕事を完了させること、複数の用事を一度に委ねることなどである。</p>
+<p>全二重音声とライブ映像は、新たな安全性の考慮事項をもたらす。短い積極的傾聴の合図が有害な内容を意図せず肯定してしまわないようにすることから、連続した音声・映像ストリームをリアルタイムに監視することまでが含まれる。Googleは、こうした連続的なやり取りに合わせて安全性評価とガードレールを適応させた。Gemini Live Duplex 1とGemini Live 1からのすべての音声ストリームには、知覚できないSynthIDの透かしが付与される。これにより、AIが生成した音声は検出可能に保たれる。評価、安全対策、安全性テストの詳細については、Gemini Live Duplex 1とGemini Live 1のモデルカードを参照されたい。</p>
+<p>・Gemini Live Duplex 1を試し、構築する：Google AI Studioで、粗いピッチを試したり、アイデアを声に出して議論したり、画面を共有してライブのフィードバックを受けたりできる。あるいは、Live Interactions API（gemini-live-duplex-1）を介してWebRTC（Web Real-Time Communication）とWebSocketで構築できる。非同期のツール呼び出しとGoogle検索によるグラウンディングに対応する。</p>
+<p>・Gemini Live 1で世界規模に提供する：Google AI StudioとGemini API（gemini-live-1）で実運用の音声エージェントをアップグレードできる。開発者ドキュメント、モデルの完全な比較ガイド、料金を確認されたい。</p>
+<p>・GeminiアプリでGemini Live 1を試す：Geminiアプリのモバイル版でアップデートされたGemini Liveを体験できる。現在、順次提供中である。</p>
+<p>・開発者プラットフォームでデプロイする：Gemini Live APIを統合し、リアルタイムメディアストリーミングのインフラをそのまま利用できるAgora、Fishjam、LiveKit、Pipecat、Stream Agents、Vercelを使って、音声エージェントをより速く構築し、提供できる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-344.html"><img src="images/344.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Titaniumでフロンティア・サイバー防御を前進させる</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-343.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Google Earth AIを感染症アウトブレイクへのレジリエンスに応用する</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-340.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">学校と保護者にAI製品の管理手段を提供</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-339.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Gemini Notebookに没入型オーディオ概要を追加、学習をより魅力的に</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
