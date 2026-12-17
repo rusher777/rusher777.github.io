@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>「数年ではなく30日」：人材訓練の所要期間を短縮する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>「数年ではなく30日」：人材訓練の所要期間を短縮する</h1>
+<p class="title-en">Thirty Days, Not Years: Shortening Workforce Training Pipelines</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-18</span><span>原文 2026-12-16</span><span>Michael Gilroy</span><span>Cogs of War</span></div>
+<img class="hero" src="images/331.jpg" alt="「数年ではなく30日」：人材訓練の所要期間を短縮する">
+<button class="fav-btn fav-btn-text" type="button" data-id="331" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>海軍長官のいう「30日」は一つの作業ステーションで戦力化するまでの期間であり、Newport Newsの「4～5年」は一人前の技能者を育てる見習い制度の期間で、両者は異なるものを測っている</li><li>訓練期間は主として設計図面を作成するエンジニアの判断で決まるため、海軍は図面審査や設計変更提案の際に戦力化までの所要時間の見積もりを求めるべきだと提言する</li><li>高度な製造プロセスは初級職の訓練時間を短縮するが、訓練を上位職へ移すにすぎず、熟練労働者不足は解消しない。キャリアパスの整備が不可欠である</li></ul>
+<h2>「数年ではなく30日」：人材訓練の所要期間を短縮する</h2>
+<p>著者：Michael Gilroy</p>
+<p>掲載日：2026-12-16T04:00:06</p>
+<p>原文：https://warontherocks.com/cogs-of-war/thirty-days-not-years-shortening-workforce-training-pipelines/</p>
+<p>3月20日、海軍長官は、アラバマ州チェロキーにある<a href="https://www.prnewswire.com/news-releases/hadrian-opens-advanced-manufacturing-facility-in-alabama-to-support-columbia--and-virginia-class-submarine-production-302720156.html">旧鉄道車両工場</a>で、背後の工場を稼働させていたHadrianのソフトウェアと運用プラットフォームについて、「<a href="https://www.navy.mil/Press-Office/Speeches/display-speech/Article/4448486/secretary-of-the-navy-john-c-phelan-remarks-as-delivered-at-hadrians-factory-of/">従業員が生産的に働けるようになるまでの期間を、数年ではなく30日にできる</a>」と述べた。2025年11月、<a href="https://www.help.senate.gov/imo/media/doc/e082b620-a582-5987-4127-c77b0b1e0ca8/McCane%20Testimony.pdf">Newport News Shipbuildingは上院に対し、同社の見習い制度には4～5年かかると説明した</a>。チェロキーの工場とニューポートニューズの造船所は、<a href="https://www.navy.mil/Press-Office/Speeches/display-speech/Article/4448486/secretary-of-the-navy-john-c-phelan-remarks-as-delivered-at-hadrians-factory-of/">コロンビア級とバージニア級という同じ二つの潜水艦計画に供給している</a>。どちらの発言も正確だが、測っているものは異なる。海軍長官が指していたのは、新規採用者が一つの作業ステーションで戦力化するまでの期間である。一方、Newport News Shipbuildingが指していたのは、見習いを一人前の技能者に育てるのにかかる年数だ。工場には両方の職種が必要になるかもしれないが、それぞれ何人必要かを決めるのは、誰かを採用するずっと前、生産用設計図を発行する段階のエンジニアである。</p>
+<p><a href="https://files.gao.gov/reports/GAO-26-109068/index.html">訓練に時間がかかるほど、装備品が艦隊に届くまでの時間も長くなる</a>。遅延の大きな原因は、訓練の仕組みと工場のニーズがかみ合っていないことにある。人材育成の専門家は訓練を実施する責任を負うが、訓練期間は主として、別部門の製造、冶金、機械系エンジニアの判断によって決まる。4月、米政府説明責任局（GAO）は議会に対し、<a href="https://files.gao.gov/reports/GAO-26-109068/index.html">造船業者は溶接工、配管技能者、機械工の採用と定着に苦労している</a>と報告した。海軍当局者は監査担当者に、賃金が低ければ、入職間もない労働者が、同程度の賃金で身体的負担の軽い仕事に移る可能性があると説明した。人が十分に戦力化する前、あるいは戦力化して間もなく辞めてしまえば、訓練期間が1カ月延びるごとに損失はさらに膨らむ。</p>
+<p>高度な製造プロセスによって初級職の訓練時間は短縮されつつあるが、熟練労働者の不足は解消しない。訓練に必要な時間を、人材育成の別の段階、より上位の職務へ移すにすぎない。</p>
+<p><a href="https://warontherocks.com/cogs-of-war/the-navys-missing-welders-are-stocking-shelves/">訓練期間中も賃金を支払うことは、人手不足に対する実証済みの解決策の一つ</a>だ。しかし海軍は、図面を審査する際に必ず訓練所要時間の見積もりを求めることによっても、戦力化までの期間を短縮できる。コミュニティカレッジは造船業のニーズに合わせた短期訓練コースを開発でき、州知事は、州内に進出する企業への優遇策を検討する際、採用人数ではなく戦力化までの期間に連動した生産性ボーナスを設定できる。（利益相反を明らかにしておくと、筆者が所属するCenter for Regional Economic Competitivenessは、以下で取り上げる国防総省の契約枠組みCornerstoneを通じて、人材データ分析業務を受注している。）</p>
+<p><a href="https://warontherocks.com/cogs-of-war-newsletter-sign-up/">ニュースレターに登録する</a></p>
+<p><strong>工程と部品</strong></p>
+<p>海軍の潜水艦を建造する二つの造船所、コネチカット州のGeneral Dynamics Electric Boatとバージニア州のHII傘下Newport News Shipbuildingは、必要な作業時間を確保できていない。3月、<a href="https://www.navy.mil/Leadership/Flag-Officer-Biographies/BioDisplay/Article/2236472/vice-admiral-robert-gaucher/">海軍の潜水艦計画を統括する</a>Robert Gaucher中将は、この不足を<a href="https://www.defenseone.com/defense-systems/2026/03/navy-bets-900m-automated-factories-boost-submarine-production/412290/">「計算の問題」だと述べた</a>。</p>
+<p><a href="https://news.usni.org/2026/04/21/on-time-columbia-class-delivery-is-life-or-death-imperative-sub-czar-gaucher-says">2011年、初期のバージニア級潜水艦</a>は、建造に<a href="https://www.defenseone.com/defense-systems/2026/03/navy-bets-900m-automated-factories-boost-submarine-production/412290/">約1,300万時間</a>を要した。ミサイル発射管を4基追加する船体区画「バージニア・ペイロード・モジュール」を搭載した艦では約1,800万時間、コロンビア級弾道ミサイル潜水艦では約3,400万時間かかる。ペイロード・モジュール搭載型バージニア級を年間2隻、コロンビア級を1隻建造すると、作業量は約7,000万時間に上る。<a href="https://www.navy.mil/Press-Office/Speeches/display-speech/Article/4448486/secretary-of-the-navy-john-c-phelan-remarks-as-delivered-at-hadrians-factory-of/">海軍は最近、アラバマ州チェロキーを皮切りに9億ドルを投じ、作業時間の一部を、生産性を発揮するまでに必要な訓練が少ない労働者を前提に一から設計した工場へ移す方針を示した</a>。40年にわたり議会調査局（CRS）で海軍問題を担当したRonald O’Rourkeは、この構想を<a href="https://www.congress.gov/crs_external_products/RL/PDF/RL32665/RL32665.424.pdf">「分散連携型造船」と呼び、現在は海軍の造船体制に組み込まれていない生産施設や地域の労働力を活用する方法だと説明している</a>。</p>
+<p>一方、二つの企業が、工程と部品を変えることで戦力化までの期間を短縮しようとしている。Hadrianはチェロキーの工場で、工程の見直しに取り組む。同社が着目したのは機械工だ。従来の工場では、機械工は図面を読み、切削工具を制御するプログラムを作成し、金属材を固定して切削し、加工結果を測定する。<a href="https://www.hadrian.co/about">Opusと呼ばれる同社のソフトウェア</a>は、<a href="https://techcrunch.com/2024/02/21/hadrian-automations-ceo-wants-to-defy-history-and-revitalize-american-industry">プログラミングと検査の多くを担う</a>。その結果、現場作業員の仕事は、機械への材料の投入と取り出し、機械の稼働監視、完成部品へのマーキング、出来の悪い部品の手直しとなる。</p>
+<p>現在、潜水艦部品の生産にも参入しつつあるAndurilは、<a href="https://www.anduril.com/article/anduril-building-arsenal-1-hyperscale-manufacturing-facility-in-ohio/">オハイオ州コロンバス郊外に「Arsenal-1」と名付けた製造拠点を建設している</a>。同社はもう一つの方法を選び、組み立てに高度な技能を要しないよう、兵器自体を再設計した。兵器は、<a href="https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/Brose%20Testimony%20--%20CCP%20Select%20Committee%20Hearing%20-%20Rebuilding%20the%20Arsenal%20of%20Democracy.pdf">個別仕様の部品や特殊材料、資格を持つ労働者の裾野を狭める職人的な工程を排除する設計にすべきだ</a>と、同社は主張してきた。Furyドローンの製造では、構造用接着剤で部品を接合する接着接合方式を採用しなかった。この方式は熟練者の手作業を必要とするためだ。代わりに、特別な訓練や工具を必要としない機械的な締結方式を選んだ。</p>
+<p>オハイオ州の工場では、この手法により、<a href="https://breakingdefense.com/2026/03/as-fury-production-starts-anduril-pledging-a-different-production-approach-at-arsenal-1/">作業量がほぼ均等な22の作業ステーションが設けられ、ロボットは使われていない</a>。生産ラインが拡大すれば、<a href="https://breakingdefense.com/2026/03/as-fury-production-starts-anduril-pledging-a-different-production-approach-at-arsenal-1/">各技術者が一つのステーションを担当する</a>計画だ。つまり、労働者が覚えるのは2日半分の作業、機体全体の約22分の1に相当する作業だけでよい。</p>
+<p>Andurilがドローンを再設計したように、どの部品でも再設計できるわけではない。潜水艦はそのことを示す格好の事例だ。例えば、ろう付けされた配管継手が、<a href="https://www.usni.org/magazines/proceedings/2014/june/pillars-submarine-safety">1963年に129人を乗せて沈没したUSS Thresherの沈没原因になった</a>と考えられている。Paul Sullivan少将は2003年、<a href="https://www.thresherbase.org/assets/subsfafe-radm-paul-e.-sullivan.pdf">Thresherには銀ろう付けされた配管継手が約3,000カ所あったが、検査されたのは145カ所にすぎず、その14％が基準を満たしていなかった</a>と述べた。<a href="https://news.usni.org/2013/04/04/after-thresher-how-the-navy-made-subs-safer">沈没の2カ月後、海軍はSUBSAFEを創設した</a>。これは、潜水艦への浸水を防ぎ、浸水後の浮上を可能にする構造、システム、部品を認証する制度であり、その対象範囲を海軍は「SUBSAFE境界」と呼ぶ。それから60年の間、<a href="https://www.usni.org/magazines/proceedings/2014/june/pillars-submarine-safety">海軍はSUBSAFE認証を受けた潜水艦を一隻も失っていない</a>。</p>
+<p>SUBSAFEはThresherの悲劇を受け、境界内にあるすべての継手を、検査資格を持つ作業員が点検することを義務づけた。しかし、そのためには何年もの訓練と専門技能が必要になる。図面に基づく設計の安全性がSUBSAFEの規則に照らして実証されるまでは、海軍は潜水艦に再設計した継手を採用しない。そのため造船所は、訓練に何年もかかる熟練溶接工、配管技能者、機械工を引き続き必要とする。</p>
+<p><strong>一次サプライヤーのさらに下流</strong></p>
+<p>Gaucher中将が示した7,000万時間分の作業の多くは、造船所の外で行われる。Electric BoatとNewport Newsはすでに、<a href="https://www.navytimes.com/news/your-navy/2022/10/21/defense-firms-outsource-sub-carrier-construction-amid-labor-woes/">2022年には自社作業の年間約200万時間分を外注していた</a>。2025年には500万時間に増やす計画で、これはバージニア級1隻の建造作業のおよそ半分に当たる。Newport Newsとミシシッピ州のIngalls造船所を所有するHIIは、2026年に両造船所で<a href="https://warontherocks.com/cogs-of-war/the-next-transformation-of-u-s-shipbuilding/">合計200万時間を超える作業を外注する</a>見込みだ。これは2025年より30％多い。</p>
+<p>造船所の外で行われる残りの作業は、完成部品を製造する<a href="https://www.defenseone.com/business/2024/09/navy-adds-1b-unconventional-effort-kick-submarine-production-higher-gear/399506/">1万6,000社のサプライヤー</a>が担っている。海軍の産業基盤を支援する請負業者BlueForge Allianceは、これらの企業を潜水艦産業基盤の一部に数えている。上流のサプライヤーは、自社が権利を持たない図面を改訂できない。図面を保有していたため部品を変更できたAndurilとは異なる。Hadrianも、海軍の後押しがあったため工程を変更できた。</p>
+<p>市場はすでに、契約や資金の提供を通じて、こうした再設計を行う両社に報いている。しかし、潜水艦サプライチェーンの第3層にある従業員40人の工場には、再設計に必要な図面も資本もない。その訓練所要時間は、サプライチェーンのはるか上流にいる顧客が作成した設計図面によって決まる。その顧客は、サプライヤーのことを何も知らないかもしれない。第3層のサプライヤーには、造船所やHadrianの取り組みの影響は及ばない。それでも、その作業時間は潜水艦の建造に必要な総作業時間に含まれる。図面に訓練所要時間の見積もりが記載されれば、その部品やアセンブリを製造するすべての工場に届く。サプライチェーンの下流深くにあり、上流から把握しにくい工場にも行き渡る。</p>
+<p><strong>初級職の先にあるキャリア</strong></p>
+<p>工場の現場で戦力化までの期間を短縮することは重要な一歩だが、それと同じくらい重要なのは、その先へ進むキャリアパスを作ることだ。自動化が造船所の作業のより大きな割合を担うようになるほど、初級職から上位職へ進む道筋は重要になる。Hadrianのソフトウェアを使う訓練を受けたオペレーターが身につけるのは、Hadrianのソフトウェアに関する技能だ。工場が閉鎖されれば、その技能は従来の機械加工工場で働く熟練技能者の技能ほど他社で通用しない。同様に、新規採用者が数週間で習得できる職務を設計すれば、身につけた技能を別の工場でも生かせる労働者の層も薄くなる。</p>
+<p>Hadrianの求人情報によると、<a href="https://web.archive.org/web/20261017204005/https:/jobs.luxcapital.com/companies/hadrian/jobs/58372135-factory-technician-1st-shift">時給20ドルの初級技術者</a>は素材を切断し、部品に印を付け、手直しを行うが、マシニングセンターは操作しない。<a href="https://web.archive.org/web/20261017203239/https:/www.builtinla.com/job/manufacturing-specialist/10804637">時給30～50ドルの専門技術者</a>になるには、技術者として1年の経験を積み、コンピューター制御の機械を扱った経験を6カ月得る必要がある。<a href="https://web.archive.org/web/20240520130258/https:/jobs.lever.co/hadrian/3eea3039-bf5f-49ee-81c2-4e2248b6c4e1">プログラマーの2024年の求人</a>では、報酬が最大17万5,000ドルで、より高度な作業に関する実績のある経験が求められていた。Hadrianは長期訓練をキャリアの上位段階へ移し、その対象者を絞った。現場職から専門職へ進む道がなければ、Hadrianが初級段階で短縮した18カ月の訓練期間は、結局、上位職で再び必要になる。</p>
+<p>Opusのようなソフトウェアは、技能の定着や「脱技能化」といった問題も提起する。<a href="https://podscan.fm/podcasts/manifest-space-with-morgan-brennan/episodes/hadrians-260-million-series-c-round-with-hadrian-ceo-chris-power-71725">Hadrianの創業者Chris Powerは、Opusを「アイアンマンのスーツ」と呼んだ</a>。初心者でも熟練技能を要する仕事ができるようになる、という意味だ。この考えを最も近い形で検証した例は、2024年にBoston Consulting Groupで行われた。<a href="https://www.emmawiles.com/storage/reskill.pdf">研究者は487人のコンサルタント</a>にデータサイエンスの課題を与えた。大半はコーディング経験に乏しく、その半数はGPT-4を使って課題に取り組んだ。研究者は、コンサルタントが何を身につけたかを測るため、意図的にツールを使えない状態にした。その後、GPT-4なしでテストしたところ、ツールを使ったコンサルタントは、使わなかったグループを技術的な設問で上回らなかった。研究者らは「<a href="http://www.emmawiles.com/storage/reskill.pdf">技術が取り除かれると、強化された能力も消える</a>」と記している。チャットボットを使ってコーディングするコンサルタントと、ソフトウェアがプログラムした機械を操作する作業員は、確かに同じ集団ではない。それでもこの研究は、自動化が技能習得に及ぼす影響を考えるうえで示唆的だ。</p>
+<p>対照的に、トヨタは<a href="https://www.lean.org/lexicon-terms/standardized-work/">生産現場の各作業を、動作単位、秒単位まで文書化した</a>。新しい作業員を迅速に訓練できるようにするためだ。また、<a href="https://global.toyota/en/company/vision-and-philosophy/production-system/">異常が起きたときにラインを止める</a>ことや、標準作業そのものを改善することについて、作業員が自ら判断するよう促した。HadrianやAndurilなどの企業は、作業員が工程を改善できる判断力を育てることも、そうした判断をソフトウェアや監督者に委ねたままにすることもできる。</p>
+<p>こうした再設計の決定的な試金石となるのが、ボルティモア郊外に建設される潜水艦部品工場Arsenal-2だ。<a href="https://news.usni.org/2026/10/06/anduril-to-build-submarine-component-facility">10月6日に発表されたこの計画</a>では、工場の稼働前に、<a href="https://www.anduril.com/news/anduril-u-s-navy-invest-usd6-6-billion-to-expand-america-s-submarine-industrial-base">カリフォルニア州の工場でArsenal-2向けの生産をSUBSAFE基準に基づいて認定する</a>予定だ。Andurilは同工場を2030年に開設し、3,100人を雇用する計画である。<a href="https://www.wmar2news.com/news/region/baltimore-county/anduril-plans-3-7b-submarine-shipyard-at-sparrows-point-bringing-3-100-jobs-to-baltimore-county">同社によれば、その生産モデルは、造船業で何年もの経験を持たない人材も訓練できるよう設計されており、高校を卒業したばかりの人も対象となる</a>。</p>
+<p><strong>需要シグナル</strong></p>
+<p>戦力化までの期間を改善する最も直接的な道筋は、設計図を管理する海軍と、二つの潜水艦建造企業にある。<a href="https://www.cto.mil/wp-content/uploads/2024/06/DoD-Producibility-and-Manufacturability-2024.pdf">生産前に設計を審査するエンジニア向けに作成された国防総省の製造容易性ガイド</a>は、作業に求める技能水準を下げれば訓練期間を短縮できるとすでに指摘している。また、各作業を担う労働者が必要な訓練を受け、資格を有しているかを確認するよう促している。これを補うため、海軍は潜水艦部品に関するすべての製造容易性審査と設計変更提案において、新規採用者が戦力化するまでに必要な時間数の見積もりを求めるべきだ。設計変更提案とは、承認済みの設計を変更するために建造業者が提出する正式な申請である。<a href="https://www.secnav.navy.mil/rda/sib/Pages/News/SIB.aspx">Gaucher中将の担当部局</a>は、<a href="https://www.usaspending.gov/award/CONT_AWD_N0002424C2135_9700_-NONE-_-NONE-">BlueForgeへの資金を拠出する潜水艦産業基盤プログラム</a>を所管している。同部局は、供給業者への資金拠出先を決める際にもこの見積もりを用い、新規採用者の戦力化を早める投資を優先すべきだ。再設計は引き続きSUBSAFEの規則に照らして安全性を実証しなければならないが、この見積もりがあれば、検証に手間をかける価値のある再設計を海軍が判断できる。</p>
+<p>国防総省内で、教育機関や州知事にも届く需要シグナルを送るのに最も適した部局は、<a href="https://www.businessdefense.gov/">産業基盤政策担当国防次官補室</a>である。同室には、そのための公募枠組みとして、<a href="https://cornerstone.army.mil/">Cornerstone</a>がすでにある。これは、産業基盤プロジェクトに迅速に資金を提供するため2018年に創設された「その他取引協定」である。同プログラムは2026会計年度に<a href="https://docs.house.gov/meetings/AP/AP02/20260904/119533/HHRG-119-AP02-20260904-SD001.pdf">人材育成事業へ3億4,000万ドルを投じた</a>。また、<a href="https://www.uah.edu/images/research/osp/documents/national_imperative_for_industrial_skills_cs-20-1601.pdf">2020年の</a><a href="https://www.war.gov/News/Releases/Release/Article/2424269/defense-department-launches-initiative-to-boost-us-industrial-workforce/">「National Imperative for Industrial Skills」に関するプロジェクト公募</a>では、指標、雇用主向けダッシュボード、半年ごとの進捗報告が求められた。しかし、新規採用者が戦力化するまでにどれほど時間がかかるかは、求められなかった。</p>
+<p>産業基盤政策担当部局とGaucher中将の担当部局は、それぞれ明示された個別ニーズに対応する人材育成事業に資金を出し、採用者数や修了者数で成果を測っている。雇用主は採用後、戦力化までの期間を測定する。しかし、訓練費を負担する部局が数えるのは採用者数だけだ。プロジェクト単位を超えて、防衛産業基盤全体の訓練期間を追跡するよう求められている部局はない。ただし、状況は間もなく変わるかもしれない。</p>
+<p>2024年12月、議会は国防長官に対し、<a href="https://www.govinfo.gov/content/pkg/USCODE-2024-title10/html/USCODE-2024-title10-subtitleA-partV-subpartI-chap382-sec4811.htm">産業基盤全体の熟練製造業務および職業技能職に関する人材戦略を実施する</a>よう命じた。戦略はまだ公表されていないが、産業基盤の全分野に働きかけられるのは産業基盤政策担当国防次官補室だけだ。同室は戦力化までの期間を戦略の指標にできる。また、今後のCornerstoneの人材育成事業に関する公募では、応募者に、訓練対象とする個別の職務ごとに戦力化までの期間を見積もるよう求められる。</p>
+<p>コミュニティカレッジはこの公募に応じることができる。Cornerstoneは教育機関にも開かれているからだ。特定の作業ステーションで戦力化するまでの目標時間が分かれば、コミュニティカレッジはそれに合わせて訓練コースを組める。一方、一般的な技能職に合わせた訓練では、修了者が資格を造船所以外の職場で生かすことになりやすい。作業員を現場の上位職へ導く次の段階のキャリアパスを整えるのは、より難しいかもしれない。</p>
+<p>各州には、州知事が比較的自由に使える連邦訓練資金の枠が配分されている。<a href="https://www.federalregister.gov/documents/2026/04/28/2026-08199/program-year-py-2026-workforce-innovation-and-opportunity-act-wioa-title-i-allotments-py-2026-title">今年のオハイオ州への配分額は最大1,660万ドル</a>であり、<a href="https://www.dol.gov/sites/dolgov/files/ETA/advisories/TEGL/2026/TEGL%2004-26/TEGL%2004-26%20%28Complete%20document%29.pdf">企業がすでに採用した労働者の訓練費にも充てられる</a>。これは、自社で訓練を行いたい製造業者に向いている。<a href="https://dam.assets.ohio.gov/image/upload/development.ohio.gov/about/taxcreditminutes/Meeting_Minutes_1.27.25.pdf">オハイオ州との税額控除協定で、Andurilは4,008人の雇用と年間給与総額5億3,030万ドルを約束している</a>。州知事は、次回の経済開発インセンティブ協定で、製造業者に対し、新規採用者が戦力化するまでの期間に加え、工場内で初級職に次ぐ職務の賃金と、前年にその職務に就いたオペレーターの数を報告するよう求めることができる。同じ協定で、ボーナスを単純な雇用人数ではなく、戦力化までの期間に連動させることもできる。</p>
+<p>チェロキーの30日という期間を決めたのは、生産用設計図を発行した段階のエンジニアだ。ニューポートニューズの4～5年も、同じように別のエンジニアが決めた。大半の工場、そして国防総省のほぼすべてのサプライヤーは、設計者に「訓練にはどれほどの時間がかかるのか」と問うことなく作成された図面に従って製造している。</p>
+<p><a href="https://warontherocks.com/how-to-contribute-to-cogs-of-war/">Cogs of Warへの寄稿</a></p>
+<p><em>Michael Gilroyは、バージニア州アーリントンのCenter for Regional Economic Competitivenessで先進製造・人材担当上級副社長を務め、国防総省の製造業人材プログラムを支援している。退役陸軍将校で、米海軍大学校を卒業。以前は労働省と国防総省の双方で人材育成プログラムを率いた。</em></p>
+<p>画像：Specialist Seaman Riley Gasdia、<a href="https://allhands.navy.mil/Media/Gallery/igphoto/2002925603/"><em>All Hands</em>誌</a>より。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-289.html"><img src="images/289.jpg" alt="" loading="lazy"><span><span class="rel-t">リスクのパーフェクトストーム：ネオプライムの台頭と独立試験の後退</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a><a class="rel" href="article-242.html"><img src="images/242.jpg" alt="" loading="lazy"><span><span class="rel-t">ペンタゴンはいかにして商用技術に門戸を開いたか</span><br><span class="rel-m">War on the Rocks　登録 2026-12-11</span></span></a><a class="rel" href="article-191.html"><img src="images/191.jpg" alt="" loading="lazy"><span><span class="rel-t">民主主義の兵器廠には信用市場が必要だ</span><br><span class="rel-m">War on the Rocks　登録 2026-12-09</span></span></a><a class="rel" href="article-60.html"><img src="images/60.jpg" alt="" loading="lazy"><span><span class="rel-t">あなたたちの大半は間違っている。次のドローン戦争でわれわれを勝たせるのは官僚制である。冗談ではない</span><br><span class="rel-m">War on the Rocks　登録 2026-12-07</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/cogs-of-war/thirty-days-not-years-shortening-workforce-training-pipelines/">https://warontherocks.com/cogs-of-war/thirty-days-not-years-shortening-workforce-training-pipelines/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
