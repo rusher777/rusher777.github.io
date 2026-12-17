@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>グーグル、Gemini Titaniumを発表――48時間で重大な脆弱性100件超を発見したサイバーセキュリティAIモデル</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>グーグル、Gemini Titaniumを発表――48時間で重大な脆弱性100件超を発見したサイバーセキュリティAIモデル</h1>
+<p class="title-en">Google unveils Gemini Titanium, a cybersecurity AI model that found more than 100 critical vulnerabilities in 48 hours</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span></span><span>Security</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="338" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>研究者5人がTitaniumを使い48時間で、広く使われるソフトウェアから未知の重大な脆弱性を100件超発見した。WizではNeonで400時間超調べて尽きた対象から、Titaniumが10時間以内に追加の問題を見つけた</li><li>予備評価では、脆弱性発見92.2％（初回）、悪用可能性の判定63.5％、修正76.9％、リバースエンジニアリング99.2％を記録し、Neon比で悪用課題の完了は40％超増えた</li><li>一部のセキュリティ業務ではNeonと比べて外部ツール呼び出し40％減、トークン消費16％減と効率も改善したが、価格は非公表である</li><li>一般公開はせず、追加審査を要するFairwind Beaconを通じた制限付きの直接提供と、Wiz Red AgentやCodeMenderなど製品経由の提供に限る</li><li>OpenAIのGPT-6 Cyber、AnthropicのClaude Mythos 5.2と同様に2層提供となるが、同一条件での比較結果はなく、全体の勝者は判断できない</li><li>間接的プロンプトインジェクションへの耐性など安全対策が示された一方、発見速度に修正・展開が追いつかなければ現場の負荷が増える課題も残る</li></ul>
+<p><em>「私は防弾仕様だ。失うものは何もない……私はチタニウム（Titanium）だ」</em></p>
+<p>デビッド・ゲッタが2011年に発表したヒット曲「Titanium」のサビは、こう歌う。同曲には歌手のシーアが参加している。（訳注：英語の歌詞の一部を訳したものである）</p>
+<p>それから15年。Titaniumは、グーグル・ディープマインド（Google DeepMind）の最新の人工知能（AI）モデルの名前にもなった。企業をサイバー攻撃に対して防弾仕様にするわけではない。だが、防御側に印象的な新しい鎧（よろい）を与えることは確かである。</p>
+<p>グーグルは本日、サイバーセキュリティに特化したAI「Gemini Titanium」を発表した。同社によると、このAIを使い、セキュリティ研究者5人がわずか48時間で、広く使われているソフトウェアから、これまで知られていなかった重大な脆弱（ぜいじゃく）性を100件超発見したという。</p>
+<p>特に印象的な事例がある。グーグルのクラウドセキュリティ子会社であるWizの研究者たちは、グーグルが最近発表したAIモデル「Gemini 4 Neon」を使い、重大なソフトウェアの集合を400時間超かけて調べた。やがて、それ以上の脆弱性を見つける力は尽きた。</p>
+<p>ところがTitaniumに切り替えると、10時間以内に新たな問題を発見したという。</p>
+<p>新モデルはこのほか、ソフトウェアの弱点を攻撃者が悪用できるかどうかを判定できる。修正プログラムを生成できる。悪意のあるプログラムを解析できる。そして企業の技術システムについて、セキュリティ評価を自律的に実施できる。</p>
+<p>本日の発表に先立ち、グーグルがVentureBeatに共有した予備的な結果によると、Titaniumはある業界ベンチマークで、初回の試行でソフトウェアの脆弱性を92.2％の割合で特定することに成功した。別のベンチマークでは76.9％の割合で脆弱性を修正した。ソフトウェアをリバースエンジニアリングする能力を測る第3のベンチマークでは、99.2％というほぼ完璧な成功率を達成した。</p>
+<p>さらに、こうした追加の能力を持ちながらも、グーグルによると、Titaniumは一部の企業のセキュリティ業務において、Gemini 4 Neonと比べて外部ツールの呼び出しを40％少なく、トークンを16％少なく抑えて実行するという。トークンは情報の単位であり、AI企業が通常、処理量に応じて顧客に課金する際の単位である。</p>
+<p>だが、この新しい鎧を試したい企業には、大きな注意点がある。</p>
+<p>グーグルは、Titaniumを一般公開する計画はない。既存の企業向けAI顧客の大半に対しても提供しない。代わりに、信頼できる組織を対象とする、より制限の厳しいアクセスプログラムを設ける。同時に、モデルの能力の一部は、専門のセキュリティソフトウェアを通じて提供する。</p>
+<p>グーグルでGemini Securityを率いるラルカ・アダ・ポパ氏は、火曜日に開かれたオンレコードのオンライン記者説明会で記者団に対し、「現時点で、主流のGeminiモデルとして投入する計画はない」と述べた。</p>
+<p>今回の発表により、グーグルはオープンAI（OpenAI）の「GPT-6 Cyber」およびアンソロピック（Anthropic）の「Claude Mythos 5.2」と、より直接的に競合することになる。いずれも強力なAIモデルである。その開発元は、悪意のある行為者が、守るべきコンピューターシステムそのものを侵害する助けになりかねないとして、アクセスを制限している。</p>
+<p>企業の技術責任者やサイバーセキュリティ責任者にとって、この新たな競争は、どのAI企業が最も高性能なモデルを持つかをはるかに超える問いを投げかける。組織のソフトウェアを守る作業のうち、どれだけを安全に自動化できるのか。そして、こうしたシステムが掘り起こす問題に、自社のエンジニアリングチームはどれだけ速く対応し続けられるのか、という問いである。</p>
+<h2>なぜグーグルはサイバーセキュリティ専用のGeminiモデルを別に作ったのか</h2>
+<p>グーグルは過去2カ月の大半を、Gemini 4ファミリーの急速な拡充に費やしてきた。計算の強度、速度、コストの異なる組み合わせに対応するよう設計された4つの中核モデル、Argon、Carbon、Hydrogen、Neonを発表している。</p>
+<p>Titaniumは、その戦略からの転換を示す。</p>
+<p>企業は長年、汎用（はんよう）のAIモデルをコードのレビューやセキュリティ改善の提案に使ってきた。だがグーグルは、より強力なサイバーセキュリティ能力の一部を、あえて別モデルに集中させた。</p>
+<p>ポパ氏の説明によると、グーグルは引き続き、安全なソフトウェアの生成や脆弱性の修正を含む防御能力を、主流のGeminiモデルに組み込んでいる。一方で、攻撃者の役にも立ちかねない作業については、Titaniumに追加の訓練を施したという。</p>
+<p>ポパ氏は「AIの脅威が加速するなか、重要インフラを守るには、汎用モデルが安全に提供できる範囲を超える、より専門的な能力が必要である」と述べた。</p>
+<p>この区別が重要なのは、企業のサイバーセキュリティで最も難しい点の一つが、セキュリティソフトウェアが特定する、場合によっては数千件にも及ぶ弱点のうち、どれが実際に意味のある脅威なのかを見極めることにあるためである。</p>
+<p>単独で見れば危険に見えるプログラミングの誤りも、特定の企業の本番環境では悪用が困難か、不可能な場合がある。逆に、一見軽微な誤りも、他の弱点と組み合わさると、かなり深刻なものになりかねない。</p>
+<p>セキュリティの専門家は、何を修正し、どれほど急いで修正するかを決める前に、そうした区別を調べることに多くの時間を費やしている。</p>
+<p>ポパ氏は「われわれはTitaniumを、エンドツーエンドのサイバーセキュリティ・エンジンとして設計した」と述べた。</p>
+<p>グーグルの狙いは、同じ基盤モデルがその全過程を支えることである。見慣れないソフトウェアを調べることから、提案された修正が根本の問題に対処しているかどうかをエンジニアが判断する手助けまでを担う。</p>
+<p>同社はTitaniumに、企業のセキュリティ運用の支援、マルウェアの調査、他のAIシステムのセキュリティ評価も訓練している。</p>
+<p>最後の能力は、特に重要になる可能性がある。企業が、社内文書、業務アプリケーション、データベース、その他の機密リソースへのアクセス権を持つ自律型AIエージェントを導入するようになるためである。</p>
+<h2>Gemini Titaniumはグーグルの既存AIモデルと比べてどれほど優れているのか</h2>
+<p>グーグルはVentureBeatに対し、複数のサイバーセキュリティ評価における予備的な結果を共有した。各評価は、セキュリティ専門家が行う作業の異なる側面を測るものである。</p>
+<p>| ベンチマーク | 測定内容 | Gemini Titaniumの成績 || --- | --- | --- || SEC-bench Pro | ソフトウェアの脆弱性の発見 | 初回試行で92.2％ || ExploitBench PLUS（プレビュー版） | 脆弱性が悪用可能かどうかの立証 | 63.5％ || CWE-bench v2 | ソフトウェアの脆弱性の修正 | 76.9％ || Vals Index SRE Bench | ソフトウェアのリバースエンジニアリング | 99.2％ || WebExploitBench v1.2 | ウェブアプリケーションのセキュリティテスト | Neon比で14.6％改善 || グーグル社内の自律型ペネトレーションテスト | セキュリティ評価の独立した実施 | Neon比で14.6％改善 || PostExploitBench | 初期侵害後のセキュリティ運用 | グーグルによると、従来の公開リーダーボード首位を12ポイント超上回る |</p>
+<p><em>出典：グーグルがVentureBeatに提供した予備的な評価結果。</em></p>
+<p>結果のばらつきは示唆に富む。</p>
+<p>たとえば、Titaniumのリバースエンジニアリングにおけるほぼ完璧な結果は、このモデルが遭遇するほぼすべてのセキュリティ問題を確実に解決できることを意味しない。また、ベンチマークごとにデータセットと採点方法が異なるため、その結果を組み合わせて、特定の脆弱性を発見し修正できる全体の確率を導くことはできない。</p>
+<p>グーグルはVentureBeatに対し、より広範なサイバーセキュリティ評価であるCyberBenchについては、Titaniumの結果をまだ得ていないとも述べた。CyberBenchは、AIテスト企業のVals AIが独立して運営している。</p>
+<p>Titaniumの潜在的な価値を示す最も興味深い証拠の一部は、グーグル自身の既存モデルとの比較から得られる。</p>
+<p>説明会でポパ氏は、TitaniumがGemini 4 Neonと比べて、悪用に関する課題を40％超多く完了したと述べた。これは、脆弱性の発見だけでグーグルが観測した改善を大幅に上回る。</p>
+<p>言い換えれば、サイバーセキュリティに特化した訓練の最大の利点の一部は、AIシステムが疑わしいソフトウェアを特定した後、それが本物のセキュリティリスクに当たるかどうかを判定する必要がある段階で生じる可能性がある。</p>
+<p>グーグルは、計算効率についても大幅な改善を報告した。</p>
+<p>| セキュリティ能力 | Gemini 4 Neonと比べたGemini Titanium || --- | --- || 脆弱性の発見 | ポパ氏によると、少なくとも3％改善 || 完了した悪用課題 | 40％超増加 || 自律型ペネトレーションテスト | 14.6％改善 || 一部のセキュリティ運用に必要なツール呼び出し | 40％削減 || 一部のセキュリティ運用で消費するトークン | 16％削減 |</p>
+<p><em>出典：グーグル・ディープマインドの12月15日の記者説明会および付随する資料。</em></p>
+<p>こうした効率の向上は、大規模なソフトウェア群全体でAIセキュリティ・エージェントを継続的に稼働させる組織にとって、大きな財務的意味を持ちうる。</p>
+<p>エージェントが外部アプリケーションを参照したり、追加の情報を処理したりするたびに、調査に費用と遅れが加わりうる。その活動が数千のアプリケーション、ソフトウェアの依存関係、潜在的な脆弱性全体に広がれば、一見ささやかな効率の差も、重大な差になりかねない。</p>
+<p>ただし、グーグルはTitaniumの価格をまだ公表していない。そのため、こうした改善が顧客の総コストの低下につながるかどうかを確かめることはできない。</p>
+<h2>グーグルが自社ソフトウェアにTitaniumを解き放ったとき何が起きたか</h2>
+<p>グーグルによると、社内の10を超えるチームがTitaniumをテストした。Chrome、Android、Wiz、Mandiantのセキュリティを担当するチームも含まれる。</p>
+<p>Wizでの実験は、AIモデルの世代交代が、企業のソフトウェアセキュリティへの取り組み方をどう変えうるかを示す興味深い事例である。</p>
+<p>ポパ氏によると、Wizの研究者たちはすでにNeonを使って多数の脆弱性を特定していた。同じ重要なコードの集合を数百時間かけて調べたにもかかわらず、やがてモデルが追加の発見を生み出さなくなる段階に達したという。</p>
+<p>Titaniumは、最初の10時間以内に追加の問題を特定した。</p>
+<p>グーグルは、それらの追加の発見の件数や深刻度を公表していない。また、モデルの生産性を正確に比較できるだけの情報を、実験について提供していない。</p>
+<p>それでも、この事例は、AIを活用したソフトウェアレビューをすでに大規模に行っている企業が、より高性能なモデルが利用可能になるにつれて、過去に調べたシステムを再び調べることで恩恵を受けうることを示唆する。</p>
+<p>ある世代のAIを使って数カ月にわたり精査したソフトウェアにも、次の世代が比較的速く特定できる重大な弱点が残っている可能性がある。</p>
+<p>修正の質も、同様に大きな意味を持ちうる。</p>
+<p>ポパ氏は、新モデルとNeonを比較したグーグルのChromeチームからのフィードバックを説明し、「Titaniumは97％の事例で、より高品質なパッチ（修正プログラム）を生み出した」と述べた。</p>
+<p>グーグルは、その比較のサンプル数や詳細な評価基準を公表していない。</p>
+<p>これとは別に、ポパ氏は、グーグルの既存のサイバーセキュリティAIモデルが、社内で合計1万件超の脆弱性パッチをすでに生成し、エンジニアがその85％超を受け入れたと述べた。</p>
+<p>これらの数字は、AIを活用したセキュリティに関するグーグルのより広範な取り組みを含み、Titaniumの発表以前のものである。それでも、グーグルがAI生成の修正を自社のソフトウェア開発過程にすでに組み込んでいる規模を、ある程度示している。</p>
+<p>企業にとって、脆弱性を発見することと、受け入れ可能な修正を生み出すこととの区別は、最終的に、AIセキュリティシステムの経済的価値を測る最も重要な指標の一つになりうる。</p>
+<p>セキュリティ警告が1,000件追加されれば、エンジニアリング部門は圧倒されかねない。一方、エンジニアがレビューし展開できる、検証済みの修正が1,000件追加されることは、まったく異なる意味を持ちうる。</p>
+<h2>研究者5人、2日間、そして新たに発見された重大な脆弱性100件超</h2>
+<p>グーグルが公表した結果のうち、最も大きな意味を持つ可能性があるのは、比較的小規模な外部実験から得られたものである。</p>
+<p>同社は、経験豊富なセキュリティ研究者5人に、新しい提供プログラムの初期評価の一環として、48時間にわたりTitaniumへのアクセスを提供した。</p>
+<p>ポパ氏によると、参加者は、オープンソースソフトウェア、ウェブ開発フレームワーク、Linux、ブラウザー技術全体にわたり、これまで知られていなかった重大な脆弱性を100件超特定したという。</p>
+<p>グーグルによると、研究者たちは発見を関係するソフトウェアの保守担当者にすでに報告したか、報告する過程にあるという。</p>
+<p>同社は公表に先立ち、個別の脆弱性について公的な明細を提供していない。そのため、その深刻度、影響を受ける導入の範囲、あるいは保守担当者がすべての発見を確認したかどうかを、独立して評価することは難しい。</p>
+<p>だが、初期のテスト参加者の数人は、自らの研究の進め方が大きく変わったと述べている。</p>
+<p>独立したセキュリティ研究者であり、バグ報奨金ハンターでもあるイアン・キャロル氏は、Titaniumは複数の調査の方向を同時に追求でき、その労力をどう配分するかについてかなりの裁量を行使できたと述べた。</p>
+<p>グーグルがVentureBeatに提供した声明で、キャロル氏は「何を断念し、何をさらに掘り下げるかを自ら判断し、その判断はたいてい正しかった。その多くに私の出番はほとんどなかった」と述べた。</p>
+<p>企業のソフトウェア・サプライチェーンのセキュリティ企業であるChainguardも、同様に有望な結果を報告した。同時に、影響を受ける技術の保守を担う企業にとっての潜在的な難点も挙げた。</p>
+<p>Chainguardの最高経営責任者（CEO）であるダン・ロレンツ氏は、グーグルが提供した別の声明で、「良い知らせは、Titaniumが、コストから速度、結果の深さまで、あらゆる面で、われわれがChainguard Harnessで試したなかで最高のモデルであることだ」と述べた。</p>
+<p>「悪い知らせは、われわれ全員が、スキャンしたすべてのものについて、これまでよりはるかに多くのバグを修正しなければならなくなったことだ。世界がここ数カ月、最高のモデルで徹底的に叩（たた）いてきたものについてさえ、そうである」</p>
+<p>この指摘は、ますます高性能になるAIセキュリティシステムがもたらしうる、居心地の悪い帰結に触れている。</p>
+<p>企業が、脆弱性を評価し、修正し、テストし、その修正を展開できる速度をはるかに上回る速度で脆弱性を発見できるようになれば、AIは当初、すでに逼迫（ひっぱく）しているセキュリティ部門やエンジニアリング部門の作業負荷を増やす可能性がある。</p>
+<p>最高情報セキュリティ責任者（CISO）にとっては、モデルが発見する弱点の生の件数よりも、確認された脆弱性が解決された件数と、その解決にかかる時間の方が、AI投資を測る指標として有用になる可能性がある。</p>
+<h2>Gemini TitaniumとOpenAIのGPT-6 Cyber、AnthropicのClaude Mythos 5.2との比較</h2>
+<p>グーグルの発表は、最先端AIの開発者間のより広範な競争の中で、サイバーセキュリティがいかに速く独立した市場として浮上したかも示している。</p>
+<p>オープンAIは、高度なサイバーセキュリティ業務専用にGPT-6 Cyberを開発した。ソフトウェアの弱点の調査、認可された環境での再現、提案された修正が機能するかどうかの確認などが含まれる。</p>
+<p>アンソロピックのClaude Mythos 5.2は、高度なサイバーセキュリティとライフサイエンス研究の双方を対象とする。それらの能力へのアクセスには、別々の確認要件が課される。</p>
+<p>3社はいずれも、2層の提供戦略の形を採用した。広く利用できるAI製品を提供する一方で、追加のセキュリティ要件を満たした顧客に、より強力な能力を留保する形である。</p>
+<p>| モデル | 主な焦点 | アクセス要件 | 100万トークン当たりの入力価格 | 100万トークン当たりの出力価格 || --- | --- | --- | --- | --- || Google Gemini Titanium | 発見、検証、是正、セキュリティ運用全体にわたる専門的なサイバーセキュリティ | Fairwind Beacon | 非公表 | 非公表 || OpenAI GPT-6 Cyber | 高度なサイバーセキュリティ調査とテスト | Daybreak Redおよびモデルの承認 | 20ドル | 100ドル || Anthropic Claude Mythos 5.2 | サイバーセキュリティとライフサイエンス研究 | 高度なセキュリティ能力についてはCyber Verification Program | 8ドル | 40ドル |</p>
+<p><em>出典：グーグルの説明会資料および各社が公表した文書。オープンAIの価格は、入力トークン27万2,000件までの標準リクエストを反映する。アンソロピックの価格は、Fastモードを除く開始価格を反映する。</em></p>
+<p>確立した競合2社の価格差は大きい。公表された標準料金では、オープンAIはアンソロピックと比べて、入力トークンおよび出力トークン当たり2.5倍を課金する。</p>
+<p>だが、それらの数字だけでは、どちらのシステムでセキュリティ調査を完了するのにどれだけかかるかは、ほとんど分からない。試行回数が少なく、処理する情報が少なく、あるいはより多くの作業を成功裏に完了できる、より高価なモデルの方が、最終的には運用コストが安くなる可能性がある。</p>
+<p>グーグルが報告したNeonに対する効率の改善は、Titaniumについてその点を特に重要な検討事項にする。ただし、同社は直接的なコスト比較に必要な情報をまだ提供していない。</p>
+<p>技術的な性能の比較にも、同様の限界がある。</p>
+<p>グーグルによると、CWE-bench v2におけるTitaniumのパッチ適用の成績76.9％は、アンソロピックのClaude Fable 5.2およびオープンAIのGPT-6.3 Astraの性能を上回る。</p>
+<p>しかし、それらは、Titaniumの最も近い競合である制限付きのサイバーセキュリティ製品とは異なるモデルである。</p>
+<p>オープンAIも、自社のサイバーセキュリティ評価を公表している。管理された環境で高度なセキュリティ能力を評価するよう設計されたテストも含まれる。同社が公表したExploitBench評価は、グーグルがTitaniumについて引用したExploitBench PLUSのプレビュー版とは異なる。</p>
+<p>3つの専門モデルすべてについて、同一バージョンの同じ評価で、同等の動作条件の下で得られた比較可能な結果がなければ、全体の勝者を宣言するには証拠が不十分である。</p>
+<p>そのため、企業の買い手には、より差し迫った実務上の検討事項が残る。どの企業の技術を実際に手に入れ、自社の既存のセキュリティ運用に統合できるのか、という点である。</p>
+<h2>企業はGemini Titaniumにどうアクセスできるのか</h2>
+<p>グーグルは「Fairwind Beacon」を導入する。これは既存の「Fairwind Program」内にある、より制限の厳しい層である。Fairwind Programは、選ばれたパートナーに、防御的なサイバーセキュリティのための高度なAI能力への早期アクセスを提供する。</p>
+<p>Beaconには、既存のプログラムを超える追加の審査とセキュリティ管理が必要である。グーグルによると、当初は、重要インフラの保護と専門的なセキュリティテストに取り組む少数のパートナーに、直接アクセスを限定するという。</p>
+<p>より広い企業市場に向けては、グーグルの戦略は、基盤モデルへの無制限のアクセスを顧客に与えることなく使えるセキュリティ製品に、Titaniumを組み込むことである。</p>
+<p>| 製品またはプログラム | 想定用途 | 提供状況 || --- | --- | --- || Fairwind Beacon | 承認されたセキュリティ組織によるTitaniumへの直接アクセス | 制限付き || Wiz Red Agent | 自動化された企業のセキュリティ評価 | プライベートプレビュー || Wiz Scan for Good | 対象となる重要インフラ組織向けの無料評価 | Wizを通じて提供 || CodeMender | AIを活用したソフトウェア脆弱性の修正 | グーグル社内ではすでに使用。承認されたBeaconパートナーは今後数週間以内にアクセスを得る見込み |</p>
+<p>この提供戦略は、グーグルのセキュリティ製品をすでに使っている企業顧客の間で、グーグルに優位性を与えうる。</p>
+<p>顧客に新しいAIモデルへのアクセスを購入させ、自律型エージェントを自ら開発させ、それを運用するための周辺インフラを整備させるのではなく、グーグルは既存のセキュリティワークフローを通じて専門的な能力を提供できる。</p>
+<p>これによりグーグルは、顧客がTitaniumとどう関わり、どの機能を実行できるかについて、より大きな管理権も得る。</p>
+<p>一方、無料のスキャンの取り組みは、不可欠な公共サービスを運営しながらも、大規模なセキュリティ部門を維持する予算がない小規模な組織にとって、特に価値があることが示される可能性がある。</p>
+<p>ポパ氏によると、グーグルは、地方自治体、病院、公益事業者、大学、非営利組織、そして重要なオープンソースソフトウェアの保守担当者を優先しているという。</p>
+<p>ポパ氏は、この取り組みが公にアクセス可能な情報技術（IT）システムに集中していると説明し、「主に焦点はITである」と述べた。</p>
+<p>産業機械などの物理インフラを管理するために使われる機器やソフトウェアである運用技術（OT）に関連する、インターネットに接続された一部のインターフェースも、その範囲に含まれうると、同氏は述べた。</p>
+<p>この区別は、この提供を検討する公益事業者やその他のインフラ運営者にとって重要である。このプログラムを、施設内のすべての産業システムに対する包括的な評価と解釈すべきではない。</p>
+<h2>グーグルはこれほど強力なサイバーセキュリティモデルの悪用を防げるのか</h2>
+<p>グーグルは、その提供を統括する顧客確認の要件に加えて、Titanium専用の追加の安全対策を開発した。</p>
+<p>懸念の一つは、間接的なプロンプトインジェクションである。これは、AIエージェントが作業中に出合う情報に、その振る舞いを操ることを意図した指示が含まれている手法である。</p>
+<p>見慣れず、悪意がある可能性のあるコンテンツを日常的に調べるセキュリティ・エージェントにとって、そうした操作への耐性は特に重要である。</p>
+<p>グーグルによると、説明会で議論された間接的なプロンプトインジェクション評価の第2版では、Titaniumに対する攻撃のうち成功したのは0.3％のみであったという。</p>
+<p>同社はまた、Gemini 4 Carbonモデルに対する別のテストも引用した。そのテストでは、同モデルの防御策が、試みられた攻撃シーケンスの99％超を阻止した。グーグルによると、外部のテスト担当者は、1万3,000件のリクエスト全体にわたり、Carbonの制限を回避する普遍的な方法を特定できなかったという。</p>
+<p>後者の結果はCarbonに適用されるものである。グーグルはこれを、同社のセキュリティへのより広範な取り組みの証拠として提示した。これをTitaniumの追加の評価結果と解釈すべきではない。</p>
+<p>見込み顧客にとって残る問いは、エージェントが複雑な企業環境の中で動作する際、そうした防御がどう機能するかである。そこでは、見慣れないアプリケーション、競合する権限、機密の業務情報に出合う可能性がある。</p>
+<p>企業が、敵対的である可能性のある大量の資料を継続的に処理するAIシステムを導入すれば、比較的低い失敗率でも大きな意味を持ちうる。</p>
+<p>したがって、これらの製品を評価する組織は、エージェントがどの情報にアクセスできるか、どの行動に人間の承認が必要か、その判断がどう記録されるか、そして望ましくない変更を管理者が元に戻せるかどうかを調べる必要がある。</p>
+<h2>専門AIモデルへの賭けを広げるグーグル</h2>
+<p>Titaniumの登場は、グーグルが、より広範なGemini 4ファミリーについて、有料の開発者の間での採用が加速していると報告する時期と重なる。</p>
+<p>グーグルが火曜日に共有した数字によると、Neonの最初の2週間に同モデルを使った有料課金アカウントのうち、4分の1超がGemini Developer API（開発者向けアプリケーションプログラミングインターフェース）の新規の有料顧客であったという。</p>
+<p>同社はまた、有料のGemini 4開発プロジェクトのおよそ3分の1が、典型的な1週間に複数のコアモデルを使っていると述べた。それらのプロジェクトは、同ファミリーの有料トークン消費のおよそ80％を占める。</p>
+<p>一方、グーグルの開発環境「Antigravity」内での週当たりのGeminiトークン消費は、過去1カ月で2倍超に増えた。その増加の半分超はNeonによるものであった。</p>
+<p>これらの数字は、グーグルの最も利用量の多いAI顧客の多くが、異なる種類の作業を異なるモデルに割り当てることにすでに慣れていることを示唆する。</p>
+<p>Titaniumは、その戦略を、間違ったモデルを選んだり、モデルに過大な権限を与えたりした場合の帰結が、チャットボットから誤った回答を受け取るよりもはるかに深刻になりうる領域へと拡張する。</p>
+<p>サイバーセキュリティに特化したAIの新興市場は、企業がその技術の投資対効果を評価する方法も変えうる。</p>
+<p>関係する測定単位は、最終的には、モデルの推論（inference）や計算リソースから、人間による調査やエンジニアリングの時間まで、すべてを考慮した、確認された脆弱性1件を修正する当たりのコストになる可能性がある。</p>
+<p>その考え方では、発見する脆弱性は少なくても、信頼でき展開可能な修正を一貫して生み出すAIシステムの方が、はるかに多くの問題を特定しながらも、その解決をエンジニアに手作業で委ねるシステムよりも、大きな経済的価値を提供しうる。</p>
+<p>企業にとって、サイバーセキュリティに特化したAIの最も魅力的な可能性は、最終的には、危険なソフトウェアの欠陥を発見してから、検証済みの修正を展開するまでの間隔を短縮する能力にあるのかもしれない。</p>
+<p>グーグルは、Titaniumがその過程の両端を加速できることを示す、興味深い初期の証拠をいくつか提供した。</p>
+<p>人間によるレビュー、テスト、承認、展開という、その間にある作業を、企業が同じ速度にまで引き上げられるかどうかが、自社のソフトウェアが実際にどれだけ安全になるかを決める可能性がある。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-336.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">OpenAIのGPT-6 Cyber、大量トラフィック下でスクリプト型エクスプロイトを止めたNGINXの脆弱性の悪用に成功</span><br><span class="rel-m">VentureBeat　登録 2026-12-17</span></span></a><a class="rel" href="article-337.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">侵害されたソフト更新プログラム、アンチウイルスによる隔離後もマルウェアを配信し続ける――Microsoftは攻撃者のAIエージェント使用を疑う</span><br><span class="rel-m">VentureBeat　登録 2026-12-17</span></span></a><a class="rel" href="article-234.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Anthropicの強力な社内モデル「Model 7」について、これまでに分かっていることのすべて</span><br><span class="rel-m">VentureBeat　登録 2026-12-13</span></span></a><a class="rel" href="article-233.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">AIエージェントがPower BI Report Serverのゼロデイを悪用したとZscalerが報告――Microsoftは修正を確認せず</span><br><span class="rel-m">VentureBeat　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours">https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
