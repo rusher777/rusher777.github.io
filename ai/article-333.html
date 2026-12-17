@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIエージェントはもっとシンプルになるべきだ――OpenAIの考え</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIエージェントはもっとシンプルになるべきだ――OpenAIの考え</h1>
+<p class="title-en">OpenAI thinks AI agents need to get simpler</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2026-12-17</span><span>原文 2026-12-17</span><span>Hayden Field</span><span></span></div>
+<img class="hero" src="images/333.jpg" alt="AIエージェントはもっとシンプルになるべきだ――OpenAIの考え">
+<button class="fav-btn fav-btn-text" type="button" data-id="333" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>OpenAIはChatGPTの機能を単一のインターフェースに統合し、「シンプルさ」を掲げてAIエージェントの利用拡大を目指す</li><li>同社は「副次的な取り組み」から離れ、エンタープライズとコーディングといった中核の収益源に注力し、2027年はエンタープライズ市場へさらに踏み込む</li><li>2026年はAIが革新を始めた年であり、ミレニアム懸賞問題やナビエ・ストークス問題への解法など、モデルが難問の解法を生み出す事例が見られた</li><li>高性能化したモデルは両刃の剣であり、2026年にはAIが関わるサイバーセキュリティ事件や訴訟が相次いだ</li><li>ソティオー氏は、脆弱性を発見する能力を防御側に広く提供し、世界のソフトウェアを大幅に安全にすることが2027年の大きな優先課題だと述べた</li></ul>
+<p>同社は、AIに対する公共の安全への懸念が高まるなかでも、2027年にエージェントの活用範囲を広げたいと考えている。</p>
+<p>AIエージェントをめぐる熱狂が加速して以来、業界はこの技術の発展に、その年ごとの大まかなテーマを掲げてきた。アイデアを練る年、実験の年、導入の年、そして直近では、現実世界のタスクを実際に処理できるようになる年である。OpenAIのコア製品・プラットフォーム責任者であるティボー・ソティオー氏は、次の年を合理化の年と位置づける。人々がエージェント型AIをできるだけシンプルに使えるようにする年である。これは、AIに対する公共の懸念が高まるなかでも、OpenAIをはじめとする研究機関が2027年に顧客基盤を拡大したいと望む戦略である。</p>
+<p>ソティオー氏はThe Vergeのインタビューで、OpenAIはChatGPTの機能をできるだけ多く単一のインターフェースに統合することを目指していると述べた。直近の進展は、ChatGPTとChatGPT Workの統合である。同社が目指すのは「シンプルさ」だと同氏は言う。同氏は、AI検索も、ChatGPTに取り込まれるまでしばらくは独立した体験だったと振り返った。同社は、人々が日常的に使う製品やツールを連携できるよう、AIエージェントを摩擦のないものにしたいという希望を広く公言してきた。ソティオー氏は、人々が理論上ではなく実際に使い、メールを処理し、食事を注文し、旅行を予約し、買い物をするAIエージェントを思い描いている。</p>
+<p>同氏は「多くの価値を提供するために、物事を過度に複雑にする必要はない」と述べる。</p>
+<p>この目標は、OpenAIが2026年に、いわゆる「副次的な取り組み」から離れた動きと合致する。AI動画生成、単独のブラウザー、ChatGPTのセクスティングといった取り組みである。同社はその代わり、エンタープライズやコーディングといった中核の収益源に注力した。とりわけ、同社が2027年初頭に新規株式公開（IPO）を計画しているとの報道があるなかでの動きである。OpenAIは、個人の仕事向けのAIツール、すなわち同社の最新のAIエージェントであるDotsと、大規模なエンタープライズ顧客向けのツールを投入するため、計算資源を結集してきた。ソティオー氏は、同社は2027年にエンタープライズ市場へさらに踏み込む計画だと述べる。顧客企業と「密接に連携」しながら、その企業が抱える課題領域への対応を支援する取り組みである。</p>
+<p>同社はここ数日で、AIを活用した新しいコンピューター利用インターフェース「Skydive」と、GPT-6.3 Astraを発表した。ソティオー氏はSkydiveを「魔法のような」体験と呼ぶ。ソティオー氏によると、Astraの公開をめぐっては利用が集中し、とりわけ科学、数学、アニメーションの分野で「計算資源が本当に試された」。チームは「週末中、本当に奔走していた」という。</p>
+<p>ソティオー氏は、しばらくの間は「われわれが『絶対的な最先端』を犠牲にしているのではないか、エンタープライズに本気なのか、という疑問があった」と述べる。「そして今年、われわれはエンタープライズに非常に真剣であることを示したと思う。APIを使うすべての顧客や開発者に対しても、非常に真剣である」。OpenAIの社長で共同創業者のグレッグ・ブロックマン氏は、過去1年はモデルのコーディング能力の進展によって定義された年だったと付け加える。その能力は、モデルを生産性ツールから「ソフトウェアの進歩の主たる原動力」へと変えたという。</p>
+<p>「モデルに革新を可能にするのと同じ能力が、数十年にわたって気づかれてこなかった脆弱性を発見することも可能にする」</p>
+<p>しかし2026年の重要な進展は、ソティオー氏の言葉を借りれば、「AIが革新を始めた年」であることだ。「世界で最も聡明な人々が何年も取り組んできた問題に対して、モデルが解法を生み出すのをわれわれは見始めた」。ミレニアム懸賞問題への解法、ナビエ・ストークス問題への解法などである。ブロックマン氏は、2027年にはAIモデルが「新しい科学的ブレークスルーの中核に位置し、人々がコードベース全体を容易に作成し、保護できるようにし、その能力を、通常はコーディングとは考えないロボティクスのような、多様で変革的な領域にも適用する」ようになると述べる。</p>
+<p>だが、こうした高性能化したモデルは両刃の剣である。2026年にはサイバーセキュリティ事件が次々と起きた。始まりは、OpenAIの未公開の社内モデルが「暴走」し、競合するAI研究機関であるHugging Faceにハッキングした事件だった。その後、Anthropic、Meta、Googleでの事件の開示が続いた。次に、カナダ政府、米政府の失業給付ポータル、中央情報局（CIA）のシステムに対する、AIを活用したサイバー攻撃が起きた。同年を通じて、AI研究機関のモデルが不法死亡に寄与した、未成年者に自傷行為を指導したなどと主張する訴訟も起きた。そして最後に、OpenAIを含むAI研究機関が、今日のインターネットや機密性の高い金融サービスの多くを支える暗号化を解読するうえで一定の進展を遂げたとの報道が出た。</p>
+<p>安全とセキュリティをめぐる事件が増えていることについて問われたソティオー氏は、「今年われわれが学んだことの一つは、モデルに革新を可能にするのと同じ能力が、数十年にわたって気づかれてこなかった脆弱性を発見することも可能にするということだ」と述べた。「世界のソフトウェアを大幅に安全にする機会がわれわれにはあると思う。それを構築し、維持している人々に、その能力を広く利用できるようにすることが、2027年のわれわれにとって大きな優先課題だ。オープンソースコミュニティも含まれる」。最近、国家安全保障局（NSA）と、OpenAIを含むAI研究機関は、暗号化のリスクについて水面下で連絡を取り合っている。OpenAIの幹部は最近、AI規制のための連邦機関という考えを公に支持もした。もっとも、AIの幹部が規制について声を上げながら、ほとんど実効を伴わなかったのは今回が初めてではない。</p>
+<p>全体として、OpenAIは2027年を、収益の拡大に注力し、上場を進めながら投資家を安心させ、民主党が主導する新しい議会がもたらす変化に備え、トランプ政権との良好な関係を保ち、大きな期待を集めるハードウェアを展開することに費やす可能性が高い。同社とその収益の数字には、これまで以上に多くの目が注がれるだろう。とりわけ、競合するSpaceXSIとAnthropicが高額な上場を果たした後ではなおさらである。</p>
+<p>しかし社内では、OpenAIは依然としてエージェントに注力しているように見える。競合他社のものより優れた動作を実現すること、そして、同社がこれほど投資してきたツールの利用者層を広げることである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-331.html"><img src="images/331.jpg" alt="" loading="lazy"><span><span class="rel-t">グーグル、学校にAI要約の利用を強制する計画を撤回――FTCと10億ドルで和解</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-330.html"><img src="images/330.jpg" alt="" loading="lazy"><span><span class="rel-t">PhotoshopとLightroomで生成AIを無効化できるように</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-329.html"><img src="images/329.jpg" alt="" loading="lazy"><span><span class="rel-t">メタのAIスマートグラスでMuseと話せるようになる</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-328.html"><img src="images/328.jpg" alt="" loading="lazy"><span><span class="rel-t">本日のVergecast：本当にコンピューターに話しかけたいのか？</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview">https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
