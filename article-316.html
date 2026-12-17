@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>武装商船の復活――今度は爆発物搭載艇を伴って</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>武装商船の復活――今度は爆発物搭載艇を伴って</h1>
+<p class="title-en">The return of the armed merchant ship – this time with explosive boats</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>David Axe</span><span>General</span></div>
+<img class="hero" src="images/316.jpg" alt="武装商船の復活――今度は爆発物搭載艇を伴って">
+<button class="fav-btn fav-btn-text" type="button" data-id="316" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>11月22日のベンガジ襲撃で、ウクライナのUSVがロシア貨物船アンガラを損傷させ、ミサイルコルベットのメルクリイを沈没させた</li><li>USVが改造貨物船から発進した可能性があり、砲ではなくドローンを搭載する現代版武装商船の出現が示唆される</li><li>貨物船をドローン発進型に改造する手間は小さく、従来型軍艦よりはるかに低コストで対艦攻撃プラットフォームに変わる</li><li>民間船に紛れる秘匿母船は、軍事色の強い中国のドローン母艦より発見が難しく、米海軍の中型揚陸艦も民間船に見える設計を採用している</li><li>防御には広大な海域の絶え間ない監視が必要となり、場合によっては10億ドル規模の難題となり得る</li></ul>
+<h2>武装商船の復活――今度は爆発物搭載艇を伴って</h2>
+<p>著者：デイビッド・アックス掲載日：2026年12月16日原文：https://www.aspistrategist.org.au/the-return-of-the-armed-merchant-ship-this-time-with-explosive-boats/</p>
+<p>第一次・第二次世界大戦では、両陣営の交戦国が、秘密裏の襲撃に用いるため商船を改造した。こうした武装商船は、特に脅威とはならなかった。その大半は、敵に一度も損害を与えないまま、沈没するか退役した。</p>
+<p>しかし、武装商船は一つの点で大きな効果を発揮した。民間船舶の往来に紛れ込み、海戦に新たな不確実性と奇襲の要素を持ち込んだのだ。艦隊司令官には、周囲を航行する一見無害な民間船が本当に民間船なのか、それとも発砲の機会をうかがう武装商船なのか、確信が持てなかった。</p>
+<p>ある意味では、武装商船が復活している可能性がある。そしてこれは、西太平洋の海上安全保障に重大な影響を及ぼす。</p>
+<p>11月22日、ウクライナ特殊部隊の爆発物搭載型無人水上艇（USV）が、リビア東部のベンガジ港に停泊していたロシア艦船を攻撃した。貨物船<em>アンガラ</em>は大きな損傷を受け、ミサイルコルベットの<em>メルクリイ</em>は係留中に<a href="https://abcnews.com/International/ukrainian-naval-drones-sank-russias-merkury-warship-libya/story?id=138369738">沈没した</a>。</p>
+<p>ベンガジ襲撃は、ロシア海軍艦艇に加え、制裁対象のロシアの「影の船団」に属する貨物船やタンカーを標的とした、ウクライナの継続中かつ拡大する船舶攻撃作戦の一環である。ウクライナ海軍によれば、ロシアが2022年2月に対ウクライナ戦争を拡大して以降、ウクライナはロシア艦船を数十隻沈没させるか行動不能にしており、その中には黒海艦隊の艦艇の3分の1も含まれる。</p>
+<p>ベンガジ襲撃で特に注目すべきなのは、中立港で国際法に違反して行われたことだけではない。攻撃に使われた艇がどこから発進したのかも重要である。ウクライナのUSVはそれほど大型ではない。主力機種のマグラV5は全長わずか18フィート（5.5メートル）だ。衛星誘導下で約500マイル（800キロメートル）の航続距離を持ち、約550ポンド（250キログラム）の弾頭を搭載する。</p>
+<p>ウクライナ側が、<em>メルクリイ</em>を沈めたUSVをウクライナ寄りの西部リビアから発進させた可能性はある。西部リビアは、15年に及ぶ内戦の結果、親ロシアの東部リビアとは事実上別の国のような状態にある。</p>
+<p>しかし、ウクライナ側が改造貨物船から無人艇を発進させた可能性もある。つまり、砲ではなくドローンを搭載した現代版の武装商船である。ロシア側が母船の関与を想定していたのは明らかだ。襲撃後、ロシア側は母船を捜索するためIl-38哨戒機を出動させたが、発見には至らなかったようだ。</p>
+<p>貨物船をドローン発進型の武装商船に改造するのに、大した手間はかからない。有人小型艇の発進に使える艇庫やランプ、ガントリー設備は、無人小型艇の発進にも使える。USVを遠隔操縦するための無線機器や操作卓を加えれば、それまで一見無害だった商船が、強力な対艦攻撃プラットフォームに変わる。しかも、従来型の軍艦と比べてはるかに低コストだ。</p>
+<p>太平洋地域の国々は、この動向に注意すべきだ。各国の海軍、とりわけ中国海軍はすでに、水中・水上・空中のドローンを発進させる母艦を開発している。9月に上海で建造中の姿が<a href="https://x.com/type36512/status/2099133517074763926">確認された</a>新型艦は、大型のドローン母艦とみられる。しかし、その外形や規模、設計はいずれも明らかに軍事色が強い。警戒を怠らない敵なら、この艦の接近を察知するだろう。</p>
+<p>秘匿母船、つまり武装商船は、西太平洋を毎日行き交う何千隻もの民間船舶に紛れ込むため、発見がはるかに難しい。これは机上の空論ではない。米海軍が太平洋での作戦向けに配備している新型の小型揚陸艦も、まさに同じ発想に基づいている。これらの<a href="https://www.navalnews.com/naval-news/2025/08/us-navy-takes-next-steps-for-new-lsm-medium-landing-ship-class/">中型揚陸艦</a>は、民間船舶に見えるよう意図的に設計されている。身を守るのは、武装でも駆逐艦による護衛でもない。一見無害な民間船に見えることだ。</p>
+<p>ドローンを搭載した武装商船も、ほぼ同じ要領で運用されるだろう。民間船に紛れ込んで正体を隠し、攻撃の時機を待つのだ。ドローンの誘導に必要な分だけ無線信号を発するなど、一定の電波管制を維持できれば、攻撃後に通常の民間船舶の往来に紛れ戻れる可能性も相応にある。</p>
+<p>武装商船を活用する必要性を説くことは、大規模な新規軍事支出を求めることではない。実際のところ、ほぼどの貨物船でも危機の際には迅速かつ安価に改造できる。</p>
+<p>しかし、ウクライナが現代版武装商船を投入した可能性を踏まえ、海軍司令官は秘匿母船の存在を念頭に置くべきだ。こうした母船を運用する準備を整えるとともに、これに対する防御策も講じておく必要がある。</p>
+<p>どう防御するかは、場合によっては10億ドル規模の難題となり得る。武装商船が潜伏を解いて姿を現すわずかな時間に発見するには、きわめて広大な海域を絶え間なく監視しなければならない可能性がある。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-317.html"><img src="images/317.jpg" alt="" loading="lazy"><span><span class="rel-t">ミサイルを軸とする海洋拒否戦力を支えるオーストラリアの目標情報ネットワーク</span><br><span class="rel-m">ASPI　登録 2026-12-17</span></span></a><a class="rel" href="article-299.html"><img src="images/299.jpg" alt="" loading="lazy"><span><span class="rel-t">台湾の地方選挙が台湾海峡を越えて重要な理由</span><br><span class="rel-m">ASPI　登録 2026-12-16</span></span></a><a class="rel" href="article-298.html"><img src="images/298.jpg" alt="" loading="lazy"><span><span class="rel-t">インドネシアのタノト財団と中国共産党中央対外連絡部のつながり</span><br><span class="rel-m">ASPI　登録 2026-12-16</span></span></a><a class="rel" href="article-297.html"><img src="images/297.jpg" alt="" loading="lazy"><span><span class="rel-t">韓国のSSN取得はオーストラリアにとっても好材料だ</span><br><span class="rel-m">ASPI　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/the-return-of-the-armed-merchant-ship-this-time-with-explosive-boats/">https://www.aspistrategist.org.au/the-return-of-the-armed-merchant-ship-this-time-with-explosive-boats/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
