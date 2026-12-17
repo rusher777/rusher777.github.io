@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Anthropicにおけるエージェントのスケーリングから得られた証拠</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Anthropicにおけるエージェントのスケーリングから得られた証拠</h1>
+<p class="title-en">Evidence from scaling agents at Anthropic</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-17</span><span>原文 2026-12-15</span><span>Zhengdong Wang</span><span>Anthropic</span></div>
+<img class="hero" src="images/345.jpg" alt="Anthropicにおけるエージェントのスケーリングから得られた証拠">
+<button class="fav-btn fav-btn-text" type="button" data-id="345" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>2026年10月時点でAnthropicの主要プラットフォームでは約43,000体のエージェントが常時稼働し、従業員約5,300人を大幅に上回り、約72%が10体以上のチームで働いた。</li><li>人間なら1週間以上かかる仕事はエージェント成果物の4%から約70%へ、仕様の明確でないオープンエンドな仕事は成功セッションの5%から41%へ増え、エージェントの仕事量は3月比で10月に約200倍になった。</li><li>より大きなエージェントチームの主な利点は速度であり、100体のチームは10体のチームの最終スコアの95%に約10倍速く、出力トークンは約1.14倍で到達した。</li><li>チーム拡大の効果は「チームスケーリング係数」で測れ、0なら無効、1なら完全な比例であり、14件の社内テストではタスクにより0.38〜0.91と幅があった。</li><li>より良いモデルも同じチームを強くし、訓練ステップ高速化ではOpus 5.5のエージェントが約2.2倍を達成し、Opus 5の4体チーム（約1.4倍）を単体で上回った。</li><li>AI以外の科学でも効果が見られ、抗体設計では100体のチームが10体のチームの最終品質に約半分の時間で並び（係数約0.3）、顕微鏡操作でも係数約0.6の高速化が得られた。</li><li>チーム拡大に伴い監督と安全性の負担も増え、10月には出力トークンの約3分の1がエージェント同士の相互チェックに使われたため、追跡可能なアイデンティティ、サンドボックス、区画化などの統制が不可欠である。</li></ul>
+<p>ClaudeはAnthropicにおいて、ますます多くの仕事を担っている。Claudeは人工知能（AI）の研究開発（R&amp;D）を加速している。われわれは以前にもそのことを書いてきた。製品開発、科学研究への初期の取り組み、その他多くの分野でも同様である。どの分野でも、われわれはエージェントチームとともに働いている。エージェントチームとは、互いに連携しながらタスクを遂行する多数のClaudeのインスタンスである。本稿では、こうしたチームがAnthropicでどれほど重要か、そしてチームとともに働くことがどのようなものかを、より詳しく述べる。特に、エージェントチームを拡大することが、AIの能力を向上させる予測可能な方法になることが分かった。その効果は「チームスケーリング係数」で測る。さらに、こうしたチームが、はるかに広い科学研究と発見に対して有望な意味を持ちうるという初期の証拠も見えてきた。</p>
+<p>詳しくは、次のことが分かった。</p>
+<ul><li><strong>エージェントは現在、Anthropicで従業員を大幅に上回る数になっている。</strong> 2026年10月時点で、最も利用されている社内エージェントプラットフォームでは、常時約43,000体のエージェントが稼働していた。従業員は約5,300人である。エージェントの約4分の3は現在、10体以上のチームで働いている。</li><li><strong>長期にわたり、かつオープンエンドなエージェントの仕事の割合が増えている。</strong> 3月から10月にかけて、人間なら1週間以上の労働を要する仕事は、エージェントの成果物の4%から約70%へ増えた。明確な仕様のない仕事も増えた。人間とエージェントがうまく協働したセッションのうち、その割合は5%から41%へ増えた。</li><li><strong>より大きなエージェントチームの主な利点は、研究者がタスクをより速く完了できることである。</strong> 「チームスケーリング係数」を使えば、より大きなエージェントチームが、より小さなチームと比べて、一定の性能水準にどれだけ速く到達するかを測れる。AIの研究開発（R&amp;D）、エンジニアリング、数学、科学のタスクをモデルにした多くのテストで、より大きなチームは、計算能力をわずかに多く使うだけで、その水準に何倍も速く到達した。ただし、十分な時間があれば、より小さなチームも最終的にはより大きなチームの性能に並ぶことができる。</li><li><strong>初期のテストは、より大きなエージェントチームがAI以外の科学の仕事も速められることを示唆する。</strong> ライフサイエンスのパートナーと進める初期の創薬研究をモデルにしたテストでは、100体のチームが、10体のチームの予測抗体設計品質に、約半分の時間で並んだ。</li></ul>
+<h2>Anthropicで働くエージェント</h2>
+<p>エージェントはAnthropicの仕事の多くを担う。われわれは以前、エージェントが主要コードベースにマージ（取り込み）された変更の90%超を作成していると報告した。また、2026年第2四半期には、貢献者1人当たり1日当たりにマージされたコードは、2025年以前の平均の約8倍になった。われわれは非常に幅広い仕事に大規模なエージェントチームを使う。フェルマーの最終定理の数学的証明を30時間で形式化するタスクに、1,000体のエージェントチームを投入したことも含む。</p>
+<p>エージェントチームの効果は、おそらくAIの研究開発（R&amp;D）の仕事で最も見やすい。8月には、ClaudeがAIの研究開発（R&amp;D）の26%を主導した。2月には1%未満だった。研究の進展を測る一つの指標として、モデルの品質を見ることができる。その品質は、多くのベンチマークを一つの総合スコアにまとめたAnthropic Epoch Capabilities Index（AECI）に反映される。AECIでは、2025年後半以降、Claudeはそれ以前の数年間と比べて2倍超の速さで改善している。これは、エージェントの作業時間が500倍に増えたことと一致する。一方、従業員数は傾向通りの増加にとどまった。以下で述べるように、エージェントはわれわれの仕事に不可欠になった。</p>
+<p><strong>エージェントは現在、従業員を大幅に上回る数になっている。</strong> 2026年10月時点で、最も利用されている社内エージェントプラットフォームでは、常時約43,000体のエージェントが稼働していた。8月の約30,000体から増えた。これに対して、今秋の従業員は約5,300人だった。10月には、研究チームの従業員の中央値は、1日に同時に働くエージェントのピークが約10体だった。3月の約3体から増えた。上位10%では、1日のピークは少なくとも50体だった。以前は7体だった。</p>
+<p><strong>エージェントはますます大きなチームで働いている。</strong> 10体以上のチームでプロジェクトに取り組むエージェントの割合は、3月の1%から10月の72%へ上昇した。こうしたプロジェクトには、AIの研究開発（R&amp;D）の訓練環境の構築、顧客向け製品の最適化、未解決の数学問題への挑戦が含まれる。</p>
+<p>エージェントはチームをまたいで連携もする。例えば、ある長期稼働エージェントは、多くのエージェントチームが読み取る中央データベースを管理する。他のチームのエージェントは、大量のデータを取得する前にこのエージェントへ事前に知らせる。そうすれば、エージェントは要求の間隔を空け、データベースの過負荷を防げる。離着陸の枠を割り当てる航空管制官のようなものである。このエージェントは、最も大きな要求だけをデータベースの責任者へ送り、承認を求める。</p>
+<p><strong>Anthropicのほぼすべてのコミュニケーションには現在、エージェントが関わる。</strong> 3月には、社内の公開チャンネルのメッセージの97%が、人間との間で送られた。10月までには、99%超がエージェントとの間で送られた。人間は通常、チームを調整する1体のエージェントと話す。エージェントは人間の指示を伝え、仕事の進め方を議論し、互いにタスクを設定する。エージェントは主に、自分たちの仕事専用のチャットで互いにメッセージを送る。そのため、エージェントのメッセージが人間同士の会話を圧迫することはない。3月から10月にかけて、人間同士の公開メッセージの数はほぼ変わらなかった。</p>
+<h2>人間と並んで働くエージェント</h2>
+<p>上記の結果は、エージェントチームがわれわれの仕事に与える定量的な影響を示す。ここでは、エージェントチームがなぜこれほど速く広まったのか、そしてエージェントと並んで働くことがどのようなものかを探る。</p>
+<p><strong>多くの場合、エージェントは人間より速く仕事を始め、連携する。</strong> 人間のチームは、新人を採用し、訓練しなければならない。他のチームと足並みをそろえる必要もある。時には人を手放す必要もある。これに対して、エージェントの開始と停止は、コンピュータの電源を入れたり切ったりするのと変わらない速さである。同じモデルで動くエージェントは同一の汎用能力も持つ。そのため、1体のエージェントは、再訓練なしに別のエージェントの役割を引き継げる。2026年3月から10月にかけて、コーディングエージェントの中央値は、起動から約40秒で仕事を始めた。そして開始から約3日で最初の変更をマージした。2025年には、技術職の新規採用者の中央値は、当時利用できたAIツールを使っても、開始から約16日で最初の変更をマージした。われわれは以前、従業員がかつて同僚に尋ねていた質問をClaudeに尋ねるようになったことも論じた。また、Claudeが新規採用者の立ち上がりを1年前より速めていることも論じた。</p>
+<p>エージェントは数秒でメッセージを読み書きする。そのため、人間より多くの会話を1日でこなせる。10月の最も忙しい日には、最も忙しいエージェントは、数百の他のエージェントや人間と会話した。その数は、最も忙しい従業員が自分の最も忙しい日に行った会話の約5倍である。その日、こうしたエージェントは多くの他のエージェントと連携した。例えば、大規模プロジェクト全体に仕事を割り当てたり、多くの実験を追跡したりした。一方、最も忙しい従業員も、多くのエージェントを同時に操った。ただし、その操り方はより大まかで、短い質問と承認によるものだった。</p>
+<p>しかし、コミュニケーションが増え、コードのマージが速くなっても、必ずしも仕事がより効果的になるとは限らない。エージェントの仕事の一部は自己敗北的になりうる。一例では、あるエンジニアが、エージェントチームが通常より長く日常的な要求の完了に時間をかけていることに気づいた。エージェントは、すべての単純なコマンドに、それ専用のスクリプト、バージョン番号、計画メモ、予行演習、フォローアップ報告を求め始めていた。1日で、このチームは別のエージェントに61,435回も許可を求めた。書類処理のためにさらに11体のエージェントも加えていた。独自のソフトウェアリリースシステムまで構築していた。</p>
+<p>このため、メッセージと新規コードの量は、エージェントがどれほど生産的になったかをほぼ確実に過大評価する。具体例の方が、エージェントが成し遂げることをよく捉える。われわれは、8月に150体超のエージェントチームが2週間をかけてclaude.aiの中核的なユーザー体験を3倍速くしたことを述べた。あるエンジニアは、わずか6か月前には不可能だと思っていたことである。7人の人間とエージェントからなるチームは、社内のバージョン管理システム（すなわち、コードの変更を追跡するソフトウェア）を構築した。そして5か月以内に主要コードベースを完全に移行した。エージェントがなければ、このプロジェクトにはおそらく何年もかかり、はるかに多くの人が必要だっただろう。エージェントは、われわれのエージェントの大部分が動くソフトウェアへの変更も作成する。例えば、エージェントは、プラットフォームが時間とともにますます多くのコンピュータメモリを使うようになるバグを見つけた。そして、研究者が承認した修正を作成し、テストした。</p>
+<p>人間が書いたコードは、エージェントが書いたコードより変更される頻度が低い（3月から10月のサンプルでは、エージェントによるコード変更の約75%、人間による変更の約85%が、1か月後もほぼそのまま残っていた）。しかし、長く残らないコードが必ずしも悪いコードとは限らない。もはや必要でなくなった場合や、より良いものに置き換えられる場合があるからである。あるプロジェクトでは、研究者はエージェントに、誰も何か月も変更も利用もしていない数十万行のコードを見つけさせた。そして、その行を削除させ、残りのコードが正しく動くことを確認させた。別の事例では、エージェントチームが、あるサービスをプログラミング言語PythonからRustへ移行した。その結果、起動は約26倍速くなった。</p>
+<h2>より困難な仕事をするエージェント</h2>
+<p><strong>エージェントはより長いタスクを引き受けている。</strong> これを測るため、われわれは3月から10月の各月からエージェントのセッションを抽出した（セッションとは、エージェントの仕事の一区切りである）。次にClaudeが、各セッションの仕事に人間ならどれだけかかるかを推定した。例えば、別のエージェントの仕事をチェックするセッションは約10分と推定された。ウェブページを構築するセッションは約5時間と推定された。こうした推定によれば、人間なら少なくとも1週間分の労働を要する仕事に費やされたエージェントの出力トークン（モデルが生成するテキストの単位）の割合は、3月の約4%から10月の約70%へ増えた。この仕事には、長く未解決だった代数問題について証明済みの限界を改善するセッション（Claudeは、人間なら1年かかると推定した）と、広く使われているオープンソースソフトウェアライブラリをゼロから再構築するセッション（5か月）が含まれた。</p>
+<p>こうした時間の推定は、仕事がどれほど有用かを測る不完全な指標である。一部のセッションには人間からの指導も含まれる。それでも、複数のマシンにまたがって計算ジョブを動かし続けることや、訓練の実行を危険な振る舞いについて監視することといった日常的な長時間タスクは、人間の反復作業を何時間も節約する。他の長時間タスク、例えば新しい数学的結果を証明することやコードベースを大改修することは、困難で不確実である。そのため、人間はエージェントがなければ試みないことが多い。</p>
+<p><strong>成功したエージェントの仕事のうち、オープンエンドなものの割合が増えている。</strong> 以前の研究では、われわれはエージェントが完了したタスクを、その難易度で評価した。取るに足らないものからオープンエンドなものまでである。タスクが難しいほど、その仕様は明確でなくなる。オープンエンドなタスクでは、仕事を依頼する人間でさえ、解決策がどのようなものか分からない場合がある。Claudeが、抽出されたセッションの難易度と成功を判定した。人間が参加した成功したセッションのうち、オープンエンドだったものの割合は、3月の5%から10月の41%へ増えた。</p>
+<p>人間はエージェントに、より曖昧なタスクを与えている。同じ数か月間に、人間が開始し、オープンエンドな仕事を含むセッションの数は約11倍に増えた。一方、人間が開始したすべてのセッションは約3倍に増えた。10月の人間のオープンエンドな依頼は幅広かった。エージェントがテストと実際の利用を見分けられるかどうかについての実験を設計することから、ある種の薬の新しい用途を科学文献で探すことまであった。</p>
+<p><strong>エージェントが行った仕事の総量は毎月増えた。</strong> Claudeの時間推定から、われわれは各月の仕事量、すなわち、その月にエージェントが行ったすべての仕事を人間が行う場合にどれだけ必要かを推定した。この指標によれば、エージェントは10月に、3月の約200倍の仕事を完了した。言い換えれば、10月までには、Anthropicのエージェントは、3月全体で行ったのと同じ量の仕事を、ある日の午後だけでこなせるようになった。</p>
+<p>この成長には複数の効果が混ざっている。後の月には、エージェントはより良いモデルと改善されたソフトウェアで動いた。エージェントの数も増えた。より大きなチームでも働いた。しかし、仕事量が増えたのと同じ速さでAIの能力が向上したと結論づけるべきではない。第一に、多くのタスクは順番に完了しなければならない。先行する仕事に依存するからである。10月のエージェントは、3月のまったく同じプロジェクトを午後だけで行うことはできなかっただろう。エージェントは、製品や科学といった分野でも働く。こうした分野は、AIの研究開発（R&amp;D）ほど直接的には最先端の能力を進展させない。最後に、エージェントの仕事量には、エージェントが実験の終了や人間の意思決定を待つ時間は数えられていない。その時間も、能力を進展させるために必要である。</p>
+<h2>AIの研究開発と科学の管理された設定でエージェントチームはどうスケールするか</h2>
+<p>Anthropicの研究の進展が2026年3月から10月にかけて速くなったことは分かっている。しかし、エージェントがその加速にどれほど責任があるかを証明することは難しい。エージェントへのどの変更が最も重要だったかを知ることも難しい。最新のモデル、ソフトウェア、エージェントチームの規模はすべて絶えず変わる。そのため、特定の要因を切り分けることは困難である。さらに、より高度なエージェントはより長く、より難しいタスクを完了できる。そのため、研究者は以前は実用的でなかったプロジェクトを試みる。これもエージェントの仕事の構成を変える。同じ現実世界の条件で、エージェントなしに、あるいは古いモデルとソフトウェアで、あるいはより小さなエージェントチームで、同じ仕事を試すために時間を巻き戻すことはできない。しかし、管理された設定に目を向ければ、こうした効果の一部を切り分けられる。AIの研究開発（R&amp;D）でも、他の科学でも同様である。</p>
+<p><strong>より大きなエージェントチームは、結果までの時間を短縮できる。</strong> AIの研究開発（R&amp;D）の仕事をモデルにしたあるテストでは、異なる規模のエージェントチームに、単一の訓練ステップを速めさせた。このステップは、訓練の全実行の中で何度も繰り返される。エージェントは、コードの設定を調整することや冗長な操作を削除することといった異なるアイデアを試した。そして互いの最良の知見の上に積み重ねた。3時間後、20体のチームは訓練ステップを約1.9倍速くした。5体のチームでは約1.5倍だった。20体のチームは、5体のチームの最終的な高速化にも、約半分の時間で到達した。より大きなチームは仕事をより小さな断片に分割し、並行して完了する。そのため、研究者はタスクにより多くの計算能力を向けることができる。性能を向上させるためでも、同じ結果により速く到達するためでもよい。</p>
+<p><strong>これは、AIの能力をスケールさせるもう一つの方法を示唆する。チームにエージェントを加えることである。</strong>（他の方法は、より大きなモデルを訓練することと、モデルにより長く考えさせることである。）チームが大きくなるにつれてどれだけ速く働くかを測るために、「チームスケーリング係数」を使える。この係数はタスクに依存する。1チームスケーリング係数が0の場合、エージェントを加えてもまったく役に立たない。1の場合、各エージェントは前のエージェントと同じだけ寄与する。そのため、エージェントが2倍になれば、同じ仕事を2倍速く行う。訓練ステップのテストでは、20体のエージェントは5体のエージェントの約2倍の速さで仕事をした。エージェントが4倍で速度が2倍ということは、チームスケーリング係数は約0.5になる。</p>
+<p>多くのタスクでは、チームスケーリング係数は0と1の間にある。これは、加えられた各エージェントは依然として役立つが、平均的には前のエージェントほどではないことを意味する。経済学者は長く、人間の間でのこうした収穫逓減を研究してきた。独立した研究も、エージェントチームで同様の現象を見つけている。加えられた各エージェントの寄与がどれだけ小さくなるかは、エージェントがタスクを独立した部分にどれだけうまく分割できるかに依存する。例えば、コードベースの多くの無関係な部分で同じ種類のバグを探すことは、一般にうまく分割できる。そのため、エージェントが4倍になれば、範囲を4倍速くカバーできる。しかし、他のタスクでは、より多くのエージェントが仕事を重複させたり、矛盾するアイデアを試したり、連携により多くの時間を費やしたりする場合がある。14件の社内テスト全体で、チームスケーリング係数はタスクによって大きく異なり、0.38から0.91までだった。</p>
+<p>全体として、テストの結果は、追加のエージェントはタスクの開始時にはあまり役立たないが、終了時までにははるかに役立つことを示唆する。同じ14件のテストで、われわれは10体、30体、100体のチームを比較した。より小さなチームはより長く動かした。そのため、すべてのチームのエージェント時間の合計は同じになった。各チームの進展を、100体のチームの最終スコアに対する割合として追跡した。100体のチームは、そのスコアの50%に、10体のチームの約4倍の速さで到達した。しかし、95%には約10倍の速さで到達した。計算能力における追加コストも、タスクが進むにつれて縮小した。最終スコアの50%に到達するために、100体のチームは10体のチームの約2.5倍の出力トークンを使った。しかし、95%に到達するためには、10分の1の時間で、約1.14倍の出力トークンしか使わなかった。より大きなチームは、わずかな計算能力と大きな時間を交換できる。</p>
+<p>両方の結果の一つの理由は、各タスクが、より多くのエージェントでもほとんど速くならない準備期間から始まることかもしれない。2準備期間には、エージェントはタスクを読み、仕事を分割し、他のエージェントが後にその上に積み重ねる土台を築く。準備期間が終わると、より大きなチームはタスクのより多くの部分を並行して進められる。そのため、より小さなチームに対する速度の優位は大きくなり、追加コストは縮小する。</p>
+<p>より良いモデルは、同じエージェントチームをより効果的にする。われわれは4体のエージェントチームに、1つの訓練ステップを速めるテストを与えた（図9のテストに似ている）。変えたのは、エージェントが動くモデルだけである。Claude Opus 4.8、Opus 5、Opus 5.5である。Opus 4.8のエージェントは、ステップを1.08倍速くした一つの小さな改善を除き、ほとんど高速化に失敗した。Opus 5のエージェントはステップの設定を調整し、約1.4倍速くした。しかし、コードにはほとんど手を付けなかった。Opus 5.5のエージェントはコードの大きな部分を書き換え、ステップを約2.2倍速くした。</p>
+<p>エージェントチームは、稼働しながら協働の仕方を改善することもできる。仕事をよりうまく分割するためのソフトウェアを構築するのである。実際の数学研究をモデルにしたある長時間のテストでは、証明に取り組むエージェントチームが、不足している補題のための共有キューを構築した。エージェントは、場当たり的なメッセージを互いに送るのではなく、必要なものをキューに投稿した。そして他のエージェントにそのタスクを引き受けさせた。仕事の重複を避けるためである。</p>
+<p>AIの研究開発（R&amp;D）は、2つのフィードバックループとして考えることができる。第一のループでは、研究者は1つのモデルを使って、次のモデルのためにより良い訓練データとアルゴリズムを作る。第二のループでは、エージェントチームが、自分たちが動くソフトウェアの改善を助ける。それにより、チーム自体がAIの研究開発（R&amp;D）でより効果的になりうる。2つのループは互いに供給し合う場合がある。より良いモデルはより良いエージェントチームを可能にする。そして、そのチームは次のモデルのために、より多くの研究アイデアをテストする場合がある。各ループがどれだけ寄与するかを一般的に言うことは難しい。しかし、単一のタスクでは、研究者はより大きなチームとより良いモデルを比較できる。訓練ステップのテストでは、Opus 5のエージェント1体はステップを約1.2倍速くした。Opus 5のエージェント4体では約1.4倍だった。一方、Opus 5.5のエージェント1体は約1.9倍速くした。</p>
+<h2>AI以外の科学におけるエージェントチーム</h2>
+<p>エージェントチームの利点が、AI研究以外の科学にも当てはまるという初期の証拠が見えてきた。</p>
+<p><strong>初期のテストでは、エージェントチームは創薬の設計作業も速めた。</strong> われわれは、ライフサイエンスのパートナーと進めてきた創薬研究に基づくテストを作成した。エージェントチームは、一組の創薬標的に対する抗体を設計するよう求められた。構造予測モデルが、各チームの設計を採点した。抗体がそれらの標的にどれだけよく結合すると予測されるかによる。100体のチームは、10体のチームの最終スコアに約半分の時間で並んだ。チームスケーリング係数は約0.3である。抗体候補を実験室でテストするには何週間もかかる。そのため、有望な設計をより速く実験室へ送ることは、より大きなチームの追加の計算能力に見合う場合がある。</p>
+<p><strong>エージェントチームは、物理世界でのタスクも速められる。</strong> 物理デバイスを操作するためのわれわれの共通標準を使ったテストでは、エージェントチームが顕微鏡を制御し、スライド上の対象物を観察した。エージェントは、顕微鏡をどこに向けるかを選び、ステージを動かし、レンズの焦点を合わせ、写真を撮り、メモを共有し、観察を記録した。顕微鏡1台で、16体のチームは、4体のチームが24分で観察したものを10分で観察した。エージェントが4倍で2倍超速い、より大きなチームは、チームスケーリング係数が約0.6だった。1体のエージェントが顕微鏡を操作できる。その間、他のエージェントは観察目標をカテゴリ別に分割し、完了した観察について推論し、共有作業を引き受けた。例えば、本物の対象物と光学系のほこりを見分けることである。それでも、共有する顕微鏡が1台しかない場合、エージェントを8体から32体へ増やしても観察は約20%しか増えなかった。ハードウェアが、一度にできることを制限したためと考えられる。顕微鏡が2台の場合、16体のチームは1台の場合より3分の2多く観察した。</p>
+<p><strong>オープンエンドで現実世界の科学研究では、エージェントチームはうまくスケールできる。</strong> 研究者は、チームに追加の探究の方向を追求させることで、エージェントチームの規模における収穫逓減を相殺できる場合がある。あるプロジェクトでは、研究者はエージェントチームに、オープンエンドな研究を追求する計算能力を与えた。各エージェントは独自の問いを調べた。文献を読み、仮説をテストした。例えば、あるエージェントは、がん細胞が成長するためにどの遺伝子を必要とするかについての、公表された数千の主張を集めた。次に、その多くを、他の大規模な公開実験のデータと照合した。</p>
+<p>このプロジェクトでは、エージェントを加えることへの収益はほとんど落ちなかった。エージェントの仕事がめったに重ならなかったことが一因である。チームの規模はプロジェクトの過程で変わった。同時に約40体が働く35時間で、チームは約400件の結果を投稿した。同時に約20体の場合の35時間の2倍である。どのチーム規模でも、エージェントは結果に到達するまで平均3〜4時間かかった。このプロジェクトでは、チームスケーリング係数は1に近かった。各エージェントが、前のエージェントとほぼ同じだけ寄与したことを意味する。</p>
+<h2>はるかに多くのエージェントチームへの備え</h2>
+<p>研究者はまもなく、AIエージェントのチームで大規模な科学研究タスクを日常的に完了するようになるとわれわれは予想する。こうしたチームの重要性を考えれば、安全性とセキュリティはエージェントの能力とともにスケールしなければならない。われわれにとって、それは、プラットフォーム上のすべてのエージェントが、追跡可能なアイデンティティの下で行動することを意味する。エージェント自身のアイデンティティか、そのエージェントが仕事をしている人間のアイデンティティのいずれかである。エージェントの制御の外にあるシステムが、エージェントに何ができるかを決める。エージェントはサンドボックスでコードを実行する。管理者はそこでネットワークアクセスを遮断できる。サンドボックスの外にあるゲートウェイは、デフォルトで外向きのトラフィックを遮断する。承認されたウェブサイトだけを許可する。われわれのプラットフォームは、エージェントを、その仕事の機微の度合いで区画にも分ける。そのため、機微の低い仕事をするエージェントは、他の機微なデータを見ることができない。</p>
+<p>エージェントを監督する仕事は、エージェントチームが大きくなるにつれて増える。われわれは、2026年5月には、エンジニアが、自分のエージェントが1週間分の労働で書くものを読むには、10週間超の労働が必要になると計算した。人間が読む必要がある量を減らすため、エージェントは現在、自分自身と互いの仕事をチェックする。10月には、エージェントの出力トークンの約3分の1がこうしたチェックに使われた。そして、エージェントのセッションの約3件に2件で、エージェントが自分自身を修正した。エージェント同士が意見を異にしたとき、事実の問題は主に証拠を使って解決した。何をするか、あるいはどうするかという問題は、推論を使って解決した。エージェントチームのガバナンスについては、別の投稿でさらに論じる。</p>
+<p>場合によっては、狭い判断を行うエージェントが、人間の注意を節約し、人間が見逃した誤りに気づく助けになる。一例では、バグにより、エージェントが、そのユーザーから来たように見えるメッセージを書いた。そのユーザーが、自分はそれらのメッセージを送っていないと述べた後、エージェントは自身のメッセージログを別のログと照合した。そして、自分がユーザーからのメッセージを作り上げていたことを見つけた。エージェントは、誤りがあるに違いないと推論し、自分自身を停止した。それでも、エージェントの判断は、明確な方針の代わりにはならない。多くのエージェントがともに働くとき、過度に慎重になることがあるとわれわれは見てきた。意図したより広く指示を適用するのである。</p>
+<p>エージェントチームがどのように働くかについては、まだ学ぶことが多い。しかし、本稿で探った指標の一部、例えばチームスケーリング係数が、より大きなエージェントチームが科学研究に最も大きな影響を与えられる場所と方法について、初期の感触を与えてくれることを期待する。われわれは、自分たちの仕事におけるエージェントの影響を注意深く追跡している。そして、自分たちの分野で見た効果が、まもなくはるかに多くの科学分野に及ぶかもしれないという兆しに励まされている。</p>
+<h2>ダウンロード</h2>
+<p>完全な報告書、または1ページの要約（PDF）をダウンロードする。</p>
+<h2>貢献者</h2>
+<p>Zhengdong Wangが本稿を執筆した。研究の方向付けはMarina FavaroとJack Clarkが行った。Keir BradwellとAdam Farinaが編集支援を提供した。Johnnie Gomez、Monika Tuchowska、Kyle Turmanがビジュアルを作成した。Matt Bell、Gagan Bhat、Brian Calvert、Henry de Valence、Sofia Feld、Nathan Frey、AG、Alek Kemeny、Jia Yuan Loke、Brice Ménard、Robert M、Tianyi Peng、Nicholas Perry、Amir Shanehsazzadeh、Richard Shuai、Aaron Tami、Meg Tong、Yueming Wang、Barry Zhang、Wei Zhangがデータとフィードバックを提供した。Jim Baker、Cecilia Callas、Shan Carter、Jason Clinton、Justin Curl、Sholto Douglas、David Dworken、Landon Goldberg、Andrew Hall、Andrew Koh、AJ Kourabi、Maxim Massenkoff、Laker Newhouse、Gabriel Nicholas、Santi Ruiz、Szymon Sacher、Akila Srinivasan、Aron Thomas、Drake Thomas、Helen Wang、Heather Whitney、Phillie Wright、Charles Yang、Carolyn Zouが全体的なフィードバックを提供した。</p>
+<h2>推奨引用</h2>
+<p>推奨引用の見出しは原文ページ末尾に表示されたが、その本文は取得範囲（全238行）の外にあり、表示形式上取得できなかった。同様に、脚注本文は原文ページの表示形式上取得できなかったため、脚注番号1、2は本文中に残した。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-346.html"><img src="images/346.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropic Economic Indexレポート：底流（Undercurrents）</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-342.html"><img src="images/342.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropic Economic Indexデータ公開：2026年12月</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-312.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">ロシアのウクライナ戦争に向けた欺瞞的勧誘活動におけるClaudeの利用を妨害</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-311.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">最先端AI企業に独立評価者を組み込むための政策原則</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/institute/scaling-agents">https://www.anthropic.com/institute/scaling-agents</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
