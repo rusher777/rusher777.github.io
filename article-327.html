@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>オーストラリア、国際開発でAI活用を推進</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>オーストラリア、国際開発でAI活用を推進</h1>
+<p class="title-en">Australia is embracing AI in international development</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-18</span><span>原文 2026-12-16</span><span>Melissa Conley Tyler</span><span>General</span></div>
+<img class="hero" src="images/327.jpg" alt="オーストラリア、国際開発でAI活用を推進">
+<button class="fav-btn fav-btn-text" type="button" data-id="327" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>合同特別委員会の報告書「人工知能――オーストラリア流」は、地域の防衛と安全確保に取り組む近隣国が利用可能な技術の活用で最先端を行くよう支援する責任に言及した</li><li>クアッド外相会合は、クアッドSIアクセラレーターなどを通じ、インド太平洋全域で信頼できるAIを利用できるよう8500万ドル超の技術・資金支援を約束した</li><li>外務貿易省のチャレンジには100件超の応募があり、受賞者はパプアニューギニアの絶滅危惧言語の保存を支援するAIを開発する</li></ul>
+<h2>オーストラリア、国際開発でAI活用を推進</h2>
+<p>著者：メリッサ・コンリー・タイラー掲載日：2026年12月16日原文：https://www.aspistrategist.org.au/australia-is-embracing-ai-in-international-development/</p>
+<p>人工知能に関する合同特別委員会が最近、報告書<a href="https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report">「人工知能――オーストラリア流」（Artificial Intelligence – the Australian way）</a>を公表した。その中で、特に目を引いた所見がある。</p>
+<p>&gt; 地域のリーダーであるオーストラリアは、インド太平洋の近隣諸国に対し、地域の防衛と安全確保に取り組むうえで、利用可能な技術の活用において最先端を行く責任を負っている。</p>
+<p>委員会の調査事項に、地域各国へAIの恩恵を広げる支援が盛り込まれていなかったことを考えると、これはなおさら意外である。</p>
+<p>これは、オーストラリアが自国の将来にとって近隣諸国が重要だと理解していることを示す、明確な傾向の一端である。そして、<a href="https://thediplomat.com/2026/10/australia-as-an-ai-middle-power/">AI分野の中堅国</a>としてのオーストラリアの役割には、近隣諸国の発展にAIを役立てるための連携も含まれることになる。</p>
+<p>ここ数カ月、AIを国際開発に活用する側面にも注目が集まり、オーストラリアは技術の恩恵を広く共有できるようにすべきだという考えが浸透しつつある。</p>
+<p>例えば、ASPIのAIマスタークラスで、産業・イノベーション担当大臣の<a href="https://www.minister.industry.gov.au/t-ayres/media/remarks-the-australian-strategic-policy-institutes-sydney-dialogue-ai-masterclass">ティム・エアーズ</a>は、「地域のパートナー、さらにはより広い範囲のパートナーにとって、オーストラリアを欠かせない国にする」という目標を掲げた。</p>
+<p>同様に、アトランタで開かれたクアッド外相会合は、クアッドSIアクセラレーター（「スーパー・インテリジェンス」はトランプ政権が好んで用いる呼称）などを通じ、インド太平洋全域で信頼できるAIを利用できるよう、<a href="https://www.foreignminister.gov.au/minister/penny-wong/media-release/quad-joint-press-release-economic-prosperity-and-security">8500万ドル超</a>の技術・資金支援を約束した。</p>
+<p>また、オーストラリア国際問題研究所で、合同特別委員会の委員であるティム・ワッツ下院議員は、オーストラリアの開発協力にAIを取り入れることを支持した。</p>
+<p>&gt; オーストラリアと地域諸国では、AI導入に対する姿勢がどれほど異なるかを考えてみる価値がある。地域では熱意がはるかに高く……導入への不安も小さい。地域の友好国と安全かつ倫理的な形で連携して導入を進められれば、それはオーストラリアにできる有意義な貢献だ。</p>
+<p>これらの例は、地域各国にとって、技術が開発目標を実現するための手段であるとオーストラリアが認識していることを示している。選ばれるパートナーとなるには、こうした目標を支援する必要がある。</p>
+<p>心強いのは、開発を支えるAIをめぐり、オーストラリアがインド太平洋の近隣諸国とどう連携できるかについて、本格的な検討が進んでいることだ。重点は最先端モデルの開発というより、すでにあるAIを普及させ、開発成果につなげることにある。</p>
+<p>開発インテリジェンス・ラボでは、<a href="https://www.devintelligencelab.com/ai">AI＋開発</a>に関するプログラムが進められている。その一環として最近、キャンベラ・イノベーション・ネットワークと共同で、産業界と開発分野の専門家150人を集めたイベント<a href="https://www.devintelligencelab.com/situation-2026">「Situation 2026」</a>が開催された。</p>
+<p>国際開発担当大臣のアン・アリーは、イベントの<a href="https://ministers.dfat.gov.au/minister/anne-aly/speech/situation-2026">開会にあたり</a>、地域の開発課題を国家安全保障上の問題と位置付けた。「地域が安定し、強靱で、包摂的であれば、オーストラリア国民の安全も高まる」。</p>
+<p>オーストラリアの役割は、新興技術の恩恵が広く共有され、格差の拡大に利用されないようにすることだ。アリー大臣は、人間の安全保障や人道上の課題に実質的な改善をもたらせる場合には、新しいツールを積極的に活用するよう参加者に促した。「開発分野における新興技術の価値は、人々の暮らしを改善することにある」。</p>
+<p>外務貿易省は、AIで2031年までに解決できるインド太平洋の開発課題を特定するための<a href="https://vimeo.com/1201656492?fl=pl&amp;fe=sh">チャレンジ</a>に資金を提供し、アリー大臣の呼びかけに応えた。大きな反響があり、応募は100件を超えた。</p>
+<p>ファイナリストは、開発にAIを活用する<a href="https://cdn.prod.website-files.com/649a2383e9c878a2f62832ae/6a8e7365508abc4d8b0f4284_Showcaser%20and%20pitcher%20line-up%20booklet.pdf">印象的な事例</a>を紹介した。医療記録の管理や情報収集、太平洋諸国が漁業許可を失わないよう海洋分野の基礎データを集めるAIシステム、AI研修やデータ分析、助成金獲得機会とのマッチング、政策立案などを通じた現地NGOへの支援が含まれる。</p>
+<p>このチャレンジ助成金の受賞者は、絶滅の危機にあるパプアニューギニアの諸言語の保存を支援し、パプアニューギニア政府がそれらの言語を話す国民と意思疎通できるようにするAIを開発する。</p>
+<p>イベントでは、地域全体で展開を拡大できる既存の製品も紹介された。オーストラリアで最も急成長している<a href="https://www.heidihealth.com/en-au/">AI医療プラットフォーム</a>は、事業拡大に関心を示している。機密データを扱うエアギャップ型の「<a href="https://selma.au/">AI-in-a-box</a>」はインターネット接続なしで使えるため、開発途上国の環境に適している。オープンな地図データは<a href="https://www.hotosm.org/en/">災害後の迅速な被害評価</a>に活用され、<a href="https://www.surakshalens.com/">地域単位の詳細な気候情報</a>は、気候ハザードが住民の暮らしや生計に及ぼす影響を地域社会が予測するのに役立っている。</p>
+<p>AI起業家たちが、学校向けの<a href="https://adimi.net/">教育リソース</a>を提供したり、人々の<a href="https://www.dragonflythinking.com/">より良い意思決定</a>を支援したりするなど、オーストラリアと地域の双方に役立つ製品の開発を考えているのは心強かった。開発資金をめぐる提案書の作成、報告、コンプライアンス対応を簡素化するために設計されたAI製品もあった。</p>
+<p>これらは、オーストラリアがどのように貢献できるかを示す実例である。</p>
+<p>地域との連携を深めることは、オーストラリア自身にも利点がある。オーストラリアが<a href="https://aiiaact.glueup.com/event/finding-a-foothold-in-the-ai-future-197059/">AIの未来に足場を築く</a>方法について語った米国研究センターのオリビア・シェンは、オーストラリアの主要な課題の一つとして、人材の国外流出、いわゆる頭脳流出を食い止めることを挙げた。地域諸国との協力は、オーストラリアが自国のAIエコシステムを構築するうえでも役立ち得る。</p>
+<p>国際開発におけるAIのリーダーシップ戦略が策定され、オーストラリア政府で検討されている。今後、この分野でさらに動きが見られるだろう。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-328.html"><img src="images/328.jpg" alt="" loading="lazy"><span><span class="rel-t">豪州にとって、ホライズン・ヨーロッパは資金獲得ではなく戦略的優位を得る好機だ</span><br><span class="rel-m">ASPI　登録 2026-12-18</span></span></a><a class="rel" href="article-317.html"><img src="images/317.jpg" alt="" loading="lazy"><span><span class="rel-t">ミサイルを軸とする海洋拒否戦力を支えるオーストラリアの目標情報ネットワーク</span><br><span class="rel-m">ASPI　登録 2026-12-17</span></span></a><a class="rel" href="article-316.html"><img src="images/316.jpg" alt="" loading="lazy"><span><span class="rel-t">武装商船の復活――今度は爆発物搭載艇を伴って</span><br><span class="rel-m">ASPI　登録 2026-12-17</span></span></a><a class="rel" href="article-299.html"><img src="images/299.jpg" alt="" loading="lazy"><span><span class="rel-t">台湾の地方選挙が台湾海峡を越えて重要な理由</span><br><span class="rel-m">ASPI　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/australia-is-embracing-ai-in-international-development/">https://www.aspistrategist.org.au/australia-is-embracing-ai-in-international-development/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
