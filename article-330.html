@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>黒海で最も一般的な不発弾の脅威、機雷から撃墜・漂流したドローンへ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>黒海で最も一般的な不発弾の脅威、機雷から撃墜・漂流したドローンへ</h1>
+<p class="title-en">Lost Drones, Not Sea Mines, Now Black Sea&#x27;s Most Common Unexploded Ordnance Threat</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span>Howard Altman</span><span>news-features</span></div>
+<img class="hero" src="images/330.jpg" alt="黒海で最も一般的な不発弾の脅威、機雷から撃墜・漂流したドローンへ">
+<button class="fav-btn fav-btn-text" type="button" data-id="330" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>2026年のUXO事案88件のうち65件にUAVまたはUSVが関与し、ドローン関連は全体の73％を占めた（2022年は6％）</li><li>機雷関連の事案は2023年の71件から2024年36件、2025年26件、2026年は10月末までに11件へと減少が続いている</li><li>2023年9月から2025年8月までにUXOで損傷した商船9隻のうち7隻は機雷が原因であり、機雷は依然として商船にとって最も危険な不発弾だとされる</li></ul>
+<h2>黒海で最も一般的な不発弾の脅威、機雷から撃墜・漂流したドローンへ</h2>
+<p>著者：Howard Altman</p>
+<p>掲載日：2026-12-17T15:54:06</p>
+<p>出典：https://www.twz.com/news-features/downed-drones-not-sea-mines-now-black-seas-most-common-unexploded-ordnance-threat</p>
+<p>撃墜・墜落したり漂流したりする航空・海上ドローンが、機雷に代わって黒海で最も一般的な不発弾（UXO）の脅威となった。今年は関連する「事案」の73％を占め、2022年のわずか6％から増加したという<a href="https://ambrey.com/operations/event/from-sea-mines-to-uncrewed-systems-ambrey-maps-the-black-seas-changing-unexploded-ordnance-threat/?access=4fb2de983306&amp;utm_medium=email&amp;_hsenc=p2ANqtz-_1pjhPfryT4KvXAedJ-_UcSfnlc5UYz1ZmK3qU5N49By0VuvdLn_J_jiPQwlFANALM0c2xjP139Qip6pIaMaEkUlWqAhnD6OUG8_aqwM-QG1DOePI&amp;_hsmi=153676475&amp;utm_content=153676475&amp;utm_source=hs_email#h-frequently-asked-questions">新たな報告書</a>が公表された。海上安全保障会社アンブリーによると、この変化にはいくつかの要因がある。双方による同海域の商船への攻撃の増加、<a href="https://www.twz.com/sea/ukraine-claims-first-ever-kill-of-a-drone-boat-by-another-drone-boat">ロシア側の標的に対するウクライナの海上ドローン作戦</a>、ロシアによる海上ドローンの運用、そして双方が用いる防御・対抗措置などだ。アンブリーの報告書は、不発の海上・航空ドローンがもたらす脅威について新たな情報を示している。この脅威については、<em>TWZ</em>が<a href="https://www.twz.com/sea/explosives-packed-jet-ski-drone-appears-off-turkish-coast">数年前から報じてきた</a>。</p>
+<p>「商船への攻撃は年々激化し、2026年は前例のない年となった」とアンブリーは報告書で説明した。「それに加え、第二の危険も増大している。不発弾だ。機雷、UAV、USV、ミサイルの部品、海上を漂流したり海岸に打ち上げられたりして発見された未確認物体が含まれる」。</p>
+<p>しかし、機雷は「もはや黒海の不発弾［UXO］の脅威を支配していない」と報告書は指摘した。</p>
+<p>「アンブリーは、2023年に機雷関連の事案を71件、2024年に36件、2025年に26件、2026年は10月末までに11件記録した」とアンブリーは述べた。今年の事案88件のうち、65件には無人航空機（UAV）または無人水上艇（USV）が関与していたという。</p>
+<p>2026年12月2日、ウクライナのオデーサ州タタルブナリにあるトゥズリ潟国立自然公園の黒海沿岸に横たわるロシア製ドローンの破片。（写真：Ivan Rusev/Global Images Ukraine via Getty Images）Global Images Ukraine</p>
+<p>脅威の確認地域は、黒海北部・東部のウクライナ、ロシア沿岸から西方・南方へ広がり、ルーマニア、ブルガリア、トルコにも及んだ。</p>
+<p>これらの地域では、「UXO関連の事案が2025年の16件から2026年には69件に増加した」とアンブリーは指摘した。</p>
+<p>アンブリーによるUXO事案の地図。（Ambrey）</p>
+<p>報告書は「事案」の定義を説明していなかったため、本誌は報告書をまとめたアンブリーのアナリスト、トマス・アレクサに問い合わせた。アレクサは次のように説明した。</p>
+<p>「事案とは、アンブリーが確認し、記録した不発弾関連の個別事案である。ほとんどは、機雷、UAV、USV、ミサイルの一部、あるいは未確認物体が漂流している、または海岸に打ち上げられているのを発見したケースだ。船舶がUXOに接触した事案や、処分作業に伴う港湾・停泊地の閉鎖など、海運に支障が生じたケースも含まれる」</p>
+<p>ロシアによる大規模なドローン攻撃の後、黒海からの嵐で海岸に打ち上げられた墜落UAVの残骸が、2026年11月22日、ウクライナのオデーサ州タタルブナリにあるトゥズリ潟国立自然公園内の保護区域に横たわっている。（写真：Ivan Rusev/Global Images Ukraine via Getty Images）Global Images Ukraine</p>
+<p>アレクサによると、2022年3月から2026年10月までに記録された342件の事案のうち、306件は物体の発見だった。24件では物的損害が発生し、67件では事業活動に支障が生じた。この67件には船舶の迂回が含まれ、UXOに起因する可能性が非常に高いという。また、3件は不審な接近事案だった。事案の一部は重複している。</p>
+<h3>不発の航空ドローンが最も多く確認される</h3>
+<p>「港湾、船舶、単点係留施設に対して双方が使用する主要な兵器は、依然としてUAVである」とアンブリーは説明した。報告書は、その具体例として、よく知られた事案をいくつか挙げている。</p>
+<p>「8月には、ロシア製ゲルベラ型UAV2機に続き、USV1隻が、コンスタンツァの東約90［海里］にあるネプトゥン・ディープ・ガス開発計画の近くで漂流しているのが発見された。USVはルーマニア空軍のF-16の支援を受けて破壊された。9月11日には、ルーマニア沿岸で複数のUAVの残骸が見つかり、その中には実弾を搭載した迎撃用UAVも含まれていた。トルコでは、爆発物を搭載したUAVが7月と8月に、イスタンブールの黒海沿岸にあるカラブルンに打ち上げられた」と報告書は指摘した。</p>
+<p><strong><em>以下の映像は、ルーマニア空軍のF-16がUSVを破壊する様子を示している。</strong></em></p>
+<p>不発の航空ドローンは、ルーマニア海軍のダイバーにとって特に厄介な脅威となっていると、<a href="https://www.rapporteur.com/news/the-black-seas-new-threat-is-falling-from-the-sky/">欧州メディア『Rapporteur』</a>は伝えている。</p>
+<p>「ルーマニア海軍のダイバーは、黒海の深部で機雷を捜索する訓練を受けてきた」と同媒体は11月に報じた。「今では、上空からの脅威、つまり航路に漂流する不発ドローンへの対処に、ますます頻繁に呼び出されている」。</p>
+<p>「紛争開始当初、われわれが注力していたのは、ウクライナやロシアの沿岸から漂流してくる機雷だった。過去1年間で、主な懸念はドローンへと移った。主に海上ドローンではなく、不発、あるいは一部が爆発した状態で海に落下する航空ドローンだ」と、海軍の爆発物処理（EOD）ダイバーを率いるミハイ・ヨルダケ中佐は<em>Rapporteur</em>に語った。</p>
+<p>黒海沿岸でルーマニア国境警察が発見したドローン。（Romanian Border Police）</p>
+<p>それでも、UXO関連事案の中で特に危険なものの一つには、USVが関与していた。</p>
+<p>6月5日、「<a href="https://maritime-executive.com/article/ukraine-blames-jamming-as-drone-strays-into-romanian-port-and-explodes">ウクライナ側によれば、ロシアの電子戦によって制御を失ったウクライナのUSV</a>がコンスタンツァ港に漂流し、石油ターミナルの近くで爆発した」と報告書は指摘した。「ルーマニア当局は同日、港の沖合でさらに複数のUSVを発見した」</p>
+<p><a href="https://www.twz.com/news-features/ukrainian-sea-drones-strike-russian-black-sea-resort-town-of-sochi-for-the-first-time">本誌が繰り返し報じてきたように</a>、ウクライナのUSVはロシア黒海艦隊の艦艇に対する攻撃を<a href="https://www.twz.com/news-features/rumors-swirl-around-attacks-on-russian-black-sea-fleet-warships">数多く成功させ</a>、<a href="https://www.twz.com/black-sea-fleet-headquarters-takes-direct-hit-from-cruise-missile">施設も攻撃してきた</a>。その結果、ロシア海軍の艦艇などは占領下のクリミアからロシア本土の基地へ、大規模な退避を余儀なくされた。アンブリーによると、モスクワが西部黒海にUSVを初めて展開したのは今年である。</p>
+<p>皮肉なことに、ドローンへの防御策が成功するほど、問題はかえって深刻化する。</p>
+<p>「無人システムの急速な発達に伴い、それを撃破するシステムも同じように急速に発達している」と報告書は指摘する。「電子戦、迎撃用UAV、小火器による射撃はいずれも、海上でUAVやUSVを撃墜・撃破する。機体や艇はしばしば無傷のまま、時には兵装を搭載した状態で残る」</p>
+<p>「コンスタンツァに到達した艇のように、制御リンクを失ったUSVは漂流する爆発物となる」とアンブリーは付け加えた。「双方が黒海全域でこうしたシステムを運用しているため、残骸が前線近くの海域に限られることはなくなった」</p>
+<h3>変化する機雷の脅威</h3>
+<p>侵攻開始当初、「ウクライナはロシア軍の上陸作戦を抑止するため、オデーサとミコライウへの接近海域に機雷を敷設した」とアンブリーは振り返った。「2022年3月、ロシアの航行警報は、オデーサ、オチャキウ、チョルノモルスク、ピウデンネの沖合に400個を超える係維機雷が敷設されたと主張した」</p>
+<p>一方、「キーウは、モスクワが2014年に鹵獲した機雷を漂流兵器として使用していると非難した」とアンブリーは付け加えた。「数週間のうちに、トルコとルーマニアの海軍ダイバーは、自国の水域に漂着した機雷の処理に当たっていた。アンブリーはそれ以来、ウクライナ沿岸からルーマニア、ブルガリア、トルコ、ジョージアに至る黒海全域で、機雷関連の事案を191件記録している」</p>
+<p>機雷への懸念をさらに高めたのが、2023年6月6日の<a href="https://www.twz.com/dam-destroyed-accusations-fly-waters-rise-war-plans-could-change">ノヴァ・カホウカ・ダムの破壊</a>だった。これにより、ドニプロ川下流沿いのロシア軍の防御線や弾薬集積所が浸水した。</p>
+<p>2023年6月6日の破壊後のノヴァ・カホウカ・ダム。（写真 © 2023 PLANET LABS INC. ALL RIGHTS RESERVED. 許可を得て転載）</p>
+<p>「ウクライナ南部防衛軍は、洪水が対人地雷、機雷、弾薬を黒海へ運んでいると警告した。また、<a href="https://www.businessday.co.za/bd/world/europe/2023-06-21-un-warns-of-dislodged-mines-floating-into-black-sea/">国連は、軽量の対人地雷</a>が黒海沿岸に漂着する可能性があると警告した」とアンブリーは指摘した。「アンブリーのデータでは、2023年が機雷関連事案のピークで、71件を記録した」</p>
+<p>機雷の脅威を受け、ルーマニア、ブルガリア、トルコは2024年1月に黒海機雷対処タスクグループを設立したと報告書は指摘した。同グループは2024年7月に運用を開始し、2026年7月までに10回の作戦活動を実施した。同月、任務は重要な海底インフラの保護にまで拡大された。</p>
+<p>「ブルガリア海軍は同月、漂流機雷の減少を報告した。これはアンブリーのデータにも表れており、2026年にルーマニア、ブルガリア、トルコの水域で記録された機雷関連事案はわずか3件だった」と報告書は続けた。</p>
+<p>機雷の脅威は低下しているものの、なくなったわけではない。</p>
+<p>「機雷対処作戦の進展や、2022年に敷設された機雷原の経年変化により、漂流機雷の数は減少した。しかし、アンブリーは2026年にも機雷関連事案を11件記録している。6月にルーマニアのヴァマ・ヴェケ付近に漂着したロシア製の対上陸用機雷や、10月にブルガス沖で発見された機雷とみられる物体などだ」とアンブリーは述べた。「過去に敷設された機雷は、戦争終結後も何年にもわたり危険であり続ける」</p>
+<p>2マイとヴァマ・ヴェケの間で爆破処理された機雷。（Romanian Ministry of National Defense (MApN) photo）</p>
+<p>事案の総数にかかわらず、黒海を航行する商船にとって、機雷はあらゆる不発弾の中で最も危険なものだとアレクサは本誌に語った。</p>
+<p>「2023年9月から2025年8月までに、9隻の商船がUXOによって損傷し、そのうち7隻は機雷が原因だった」と彼は述べた。「被害のほぼすべては、沿岸近くの港湾進入路や航路で発生した。大半はウクライナの水域だった」</p>
+<h3>消えない脅威</h3>
+<p>「双方が現在の規模でUAVとUSVを使用し続ける限り、残骸が黒海西部・南部に流れ着き続ける可能性は<strong>非常に高い</strong>」とアンブリーは述べた。</p>
+<p>仮に戦闘終結の合意に至ったとしても、UXOの脅威はなくならないとアンブリーは指摘した。</p>
+<p>「停戦後も、回収されていない無人システムが沈み、漂流し、海岸に打ち上げられるため、UXOは何年にもわたり危険であり続ける」と報告書は結論づけた。「運航者は、黒海の航海計画において、UXOを常に考慮すべき要素として扱う必要がある」</p>
+<p><em>著者への連絡先：howard@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-310.html"><img src="images/310.jpg" alt="" loading="lazy"><span><span class="rel-t">ペルシャ湾北部で石油タンカーに新たな脅威</span><br><span class="rel-m">The War Zone　登録 2026-12-17</span></span></a><a class="rel" href="article-291.html"><img src="images/291.jpg" alt="" loading="lazy"><span><span class="rel-t">MQ-9リーパー、大損耗を受けて生産再開　新型も開発中</span><br><span class="rel-m">The War Zone　登録 2026-12-16</span></span></a><a class="rel" href="article-329.html"><img src="images/329.jpg" alt="" loading="lazy"><span><span class="rel-t">AIM-9Xサイドワインダーを搭載し、ドローン撃墜マークを付けたEA-18Gグラウラーが目撃される</span><br><span class="rel-m">The War Zone　登録 2026-12-18</span></span></a><a class="rel" href="article-324.html"><img src="images/324.jpg" alt="" loading="lazy"><span><span class="rel-t">ウクライナ、兵士が角の向こうから撃てる2,500ドルのスマート照準器を公開</span><br><span class="rel-m">The War Zone　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/news-features/downed-drones-not-sea-mines-now-black-seas-most-common-unexploded-ordnance-threat">https://www.twz.com/news-features/downed-drones-not-sea-mines-now-black-seas-most-common-unexploded-ordnance-threat</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
