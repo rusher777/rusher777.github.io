@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>侵害されたソフト更新プログラム、アンチウイルスによる隔離後もマルウェアを配信し続ける――Microsoftは攻撃者のAIエージェント使用を疑う</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>侵害されたソフト更新プログラム、アンチウイルスによる隔離後もマルウェアを配信し続ける――Microsoftは攻撃者のAIエージェント使用を疑う</h1>
+<p class="title-en">A compromised software updater kept delivering malware after antivirus quarantined it. Microsoft suspects attackers used AI agents</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-17</span><span>原文 2026-12-15</span><span></span><span>Security</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="337" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>DEUTZのSerDia更新サービス侵害で、認証情報窃取マルウェアが数百社の1,000台超のデバイスに配布された（Microsoft）</li><li>収集スクリプトは2時間足らずで7回改訂・再配信され、Microsoftは確信度は低めとしつつエージェント型攻撃フレームワーク使用の可能性を評価する</li><li>マルウェアはアンチウイルスの隔離後も更新プログラムが再配信し、ブラウザ認証情報やSSH鍵、AWS・git認証情報などを収集した</li><li>DEUTZによれば侵害は同社のITサービス事業者側で発生し、マルウェアの発信元は12月3日に遮断された</li><li>対象チーム向けに、SerDia端末の特定・隔離、認証情報のローテーションなど5つの確認事項が示された</li></ul>
+<p>DEUTZのエンジン診断用更新プログラムの背後にあるホスティングサービスを侵害した攻撃者は、それを使って認証情報窃取プログラムを「数百社にわたる1,000台超のデバイス」に送り込んだと、Microsoftは書いた（12月14日）。DEUTZはドイツの産業用エンジンメーカーである。整備技術者は同社のSerDia診断ソフトウェアを使って、DEUTZ製エンジンの試運転、診断、保守を行う。</p>
+<p>Microsoftは、攻撃者がエージェント型の攻撃フレームワークを使ったと評価し、「ARTEX由来の可能性がある」としつつ、特定のフレームワークへの帰属については「確信度は低め」としている。</p>
+<p>12月2日から、この更新プログラムは顧客のマシンにマルウェアをインストールし始めた。その後Microsoftは「収集スクリプトの改訂と再配信を、2時間足らずの間に7回観測した」。最後の2つのバージョンは、それぞれ前のバージョンから9分足らずで届いた。</p>
+<p>侵害された更新プログラムにより、攻撃者は再びアクセスを得ることなく、マルウェアを繰り返し変更して影響を受けたデバイス上で実行できた。Microsoftは、改訂の速さと、過去のARTEXの成果物との類似を、エージェント型の自動化の証拠として挙げる。同時に同社は「反復的なスクリプトや命名パターンだけでは、エージェント型フレームワークが作戦を指揮した証明にはならない」とも書いた。</p>
+<p>SerDiaを使う顧客の現場で12月3日に対応したBlackpoint Cyberのセキュリティ運用センター（SOC）は、専門的な診断ソフトウェアは「技術者のノートパソコンや工場現場のシステムにインストールされることが多く」、「標準的なソフトウェア台帳や更新ガバナンスの外に置かれがちだ」と警告した。</p>
+<p>リスクは診断用ワークステーションにとどまらない。侵害された認証情報やセッショントークンにより、マルウェアを除去した後でも、攻撃者が企業ネットワーク、クラウドサービス、業務アプリケーションにアクセスできる可能性があると、Blackpointは警告した。</p>
+<h2>アンチウイルスが隔離した後も、DEUTZの更新プログラムが窃取プログラムを再配信した</h2>
+<p>このキャンペーンを12月4日に最初に報告したField Effectは、「更新プログラムが、アンチウイルスによる隔離の後にファイルを再配信する」ことを発見した。スクリプトは、ブラウザに保存された認証情報、Windows資格情報マネージャーの項目、SSH鍵、AWSとgitの認証情報、保存されたWi-Fiキーを収集する。</p>
+<p>Field Effectによれば、マルウェアは収集した認証情報を、侵害された更新ドメインであるdeutz-diagnose[.]deにアップロードした。ただしMicrosoftは、そのアップロードが起きたことは確認していない。</p>
+<p>そのドメインは正規の更新サービスもホストしている。Microsoftは更新スクリプト自体が改変されたことは確認できず、deutz.comが影響を受けた兆候もなかった。</p>
+<h2>DEUTZは、侵害はITサービス事業者側で起きたと述べる</h2>
+<p>DEUTZの広報担当者はVentureBeatに、「DEUTZ AGのITサービス事業者でサイバーセキュリティ事案が発生した」と述べ、マルウェアの発信元は12月3日に遮断されたとした。</p>
+<p>DEUTZは一部のシステムを一時停止した。特に顧客向けのシステムが影響した。「主要な中央アプリケーションの大半は2026年12月14日に完全な運用に復旧した」と広報担当者は述べ、「中核システムとソフトウェアプログラムは影響を受けていない」と付け加えた。この声明は、事業者の名前も、盗まれたデータがあるとすればその内容も、明らかにしなかった。Blackpointが報じたDEUTZの12月3日の当初の声明では、マルウェアのデータを受け取るサーバーはオフラインにされたとされていた。</p>
+<h2>SerDiaを使うチームのための5つの確認事項</h2>
+<p>Microsoft、Blackpoint Cyber、Field Effectは、影響を受ける可能性のある組織に次の手順を勧める。</p>
+<ol><li>SerDia更新プログラムを実行しているマシンを特定し、侵害が確認されたデバイスを隔離し、検証済みの復旧ガイダンスが出るまで更新プログラムを無効にする。修復の前にフォレンジック証拠を保全する。</li><li>Microsoftが公開した指標と読み取り専用のPowerShellトリアージスクリプトを使って悪性のスタートアップコンポーネントを探し、除去する。悪性ファイルが存在しないことは、そのデバイスが影響を受けていない証明にはならない。</li><li>侵害されたドメインをブロックし、ネットワークログを確認して影響の有無を判断する。そのドメインへの接続だけでは認証情報の窃取は立証できない。正規のソフトウェア更新もホストしていたためである。</li><li>露出した可能性のある認証情報を、クリーンな管理用デバイスからローテーションする。Microsoftが助言するこの作業では、Blackpointによれば特権アカウントとリモートアクセス用アカウントを優先する。侵害された可能性のあるセッションと認証トークンを失効させる。</li><li>侵害されたエンドポイントを再構築するか、検証済みのクリーンなソースから復元する。更新プログラムは検証済みリリースからのみ復旧し、12月2日以降のサインインとクラウドおよびソース管理の活動を確認し、共有ワークステーションや専用ワークステーションにブラウザのパスワードを保存するのをやめる。</li></ol>
+<p>Microsoftはさらに、専用ワークステーション上で、ソフトウェア更新プログラムが何を実行し、どのファイルをスタートアップの場所に書き込むかを監視するよう勧めている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-336.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">OpenAIのGPT-6 Cyber、大量トラフィック下でスクリプト型エクスプロイトを止めたNGINXの脆弱性の悪用に成功</span><br><span class="rel-m">VentureBeat　登録 2026-12-17</span></span></a><a class="rel" href="article-338.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグル、Gemini Titaniumを発表――48時間で重大な脆弱性100件超を発見したサイバーセキュリティAIモデル</span><br><span class="rel-m">VentureBeat　登録 2026-12-17</span></span></a><a class="rel" href="article-234.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Anthropicの強力な社内モデル「Model 7」について、これまでに分かっていることのすべて</span><br><span class="rel-m">VentureBeat　登録 2026-12-13</span></span></a><a class="rel" href="article-233.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">AIエージェントがPower BI Report Serverのゼロデイを悪用したとZscalerが報告――Microsoftは修正を確認せず</span><br><span class="rel-m">VentureBeat　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/security/a-compromised-software-updater-kept-delivering-malware-after-antivirus-quarantined-it-microsoft-suspects-attackers-used-ai-agents">https://venturebeat.com/security/a-compromised-software-updater-kept-delivering-malware-after-antivirus-quarantined-it-microsoft-suspects-attackers-used-ai-agents</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
