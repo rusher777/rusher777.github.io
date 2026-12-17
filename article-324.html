@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ウクライナ、兵士が角の向こうから撃てる2,500ドルのスマート照準器を公開</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ウクライナ、兵士が角の向こうから撃てる2,500ドルのスマート照準器を公開</h1>
+<p class="title-en">Ukraine Unveils $2,500 Smart Gun Sight Allowing Troops To Shoot Around Corners</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span>Howard Altman</span><span>land</span></div>
+<img class="hero" src="images/324.jpg" alt="ウクライナ、兵士が角の向こうから撃てる2,500ドルのスマート照準器を公開">
+<button class="fav-btn fav-btn-text" type="button" data-id="324" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>SPECTATORはデュアルカメラと画像安定化により、銃をどの角度に傾けても単眼鏡で角の向こうを確認・射撃でき、バッテリー1個で最長10時間稼働する</li><li>価格は1台約2,500ドルで、米陸軍のENVG-B（1基当たり4万8,000ドル計上）など高価な既存システムに比べてはるかに安価である</li><li>開発者は第95空中強襲旅団等に所属した実戦経験者で、Brave1の助成を受け、戦闘部隊への納入と第152訓練センター等での訓練使用が始まっている</li></ul>
+<h2>ウクライナ、兵士が角の向こうから撃てる2,500ドルのスマート照準器を公開</h2>
+<p>著者：Howard Altman</p>
+<p>掲載日時：2026-12-17T09:00:44</p>
+<p>出典：https://www.twz.com/land/ukraine-unveils-2500-smart-gun-sight-allowing-troops-to-shoot-around-corners</p>
+<p>近接戦闘に臨む兵士にとって、敵が<a href="https://www.twz.com/air/this-ukrainian-drone-hunting-a-russian-inside-a-building-has-big-horror-movie-vibes">戸口の向こう</a>にいるのか、<a href="https://www.twz.com/horrors-of-trench-warfare-captured-in-viral-ukrainian-special-ops-footage">角の向こう</a>にいるのか、高い障害物の向こうにいるのか分からないことは、命取りになりかねない。ウクライナは水曜日、そうしたリスクを減らす新たなシステムを公開した。SPECTATORと名付けられたこの装置は、銃に取り付けるモジュール式のスマート照準器で、銃身が向いている先の映像を水平線基準で安定化して表示する。兵士はこれにより、身をさらさずに遮蔽物の上や角の向こうを確認し、見つけた目標に射撃できる。</p>
+<p>「まず銃が壕の中を覗き込み、兵士は危険にさらされずに済む。兵士はヘルメット装着型単眼鏡を通じて、銃の視点から周囲を見渡せる」と、ウクライナの<a href="https://brave1.gov.ua/en/news/smart-sight-for-firing-from-cover">Brave1防衛技術インキュベーターは発表文で述べた</a>。「ゲームのHUD（ヘッドアップディスプレー）のように見えるが、これはウクライナでの開発者の実戦経験を基にした現実の技術だ」。</p>
+<p>Brave1の広報担当者によると、SPECTATORの価格は1台約2,500ドルで、同等のシステムに比べてはるかに安価だという。</p>
+<p>Brave1によると、SPECTATORは「さまざまなアサルトライフルやサブマシンガンに取り付けることができ、いくつもの利点がある」。</p>
+<p>昼間用の可視光カメラと熱画像カメラを備えたデュアルカメラシステムで、単眼鏡に映像をリアルタイムで送信する。</p>
+<p>「兵士は2つのモードをリアルタイムで切り替えたり、映像を組み合わせて表示したりできる」とBrave1は付け加えた。</p>
+<p>Brave1によると、画像安定化機能は「映像を自動的に反転させ、水平線を基準に安定化することで、銃をどの角度に傾けても照準できる」。</p>
+<p>SPECTATORを取り付けると、バッテリーを除いて銃の重量が約1キログラム増えると、Brave1の広報担当者は述べた。</p>
+<p>「バッテリー1個で最長10時間稼働する」と広報担当者は付け加えた。「SPECTATORは、FPVドローン用バッテリーや携帯型モバイルバッテリーなど、別の電源にも対応している。映像は最大30時間分記録できる」。</p>
+<p>「遮蔽物に身を隠して行動すれば、角から少しずつ視野を広げて確認する『スライス・ザ・パイ』や、盲目的な射撃の必要性を減らせる。小火器を使った戦闘経験がほとんどない兵士でも、敵の射撃に身をさらさず、目標に正確に命中させることができる」と同組織は続けた。</p>
+<p>SPECTATORシステム。（Brave1の画面キャプチャー）</p>
+<h3>実戦経験から生まれた</h3>
+<p>SPECTATORは、7年間の軍務経験を持つ実戦経験者が開発した。開発者はウクライナ第95空中強襲旅団に所属し、その後は特殊作戦部隊に所属していた。Brave1によると、照準器を実戦投入できる段階まで開発を進めるため、同組織が助成金を提供した。</p>
+<p>「最近、SPECTATORがウクライナ軍の戦闘部隊に複数納入された」と、Brave1の広報担当者は述べた。「現段階では、実際の戦闘での使用に関するフィードバックはまだ得られていない」。</p>
+<p>SPECTATORシステムを使用するウクライナ兵。（Brave1の画面キャプチャー）</p>
+<p>「ほかのいくつかの戦闘部隊は、訓練場で実弾射撃試験を行い、その後、購入に向けた見積もりを依頼した」と広報担当者は付け加えた。「残念ながら、作戦保全上の理由から、これらの部隊名は公表できない。ただし、第152訓練センターに納入されたシステムが、2026年5月以降、新兵向けの基礎軍事訓練（BMT）で積極的に使われていることは確認できる」。</p>
+<p>SPECTATORは「デスナ訓練センターでも試験されており、同センターはその後、訓練で使用するためにシステムの納入を要請した」と広報担当者は説明した。</p>
+<h3>角の向こうを撃つ他のシステム</h3>
+<p>SPECTATORは新しい概念ではない。実際、米・イスラエル企業のコーナー・ショット・ホールディングスは2003年、「コーナーショット」と呼ばれるシステムで注目を集めた。このシステムでは、兵士が<a href="http://news.bbc.co.uk/1/hi/world/americas/3324893.stm">銃に取り付けたカメラの映像を見ながら</a>装置を旋回させ、物陰から身をさらさずに目標へ向けることができた。20年以上が経った今も、これはニッチな概念にとどまり、実戦で広く採用されるには至っていない。これまで<a href="https://www.youtube.com/watch?v=fZmaUeW66s0">映画</a>や<a href="https://www.imdb.com/title/tt0849856/">テレビ番組</a>、ビデオゲームにも登場してきた。また、<a href="https://www.thefirearmblog.com/blog/2018/01/10/cornershot-clones-around-world/">世界各地で模倣品が作られるきっかけにもなった</a>。</p>
+<p>銃に取り付けた装置を使い、兵士が角の向こうを確認できるシステムはほかにも数多くある。その多くはSPECTATORよりもはるかに高度で、高価だ。</p>
+<p>たとえば5月、米陸軍はエルビット・システムズ・オブ・アメリカに、同軍向けの<a href="https://asc.army.mil/web/portfolio-item/enhanced-night-vision-goggle-envg-b/">強化型暗視ゴーグル・双眼鏡（ENVG-B）</a>を製造するため、総額<a href="https://www.prnewswire.com/il/news-releases/elbit-systems-of-america-awarded-212-million-delivery-order-from-the-us-army-for-enhanced-night-vision-goggle--binocular-302769179.html">2億1,200万ドルの納入発注</a>を行った。</p>
+<p>ENVG-Bは、銃に装着した<a href="https://www.army.mil/article/152691/new_night_vision_gear_allows_soldiers_to_accurately_shoot_from_hip">個人用火器照準器（Family of Weapons Sight–Individual、FWS-I）</a>と組み合わせて使用する。ここで使われる銃は、標準支給のM4カービンだ。これにより兵士は、SPECTATORを使う場合と同様、角の向こうに銃を向けて、その先に何があるかを確認できる。ただしENVG-Bは、暗視映像と熱画像を単一の映像に合成するマルチスペクトル装置であるため、画像の拡大や鮮明化など、ほかにも多様な機能を備えている。これにより、兵士は戦場で何が起きているかを、より鮮明に把握できる。われわれは<a href="https://www.twz.com/37605/the-view-through-the-armys-new-night-vision-goggles-looks-straight-out-of-a-video-game">以前の記事でこのシステムを詳しく取り上げた</a>。</p>
+<p>個人用火器照準器（FWS-I）と組み合わせたENVG-Bを装備する米陸軍兵士。（Elbit America）</p>
+<p>エルビットには、AIを活用したアサルトライフル戦闘アプリケーション・システム（ARCAS）という、もう一つの先進システムがある。ヘルメット装着型の接眼部が、ライフルの電子光学（EO）照準器や銃に取り付けた各種機器と連携し、「リアルタイムで、直感的に理解でき、行動に役立つ戦闘情報」を兵士に提供すると、同社は説明している。</p>
+<p>「ARCASは、歩兵や特殊作戦要員に、これまで利用できなかった戦闘能力をもたらす」とエルビットは述べている。その機能には、「受動式測距、自動弾道補正、発砲位置の検知、映像上の動体検知、角の向こうや腰だめで射撃する能力、戦術指揮統制（C2）システムとの連携、航法支援、敵味方識別、銃の作動停止状況や弾薬残量の把握、実弾射撃を伴わない照準調整」が含まれる。</p>
+<p>戦闘情報は、「EO照準器またはヘルメット装着型接眼部を通じて見える実景に、直感的に理解できる拡張現実の情報レイヤーとして重ねて表示される」とエルビットは付け加えた。「兵士は、ライフルの前方グリップに設けられたジョイスティックボタンと、ゲームの操作画面を参考にしたグラフィカル・ユーザー・インターフェースを使ってシステムを操作する」。</p>
+<p>中国も同様の装置を開発していた。<a href="https://taskandpurpose.com/tech-tactics/china-military-augmented-reality-system-weapons/">Task &amp; Purposeの記事が指摘するように</a>、この装置は「<a href="https://twitter.com/clashreport/status/1610230665621999617">軍事用拡張現実システム</a>（MARS）ヘッドセット」の派生型とみられる。</p>
+<p><em>EurAsian Times</em>が2023年に制作した映像では、ヘルメット装着型のHUDバイザーを着けた中国人民解放軍（PLA）の兵士が、角の向こうに向けてQBZ-95制式ライフルを発砲していた。バイザーはライフルに取り付けた照準器と連動していた。</p>
+<h3>国内の需要に応える国産システム</h3>
+<p>Brave1は、同分野への参入は今回が初めてだと認めた一方、SPECTATORは、ロシアとの存亡を懸けた戦いを続け、資源も限られている苦境下のウクライナ軍に利点をもたらすと述べた。</p>
+<p>「物陰から射撃するために設計されたシステムは、世界にすでにいくつか存在する。しかし、通常は銃器と一体化したシステムであり、重量や価格が大きい、水平線基準の映像安定化機能がないといった制約がある」と同組織は主張した。</p>
+<p>SPECTATORの1台2,500ドルという価格は、ENVG-Bに比べればごくわずかだ。<a href="https://www.asafm.army.mil/Portals/72/Documents/BudgetMaterial/2023/Base%20Budget/Procurement/OPA_BA2_Communications_and_Electronics.pdf">米陸軍の2023会計年度予算文書</a>によると、同軍はENVG-B 1基当たり4万8,000ドルを計上していた。これには、関連するプログラム管理、エンジニアリング、配備、予備部品、支援機材の費用が含まれている。ENVG-Bは主に暗視システムであるため、両者を単純比較することはできない。それでも、SPECTATORとの価格差は際立っている。</p>
+<p>米陸軍の2023会計年度予算要求の該当箇所。（米軍）</p>
+<p>Brave1によると、SPECTATORには海外からも関心が寄せられている。</p>
+<p>「Brave1が主催した防衛技術展示会で、ブースを訪れ、実際にシステムを試す機会を得た外国軍の関係者は、この技術に強い関心を示した」と広報担当者は述べた。「ただし、外国軍の正式な代表者を対象とした正式な説明や実演は、まだ行っていない」。</p>
+<p>ウクライナはSPECTATORの配備を始めたばかりで、その数もごく限られている。絶え間なく戦闘が続く中で、この照準器がどれほど有効性を発揮するかは、まだ分からない。より複雑な装置のような多彩な機能は備えていないものの、SPECTATORは、ウクライナ軍にとって手の届く価格で、これまでになかった優位性をもたらす可能性がある。</p>
+<p><em>著者への連絡先：howard@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-300.html"><img src="images/300.jpg" alt="" loading="lazy"><span><span class="rel-t">アーサ・メジャー、1発300万ドルを目指す極超音速ミサイルで再び飛行試験</span><br><span class="rel-m">The War Zone　登録 2026-12-17</span></span></a><a class="rel" href="article-293.html"><img src="images/293.jpg" alt="" loading="lazy"><span><span class="rel-t">初のHIMARS発射試験後、ロッキードのラムジェット推進PrSMインクリメント4の姿がこれまでで最も鮮明に</span><br><span class="rel-m">The War Zone　登録 2026-12-16</span></span></a><a class="rel" href="article-323.html"><img src="images/323.jpg" alt="" loading="lazy"><span><span class="rel-t">陸軍MV-75シャイアンIIの行動範囲、携帯型酸素発生装置で拡大する可能性</span><br><span class="rel-m">The War Zone　登録 2026-12-18</span></span></a><a class="rel" href="article-310.html"><img src="images/310.jpg" alt="" loading="lazy"><span><span class="rel-t">ペルシャ湾北部で石油タンカーに新たな脅威</span><br><span class="rel-m">The War Zone　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/land/ukraine-unveils-2500-smart-gun-sight-allowing-troops-to-shoot-around-corners">https://www.twz.com/land/ukraine-unveils-2500-smart-gun-sight-allowing-troops-to-shoot-around-corners</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
