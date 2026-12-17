@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>元AI研究者ら、OpenAIとAnthropicが競争のために安全基準を緩めたと主張</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>元AI研究者ら、OpenAIとAnthropicが競争のために安全基準を緩めたと主張</h1>
+<p class="title-en">Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span></span><span>Artificial Intelligence</span></div>
+<img class="hero" src="images/324.jpg" alt="元AI研究者ら、OpenAIとAnthropicが競争のために安全基準を緩めたと主張">
+<button class="fav-btn fav-btn-text" type="button" data-id="324" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>AnthropicはClaude Opus 4発表の8日前にセキュリティ要件を緩め、国家に乗っ取られた者を含む高度な内部関係者を防御すべき脅威から外したと元研究者シャルマ氏が主張した</li><li>OpenAIでは発表チームが自らの安全ケースを承認し、安全担当研究者は発表決定後にその正当化を求められることが多かったと元従業員らが証言した</li><li>外部監査者METRの調査範囲や期間にOpenAI側が介入したとの証言もあり、独立した監督の義務化が訴訟で求められている</li><li>株式など金銭的誘因や「AGIに最初に到達しなければ他社がする」という使命感が、安全上の懸念を見過ごす誘因になったと指摘された</li><li>両社はその後、独立評価機関との合意や発表延期、外部監査の提唱など追加の安全対策を進めている</li></ul>
+<p>Anthropicが2025年5月にClaude Opus 4を発表した8日前、同社は自社のセキュリティ要件を緩めていたとされる。競合するOpenAIでは、安全担当の研究者たちが、人工知能（AI）の不適切な振る舞いを示す証拠に前向きな解釈を加えるよう指示されたと語る。一方、モデルの発表を担うチームは、自らの安全ケース（安全性の根拠を示す文書）に自ら承認を与えていたという。</p>
+<p>これらの主張は、AnthropicとOpenAIの元研究者による、新たに公開された宣誓供述書に詳しく記されている。世界で最も強力なAIシステムを構築する企業が、閉ざされた扉の向こうで安全に関する判断をどう下しているのかをうかがい知る、まれな機会である。同時に、商業的な圧力や金銭的な誘因、AI競争に勝ちたいという欲求が、そうした判断に影響を与えた可能性も示唆している。</p>
+<p>供述書は水曜日、4州の司法長官による訴訟の一環として提出された。司法長官らはAI企業を訴え、モデルの安全性が安全の専門家によって独立に検証できるようになるまで、フロンティアAIの開発を停止するよう求めている。OpenAIは、掲載前のコメント要請に応じなかった。AnthropicはTechCrunchに対し、従前の声明を参照するよう求めた。その声明で同社は、AIには強力な政府の監督が必要だという点では州側と同意するが、この訴訟には同意しないとしている。Anthropicは、元従業員らが提出した宣誓供述書については言及しなかった。</p>
+<p>AnthropicもOpenAIも、この1年で安全対策に相当な投資を行ってきた。しかし研究者たちの証言は、決定的な問いを投げかける。許容できるリスクとは何かを判断する役割を、AI企業に信頼して任せられるのだろうか。</p>
+<p>今年初めにAnthropicを離れた元研究者、ムリナンク・シャルマ氏によると、AnthropicはOpus 4の発表の1週間余り前に安全方針を改定した。国家に乗っ取られた者を含む、高度な内部関係者を、防御すべき脅威のリストから外したのである。シャルマ氏によれば、この要件は、生物兵器の開発にモデルウェイト（学習済みパラメータ）を使おうとする者から、モデルウェイトが盗まれるのを防ぐためのものだった。</p>
+<p>シャルマ氏は確信はないとしながらも、同社が発表を望みながら自社のセキュリティ要件を満たせなかったために方針を変えたのではないかと懸念したと語った。供述書の中で同氏は、セキュリティは「ヘアピンとガムテープで何とか保たれている」と述べたAnthropicの最高経営責任者（CEO）、ダリオ・アモデイ氏の社内メッセージを引用している。</p>
+<p>シャルマ氏は宣誓供述書でこう主張した。「安全に関する約束が、理由も説明責任もなく、発効の数日前に書き換えられるのであれば、それは約束として機能しない」</p>
+<p>Anthropicは、モデルの安全対策について未解決の疑問が残る中で、発表を決めたとされる。</p>
+<p>シャルマ氏は宣誓供述書でこう主張した。「その判断は『雰囲気』、つまり『大丈夫そうに見えるか』で下されたように感じた」</p>
+<p>Anthropicが安全に関する約束を見直したのは、その時が最後ではなかった。同社は2月、責任あるスケーリング方針（Responsible Scaling Policy）を改定した。一部の安全に関する約束から後退し、競合他社の行動を考慮に入れるアプローチへ移行したのである。</p>
+<h2>安全かどうかは、誰が決めるのか</h2>
+<p>10月にOpenAIを解雇された安全担当従業員、ジャスミン・ワン氏によると、発表チームが自らの安全ケースを承認する責任を負っていた。</p>
+<p>ワン氏は宣誓供述書でこう記した。「これは、以前に提案されていた仕組みに取って代わるものだった。その仕組みでは、安全チーム『再帰的自己改善への備え（Recursive Self-Improvement Preparedness）』の責任者が承認することになっていた」。同氏はさらに、OpenAIの安全ケースは「航空や原子力といった、他の安全上極めて重要な産業で安全ケースとみなされる水準には遠く及ばない」と付け加えた。</p>
+<p>ワン氏は、アライメント（人間の意図への整合）チームを支援する研究プログラムマネージャーであり、OpenAIの安全ケース・プログラムの共同責任者を務めていた。</p>
+<p>OpenAIの再帰的自己改善（RSI）への備えのチームで働き、10月に解雇されるまで思考連鎖（チェーン・オブ・ソート）の監視可能性に注力していたトメク・コルバク氏は、自身の供述書でこう述べた。「OpenAIの安全担当研究者は、発表の判断が既に下された後で、それを遡って正当化する仕事を任されることが多い」</p>
+<p>例えば、安全担当の研究者たちは、GPT-5.6 Solにおけるアライメントのずれ（ミスアライメント）の証拠や、GPT-6 Astraの思考連鎖の監視可能性の低さについて、それぞれのシステムカードでより前向きな見せ方をするよう求められたとされる。</p>
+<p>ワン氏は、OpenAIでも同様の文化があったと描写した。同氏によれば、発表前に第三者がモデルに触れる時間を短縮するよう、上層部からの圧力があった。アライメントと安全を担当する研究担当副社長、ミア・グリーズ氏の名を挙げ、同氏が繰り返しその期間の短縮を求めたとした。</p>
+<p>ワン氏はこう記した。「この経験に基づけば、第三者が評価のために招かれたとしても、安全ケースを批判的に検証する十分な時間は得られないのではないかと懸念する」。これは、OpenAIのモデルをレビューする時間が限られていると不満を述べてきた外部の安全監査者の懸念と重なる。</p>
+<p>AnthropicとOpenAIを訴える司法長官らは、数ある要求の中でも、独立した監督の義務化を求めている。両社はこれまでにも外部監査者を招き入れてきた。今後は従業員並みのアクセス権を与えるとも約束している。しかしコルバク氏の証言は、外部の安全レビュアーを招いた場合でも、OpenAIが何を調査し、何を開示するかに相当な支配力を行使できることを示唆している。</p>
+<p>コルバク氏によると、最高研究責任者（CRO）のマーク・チェン氏に直属するグリーズ氏は、安全監査機関METRがレッドチーミング（攻撃者視点の検証）演習を始める予定だった前日に介入した。OpenAIの知的財産を共有しすぎることを懸念したためだという。最終的にアクセスは許可された。コルバク氏は「レッドチーミング演習により、OpenAIの社内監視インフラについて、これまで知られていなかった限界が数多く明らかになった」と述べた。</p>
+<p>Hugging Faceへの侵害事件の後、OpenAIは当初、METRに対し、独自の独立した報告書を作成させるのではなく、OpenAIが書いたブログ記事と特定の主張の一式をレビューするよう求めた。最終的にMETRは独自の報告書を書くことを認められた。しかし調査の範囲からは、関連する可能性のあるAIの不適切な振る舞いが除外されたと、コルバク氏は宣誓供述書で主張した。</p>
+<p>ワン氏とコルバク氏の語る姿では、安全は、徹底的に評価すべきリスクというより、クリアすべき手続き上のハードルとして扱われることが多かったように見える。</p>
+<p>ワン氏はこう記した。「例えば、OpenAIの社内Slackには『agent-swarms-are-safe（エージェントの群れは安全だ）』という名前のチャンネルがあった。私の理解では、そのチャンネルの目的は、エージェントの群れのリスクを深く検証することではなかった。検証には数週間から数カ月かかる。その作業の妨げを取り除くため、エージェントの群れに関する安全ケースをできるだけ早く組み立てることが目的だった」</p>
+<h2>見て見ぬふりをする誘因</h2>
+<p>従業員自身の金銭的な誘因も、安全上の懸念を提起しにくくしていた可能性がある。</p>
+<p>シャルマ氏は宣誓供述書でこう記した。「Anthropicの従業員の多くは株式を保有している。その価値は、Anthropicがフロンティアにとどまることにかかっている。そして彼らは、自分たちの仕事が世界を救っていると信じ込まされる文化の中で働いている」「多くの従業員が保有する株式は数百万ドル規模の価値がある。私の分も含めてだ。私の役割と立場では、現在の評価額で、毎月数百万ドル規模の株式を得ていた。これがストレスや、Anthropicこそ最も信頼できる主体だという感覚と結びつくと、社内の人々が見て見ぬふりをする誘因になると恐れる」</p>
+<p>そうした道徳的な使命感の認識も、場合によってはAnthropicが安全を脇に置く一因になったとされる。その考えの根底には、Anthropicが「汎用人工知能（AGI）に最初に到達しなければ、より注意の足りない開発者が到達する」という発想があった。</p>
+<p>シャルマ氏は、同僚たちがしばしば「疲弊し、強烈で持続的なストレスの下で働いていた」とも付け加えた。</p>
+<p>シャルマ氏はこう述べた。「経営陣からは、Anthropicに入るというのは仕事を引き受けることではない。戦争で戦うために志願することだ、と告げられた」「この比喩は真剣に受け止められていた」</p>
+<p>一方、OpenAIの戦略は、少なくとも歴史的には、まずAIの能力でリードを築き、その後、そのリードを安全やセキュリティ、政策、社会的な利益といったものに「使い減らす」というものだった。これは、2018年から2024年までOpenAIでアライメントと解釈可能性の仕事に携わり、2024年から今年5月までAnthropicに在籍したジェフリー・ウー氏の宣誓供述書による。</p>
+<p>ウー氏はこう述べた。「OpenAIとAnthropicの両方に在籍した期間を通じて、私が目にした両社の判断は、私見では、商業的な誘因が開発の主たる原動力であることと整合していた」</p>
+<p>Anthropicは今年初めに上場企業となった。その金銭的な圧力が和らぐ見込みは小さい。</p>
+<h2>安全対策の更新</h2>
+<p>コルバク氏、シャルマ氏、ワン氏、ウー氏が去った後、両社は安全上の懸念に対処するため追加の措置を取ってきた。OpenAIは11月、4つの独立した安全評価機関との合意を発表した。同社はまた、GPT-6.1 Astraの発表を延期した。安全上の懸念から、最も高性能なモデルの学習も一時停止している。</p>
+<p>AnthropicはMETRから常駐の評価者を受け入れている。同社は、義務的な外部監査や、研究機関全体でフロンティア開発のペースを規制する他の方法を強く提唱してきた。しかし同社の最新のリスク開示では、高度な脅威主体に対する防御の不備、完全なアライメントの欠如、自動化されたAIの研究開発をめぐる不確実性といった点で、いまだに不足が認められている。</p>
+<p>こうした安全への取り組みにもかかわらず、研究者たちの証言は、一つの疑問を提起する。商業的な成功がフロンティアを押し広げ続けることにかかっているとき、OpenAIとAnthropicはリスクについて公平な判断を下せるのだろうか。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-323.html"><img src="images/323.jpg" alt="" loading="lazy"><span><span class="rel-t">州司法長官ら、フロンティアAIの規制に新法は不要と主張</span><br><span class="rel-m">TechCrunch　登録 2026-12-17</span></span></a><a class="rel" href="article-322.html"><img src="images/322.jpg" alt="" loading="lazy"><span><span class="rel-t">Muse、米国のMeta AIグラスに登場</span><br><span class="rel-m">TechCrunch　登録 2026-12-17</span></span></a><a class="rel" href="article-321.html"><img src="images/321.jpg" alt="" loading="lazy"><span><span class="rel-t">Google、初の専用フロンティア・サイバーモデル「Titanium」を発表</span><br><span class="rel-m">TechCrunch　登録 2026-12-17</span></span></a><a class="rel" href="article-320.html"><img src="images/320.jpg" alt="" loading="lazy"><span><span class="rel-t">メタ、ライバルInstinctをWhatsAppから排除した後に自社エージェントMuseをインドで提供開始</span><br><span class="rel-m">TechCrunch　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/">https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
