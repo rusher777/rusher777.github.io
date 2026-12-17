@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ChatGPTの「Skydive」は、AIコンピューターの未来を映す野心的な姿だ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ChatGPTの「Skydive」は、AIコンピューターの未来を映す野心的な姿だ</h1>
+<p class="title-en">ChatGPT&#x27;s Skydive is a wild vision of the AI computer future</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2026-12-17</span><span>原文 2026-12-16</span><span>Allison Johnson</span><span></span></div>
+<img class="hero" src="images/334.jpg" alt="ChatGPTの「Skydive」は、AIコンピューターの未来を映す野心的な姿だ">
+<button class="fav-btn fav-btn-text" type="button" data-id="334" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>SkydiveはmacOS版ChatGPTデスクトップアプリ限定で、月額100ドルのProプラン以上が必要であり、画面と音声へのアクセスを求める</li><li>音声で考える過程を最後まで聞き取り、言い間違いや途中での変更にも即座に対応し、応答は音声ではなく画面上のテキストで行う</li><li>Claudeへの指示文を自ら書いてスプレッドシートを編集するなど、不完全な情報でも行間を読み、行き詰まれば別の方法を探す</li><li>カレンダー連携なしに画面表示だけから予定の帰属を判断でき、外部サービスへの恒常的なアクセスを必須としない</li><li>数時間のスプレッドシート作業で週間トークン枠の75％を消費し、計算コストと環境負荷が長期利用の制約になる</li></ul>
+<p>Skydiveは、静かにしていて、仕事を片付けてくれる数少ないAI助手である。</p>
+<p>合理的な代替手段があるなら、私は普段、テクノロジーに話しかけることを避けてきた。しかしChatGPTの音声操作モード「Skydive」をしばらく使ってみて、その考え方を完全に改めた。動作は速い。そして、どれほど優れているかは、ほとんど不気味なほどである。何より良いのは、Skydiveが静かなパートナーであることだ。</p>
+<p>SkydiveはChatGPTのデスクトップアプリの一部である。現時点ではmacOSでのみ利用できる。利用には月額100ドルのProアカウント、またはそれ以上のプランが必要だ。さらに、Skydiveに音声と画面の内容を記録させる必要がある。マイクへのアクセスも必要だ。気の弱い人には向かない。ただしOpenAI（オープンエーアイ）によれば、画面に表示された画像や動画は保存しないという。有効化すると、画面の上部に「コンピューターを操作する（Control computer）」と書かれたテキストバーが常時表示される。プロンプトを文字で入力することもできる。しかしSkydiveは最初から、マイクのアイコンをタップして音声操作を使うよう促してくる。私は歯を食いしばり、その勧めに従った。続いて起きたことは、過去数年間に私が経験した「コンピューターがコンピューターを使う」体験の中でも、最も印象的で、最も奇妙なものの一つだった。</p>
+<p>Skydiveを起動すると、画面上部のインジケーターが、聞き取り中であることを示す。あるいは、何をしているかを短い説明で表示する。Skydiveには、移動してクリックするための専用カーソルがある。そのため、利用者は自分のカーソルをそのまま操作できる。そしていつでもSkydiveを止められる。おそらく極めて共感しにくい話だろうが、私が最初にSkydiveに手伝わせたのは、Claudeに作らせていたスプレッドシートだった。これは私の仕事上の都合であり、普段の生活がこうだというわけではない。誓ってそう言う。しかしClaudeは、家計管理用のスプレッドシート作りを手伝ってくれていた。家計用スプレッドシートのテンプレートは無数にある。しかし、私が求めるものを正確に備えたものは一つもなかった。Skydiveを起動したとき、ブラウザーのウィンドウにはClaudeと、そのスプレッドシートの初版が開いていた。私はSkydiveに、そのシートへ「雑費（sundries）」という新しい支出カテゴリーを追加するよう頼んだ。正直に言えば、あまり使われていない言葉である。Skydiveはブラウザー上で自らカテゴリーを追加するだけかと思っていた。しかし実際は違った。Skydiveは、カテゴリー追加の指示を記したプロンプトを、自らClaude向けに書いたのである。しかも、そのプロンプトは「お願いします（Please）」から始まっていた。Claudeは指示に従い、求められた変更を行った。まさに、コンピューターがコンピューターを使っていた。</p>
+<p>私はClaudeが作ったシートを別のウィンドウで開いた。Anthropic（アンソロピック）によれば、これは「アーティファクト」である。しかし実質的にはGoogleスプレッドシートである。そこから先は、コンピューターに話しかけながら、Skydiveに表を直接変更させた。音声操作への私の不安の一部は、理解してもらうために、急いで正確に言葉を言い切らなければならないと感じることから来ている。長年、私たちのスマートフォンに搭載されてきた生成AIではない音声助手が、おそらくこの不安を強めた。長く考えたり、言葉に詰まったりすれば、助手は話を打ち切る。そして中途半端な指示に従ってしまう。さらに悪い場合は、割り込んできて、理解できないと言ってくる。Skydiveはそうしない。Skydiveは、私がリアルタイムで考えを言葉にしている間、聞き続ける。そして、それがおそらく最大の特徴である。Skydiveは口答えをしない。</p>
+<p>Skydiveは忍耐強い聞き手である。その理由の一つは、おそらく、音声と画面の内容を理解するために、それらをクラウドへ送る必要があるからだろう。しかし、いったん動き始めれば、かなり速い。Skydiveは、画面に現れるテキストの吹き出しで利用者に応答する。注意を向けさせたいものを、丸で囲んだり、下線を引いたりもできる。しかし多くの場合、Skydiveは静かに動作する。頼まれたことをただ実行するのである。私はSkydiveに家計用スプレッドシートへの変更をいくつか頼んだ。Skydiveはリアルタイムで調整を行った。私が言い間違えて訂正したときも、文の途中で気が変わったときも、その都度反応した。</p>
+<p>Skydiveが魅力的なのは、チャットボットと純粋な音声コマンドの中間に位置するからである。Skydiveは、Siriがタイマーを設定するように、言われたことを聞いて、その通りに実行するだけではない。不完全な情報でも作業できる。行間を読むこともできる。そして、行き詰まれば、タスクを完了する別の方法を探すこともできる。一方で、Skydiveは休暇の計画を一緒に考えるための存在ではない。そのためのチャットボットは、すでに30億ほど存在する。Skydiveは、私がスマートフォンで使う実際の音声助手よりも、助手らしく感じられる。必要なときは、画面上の吹き出しで確認を求めることもできる。しかしSkydiveは、おしゃべりをするためではなく、物事を片付けるために存在する。</p>
+<p>これまでのところ、Skydiveは純粋なデータ入力に便利である。私は、クレジットカードの利用明細から請求内容を読み上げながら、支出を一行ずつスプレッドシートへ追加させた。Skydiveは私の声を明瞭に聞き取った。この方法で1時間作業したが、合計金額をもう一度言い直すよう求められたのは一度だけだった。直線的な指示を与える必要もなかった。「次の数件は11月17日の分だ」と言えば、続いて読み上げる支出の日付を正しく入力した。そして、単純な判断なら自ら下すこともできる。たとえば、Chipotle（チポトレ）からの請求を「外食」と分類すべきだと、私が指示する必要はなかった。私がすべて手作業で入力しようとするよりも、Skydiveの方がスプレッドシートへの入力が速かったことは間違いない。</p>
+<p>&gt; Skydiveは、私がスマートフォンで使う実際の音声助手よりも、助手らしく感じられる。</p>
+<p>しかし、Skydiveを強化された音声入力システムとみなすことは、本質を見誤ると思う。私たちの会社の経費精算ソフトは、領収書の写真を読み取り、正しい数字を正しい欄に入力できる。しかし、そのソフトは特に賢いわけではない。Skydiveが最も適しているのは、私の家計管理表のように、進めながら考える手助けが必要な種類の問題であるように思える。私はAIの助けがなくても、支出を記録できる行と列を持つスプレッドシートを作れる。しかし、その先に欲しいものを完全には思い描けなかった。私が分かっていたのは、それらの行と列から何を知りたいかだけだった。そこで私は、求める最終状態を説明した。するとSkydiveは、チャットボットとの面倒なやり取りなしに、それを実現するために必要なものを次々とクリックしていった。</p>
+<p>Skydiveの、より日常的なバーチャル助手としての能力にも感心した。私はSkydiveに、コワーキングスペースへ行くのに最適な日を、カレンダーから探すよう頼んだ。Skydiveは正しいタブを開いた。そのタブには、個人の共有カレンダーの予定と、私自身の予定が表示されていた。共有カレンダーには木曜日の午前中に予定が表示されていた。しかしSkydiveは、その予定が私の用事ではなく、その日は空いていると判断した。賢い。</p>
+<p>さらに、ClaudeのようなAI助手は、参照させたいすべてのサービスとアカウントへのアクセスを必要とする。私は、個人用と仕事用のカレンダーに接続したClaudeに、自分の予定について同じ質問をした。ClaudeはSkydiveと同じ答えにたどり着いた。しかし、その答えを得るためにClaudeへアクセスを許可した膨大な量のデータを思うと、私は少し落ち着かない。Skydiveは、画面に表示されたものを見ただけだった。そして、仕事の用事がどれか、個人的な予定がどれか、無視してよい情報がどれかを推論した。Claudeとは違い、予定調整のちょっとした手助けを得るために、カレンダーへのアクセスを永続的に与える必要はない。木曜日が最適な日である理由について、Skydiveが説明を読み上げるのを聞く必要もない。画面上に簡潔な説明が表示されるだけである。話すことは、ときに過大評価されている。</p>
+<p>「コンピューターに、コンピューターを使うよう指示するだけ」という最先端の生活にかかる代償は、大量の計算資源を必要とすることである。この点には、環境に関する通常の懸念がすべて当てはまる。タブを一つ開くために、バージニア州のデータセンターで電子レンジに相当する電力を本当に使う必要があるのか。本当にそうなのか。気候変動がもたらす危機は現実のものだという思いから初めて電気自動車を買った人間として、信じてほしい。私はこの点を問題だと考えている。トークンの観点からも高価である。Skydiveと数時間スプレッドシート作業をしただけで、ChatGPTの月額100ドルのProプランにおける週間トークン枠の75パーセントを使い切った。この事実は、少なくとも現行の形態では、Skydiveを万能助手とみなす考え方に強く反する。長期的に使い続けるなら、私はSkydiveを投入する場面を非常に戦略的に選ぶだろう。</p>
+<p>&gt; Skydiveと数時間のスプレッドシート作業で、週間トークン枠の75パーセントを使い切った。</p>
+<p>Skydiveは、仮想マシンを使ってバックグラウンドで動作するAIエージェントなどよりも、定められた時間の中で特定のタスクを進める手助けをするための道具として設計されているように感じられる。私は、プロンプトを与え、コーヒーを淹れるためにコンピューターから離れる程度にはSkydiveを信頼できる。しかし、私が別の作業をしている間にプロジェクト全体を任せるほどではない。「同僚（Coworker）」という表現の方が、Skydiveの説明として適切に感じられる。ただし「Cowork」という名称は、間違いなくすでに使われている。</p>
+<p>少なくとも、Skydiveを使うことで、私がいつ、どこで音声入力を使いたいかが明らかになった。具体的には、周囲に自分の声を聞く人がいない自宅にいたい。音声コマンドへの応答としてコンピューターが何をしているかを、うまくいくことを願いながら待つのではなく、リアルタイムで見たい。そして何より、コンピューターには静かでいてほしいし、おしゃべりはやめてほしい。</p>
+<p>沈黙は、特にAI助手からの沈黙は、本当に貴重である。</p>
+<p>写真：Allison Johnson／The Verge</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-333.html"><img src="images/333.jpg" alt="" loading="lazy"><span><span class="rel-t">AIエージェントはもっとシンプルになるべきだ――OpenAIの考え</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-331.html"><img src="images/331.jpg" alt="" loading="lazy"><span><span class="rel-t">グーグル、学校にAI要約の利用を強制する計画を撤回――FTCと10億ドルで和解</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-330.html"><img src="images/330.jpg" alt="" loading="lazy"><span><span class="rel-t">PhotoshopとLightroomで生成AIを無効化できるように</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-329.html"><img src="images/329.jpg" alt="" loading="lazy"><span><span class="rel-t">メタのAIスマートグラスでMuseと話せるようになる</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on">https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
