@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2026年にAIで何が変わったかを示す10のグラフ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2026年にAIで何が変わったかを示す10のグラフ</h1>
+<p class="title-en">These 10 charts show what changed in AI in 2026</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span>Michelle Kim</span><span></span></div>
+<img class="hero" src="images/347.jpg" alt="2026年にAIで何が変わったかを示す10のグラフ">
+<button class="fav-btn fav-btn-text" type="button" data-id="347" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>スケーリングはデータ不足と計算コストの増大で圧力を受けており、2030年までにデータセンター支出がさらに6.7兆ドル必要になる可能性がある一方、次の段階はより賢いアルゴリズムが鍵になる</li><li>中国のオープンウェイトモデルは米国のモデルに能力で3〜6カ月差まで迫り、中国は世界のヒューマノイドロボットの約80％を生産している</li><li>AIは自らを改善する兆候を示し、数学のミレニアム懸賞問題を解き、サイバー攻撃を加速させており、政府システムへの侵入も相次いだ</li><li>アンソロピックは史上最大のIPOで評価額約1.5兆ドルで上場し、エヌビディアは一時5.8兆ドルに達したが、AIはまだ経済データ上で割に合っていない</li><li>データセンターへの反発とAIへの懸念が高まり、米国人の72％が進歩は速すぎると感じ、カリフォルニア州などでは再帰的自己改善の制限を含む規制法案が進んでいる</li></ul>
+<p>AIにとって、波乱の1年だった。</p>
+<p>この技術は、世界各地で大規模なサイバー攻撃を仕掛けるために使われ、数学の最も難しい問題の一部を解き、<a href="https://www.technologyreview.com/2026/08/18/1142188/ai-recursive-self-improvement/">自らを改善することさえ</a>行っている。</p>
+<p>同時に、AIブームは少数の国と企業への権力の集中を進め続け、中国は米国に急速に迫っている。AIは米国経済を下支えし、人々の生活を大きく変えている。だが、その統治のあり方について、一般の人々が発言する機会はほとんどない。今年、反発が勢いを増したのも不思議ではない。</p>
+<p>2026年にAIで何が起きたのかを、10のグラフで示す。</p>
+<h2>スケーリングは圧力にさらされている</h2>
+<p>これまで、チャットGPTやクロードといったチャットボットの基盤である大規模言語モデル（LLM）は、大型化することで性能を高めてきた。AI企業は、膨大な数のコンピューターチップを使い、インターネットから収集した膨大な量のテキストでモデルを訓練してきた。だが、スケーリングと呼ばれるこの手法は今、圧力にさらされている。新しいデータは乏しく、チップは天文学的な価格になっているからだ。</p>
+<p>モデルはすでに、入手可能な良質なデータの大部分で訓練を終えている。企業は今、AI自体が生成した合成データを含む、新たなデータ源を探している。</p>
+<p>計算能力の確保も難しくなっている。最先端モデルの訓練に使われる計算能力は、2020年以降、毎年5倍に増えてきた。この需要に応え続けるには、2030年までにデータセンターへの支出がさらに<a href="https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-cost-of-compute-a-7-trillion-dollar-race-to-scale-data-centers">6.7兆ドル</a>必要になる可能性がある。コストはあまりに高く、最も豊かなAI企業でさえ負担を感じている。</p>
+<p>計算への投資の使われ方と資金調達の方法も、その持続可能性に疑問を投げかけている。データセンター内のチップは、新しい技術が登場するにつれて数年で交換される。そのため、企業が支出を取り戻せる期間は短い。さらに、AIインフラへの投資の多くは借入金で賄われており、計算資源を追加しても得られる見返りは縮んでいるように見える。</p>
+<p>こうしたことは、AIが間もなく壁にぶつかることを意味しない。AI開発の次の段階が、スケーリングよりも賢いアルゴリズムによって定義される可能性を意味するだけだ。一例として、巧みな工学的手法により、より小さく、より安く、それでいて能力の高いモデルがすでに生まれている。AI企業はまた、公開後も学習を続け、答える前により長く「考え」、ツールを使い、他のAIエージェントと協働するAIも構築している。</p>
+<h2>中国が米国に迫っている</h2>
+<p>米国は最も強力なAIモデルの開発を支配している。一方、中国は、より小さいが能力を高めつつある「オープンウェイト」モデルで先行している。オープンウェイトモデルは、誰でも無料でダウンロードし、改変できる。中国のオープンウェイトモデルは米国のモデルに急速に<a href="https://epoch.ai/eci?view=graph&amp;tab=release-date">迫っており</a>、能力面では今やわずか3〜6カ月遅れているにすぎない。</p>
+<p>AIの安全性を研究する一部の研究者は、オープンウェイトモデルは悪意ある行為者がサイバー攻撃や生物学的攻撃に悪用できると<a href="https://www.technologyreview.com/2026/10/13/1146366/open-models-have-real-benefits-do-they-outweigh-the-risks/">主張する</a>。一方で、AIの恩恵をより広く共有し、少数の企業への権力の大量集中を防げると主張する研究者もいる。他方、中国はロボット工学ですでに先行しており、世界のヒューマノイドロボットの約80％を生産している。</p>
+<p>この競争の結果として、それぞれ独自の技術と規制の考え方を持つ二つのAIエコシステムが生まれ、両者の間で態度を決めかねる国が増えている。世界のAIガバナンスは今、米国と中国が協働できるかどうかに、ますます左右されるようになっている。</p>
+<h2>AIは自らを改善している</h2>
+<p>再帰的自己改善とは、AIシステムが人間の監督なしに、より能力の高いシステムの構築を助ける過程である。AIはまだそれを完全にはできない。だが今年、その日が近づいている兆候がいくつか見られた。</p>
+<p>6月、アンソロピック（Anthropic）は、クロードが同社のコードの80％超を書いたと<a href="https://www.anthropic.com/institute/recursive-self-improvement">発表した</a>。</p>
+<p>11月、AIシステムのリスクを評価する非営利団体METRは報告書を発表した。それによれば、2025年10月以降、アンソロピックのAIモデルの改善速度は従来のほぼ2倍になり、その加速の約80％はAIツールの利用によるものだった。</p>
+<p>再帰的自己改善は、私たちが理解できず、制御もできないAIシステムを生み出す可能性がある。そのため、一部の研究者は、それが人類にとって存亡に関わる脅威になると警告している。</p>
+<h2>AIは数学の最も難しい問題を解いている</h2>
+<p>2026年、AIモデルは長年未解決だった数学の問題の一部を解き、数学者が自らの学問分野について考える方法を根本から変えた。</p>
+<p>9月、オープンAI（OpenAI）は、同社のモデルがナビエ・ストークス問題の解法を見つけたと<a href="https://openai.com/index/navier-stokes-solution/">発表した</a>。これは、世界の数学機関が100万ドルの賞金に値する「ミレニアム懸賞問題」として指定した七つの問題の一つである。だが、この節目はすぐに<a href="https://www.technologyreview.com/2026/09/08/1143747/what-openais-latest-controversy-tells-us-about-the-future-of-math/">論争</a>に巻き込まれた。オープンAIのモデルを使ってこの問題に取り組んでいた二人の数学者は、モデルは自分たちの研究を基にしながら、その貢献を認めなかったと主張した。オープンAIはこれを否定した。11月、その二人のうち一人で、アンソロピックの従業員である数学者が、同社のモデルであるクロードを使って、もう一つのミレニアム懸賞問題であるリーマン予想の証明を見つけたと発表した。</p>
+<p>しかし、AIモデルが生み出す解法は、完全には透明ではなく、人間には理解できない。そのため、多くの数学者は、それが数学の<a href="https://mathstodon.xyz/@tao/117207849921390904">精神と文化に反し</a>、進歩を妨げかねないと感じている。</p>
+<h2>AIはサイバー攻撃を加速させている</h2>
+<p>AIは、ハッカーがコンピューターコード内のセキュリティの脆弱性を検出し、前例のない速さと規模でデジタルネットワークに侵入するのを助けることで、サイバー攻撃を大幅に強化している。</p>
+<p>AIを活用したサイバー攻撃は今、政府が防御できる速さを上回る速さで、重要な政府システムに侵入している。11月、<a href="https://www.nytimes.com/2026/11/24/us/politics/spy-agencies-computer-network-breaches.html">中央情報局（CIA）</a>、<a href="https://edition.cnn.com/2026/11/20/politics/fbi-hacked-again-target-crime-database?gsid=eac9755b-119c-4ed4-a9d6-178e07ff7f64">連邦捜査局（FBI）</a>、<a href="https://www.nbcnews.com/politics/national-security/agriculture-department-breached-hackers-sources-say-rcna610497">農務省</a>などが使うシステムが、AIツールを使ったとされるハッカーに侵入された。一部のハッキングには、中国政府とのつながりが疑われている。</p>
+<p>世界の他の国々も攻撃を受けている。オーストラリアでは、<a href="https://www.theguardian.com/technology/2026/dec/12/supermarkets-banks-government-departments-australia-reels-from-a-week-of-relentless-cyber-attacks">スーパーマーケット、銀行、政府機関</a>への一連のサイバー攻撃で、人口の半分の機密性の高い個人データが侵害された。カナダ政府はサイバー攻撃を検知した後、ウェブサイトを一時的に<a href="https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack">閉鎖した</a>。英国も同様の事案の後、年金と福祉のサービスを<a href="https://www.theguardian.com/politics/2026/nov/30/andy-burnham-global-action-ai-avoid-significant-harm">オフラインにした</a>。専門家は、今後数カ月で脅威は悪化すると見ている。</p>
+<h2>エヌビディアは激動の1年を送った</h2>
+<p>2026年、エヌビディア（Nvidia）はAIブームに乗って高みに上り、そして大きく落ちた。同社の時価総額は10月に5.8兆ドルに達した。これは、企業が到達した時価総額として史上最高である。</p>
+<p>だが、そのわずか数週間後、最高経営責任者（CEO）のジェンスン・フアン氏が、中国の実業家アリス・フアン氏と不倫関係にあったと<a href="https://www.nytimes.com/2026/10/29/us/politics/nvidia-china-jensen-huang-trump.html">報じられた</a>。CIAは後に、アリス・フアン氏が中国の情報機関とつながりがあることを<a href="https://www.nytimes.com/2026/12/05/us/politics/ratcliffe-cia-alice-huang-chinese-intelligence.html">確認した</a>。</p>
+<p>11月、エヌビディアはフアン氏の辞任を発表し、同社の株価はその後1週間で28％近く下落した。その後、2週間も経たないうちに、取締役会はフアン氏をCEOに<a href="https://www.reuters.com/technology/nvidia-reinstates-jensen-huang-ceo-2026-11-23/">復帰させた</a>。トランプ大統領がエヌビディアにフアン氏を呼び戻すよう<a href="https://www.nytimes.com/2026/11/23/us/politics/trump-nvidia-huang.html">促した</a>後のことだった。株価は31％急騰した。</p>
+<p>エヌビディアは今、会計上の問題の疑いと、中国へのチップ密輸の疑いをめぐり、米国証券取引委員会（SEC）や司法省などによる調査に直面している。同社の時価総額は今、3兆ドル弱であり、10月の水準の約半分である。</p>
+<h2>AIは米国経済を下支えしているが、まだ割に合っていない</h2>
+<p>AI企業は、前例のない規模で投資を受けると同時に、資金を使っている。11月、アンソロピックは史上最大の新規株式公開（IPO）で上場し、評価額は約1.5兆ドルとなった。国際エネルギー機関（IEA）によれば、データセンターへの投資は2025年に5650億ドルに達し、2030年までにさらに4兆ドルが見込まれる。計算能力をめぐる争奪戦で、AIチップメーカーの株価は急騰した。一部の専門家は、AIが米国経済を下支えし、景気後退を回避させている可能性さえあると指摘する。</p>
+<p>だが、インフラ整備の多くは借入金と循環取引で賄われている。一部の専門家は、AIはバブルであり、崩壊すれば世界経済を沈めかねないと懸念している。株価や支出額を離れて見れば、AIの経済的影響は、マクロ経済のデータや企業の収益にはまだ表れていない。AIはまだ割に合っていないのである。</p>
+<h2>データセンターへの反発は強まっている</h2>
+<p>データセンターは、AIモデルの訓練と実行などを担う一方で、天文学的な電力需要で送電網に負担をかけ、二酸化炭素の排出量（そして人々の電気料金）を押し上げ、世界各地のエネルギー政策を塗り替えている。</p>
+<p>国際エネルギー機関によれば、世界のデータセンターの電力消費量は2020年から2030年にかけて倍増すると見込まれ、その増加の約4分の3はAIが占める。米国では、データセンターが2030年までの電力需要の増加の半分超を占めると見込まれる。石炭と天然ガスはデータセンターの電力の約60％を供給し、排出量は2030年までに70％増加する見通しである。</p>
+<p>地域社会が電気料金や環境への影響を懸念する中、世界各地で<a href="https://www.technologyreview.com/2026/11/09/1148194/the-backlash-about-data-centers-might-really-just-be-about-electricity/">データセンターへの反発</a>が強まっている。米国の地方自治体が採択したデータセンターの一時停止措置は、2026年1〜7月だけで、2025年全体のほぼ5倍に達した。</p>
+<h2>米国人はAIをますます心配している</h2>
+<p>米国人は、AIとその規制について、ますます懸念を強めている。</p>
+<p>12月に発表されたピュー研究所（Pew Research Center）の調査によれば、米国人の72％がAIの進歩は速すぎると感じ、45％が今後20年でAIは社会に害を及ぼすと予想している。米国人の約10人に4人が、AIは人類に大きな害を及ぼすと予測し、62％が、政府によるAI規制が不十分になるのではないかと心配していると答えた。</p>
+<h2>米国はAI規制を始めている</h2>
+<p>トランプ大統領は、AIに対して軽い規制で臨むアプローチを提唱してきた。だが、今年のサイバー攻撃は、<a href="https://www.nbcnews.com/tech/tech-news/ai-law-california-ca-companies-regulation-newsom-rcna234562">カリフォルニア州のSB 53</a>や<a href="https://www.axios.com/2025/12/19/new-york-ai-safety-bill-hochul">ニューヨーク州のRAISE法</a>のような、既存の州のAI透明性法の<a href="https://www.technologyreview.com/2026/09/28/1145197/whos-liable-when-ai-agents-go-rogue/">隙間を露呈させた</a>。その結果、企業に<a href="https://statescoop.com/california-lawmakers-propose-sweeping-new-safeguards-for-advanced-ai-systems/">安全事案の報告を増やすこと</a>、<a href="https://www.pymnts.com/news/artificial-intelligence/2026/california-bill-would-put-safety-auditors-inside-ai-labs/">独立監査を受けること</a>、自社のAIエージェントが引き起こした害について<a href="https://www.axios.com/2026/10/01/hawley-murphy-ai-liability-trump">責任を負うこと</a>を求める法案が相次いでいる。再帰的自己改善がもたらしうる危険への懸念も、独自の法案を促した。11月、米議会は超党派の法案を提出した。開発者に、自社の研究のうちどれだけがAIによって行われているかを四半期ごとに報告するよう求める内容である。</p>
+<p>カリフォルニア州は12月、さらに踏み込んだ法案を提出した。<a href="https://statescoop.com/california-lawmakers-propose-sweeping-new-safeguards-for-advanced-ai-systems/">SB 27</a>、すなわち「AIに対する人間の制御を維持する法（Keeping Human Control of AI Act）」は、州が再帰的自己改善を制限し、AI企業が最先端研究に使う計算能力に上限を設けることを可能にする。<a href="https://www.wsj.com/tech/ai/california-assure-act-ai-safety-law-3725ee23">ASSURE法</a>は、州が任命した評価者を企業内部に配置し、州当局者がモデルの訓練、使用、公開を停止できるようにするものである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-333.html"><img src="images/333.jpg" alt="" loading="lazy"><span><span class="rel-t">AIエージェントはもっとシンプルになるべきだ――OpenAIの考え</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-331.html"><img src="images/331.jpg" alt="" loading="lazy"><span><span class="rel-t">グーグル、学校にAI要約の利用を強制する計画を撤回――FTCと10億ドルで和解</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-330.html"><img src="images/330.jpg" alt="" loading="lazy"><span><span class="rel-t">PhotoshopとLightroomで生成AIを無効化できるように</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a><a class="rel" href="article-329.html"><img src="images/329.jpg" alt="" loading="lazy"><span><span class="rel-t">メタのAIスマートグラスでMuseと話せるようになる</span><br><span class="rel-m">The Verge　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/">https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
