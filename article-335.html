@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>欧州をつなぐもの：NATO 3.0と分断のリスク</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>欧州をつなぐもの：NATO 3.0と分断のリスク</h1>
+<p class="title-en">Europe’s Glue: NATO 3.0 and the Risk of Fragmentation</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span>Luis Simón</span><span>Commentary</span></div>
+<img class="hero" src="images/335.jpg" alt="欧州をつなぐもの：NATO 3.0と分断のリスク">
+<button class="fav-btn fav-btn-text" type="button" data-id="335" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>NATOの結束は同盟の非対称性と米国の政治的リーダーシップ・軍事技術基盤に支えられており、米国の不在は同盟を分断させるおそれがある</li><li>分断は地理的（地域間）、作戦上（戦い方の相違）、核戦力と通常戦力の連携の3側面で生じうる</li><li>対策としてフランス・ドイツ・ポーランド主導の陸軍級司令部など小地域別の枠組みを構築し、米国は戦略レベルの統合・支援役として残るべきである</li></ul>
+<h2>欧州をつなぐもの：NATO 3.0と分断のリスク</h2>
+<p>著者：Luis Simón</p>
+<p>掲載日：2026-12-17T03:30:43</p>
+<p>出典：https://warontherocks.com/europes-glue-nato-3-0-and-the-risk-of-fragmentation/</p>
+<p><a href="https://warontherocks.com/breaking-europes-transatlantic-habit-the-end-of-the-senior-partner-myth/">第2次トランプ政権が欧州の安全保障にどこまで関与するか</a>をめぐる不確実性は、<a href="https://icds.ee/en/europeanising-nato-european-way-of-war/">欧州化したNATO</a>が<a href="https://academic.oup.com/ia/article-abstract/102/6/2215/9015856?redirectedFrom=fulltext">米国の支援が限定的、あるいは皆無の状況</a>でどのように戦うべきかについて、<a href="https://www.tandfonline.com/doi/full/10.1080/00396338.2026.2678691">激しい議論</a>を引き起こした。指揮統制、情報・監視・偵察、目標の発見・選定など、<a href="https://www.foreignaffairs.com/united-states/right-way-europe-spend-more-defense">米国の重要な作戦支援能力</a>へのアクセスを欧州諸国が維持するか、それらを十分に代替できるなら、機動戦と<a href="https://direct.mit.edu/daed/article/140/3/45/26901/Weapons-The-Growth-amp-Spread-of-the-Precision">精密打撃</a>を軸とする<a href="https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2023/07/11/vilnius-summit-communique">現行のNATOの戦争遂行モデル</a>は、なお有効性を保つ。しかし、米国の支援能力が利用できるか、また欧州がそれを代替できるかに<a href="https://www.tandfonline.com/doi/full/10.1080/00396338.2026.2678691">懐疑的な論者</a>は、欧州の<a href="https://www.tandfonline.com/doi/full/10.1080/00396338.2026.2755239">「戦い方」</a>を抜本的に転換するよう主張する。彼らはウクライナの戦訓に倣い、<a href="https://www.iiss.org/publications/adelphi/2023/planning-for-protraction-a-historically-informed-approach-to-great-power-war-and-sino-us-competition/">長期戦</a>を前提とし、<a href="https://legrandcontinent.eu/fr/2026/05/31/guerre-qui-vient/">陣地防御、消耗戦、産業動員</a>を柱とする戦争遂行モデルを支持する。実際には、その中間に落ち着く可能性が高い。</p>
+<p>重要な問いは、欧州が米国抜きで戦えるか、またどう戦うかではない。問われているのは、欧州が一体となって戦えるかどうかである。<a href="https://www.jstor.org/stable/2111499">学術研究</a>によれば、非対称な同盟は対称的な同盟よりも<a href="https://www.jstor.org/stable/3176149">結束力が強く、持続性も高い</a>。対称的な同盟では、同盟国が互いの動向を絶えずうかがい、自国の相対的な地位を気にかけるからだ。最近の<a href="https://carnegieendowment.org/europe/strategic-europe/2026/02/taking-the-pulse-can-european-defense-survive-the-death-of-fcas">欧州将来戦闘航空システムをめぐる仏独間の対立</a>は、その典型例である。しかし、非対称性はNATOの本質に組み込まれている。欧州諸国は過度の依存を警戒しつつも、確かな実力に裏打ちされた米国のリーダーシップを概ね受け入れている。NATOにはすでに多国籍の指揮機構と地域別計画があるが、それらはこのような枠組みの下で発展してきた。</p>
+<p>したがって、NATOの結束は<a href="https://warontherocks.com/if-america-abandons-europe-will-the-continent-fragment-or-unify/">米国のプレゼンスとリーダーシップを前提としている</a>。ワシントンはまた、分断された同盟軍を<a href="https://www.brookings.edu/articles/how-can-a-europeanized-nato-defend-europe-with-reduced-american-support/">一体的な戦力として運用する</a>ための<a href="https://www.belfercenter.org/publication/illusions-autonomy-why-europe-cannot-provide-its-security-if-united-states-pulls-back">軍事技術基盤</a>も提供している。こうした作戦支援基盤がなければ、欧州は複数の異なる戦い方に分かれていくおそれがある。それが欧州の安全保障秩序全体の崩壊を意味するわけではない。ロシアがウクライナ領の約5分の1を奪取するまでには、長い時間と多くの人命、膨大な資源を要した。しかし、米国がいなくなれば、安全保障の枠組みはより分断され、最適とは言えないものとなり、競合する各国の優先課題によって、ますます左右される可能性が高い。欧州諸国はこのリスクを認識し、その緩和に力を注ぐべきである。</p>
+<p><strong>欧州の戦い方</strong></p>
+<p>興味深いことに、米国抜きの戦争に備えるよう特に強く主張している論者の中には、ワシントンに最も近い欧州の同盟国の関係者もいる。ロシアに近いバルト諸国や北欧諸国、そしてポーランドは、自助の選択肢を探り、米軍の到着が遅れる、あるいは戦闘にまったく加わらない事態を想定した計画を立てざるを得ない。彼らの狙いは、ロシアに領土の奪取・保持が割に合わないと認識させるため、自国を容易には侵攻・占領できない存在にすることだ。<a href="https://hcss.nl/report/defensive-dominance-and-deterrence-in-the-baltic/">「のみ込みにくい」存在となる</a>ことで、モスクワに不釣り合いなコストを強いるのである。</p>
+<p>フランスは独自の視点からこの議論に臨む。パリは、軍事力を行使する時期と方法について<a href="https://www.tandfonline.com/doi/abs/10.1080/713660177">欧州の自律性を高めるよう一貫して主張し</a>、欧州が米国の重要な作戦支援能力に依存しきっている状況を批判してきた。米国の支援が限定的になるとの想定は、<a href="https://www.atlanticcouncil.org/dispatches/macron-won-the-argument-over-european-strategic-autonomy-will-better-european-defense-come-of-it/">欧州独自の作戦支援能力を整備する必要性を高め</a>、<a href="https://www.ifri.org/en/articles-politique-etrangere/what-kind-military-does-france-need-old-and-new-models">その開発をフランスが主導する機会を生み出す</a>。ここに逆説がある。普段は強固な大西洋主義者である前線の同盟国と、欧州の戦略的自律性の象徴であるフランスは、立場の根拠こそ異なるものの、米国の戦力・装備をほとんど、あるいはまったく組み込まない作戦概念をともに支持しうる。前線の同盟国は、避けたいと考えている米国の不在に備えている。フランスは、長年追求してきた自律性を前進させる機会と見ている。</p>
+<p>ドイツ、オランダ、イタリアをはじめとする西欧・南欧諸国の政策立案者には、米国流の戦い方を維持すべき強い理由がある。東部側面から遠い国々は、米国の到着が遅れる、あるいは参戦しない戦争に備える圧力をさほど感じない。さらに、徴兵、動員、甚大な損失に耐える能力を必要とするモデルは、社会全体を戦争に深く巻き込み、政治的に受け入れを得るのがはるかに難しい。</p>
+<p><strong>同盟の結束はワシントンを通じて保たれる</strong></p>
+<p>米国の支援が得られるかどうかをめぐる欧州の懸念は理解できる。過去2年間、<a href="https://nato.usmission.gov/hegseth-tells-nato-hard-power-provides-deterrence-defense/">国防総省の指導部</a>は、欧州諸国に<a href="https://www.war.gov/News/Speeches/Speech/Article/4404801/remarks-by-under-secretary-of-war-for-policy-elbridge-colby-at-the-nato-defense/">繰り返し</a>、<a href="https://media.defense.gov/2026/Jan/23/2003864773/-1/-1/0/2026-national-defense-strategy.pdf">通常戦力による防衛の第一義的責任を担うよう</a>求めてきた。2026年5月、米国は<a href="https://www.bloomberg.com/news/articles/2026-05-19/vance-says-poland-troop-decision-will-push-europe-to-step-up">欧州に展開する旅団戦闘団を4個から3個に削減した</a>。6月には、ピート・ヘグセス国防長官が米国の欧州態勢について、さらに6カ月間の見直しを行うと発表した。また、米欧州軍は、米国が<a href="https://www.nytimes.com/2026/06/12/world/europe/us-nato-cuts-drawdown-jets.html">NATO戦力モデルに提供する</a>戦闘機、空中給油機、艦艇を大幅に削減すると発表した。こうした動きを受け、欧州では、最前線に展開する米軍の能力だけでなく、重要な作戦支援能力もどう代替するかを考える人が増えている。</p>
+<p>ただし、作戦支援能力はどれも同じではない。空中給油機や戦略空輸・海上輸送能力などは兵站面で不可欠だが、比較的代替しやすい。欧州はすでに自前の能力を有しており、さらに整備することもできる。一方、指揮統制、宇宙配備の資産、戦域全体の情報・監視・偵察情報を統合する能力などは、作戦の統合にとってはるかに重要であり、技術面でも政治面でも代替が難しい。</p>
+<p>欧州は自力でやっていくしかないという見方は、確実に広がっている。米国の作戦支援能力を当てにできないことを考えれば、一定のヘッジ策を講じるのは戦略的に理にかなっている。したがって、欧州独自の作戦支援能力の共同開発・調達が、現在、<a href="https://commission.europa.eu/topics/defence/future-european-defence_en">EUの「Readiness 2030」ロードマップ</a>の優先課題となっているのも不思議ではない。誰が、どのように欧州の作戦支援能力を統合するのかは、技術的な課題であると同時に政治的な課題であり、依然として未解決である。</p>
+<p>トランプ政権が大西洋を挟んだ関係にどこまで関与するのか、最近懸念が高まっている。しかし、NATOにおける米国のリーダーシップは、確かな実力に裏打ちされている。米国が他のどの同盟国をも大きく上回る力を持つことは、政治的リーダーシップと最先端の作戦支援能力につながり、この二つが<a href="https://foreignpolicy.com/2025/06/23/europe-defense-america-nato-combat-operations-weapons-technology/">NATOの統合を支えている</a>。米国は、明確な指揮系統の下で機能する国家レベルの偵察・打撃複合システムを活用できる。また、欧州連合軍最高司令官が米欧州軍司令官とNATO連合軍作戦司令官を兼任することで、米国の作戦支援能力とNATOの指揮機構を効率よくつないでいる。同様に、NATOが最近<a href="https://www.ncia.nato.int/newsroom/news/nato-acquires-aienabled-warfighting-system">米国製のパランティア社製Mavenシステムを導入したこと</a>も、<a href="https://academic.oup.com/ia/article/102/6/2171/9015850">各国のシステムをどのソフトウェアで接続し、誰がデータへのアクセスを管理するのか</a>という、解決が難しい問題に対処する助けとなる。その一方で、欧州の対米依存を強めることにもなる。</p>
+<p><a href="https://www.brookings.edu/articles/how-can-a-europeanized-nato-defend-europe-with-reduced-american-support/">他の論者も指摘しているように</a>、欧州には、指導国として広く認められ、戦略的な作戦支援能力を一式提供するだけの技術的・財政的手段を持つ国がない。この状況が続く限り、米国の作戦支援能力を代替するには、衛星、指揮統制システム、目標捕捉ネットワーク、センサーなどを、複数の同盟国が分担して提供することになる。それらを誰が統合するのかという問題は残る。北大西洋理事会や統合指揮機構といった同盟の政治・軍事機構は、すでに合議制で動いている。それらが機能するのは、同盟が非対称であり、明確な主導国が参加しているからだ。主導国がいなければ、主要な欧州諸国が決定のたびに再交渉する多国間の委員会は、効果的な判断を下すのに苦労するだろう。これは戦時には特に深刻な問題となる。戦時には、各国の首都が権限を認める司令官と、その指揮の下で部隊を統合し、必要に応じて事態をエスカレートさせる能力が必要だからだ。ワシントンに対する欧州の信頼は確かに揺れ動き、過去最低水準に達した可能性もある。しかし、欧州全体を統合する国家が存在しない以上、米国は欧州にとって、ほかのあらゆる選択肢よりはましな、いわば「最悪の」軍事統合者であり続ける。</p>
+<p>ウクライナが商用衛星やドローンを情報・監視・偵察や縦深打撃に活用していることを見て、<a href="https://foreignpolicy.com/2026/06/29/europe-nato-war-russia-ukraine-security-defense-trump-alliance-deterrence/">多くの人々</a>は、<a href="https://www.atlanticcouncil.org/blogs/ukrainealert/drone-superpower-ukraine-can-teach-europe-how-to-defend-itself/">米国の支援が限定的、あるいは皆無でも欧州の防衛は可能だ</a>と考えるようになった。しかし、ウクライナの急ごしらえのネットワークは、<a href="https://www.rusi.org/explore-our-research/publications/insights-papers/emergent-approaches-combined-arms-manoeuvre-ukraine">電子攻撃</a>や敵による狙い撃ちにきわめて脆弱である。さらに、そうした資産を地域戦域全体で統合することは、別の、より困難な課題である。</p>
+<p>米国のリーダーシップによって、欧州諸国は、他の欧州大国の優位を受け入れずに共通の指揮機構を受け入れやすくなってきた。そのリーダーシップが失われれば、NATOは三つの重要な側面で分断されるおそれがある。地理的な分断、すなわち地域間の分断。作戦上の分断、すなわち戦い方の違い。そして、抑止の核・通常戦力という二つの柱の間の分断である。以下、順に論じる。</p>
+<p><strong>地理的な分断</strong></p>
+<p>米国には、欧州全体を単一の作戦戦域として扱うための政治的権威と軍事技術基盤がある。米国の探知、通信、情報処理能力は、NATOの計画が定める北部・中部・南部の各地域の動向が互いにどう影響するかを、司令官が把握する助けとなる。米国のリーダーシップがあれば、戦域内でどの地域をいつ優先するかという調整についても、同盟国が決定を受け入れやすくなる。</p>
+<p>この統合機能が弱まれば、脅威認識の違いによって<a href="https://www.belfercenter.org/publication/illusions-autonomy-why-europe-cannot-provide-its-security-if-united-states-pulls-back">欧州の結束が損なわれる</a>可能性が高い。もちろん、地域によっては、他よりも結束しやすいところがある。北欧を例にとろう。北欧・バルト諸国の同盟国は防衛費を増やしており、脅威認識も概ね一致し、相互運用性も高い。英国は北欧に戦略的縦深性をもたらす。戦争遂行を指揮・統合する正統な候補国となりうるうえ、拡大核抑止を提供する可能性もあるからだ。ロシアの抑止を考える上で重要なこの地域では、タリンからロンドンに至る、比較的まとまりのある――ただし最適とは言えない――抑止態勢が実現する可能性もある。</p>
+<p>中部地域はその中間に位置する。軍事的な比重は大きいが、結束は主としてドイツとポーランドの軍事協力、とりわけ陸上・航空分野での協力にかかっている。ドイツの再軍備の進展は、特に心強い兆候である。経済・産業面の潜在力に加え、地理的にも兵站上も欧州の中心に位置し、西・東・北・南を結ぶ国だからだ。ドイツが潜在的な国力と、少なくとも表面上は示されている意欲を実際の能力に転換できるかどうかは、欧州の安全保障を左右する重要な問いの一つだろう。</p>
+<p>一方、欧州南部全域に抑止態勢を築くのは、はるかに難しい。NATOの南部は非伝統的な安全保障課題と結び付けられることが多いが、ルーマニア、ブルガリア、黒海からなる南東側面は、欧州の脆弱な急所ともいえる。また、<a href="https://www.iai.it/sites/default/files/iaip2533.pdf">地中海は今なお重要な作戦支援の舞台</a>であり、増援部隊の展開や、バルカン半島・黒海方面での作戦を支えている。</p>
+<p>南部の同盟国は、防衛費や相互運用性の指標では、北部の同盟国に概して劣る。政治・戦略上の利害や認識も、南部の方がはるかに多様だ。その地域の両端に位置するフランスとトルコは、特に重要な存在である。南部で最も能力の高い同盟国であるフランスは、核戦力をはじめとする重要な作戦支援能力を有するほか、海空両面で最先端の戦力投射能力を備えている。一方、モントルー条約の下、トルコは地中海と黒海を結ぶ海峡という要衝を管理する。アンカラはまた、NATO加盟欧州諸国で最大の陸軍を擁する。フランスは、黒海西岸における重要な軍事的関与国となっている。しかし、この二つの同盟国の間には、長年にわたる政治的摩擦がある。両国の防衛協力は<a href="https://www.atlanticcouncil.org/blogs/turkeysource/france-and-turkey-sign-2026-defense-roadmap/">ようやく再構築に向けた動きが始まったばかりで、なお限定的だ</a>。ギリシャとトルコの対立も周知のとおりで、NATOのエーゲ海経由の増援ルートを複雑にしかねない。イタリア、スペイン、ポルトガルも、<a href="https://www.brookings.edu/articles/a-divided-southern-flank-faces-trump-2-0-and-nato-3-0/">それぞれ異なる視点から南部を捉えている</a>。</p>
+<p>課題は、各地域に抑止態勢を築くだけでなく、地域同士を結び、大西洋や欧州への広域の接近経路にもつなぐことだ。<a href="https://www.belfercenter.org/publication/command-commons-military-foundation-us-hegemony">米国によるグローバル・コモンズの支配</a>は、増援や補給物資が欧州に届くルートの確保に役立っている。また、戦域全体を網羅する米国の情報・監視・偵察および指揮の基盤は、同盟が増援を戦域内に配分する助けとなる。NATOが戦域全体を見渡す視点を失えば、ロシアは一つの地域に戦力を集中する一方、別の地域に圧力をかけられる。そうなれば、モスクワは対応の遅れや、どう対応するか、そもそも対応するかをめぐる欧州内部の相違につけ込むことができる。</p>
+<p><strong>War on the Rocks 会員プログラム</strong></p>
+<p>ニュースレター、ポッドキャスト、分析記事。</p>
+<p>会員限定の特別配信、マイケル・コフマン出演のプレミアム番組『<em>The Russia Contingency</em>』、国家安全保障を形作る紛争に関する専門家の分析を提供する。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる→</a><a href="https://warontherocks.com/category/members/">会員向けコンテンツを見る</a></p>
+<p>軍関係者・政府関係者・学生向け</p>
+<p>.milまたは.govのメールアドレスなら<strong>33％割引</strong>、.eduのメールアドレスなら<strong>50％割引</strong></p>
+<p>年額プランを選び、該当するメールアドレスで登録すればよい。コードは不要。</p>
+<p>対象外の場合は、<a href="https://warontherocks.com/membership/">14日間、すべてのコンテンツを無料で試せる。</a></p>
+<p><strong>欧州の戦い方をめぐる分断</strong></p>
+<p>欧州戦域の地域ごとに、異なる戦い方が必要となる場合がある。バルト地域のように、領土を譲って時間を稼ぐことが難しい場所では、陣地防御が有効となりうる。ロシアに領土を迅速に奪われるのを防ぐ助けとなるからだ。しかし、戦域の他の地域では、機動戦を展開する余地がより大きい場合もある。戦闘の様相は変化しうる。例えば、ロシアが迅速に敵を圧倒して領土を奪取する試みに失敗すれば、長期戦になる可能性がある。統合されたアプローチをとれば、NATOは一つの戦い方から別の戦い方へ柔軟に切り替えられる。この点で、欧州が目指すべき戦略――前方で迅速に勝利すること――は、何よりも統合に依存する。統合がなければ、消耗戦が既定の選択肢となる可能性が高い。</p>
+<p>精密誘導兵器を主にドローンで大量運用する「精密火力の大量投入」の出現は、米国の支援が十分にあると想定しても、こうした選択肢の多くを変える。分散配置されたセンサーと比較的安価なドローンは防御側に有利に働く一方、敵の防御態勢を明らかにし、機動の機会を生み出すこともある。縦深打撃は、量と統合の間にある緊張関係を端的に示す。欧州諸国は<a href="https://warontherocks.com/europe-deterrence-and-long-range-strike/">長距離兵器を増やし</a>、自律型システムを活用するなどして監視範囲を広げることができる。しかし、縦深にある移動目標を攻撃するには、情報を融合し、適時に共有し、それに基づいて攻撃する権限が必要だ。そうした機能が複数の国や指揮系統に分かれていれば、弾薬を増やすだけでは、欧州作戦戦域全体で継続的な作戦を遂行するNATOの能力はほとんど高まらない。同じことは消耗戦にも当てはまる。複数の前線を別々に維持するだけでは、どの地域や部隊を優先するのかという戦略レベルの判断は先送りされたままだ。</p>
+<p>特に重要なのは、消耗戦略がロシアの思うつぼにはまる可能性があることだ。確かに、欧州全体の経済規模と人口はロシアを大きく上回る。この点は米国の<a href="https://www.tandfonline.com/doi/full/10.1080/00396338.2020.1851080">専門家</a>や<a href="https://media.defense.gov/2026/Jan/23/2003864773/-1/-1/0/2026-national-defense-strategy.pdf">政府関係者</a>の間でもしばしば強調される。しかし、<a href="https://www.sipri.org/publications/2026/sipri-insights-peace-and-security/budget-fifth-year-war-military-spending-russias-budget-2026">ロシアの戦時経済はすでに動員されており</a>、その政治体制は高水準の防衛費や人的損失を受け入れる度合いが欧州よりはるかに高く、戦時生産も何年も続けてきた。欧州の優位は、まだ潜在的なものにとどまる。それを実際の力に変えるには時間と政治的意志が必要だが、政治的分断がその妨げとなる。動員の負担は、欧州内部の亀裂を深めるおそれもある。欧州の決意がより強いとしても、予備兵力、産業、財政にかかる負担は政府ごとに異なる。損失が増えるにつれ、どの国が増援を送るのか、戦闘をいつまで続けるのかをめぐる対立が深まりかねない。ロシアは外交やエスカレーションを利用して欧州各国に異なるメッセージを送り、亀裂を広げることができる。その結果、消耗戦略が最も強い連帯を必要とするまさにその時に、欧州が共通の作戦を維持する能力が弱まる可能性がある。</p>
+<p><strong>核戦力と通常戦力の分断</strong></p>
+<p>米国は、欧州が通常戦力による防衛の第一義的責任を担う一方、米国が拡大核抑止を提供し続けることを期待している。しかし、核の保証の信頼性を損なわずに、ワシントンが通常戦力面の関与をどこまで縮小できるかは、依然として不明だ。冷戦期、NATOの柔軟反応戦略は、核戦力と通常戦力を一体的に捉える原則に立っていた。NATOの計画では、通常戦争、戦術核の応酬、全面核戦争を、同じ問題の一部として扱っていた。冷戦終結後、核抑止と通常抑止は次第に別個のものとして扱われ、切り離されていった。しかし、2022年のロシアによるウクライナ侵攻以降、両者をどう結び付けるかという問題が改めて強く突きつけられている。</p>
+<p>欧州から見れば、米国の拡大核抑止の保証が信頼されるには、米国の通常戦力の関与、核戦力、指揮統制が切れ目なく連動していなければならない。例えば、ロシアが核の威嚇を隠れ蓑にNATO領内への限定的な侵攻を試みた場合、通常戦力が関与していれば、米国はエスカレーションを管理できる。理論上は、米国が通常戦力の関与を縮小しても、核の保証は維持されうる。しかし、ロシアが選好する可能性の高い、限定的で曖昧な事態では、その抑止力は大きく弱まるだろう。これが、最近欧州で核をめぐる動きが活発化している理由の一つかもしれない。</p>
+<p>過去18カ月の間に、<a href="https://www.iiss.org/publications/strategic-comments/2025/09/the-northwood-declaration-uk-france-nuclear-cooperation-and-a-new-european-strategic-backstop/">フランスと英国</a>は<a href="https://uk.diplomatie.gouv.fr/en/uk-france-nuclear-steering-group-advances-progress-under-northwood-declaration">二国間の核協力を深める</a>と表明した。また、複数の欧州諸国がフランスの<a href="https://www.frstrategie.org/en/publications/recherches-et-documents/forward-deterrence-european-perspective-political-opportunities-and-practical-questions-2026">前方抑止構想</a>について協議してきた。この構想により、各国はフランス主導の核作戦を支援できる。英国は最近、<a href="https://www.gov.uk/government/news/uk-to-purchase-f-35as-and-join-nato-nuclear-mission-as-government-steps-up-national-security-and-delivers-defence-dividend">NATOの二重能力航空機による核任務に復帰する計画を発表した</a>。これは、米国主導の戦略核抑止を補完するものとなる。エマニュエル・マクロン仏大統領は、フランスの前方抑止構想は<a href="https://warontherocks.com/macrons-nuclear-gamble-building-a-european-deterrent-faster-than-french-politics-can-tear-down/">NATOの枠組みに取って代わるものではない</a>と強調している。しかし、この構想は保険策とも見なしうる。欧州諸国が米国の核保証を信頼するのは、通常戦力の関与に裏打ちされている場合に限られるからだ。結果として、欧州には核戦力と通常戦力を結ぶ二つの連携系統ができる可能性がある。一つは、NATOの枠組みと縮小しつつある米国の通常戦力プレゼンスに結び付いた米英の系統。もう一つはフランス主導の系統であり、フランスがNATO核計画グループに加わっていないことが、NATOや同盟全体の抑止態勢との連携を複雑にする。両者がかみ合わなければ、同盟国は異なる保証に頼ることになり、ロシアに同盟内部の隙を突かれるおそれがある。</p>
+<p><strong>欧州が共に戦う能力を保つ</strong></p>
+<p><a href="https://academic.oup.com/ia/article-abstract/102/6/2215/9015856?redirectedFrom=fulltext">Henrik Breitenbauch</a>が主張するように、欧州諸国は米国の作戦支援能力がある場合とない場合の双方を想定し、ロシアとの戦争計画を検証すべきである。しかし、仮に米国が不在となった場合に最も難しい問いは、欧州がどう戦うかではなく、共に戦えるかどうかだと認識する必要がある。NATOの政治的結束と軍事的統合が比較的高い水準にあるのは、結局のところ、その非対称な性質による。米国の政治的リーダーシップと、作戦を支える軍事技術基盤が、その土台となっている。したがって、米国主導のNATOに代わる最も可能性の高い姿は、分断されたNATOかもしれない。</p>
+<p>欧州諸国は分断のリスクを認識し、NATO 3.0を機能させることに力を注ぐべきである。そのためには、相互に補完する二つの取り組みが必要となる。第一は、小地域ごとの指揮機構、作戦支援基盤、戦闘遂行の枠組みを効果的に構築することだ。この点について、<a href="https://csds.vub.be/wp-content/uploads/2026/05/242026-IDP-NATO-Forces-Ruiz-Palmer-and-Simon-final.pdf">Diego Ruiz Palmerと私は</a>、フランス、ドイツ、ポーランドがそれぞれ主導する陸軍級司令部を三つ設置し、航空・海上の指揮機構を統合することを提案した。第二は、米国を戦略レベルでの統合・支援役として関与させ、理想的には東部側面に通常戦力による戦闘能力と指揮機能も一定程度残すことだ。欧州連合軍最高司令官のポストが形骸化しない限り、その役割は米国が担い続けるべきである。米国の通常戦力の展開規模が縮小しても、米国人司令官がいれば、米国の作戦支援能力と核抑止をNATOの通常戦力に結び付ける助けとなる。米国の戦略司令部と重要な作戦支援能力を、欧州主導の小地域別の指揮・戦闘遂行体制の上位に置けば、各地域の体制を相互に、また同盟全体の枠組みに接続しやすくなる。<a href="https://media.defense.gov/2026/Jan/23/2003864773/-1/-1/0/2026-national-defense-strategy.pdf">2026年の国家防衛戦略</a>は、NATOにおける米国の役割を「重要でありながら、より限定的なもの」と位置付けている。戦略レベルでの統合、すなわちNATOをつなぐ役割は、まさにこの方針に沿う。欧州がこの役割を容易に代替できない一方、戦闘部隊を投入するより少ない兵力で担うことができ、ワシントンは欧州で不釣り合いなほど大きな影響力を得られる。これは重要な意味を持つ。米国が中国との長期的な競争で抱える最大の弱点は規模の面にあり、<a href="https://www.foreignaffairs.com/china/underestimating-china">同盟国と組んで初めて必要な規模を確保できる</a>からだ。米国の欧州における地位は、世界の防衛産業・技術分野での優位を支える生産規模と規模の経済をもたらす。</p>
+<p>最良の場合、米国が戦略レベルの統合役として欧州主導の小地域別の枠組みを支え、東部側面近くに残る米国の通常戦力が、その規模は小さくとも戦略的に重要な存在として補完する。これがNATO 3.0の最終形となる。最悪の場合でも、それはNATO 3.0の出発点にすぎない。だが少なくとも米国が移行を主導し、欧州の小地域別の枠組みが可能な限り確かな基盤を持つよう整えることになる。その強固な地域別の枠組みは、欧州にとってのバックアップとなり、分断され、最適とは言えないながらも、願わくばなお機能する抑止態勢を支えるだろう。</p>
+<p><a href="https://warontherocks.com/membership/">BECOME A MEMBER</a></p>
+<p><em>Luis Simónは、ブリュッセル自由大学の安全保障・外交・戦略センター所長であり、エルカノ王立研究所ブリュッセル事務所の所長である。</em></p>
+<p>画像：米国防総省、<a href="https://commons.wikimedia.org/wiki/File:NATO_Ministers_of_Defence,_February_2025.jpg">Wikimedia Commons</a>経由</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-332.html"><img src="images/332.jpg" alt="" loading="lazy"><span><span class="rel-t">スーダン紛争が映し出す世界</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-296.html"><img src="images/296.jpg" alt="" loading="lazy"><span><span class="rel-t">プラボウォ政権下で、インドネシアの外交政策は失敗している</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a><a class="rel" href="article-288.html"><img src="images/288.jpg" alt="" loading="lazy"><span><span class="rel-t">AIがサイバー戦に及ぼす最大の影響は、気づかれないままかもしれない</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a><a class="rel" href="article-261.html"><img src="images/261.jpg" alt="" loading="lazy"><span><span class="rel-t">火力、シグネチャー、持続力：海軍プラットフォーム設計の主要要素</span><br><span class="rel-m">War on the Rocks　登録 2026-12-14</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/europes-glue-nato-3-0-and-the-risk-of-fragmentation/">https://warontherocks.com/europes-glue-nato-3-0-and-the-risk-of-fragmentation/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
