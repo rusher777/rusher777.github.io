@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>請負業者が管理するインフラの時代における軍の即応態勢</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>請負業者が管理するインフラの時代における軍の即応態勢</h1>
+<p class="title-en">Military Readiness in an Age of Contractor-Managed Infrastructure</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span>Josh Richards</span><span>Cogs of War</span></div>
+<img class="hero" src="images/336.jpg" alt="請負業者が管理するインフラの時代における軍の即応態勢">
+<button class="fav-btn fav-btn-text" type="button" data-id="336" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>11月13日のFAA障害は、請負業者による通常のルーター交換が22管制センターのうち17カ所に影響し、全米出発停止を引き起こした</li><li>可用性を多数の個別サービスの平均で測る現行の業績評価では、広域障害が請負業者の評価にほとんど反映されない</li><li>政府は変更の独立検証能力と広域障害を重大な履行不全とする契約条項を整備し、国防総省は民間インフラへの依存を特定して演習で検証すべきである</li></ul>
+<h2>請負業者が管理するインフラの時代における軍の即応態勢</h2>
+<p>著者：Josh Richards</p>
+<p>掲載日：2026-12-17T04:00:12</p>
+<p>出典：<a href="https://warontherocks.com/cogs-of-war/military-readiness-in-an-age-of-contractor-managed-infrastructure/">War on the Rocks</a></p>
+<p>11月のわずか6日間に、<a href="https://www.cnn.com/2026/11/12/business/live-news/microsoft-global-outage-intl-hnk">Microsoft</a>、<a href="https://www.nytimes.com/2026/11/16/us/bank-outages-down.html">JPMorgan Chase</a>、<a href="https://www.nytimes.com/2026/11/17/technology/apple-down-outage-issues.html">Apple</a>、さらには<a href="https://www.cnn.com/2026/11/17/politics/highly-classified-national-security-communications-network-goes-down">国家安全保障局（NSA）の機密内部通信ネットワーク</a>で技術障害が発生し、各システムの運用が乱れた。一連の障害を受け、協調したサイバー攻撃への懸念が高まったが、当局は各事案を敵対的な活動と結び付ける証拠を確認していない。</p>
+<p>一連の障害のうち、社会に最も大きな影響を及ぼしたのは11月13日の事案だ。<a href="https://www.cnn.com/2026/11/18/politics/faa-contractor-oversight-ground-stop">連邦航空局（FAA）の技術職員がL3Harrisの請負業者を伴い、アーカンソー州エルドラドの遠隔無線施設を訪れて</a>、古いルーターを交換した。通常の設置作業によって<a href="https://www.axios.com/2026/11/16/faa-flights-ground-stop-router-cause-reasons">同局の通信ネットワークが不安定になり</a>、航空交通を管理する22のセンターのうち17カ所で通信やレーダー情報の伝送に問題が生じた。米東部時間午後3時54分、<a href="https://www.faa.gov/newsroom/nationwide-ground-stop-questions-and-answers">FAAは午後8時15分まで全米の出発便を停止した</a>。これは9月11日の同時多発テロ以降、最長の全米出発停止措置となった。</p>
+<p>この<a href="https://www.fastcompany.com/91643272/the-faa-was-warned-about-its-telecom-upgrade">ネットワークは、2002年に始まった契約に基づきL3Harrisが所有・運用している</a>。<a href="https://www.oig.dot.gov/sites/default/files/WEB%20FILE2_FTI%20%20Nov%2019%20outage-6-18-10_Final%20Signature(a">同ネットワークはFAAのレーダーデータを国防総省と国土安全保障省に伝送している</a>%20(2).pdf)。また、FAAと空軍が共同利用する長距離レーダーは、<a href="https://www.norad.mil/Newsroom/Article/3536536/norad-faa-long-range-radar-back-in-operation-after-catastrophic-failure-in-neva/">民間航空交通と軍事防空の双方を支えている</a>。FAAは<a href="https://www.faa.gov/newsroom/nationwide-ground-stop-questions-and-answers">軍用機の飛行に影響はなかったと発表した</a>が、軍用レーダー情報の伝送にどのような影響があったかは明らかでない。2009年11月に起きた同様のネットワーク障害では、ハリスの技術者がロサンゼルスで設定を誤ったルーターを稼働させ、<a href="https://www.oig.dot.gov/sites/default/files/WEB%20FILE2_FTI%20%20Nov%2019%20outage-6-18-10_Final%20Signature(a">129施設に影響を及ぼした</a>%20(2).pdf)。その後の議会証言で、運輸省の監察総監は、この<a href="https://www.govinfo.gov/content/pkg/CHRG-111hhrg56159/pdf/CHRG-111hhrg56159.pdf">障害が国防総省と国土安全保障省の監視能力も損なった</a>ことを確認した。</p>
+<p>日常的な技術上の問題でこれほど多くの重要インフラが機能不全に陥るのであれば、意図的な攻撃を受けた際、こうしたシステムはどれほどの耐性を発揮できるのだろうか。AIによってソフトウェアの脆弱性の発見と新たなコードの開発が加速するにつれ、更新を迅速に配備する圧力は強まる一方であり、複雑さを増すネットワークを政府が監督できるかどうかが試されることになる。</p>
+<p>今回の障害は、連邦政府が、請負業者の管理下にある重要インフラの変更を独立して検証する技術力を再構築し、広域障害がもたらす運用上の影響を反映した契約上の履行評価基準を設けるべきであることを示している。国防総省も、民間インフラへの依存を特定し、そのシステムが機能しなくなった場合に軍事作戦を継続できるか、定期的に検証すべきである。</p>
+<p><a href="https://warontherocks.com/cogs-of-war-newsletter-sign-up/">ニュースレターに登録する</a></p>
+<p><strong>契約は何を評価するのか</strong></p>
+<p>FAAの近代化計画と、通信インフラと自動従属監視放送（ADS-B）ネットワークを対象とする二つの主要契約を長年にわたり適切に管理できなかった経緯は、政府による請負業者管理の改革なしに老朽インフラを更新すれば、脆弱性を温存しかねない理由を浮き彫りにしている。</p>
+<p><a href="https://www.commerce.senate.gov/wp-content/uploads/2026/11/11_16_2026-MC-Letter-to-DOT-and-FAA-On-Nationwide-Ground-Stop-Telecom-Issues.pdf">運航停止の当初の説明は、システムの老朽化に焦点を当てていた</a>。ネットワークは依然として<a href="https://aerocorner.com/news/faa-ground-stop-fti-network-warnings-gao-inspector-general/">1960年代の銅線ケーブルに依存しており</a>、その2カ月前には、政府説明責任院（GAO）がFAAの航空管制システムの<a href="https://www.gao.gov/products/gao-26-107992">3分の1超は維持が困難な状態にある</a>と警告していた。しかし、新しいインフラを導入するだけでは、設置を担う請負業者を政府がどう監督するか、運用中のネットワークへの変更をどう検証するかという問題は解消できない。こうした弱点は、遅くとも2002年以降、長年の管理不全によって積み重なってきた。</p>
+<p>問題の一つは、業績評価の仕組みが適切に設計されていないことだ。2002年の通信契約では、<a href="https://www.sec.gov/Archives/edgar/data/202058/000095015202006756/l95435be10vk.htm">報酬を半年ごとに評価される業績指標に連動させていた</a>。<a href="https://www.l3harris.com/sites/default/files/2025-03/fti-program-profile-sell-sheet-l3harris-sas-mn.pdf">L3Harrisは現在、同社の通信インフラ・プログラムのサービス可用性を99.99971％と公表している</a>。しかし、ネットワークの可用性を<a href="https://www.oig.dot.gov/sites/default/files/WEB%20FILE2_FTI%20%20Nov%2019%20outage-6-18-10_Final%20Signature(a">2万6,000を超える個別サービス全体で測定している</a>%20(2).pdf)のであれば、この数字から安全性や運用上のレジリエンスを判断するのは難しい。ネットワークが現在<a href="https://www.l3harris.com/sites/default/files/2025-03/fti-program-profile-sell-sheet-l3harris-sas-mn.pdf">2万9,000を超えるサービスを提供している</a>一方、可用性が今も同じ方法で測定されているかどうかは不明だ。数千のサービスの平均として可用性を算出すれば、数時間に及ぶ広域障害が起きても、請負業者の総合評価にはほとんど影響しない可能性がある。</p>
+<p>業績連動の報奨金にも、こうした評価のずれが表れている。2015年、FAAは、航空機の位置情報を航空管制官に伝送するネットワークを運用する請負業者に対し、最低可用性基準を達成できなかったにもかかわらず、<a href="https://transportation.house.gov/uploadedfiles/dot_ig_report_ads-b_contract.pdf">上限7％の業績報奨金のうち6.7％分を支給した</a>。また、契約では報奨金の算定に保守やアップグレードを含めていなかった。FAAはその後、監察総監の勧告に対処したものの、11月13日の障害を受けてL3Harrisが金銭的な不利益を被るかどうかは、依然として明らかでない。通信ネットワークの業績評価から保守やアップグレードを除外することが、とりわけ問題であるのは明らかだ。AIによってソフトウェア開発が加速し、<a href="https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/ai-impact-cyber-threat">ネットワーク更新の頻度を高める必要性</a>が増すにつれ、問題はさらに深刻になる。</p>
+<p>こうした警告があったにもかかわらず、FAAはネットワーク近代化を加速させる一方、その作業に対する監督要件を緩和し続けている。2025年8月、FAA長官は、GAOが「包括的免除」と呼んだ措置を発出し、<a href="https://files.gao.gov/reports/GAO-26-107992/index.html">新たな航空管制計画を、同局の調達管理要件のほぼすべてから適用除外とした</a>。FAAは代替の監督体制を設けたものの、この免除によって技術審査やセキュリティ審査の手続きは簡素化された。ただし、<a href="https://www.faa.gov/air_traffic/publications/media/202607-ATO-SMS-Manual.pdf">調達上の免除は安全リスク管理要件の免除を意味しない</a>。老朽化した銅線インフラの更新は、現在、当初の期限より21カ月早く完了する予定だ。この移行では<a href="https://www.networkworld.com/article/4249875/faa-halts-router-installs-as-experts-question-how-one-change-grounded-the-nation.html">3,648台のルーターを交換する</a>ことになっているが、上院商業委員会の委員が計画を確認した時点で、<a href="https://www.commerce.senate.gov/wp-content/uploads/2026/11/11_16_2026-MC-Letter-to-DOT-and-FAA-On-Nationwide-Ground-Stop-Telecom-Issues.pdf">設置済みは400台、稼働中は69台にとどまっていた</a>。</p>
+<p>競争が限られているため、改善への圧力も乏しい。監察総監は2024年、FAAが<a href="https://www.cbsnews.com/news/faa-ground-stop-warnings-records/">競争入札を経ない契約延長を11件行い、そのうち10件は承認が不適切だった</a>と指摘した。これにより通信契約は57カ月延長され、契約額は15億ドルに増えた。<a href="https://www.oig.dot.gov/library-item/46181">FAAはその後、監察総監の勧告に対処した</a>ものの、8月に後継ネットワークの主導事業者としてAT&amp;Tを選定した際には、<a href="https://www.washingtontechnology.com/contracts/2026/08/faa-brings-t-network-modernization-program/415412/">資格を持つ事業者が限られていること</a>を理由に挙げた。作業を担える企業がこれほど少ない以上、請負業者の履行を確保するため、政府による厳格な監督と契約上の安全策がとりわけ重要となる。政府機関は、競争だけに頼ることができないからだ。</p>
+<p>FAAの経験は、連邦政府機関が直面するより広い課題を示している。技術変化が加速するにつれ、政府は、既存の監督体制では対応が難しい速度で重要システムを更新するため、請負業者への依存を強める可能性が高い。</p>
+<p><strong>監督の盲点</strong></p>
+<p>今回の障害を受けて浮上した中心的な問いは、設置作業がネットワーク全体にもたらすリスクを誰かが評価したのか、ということだ。個々の施設で新しい機器が正常に動作するかを確認することと、その導入によってネットワーク全体が不安定にならないことを確かめることは、根本的に異なる。</p>
+<p>FAAは、国家空域システムの安全に対する責任を契約によって免れることはできない。航空交通機構（Air Traffic Organization、ATO）は、全米の航空交通システムを安全に運用する第一義的な責任を負う。一方、<a href="https://www.faa.gov/documentLibrary/media/Order/FAA_Order_1100.161B.pdf">航空交通安全監督部門は安全基準を定め</a>、ATOがそれを遵守しているかを監視する。2026年9月の命令は、<a href="https://www.faa.gov/documentLibrary/media/Order/Order_1030.8.pdf">こうした監督機能を新設の航空安全管理室に移管し</a>、1年間の移行期間中は既存の安全手続きを維持すると定めた。ATOの安全要件では、<a href="https://www.faa.gov/documentLibrary/media/Order/FAA_Order_1100.161B.pdf">正式な安全リスク評価を省略する判断でさえ記録に残さなければならず</a>、高リスクの危険に対処するための措置には、独立した規制当局の承認が必要となる。</p>
+<p>通信ネットワークを監督してきたATOの実績を考えると、疑念を抱かざるを得ない。2009年の障害に関する調査で、監察総監は、<a href="https://www.oig.dot.gov/sites/default/files/WEB%20FILE2_FTI%20%20Nov%2019%20outage-6-18-10_Final%20Signature(a">請負業者の施設におけるFAAの立ち会いが限られていたため、ネットワーク運用を監督する能力が制約されていた</a>%20(2).pdf)と指摘した。FAAの監督は「事後対応型で、予防的ではなかった」。また、警報ツールの設定ミスにより、システム上のすべてのルーターの警報が鳴らなくなっていた。独立調査パネルは、<a href="https://www.militaryaerospace.com/commercial-aerospace/article/14224739/faa-accepts-fti-outage-review-panel-recommendations">独立した検証機能を備えた自動設定ツール</a>の導入、変更を配備前に試験するネットワークモデルの構築、さらに<a href="https://www.faa.gov/air_traffic/publications/media/FTI_Phase1.pdf">保守手順の審査に航空安全部門を関与させること</a>の検討を勧告した。FAAは<a href="https://www.oig.dot.gov/library-item/29670">パネルの勧告を受け入れ、障害の直接的な原因には対処した</a>ものの、より広範な安全策を実施し、維持してきたかどうかは明らかでない。</p>
+<p>2025年3月、FAAは請負業者による保守作業を承認する役割を縮小した。メモは職員に対し、「<a href="https://www.cnn.com/2026/11/18/politics/faa-contractor-oversight-ground-stop">通信事業者が実施する保守作業を遅滞なく承認することが極めて重要だ</a>」と指示し、承認を求める申請を、「保守作業はFAAの承認なしに実施される」という通知に置き換えた。この指示が、ATOによる安全リスク管理手続きの適用方法も変更したかどうかは、依然として明らかでない。</p>
+<p>エルドラドでの設置作業に対するFAAの監督の程度については、見解が分かれている。FAA長官は、同局の技術職員がL3Harrisの技術者を監督し、作業に先立ってリスク評価も実施されたと述べている。一方、<a href="https://www.scrippsnews.com/us-news/sources-dispute-faas-account-of-oversight-before-nationwide-ground-stop">技術職員を代表する労働組合によれば、職員に与えられた指示は「請負業者を建物に入れるだけ」だった</a>。また、ルーターの設置がネットワーク運用を妨げるリスクを評価するよう、組合員が求められたことはなかったという。<em>Washington Post</em>は、設置に先立って運用リスク評価が実施され、FAA職員が<a href="https://www.washingtonpost.com/transportation/2026/11/17/faa-oversaw-signed-off-repair-work-before-nationwide-ground-stop/">新しい機器を試験して作業を承認した</a>と報じた。その後L3Harrisは、障害の原因を、<a href="https://www.l3harris.com/newsroom/press-release/2026/11/l3harris-updated-statement-related-nov-13-ground-stop">ルーターの機種間の非互換性に加え、光ファイバーへの更新が重なったこと</a>だと説明した。</p>
+<p>ATOの安全管理マニュアルは、通信システムの機能を変更する際に<a href="https://www.faa.gov/air_traffic/publications/media/202607-ATO-SMS-Manual.pdf">厳格な安全リスク管理を行うよう求めている</a>。しかし、ATOがネットワーク全体の安全リスクを正式に評価したかどうかは、依然として不明だ。12月2日、運輸長官は、配備前の試験やネットワーク監視に関する初期段階の懸念を挙げ、<a href="https://www.transportation.gov/sites/dot.gov/files/2026-12/Memo%20to%20the%20OIG.pdf">L3Harrisに対する監察総監の調査と、FAAによる請負業者監督の監査を要請した</a>。監査では、ATOが安全要件を遵守していたか、独立した安全規制当局が関与していたかも調べるべきである。<a href="https://www.commerce.senate.gov/wp-content/uploads/2026/11/11_16_2026-MC-Letter-to-DOT-and-FAA-On-Nationwide-Ground-Stop-Telecom-Issues.pdf">新型ルーターのサンプルは配備前試験に合格した</a>ものの、その試験が2010年のパネルの提言どおり、ネットワーク全体への影響を模擬していたかどうかは明らかでない。<a href="https://www.nerc.com/standards/reliability-standards/cip">電力網の構成管理基準では、電力会社に対し、変更によって影響を受ける可能性のある制御機能を特定し</a>、運用環境に近い条件で重要な変更を試験するよう求めている。政府は、請負業者が管理する通信ネットワークにも同等の基準を適用し、設定ミスがもたらし得る影響に応じて検証要件を定めるべきである。</p>
+<p>情報機関も、サイバーセキュリティ要件と運用の継続性との両立という同様の課題に直面している。10月21日、FBI、NSA、サイバーセキュリティ・インフラセキュリティ庁は、<a href="https://www.cbsnews.com/news/national-security-agency-network-outage-software-vulnerability/">ソフトウェアの脆弱性に関する緊急警告</a>を発し、文民政府機関に<a href="https://www.theregister.com/cyber-crime/2026/10/27/cisa-confirms-php2shell-under-attack-as-researchers-clock-successful-exploits/5305681">3日以内に脆弱性を修正するよう求めた</a>。ところが、その1カ月も経たないうちに、国家情報長官は、<a href="https://www.cnn.com/2026/11/17/politics/highly-classified-national-security-communications-network-goes-down">ソフトウェアのパッチがNSAの機密内部ネットワークの障害を引き起こした</a>と明らかにした。NSAは、<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4650245/nsa-statement-on-network-issues/">任務遂行に不可欠な機能は稼働を続けたと発表した</a>ものの、この障害は、重要ネットワークを保護するための更新に伴う運用上のリスクを浮き彫りにした。AIによってソフトウェアの脆弱性の発見が加速するにつれ、政府機関は、運用の継続性を損なわずにセキュリティパッチを迅速に配備するよう、ますます強く求められる。独立した検証プロセスも、こうした要求に対応できるものでなければならない。</p>
+<p><strong>軍の即応態勢に及ぶ影響</strong></p>
+<p>11月13日の障害は、一施設における標準的な設定変更が全国の重要インフラを混乱させ得ることを示し、危機の際に敵対者が悪用を試みる可能性のある脆弱性を露呈させた。</p>
+<p>危機に際して北米空域の状況を正確に把握し続ける軍の能力は、請負業者が管理する民間通信インフラのレジリエンスに部分的に依存している可能性がある。<a href="https://static.e-publishing.af.mil/production/1/af_a3/publication/afi13-101/afi13-101.pdf">統合監視システム（Joint Surveillance System）の長距離レーダー</a>は、その大半をFAAが運用・保守しており、FAAの航空交通管制センターと空軍の防空セクターの双方にデータを提供している。<a href="https://www.norad.mil/Newsroom/Article/3536536/norad-faa-long-range-radar-back-in-operation-after-catastrophic-failure-in-neva/">北米航空宇宙防衛司令部（NORAD）は、北米空域の監視にこれらのレーダーを利用している</a>。2021年、空軍は、<a href="https://www.af.mil/News/Article-Display/Article/2786101/84th-rades-optimizes-nations-lrr-systems-for-air-surveillance-national-defense/">149のレーダーシステムを国家防空と民間航空交通の両方に共同利用している</a>と明らかにした。運輸省監察総監の2010年報告書は、国防総省と国土安全保障省向けのレーダーデータを、<a href="https://www.oig.dot.gov/sites/default/files/WEB%20FILE2_FTI%20%20Nov%2019%20outage-6-18-10_Final%20Signature(a">FAAが請負業者の光ファイバー網に移行する計画だったサービスの一つ</a>%20(2).pdf)として挙げている。FAAは現在も、<a href="https://www.gao.gov/products/gao-26-107992">通信サービスの大半をこのネットワークから調達している</a>。</p>
+<p>民間システムへの依存が運用の継続性を脅かしかねない領域では、軍は独自の能力を維持している。<a href="https://www.airandspaceforces.com/faa-failure-causes-massive-flight-delays-air-force-says-operations-unaffected/">2023年、FAAの操縦士向け通知システムの障害によって全米の出発便が停止した際</a>、空軍は独自のシステムを使って作戦を続けた。しかし、統合監視システムは、FAAと空軍がレーダーインフラを共有することで重複を減らし、両者に同じデータを提供できるよう設計されている。</p>
+<p>民間インフラへの依存は、軍の輸送能力にも及ぶ。<a href="https://www.war.gov/News/Contracts/Contract/Article/4616977/contracts-for-oct-1-2026/">民間予備航空隊（Civil Reserve Air Fleet）</a>には20社を超える民間航空会社が参加し、800機以上の航空機が登録されている。同隊は、FAAの航空管制システムに依存する民間機を用いて、軍の空輸能力を補完する。</p>
+<p>敵対者は、こうした依存関係を標的にしてきた。中国のグループAPT10は、<a href="https://www.justice.gov/archives/opa/pr/two-chinese-hackers-associated-ministry-state-security-charged-global-computer-intrusion">第三者のネットワークを管理するサービス事業者に侵入し</a>、<a href="https://www.technologyreview.com/2018/12/20/239760/chinese-hackers-allegedly-stole-data-of-more-than-100000-us-navy-personnel/">10万人を超える米海軍要員に関する情報</a>にアクセスした。Volt Typhoonは、<a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a">米国の重要インフラへのアクセスを確保し</a>、将来の危機に際してインフラを妨害する準備を進めていたとみられる。同様に、<a href="https://www.commerce.senate.gov/press/dem/release/experts-agree-u-s-communications-networks-remain-vulnerable-following-salt-typhoon-hack/">Salt TyphoonはAT&amp;TやVerizonを含む大手通信事業者に侵入した</a>。国防総省は、依存する民間インフラが紛争中も稼働し続けると想定することはできない。</p>
+<p><strong>将来の混乱を抑える</strong></p>
+<p>請負業者が管理するインフラが軍の即応態勢にもたらすリスクを減らすには、ネットワーク変更を政府が独立して検証する能力を再構築し、広域障害が運用に及ぼす影響を反映した契約上の履行評価基準を設ける必要がある。国防総省も、民間インフラへの依存から生じる脆弱性を特定し、対処すべきである。</p>
+<p>広域ネットワーク障害のリスクを抑えるには、ネットワーク変更が及ぼし得る影響の範囲に応じて、検証要件を定めなければならない。ネットワーク全体に関わる変更は、<a href="https://www.nerc.com/globalassets/standards/projects/2019-03/2019-03_cip-010-4_implementation_guidance_clean_10072020.pdf">ラボ環境での試験と段階的な導入</a>を行い、問題が生じた場合に変更を元に戻す手順も整えるべきである。ソフトウェア更新の頻度が高まるのに対応するため、各政府機関は自動化された試験・検証能力を整備、拡充すべきだ。AIによってソフトウェア開発のサイクルが短縮されるなか、手作業の審査に依存する検証プロセスはボトルネックになりかねない。その結果、速度を優先して安全策を緩和するよう、政府機関に圧力がかかるおそれがある。</p>
+<p>追加の試験によって老朽化した銅線インフラの更新が遅れる可能性はある。近代化を急ぐ必要があることを考えれば、これは正当な懸念だ。追加で必要となる時間は、設定変更の複雑さと、各機関の自動試験能力の成熟度によって変わる。ただし、広範な影響を及ぼしかねない変更については、安全策を優先して適用すべきである。新しい設定を最初に導入する前に検証しておけば、段階的な導入と監視によって問題を早期に発見できる限り、その後に同じ設定を各拠点へ導入するたびに検証全体を繰り返す必要はない。これにより、日常的な作業への影響をほとんど増やさずに、大規模障害の発生後に生じる大幅な遅延を回避できる。11月13日の障害後、<a href="https://www.cnbc.com/2026/11/17/faa-ground-stop-routers.html">FAAは全米でルーターの設置を中断した</a>。これは、大規模なネットワーク障害がもたらす運用上のコストを示している。</p>
+<p>政府には、こうした監督を実行する技術的な専門知識も必要だ。技術職員の労働組合は、<a href="https://transportation.house.gov/uploadedfiles/03-04-2025_aviation_hearing_-_dave_spero_-_testimony.pdf">専門職員が少なくとも800人不足していると証言している</a>。また現在、請負業者は、<a href="https://awf.labortools.com/listen/pass-national-on-faa-workforce-plan-new-techs-and-system-upgrades">FAAの技術職員がまだ訓練を受けていない新設機器の一部を保守している</a>。<a href="https://www.faa.gov/about/plansreports/congress/airway-transportation-systems-specialist-workforce-plan-2026-2030">2年間で専門職員750人を採用する計画</a>の一環として、FAAは、ネットワークに影響を及ぼしかねない設定変更を審査し、必要に応じて中止させる権限を持つネットワーク技術者の専任チームを設けるべきである。FAA長官は、ネットワーク全体に影響を及ぼす可能性のある変更について同局の承認を再び義務付け、リスク受容の記録や、必要に応じた独立規制当局の承認など、既存の安全リスク管理要件を徹底すべきだ。NSA、国防総省、その他、重要ネットワークの管理を請負業者に委ねる機関も、請負業者が管理するネットワークに対する同様の監督能力を整備し、行政管理予算局が共通基準を定めるべきである。</p>
+<p>契約条項によって監督要件を補強し、広域にわたるサービス障害について請負業者に責任を負わせる必要もある。FAAの契約担当部門は現在、<a href="https://sam.gov/workspace/contract/opp/89275702a17c4bc4a1906fd596fe8828/view">AT&amp;Tとの長期の後継契約を交渉しており</a>、説明責任を強化する好機となっている。契約では計画保守も可用性の算定に含め、複数の航空交通管制センターに影響する障害や、全米での出発停止を引き起こす障害を、重大な履行不全に分類すべきである。また、構成変更の記録や試験結果に政府がアクセスできることを保証すべきだ。業績評価に基づく報奨金型契約では、NASAが<a href="https://www.acquisition.gov/node/63690/printable/pdf">重大な安全・セキュリティ違反を扱う方法</a>と同様、重大な障害が起きた場合、評価期間全体を「不満足」と評価できるようにすべきである。固定価格契約に業績基準が適用される場合、同等の障害に対してサービス・クレジットの付与や契約価格の減額を行うべきだ。国防・情報機関の契約担当者も、所管するネットワークサービス契約に同様の条項を盛り込むべきである。議会は、追加の近代化予算を契約に充当する前に、後継契約にこうした安全策が盛り込まれていることをFAA長官が証明するよう義務付けることで、これらの条項を後押しできる。</p>
+<p>監督と契約上の安全策を強化しても、軍の即応態勢は、民間インフラの障害を予測し、それに耐える国防総省の能力に左右される。軍は、民間インフラへの重要な依存を認識している領域では独自のシステムを維持している。しかし、軍の空輸・海上輸送・防空が民間インフラと共有する、請負業者管理下のシステムを体系的に特定する取り組みは、公に文書化されていないようだ。米輸送軍は、北米航空宇宙防衛司令部、FAA、海事局、沿岸警備隊と連携し、包括的な評価を主導すべきである。この取り組みは、各戦略港湾の即応委員会に<a href="https://www.maritime.dot.gov/ports/national-port-readiness-network-nprn">すでに9つの連邦機関を集めている国家港湾即応ネットワーク</a>を基盤にできる。評価では、軍事作戦を維持するために独立したバックアップ能力や代替伝送経路が必要な箇所を特定すべきである。作成した依存関係のマップを、請負業者管理下のインフラの障害を想定する軍事即応演習に活用すべきだ。演習には、部隊展開中に共有レーダー情報の伝送が途絶する事態も含める必要がある。</p>
+<p>AIによって技術変化が加速するなか、重要インフラは障害への耐性を高めなければならない。そのためには、冗長性を高め、ネットワークを分割し、独立したバックアップ能力を整備することで、障害が重要システム全体へ波及する前に食い止める必要がある。次の大規模障害も、請負業者によるルーター更新のようなごく一般的な作業をきっかけに始まるかもしれない。そうした障害を防ぐには、ネットワーク変更のリスクを独立して評価し、安全策を徹底できる政府が必要だ。対策を怠った代償が明らかになるのは、軍の展開や国家安全保障上の危機など、重要ネットワークが最も必要とされる時かもしれない。</p>
+<p><a href="https://warontherocks.com/how-to-contribute-to-cogs-of-war/">「Cogs of War」に寄稿する</a></p>
+<p><em>Josh RichardsはPacific Peeringの最高商務責任者であり、次世代海底ケーブルシステムの事業戦略を主導している。世界のインターネット接続を支える重要インフラネットワークの開発にあたり、国際的な産業界や政府のパートナーと協力している。国連SMART Cables合同タスクフォースの運営委員を務め、事業開発委員会の委員長でもある。以前は国防総省で陸軍の国際計画・戦略に携わり、陸軍のあらゆる国際安全保障協力を規定する政策を起草した。</em></p>
+<p><strong><em>なお、編集方針として、米議会が法律で名称を変更しない限り、</em>War on the Rocks<em>は米国防総省に別の名称を用いない。</strong></em></p>
+<p>画像：Kimberly Burke／<a href="https://www.dvidshub.net/image/8226280/wads-partners-with-faa-joint-technical-inspections-arizona">DVIDS</a></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-331.html"><img src="images/331.jpg" alt="" loading="lazy"><span><span class="rel-t">「数年ではなく30日」：人材訓練の所要期間を短縮する</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-289.html"><img src="images/289.jpg" alt="" loading="lazy"><span><span class="rel-t">リスクのパーフェクトストーム：ネオプライムの台頭と独立試験の後退</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a><a class="rel" href="article-242.html"><img src="images/242.jpg" alt="" loading="lazy"><span><span class="rel-t">ペンタゴンはいかにして商用技術に門戸を開いたか</span><br><span class="rel-m">War on the Rocks　登録 2026-12-11</span></span></a><a class="rel" href="article-191.html"><img src="images/191.jpg" alt="" loading="lazy"><span><span class="rel-t">民主主義の兵器廠には信用市場が必要だ</span><br><span class="rel-m">War on the Rocks　登録 2026-12-09</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/cogs-of-war/military-readiness-in-an-age-of-contractor-managed-infrastructure/">https://warontherocks.com/cogs-of-war/military-readiness-in-an-age-of-contractor-managed-infrastructure/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
