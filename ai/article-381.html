@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>世界選挙後報告：2026年選挙サイクルにおける有権者支援、悪用対策、防御者支援</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>世界選挙後報告：2026年選挙サイクルにおける有権者支援、悪用対策、防御者支援</h1>
+<p class="title-en">Global post-election report</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-18</span><span>原文 2026-12-18</span><span></span><span>OpenAI</span></div>
+<img class="hero" src="images/381.jpg" alt="世界選挙後報告：2026年選挙サイクルにおける有権者支援、悪用対策、防御者支援">
+<button class="fav-btn fav-btn-text" type="button" data-id="381" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>有権者支援：Democracy Worksの審査済み情報で2,000万件超の登録・投票手続きの質問に、AP通信のライブ開票結果で約1,500万件の質問に回答し、選挙日前の1週間には米国で5,900万件超、世界で6億4,600万件超の政治的会話に中立性のためのガードレールを適用した</li><li>悪用対策：機微な選挙関連画像100万件超を「漫画化」して写実的ディープフェイクのリスクを下げ、C2PAとSynthIDで来歴を強靱化したほか、選挙干渉などの試みでほぼ1万件のアカウントを禁止し、イラン発の影響工作「Bogus Bylines」を10月に妨害・暴露した</li><li>防御者支援：何百もの団体・政府機関と50回超のライブ・ブリーフィングを実施し、脅威インテリジェンスを業界と共有したほか、Daybreakプログラムで投票システム製造事業者や州選挙当局にサイバー防御用モデルへの無償の特別アクセスを提供した</li></ul>
+<p>有権者が2年前に投票所へ向かって以降、ChatGPTの週間アクティブユーザー数はおよそ10億人増加した。最先端モデルは急速に進歩した。新たなツール連携、エージェント型ワークフロー、推論とコーディングにおける改善が加わり、人々が物事を探り、創作し、構築する方法は変化した。OpenAIの各チームは、世界中の民主主義国家における2026年の選挙サイクルを前に技術が進化し続ける中で、さまざまなシナリオに備えた。</p>
+<p>選挙への備えは、産業界、政府、市民社会が共有する責任である。われわれは、選挙と参加を守るために共に取り組むパートナー、業界の同業者、規制当局、そして公衆の力となる知見を表面化することに尽力する。本報告は、今年のわれわれの取り組みから得られた注目すべき傾向と知見を明らかにするものである。</p>
+<p>OpenAIは、大きな選挙の期間だけでなく、選挙への備えに継続的に投資している。傾向を外挿し、その展開を予測することで、選挙をめぐる主要なリスクと機会への理解を深めている。われわれは専門の調査チームを起用し、市民社会や政府と連携し、レッドチーミングを実施し、モデルの評価を行う。これにより、有権者を最もよく支援し、悪用に対抗する方法を予見する。</p>
+<p>今年、選挙に関するわれわれの取り組みは、3つの目標を軸とした。</p>
+<ul><li><strong>有権者を支援する</strong>：ChatGPTの回答は正確で、出典をたどることができ、デフォルトで政治的に中立であるべきである。</li><li><strong>悪用と闘う</strong>：システムの安全対策とポリシー執行が連携し、悪用を妨げる。</li><li><strong>防御者を支援する</strong>：選挙の強靱性、セキュリティ、完全性に責任を持つ人々の声に耳を傾け、彼らの助けとなる実践可能な知見、安全対策、ツールを共有する。</li></ul>
+<p>これらの目標の達成には、新たなデータ連携、新たな安全対策、ステークホルダーとのより深い連携への投資が伴った。われわれは、2027年以降も選挙を守り、参加を支援する取り組みを継続することを楽しみにしている。</p>
+<h2>有権者を支援する</h2>
+<p>人々は日常的に、関心を持つ市民的な出来事、ニュース、政治的課題について、実践的な質問をChatGPTに尋ねる。利用者は、ChatGPTにおいて、自身の言語で、圧力を受けることなく自由に質問できる。そのため、ChatGPTは選挙期間中の有権者にとって有用なツールである。</p>
+<p>われわれは、人々が考えを探り、自由に参加し、自ら判断できるよう支援することで、こうしたやり取りを支えたい。したがって、ChatGPTの回答は正確で、デフォルトで政治的に中立であり、出典をたどることができるものであるべきである。</p>
+<p>2024年末以降、ChatGPT検索の追加により、人々が投票や有権者登録の要件について尋ねた際の回答の正確性は大幅に向上した。最近の外部研究によれば、ChatGPTは現在、選挙情報の正確性において競合他社を上回っている。ChatGPT検索と並行して、われわれはDemocracy WorksやAP通信（The Associated Press）といった第三者機関とも連携し、信頼できる投票情報と選挙結果のライブ情報をChatGPTに直接届けている。</p>
+<ul><li><strong>2,000万件超</strong>：選挙を挟む数か月間に、Democracy Worksによる審査済み情報で回答した有権者登録と投票手続きに関する質問。</li><li><strong>約1,500万件</strong>：選挙日前後に、AP通信によるライブの開票結果で回答した質問。</li><li><strong>5,900万件超</strong>：選挙日前の1週間に米国で、回答が偏らないことを助けるガードレールが適用された政治的な会話。同じ週の世界全体では6億4,600万件超であった。</li><li><strong>100万件超</strong>：米中間選挙の前週と翌週に「漫画化（カートゥーン化）」された、機微な選挙関連画像。提供開始以降では、ほぼ300万件に達する。</li></ul>
+<p>米国におけるDemocracy Worksとの連携により、われわれは投票手続きに関する審査済み情報と、州の選挙ウェブサイトへの検証済みリンクを有権者に提供できた。人々は、いつ、どこで、どのように登録し投票するかといった実践的な質問に対して、信頼できる回答を得た。回答は英語、スペイン語、そしてChatGPTで広く使われる他のすべての言語で提供された。</p>
+<p>今回初めて、われわれはAP通信とも連携し、人々が米国やブラジルの選挙結果について尋ねた際に、ライブの開票結果をChatGPTに直接届けた。選挙当夜の正確でリアルタイムな情報は、有権者にとって重要であった。</p>
+<p>有用な市民情報は、投票の実務や開票結果にとどまらない。OpenAIは、AP通信、『ジ・アトランティック（The Atlantic）』、『アクシオス（Axios）』、アクセル・シュプリンガー（Axel Springer）、コンデナスト（Condé Nast）、『デイリー・ビースト（The Daily Beast）』、ハースト（Hearst）、ニューズ・コープ（News Corp）、ピープル・インク（People Inc.）、『タイム（TIME）』、ボックス・メディア（Vox Media）、『ワシントン・ポスト（Washington Post）』を含む報道機関と連携し、質の高い情報をChatGPTでより入手しやすくする支援を行っている。ChatGPTはニュースを求めてウェブ全体も検索する。情報源は、利用者の質問への関連性と、質と信頼性を示すシグナルに基づいて選ばれる。明確な情報源へのリンクも含まれるため、利用者は情報の出所を確認し、さらに詳しく知ることができる。</p>
+<p>われわれは、利用者が政治的な会話を行う場合を含め、ChatGPTがデフォルトで客観的であり、利用者が主導権を持つ状態を保つことに引き続き尽力する。そのため、われわれのモデルは、人を操ったり、関連する事実や視点を隠したりしかねない振る舞いを避けるよう設計されている。ChatGPTは有権者に情報を提供する助けにはなっても、誰を支持すべきかを有権者に告げることは決してあってはならない。</p>
+<p>昨年、われわれは、モデルが客観性を保つ能力を検証した政治的偏向評価の結果を公表した。今年は、利用者がChatGPTに候補者の順位付けや推薦を迫る場合でも機能するよう、システムの安全対策を改善した。</p>
+<p>これらの数字は、人々が市民的な主題を探る際に、ChatGPTを情報源として利用していることを示している。政治的に中立な回答こそが、利用者が自らにとって重要な事柄について自分で考えることを支援する最良の方法であると、われわれは考える。われわれは2027年もこの取り組みを優先し続ける。</p>
+<p>ChatGPTは画像や音声ファイルを生成できる。人々はときに、そのコンテンツを、ソーシャルメディアへの投稿やメッセージングアプリを通じて、プラットフォーム外で共有することを選ぶ。そのコンテンツに接した人は、それが人工知能（AI）で生成されたものかどうかを知ることができるべきである。OpenAIは2024年以来、来歴に関する標準の開発と採用に取り組んできた。同年、われわれは、メディアとともに移動するC2PAメタデータと暗号署名を追加した。C2PAは、コンテンツの来歴と真正性に関する連合（Coalition for Content Provenance and Authenticity）の標準である。</p>
+<p>今年、われわれは、画像と音声にGoogle DeepMindのSynthID透かしを追加した。SynthIDは、画像には不可視の透かしを、音声ファイルには聞き取れない透かしを埋め込む。これらの透かしは、スクリーンショット、圧縮、フィルタリングといった変換を経ても、より耐久性を持つことができる。SynthIDとC2PAが組み合わさることで、来歴はより強靱になる。われわれはソーシャルメディア企業に対し、人々のフィードでどの市民的コンテンツを推薦し配信するかを決める際に、さまざまな来歴シグナルを用いることを検討するよう促してきた。欧州連合（EU）では、ChatGPTとCodexによる対象となるテキスト出力には、現在、不可視の透かしが含まれている。</p>
+<p>われわれは5月、アップロードされた画像や音声ファイルがOpenAIのツールで作成または改変されたものかどうかを人々が確認できるよう支援する、公開の検証ツールを公開した。世界中のジャーナリストや研究者は、今回の選挙期間中に表面化したメディアを分析し報道するために、われわれの検証ツールを用いてきた。</p>
+<h2>悪用と闘う</h2>
+<p>世界中の選挙は、影響工作の計画や実行、あるいは投票手続きへの直接の干渉にAIを利用しようとする脅威アクターの標的であり続けている。その動機は、金銭的利益から地政学的目的、標的型暴力までさまざまである。脅威アクターには、政府の支援を受ける主体、商業的な影響工作の運営者、そして、高度なAIを用いる専門知識の乏しい人々が増えている。</p>
+<p>OpenAIは、システムの安全対策と、強固なポリシー執行、人間による監督を組み合わせることで選挙干渉と闘う。これにより、脅威アクターがわれわれのモデルを使うことに摩擦を加えて抑止し、試みた場合には捕捉する。今年目撃した事態は、製品内の完全性機能と、効果的な検知と執行を組み合わせることの重要性を裏付けた。</p>
+<p>OpenAIのモデルは、利用者が有権者を萎縮させ、脅し、混乱させようとしていること、あるいは適法な選挙や認証の手続きに干渉しようとしていることが明らかな場合、その要求を拒否するよう訓練されている。しかし、悪意あるアクターはしばしば意図を偽装しようとする。そのため、多面的な取り組みが必要である。</p>
+<p>この脅威環境に対応して、OpenAIは、ディープフェイクを用いたり作成したりして人々の投票を萎縮させようとする者、標的型の政治的説得によって人々を誤導しようとする者、あるいは選挙システムを侵害しようとする者にとって、われわれのツールの有用性を下げるシステムに投資してきた。われわれは、これらの領域における要求へのモデルの応答方法を担うシステムに的を絞った改善を行い、悪意あるアクターにとってのツールの有用性を低減させた。</p>
+<p>もう一つの例は、選挙干渉の写真や、有権者を欺き萎縮させかねないシナリオの写真を求める要求に応じて生成される画像を、様式化する、すなわち「漫画化（カートゥーン化）」するという判断である。ディープフェイクの問題は社会評論ではない。欺瞞である。われわれの目的は、でっち上げられた場面の写実的な画像が記録証拠と誤認されるリスクを低減させつつ、イラストレーションや社会評論の余地を保つことであった。</p>
+<p>（同じプロンプトから生成された、写実的な画像と「漫画化」された画像の比較。）</p>
+<p>これらの画像様式化の安全対策は現在、世界中で作動している。これにより、利用者は、特定の機微な選挙テーマについて写実的な画像を作成できなくなる一方、実際の出来事と混同されないイラストレーションで自らを表現する機会は保たれる。われわれの検知はモデルの推論を用い、要求された画像が、有権者の参加を妨げたり、虚偽の画像で信頼を損なったりするために悪意あるアクターが一般的に用いると専門家が特定したシナリオに似ているかどうかを理解する。この安全対策は、主要な選挙の期間中とその後に流通する写実的なディープフェイクを減らすことで、今年、選挙の完全性を支えたとわれわれは考える。</p>
+<p>われわれは今回の選挙サイクルにおいて、われわれのプラットフォーム上で政治広告を掲載することを禁止した。また、選挙システムを標的とするサイバー攻撃から防御するため、モデルの安全性とシステムを大幅に強化した。これらは、われわれのツールを脅威アクターにとって魅力の乏しいものにしたシステム安全対策の例である。</p>
+<p>われわれは、市民的プロセスを妨害または干渉するためにOpenAIの製品を利用しようとするあらゆる試みを禁じるポリシーを積極的に執行している。これには、外国の、あるいは国内の選挙干渉、人々の投票を妨げたり萎縮させたりする取り組み、実在の人物になりすましたり、コンテンツがAIで生成されたものかどうかを偽ったりして人々を欺く試みが含まれる。われわれのポリシーは、製品が支援を拒否した場合にも適用される。試み自体が、執行のきっかけとして十分でありうる。われわれは、悪用の検知と防止に相当な資源を投資し、適切な場合には、サービスへのアクセスの制限や停止、法執行機関への通知を含む適切な措置を取る。</p>
+<p>われわれは、試みだけでも利用者を禁止することを含め、選挙干渉を早期に検知し妨害するよう取り組んでいる。禁止措置は、ChatGPTの回答が、利用者による選挙干渉の計画や実行をこれまでに支援したことを意味しない。われわれには、ツールが選挙プロセスへの干渉や人々の投票の萎縮に使われることを防ぐよう設計された、多層の安全対策がある。専門の調査チームは、プライバシーの保護策を備え、明確な審査と異議申立ての手続きを持つ、世界規模の検知パイプラインを構築してきた。われわれはまた、選挙システムの脆弱性を探ることを狙ったサイバー悪用を示すシグナルを持つ新たな検知ツールを構築し、悪意あるアクターが世界中の選挙で過去に試みた干渉戦術を走査する検知パイプラインを拡充した。</p>
+<p>世界全体では、選挙干渉や関連するサイバー活動への製品利用の試みにより、ほぼ1万件のアカウント禁止措置に至った。数字は世界全体のものであり、禁止措置の大多数は米国外のものであった。誤って禁止されたと考える利用者のための異議申立ての手続きも用意している。禁止措置は、悪意あるアクターが進行中の選挙を侵害するための支援をわれわれのプラットフォームから得ることに成功したことを意味しない。適切な場合には、関係する法執行機関に通知した。世界各地における執行の例には、以下のような悪用の試みが含まれた。</p>
+<ul><li>不正確な投票案内</li><li>投票を萎縮させるための脅迫</li><li>でっち上げられた政府の通知</li><li>大規模な投稿・コメント</li></ul>
+<p>有権者を誤導したり威嚇したりする、より伝統的な試みに加えて、国際市場では、より目新しい試みの例もいくつか見られた。業界の同業者はこれらに注視すべきである。</p>
+<ul><li>投票が義務である法域における票の買収計画</li><li>選挙システムや管理手順にわたる脆弱性の偵察</li><li>投票や認証の手続きを妨害する方法、あるいは暴力を計画する方法の特定</li><li>世界市場における、偽造された有権者の身分証明書類や行政上の要求</li></ul>
+<p>われわれはまた、地政学的な出来事や選挙をめぐる情報環境を形成しようとする、協調した影響工作（IO）に対しても措置を取った。われわれはIOを、「背後にいるアクターの真の身元や意図を明かすことなく、世論を操作したり政治的結果に影響を与えたりしようとする欺瞞的な試み」と定義する。</p>
+<p>選挙前の期間にわれわれが検知し妨害した欺瞞的な活動の多くは、商業的に動機付けられたクリックベイトから成るように見えた。例えば、外国のアクターがわれわれのモデルを用いて選挙に関するコンテンツを生成し、それがオンラインやソーシャルメディアのアカウントによって投稿された事例である。同じソーシャルメディアのアカウントの多くは、以前は速報ニュース、著名人の出来事、暗号資産に関するコンテンツを投稿しており、選挙が主要なニュースになったときにのみ米国の選挙コンテンツに切り替えていた。これは、彼らの主たる目的がその日の速報に影響を与えることではなく、それに便乗することにあったことを示唆している。われわれはまた、われわれのモデルを用いて偽の「読者」コメントを生成し、それを小規模で最近作られたニュースウェブサイトに投稿していた利用者も特定した。サイトが熱心な読者を持つように見せかける狙いであったとみられる。利用ポリシーに違反していることが特定できた場合、われわれはそうしたアカウントを禁止した。しかし、彼らを、世論に影響を与えることを明らかな目的とする隠密の影響工作と区別することは重要である。</p>
+<p>われわれはまた、ソーシャルメディアのコメントを通じた隠密の影響の試みに似た活動も検知し妨害した。その一部は国外や米国内を起源とし、一部は金銭的に動機付けられていた。これらは、われわれのモデルを用いて短く党派的なコメントを生成し、それが偽アカウントによって実在の人々のソーシャルメディアのプロフィールへの返信として投稿されたものである。偽のソーシャルメディアのアカウントは、一般的に、最近有効化されたように見えた。われわれが特定したコメントは、相当な閲覧数を得ているようには見えなかった。われわれは運営者をモデルの利用から禁止し、さらなる調査を可能にするため、関係するソーシャルメディアのプラットフォームと情報を共有した。</p>
+<p>選挙前にわれわれが検知した影響工作のうち、より広い観衆へと広がったように見えたのは1件のみであった。これはイランを起源とする工作「Bogus Bylines（偽の署名欄）」であり、われわれは10月にこれを妨害し暴露した。この工作は、偽の「ジャーナリスト」のペルソナの一群を運用し、西側の小規模から中規模のオンライン媒体に意見記事を持ち込んでいた。記事の大部分は米国とイランの戦争を扱った。いくつかは、その戦争を米国内政のプリズムを通して描いていた。われわれがこの工作を暴露した後、記事を持ち込まれた媒体の一つであるAntiwar[.]comは、ChatGPTを用いて、さらに偽のジャーナリストのペルソナである可能性が高いものを特定し、独自の調査を公表した。これは、全般にわたる警戒の価値と、オープンソース調査ツールとしてのわれわれのモデルの価値を際立たせる。</p>
+<p>われわれの継続的な脅威報告は、中央ハブ「Disrupting malicious uses of AI（AIの悪意ある利用を妨害する）」で追うことができる。</p>
+<h2>防御者を支援する</h2>
+<p>われわれは、強力なAIが、システム、制度、そして公衆を守るためにそれを用いる人々の手に渡ることを望む。選挙については、それは、選挙の強靱性に責任を持つ人々の声に耳を傾け、彼らの助けとなる実践可能な知見、安全対策、ツールを共有することを意味する。</p>
+<p>2026年、われわれの選挙チームは、市民社会の団体、政府の指導者、その他市民的完全性の支援と選挙の保護に責任を持つ人々と、ライブのブリーフィングと議論を行った。彼らの意見や質問は、われわれの理解と取り組みを形作り、OpenAIが、透明性を持って報告すること、新たな安全対策を開発すること、防御者が展開できるツールを構築することによって貢献できる領域を特定した。</p>
+<p>OpenAIの選挙担当者は、何百もの団体や政府機関を代表する個人と、50回超のライブ・ブリーフィングを行った。</p>
+<p>2年前、OpenAIは、われわれが観測した悪用について公に報告し始めた。リスクを予見し対処するために取り組む防御者の間で認識を高めることを目的としたものである。これらの報告は、業界の備えに寄与し、規制当局に情報を提供し、公の議論に焦点をもたらしてきた。</p>
+<p>われわれはまた、脅威アクターが利用している可能性が高いと考えるプラットフォームを持つ業界の同業者と、具体的な脅威インテリジェンスのシグナルを共有した。この情報共有は、今年、選挙を標的とする悪意あるアクターに対抗し封じ込める助けとなった。悪意あるアクターがAIプロバイダー間を行き来したり、複数のソーシャルプラットフォームで配信するためのコンテンツを生成したりする様子が観測される中、この情報共有はますます重要になっていることが証明されつつある。</p>
+<p>われわれは、以下のような試みられたサイバー活動を検知した場合、適切な法執行機関に通知する計画を整えた。すなわち、脅威アクターが選挙システムを侵害または妨害する具体的な段階を踏んでいた、あるいは既に成功していた場合。あるいは、選挙当局が時宜にかなった通知によって修正できる具体的なセキュリティの欠陥や脆弱性があった場合である。</p>
+<p>米国とブラジルでは、今回のサイクルにおいて、選挙インフラに対する信頼できるリスク、対処可能な露出、侵害の事例は見られなかった。</p>
+<p>サイバーセキュリティは、選挙インフラを含む重要インフラ全体で優先事項であり続けるべきである。選挙は世界中で多種多様な方法で実施される。ネットワーク、ソフトウェア、ファームウェア、ハードウェアにわたり、主要な依存関係やシステムの安全対策はさまざまである。悪意あるアクターは、選挙を含む重要インフラ全体で脆弱性を積極的に探っている。われわれは選挙当局に対し、重要システムを堅牢化するための措置を取るよう促している。</p>
+<p>今年、われわれは、投票システムと選挙インフラを保護するために特化して設計されたサイバー安全対策と検知システムを開発した。これらの安全対策は、われわれのモデル全体にわたって作動し、悪意あるアクターがモデルから引き出せる支援を積極的に制限する。悪意あるアクターが他のAIプロバイダーに頼ることができることを認識し、われわれは検知リソースを主要なパートナーと共有する措置を取った。来年の選挙やその先に向けて、継続的な投資が必要であり続ける。</p>
+<p>われわれは、選挙システムと管理を支援するサイバー防御者に対し、警戒を強めるよう促す。世界のAIモデルは、以前は管理ネットワーク、ソフトウェア、ファームウェアを有意に標的とするツールを欠いていた脅威アクターに、高度なサイバー能力を提供している。</p>
+<p>われわれはまた、Daybreakプログラムを通じて、米国の選挙支援委員会（U.S. Election Assistance Commission）に登録された投票システム製造事業者、選挙サービス事業者、そしてすべての州の選挙当局に対し、米中間選挙を前に、サイバー防御のためのモデルへの特別なアクセスを無償で提供した。</p>
+<p>2026年、われわれはリスクの予測方法を成熟させ、新たな連携、システム、緩和策を構築し、それらのリスクを低減させた。選挙への干渉を企てる者が戦術を適応させる中で、われわれはこれらのより広い教訓を2027年以降に適用していく。選挙インフラの防御者、市民社会、規制当局、そしてわれわれOpenAIが有権者を支援するために取り組む中、重大な課題は残っている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-301.html"><img src="images/301.jpg" alt="" loading="lazy"><span><span class="rel-t">動的ウィアード・マシン・プログラミング</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-300.html"><img src="images/300.jpg" alt="" loading="lazy"><span><span class="rel-t">判断のバブル</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-302.html"><img src="images/302.jpg" alt="" loading="lazy"><span><span class="rel-t">AI利用は加速している。企業間の格差も広がっている</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a><a class="rel" href="article-268.html"><img src="images/268.jpg" alt="" loading="lazy"><span><span class="rel-t">保険は答えになるか？</span><br><span class="rel-m">公式発表　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/global-post-election-report">https://openai.com/index/global-post-election-report</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
