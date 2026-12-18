@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>重要鉱物のサプライチェーンは商業的に成り立たなければならない</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>重要鉱物のサプライチェーンは商業的に成り立たなければならない</h1>
+<p class="title-en">Critical minerals supply chains must be commercially viable</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span>Myriam El Kara</span><span>General</span></div>
+<img class="hero" src="images/337.jpg" alt="重要鉱物のサプライチェーンは商業的に成り立たなければならない">
+<button class="fav-btn fav-btn-text" type="button" data-id="337" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>代替サプライチェーンの構築と、その商業的な維持は別問題であり、政府が戦略に伴うコストとリスクを明示的に引き受けない限り、民間投資家や顧客との利害の緊張が生じる</li><li>中国の産業統合と輸出規制により希土類などで内外価格差が極端に大きく（北米価格のプレミアムはジスプロシウム酸化物で970％、テルビウム酸化物で388％）、信頼できる価格指標の確立が難しい</li><li>価格下限やオフテイクなどの支援策は資金調達を助けるが、財政負担の固定化や支援の恒久化のリスクがあり、戦略目標の明確化と支援終了の計画が必要である</li></ul>
+<h2>重要鉱物のサプライチェーンは商業的に成り立たなければならない</h2>
+<p>著者：ミリアム・エル・カラ掲載日：2026年12月17日原文：<a href="https://www.aspistrategist.org.au/critical-minerals-supply-chains-must-be-commercially-viable/">掲載記事</a></p>
+<p>代替となる重要鉱物のサプライチェーンを構築することと、それを商業ベースで維持することは別問題である。戦略目標に伴うコストとリスクを政府が明示的に引き受ける場合もある一方、通常の市場環境のもとで民間投資家や顧客にその負担を求めれば、利害の緊張が生じる。</p>
+<p>慎重な政策設計を欠けば、政府は持続的な需要を確立しないまま生産能力だけを整備し、民間投資を押しのけるとともに、効率的な投資判断に欠かせない価格シグナルを抑え込むおそれがある。</p>
+<p>政府は、鉱物精鉱の生産などサプライチェーンの一部を支援しても、金属、合金、完成品を生産する下流産業の競争力を確保できないことがある。その結果、商業的に競争力のあるバリューチェーンを欠いたまま、戦略上必要な生産能力だけが形成されかねない。</p>
+<p>政府はこれまで、特定の供給不足、軍事上の必要性、あるいは産業競争力上の問題に対処するため、コモディティ市場に介入してきた。1947年から1970年にかけて、米国政府は調達を通じて<a href="https://lmpublicsearch.lm.doe.gov/lmsites/MNT%20AR-003.pdf">国内のウラン生産</a>を促進した。1988年以降、半導体研究コンソーシアム<a href="https://www.nationalacademies.org/read/6323/chapter/6">SEMATECH</a>への連邦政府の共同出資は、外国からの供給への依存に対処し、国内の民生用半導体産業を支えた。</p>
+<p>今日の政府介入は対象範囲が広がり、主として民生分野のサプライチェーンに及ぶとともに、より多様な商業的手段を伴っている。米国は2025年版リストで60鉱種を<a href="https://www.usgs.gov/programs/mineral-resources-program/science/about-2025-list-critical-minerals">重要鉱物に指定</a>し、2025年4月の<a href="https://www.whitehouse.gov/presidential-actions/2025/04/ensuring-national-security-and-economic-resilience-through-section-232-actions-on-processed-critical-minerals-and-derivative-products">大統領令</a>では、外国による市場支配に起因する産業サプライチェーンの脆弱性を、国家安全保障上の問題として明確に位置付けた。</p>
+<p>多くの重要鉱物市場では、信頼できる国際価格の形成が依然として難しい。中国の産業統合と生産規模は大きなコスト優位をもたらし、生産と取引を中国に集中させてきた。プラッツの2026年7月の価格評価によると、中国の希土類酸化物価格に比べた北米価格のプレミアムは、ネオジム・プラセオジム酸化物で<a href="https://www.spglobal.com/energy/en/news-research/latest-news/metals/081826-rare-earths-ndpr-oxide-sales-heard-below-support-levels-of-110kg-cif-north-america">2.7％</a>、ジスプロシウム酸化物で<a href="https://www.spglobal.com/content/dam/spglobal/global-assets/en/special-reports/critical-mineral-market-reports/Market%20Report%20-%20DyTb%20oxide%20Oct26.pdf">970％</a>、テルビウム酸化物で388％だった。いずれも高性能永久磁石に用いられる。中国の<a href="https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_7ef0e7016e934fc9b1bde9c4b6e7e893.html">輸出規制</a>は、ジスプロシウムとテルビウムで価格差が特に大きい一因となっている。運賃、税、鉱物の原産地の違いに加え、中国国外では取引量が少ないため、信頼できる価格指標の確立も難しい。したがって、中国以外に供給源を多角化するにあたっては、競争に必要な安全保障上のプレミアムを最終的に誰が負担するのかが問われる。</p>
+<p>政府はこうした商業面の課題に対処する仕組みを試している。2026年4月の米国が支援する<a href="https://www.sec.gov/Archives/edgar/data/1970622/000197062226000072/usar-20260930.htm">セラ・ヴェルデ</a>との合意では、15年間にわたると見込まれるテイク・オア・ペイ契約（引取量にかかわらず代金を支払う契約）と、酸化物換算の価格下限を組み合わせている。政府が7億5000万米ドルを出資する購入機関がこれを支える。ライナスは日本から、ネオジム・プラセオジム酸化物を年間5000トン、1キログラム当たり110米ドルを下限価格として2038年まで購入するとの<a href="https://company-announcements.afr.com/asx/lyc/e6f691ea-1c4f-11f1-b79e-3e31e35c7fba.pdf">コミットメント</a>を得た。しかし、こうした取り決めが広く適用されるとは限らない。2026年1月、米政権が追加の米国重要鉱物プロジェクトに価格保証を拡大する計画を<a href="https://www.investing.com/news/stock-market-news/exclusiveus-moves-away-from-critical-mineral-price-floors-sources-say-4471605">後退させた</a>と報じられた。議会の予算制約と市場価格の設定の難しさを反映した動きだ。</p>
+<p>アラフラ社のノーランズ・レアアース・プロジェクトは2026年5月に<a href="https://www.trademinister.gov.au/minister/don-farrell/media-release/strategic-reserve-supporting-arafura-final-investment-decision">最終投資決定</a>に至った。豪州政府による1億4000万豪ドルの出資と、最大7億豪ドルの政府融資がこれを支えた。当時、オフテイクの取り決めは生産量の約75％をカバーしており、その中にはオーストラリア戦略備蓄による<a href="https://www.marketindex.com.au/asx/aru/announcements/final-investment-decision-to-deliver-the-nolans-project-6A1326343">法的拘束力のない購入コミットメント</a>も含まれていた。同社は独立した<a href="https://www.marketindex.com.au/asx/aru/announcements/business-and-offtake-update-6A1331577">海上取引価格指標</a>の確立に向けて動いている。12億豪ドル規模の<a href="https://www.exportfinance.gov.au/strategic-reserve/">重要鉱物戦略備蓄</a>は、オフテイク契約や価格下限などの追加的な支援手段を提供する。この制度は、資本を確保できるだけでは戦略上重要な生産を商業的に成り立たせられない場合があることを踏まえて設計されている。</p>
+<p>こうした手段はプロジェクトの資金調達を後押しし得るが、それだけで長期にわたって機能する事業運営モデルが確立されるわけではない。そのため政府は、戦略目標が何なのかを明確にすべきだ。供給安全保障なのか、中国国外に冗長性を備えた産業能力を確保することなのか、あるいは産業バリューチェーン全体を再現することなのか。さらに、需要、価格、生産、研究、資金調達に関するリスクのうち、どれをどれだけの期間引き受けるのかも明らかにしなければならない。機能する市場をつくることと、補助金に恒常的に依存する産業能力を維持することは、根本的に異なる取り組みである。</p>
+<p>日本の経済産業省は2026年、<a href="https://www.enecho.meti.go.jp/committee/council/basic_policy_subcommittee/2026/071/071_004.pdf">代替供給源から重要鉱物を調達する方が従来の供給源より高コストであり</a>、メーカーは供給元の切り替えにも費用を負担すると認めた。同省は調達先の切り替えを支援するための<a href="https://www.meti.go.jp/english/press/2026/0415_001.html">公的資金の投入</a>を提案しているが、継続的に生じる調達プレミアムをどう賄うかは示していない。</p>
+<p>最後に、政府介入には財政負担が固定化し、支援が恒久化するとともに、裁定取引が制約された分断市場が生まれるリスクがある。地政学的条件も変化し得る。中国の2026年4月の<a href="https://www.mee.gov.cn/zcwj/gwywj/202604/t20260408_1148459.shtml">サプライチェーン安全保障規則</a>は、サプライチェーンの安全保障が重大な脅威にさらされたり著しく損なわれたりした場合、中国の商業パートナーを差別的に排除する動きに対抗する権限を中国に与えている。逆に、外交合意によって中国からの供給へのアクセスが再開されれば、代替生産能力の資金調達を支えた事業上の前提が崩れる可能性もある。</p>
+<p>代替サプライチェーンの構築に取り組む生産者は、下流需要が実際に存在し、信頼できるものか、エンジニアリング能力や熟練オペレーター、技術などの産業基盤にアクセスできるか、また冗長性を持たせるための生産能力をどの規模で確保するかについて、厳格なデューデリジェンスを行わなければならない。さらに、生産性の向上によるにせよ、誰かが継続して支払う意思を持つ安全保障プレミアムによるにせよ、持続可能な操業採算を実現する道筋を確立する必要がある。政府支援を一時的なものとするのであれば、当初の戦略目標の達成後に支援を終了する、信頼に足る計画も必要だ。</p>
+<p>これは、米国や日本の資本を呼び込もうと競う、鉱業・加工分野の新興国・地域にとってとりわけ重要である。国内および地域の既存産業からの需要は、産業政策や貿易政策が変わり得る外国政府に依存するよりも、投資を支える持続性の高い基盤となる可能性がある。上流の生産に資金を投じる政府が、同時に、下流市場へのアクセスや投資、需要の見通しを不確実にする政策を進めることもある。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-334.html"><img src="images/334.jpg" alt="" loading="lazy"><span><span class="rel-t">オーストラリアは北を見ている。今こそ未来を見据えるべきだ</span><br><span class="rel-m">ASPI　登録 2026-12-18</span></span></a><a class="rel" href="article-338.html"><img src="images/338.jpg" alt="" loading="lazy"><span><span class="rel-t">会計上の調整ではAUKUSピラー1の費用未算定リスクは覆い隠せない</span><br><span class="rel-m">ASPI　登録 2026-12-18</span></span></a><a class="rel" href="article-333.html"><img src="images/333.jpg" alt="" loading="lazy"><span><span class="rel-t">中国・ニュージーランド・南米を結ぶ「サザン・リンク」が拡大</span><br><span class="rel-m">ASPI　登録 2026-12-18</span></span></a><a class="rel" href="article-328.html"><img src="images/328.jpg" alt="" loading="lazy"><span><span class="rel-t">豪州にとって、ホライズン・ヨーロッパは資金獲得ではなく戦略的優位を得る好機だ</span><br><span class="rel-m">ASPI　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/critical-minerals-supply-chains-must-be-commercially-viable/">https://www.aspistrategist.org.au/critical-minerals-supply-chains-must-be-commercially-viable/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
