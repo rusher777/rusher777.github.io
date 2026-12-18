@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>オーストラリアは北を見ている。今こそ未来を見据えるべきだ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>オーストラリアは北を見ている。今こそ未来を見据えるべきだ</h1>
+<p class="title-en">Australia is looking north. Now it must look to the future</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-18</span><span>原文 2026-12-18</span><span>Raelene Lockhorst</span><span>General</span></div>
+<img class="hero" src="images/334.jpg" alt="オーストラリアは北を見ている。今こそ未来を見据えるべきだ">
+<button class="fav-btn fav-btn-text" type="button" data-id="334" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>豪州北部の戦略的価値を高めるには、基地建設や軍事能力の取得だけでなく、人材・インフラ・産業・兵站・不可欠なサービスが連携する一体的な仕組みが必要である</li><li>燃料・肥料・エネルギー供給やサイバー脅威などの脆弱性は、国防軍が作戦を継続する能力と豪州が戦略的圧力に耐える力の双方に影響する</li><li>2027年に向けた優先事項は豪州北部の戦略的重要性に見合う実効的な能力を整えることであり、国防省・州政府・産業界・国際パートナーの連携強化が欠かせない</li></ul>
+<h2>オーストラリアは北を見ている。今こそ未来を見据えるべきだ</h2>
+<p>著者：レイリーン・ロックホースト掲載日：2026年12月18日原文：<a href="https://www.aspistrategist.org.au/australia-is-looking-north-now-it-must-look-to-the-future/">https://www.aspistrategist.org.au/australia-is-looking-north-now-it-must-look-to-the-future/</a></p>
+<p>2026年も終わりに近づき、オーストラリアが北部に戦略上の重点を置いていることが、ますます明らかになっている。2024年の統合投資計画は、同地域の防衛インフラ強化に向けた重要な土台を築いた。さらに、2026年の国家防衛戦略と統合投資計画は、豪州の将来の戦力態勢における北部の重要性を一段と強調した。しかし、豪州北部の戦略的重要性を高めるには、基地の建設や軍事能力の取得だけでは足りない。国防を支え、国家の強靱性を高め、インド太平洋における豪州の役割を維持するには、人材、インフラ、産業、兵站、不可欠なサービスが連携する一体的な仕組みが必要である。</p>
+<p>2026年を通じ、私の分析で繰り返し取り上げてきたのは、戦略的な目標と、それを実現するための現実的な要件との関係である。豪州北部は国防省の計画においてますます中核的な位置を占めているが、その構想を支える基盤は、国防省所管の施設や用地にとどまらず、はるかに広範に及ぶ。</p>
+<p>国防省所管の施設・用地は、重要な出発点である。2月に公表された<a href="https://www.aspistrategist.org.au/defence-sites-for-disposal-after-australia-audits-military-land-holdings/">国防省の土地保有監査</a>は、国防省が保有地をどう管理し、その戦略的価値をどう評価し、処分の判断を将来の能力要件とどう両立させるかについて、重要な論点を提起した。豪州の戦略上の重点が北へ移るなか、国防省用地の保有継続、処分、用地への投資をめぐる判断には、地理的により広く分散した戦力の所要を反映させなければならない。</p>
+<p>しかし、インフラは方程式の一部にすぎない。<a href="https://www.aspistrategist.org.au/this-doesnt-add-up-as-strategy-looks-north-defence-workforce-shifts-south/">人員体制</a>も同じく重要である。国防省は、地方拠点での人員増強を優先し、常勤要員と予備役を戦略上の優先事項を支えられるよう適切に配置する必要がある。北部の態勢は、それを運用し、整備し、支える人々がいなければ維持できない。</p>
+<p>備えと強靱性についても同じことが言える。今年のさまざまな動きは、重要なサプライチェーンが途絶した場合の豪州の脆弱性を浮き彫りにした。<a href="https://www.aspistrategist.org.au/australias-fuel-shock-reveals-a-system-without-a-centre/">燃料</a>や<a href="https://www.aspistrategist.org.au/just-like-fuel-fertiliser-supply-chains-are-a-hidden-vulnerability/">肥料</a>の供給上の脆弱性、エネルギー供給の安定性、重要インフラへの<a href="https://www.aspistrategist.org.au/the-new-cold-war-hacked-fridges-reveal-infrastructure-security-gaps/">サイバー脅威</a>は、いずれも国家安全保障に直結する。先週のウールワースへのサイバー攻撃は、デジタルシステムの混乱が物理的なサプライチェーンや必需品の供給に影響を及ぼし得ることを示した。食料安全保障は国内生産だけでなく、強靱な輸送網、エネルギー網、流通網にも依存している。こうした脆弱性は、豪州国防軍が作戦を継続する能力と、豪州が戦略的圧力に耐える力の双方に影響する。</p>
+<p>こうした課題は、豪州北部で特に顕著である。同地域の軍事作戦は、限られた数の輸送路、港湾、飛行場、エネルギー網、不可欠なサービスに依存している。<a href="https://www.aspistrategist.org.au/in-a-taiwan-war-forces-would-need-darwin-for-medical-support-were-not-preparing-it/">医療支援</a>も重要な検討事項である。地域紛争時に同盟国軍を支援するうえで北部が担い得る役割に見合う医療インフラ、医療人材、その支援を実際に提供するための体制が必要となる。インフラが存在するだけで備えが整っているとみなすことはできない。備えは計画し、実際に試し、維持し続けなければならない。</p>
+<p>北部の防衛をめぐっては、産業の重要性も高まっている。製造、整備、<a href="https://www.aspistrategist.org.au/send-the-data-centres-north/">データセンター</a>、それらを支えるインフラへの投資は、より強固な産業基盤の構築につながっている。しかし、能力を築くには個々の施設を整備するだけでは足りない。安定したエネルギー供給、熟練人材、安全性の確保されたサプライチェーン、輸送手段、継続的な需要が、企業が事業を立ち上げ、維持できるかどうかを左右する。国防投資は機会を生むものの、地域でどれほどの能力が育つかは、政府、産業界、より広範な経済の関係にかかっている。</p>
+<p><a href="https://www.aspistrategist.org.au/the-australian-armys-emerging-littoral-force-needs-a-northern-logistics-system/">兵站</a>は、こうした課題を結びつける。陸軍がより高い能力を備えた沿岸戦力へと移行すること、北部基地の整備、同盟国の活動拡大は、いずれも部隊を展開させ、補給し、活動を維持する地域の能力に対する要求を高めている。米海兵隊のローテーション展開の拡大と地域協力の深化は、相互運用性を高める好機となるが、それには輸送、整備、燃料、宿営、物資の配分・配送に関する実務上の取り決めが欠かせない。共通の戦略的意図は、組織や国の枠を越えて機能する仕組みによって支えられなければならない。</p>
+<p>これらは別々の課題ではなく、同じ戦略的作戦環境を構成する、相互に結びついた要素である。これはおそらく、今年、ASPIの<a href="https://www.aspi.org.au/programs/northern-australia-strategic-policy-centre/">北部オーストラリア戦略政策センター</a>を通じて行った調査から得られた、最も重要な教訓である。</p>
+<p>北部豪州に必要なのは、個別のプロジェクトの寄せ集めではなく、<a href="https://www.aspistrategist.org.au/northern-australia-needs-systems-thinking-not-more-standalone-projects/">システム全体を見渡す視点</a>である。燃料供給、輸送、整備の体制が伴わなければ、飛行場を改修しても効果は限られる。安定したエネルギー供給と十分な人材がなければ、産業投資は難航する。軍事インフラは、地域社会と経済活動を支える民間港湾、道路、通信網、各種サービスと切り離して機能させることはできない。</p>
+<p>2026年の国家防衛戦略と統合投資計画は、2024年に定められた投資上の優先事項を土台としつつ、地域全域で作戦を遂行し、戦力を維持し、事態に対応する豪州の能力をより重視している。次の段階では、投資判断を、より広範な作戦上の要件や地域開発と結び付ける必要がある。そのためには、国防省、各州・準州政府、産業界、国際的なパートナーの連携も強化しなければならない。豪州北部の戦略的価値は共有されており、それを支えるインフラや能力を整備する責任も同様に共有されている。</p>
+<p>2027年に向けた優先事項は、豪州北部の戦略的重要性に見合う実効的な能力を整えることである。人材、インフラ、産業、兵站は、相互に連携する一体的なシステムとして発展させなければならない。進捗は、必要なときに豪州が作戦を遂行し、戦力を維持し、事態に対応できるかどうかを基準に測るべきである。戦略の方向性は明確だ。今求められるのは、構想を実効的な能力に変え、北部を実際に機能させることである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-333.html"><img src="images/333.jpg" alt="" loading="lazy"><span><span class="rel-t">中国・ニュージーランド・南米を結ぶ「サザン・リンク」が拡大</span><br><span class="rel-m">ASPI　登録 2026-12-18</span></span></a><a class="rel" href="article-328.html"><img src="images/328.jpg" alt="" loading="lazy"><span><span class="rel-t">豪州にとって、ホライズン・ヨーロッパは資金獲得ではなく戦略的優位を得る好機だ</span><br><span class="rel-m">ASPI　登録 2026-12-18</span></span></a><a class="rel" href="article-327.html"><img src="images/327.jpg" alt="" loading="lazy"><span><span class="rel-t">オーストラリア、国際開発でAI活用を推進</span><br><span class="rel-m">ASPI　登録 2026-12-18</span></span></a><a class="rel" href="article-317.html"><img src="images/317.jpg" alt="" loading="lazy"><span><span class="rel-t">ミサイルを軸とする海洋拒否戦力を支えるオーストラリアの目標情報ネットワーク</span><br><span class="rel-m">ASPI　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/australia-is-looking-north-now-it-must-look-to-the-future/">https://www.aspistrategist.org.au/australia-is-looking-north-now-it-must-look-to-the-future/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
