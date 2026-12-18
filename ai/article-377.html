@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AI基金が科学的ブレークスルーを加速する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AI基金が科学的ブレークスルーを加速する</h1>
+<p class="title-en">AI fund accelerates scientific breakthroughs</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-18</span><span>原文 2026-12-18</span><span></span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="377" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Google.orgが研究活性化基金を設立し、AI生成仮説の物理的検証に資金・計算資源・ツールを提供する</li><li>支援先はインペリアル・カレッジ・ロンドン、ペンシルベニア大学、MITなど9組織で、がんから作物多様性まで対象は多岐にわたる</li><li>Co-ScientistのGeminiモデルは肝疾患で瘢痕化反応の91％阻害など、既に現実世界の成果を示している</li></ul>
+<p>Google.orgは新しい研究活性化基金を設立している。科学者が仮説から現実世界の発見へより速く進めるよう支援するためである。Googleの最も高性能な人工知能（AI）モデルと科学エージェントを、慈善的な資金提供と組み合わせる。</p>
+<p>ほとんどの科学的ブレークスルーは大胆なアイデアから始まる。しかし研究者は、単一の理論を検証する前に、学術論文を精査し、仮説や実験の道筋を議論することに数か月、あるいは数年を費やすことが多い。Co-ScientistやGoogle Antigravityのような科学的エージェント型ハーネスにおける私たちのGeminiモデルが、科学者が複雑な仮説をはるかに速く生成するのを助けるようになるにつれ、新たなボトルネックが生じている。実験室での実験に利用できる資源が限られていることである。その検証のギャップを埋めるのを助けるため、私たちは研究者に計算資源、テクノロジー、資金を提供している。野心的なAI支援のアイデアを現実世界の実験へと変えられるようにするためである。</p>
+<h2>AIを活用するイノベーターを支援する</h2>
+<p>本日、私たちは9つの組織を発表する。これらの組織は、AIが生成した仮説を実験的に検証し、世界で最も緊急な科学的課題の一部に対処するため、資金、計算資源、ツールへのアクセスを受ける。</p>
+<ul><li><strong>インペリアル・カレッジ・ロンドン</strong>は、一部のヒト細胞がタバコの煙や大気汚染に含まれる発がん性物質に対してより脆弱である理由を調査している。がんリスクを形作る生物学的メカニズムを解明することを目指している。</li></ul>
+<ul><li><strong>Alliance Bioversity InternationalおよびCIAT</strong>は、AIを用いてバナナを致死的な土壌菌に対して脆弱にする植物遺伝子を特定している。その後、遺伝子編集を用いて、病害抵抗性のあるバナナ植物の生産を探求している。</li></ul>
+<ul><li><strong>ペンシルベニア大学</strong>は、AIを用いて新しい遺伝的命令を迅速に設計している。患者の免疫細胞が治療困難な固形腫瘍を標的とし攻撃するのを助ける可能性があるものである。</li></ul>
+<ul><li><strong>顧みられない疾病のための新薬イニシアチブ（Drugs for Neglected Diseases initiative、DNDi）</strong>は、AIを用いて寄生虫に共通する弱点を解明している。若い虫と成虫の両方を死滅させる治療法を見つけることを目指している。</li></ul>
+<ul><li><strong>ブリガム・アンド・ウィメンズ病院</strong>と<strong>ベス・イスラエル・ディーコネス医療センター</strong>は、AIモデルと実験室での実験を組み合わせている。集中力を高め、脳のエネルギーを増強し、必要な睡眠を減らす、非刺激性の潜在的な治療法を見つけるためである。</li></ul>
+<ul><li><strong>マサチューセッツ総合病院</strong>のゲノム医学センターとMGB Neuroscience Instituteは、AIを用いて薬剤を特定している。実験室で培養した脳細胞における有害なタンパク質の蓄積を除去できる可能性があるものである。希少で致死的な小児脳疾患であるアレキサンダー病の治療を目指している。</li></ul>
+<ul><li><strong>マサチューセッツ工科大学（MIT）</strong>は、AIを用いてより持続性の高いmRNA療法を設計している。低温保管の要件をなくせる可能性がある。これにより、命を救うワクチンや治療法を世界中に届けやすくなる。</li></ul>
+<ul><li><strong>国際ポテトセンター（International Potato Center、CIP）</strong>は、AIが設計した保管システムを検証している。試験管内（in vitro）のサツマイモ植物をより高い温度で保存するためである。維持コストを半分に削減し、重要な作物の多様性を保護できる可能性がある。</li></ul>
+<h2>実験室における新しいタイプのパートナーから恩恵を受ける</h2>
+<p>研究において、確信度の高い仮説を生成することは戦いの半分にすぎない。真の試練は物理的な検証である。これは信じられないほどコストがかかり、時間がかかり、リスクの高いプロセスとなり得る。</p>
+<p>エージェント型AIは、それを変えるのを助けることができる。AIを科学的方法に直接統合することで、研究者は動的な協働者を得る。アイデアからブレークスルーへより速く進むのを助ける存在である。分野や膨大なデータセットを横断して洞察をつなげ、実験室に時間や資金を投資する前に大胆な仮説を検証するのを助ける。</p>
+<p>エージェント型ハーネスにおける私たちの最新のGeminiモデルは、研究パートナーとして機能できる。科学者と共に働き、複雑な仮説を生成し洗練させる。革新的な研究者がこれらのツールを手にするとき、生物医学、気候の持続可能性、材料科学といった重要な分野における発見のペースを劇的に加速できる。私たちはすでに、科学者が私たちのAIモデルを活用して現実世界の成果を届けているのを見ている。</p>
+<ul><li><strong>肝疾患を標的とする：</strong> 初期の実験室検証では、Co-ScientistにおけるGeminiモデルが、代謝性肝疾患と闘うために転用できる既存の薬剤の組み合わせを特定するのを助けた。予測された治療法は、実験室で培養した組織モデルにおいて、肝疾患に関連する瘢痕化反応の91％を阻害することに成功した。</li></ul>
+<ul><li><strong>筋萎縮性側索硬化症（ALS）を理解する新しいアプローチを切り開く：</strong> Co-Scientistは、研究者が複雑な文献を迅速に読み解き、ALSを標的とする新しい治療法の開発に役立つ可能性のある洞察を生成するのを助けている。</li></ul>
+<ul><li><strong>感染症の背後にある手がかりを発見する：</strong> 研究者は、Co-ScientistにおけるGeminiモデルを用いている。病原体が種を越えて跳躍し、敗血症のような重篤な疾患を引き起こすときに分子レベルで何が起こるかを理解し、これらの感染症が危険になるのを防ぐ新しい方法を見つけるためである。</li></ul>
+<h2>今後の展望</h2>
+<p>科学的進歩は、世界への理解を広げることに人生を捧げてきた研究者の情熱と粘り強さの上に築かれている。</p>
+<p>未来を見据えるとき、私たちの希望は、先進的なAIが研究者が既存の情報を整理するのを助けるだけにとどまらないことである。現在の理解を超えた先にあるものを解明するのを助けることである。科学者に型破りなアイデアをこれまで以上に速く探求するツールを与えることで、私たちは、実験室における好奇心のひらめきと、人間の健康を改善し、世界の食料システムを強化し、地球を保護する現実世界のブレークスルーとの距離を縮めるのを助けることができる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-378.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">バイオメディシン向けEmbeddingGemmaを発表</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-379.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">アーティストが2026年に創造ツールについて教えてくれたこと</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-344.html"><img src="images/344.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Titaniumでフロンティア・サイバー防御を前進させる</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-343.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Google Earth AIを感染症アウトブレイクへのレジリエンスに応用する</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/">https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
