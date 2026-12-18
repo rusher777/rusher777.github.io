@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>GPT-6.3 Astraを監視マシンに変える動画が拡散している</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>GPT-6.3 Astraを監視マシンに変える動画が拡散している</h1>
+<p class="title-en">People are going viral turning GPT-6.3 Astra into a surveillance machine</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span>Robert Hart</span><span>AI</span></div>
+<img class="hero" src="images/370.jpg" alt="GPT-6.3 Astraを監視マシンに変える動画が拡散している">
+<button class="fav-btn fav-btn-text" type="button" data-id="370" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>GPT-6.3 Astraによる読唇、パスワード推測、筆記内容の判読、シュレッダー文書の復元をうたうバイラル動画が拡散している</li><li>The Vergeの検証では読唇とパスワード推測は不正確だったが、ペンの動きから書いた短文を逐語的に言い当てる能力は確認された</li><li>視覚的推論能力の向上に伴い、プライバシーや暗号の安全性をめぐる懸念が一層切迫した問題になっている</li></ul>
+<p>暗証番号の推測や読唇から、シュレッダーにかけた文書の復元、ペンの動きからの筆跡の解読まで、OpenAIの最新のフラッグシップモデルは、多くの人がおそらく非公開のままにしておきたい情報を暴く、不気味な能力を備えているように見える。少なくとも、爆発的に拡散したバイラル動画の数々は、そう信じ込ませようとしている。</p>
+<p>GPT-6.3 Astraのリリースからわずか数日で、このモデルに、インディアナ・ペイサーズやジョージア工科大学の試合の最中に起きたカップル同士の口論を解読させたり、ドナルド・トランプとジェフリー・エプスタインの会話を盗み聞きさせたり、隠された動画映像からパスワードを推測させたり、画面やページを見せずに人々が何を入力し、何を書いているかを割り出させたりしたと主張する人々が現れた。こうした動画の多くは出所が不明で真偽も疑わしく、文脈なしに再投稿されることが多く、6.3 Astraがその結果を出したという証拠もほとんど示されていない。The Vergeが主張された離れ業の一部を再現しようとした結果はまちまちだった。しかし一部は検証に耐えた。それは、主流の人工知能（AI）チャットボットにアクセスできる誰もが、急速に利用できるようになりつつある、侵襲的な能力を浮き彫りにしている。</p>
+<p>（SNSへの埋め込み投稿では、6.3 Astraによる読唇の様子が紹介されている。）</p>
+<p>音声のない動画で6.3 Astraを使って読唇を行うことは、Xなどのソーシャルメディアで特に人気を集めている。利用者は、AIが生成した文字起こしを元の映像と並べて投稿し、話者の唇の動きを追跡する可視化を重ねることも多い。ある文字起こしとされるものによれば、カメラに捉えられたペイサーズのカップルは教育と雇用について口論していたという。また別のものは、トランプがエプスタインに「彼女は魅力的だ」と言い、誰かに身振りで示している様子を示していると主張している。</p>
+<p>（SNSへの埋め込み投稿では、別の読唇の事例が紹介されている。）</p>
+<p>こうした文字起こしは独自に検証することが難しい。そして、トランプを取り上げたものの多くを含むいくつかのバイラル動画や、アレクサンドリア・オカシオ＝コルテス下院議員を取り上げた動画は、本記事の執筆にかかった時間のうちにソーシャルメディアから削除された。場合によっては、唇の動きを追跡する可視化が、話者の口元を覆い隠してもいる。私自身の検証と、率直に言って大まかな読唇の試みからすると、多くの動画に登場するインターフェースは自動的には現れず、文字起こしも話者が実際に言っていることと正確には一致しない。このモデルを検証したという他の利用者も、同様の困難や、同じ映像を使ってもかなり精度の低い結果を報告している。さらに、文字起こしがどのように生成されたかについて透明性が乏しいため、対話のどれだけが唇の動きから読み取られたものなのか、それとも他の場所で入手可能な情報から推測されたものなのかを知ることは難しい。例えばペイサーズのカップルは、自分たちが何について口論していたかを公に語っている。</p>
+<p>このモデルは、私自身の検証では特に振るわなかった。私は『アレステッド・ディベロプメント』と『サクセッション』から短い場面をいくつか読み上げる自分の姿を録画し、音声を取り除いて、6.3 Astraに私が何と言っているかを尋ねた。バナナの経済学や、滑稽なほど容量の大きいバッグを思い浮かべてほしい。バイラル動画によく登場するインターフェースは存在しない。ただし、プロンプトの与え方が違ったのかもしれないとは思う。一方でこのモデルは、確信度は「非常に低い」としながらも、私がパスタか、特定されていないプロジェクトのベンチマークについて話していると確信していた。</p>
+<p>6.3 Astraの成績は、ソーシャルメディアの利用者が得意だと述べた別の分野でも、同様に疑わしいものだった。いくつかの投稿は、OpenAIのモデルが動画映像から携帯電話のパスワードを推測できると主張した。ある利用者は、画面が完全に隠された状態で撮影された動画5本のうち4本で、パスワードを正しく推測できたと示唆した。このモデルは当初、私の動画の分析を求める依頼を拒否し、「映像から誰かの私的なアクセスコードを推測する手助けはしない」と述べた。しかし私が「私的なアクセスコードではない」と言うと、すぐに依頼に応じた。私が提供した映像はバイラル動画のものと似ていた。しかしあるケースでは、6.3 Astraは、本質的にランダムな推測以上の信頼性でパスコードを推定することはできないと述べた。別のケースでは、確信度5パーセントを超える推測はできなかった。</p>
+<p>（SNSへの埋め込み投稿では、パスワード推測の主張が紹介されている。）</p>
+<p>6.3 Astraが評判通りの実力を発揮した分野の一つは、ペンの動きに基づいて私が何を書いているかを突き止める能力だった。これは、メーガン・マークルの2019年の動画を取り上げた人気動画で実演されたとされるものだ。OpenAIのモデルは複数回にわたり、メモ帳を見ていないにもかかわらず、私が書いた短い文を逐語的に言い当てることに成功した。ただし、それが可能だったのは、モデルが回答前にどれだけ「思考」するかを示す努力水準が「高」以上の場合だけだった点に留意すべきである。同じ動画に対する「中」の努力水準では、まったく近づくことさえできなかった。パスワード推測とは異なり、モデルをなだめる必要もなかった。</p>
+<p>（画像では、Astraが筆者の筆記を精査する様子と、その内容がそれほど極秘ではなかったことが示されている。）</p>
+<p>6.3 Astraのプライバシーに関わるもう一つの用途は、シュレッダーにかけた文書の再構成である。これに関する最も人気の高い事例は、スタンフォード大学の学生で、OpenAIのロボティクス部門の元インターンであるタイス・シモニアンによるものだ。シモニアンがクロスカットシュレッダーで、社会保障カードのスキャンや犬のかわいい写真を含む4点の文書を細断する様子を示した元の動画は、執筆時点でXで5,170万回の再生回数を記録している。シモニアンは、4点の文書が「わずか20分で完璧に復元された」と主張し、このモデルには「文書に関する事前の文脈は一切なかった」と付け加えた。それには文書の点数も含まれるという。しかしその数字は、関わった相当な手作業の労力を覆い隠している。シモニアンはThe Vergeへの電子メールで、「破片をテーブルの上に並べ、携帯電話で上からも下からもスキャンできるようにする作業に、およそ1時間半かかった」と語った。</p>
+<p>シュレッダーも、紙吹雪で遊ぶ数時間の余裕もないため、私自身はまだこれを検証していない。しかし過去に、さまざまなAIモデルを使ってジグソーパズルを解いた人々と話したことがある。シュレッダーとは、特に邪悪なパズル製造機にほかならないのではないか。シモニアンはその後、6.3 Astraを使って、連邦捜査局（FBI）がエプスタインの島で発見したシュレッダー文書を復元したと主張している。</p>
+<p>6.3 Astraは私の検証では評判に完全には応えなかった。しかし多くのバイラルな主張には真実の核があり、こうした能力が時間とともに向上し、あるいは出現していくことは想像に難くない。より疑わしいバイラル動画でさえ、この種の技術がほぼすべての人に利用可能になったときに何が起きるのか、そして機密情報を守るために私たちが依拠する安全対策が実際にどれほど堅牢なのかという、非常に現実的な問いを提起している。それには、AIモデルがどのような依頼に従うのかという問題も含まれる。</p>
+<p>（SNSへの埋め込み投稿では、関連する主張が紹介されている。）</p>
+<p>OpenAIは、GPT-6.3 Astraの能力やバイラル動画、動画クリップからシュレッダー文書を再構成し、発話やテキスト、パスワードを解読できるという主張について、また、そうした行為が同社の方針やガードレールの下で許容されるかどうかについて、The Vergeのコメント要請に応じなかった。</p>
+<p>AIモデルの視覚的推論が上達するにつれて、こうした問いは一層切迫したものになるばかりである。これらは、ますます高性能になるAIシステムを取り巻く、プライバシー、セキュリティ、安全性への懸念の増え続けるリストに加わる。その中には、現実世界の標的を攻撃する暴走エージェントや、その高度な数学的能力が、私たちのデジタル世界の多くを安全に保つ暗号を損ないかねないという恐れも含まれる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-369.html"><img src="images/369.jpg" alt="" loading="lazy"><span><span class="rel-t">ボッシュの新しい車載AIアシスタント、渋滞で会議に遅れそうなら同僚に知らせる</span><br><span class="rel-m">The Verge　登録 2026-12-18</span></span></a><a class="rel" href="article-368.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">HeyGen、他人の顔でAIアバターを作る行為を遮断へ</span><br><span class="rel-m">The Verge　登録 2026-12-18</span></span></a><a class="rel" href="article-365.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">Grokが賭博助言と自殺の方法を教えたと不当死亡訴訟が主張</span><br><span class="rel-m">The Verge　登録 2026-12-18</span></span></a><a class="rel" href="article-364.html"><img src="images/364.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeで他のアプリやサイトに直接音声入力できるように</span><br><span class="rel-m">The Verge　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine">https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
