@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>広がるジェンスン・フアン氏のスキャンダル：時系列で追う</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>広がるジェンスン・フアン氏のスキャンダル：時系列で追う</h1>
+<p class="title-en">The unfolding Jensen Huang scandal: a timeline</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span>Amanda Silberling</span><span>Artificial Intelligence</span></div>
+<img class="hero" src="images/363.jpg" alt="広がるジェンスン・フアン氏のスキャンダル：時系列で追う">
+<button class="fav-btn fav-btn-text" type="button" data-id="363" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>フアン氏は不倫を認めてエヌビディアCEOを辞任したが、その後トランプ大統領の介入を受けて復帰した。経緯と議会証言を時系列で整理する。</li><li>不倫相手の一人とされるメガスピード幹部アリス・フアン氏を米当局は中国のスパイと疑い、同社によるエヌビディア製チップの中国への流用疑惑と結び付いている。</li><li>2026年12月16日、フアン氏は議会の非公開聴聞で、外国人とのさらなる不倫を認めた。従来の証言との整合性が問われている。</li></ul>
+<p>エヌビディアの共同創業者で最高経営責任者（CEO）のジェンスン・フアン氏は、最近まで、オープンAIのサム・アルトマン氏やスペースXAIのイーロン・マスク氏のような人工知能（AI）分野の指導者たちほど、物議を醸しやすい人物ではなかった。しかし、業界の重鎮である63歳のフアン氏は2026年、40年連れ添った妻を裏切ったことを認めた。その不倫は、米国の国家安全保障に影響を及ぼしかねないものである。</p>
+<p>米当局は、フアン氏の不倫相手の一人であるメガスピード幹部アリス・フアン氏が、北京へ情報を流してきた中国のスパイであるとみている。（中国国籍のアリス・フアン氏は、ジェンスン・フアン氏とは血縁関係はない。）</p>
+<p>メガスピードはシンガポールに拠点を置くAIインフラ企業である。過去2年間に48億ドル相当のエヌビディア製チップを購入したと報じられている。米国とシンガポールは以前、同社がチップを中国と違法に共有しているのではないかとの疑いでメガスピードを捜査した。ニューヨーク・タイムズ紙が報じたところによれば、その後、連邦捜査は司法省が引き継いだ。</p>
+<p>事態は突然、転機を迎えた。タイムズ紙が、エヌビディアで働いていた5人の話として、フアン氏が同社のヘルスケア担当副社長で直属の部下であるキンバリー・パウエル氏とも婚外関係にあったと報じたのである。エヌビディア、フアン氏、パウエル氏はこの報道を確認していない。タイムズ紙の記者から連絡を受けたフアン氏は、「私に直接話すべきではないと思う」と述べたと報じられ、その後電話を切った。</p>
+<p>翌朝までに、フアン氏は33年前に共同創業した会社のCEOではなくなっていた。その日の午後遅く、ロイターがもう一つの衝撃的な報道を放った。フアン氏には、名前の明かされていない別のエヌビディア社員との、さらなる婚外関係があったとする内容である。</p>
+<p>それから2週間もたたないうちに、フアン氏はエヌビディアのCEOに復帰した。ドナルド・トランプ大統領が個人的に介入し、同氏を擁護したためである。</p>
+<p>米国と中国は、最も先進的なAIインフラを構築しようと激しい技術軍拡競争に陥っている。その結果は各国の経済の将来、軍事力、革新の能力を左右しうる。エヌビディアは、AI開発を加速するために不可欠なAIチップの世界最大級のメーカーの一つとして、この競争において価値がある。しかし米国企業であるエヌビディアは、最も強力なチップを中国の主体へ販売することについて、政府の規制に直面している。</p>
+<p>論争が広がる中、私たちは最も関連の深い出来事を逆時系列のタイムラインに整理し、最新情報を届ける。</p>
+<h2>2026年12月16日：フアン氏、外国人とのさらなる不倫を明らかにする</h2>
+<p>ジェンスン・フアン氏は、連邦議会議事堂での非公開聴聞で、これまでに認めていたよりも多くの不倫を認めた。ニューヨーク・タイムズ紙の報道によれば、台湾にいた女性や、少なくとももう一人の外国人女性が含まれる。</p>
+<p>フアン氏がこの情報を明らかにしたことで、同氏の従来の証言に疑問が生じている。同氏は、2023年1月以降、アリス・フアン氏のほかに外国人と不倫はしていないと主張していたためである。しかし、フアン氏の弁護士ジョン・フィッシャー氏は声明で、この発言は正確であると述べた。</p>
+<p>現時点では、フアン氏の他の不倫相手が外国の情報機関とつながりを持つことを示すものはない。</p>
+<p>一方、エヌビディアでは、ロリー・ケレハー氏という幹部が、フアン氏と不倫関係にあったとされるヘルスケア担当副社長キンバリー・パウエル氏の職務を引き継いだ。ブルームバーグによれば、パウエル氏は自主的な休職中である。</p>
+<h2>2026年12月10日：フアン氏、エヌビディア製チップの流用を止める計画を説明する</h2>
+<p>今月3回目となる議会への出席で、フアン氏は将来のチップ流用を抑えるためのエヌビディアの計画を詳しく述べた。</p>
+<p>下院情報委員会との非公開ブリーフィングに向けた冒頭発言で、フアン氏は、同社が「エヌビディアのAIインフラを提供する際に、エンドツーエンド（端から端まで一貫した）のコンプライアンス事業モデルを採用する」と述べた。これは、同社がクラウド事業者に対し、個別の部品ではなく、完全なコンピューターシステムを供給することを意味する。</p>
+<p>フアン氏によれば、こうした変更は、同社が自社技術がどこに配備されているかを把握する助けになる。エヌビディアは、クラウド顧客が安全基準を守っているかを確認するため、物理的な安全確認も行う。</p>
+<p>エヌビディアが以前に述べたとおり、同社は今後、米国以外のすべてのネオクラウド顧客に対し、「フリート・インテリジェンス」ソフトウエアの使用も求める。これは、配備後のグラフィックス処理装置（GPU）の活動を追跡するオープンソースの監視プログラムである。</p>
+<h2>2026年12月8日：米国、エヌビディア製GPUをメガスピードへ流したとして3人を起訴する</h2>
+<p>ニューヨークの連邦検察は、エヌビディア製GPUを中国で使うためにメガスピードへ流したとして、3人を起訴した。この企ては、エヌビディアが2025年2月にメガスピードを供給保留（サプライヤーホールド）の対象とした後に始まったとされる。</p>
+<p>起訴状によれば、この3人は、米国の輸出管理に違反してメガスピードへ販売する意図で、約25億ドルのサーバー機器を購入した。</p>
+<p>「私たちは、この件に関する米国政府と法執行機関の活動を助けるため、協力している」。エヌビディアは声明でこう述べた。</p>
+<h2>2026年12月3日：フアン氏の公開の上院証言は混乱する</h2>
+<p>上院銀行委員会におけるフアン氏の公開聴聞は、うまくいかなかった。</p>
+<p>エヌビディアのCEOは、答えが分からないと言って質問をかわし続け、議員たちの忍耐を試しているように見えた。自らの米国のセキュリティクリアランス（機密情報へのアクセス資格）についてさえ、同氏は驚くほどの無自覚ぶりを示し、自らの信用を傷つけた。聴聞を通じて何度も、上院議員たちはフアン氏に、同氏が宣誓の下にあることを思い起こさせた。嘘をつけば偽証罪で有罪になりうるという意味である。しかし、ほとんどの場面でフアン氏は単に「覚えていない」と答えた。</p>
+<p>「あなたは、連邦の安全保障当局者への自らの関係の開示も、自分のセキュリティクリアランスの水準さえも、思い出せなかった」。ピート・リケッツ上院議員（共和党、ネブラスカ州選出）は聴聞でフアン氏にこう語った。「あなたは、中国軍がエヌビディア製チップを使っていることを知らないと主張する。あなたは、中国の情報機関があなたの技術を標的にしていたことに気付いていなかったと主張する……あなたは何年も、中国のチップ産業と、なぜそれがエヌビディアの技術を必要とするのかを私たちに語ってきた。しかし、共産主義の中国がもたらす脅威については、驚くほどほとんど何も知らないようだ」</p>
+<h2>2026年12月1日：フアン氏、下院外交委員会と中国特別委員会の委員長らとの非公開聴聞で証言する</h2>
+<p>フアン氏は、中国のスパイとされる人物との関係が暴露されて以来、初めて連邦議会議事堂に姿を見せた。同氏は国家安全保障上の違反を否定し、不倫相手のアリス・フアン氏がスパイとされていたことを知らなかったと述べた。また、中国へチップを販売することが、米国がAI競争を主導することを確実にするための最善の戦略であるという自らの立場を擁護した。</p>
+<p>「米国の供給者を制限すれば、ファーウェイのような企業に、規模を築き、我々のものと競合する技術や標準を開発し、中国の影響力を世界中に広げるための、保護された国内市場を与えることになりかねない」。フアン氏は議会証言の中でこう書いた。この証言は、聴聞が始まる直前に公表された。</p>
+<p>聴聞はほぼ12時間続いた。しかし、議員たちはフアン氏に重要な情報を開示させることに苦労した。下院外交委員長のブライアン・マスト氏（共和党、フロリダ州選出）は、CEOが基本的な質問にさえ「知らない」や「覚えていない」と答え続けたとして、フアン氏の「意図的な無知（willful blindness）」を非難した。フアン氏には、この証言に備えるために27日間があった。</p>
+<h2>2026年11月30日：エヌビディアがダメージコントロールに動く</h2>
+<p>エヌビディアは、国家安全保障とコンプライアンスのプログラムを作り替えることで、信頼の再構築を図っている。同社は、最高コンプライアンス責任者や最高セキュリティ責任者を含む、新しい経営幹部（Cスイート）レベルの役職を設けると発表した。また、米国以外のすべてのネオクラウド顧客に対し、「フリート・インテリジェンス」ソフトウエアの使用を求める。これは、配備後のGPU活動を追跡するためにエヌビディアが5月に投入したオープンソースの監視プログラムである。</p>
+<p>しかし、エヌビディアはまだ窮地を脱したとは言い難い。フアン氏はCEOに復帰したとはいえ、中国へ向かう輸出管理対象のエヌビディア製チップについて何を知っていたか、議会で証言しなければならない。</p>
+<h2>2026年11月27日：エヌビディアのブラックウェルAIチップが、アリス・フアン氏とつながりのある上海のデータセンターで見つかったと報じられる</h2>
+<p>ブルームバーグは、スパイの疑いがあるアリス・フアン氏とつながりのある上海のデータセンター「長江デルタプロジェクト」が、エヌビディアの最も強力な製品の一つであるGB300 NVL72ラックを保有していると報じた。</p>
+<p>フアン氏はかつて、こうしたサーバーラックは密輸するには大きすぎると述べたことがある。重量が3300ポンド（約1500キログラム）を超えることがあるためである。</p>
+<p>台湾のAI企業ギガバイトは後に、出荷記録をたどったところ、こうしたAIサーバーは2025年に当初マレーシアへ納入されていたことが分かったと述べた。</p>
+<h2>2026年11月24日：フアン氏、さらに多くの不倫を認める</h2>
+<p>ウォールストリート・ジャーナル紙の報道によれば、フアン氏は復帰前の取締役会との会話で、以前に報じられていたよりも多くの婚外関係を認めた。</p>
+<p>フアン氏は復帰時に、タウンホールミーティングでスタッフに謝罪した。また、毎日90分間、セラピーを受けていると述べた。</p>
+<h2>2026年11月23日：エヌビディア、フアン氏をCEOに復帰させる</h2>
+<p>エヌビディアの取締役会は月曜日、ジェンスン・フアン氏が同社のCEO兼社長としてエヌビディアに復帰すると述べた。</p>
+<p>この予想外の展開は、その同じ取締役会が投資家に対し、フアン氏を復帰させる計画はなく、恒久的な後継者を特定するためにエグゼクティブサーチ会社を雇ったと保証した、わずか数日後のことである。</p>
+<p>エヌビディアがフアン氏の復帰を発表する数時間前、セマフォーは、フアン氏の友人であり同盟者であるトランプ大統領が、フアン氏の復帰を推すためにエヌビディアの取締役会の会議に個人的に電話で参加したと報じた。</p>
+<p>トランプ氏は後に、自らのソーシャルメディアプラットフォーム「トゥルース・ソーシャル」で、「米国政府には、ジェンスンのエヌビディアへの復帰が国家安全保障に何らかのリスクをもたらすと信じる理由はない」と主張した。</p>
+<p>フアン氏は依然として、12月1日に下院の3つの委員会との非公開の会話で証言する見通しである。また、12月3日には上院銀行委員会に姿を見せ、公開で証言する予定である。</p>
+<h2>2026年11月17日：エヌビディアが好調な四半期決算を発表し、フアン氏を復帰させる計画はないと述べる</h2>
+<p>エヌビディアは火曜日、四半期決算を発表した。売上高は1158億ドルで、前年同期比103％増となり、ウォールストリートの予想を上回った。フアン氏が関与しない同社が直面する不確実さにもかかわらず、暫定CEOのコレット・クレス氏は、通年の売上高も予想を上回る軌道にあると述べた。同社は2028会計年度の見通しを引き上げる計画も示した。この予想外の指導部交代が同社の軌道の妨げにはならないという自信を示すものである。</p>
+<p>「私たちには、世界水準の複数年にわたるロードマップを持つ、地球上で最高の技術者がいる」。クレス氏はこう述べた。「事業の観点からは、通常どおりである。私たちは顧客と関わり、供給者やパートナーとも関わってきた。彼らは皆、私たちを100％支持している」</p>
+<p>エヌビディア会長のハーベイ・C・ジョーンズ氏は、同社がフアン氏の復帰を検討していないことを確認した。クレス氏はまた、エヌビディアは今後、中国でH200チップを販売しないと述べた。これにより、先進チップの対中販売禁止における物議を醸す抜け穴への同社の関与は終わる。</p>
+<h2>2026年11月17日：フアン氏、復帰を求める声の「殺到」を見ると述べ、CEOに復帰できれば「光栄だ」と述べる</h2>
+<p>ジェンスン・フアン氏は、1週間以上前に婚外関係を認めて以来、初めての公開声明を発表した。</p>
+<p>「退任以来、私は、エヌビディアの従業員、投資家、事業パートナー、顧客から、CEOに復帰するよう求める声が殺到するのを見てきた。複雑な技術、市場、競争、地政学の力学を同社が乗り切る中、多くの人が引き続き私に直接連絡を取っている。エヌビディアは一世代に一度の会社である。取締役会が、私の復帰が株主、従業員、会社、そして米国の最善の利益になると判断するならば、私はこうした声に応え、CEOに復帰することを光栄に思う」。同氏はこう書いた。</p>
+<p>テクノロジー業界におけるフアン氏の同僚の多くが、同氏の復帰を求めてきた。イーロン・マスク氏、アンドゥリル創業者のパーマー・ラッキー氏、Yコンビネーター社長兼CEOのギャリー・タン氏が含まれる。</p>
+<p>過去1週間、私は友人、業界の同僚、そして会ったことのない人々からの愛情と支援に圧倒されてきた。私の家族と私に優しさを示してくれたすべての人に感謝する。それは私にとって何より大切なことだ。私は53年前に米国に来た。そして、……になることは――ジェンスン・フアン氏（@JensenHuang）、2026年11月17日。（訳注：引用された投稿は原文でも途中で途切れている。）</p>
+<h2>2026年11月13日：フアン氏は後継者コレット・クレス氏に自信がなかった。報道はフアン氏を「打ちのめされた」姿と描写する</h2>
+<p>フアン氏のエヌビディア辞任の衝撃と深刻さを示す報道が、さらに続々と出てきている。</p>
+<p>ブルームバーグは、水曜日の夜に自らの役職を明け渡すまでに、フアン氏は「打ちのめされ、粉々になり、伝説的なエネルギーは枯渇した」ように見え、「どうでもいい」や「気にもしない」といった言葉を口にしていたと報じた。</p>
+<p>これとは別に、ウォールストリート・ジャーナル紙は、フアン氏が自らの最高財務責任者（CFO）であり現在の暫定CEOであるコレット・クレス氏を批判していたと報じた。フアン氏はこの夏のあるプレゼンテーションの際、クレス氏を「ヘッドライトに照らされた鹿のようだ」と表現したと言われる。また、クレス氏を、戦略や意思決定を導く助けにはならない人物だと表現していた。</p>
+<h2>2026年11月12日：民主党がエヌビディアの調査を開始する。フアン氏とハワード・ラトニック商務長官が上院銀行委員会での証言を求められる</h2>
+<p>商務長官ハワード・ラトニック氏へ送られた厳しい書簡で、リチャード・ニール下院議員（民主党、マサチューセッツ州選出）とロン・ワイデン上院議員（民主党、オレゴン州選出）は、トランプ政権がエヌビディアの対中チップ販売をどう扱ったかを調査すると述べた。特に、フアン氏と中国のスパイとされる人物との関係についてトランプ氏が説明を受けた後の扱いを問題視した。</p>
+<p>書簡はこう述べる。「［ラトニック氏］とトランプ大統領はこの情報について説明を受けたと報じられたにもかかわらず、政権はこの明白な国家安全保障上の脅威を認める様子はなかった。それどころか、フアン氏の危うい関係を昨秋に知ったと報じられたにもかかわらず、トランプ大統領は2025年12月に、輸出売上の分け前と引き換えに、エヌビディアが先進的なH200 AIチップを中国へ販売することを許可した」</p>
+<p>同じ日の夕方、ティム・スコット上院議員（共和党、サウスカロライナ州選出）は、フアン氏とラトニック氏の両氏に上院銀行委員会で証言するよう求めた。</p>
+<p>「米国民は答えを得る権利がある」。スコット氏はXにこう書いた。</p>
+<h2>2026年11月12日：フアン氏には別のエヌビディア社員との3番目の不倫があった、とロイターが報じる</h2>
+<p>フアン氏がすでにエヌビディアから追われた後も、私たちは前CEOに関する、さらに不利な主張を学び続けた。ロイターによれば、フアン氏には、名前の明かされていない別のエヌビディア社員との3番目の不倫があった。</p>
+<h2>2026年11月12日：ジェンスン・フアン氏が辞任し、CFOコレット・クレス氏が暫定CEOに指名される。フアン氏は議会で証言することに同意する</h2>
+<p>エヌビディアは、取締役会が水曜日にフアン氏の辞任を受け入れたと述べた。同社の現在のCFOであるコレット・クレス氏が、CFOとしての職務を果たし続けながら、暫定CEOを引き継ぐ。エヌビディアは、フアン氏の恒久的な後継者を決めるために、より大規模な選考を行う見通しである。</p>
+<p>スクエア・ウェーブ・ベンチャーズのマネージングパートナーで、シノプシスの元CEOであるハーベイ・C・ジョーンズ氏が、同社初の取締役会議長に任命された。ジョーンズ氏は1993年からエヌビディアの取締役会にいる。</p>
+<p>その日の遅く、フアン氏は、感謝祭（11月26日）より前のいずれかの時点で議会で証言することを確認した。</p>
+<p>「ジェンスンと私は、皆さんの中にはすでに知っている人もいるように、輸出管理をめぐって非常に意見が対立してきた。しかし、エヌビディアは米国にとって非常に重要な会社である」。下院外交委員長のブライアン・マスト氏は記者団にこう語った。「エヌビディアに何か害が及ぶことは見たくない。しかし、彼には答えなければならない非常に深刻な問いがある」</p>
+<p>証言は非公開で行われる見通しである。しかし、マスト氏は、ブリーフィングは録音され、文字に起こされると考えている。</p>
+<h2>2026年11月11日：エヌビディアの株価が下落する。取締役会がジェンスン・フアンCEOの解任を準備していると報じられる</h2>
+<p>2番目の婚外関係に関する報道の後、エヌビディアの取締役会は同社におけるフアン氏の将来を議論するために会合を開く計画だと報じられた。ウォールストリート・ジャーナル紙による。株価は水曜日の時間外取引で約8％下落し、過去5日間で11％下落している。</p>
+<p>フアン氏は委任をほとんどしないことで有名であり、直属の部下が約60人いると同氏は述べてきた。同社には明白な後継者も、後継計画もなかった。</p>
+<h2>2026年11月11日：フアン氏には、直属の部下であるエヌビディア幹部との不倫もあった、とニューヨーク・タイムズ紙が報じる</h2>
+<p>ニューヨーク・タイムズ紙は、ジェンスン・フアン氏が、CEOの直属の部下であるエヌビディアのヘルスケア担当副社長キンバリー・パウエル氏とも不倫関係にあったと報じた。</p>
+<p>報道によれば、フアン氏とパウエル氏は今年初めの会議の際、ホテルで「愛情深い様子」でいる姿を映像に撮られた。</p>
+<h2>2026年11月11日：議会が、不倫について答えるようフアン氏を召喚する計画を立てる</h2>
+<p>フアン氏は、中国のスパイとされる人物との不倫について質問するための非公開ブリーフィングへの出席を求める、共和党の下院議員3人からの要請に応じていない。下院中国委員会のジョン・ムーレナー委員長は水曜日、フォックス・ビジネスで、フアン氏がブリーフィングに同意しなければ、召喚される可能性が高いだろうと述べた。</p>
+<h2>2026年11月9日：フアン氏、さまざまな講演への出演を取りやめる</h2>
+<p>エヌビディアのCEOは、今後予定されていたイレブンラボ・サミットとアンソロピックCEOフォーラムでの講演への出演を取りやめた。</p>
+<h2>2026年11月9～10日：エヌビディアと、スパイとされる人物との事業関係の詳細が明らかになる</h2>
+<p>アリス・フアン氏とその家族は、エヌビディア製チップを入手するために中国とシンガポールに企業ネットワークを築いたと報じられている。その中には、中国企業「上海世紀利通（Shanghai Century Litong）」の設立も含まれる。2023年に設立された同社は、エヌビディアが優先するクラウドパートナーとなり、チップへの優先的なアクセスを得た、とジ・インフォメーションは報じた。ジ・インフォメーションはまた、上海世紀利通が、禁止対象のチップを含む75億ドル相当のエヌビディア製チップの購入を仲介したと報じた。</p>
+<p>エヌビディアの法務責任者ティム・ティーター氏は、メガスピード・インターナショナルによるAIチップ密輸の疑いをめぐる2025年の米国政府の捜査に介入した、とブルームバーグは報じた。ティーター氏は商務次官ジェフリー・ケスラー氏に連絡し、トランプ政権がアリス・フアン氏の拘束に役割を果たしたかどうかについて質問した。</p>
+<p>2025年初め、アリス・フアン氏と事業パートナーは、アジアのデータセンターのために中国に拠点を置く投資家を探し、GPUを確保することに問題はないと約束していた、とフィナンシャル・タイムズ紙は報じた。</p>
+<h2>2026年11月8日：トランプ氏がエヌビディアCEOへの支持を示し、「立派な人物だ」と呼ぶ</h2>
+<p>日曜日の夜、トランプ大統領はフアン氏の論争について発言し、エヌビディアCEOへの支持を示した。</p>
+<p>「私は彼とその件について話していない。彼が立派な人物だということだけは知っている。しかし、何が起きているかは決して分からない」。トランプ氏はこう述べた。</p>
+<p>フアン氏がエヌビディアのトップにとどまるべきかと問われると、トランプ氏は「そう思う。ああ、もちろんそうだ」と述べた。</p>
+<h2>2026年11月8日：フアン氏、エヌビディア社員への公開メッセージで不倫を認める。エヌビディア取締役会が調査を開始する</h2>
+<p>ジェンスン・フアン氏は、エヌビディア社員への書簡（プレスリリースとしても公表された）の中で、妻を裏切ったと書いた。</p>
+<p>「私は家族と、あなた方全員に謝罪しなければならない」。フアン氏は自社にこう語った。「私は妻に対して不貞を働いた。私の行動は彼女と私たちの子どもたちを傷つけた。私のしたことに言い訳はない。深く申し訳なく思う」</p>
+<p>フアン氏はそのメッセージでアリス・フアン氏の名前には触れなかった。しかし、自らの不貞を「ニュース報道で提起された国家安全保障上の懸念」と結び付けた。</p>
+<p>「エヌビディアの取締役会は独立した調査を開始した。私は調査を支持し、全面的に協力する。私は我々の国と我々の会社を愛している。エヌビディアを守り、米国の国家安全保障を支えることに全力を尽くす。私は米国人であることを誇りに思い、感謝している」。フアン氏はこう書いた。</p>
+<p>エヌビディアの株価は翌日、5％を超えて下落した。</p>
+<h2>2026年11月5日：共和党の委員会委員長3人がフアン氏に非公開ブリーフィングを求める</h2>
+<p>共和党の下院議員3人、下院中国特別委員会のジョン・ムーレナー委員長、下院外交委員会のブライアン・マスト委員長、下院情報常任特別委員会のリック・クロフォード委員長は、フアン氏に対し、3つの委員会による合同の非公開ブリーフィングを求める要請を送った。</p>
+<p>「最近の報道は、［中華人民共和国］による、米国の機微な技術や情報へのアクセスに関して、重大な国家安全保障上の懸念を提起している」。委員長たちはこう書いた。「中国共産党による浸透と、米国の最先端技術へのアクセスの問題は、今議会における私たち3つの委員会の調査活動の中核である。米国の国家安全保障がどの程度危険にさらされたかを議会が判断することが不可欠である」</p>
+<h2>2026年10月29日：中国のスパイと疑われる人物と「親密な関係」を築いたことが公に明らかになる</h2>
+<p>米当局がアリス・フアン氏とメガスピードを1年以上捜査していた時、ニューヨーク・タイムズ紙は10月下旬、2人の幹部が親密な関係にもあったという記事を報じた。</p>
+<p>エヌビディアの広報担当者は、この関係が通常とは異なるものであることを否定した。</p>
+<p>「ジェンスンのフアン氏とのやりとりは、通常と異なるものでも、予想外のものでもない。顧客との面会はCEOの仕事の一部である。ジェンスンは毎年、何千人もの顧客企業の幹部と話している」。エヌビディアの広報担当者ジョン・リゾ氏はこう述べた。同氏はさらに、「米国政府が、誰かを米国産業への脅威だと考えるならば、私たちに知らせるはずだ」と付け加えた。</p>
+<h2>2026年春：トランプ政権内で、エヌビディアCEOと中国のスパイとされる人物との関係についての秘密メモが回覧される</h2>
+<p>米当局は政策立案者の間で秘密メモを回覧した。そのメモは、ジェンスン・フアン氏と関係を持ったメガスピードのアリス・フアン氏が、中国の国家安全部（Ministry of State Security）のスパイであると警告するものだった。このメモは、後にニューヨーク・タイムズ紙が報じるまで公には知られていなかった。</p>
+<p>マルコ・ルビオ国務長官が、このメモの作成を監督した。</p>
+<h2>2025年後半：トランプ大統領、アリス・フアン氏への米国の監視とエヌビディアCEOとの関係について説明を受けるが、行動を起こさない</h2>
+<p>ニューヨーク・タイムズ紙の報道によれば、ほぼ同じ頃、ドナルド・トランプ米大統領は、中国のスパイの可能性があるアリス・フアン氏がジェンスン・フアン氏と親密な関係を築いたという情報機関の知見について説明を受けた。トランプ氏はこの情報に対して行動を起こさなかった。</p>
+<p>エヌビディアのCEOであり、トランプ氏の同盟者であるフアン氏は、米国政府がエヌビディアの中国での事業拡大を認めるよう、繰り返し主張してきた。</p>
+<h2>2025年10月：米国とシンガポールがそれぞれ、メガスピードによる中国への輸出違反の可能性を捜査する</h2>
+<p>メガスピードは2025年10月、米国とシンガポールの両政府による捜査を受けていることが確認された。エヌビディアの顧客であるメガスピードは、中国企業がチップ輸出に対する米国の禁輸を回避する手助けをしている疑いを持たれていた。</p>
+<p>タイムズ紙が報じたところによれば、エヌビディア製チップを使うネオクラウドであるメガスピードは、中国のインターネット大手アリババや他の中国企業に計算能力を貸し出していた。2024年にメガスピードのマレーシアのデータセンターを訪れた商務省の当局者は、箱に入ったままのエヌビディア製機器の山を見つけた。懸念は、こうした機器が設置されてクラウドサービスとして販売されるのではなく、中国のような別の場所へ直接出荷されていたのではないかという点にあった。</p>
+<p>ジェンスン・フアン氏は、エヌビディアCEOが生まれた台湾で、2024年にはすでにメガスピード幹部アリス・フアン氏と親しく交際する姿が見られていた。</p>
+<p>メガスピードに対するこうした捜査は、エヌビディアが自社のチップ輸出をどの程度追跡できるかという懸念を浮き彫りにした。当時、エヌビディアの広報担当者は報道機関に対し、同社は「製品が流用されたと信じる理由はない」と述べた。</p>
+<p>「エヌビディアは今週初めに再びメガスピードの複数の拠点を訪れ、以前に観察したことを確認した。メガスピードは、米国の輸出管理規則で認められているとおり、世界中の多くの他の企業と同様に、小規模な商用クラウドを運営している」。エヌビディアの広報担当者は当時、こう述べた。</p>
+<p>この記事は、日付で示される新たな展開とともに、継続的に更新される。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-362.html"><img src="images/362.jpg" alt="" loading="lazy"><span><span class="rel-t">メタのミューズが画像と動画を作れるように、ホリデーシーズンのAIスロップに備えよ</span><br><span class="rel-m">TechCrunch　登録 2026-12-18</span></span></a><a class="rel" href="article-361.html"><img src="images/361.jpg" alt="" loading="lazy"><span><span class="rel-t">ヒッグスフィールドはいかにしてAI動画をめぐる急成長ビジネスを築いたか</span><br><span class="rel-m">TechCrunch　登録 2026-12-18</span></span></a><a class="rel" href="article-360.html"><img src="images/360.jpg" alt="" loading="lazy"><span><span class="rel-t">ラトニック長官がメガスピード問題の遅れをめぐり証言、上院議員は「誰が何をいつ知ったのか」と追及</span><br><span class="rel-m">TechCrunch　登録 2026-12-18</span></span></a><a class="rel" href="article-359.html"><img src="images/359.jpg" alt="" loading="lazy"><span><span class="rel-t">Claude、音声でタスク実行やメール作成が可能に</span><br><span class="rel-m">TechCrunch　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/">https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
