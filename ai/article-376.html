@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>クラウドストライクはAIエージェントのセキュリティに439億ドルを賭けるが、大半の企業はマイクロソフト、OpenAI、Anthropicに頼っている</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>クラウドストライクはAIエージェントのセキュリティに439億ドルを賭けるが、大半の企業はマイクロソフト、OpenAI、Anthropicに頼っている</h1>
+<p class="title-en">CrowdStrike is betting $43.9 billion on AI agent security, but most companies rely on Microsoft, OpenAI and Anthropic</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span></span><span>Security</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="376" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>AIエージェントの主要なセキュリティはマイクロソフト、OpenAI、Anthropic、Google、AWSの5社が担うが、その統制は主に各提供者の製品内のエージェントを対象とし、他プラットフォームへの到達範囲は提供者ごとに限られる（表で整理）。</li><li>調査では企業の45％が5社のセキュリティ以外の対策を何も使っておらず、独立系セキュリティベンダーを使う企業は約4分の1にとどまる。エージェントセキュリティの検討先も提供者自身のツールが75％で、専門ベンダーの39％を大きく上回る。</li><li>本番環境のエージェントの79％は人の承認なしに社外へのメッセージ送信や権限変更、データ削除、支払いなどを実行でき、31％の企業ではエージェントがAPIキーなどの資格情報を共有している。</li><li>クラウドストライクはゼットスケーラーを約439億ドルで買収し、AIゲートウェイで機能するAI Kill Switchをネットワークにも広げようとしており、パロアルトネットワークスやF5、マイクロソフト、AWSも横断的な保護層の構築を進める。</li><li>セキュリティチームへの提言は3点である。提供者の統制の限界を文書で確認しゲートウェイを唯一の経路にすること、各エージェントの棚卸しと固有のアイデンティティ付与を行うこと、すべての製品を横断する監視・停止の担い手とキルスイッチの実効範囲を決めることである。</li></ul>
+<p>大半の企業の人工知能（AI）エージェントの主要なセキュリティは、AIとクラウドの大手5社が担っている。だが、そのセキュリティが主にカバーするのは、各提供者の製品上で動くエージェントである。そして、ベンチャービートのデータと取材によれば、調査対象企業のほぼ半数は、それ以外の対策を何も使っていない。その結果、各社は提供者の統制に頼らざるを得ない。にもかかわらず、自社のAIエージェントは今や、自律的にメッセージを送り、記録を変更し、ファイルを開くようになっている。本記事の企業単位の数値は、1組織につき回答者1人を数えたものである。</p>
+<p>5社とは、マイクロソフト、OpenAI、Anthropicであり、Googleとアマゾン・ウェブ・サービス（AWS）が続く。各社のセキュリティには、爆弾の製造方法を求める要求にモデルが答えるのを止めるよう設計されたフィルターが含まれる。第2の層は、各エージェントに何をさせてよいかの制限である。これは各社の責任になる。エージェントの用途を知っているのは、それを運用する会社だけだからだ。第3の層は、エージェントがどこで働いていても、クラウド、アプリ、端末を横断して追跡し、停止させるものである。各社がエージェントを複数の提供者に分散させるようになった今、この層の重要性は増している。</p>
+<p>独立系のセキュリティベンダーは、この第3の層の供給を競っている。クラウドストライクは11月、株式で約439億ドルを支払い、ゼットスケーラーを買収することで合意した。ゼットスケーラーのサービスは、従業員の端末とインターネットの間に位置する。そのため、従業員の端末上のエージェントがどの提供者のモデルに送るトラフィックでも、そのトラフィックがゼットスケーラーのサービスを通過すれば把握できる。クラウドストライクはこの買収を、AIエージェントがどこで動いていても保護する方法として売り込んだ。パロアルトネットワークスは今年、エージェントセキュリティ企業を複数買収した。F5は12月、1社の買収で合意した。提供者側の2社もこの層を欲している。マイクロソフトとAWSは、自社のツールを拡張し、競合するクラウド上のエージェントにも届かせようとしている。</p>
+<p>だが、調査が示すところでは、AIとクラウドの提供者が依然としてエージェントセキュリティを支配している。企業の半数は5社のうち3社以上のセキュリティを使っている。一方、独立系セキュリティベンダーを使う企業は約4分の1にとどまる。また、エージェントセキュリティを検討している回答者が、提供者自身のツールを検討する可能性は、専門のセキュリティベンダーやアイデンティティベンダーのツールよりもはるかに高い。その割合は75％対39％である。</p>
+<p>取材からは、セキュリティチームがすべきことが3つ読み取れる。提供者が組み込むセキュリティを維持すること。各エージェントに何をさせてよいか、自社で制限を設定すること。そして、使用するすべての製品を横断して、誰がエージェントを監視し停止させるかを決めることである。以下では、提供者のセキュリティが何をカバーし、どこで止まるのか、各社が自社のエージェントをどう扱っているのか、第3の層を誰が構築しているのか、そしてセキュリティチームが次に何をすべきかを見ていく。</p>
+<h2>提供者のセキュリティがカバーする範囲と、止まる場所</h2>
+<p>第1の層は、5社が自社製品に組み込むセキュリティである。各提供者自身の文書が、そのセキュリティがどこで止まるかを示している。</p>
+<p>| 提供者 | 文書によれば統制がカバーする範囲 | 文書によれば統制が止まる場所 || --- | --- | --- || Anthropic | 資格情報は、エージェントのコードが動くサンドボックスの外にある保管庫（ボールト）に保持される | 顧客がホストするサンドボックスについては、境界は「サンドボックスで止まる」。その内部でツールを隔離するのは顧客の仕事である || AWS | Bedrock Guardrailsはモデルの境界を保護する。そのApplyGuardrail API（アプリケーション・プログラミング・インターフェース）は、Bedrockの外でホストされるモデルでも動作する | 追加のガードレールチェックを実装しない限り、ツールの呼び出しと外部データの流れはモデルの境界を超える || Google | Model Armorは、Google Cloud上でも、他の提供者のクラウド上でも、プロンプトと応答を審査する | 他のGoogle Cloudサービス内では、Gemini Enterpriseを除き、テキストのみをスキャンする || マイクロソフト | Defenderのエージェントインベントリは、Copilot Studio、Microsoft Foundry、Amazon Bedrock、GoogleのVertex AIで構築されたエージェントをカバーする | Amazon Bedrock、Google Vertex AI、Anthropic Claude上のエージェントに対するセキュリティ態勢の評価はプレビュー段階である || OpenAI | Agents SDK（ソフトウェア開発キット）のGuardrailsは、ワークフローの初期入力、最終出力、カスタム関数ツールへの呼び出しに適用される | ホスト型ツールと組み込みツールは、ツールのガードレールパイプラインを通らない |</p>
+<p>主にマイクロソフトのセキュリティに頼る企業は29％である。OpenAIは22％、Anthropicは21％、Googleは8％、AWSは5％である。マイクロソフト、OpenAI、Anthropicの間の差は、統計的に有意ではない。マイクロソフトは最大級のセキュリティベンダーの1社でもあり、Defender、Purview、Security Copilotなどの製品を持つ。</p>
+<p>ベンチャービートは5社すべてに、エージェント統制がどこで止まるのか、自社プラットフォーム外のエージェントにも届くのかを尋ねた。AWSのシニアプリンシパルサイエンティストであるジャン＝バティスト・トリスタン氏と、Google Cloudのクラウド基盤担当バイスプレジデント兼ゼネラルマネージャーのマイケル・バックマン氏が、ベンチャービートの求めに応じた。OpenAIは、エージェントセキュリティに関する自社のホワイトペーパーをベンチャービートに示した。マイクロソフトは書面で回答を送った。Anthropicはコメントの求めに応じなかった。</p>
+<p>Bedrock Guardrailsは「エージェントが何を言えるかを制御するのに有用だが、エージェントが何をできるかも制御する必要がある」とトリスタン氏は述べた。</p>
+<p>企業がエージェントの外部トラフィックをすべてAWSのAgentCore Gateway経由にすれば、AWSは、AWSのエージェントが他社のクラウド提供者のエージェントに対して行う呼び出しを記録し、ポリシーを適用できると同氏は述べた。他のクラウド提供者で動くエージェントは話が別である。そうした提供者は「自ら」安全機構を提供しなければならないからだという。</p>
+<p>Google Cloud上のすべてのエージェントは、「人間のユーザーや従業員とは別の」アイデンティティを持つとバックマン氏は書いた。また、Googleの統制は、他のクラウド上のKubernetesでホストされるエージェントにも及ぶという。</p>
+<p>「当社はデフォルトでは、第三者のウェイトを検証せず、経路指定されていないローカルエンドポイントや管理されていないサービスとしてのソフトウェア（SaaS）エージェントを検査せず、外部の計算資源を証明しない」とバックマン氏は書いた。理由として顧客のプライバシーを挙げた。</p>
+<p>マイクロソフトは、他のプラットフォームで構築されたエージェントについて、「管理と執行の水準は、基盤となるプラットフォームと、そのエージェントがマイクロソフトのセキュリティエコシステムとどう統合されているかに依存する」と書いた。同社のFoundryのエージェント統制は、「エージェントのランタイムやアプリケーションと統合されれば、Foundry外のエージェントにも拡張できる」と同社は付け加えた。</p>
+<p>企業が自ら運用するエージェントについては、OpenAIのホワイトペーパーはこう述べる。「企業は、エージェントのランタイム、ワークロード環境、資格情報、アクセス制御を管理する」。さらにこう付け加える。「顧客が管理するコネクタや実行ゲートウェイは、リモートのエージェントが要求を開始したからといって、提供者が管理するものにはならない」。</p>
+<h2>各社は自社のエージェントをどう扱っているか</h2>
+<p>第2の層は、自社のエージェントに何をさせてよいかについての、各社自身の制限である。調査では、企業の45％が、5社のセキュリティ以外に、列挙されたセキュリティツールや手法を何も使っていないと答えた。外部のセキュリティベンダーやアイデンティティツールもなく、カスタムの統制もなく、オープンソースのガードレールもなく、サンドボックス化もないという。</p>
+<p>アドビの最高セキュリティ責任者（CSO）であるアーンチャル・グプタ氏は、12月10日にメンロパークで開かれたベンチャービートのAI Impactイベントで、セキュリティチームへの最初の3ステップを示した。第1はインベントリ（棚卸し）である。「自社の環境で何体のエージェントが動いているのか、誰が何体を所有しているのか、そしてエージェントは何をしているのか」とグプタ氏は述べた。</p>
+<p>第2のステップは、「自社のチョークポイント（要所）を見極めることだ。エージェントが暴走しようとしたとき、どうやって止めるのか」というものだ。アドビでは「その主要なチョークポイントはアイデンティティだ」。同氏のチームは、「ツールドリフト」と呼ぶ現象も監視している。これは、エージェントが、本来触れるはずのないデータに手を伸ばし始める現象である。第3のステップは、最初の2つが失敗したときに検知し、対応することである。</p>
+<p>モデルの提供者は「あなたのエージェントが、あなたのメールを読むためだけに書かれたものかどうかを知らない」とグプタ氏は述べた。</p>
+<p>本番環境にエージェントを導入している企業の79％では、少なくとも1体のエージェントが、人の承認なしに、尋ねた5つの行為のいずれかを実行できる。その5つとは、社外の人へのメッセージ送信、権限の付与や変更、データの削除や上書き、本番コードやインフラの変更、支払いの実行である。本番環境にエージェントを導入している企業の31％では、一部またはすべてのエージェントが、API（アプリケーション・プログラミング・インターフェース）キーなどの資格情報を共有している。本番環境にエージェントを導入し、失効について尋ねられた企業の中で、各エージェントに固有のアイデンティティを与える企業は、指名された所有者が数分以内にエージェントを停止できると答える可能性がはるかに高い。その割合は56％であり、エージェントが資格情報を共有している企業では19％である。2つのグループは、それぞれ34組織と16組織からなる。</p>
+<p>企業向け検索企業Gleanの製品エンジニアリング責任者であるトニー・ジェンティルコア氏は、同じイベントで、モデルのガードレールは「堅固な障壁というより、むしろ苛立ちの種だ」と述べた。エージェントには「堅固なサンドボックスが必要だ」と同氏は述べた。</p>
+<p>データセキュリティ企業Bedrock DataのCSOであるジョージ・ガーチョウ氏は9月、ベンチャービートに自社のエージェントについて語った。「自社のエージェント全体を見渡すと、23体中21体がガードレールなしで動いていた。その大半は、自社のエージェントツールを提供するプラットフォームの中で、開発者が立ち上げたものだった」とガーチョウ氏は書いた。</p>
+<h2>提供者を横断する保護を誰が構築しているか</h2>
+<p>エージェントがどこで動いていても追跡し停止させることが第3の層である。クラウドストライクは1年を通して、その構築を進めてきた。同社は1月、アイデンティティ企業SGNLの買収で合意した。9月には、AIエージェントを保護する製品Falcon Guardianを発売した。そして11月、ゼットスケーラーの買収で合意した。他のセキュリティベンダー2社と、5社のうち2社が、同じ層の一部を構築している。</p>
+<p>「エージェントは端末に住み、クラウドにも住み、その間のあらゆる場所を走り回っている」と、クラウドストライクの最高事業責任者（CBO）であるダニエル・バーナード氏は11月、ベンチャービートに語った。</p>
+<p>11月3日に発売されたクラウドストライクのAI Kill Switchは、AIゲートウェイにおいて、エージェントのAIモデルへのアクセスを遮断する。ゲートウェイはクラウドストライク自身のものでも、企業が既に運用しているものでもよい。セキュリティチームは、クラウドストライクのFalcon Guardianコンソールから遮断を実行する。このキルスイッチが届くのは、モデルのトラフィックが接続されたゲートウェイを通過するエージェントだけである。クラウドストライクは、ノートパソコン上のエージェントの停止、エージェントのアイデンティティの失効、SaaSアプリ内でのエージェントの制限、ブラウザセッションの終了を、今後提供予定としている。両社がクラウドストライクの2028会計年度下半期に完了すると見込むゼットスケーラー買収の完了後は、クラウドストライクはネットワーク上でもエージェントのトラフィックを遮断する計画である。</p>
+<p>5社のうち2社は、クラウドストライクを自ら取り込んでいる。「当社は今、ClaudeのCoworkコンテナの中でFalcon Guardianを動かしている」と、クラウドストライクの最高経営責任者（CEO）であるジョージ・カーツ氏は11月3日、Fal.Con Europeで発表した。Anthropicは、FalconがCowork内で動くことを可能にした。クラウドストライクの同日の投稿は、この統合をmacOS上のベータ版としていた。</p>
+<p>クラウドストライクによれば、アマゾンは自社のサイバーセキュリティ保護をクラウドストライクのFalconプラットフォームで標準化している。両社は12月1日、数十億ドル規模の関係を拡大した。その日のクラウドストライクの発表は、AWSをFalcon Guardianのデザインパートナーと名指した。</p>
+<p>AWSのゲートウェイも、外部ベンダーの余地を残している。そこのポリシーは、エージェントの呼び出しを通す前に、外部のセキュリティサービスを呼び出せる。その中には、「他のクラウド提供者のエージェント」に関する情報を持つサービスも含まれるとトリスタン氏は述べた。GoogleのAgent Gatewayでは、顧客は「15社を超えるパートナーから選んだセキュリティサービス」を接続できるとバックマン氏は書いた。</p>
+<p>クラウドストライクは6月16日、Falcon AI Detection and Responseを、Google CloudやMicrosoft AzureなどのパートナーのAIゲートウェイに拡張すると発表した。9月2日には、OpenAIとの提携を拡大し、OpenAIのCodexコーディングエージェントを対象に含めた。</p>
+<p>パロアルトネットワークスは今年、3件の買収を完了した。2月にCyberArk、4月にKoi、5月にPortkeyである。クラウドストライクの買収が発表された2日後、パロアルトネットワークスのCEOであるニケシュ・アローラ氏はムンバイのイベントで、クラウドストライクとゼットスケーラーはパロアルトネットワークスが担う領域の少なくとも70％をカバーしようとしており、この買収は「当社の戦略の正しさの証明だ」と述べた。CalcalistのCTechが伝えた。</p>
+<p>F5は12月3日、AIエージェントセキュリティ企業Zenityを約7億ドルで買収することで合意した。F5の証券当局への提出書類による。</p>
+<p>マイクロソフトは11月17日のIgniteカンファレンスで、Agent 365がAmazon Bedrockなどのプラットフォームからエージェントを自社のレジストリに同期すると述べた。また、プレビュー段階のMicrosoft Defenderが今や、Amazon Bedrock、Google Vertex AI、Anthropic Claudeなどのプラットフォームで構築されたエージェントのセキュリティを評価するとした。マイクロソフトはベンチャービートに書面で、同社が「第三者のエージェントエコシステムに対するAgent 365とFoundryのサポート拡大に投資を続けている」と述べた。同じくプレビュー段階のAWS Continuumは、「AWS、Microsoft Azure、Google Cloudを横断するエージェントのインベントリ」を構築するとAWSは述べる。</p>
+<p>買収発表によれば、クラウドストライクとゼットスケーラーは既に2,000社を超える顧客を共有し、16件の統合を持つ。したがって、最高情報セキュリティ責任者（CISO）にとっての問いは、1社になることで、提携では得られない何を提供できるのかである。</p>
+<p>「2社のベンダーは、それぞれ自らの仕事をうまくこなしながらも、その間の空間を誰のものでもないままに残すことがある」と、AWSの元副CISOであり、Enkrypt AIの元最高セキュリティ責任者であるメリット・ベア氏は、11月のベンチャービートのインタビューで述べた。</p>
+<p>「16件の統合は、16カ所の継ぎ目も意味する。各継ぎ目には、それぞれのスキーマ、API契約、サポートキューがある」とベア氏は述べた。「1社として、共有データモデル、単一のポリシーエンジン、そして、エンドポイントが侵害されたエージェントを検知してもネットワークがそのトラフィックを通し続ける場合の、単一の責任者を出荷すべきだ」。</p>
+<h2>セキュリティチームがすべきこと</h2>
+<p>3つの層のそれぞれに、セキュリティチームが今すぐ取れる最初のステップがある。</p>
+<p><strong>提供者が組み込むセキュリティを維持する</strong></p>
+<ul><li>上の表を出発点として、各提供者の文書を読み、その統制がどこで止まるかを確認する。そして、その統制が他のプラットフォーム上のエージェントにも届くのか、デフォルトでは何を検査しないままに残すのかを尋ねる。</li><li>自社のセキュリティポリシーを執行するゲートウェイを、エージェントが外部のエージェントやモデルに到達するための唯一の経路にする。そうすれば、すべての呼び出しを記録し、遮断できる。</li></ul>
+<p><strong>各エージェントに何をさせてよいか制限を設定する</strong></p>
+<ul><li>すべてのエージェント、その所有者、その業務を棚卸しし、ツールドリフトを監視する。</li><li>各エージェントに固有のアイデンティティを与える。APIキーなどの資格情報の共有をやめる。</li></ul>
+<p><strong>すべての製品を横断して、誰がエージェントを監視し停止させるかを決める</strong></p>
+<ul><li>各ベンダーに、そのキルスイッチが今日どこで機能するのかを尋ねる。AIゲートウェイか、端末か、SaaSアプリ内か、ネットワークか。そして、そのうちどれが今後提供予定なのかを尋ねる。既に進行中の行為を止めるのか、新しい要求だけを遮断するのかをテストする。</li></ul>
+<p>「私は統合するだろう。ただし、買い手としてであり、信奉者としてではない」とベア氏は述べた。</p>
+<h2>調査について</h2>
+<p>ベンチャービート・インテリジェンスは、11月のAgentic Security and Identity VB Pulse調査を2026年11月5日から30日に実施した。サンプルは自己選択によるものである。73組織からの102人の適格な回答者は、従業員100人以上の組織でAIに携わるか、そのような組織のコンサルタントを務めている。22人は、主要なクライアントについて答えたコンサルタントである。企業の数値は、各社から最初の回答者を数えたものである。独立系セキュリティベンダーは、Oktaなどの専門のアイデンティティツールとは別に数えられる。公表済みの11月レポートと同様、Microsoft Entra Agent IDは、マイクロソフトの一部ではなく、専門のアイデンティティツールとして数えられる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-336.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">OpenAIのGPT-6 Cyber、大量トラフィック下でスクリプト型エクスプロイトを止めたNGINXの脆弱性の悪用に成功</span><br><span class="rel-m">VentureBeat　登録 2026-12-17</span></span></a><a class="rel" href="article-338.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグル、Gemini Titaniumを発表――48時間で重大な脆弱性100件超を発見したサイバーセキュリティAIモデル</span><br><span class="rel-m">VentureBeat　登録 2026-12-17</span></span></a><a class="rel" href="article-337.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">侵害されたソフト更新プログラム、アンチウイルスによる隔離後もマルウェアを配信し続ける――Microsoftは攻撃者のAIエージェント使用を疑う</span><br><span class="rel-m">VentureBeat　登録 2026-12-17</span></span></a><a class="rel" href="article-234.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Anthropicの強力な社内モデル「Model 7」について、これまでに分かっていることのすべて</span><br><span class="rel-m">VentureBeat　登録 2026-12-13</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/security/crowdstrike-is-betting-43-9-billion-on-ai-agent-security-but-most-companies-rely-on-microsoft-openai-and-anthropic">https://venturebeat.com/security/crowdstrike-is-betting-43-9-billion-on-ai-agent-security-but-most-companies-rely-on-microsoft-openai-and-anthropic</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
