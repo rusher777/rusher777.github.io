@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>「Claude Conjectures」を発表――Claudeエージェントが生んだ数百件の生物学上の仮説カタログと1億ドルの助成プログラム</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>「Claude Conjectures」を発表――Claudeエージェントが生んだ数百件の生物学上の仮説カタログと1億ドルの助成プログラム</h1>
+<p class="title-en">Introducing Claude Conjectures</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span></span><span>Anthropic</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="380" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Anthropicの分子生物学チームと数千のClaudeエージェントが、公開ゲノミクスデータを解析し、数万件の発見候補から厳選した数百件をオープンカタログ「Claude Conjectures」として公開した</li><li>仮説は生命の系統樹全体に及び、8文字ずつ読まれる遺伝暗号、ヒトの脳で活性化する見過ごされた遺伝子、天然の遺伝子編集因子、ウイルス感染後の自己免疫疾患に関わる可能性のあるRNAスプライシング、サメの新しい嗅覚受容体ファミリーなどが含まれる</li><li>主要手法は、生のDNA配列のみからパターンを読む「ゲノム・ゲイジング」と、タンパク質の形状から遠い類縁関係を探る手法であり、後者では高速かつ高精度なオープンソース道具「VIA-align」が開発された</li><li>Anthropicは自社研究室で4件の仮説について予備的な支持証拠を得ており、RNA誘導型DNA切断酵素の新しいファミリー「FRIDGE」などが含まれる</li><li>外部研究者が仮説を実験で検証するための助成プログラムが開始され、最大1億ドルの資金が提供される</li></ul>
+<p>過去2か月間、Anthropicの分子生物学チームは、Claudeエージェントのチームと協力し、数万件の発見候補を生み出してきた。エージェントは公開されているゲノミクスデータを解析し、既存の手法と、チームとともに開発した新しい手法を用いた。Anthropicは今回、その候補の中から厳選した数百件のリストを「Claude Conjectures（クロード・コンジェクチャーズ）」として公開する。これはオープンなカタログであり、研究者は各候補の根拠となる証拠を検討し、説得力があると考えるものを選んで、さらなる研究に取り組むことができる。Anthropicは助成プログラムも開始し、これらの仮説を追求する科学者に対して、最大で1億ドルの資金を提供する。</p>
+<p>このカタログは、生命の系統樹の全体に及ぶ。そこには次のような仮説が含まれる。</p>
+<p>・3文字ずつではなく8文字ずつ読まれる遺伝暗号。生物学の最も基本的な規則の一つに疑問を投げかけるものである。・ヒトの脳で活性化している、これまで見過ごされてきた遺伝子。近年ではまれな発見である。・天然に存在する遺伝子編集因子。医療のための道具に転用できる可能性がある。・ヒトの細胞におけるRNAスプライシングの一形態。一部のウイルス感染後の自己免疫疾患に関与する可能性がある。・さらには、新しい嗅覚受容体のファミリー。サメがなぜ鋭い嗅覚を持つのかという長年の疑問を解く可能性がある。</p>
+<p>Anthropicが「conjectures（仮説）」という語を用いるのは、強い証拠に裏付けられているが、実験によって確認されてはいない主張を指すためである。これらは、特に日常的な意味での「hypotheses（仮説）」よりも発展したものであり、それぞれがAnthropicの人間の科学者によって磨き上げられている。各Claude Conjectureは具体的な主張を提示し、その証拠を説明し、なぜ重要となりうるのかを述べ、さらなる研究のための着想を提案する。</p>
+<p>これらの仮説を追求するには実験が決定的に重要となる。Anthropicは、関連する専門知識を持つ研究者が実験を設計し、実施するための助成金を提供する。科学者は、カタログのウェブサイトで各仮説と並んで掲載されているフォームから、これらの助成金に応募できる（応募方法の詳細は後述する）。</p>
+<p>Anthropicは自社の研究室でも、一部の仮説の検証を開始した。すでに4件について、それを支持する予備的な証拠が得られている。対象は、DNAを切断するRNA誘導型酵素の新しいファミリー、50年間にわたり科学者を悩ませてきた細菌酵素の果たすと考えられる役割、サンゴに存在するDNA切断酵素、そして動物では初めて記載される可能性がある「自己スプライシング」タンパク質である。Anthropicは、これらの検証から得られた証拠を、本日あわせて公開する技術論文で報告する。</p>
+<p>Claude Conjecturesは、着想が豊富に生まれる生物学の新しい時代の最初の兆しを示す。Anthropicの科学者は仮説の質に感銘を受けている。同等の強さを持つ着想を、通常であれば1年間でほんの一握り思いつければ幸運だと、科学者たちは指摘した。Anthropicは、科学者と協力し、この最初の仮説カタログが何をもたらすのかを見極め、過程で学んだことを共有していくことを楽しみにしている。</p>
+<h2>Claudeとともに仮説を作る</h2>
+<p>Anthropicは、ゲノムとタンパク質構造に関する公開データを対象に、数千のClaudeエージェントからなるチームを稼働させた。通常、エージェントに与えたのは大まかな指針のみであり、「真実であれば、生物学に対する理解を変えるか、新しい道具への手がかりを与えるような、新規で、異例で、前例のないもの」を探すよう求めた。エージェントは自律的に組織化し、一部が作業を調整し、別のエージェントが専門的な作業のために短時間加わった。これらの探索の多くは今も続いている。</p>
+<p>エージェントはいくつかの方法で手がかりを見つけた。一部は、DNAにおける反復パターンの探索や、既知のDNA結合酵素の痕跡の探索など、カスタム解析を実行した。一部は、分子がどのように折りたたまれ、どのように組み合わさるかを予測するモデルを実行した。これらの探索の多くは、チームが保有するタンパク質とDNAのデータベース「mgdb」を活用した。mgdbを用いると、エージェントは数十億のタンパク質と、その周辺のDNAを検索できる。Anthropicは本日、その公開版をClaude向けのコネクタとして提供する。</p>
+<p>Claudeがこれらの仮説を作るために用いた主要な手法の一つが、Anthropicが「ゲノム・ゲイジング（genome gazing）」と呼ぶものである。Anthropicは公開データベースから最大で6万4000文字の生のDNAをClaudeに与え、専門的なソフトウェアを一切使わずに、注目すべきパターンを特定するよう求める。配列のみから、最近のモデルは、そのDNAがコードするタンパク質の構造を、場合によっては機能までも、しばしば判別できる。Anthropicのモデルはこれらの課題で急速に向上しており、近くさらに詳しく共有できる見込みである。</p>
+<p>もう一つの手法は、タンパク質の形状を見ることで、遠い類縁関係にあるタンパク質を見つけることである。タンパク質の配列が似ていなくても、形状は似ている場合がある。タンパク質の形状を比較する道具は存在するが、利用者は、正確だが遅いものと、速いが精度の低いもののどちらかを選ばなければならなかった。Claudeはチームと協力し、遅い道具に匹敵する精度を、速い道具に近い速度で実現するアルゴリズムを開発した。Anthropicは本日、このアルゴリズムをオープンソースの道具「VIA-align」として公開する。</p>
+<p>エージェントにとっても、発見の過程にはしばしばチームワークと偶然が関わった。あるエージェントは、サメの塩類腺の遺伝子探索を終えようとしていたときに、サメの鼻で活性化している、見過ごされてきた遺伝子群に気づいた。別の事例では、あるエージェントチームが標的の分からない興味深い細菌タンパク質を特定し、別のチームが昆虫のDNAにおける説明のつかない編集を調べていた。両者の発見を合わせると、天然に存在する遺伝子編集因子が存在する可能性が示唆される。第三の事例では、あるエージェントがナマケモノの抗体に関する主張を反証しようとして、代わりにカバにおける異例な抗体の兆候に偶然出会った。</p>
+<p>エージェントが興味深い手がかりを見つけると、別のエージェントがそれを批判的に検討する。続いて、公開されている科学文献を読み通し、引用しながら、その新規性と、証拠が手がかりをどの程度裏付けるかを評価する。その後、解析の再現を試み、別のエージェント群が、その手がかりが真実であった場合の重要度を格付けする。手がかりがこれらの確認で良好な結果を得れば、エージェントはそれを、Anthropicの科学チームが監視するフォーラムに投稿し、しばしば最も関心を持つと予想される人物にタグを付ける。科学者は、最も有望だと考える手がかりに関与し、説明を求め、追加の解析を提案し、エージェントの推論に異議を唱える。この往復によって手がかりは仮説へと磨き上げられる。すなわち、チームの少なくとも1人の科学者が、十分に裏付けられ、検証する価値があると考える着想である。</p>
+<h2>生命の系統樹に広がる仮説</h2>
+<p>これらの仮説は、細菌、古細菌、ウイルス、菌類、植物、動物に関わり、DNAの化学から、複雑な細胞の起源、ヒトの疾患に至るまでの主題を扱う。カタログでは、各仮説について、その根拠となる証拠と、さらなる研究への提案とともに説明されている。以下に挙げる事例は、その幅広さを示す。</p>
+<p>一部の仮説は、生物学の基本的な規則が、従来考えられていたよりも柔軟である可能性を示唆する。遺伝暗号を考えてみよう。一般的な理解では、DNAは4文字で書かれ、細胞はそれを3文字ずつ読む。3文字の各グループは、タンパク質の構成要素である20種類のアミノ酸のうちの一つを指定するか、「開始」や「停止」のような句読点として働く。少数の例外は知られているが、Claudeはさらに多くを見つけた可能性がある。新しいDNA文字を用いるウイルス、見慣れないアミノ酸を用いる細菌、そして標準的な3文字ではなく、4文字、8文字、さらには16文字ずつ読まれる暗号である。</p>
+<p>別の仮説は、細胞がこれらの規則をどのように適用するかに関するものである。その多くは、タンパク質を作るための作業用指示書であるメッセンジャーRNA（mRNA）に関わる。これらは通常、遺伝子からコピーされるが、ある海洋微生物は、その一部を数百の小さな重なり合う鋳型から構築しているように見える。ヒト自身の細胞も、予想外のことをしている可能性がある。ヒトの細胞がウイルスを感知すると、RNAを切断する酵素を活性化する。対象はウイルスのRNAと自らのRNAの双方である。その断片は破壊されると考えられてきたが、細胞はその一部をつなぎ直し、新しいタンパク質を作るために用いているように見える。さらに推測を進めれば、これは細胞が感染したことを免疫系に伝える方法である可能性があり、感染がときに自己免疫疾患を引き起こす理由の説明にも役立つ可能性がある。</p>
+<p>さらに別の仮説は、医療と科学のための新しい道具につながる可能性がある。そのうちの一つを受けて、Anthropicの科学者は、DNAを切断するRNA誘導型酵素の新しいファミリーを調査し、「FRIDGE」と名付けた。別の仮説は、一部の細菌が、現在臨床試験が行われている人工的な手法である塩基編集に似たアプローチを用いて、自然にDNAを編集できる可能性を示唆する。マウスの腸で見つかった別の細菌は、137個の保存された鋳型のライブラリを用いて、遺伝子の一部を書き換えている可能性がある。カタログには、「Nature&#x27;s gene editors（自然界の遺伝子編集因子）」の項目の下に、この種の仮説が約60件さらに掲載されている。</p>
+<p>そして一部の仮説は、単に生命の世界に関する新しい何かを私たちに示す可能性がある。例えば、サメは嗅覚で有名だが、既知の嗅覚受容体遺伝子は数十個しかない。Claudeは、見過ごされてきた遺伝子群を見つけた。単一のサメ種においてしばしば数百から数千のコピーが存在し、新しい嗅覚受容体ファミリーをコードしている可能性がある。別の事例では、エージェントは、ハチドリがキラーT細胞を欠いている可能性があることに気づいた。キラーT細胞は感染した細胞を破壊する免疫系の一部であり、他のすべての陸上脊椎動物に存在すると考えられている。別のエージェントは、一部のパンモールド（パンカビ）が、ウイルスを通常包むタンパク質の殻なしに、巨大ウイルスの粉々になったゲノムを、数百の小さなDNAの輪に散らばった状態で受け継いでいる可能性があることを見つけた。数百の別々の断片は、世代から世代へ受け継がれる過程で失われやすいはずであり、これは驚くべきことである。</p>
+<p>これらは、カタログに収められた数百件の仮説のほんの一部である。一部は間違いなく誤りであることが判明するだろう。別のものは、すでに科学者に知られている可能性がある。残りについては、Anthropicは、それらを共有することで、研究室が既存の研究に新しい洞察を得るとともに、追求すべき有望な着想を得られることを期待する。</p>
+<h2>科学コミュニティとの協力</h2>
+<p>これらの仮説は、何世代にもわたる科学者の研究の上に成り立っている。Anthropicがこれらを発展させる過程で、Anthropic外部の生物学者からフィードバックを受けてきた。以下では、仮説を読み、一部についてはすでに研究を開始している外部の科学者からの反応の一部を共有する。</p>
+<p>原文のこの後に続く、外部の科学者からの反応を紹介するセクションについては、テキスト取得では内容を取得できなかったため、本訳文には収録していない。推測による補完は行っていない。原文（https://www.anthropic.com/conjectures）で直接確認されたい。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-346.html"><img src="images/346.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropic Economic Indexレポート：底流（Undercurrents）</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-345.html"><img src="images/345.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropicにおけるエージェントのスケーリングから得られた証拠</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-342.html"><img src="images/342.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropic Economic Indexデータ公開：2026年12月</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a><a class="rel" href="article-312.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">ロシアのウクライナ戦争に向けた欺瞞的勧誘活動におけるClaudeの利用を妨害</span><br><span class="rel-m">公式発表　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/conjectures">https://www.anthropic.com/conjectures</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
