@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ヒッグスフィールドはいかにしてAI動画をめぐる急成長ビジネスを築いたか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ヒッグスフィールドはいかにしてAI動画をめぐる急成長ビジネスを築いたか</h1>
+<p class="title-en">How Higgsfield built a fast-growing business around AI video</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span>Kate Park</span><span>Artificial Intelligence</span></div>
+<img class="hero" src="images/361.jpg" alt="ヒッグスフィールドはいかにしてAI動画をめぐる急成長ビジネスを築いたか">
+<button class="fav-btn fav-btn-text" type="button" data-id="361" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>ヒッグスフィールドは創業3年で、企業価値が約150億ドルに達する資金調達の延長を今月初めに終えようとしていると報じられた。4カ月で評価額はほぼ3倍になる計算である。</li><li>転機はクリエイティブディレクターらを社内に招いたことだった。全員が同じ課題としてカメラ制御を挙げ、同社はプロ向けの制作工程と複数モデルの連携に注力した。</li><li>同社によれば、法人顧客が売上の約60％を占め、事業顧客の12カ月間の純売上維持率は280％を超える。月額99ドルの契約が5カ月で1200万ドルの法人契約に拡大した顧客もいるという。</li></ul>
+<p>クリエイターや企業がプロらしい動画を作れる人工知能（AI）ツールを手がけるヒッグスフィールドは、競争の激しいAIスタートアップ分野で最も急成長する企業の一つである。創業3年の同社は今月初め、資金調達ラウンドの延長を終えようとしていると報じられた。それが実現すれば企業価値は約150億ドルとなり、4カ月で評価額はほぼ3倍になる。</p>
+<p>ヒッグスフィールドの共同創業者で最高技術責任者（CTO）のイェルザット・ドゥラット氏は、テッククランチとのインタビューで、同社の急成長と競争戦略について語った。ヒッグスフィールドはサンフランシスコに本社を置く。事業を始めたカザフスタンにもオフィスがある。</p>
+<p>ドゥラット氏は初日からCTOを務めている。ヒッグスフィールドの共同創業者で最高経営責任者（CEO）のアレックス・マシュラボフ氏はリンクトインへの投稿で、同社を1年で売上ゼロから年換算のランレート（現在の水準が1年続いた場合の売上高）3億3300万ドルにまで導いた功績はドゥラット氏にあると評価した。</p>
+<p>マシュラボフ氏は連続起業家である。同氏は最初の会社であるAIファクトリーを売却した。顔フィルター技術を開発した同社を、2020年にスナップへ1億6600万ドルで売却した。</p>
+<p>ドゥラット氏は型破りな道で人工知能の世界に入った。学校を終えた後に大学進学をやめ、オープンソースのプロジェクトやオンラインコミュニティを通じて機械学習への関心を追った。</p>
+<p>「私がAIに関心を持ったのは、それが良い仕事の機会だったからでも、AI企業を立ち上げられるからでもない」。ドゥラット氏はテッククランチとの単独インタビューでこう語った。「ただAIに関心があっただけだ」</p>
+<p>当時、機械学習のコミュニティは比較的小さかった。研究者や開発者はディスコードやレディットのようなプラットフォームで考えを交換していた、とドゥラット氏は言う。同氏のオープンソースプロジェクトはやがて支持を広げ、大手テクノロジー企業が同氏のコードを使うようになったという。</p>
+<p>ドゥラット氏が将来の共同創業者マシュラボフ氏と初めて出会ったのは、学術オリンピアードを通じてだった。ドゥラット氏は物理学で、マシュラボフ氏はコンピューターサイエンスで競った。2人が再びつながったのは何年も後のことである。AI生成動画に機会を見いだし、生成動画を企業やプロのクリエイターに役立つものにしたいと考えていたマシュラボフ氏が、世界モデルに専門性を持つ共同創業者を探していた時のことだった。</p>
+<p>「AI動画はコーディング市場と同じくらい大きくなると私たちは信じていた」。ドゥラット氏はこう語った。「今、AI動画は非常に速く成長している。AI動画、そして最終的には世界モデルは、AIコーディングよりも大きな市場になると私たちは信じている」</p>
+<h2>ピクサーに着想を得た転換</h2>
+<p>最初の1年は主に研究開発に費やされた。翌年、同チームの最初のモバイルアプリは約2カ月で100万人を超える利用者に達した。しかし、消費者向けモバイルアプリでの初期の成功は、すぐには売上や利益を生まなかった。</p>
+<p>転機は、創業者たちがクリエイターを社内に招いた時に訪れた、とドゥラット氏はテッククランチに語った。一握りのクリエイティブディレクターに話を聞くと、全員が同じ問題を挙げた。カメラ制御である、とCTOは言う。同スタートアップはピクサーから着想を得た。ピクサーでは、エンジニア、研究者、芸術家が共に働き、コンピューターグラフィックスという新しい産業を作り上げた。ヒッグスフィールドは、プロ向け動画制作のためのツール開発に向け、クリエイティブな専門家の一部を雇い、機械学習エンジニアと共に働かせた。</p>
+<p>「従来の制作より安いが、簡単ではない」。ドゥラット氏はこう語った。</p>
+<p>プロ品質のAI動画を作るには、美術の方向性、照明、カメラの動き、連続性に対する制御が必要である。ヒッグスフィールドは、複数のAIモデルを連携させるために必要な複雑な制作工程に注力し始めた。クリエイターが最終成果物に対してより大きな制御を持てるようにするためである。</p>
+<p>その後、同スタートアップはモバイルからデスクトップ基盤のプラットフォームへ移行した。プロのクリエイターはコンピューターで作業することを好むという同社の考えを反映したものだ、とヒッグスフィールドの広報担当者は述べた。</p>
+<p>同社は昨年3月、自社のプラットフォームと「ヒッグスフィールドDoP」を投入した。DoPは撮影監督（director of photography）の略で、AI動画におけるカメラ制御に対処するために設計された製品である。同社によれば、それはミュージックビデオのクリエイターの間で速やかに自然な支持を広げた。ヒッグスフィールドは2025年6月、ファッションや編集コンテンツ向けの独自のAI画像生成モデル「ソウル」も投入した。</p>
+<p>数学の問題を解くようAIを訓練することと、何が良い動画を作るのかをAIに教えることの間には、根本的な違いがあるとドゥラット氏は言う。数学やコーディングでは、結果は正解と照らして確認できることが多い。しかし、クリエイティブな仕事はより主観的である。</p>
+<p>「そこにあるのはセンス（taste）だ」。ドゥラット氏はこう語った。「しかしセンスは非常に抽象的で、相対的でもある。クリエイティブな人々とエンジニアが同じ空間にいる必要がある」。同氏はこう付け加えた。</p>
+<p>マシュラボフ氏は電子メールで、同社のアプローチをAIコーディングプラットフォームのカーソルになぞらえた。基盤となるAIモデルだけで競うのではなく、ヒッグスフィールドは、クリエイティブな専門家が制作過程全体を管理するプラットフォームになりたいと考えている。</p>
+<p>同社によれば、200人を超える社内クリエイターが公開前にテストを行い、利用者は同社のプラットフォームで毎日800万点を超える画像や動画を生成している。同スタートアップは、自社技術と並んで35を超える第三者のAIモデルへのアクセスを提供し、顧客がそれらを一つの制作工程に組み合わせられるようにしている。また、週に約6回更新を公開し、新しいモデルは公開から24時間以内の追加を目指すという。</p>
+<p>ヒッグスフィールドの競合には、2月に53億ドルの評価額で3億1500万ドルを調達したランウェイや、2025年11月に9億ドルのシリーズCを発表したルマAIがいる。同社はまた、グーグルの「ベオ」や快手（クアイショウ）の「クリング」のような、大手テクノロジー企業が作る動画モデルとも向き合う。しかし、そうした競合の一部はヒッグスフィールドの供給者でもある。同社のプラットフォームは、自社ツールと並んで「ベオ3.1」や「クリング3.0」などのモデルを提供している。</p>
+<p>今後について、ヒッグスフィールドは動画制作を超えて、広告配信や成果分析へ拡大する計画である。企業が制作費を削るだけでなく、売上を増やす助けになることを目指す。より長期的には、創業者たちはリアルタイムのAI動画生成や、AIネイティブな新しい形のエンターテインメントを目指す、とドゥラット氏は語った。</p>
+<p>ヒッグスフィールドの支援者には、エヌビディア、ゴールドマン・サックス・オルタナティブズ、DSTグローバル、トライブ・キャピタルがいる。同社は、追加資金の調達に向けた協議を行っているとの報道についてコメントを控えた。しかし、投資家の関心の理由として同社の事業実績を挙げた。</p>
+<p>同社によれば、法人顧客が売上の約60％を占める。事業顧客における12カ月間の純売上維持率（ネットレベニューリテンション）は280％を超える。同社は、月額99ドルの定期契約から5カ月以内に1200万ドルの法人契約へ拡大した顧客の一例も挙げた。</p>
+<p>投資家の熱意は、ヒッグスフィールドが創業した当時のAI市場における同社の初期の日々とは対照的である。ドゥラット氏によれば、ベンチャー投資家は動画生成よりもAIコーディングツールにはるかに関心を持っていた。</p>
+<p>「当時、AI動画を信じる人はほとんどいなかった。特にベンチャーキャピタリストはそうだった」。ドゥラット氏はこう語った。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-385.html"><img src="images/385.jpg" alt="" loading="lazy"><span><span class="rel-t">AnthropicはAI開発のペースを調整したい。ウォール街は加速に賭けている</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-384.html"><img src="images/384.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、ChatGPTにライブ動画チャットを追加</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-383.html"><img src="images/383.jpg" alt="" loading="lazy"><span><span class="rel-t">EFF、Googleに全員が検索でAIをオフにできるよう求める、AIを除去する拡張機能も公開</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-382.html"><img src="images/382.jpg" alt="" loading="lazy"><span><span class="rel-t">a16zのスター、マーティン・カサド氏が語る、AIセキュリティの黙示録を恐れるべきでない理由</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/">https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
