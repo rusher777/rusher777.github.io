@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Mistral 5がNanoとFlashで驚きを示す――前旗艦を11分の1から5分の2のサイズで上回り、Nanoは単一GPUで動作する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Mistral 5がNanoとFlashで驚きを示す――前旗艦を11分の1から5分の2のサイズで上回り、Nanoは単一GPUで動作する</h1>
+<p class="title-en">Mistral 5 surprises with Nano and Flash models that outperform its prior flagship at 1/11 to 2/5 the size — and Nano runs on a single GPU</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-19</span><span>原文 2026-12-18</span><span></span><span>Technology</span></div>
+<img class="hero" src="images/403.jpg" alt="Mistral 5がNanoとFlashで驚きを示す――前旗艦を11分の1から5分の2のサイズで上回り、Nanoは単一GPUで動作する">
+<button class="fav-btn fav-btn-text" type="button" data-id="403" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Mistral 5 Flashは4221億パラメーターで知能指標40を記録し、1.05兆パラメーターのMistral Large 4（26）を14ポイント上回った。Nanoは952億パラメーターで36を記録し、単一H100で動作する。</li><li>両モデルはNVIDIAとの共同事前学習と再帰的自己改善ループで構築され、APIのタスク当たりコストはFlashが0.83ドル、Nanoが0.48ドルと競合を下回る。サイバー防御指標でもFlashが65、Nanoが64とLarge 4の51を大きく上回った。</li><li>ライセンスは修正MITであり、MaaS提供者と年間売上10億ドル超の組織には別途商用ライセンスが必要である。エージェント型コーディングではFlashの伸びが2ポイントにとどまり、NanoはLarge 4を10ポイント下回る。</li></ul>
+<p>2026年後半にオープンウェイトモデルを評価する企業の人工知能（AI）チームは、重いインフラ税に直面している。ダウンロードできる最も賢いモデルは今や1兆パラメーターを超える。機密性の高いワークロードを自社でホストしたい組織は、複数ノードのグラフィックス処理装置（GPU）クラスターを購入するか借りるかしなければならない。パリに本拠を置くMistral AIは本日、そのボトルネックに直接挑んだ。Mistral 5 NanoとMistral 5 Flashのプレビュー版を公開した。公式の愛称は「NemoChonks」である。</p>
+<p>最高技術責任者（CTO）、セキュリティアーキテクト、インフラ責任者にとって、直近の論点は導入の経済性と独立した検証である。Artificial Analysisが本日公表したライブ評価はそれを確認する。Mistral 5 Flash（max）は、総パラメーター数4221億、アクティブパラメーター数241億を備える。同モデルは40（丸め前の値は40.4）を記録した（訳注：原文のこの箇所は「scores 40 on the c,」と途中で途切れており、指標名の続きが取得できなかったため、推測で補完していない）。これにより同モデルは、中国以外で開発されたオープンウェイトモデルの中で最高スコアとなった。アクティブパラメーター数が半分未満で、Amazonの1.1兆パラメーターのErgo（38）を上回った。</p>
+<p>両モデルとも、汎用知能でMistralの2か月前の旗艦モデルを大きく上回る。旗艦モデルは1.05兆パラメーターのMistral Large 4である。FlashはLarge 4の26（high effort時）から14ポイント上昇した。Mistral 5 Nano（max）は、総パラメーター数952億、アクティブパラメーター数67億で、10ポイント上昇して36となった。予備版のCyber Indexでも両モデルは上回る。65と64対Large 4の51である。Nanoはこの指標で、Moonshot AIの2.8兆パラメーターのKimi K3.1 Proと同点となった。サイズは約28分の1である。</p>
+<p>ただし、この世代的な飛躍は全面的ではない。エージェント型コーディング（Artificial Analysis Coding Agent Index v2.1）では、FlashがLarge 4をわずか2ポイント上回るにとどまる。43対41で、タスク当たりコストは半分である。一方、NanoはLarge 4に10ポイント劣る。31対41である。</p>
+<p>両モデルは前世代よりかなり小さい。それでも総パラメーター数が多いため、デジタルメモリーの要件も大きい。標準的な消費者向け、あるいは企業支給のデスクトップパソコンやノートパソコンでは、そのまま実行できない。</p>
+<p>MXFP4のウェイトをダウンロードしてローカルで実行したいチームには、エンタープライズ級のGPUハードウェアが必要である。Nanoの63.3ギガバイト（GB）のチェックポイントを動かすには、最低でもNVIDIA H100（80GB）またはH200のGPUが1基必要である。初期のコミュニティ量子化を使えば、96GBから128GBのワークステーションでも可能である。Flashの258.3GBのウェイトをホストするには、H100を8基、H200を4基、あるいはBlackwell B200／B300 GPUを2基備えた複数GPUのサーバーノードが必要である。</p>
+<p>アプリケーション・プログラミング・インターフェース（API）の層では、両モデルはトークン料金でも実測のタスク支出でも、西側と中国のオープンウェイトの競合のほぼすべてを下回る。Mistral 5 Flashの価格は、入力トークン100万個当たり0.21ドル（キャッシュ時は0.025ドル）、出力トークン100万個当たり0.60ドルである。Intelligence Indexのタスク当たり平均は0.83ドルである。DeepSeek V4.1 Flash 1214（0.86ドル）をわずかに下回り、Amazon Ergo（1.67ドル）の半分となった。</p>
+<p>Mistral 5 Nanoの価格は、入力が0.105ドル（キャッシュ時は0.0125ドル）、出力が0.30ドルである。タスク当たり平均は0.48ドルである。Intelligence Indexのスコアが同程度（36対37）でありながら、AnthropicのClaude Haiku 5.5（1.87ドル）のほぼ4分の1である。両プレビュー版は、Nemotron Coalitionを通じてNVIDIAと共同で事前学習された。本日からHugging Face、Mistral API、OpenRouterで利用できる。Mistral Vibeの有料加入者も利用できる。</p>
+<h2>技術：白紙から設計したハイブリッドアーキテクチャと再帰的自己改善</h2>
+<p>Mistralは、Mistral Large 4を蒸留したり剪定（プルーニング）したりしてMistral 5を作ったのではない。両モデルは、NVIDIAのDSX AI Factory Platform上でMegatronを使い、ゼロから事前学習された。新しいスパースな専門家の混合（Mixture-of-Experts、MoE）設計を採用する。この設計は、GDP線形アテンションのハイブリッド、512個のルーティング対象エキスパート（トークンごとに上位10個と共有エキスパート1個を活性化）、ショートカットMoEルーティング、そして3トークンの複数トークン予測（multi-token prediction、MTP）による投機的デコーディングを組み合わせる。Nanoは72のサブレイヤーで21兆トークンを学習する。Flashは92のサブレイヤーで30兆トークンを学習する。データの混合比率はMistralが91.31％、NVIDIAが8.69％である。両モデルとも、Muonオプティマイザー（ルーターにはAdamW）を使い、MXFP8精度で学習する。トークナイザーはn4-v6（語彙数約26万2000）である。100万トークンのコンテキストウィンドウと、テキストと画像のマルチモーダル入力に対応する。</p>
+<p>発表に先立ちVentureBeatのインタビューに応じたPierre Stock氏は、事前学習はゼロから始まるが、事後学習では再帰的自己改善（recursive self-improvement、RSI）ループを通じてMistral Large 4を活用すると説明した。同氏はMistralの科学担当シニア・バイス・プレジデント（SVP）であり、同社最初の従業員である。</p>
+<p>Stock氏はこう述べた。「私たちが取り組んでいるのは、再帰的自己改善ループと呼ぶものです」。MistralはLarge 4を限界まで駆使させる。学術論文などのシード素材から難しい問題を作るよう指示する。次に、ヒントを与えるか、最大64回まで試行させ、旧モデルに検証済みの解法を作らせる。Mistralはその軌跡をMistral 5に蒸留する。こうして小さいアーキテクチャが、はるかに少ないトークンで同じ問題を確実に解けるようになる。</p>
+<p>Stock氏は、このループを、10月に予告した2か月ごとのリリース間隔と直接結び付けた。「強化学習の部分についてほのめかしていました。事後学習に適用する中核のレシピであり、このレシピの利得は本質的に無限です」と同氏は述べた。「指数関数的なリターンを生んでいます」。このループを軽いMistral 5の基盤に移すことで、Mistral自身の学習費も半分になる。Flashの事後学習に必要なGPUは2000基だった。Mistral Large 4では4000基だった。</p>
+<p>発売資料を確認する技術評価者は、Mistralの資料と幹部発言の間に、仕様の小さな不一致が2点あることに留意すべきである。第一に、NanoのArtificial Analysis Intelligence Index v5.0.2のスコアは、資料によって異なる。Mistralのブログの図表では35.6、Hugging Faceのモデルカードでは35.7、Artificial Analysisのライブモデルページでは36（丸めた値）である。第二に、Stock氏はインタビューでNanoについて「アクティブパラメーター数50億」と述べた。しかし公式のHugging Faceモデルカードでは67億と明記されている。MistralのブログとArtificial Analysisでは70億に丸められている。以下のモデル間比較では、Artificial Analysisのリーダーボードの丸めた高い値（Flashが40、Nanoが36）と、公式のアクティブパラメーター数67億を併用する。</p>
+<h2>製品、サイバー防御、そして速度と冗長性のトレードオフ</h2>
+<p>両モデルとも、リクエストごとに推論（inference）の労力（low、デフォルトのhigh、max）を選べる。自動検出の量子化と3トークンMTP投機的デコーディングを備えた、Mistralが保守するvLLMフォークも付属する。</p>
+<p>Artificial Analysisのライブテレメトリーは、重要な運用上のトレードオフを示す。生のスループットとトークンの冗長性の間のトレードオフであり、エンジニアリング責任者はレイテンシー予算に織り込む必要がある。</p>
+<p><strong>Mistral 5 Nano（max）</strong>は、エンドツーエンドの出力速度で毎秒372トークンに達する。Artificial Analysisの比較対象の中で最速である。しかし、Intelligence Indexの平均タスクの完了には5.2分かかる。400億から1500億パラメーターのオープンモデルの中央値4.7分より遅い。最初の回答トークンまでの時間は21.10秒である。同クラスの中央値5.11秒と比べる。理由は冗長性である。Nanoはタスク当たり11万5000個の出力トークンを出す。同クラスの中央値は7万7400個である。</p>
+<p><strong>Mistral 5 Flash（max）</strong>は毎秒259トークンで動作する（最初の回答トークンまでの時間は29.95秒）。タスクを7.2分で完了する。1500億パラメーター超のオープンモデルの中央値12.9分のほぼ半分の速さである。DeepSeek V4.1 Flash 1214（14.9分）と比べても2倍以上速い。Flashのタスク当たり出力トークンは11万3000個で、同クラスの中央値8万2000個を上回る。だが、DeepSeek V4.1 Flash 1214の20万8000個のほぼ半分である。</p>
+<p>セキュリティ運用は、Mistralにとって最も鋭い企業向けの切り札である。防御用のトップモデルは通常、閉じた米国のAPIの背後にある。そのAPIは価格を変更し、トラフィックにレート制限をかけ、二重用途のセキュリティプロンプトを遮断しうる。そのため、自社ホストは継続性の安全策となる。「オープンウェイトのモデルには、生態系全体にとって大きな利点があると私たちは考えています」とStock氏は述べた。「人々がモデルを透明に監査できるということです。モデルの利用が定義上遮断され得ないということです。クローズドソースのモデルとは対照的です。特に、サイバーインシデントを調査して自らを守ろうと急いでいる場面ではそうです」。</p>
+<p>予備版のArtificial Analysis Cyber Index v1は、脆弱性の修正（CWE-Bench-AA）、スキャナーのトリアージ（DeepsecBench-AA）、メモリー安全性のバグ再現（CyberGym-E2E-AA）の平均である。この指標でFlashは65.0となり、全オープンウェイトモデルの首位に立った。Nanoが64.4で直後に続く。丸めると64で、Kimi K3.1 Proと同点となり、プロプライエタリなGrok 4.7の56を上回る。同時にMistralは、悪意あるサイバーベンチマーク（StrongREJECT、JailbreakBench、AgentHarmのサイバーサブセット）での予備的な拒否率を97.7％から100％と報告する。外部のレッドチーミングは1月初旬まで続く。</p>
+<p>ホスト型APIの呼び出しは、Shieldstralの背後でも動作する。ShieldstralはMistralのコンパクトな30億パラメーターのマルチモーダル安全分類器である。プロンプトインジェクションとポリシー違反を捉えるよう設計されている。Mistralの本人確認（Know Your Customer、KYC）プログラムで審査を受けた企業は、認可された防御業務のために二重用途サイバーの安全策を解除した専用ビルドを利用できる。</p>
+<p>ITとセキュリティを超えて、Stock氏は、NanoとFlashをコンパクトでドメイン特化の物理モデルと組み合わせる使い方を説明した。例えばCrashtral（正式名称はMistral Crash Dynamics）である。車両衝突時の変形を、数時間ではなく数秒で、単一GPU上でシミュレーションする。この「エージェント型エンジニアリング」のワークフローでは、FlashまたはNanoが設計の反復を統括する。ドア、形状、部品を調整しながら、Crashtralを呼び出して数千の構造バリエーションを素早く試す。Mistral Large 4については、Stock氏は、APIでの廃止方針として少なくとも6か月前の予告を保証すると確認した。ただし、「新しいモデルに切り替えない正当な理由はない」とも主張した。</p>
+<h2>背景：Mistral 7BからソブリンAIの時代へ</h2>
+<p>Mistralは2023年4月28日にパリで設立された。創業者は、元Google DeepMindおよびMeta AIの研究者であるArthur Mensch氏、Guillaume Lample氏、Timothée Lacroix氏である。Mistralは2023年9月にブランドを確立した。Mistral 7BをApache 2.0の下でBitTorrentとHugging Face経由で公開し、コンパクトなオープンモデルがはるかに大きい競合を上回りうることを示した。過去15か月で、Mistralは純粋なモデル研究機関から、垂直統合された企業・産業向けAI企業へと変貌した。2025年9月にオランダのリソグラフィ大手ASMLから13億ユーロの投資（株式11％）を受けた。2026年9月にはSamsung Electronicsが関わる30億ユーロの戦略的取引があった。その結果、MistralのシリーズD評価額は210億ユーロ（240億ドル）を超えた。物理AIと産業AIに注力するミュンヘンの新拠点も伴った。</p>
+<p>Mistralの2026年のリリース間隔は、エージェント型ツールとソブリンインフラを中心としてきた。具体的には、開発者・消費者向けプラットフォームのMistral Vibe、2026年3月にNVIDIAと共にPerplexity、Cursor、Black Forest Labs、Thinking Machines Labと立ち上げたNemotron Coalition、そして2026年10月のMistral Large 4（「Le Chonk」）の発売である。VentureBeatが報じたように、Large 4のオープンウェイトが10月29日に届いた際、MistralはLarge 4のIntelligence Indexのタスクコストを、10月6日のプレビューから63％削減した。タスク当たり2.06ドルである。それでも、より安い中国のオープンウェイトモデルには後れを取った。</p>
+<p>2026年12月までに、オープンウェイトの最前線は、中国の研究機関による巨大なスパースMoEの周りに集約した。Moonshot AIのKimi K3.1 Pro、DeepSeekのV4.1 Flashシリーズ、Z.aiのGLM-5.3／5.4、AlibabaのQwen4である。米国の重鎮としてはAmazon ErgoやThinking Machines LabのInkling 2 Smallがある。Mistralの広報担当者は、Mistral 5を大西洋をまたぐソブリンAIの選択肢と位置付けた。規制分野向けである。防衛、金融、エネルギー、公共機関を含む。これらの分野は、中国のチェックポイントや閉じた米国のAPIに頼らず、オンプレミスでの所有と事業継続を必要とする。</p>
+<h2>独立比較分析：ベンチマーク、経済性、ハードウェア</h2>
+<p>Mistral 5を、Mistral Large 4、オープンウェイトの首位群、そしてArtificial Analysisが追跡する価格性能の攪拌者と比較すると、NanoとFlashがどこで勝ち、競合のチェックポイントとMistral自身の旧旗艦がどこでまだ優位を保つかが、正確に分かる。</p>
+<p>| モデル（総数／アクティブ） | AA Intel. Index | タスク当たりコスト | 最小ハードウェアとライセンス || --- | --- | --- | --- || <strong>Mistral 5 Flash</strong>（4220億／240億） | 40 | 0.83ドル | H100×8またはB200×2。修正MIT（売上10億ドル超） || <strong>Mistral 5 Nano</strong>（950億／70億） | 36* | 0.48ドル | <strong>H100×1</strong>。修正MIT（売上10億ドル超） || <strong>DeepSeek V4.1 Flash 1214</strong>（5520億／80億～160億） | 41 | 0.86ドル | 複数GPU（H100×16）。<strong>MIT</strong> || <strong>Kimi K3.1 Pro</strong>（2.8兆／1040億） | <strong>47</strong> | 3.68ドル | H200×16。MIT風（MaaS売上2000万ドル超） || <strong>Amazon Ergo</strong>（1.1兆／550億） | 38 | 1.67ドル | H200×8。カスタム（MaaS売上2000万ドル超） || <strong>Muse Ember 1.1</strong>（プロプライエタリ） | 41 | <strong>0.08ドル</strong> | APIのみ。プロプライエタリ || <strong>Mistral Large 4</strong>（1.05兆／490億～520億） | 26 | 2.06ドル | 複数GPU。修正MIT || <strong>GLM-5.3／5.4</strong>（7440億超／400億） | 31／42 | 5.08ドル（5.4） | 複数GPU。カスタム（売上100億ドル） || <strong>Inkling 2 Small</strong>（5940億／170億） | 31 | 1.18ドル | H200×4またはB300×2。<strong>Apache 2.0</strong> || <strong>Qwen4 35B A3B</strong>（350億／30億） | 25 | 0.55ドル | H100×2。<strong>Apache 2.0</strong> |</p>
+<p>*Nanoのスコアは、Artificial Analysisでは36（丸めた値）、Hugging Faceでは35.7、Mistralのブログの図表では35.6である。200億のnグラム埋め込みと20億のMTPヘッドを除く。</p>
+<p>この独立した内訳からは、戦略的な結論が4点際立つ。</p>
+<p><strong>第一に、Flashは企業向け知識の垂直分野を支配するが、Large 4に対するエージェント型コーディングの伸びは控えめで、DeepSeekにはまだ後れを取る。</strong> Artificial Analysisの企業能力指標全体で、Mistral 5 FlashはDeepSeek V4.1 Flash 1214を上回る。戦略・運用（55対53。Amazon Ergoは52）、金融・会計（48対45。Ergoは48）、法務（44対40。Ergoは42）、経済学（45対43。Ergoは41）である。エンジニアリングではDeepSeekと同点（45対45。Ergoは43）となり、MMMU-Proの視覚推論では82％を記録した。</p>
+<p>しかし、Mistral Vibe内のCoding Agent Indexでは、Flashの43はMistral Large 4（41）に対するわずか2ポイントの伸びにとどまる。その原動力はFrontierCode-AA 2.0（25％対21％）とTerminal-Bench 4.1（47％対42％）である。一方、SWE-Atlas-QnA-AAではLarge 4が1ポイント上回る（59％対58％）。そしてFlashはDeepSeek V4.1 Flash 1214（49）に6ポイント後れを取る。</p>
+<p>Large 4に対するFlashの真のコーディング面の進化は、単位経済性である。タスク当たりコストを半分に削減し（0.67ドル対1.34ドル）、はるかに強い非幻覚の信頼性を提供する。AA-Omniscienceでは54.9％対DeepSeekの35.8％である。タスク完了速度もDeepSeekの2倍である（7.2分対14.9分）。</p>
+<p><strong>第二に、Nanoは単一GPUのパレートフロンティアをリセットするが、Large 4に対して明確なコーディングのトレードオフがある。</strong> Artificial Analysisは、アクティブパラメーター数が160億未満のオープンウェイトモデルで、Nanoより高スコアのものはないと確認する。Nanoはアクティブ70億で36である。</p>
+<p>Nanoは汎用知能でMistral Large 4を10ポイント上回り（36対26）、サイバー防御で13ポイント上回る（64対51）。アクティブパラメーター数が約7分の1（500億）でありながら、Tencent Hy4（35）を上回る。6倍大きいInkling 2 Small（31）も上回る。MMMU-Proでは78％を記録する。金融・会計ではDeepSeek V4.1 Flash 1214をわずかに上回る（46対45）。すべて単一のH100上での結果である。</p>
+<p>エンジニアリングチームが注意すべきは、自律型ソフトウェアエンジニアリングである。NanoのCoding Agent Indexは31で、Mistral Large 4（41）を10ポイント下回る。つまりNanoは、そのまま差し替えられるコーディングエージェントではなく、コスト削減の主力である（タスク当たり0.35ドル対Large 4の1.34ドル）。</p>
+<p><strong>第三に、Kimi K3.1 Proは生の知能の上限を保持するが、インフラコストは巨大である。</strong> MoonshotのKimi K3.1 Proは47で、依然として最高スコアのオープンウェイトモデルである。しかし、その1.56テラバイト（TB）のMXFP4チェックポイントには、最低でもH200 GPUが16基必要である（ビデオランダムアクセスメモリー（VRAM）の下限は2TB）。動作速度は毎秒34トークン（タスク当たり35.5分）で、API経由のコストはタスク当たり3.68ドルである。Flashのタスクコストの4倍以上である。</p>
+<p><strong>第四に、プロプライエタリAPIというワイルドカードである。</strong> 自社ホストのオープンウェイトを必要としない企業向けに、Artificial AnalysisはMetaのプロプライエタリな<strong>Muse Ember 1.1（max）</strong>を挙げる。同モデルはIntelligence Indexで41を記録し、タスク当たりコストは0.08ドルである（100万トークン当たり0.07ドル／0.35ドル）。Nanoのタスクコストの6分の1、Flashの10分の1である。</p>
+<h2>ライセンス：「修正MIT」が企業の法務チームにとって意味すること</h2>
+<p>DeepSeek V4.1 Flash（MIT）、Inkling 2 Small（Apache 2.0）、Qwen4 35B A3B（Apache 2.0）とは異なり、Mistral 5 NanoとFlashは、<strong>Mistral 5 Ecosystem Open-Weight License</strong>の下で公開される。修正MITライセンスである。</p>
+<p>実務的には、Mistral 5はオープンウェイトであり、オープンソース・イニシアティブ（OSI）準拠のオープンソースではない。学術研究機関、スタートアップ、独立した開発者、中堅企業は、両モデルをライセンス料なしでダウンロードし、ファインチューニングし、商用に展開できる。しかし、次の2つのカテゴリーには、Mistralからの別途の商用ライセンスが必要である。</p>
+<ol><li><strong>サービスとしてのモデル（Model-as-a-Service、MaaS）プロバイダー</strong>。モデルをホスト型のサードパーティAPIとして提供する事業者である。</li><li><strong>年間売上高が10億ドルを超える組織</strong>（または他通貨での同等額）。</li></ol>
+<p>この10億ドルの売上ゲートは、社内の企業展開については、Amazon ErgoのカスタムライセンスやKimi K3.1 Proのライセンスよりも厳しい。後者2つは、売上2000万ドル超のMaaS再販業者を制限する一方、社内の企業利用は免除する。テストとベンチマークは全員に明示的に許可されている。つまり、Fortune 500のチームは本日、ウェイトを社内で評価できる。その後、本番展開に向けて商用契約やMistral Forge契約を交渉すればよい。</p>
+<h2>独立した受け止めと展望</h2>
+<p>Artificial Analysisからの初期の独立した反応は、Mistralの効率面の飛躍の意義を強調する。Mistralは今や「最も知的なオープンウェイトモデルの5つのうち2つ」を保持し、アクティブパラメーター数でもサイバー防御のコスト効率でも、オープンウェイトのパレートフロンティア上に位置すると指摘する。</p>
+<p>10億ドルの商用ライセンスの閾値や、Nanoの推論の冗長性の高さがあっても、Mistral 5は、コンパクトな自社ホストモデルと1兆パラメーターのクラスターとの間の差を縮める。</p>
+<p>Stock氏はVentureBeatにこう語った。「Mistral、とりわけ科学チームの野心は、自分たち自身の条件で最前線のペースを決めることです」。Mistralの再帰的な事後学習ループが、今後も2か月ごとに最前線の能力を単一GPUや単一ノードのフットプリントに圧縮し続けるなら、2027年に向かう企業の買い手は、信頼できる西側製の選択肢を得る。閉じたハイパースケーラーのAPIに対しても、複数ノードの中国の巨大モデルに対しても対抗できる選択肢である。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-402.html"><img src="images/402.jpg" alt="" loading="lazy"><span><span class="rel-t">Google、より高速で高性能な低価格AIモデル「Gemini Helium」を発表 ― 価格は入力1.50ドル／出力7.50ドル、毎秒251トークン</span><br><span class="rel-m">VentureBeat　登録 2026-12-19</span></span></a><a class="rel" href="article-375.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">MetaのMuse Video 2、Googleを抜きAI動画モデルで世界最高スコア　30秒クリップが2.40ドル</span><br><span class="rel-m">VentureBeat　登録 2026-12-18</span></span></a><a class="rel" href="article-299.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">企業はDeepSeek V4.1-Flash-1214かOpenAI GPT-6.3 Astraか――主要AIモデル9種との比較で見えた実力</span><br><span class="rel-m">VentureBeat　登録 2026-12-16</span></span></a><a class="rel" href="article-298.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Google、音楽版「Nano Banana」ことLyria 4を発表――企業向けにも提供開始</span><br><span class="rel-m">VentureBeat　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu">https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
