@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>バイオメディシン向けEmbeddingGemmaを発表</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>バイオメディシン向けEmbeddingGemmaを発表</h1>
+<p class="title-en">Introducing EmbeddingGemma for Biomedicine</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-18</span><span>原文 2026-12-18</span><span></span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="378" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>医療画像、臨床テキスト、単一細胞遺伝子発現プロファイルを共通の768次元埋め込み空間に写像する、オープンで軽量なマルチモーダル埋め込みモデルである。</li><li>テキストのみでは2億7,000万パラメータ、テキストと画像では4億4,000万パラメータのエンコーダだけを読み込めるモジュール設計で、8,192トークンの長いコンテキストウィンドウを持つ。</li><li>テキストのみで約550MB、テキストと画像で約880MBのモデルウェイトメモリで動作し、圧縮したオンデバイス版は200MB未満から利用でき、オフラインやオンプレミスでの利用に対応する。</li><li>モデルカードの主要なバイオメディシン・ベンチマーク33件のうち32件でベースラインを上回り、単一細胞の線形プローブ・ベンチマーク全6件でも専門モデルを上回った。</li><li>MedGemma 2と組み合わせると検証可能な検索層として機能し、臨床およびマルチモーダルの検索拡張生成（RAG）ベンチマーク全10件で、検索なしの場合より性能が向上した。</li></ul>
+<p>EmbeddingGemma for Biomedicineは、医療AIの開発者と研究者向けのオープンな埋め込みモデルである。医療画像、臨床テキスト、単一細胞データを統合し、プライベートでオフラインの検索、分類、エージェント型アプリケーションを実現する。</p>
+<p>著者は、Google DeepMindのリサーチ・プロダクト・マネージャーであるPranav Palletiと、Google DeepMindのエンジニアリング・マネージャーであるShanfeng Zhangである。</p>
+<p>本日、医療AIの開発者に特化した、オープンで軽量なマルチモーダル埋め込みモデル「EmbeddingGemma for Biomedicine」を公開する。コンパクトなオンデバイス・マルチモーダル・アーキテクチャを持つEmbeddingGemma 2をバイオメディシン（生物医学）分野に持ち込むものである。医療画像、臨床テキスト、単一細胞遺伝子発現プロファイルを共通の埋め込み空間に写像する。これにより開発者は、自らのデータ全体を対象に、プライベートでローカルな検索、分類、クラスタリング、エージェント型アプリケーションを構築できる。MedGemma 2のようなオープンモデルと組み合わせれば、オンプレミスの検索拡張生成（RAG）やエージェント型RAGのワークフローも可能になる。機密性の高い記録を組織の環境外に出すことなく、ローカルのマルチモーダルデータに下流の推論の根拠を持たせることができる。</p>
+<h2>異なる種類の医療データをつなぐ</h2>
+<p>医療は膨大な量のマルチモーダルデータを生み出す。胸部X線やマンモグラムのような臓器全体の画像から、顕微鏡レベルの病理スライドや単一細胞遺伝子発現プロファイルまでが含まれる。対応する臨床メモ、検査データ、画像レポートも含まれる。</p>
+<p>汎用の埋め込みモデルは、主にウェブテキストと日常の写真で訓練されている。そのため、医療画像や臨床メモの重要な側面を捉えられないことが多い。医学用語や臨床略語もその対象である。同時に、厳格なプライバシー要件により、機密性の高い患者データは病院のファイアウォール内やローカルデバイス内にとどめる必要がある場合が多い。クラウドでホストされるモデルと並んで、プライベートでオンプレミスの代替手段が必要とされる理由である。</p>
+<p>EmbeddingGemma for Biomedicineは、多様なモダリティで訓練された。検索、取得、分類、クラスタリング、RAGを含む下流タスクを支援するためである。</p>
+<h2>あらゆる臨床環境に適応できる軽量モデル</h2>
+<p>EmbeddingGemma for Biomedicineは、開発者がこうしたプライベートなデータストアを横断してつなげられるよう設計した。モデルはローカルのワークステーション、病院のサーバー、完全なオフライン環境で動作する。クラウドでも動作する。Gemma 4アーキテクチャを基盤とし、医療画像、臨床テキスト、単一細胞プロファイルを共通の埋め込み空間に写像する。開発者は患者データを自らのインフラ内にとどめたまま、検索と取得を実行できる。</p>
+<ul><li><strong>モジュール設計：</strong> ワークロードに必要なエンコーダだけを読み込める。テキストのみなら2億7,000万パラメータ、テキストと画像なら4億4,000万パラメータであり、いずれも同じ768次元空間へ射影する。両者は、7億4,000万パラメータの統合チェックポイントとしてまとめて提供される。このチェックポイントは、ツールとの互換性のため、EmbeddingGemma 2の3億パラメータの音声エンコーダも保持している。</li></ul>
+<ul><li><strong>長いコンテキストウィンドウ：</strong> 8,192トークンのコンテキストウィンドウは十分に大きい。放射線レポート全体、複数のリソースからなるFHIR（Fast Healthcare Interoperability Resources、医療情報交換の標準規格）患者サマリー、臨床ガイドラインのセクション全体、4ビュー撮影のスクリーニング・マンモグラムを、1回の処理で埋め込むことができる。可変解像度でも本来のアスペクト比を保持する。</li></ul>
+<ul><li><strong>ローカルでプライベートな展開向けに構築：</strong> モデルウェイトのメモリ使用量は、テキストのみで約550MB、テキストと画像で約880MBである。LiteRT-LMによる圧縮したオンデバイス版は200MB未満から利用できる。モデルは十分にコンパクトであり、病院ネットワーク、ワークステーション、スマートフォンの内部で埋め込み、インデックス作成、検索を行える。患者データを外部サーバーに送る必要はない。</li></ul>
+<h2>有用な臨床・生物医学情報を捉える</h2>
+<p>放射線医学、皮膚科学、眼科学、組織病理学、臨床メモ、トランスクリプトミクスにわたり、EmbeddingGemma for Biomedicineは、モデルカードに記載された主要なバイオメディシン・ベンチマーク33件のうち32件でベースラインを上回った。画像と臨床テキストのタスク27件のうち26件では、アクティブな画像・テキスト規模がほぼ2倍のMedSigLIPを上回った。単一細胞の線形プローブ・ベンチマーク全6件でも、scFoundationやGeneformerといった専門の単一細胞モデルを上回り、首位となった。</p>
+<p>マトリョーシカ表現学習（Matryoshka Representation Learning）を用いれば、開発者は埋め込みを768次元から512次元や256次元へ切り詰めることもできる。品質の低下を最小限に抑えながら、ベクトルインデックスのストレージを最大で3分の1に削減できる。</p>
+<h2>世界中で情報検索を解放する</h2>
+<p>検索モデルは、それが支援する臨床ワークフローによってのみ価値が決まる。MedGemma 2と組み合わせると、EmbeddingGemma for Biomedicineは検証可能な検索層として機能する。取得されたすべてのカルテ項目、ガイドライン、過去の検査は、その出典文書までたどることができる。</p>
+<p>モデルカードに記載された臨床およびマルチモーダルのRAGベンチマーク全10件で、EmbeddingGemma for Biomedicineによる検索は、検索なしの場合と比べてMedGemma 2 26B A4Bの性能を向上させた。合成縦断的健康記録の質問応答ベンチマークでは、MedGemma 2は、EmbeddingGemma for Biomedicineが取得した上位5件の記録のみを用いて95.0％の精度に達した。これは、関連するすべての記録を直接提供した場合に達成される97.4％という上限に近づく数値である。眼科学や皮膚科学を含む医療画像タスクでも性能を押し上げた。</p>
+<p>ウガンダのCrane AI Labsのようなエコシステムの開発者は、EmbeddingGemma for Biomedicineを使って構築を進めている。オフラインのオンデバイス検索を実現するためである。最前線の医療従事者が、インターネット接続なしに、国の臨床ガイドライン、紹介メモ、臨床画像を検索できるよう支援している。</p>
+<h2>実際の動作を見る</h2>
+<p>EmbeddingGemma for Biomedicineで構築した、説明目的の胸部X線分類デモである。画像をテキストプロンプトと照合し、リアルタイムで閾（しきい）値を調整できる。</p>
+<p>ローカルな検索、取得、分類が実際にどう機能するかを見るため、4つのインタラクティブなデモを試すことができる。</p>
+<ul><li><strong>CXR Classification：</strong> 胸部X線を臨床テキストプロンプトと照合する説明目的のデモを試せる。あるいは、EmbeddingGemma for Biomedicineの埋め込みを用いて、ブラウザ上で軽量な分類器を訓練できる。</li></ul>
+<ul><li><strong>Similar Case Search：</strong> 胸部X線、4ビュー・マンモグラフィ、複数写真の皮膚科アーカイブを横断して検索できる。画像または臨床テキストの埋め込みを用いる。視覚的にも臨床的にも類似した症例を並べて表示し、比較できる。</li></ul>
+<ul><li><strong>Clinical Guideline Search：</strong> 数百件のオープンアクセス臨床診療ガイドラインを対象に、意味的なパッセージ検索を試せる。あらかじめ用意された臨床上の質問を用い、一致したパッセージは各ガイドラインの全文の中で強調表示される。</li></ul>
+<ul><li><strong>Digital Pathology：</strong> EmbeddingGemma for Biomedicineの埋め込みを用いて、全スライドの組織病理画像を対象に、外れ値の組織検出を試せる。ブラウザ上で軽量なパッチ分類器も訓練できる。</li></ul>
+<p>注：デモンストレーションは説明目的のみであり、完成した製品や承認済みの製品を表すものではない。</p>
+<h2>構築を始めるには</h2>
+<ul><li><strong>モデルをダウンロードする：</strong> 本日から、Hugging Face、Geminiプラットフォーム、Kaggleで利用できる。HAI-DEF利用規約（HAI-DEF Terms of Use）の下で提供される。オンデバイスモデルは、Hugging Face上のLiteRT Communityから利用できる。</li></ul>
+<ul><li><strong>使い慣れた開発ツールを使う：</strong> Hugging Face Transformers、Sentence Transformers、LiteRT-LM、vLLM、SGLang、MLX、llama.cpp、Ollamaに標準で対応する。</li></ul>
+<ul><li><strong>ドキュメントとクイックスタートを読む：</strong> HAI-DEF開発者サイトを訪れてほしい。モデルカード、ドキュメント、コードサンプル、クイックスタートとファインチューニング用のノートブックが掲載されている。</li></ul>
+<ul><li><strong>スマートフォンでオフラインで試す：</strong> Google AI Edge Galleryで、EmbeddingGemma for BiomedicineとMedGemma 2 E4Bを組み合わせた、説明目的のBiosafety Docs RAGデモを試せる。Android版とiOS版がある。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-409.html"><img src="images/409.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Helium：大量処理ワークロード向けの高速AI</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-377.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">AI基金が科学的ブレークスルーを加速する</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-379.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">アーティストが2026年に創造ツールについて教えてくれたこと</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-344.html"><img src="images/344.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Titaniumでフロンティア・サイバー防御を前進させる</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/">https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
