@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ChatGPTにIntelligent UIをどう構築したか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ChatGPTにIntelligent UIをどう構築したか</h1>
+<p class="title-en">How we built Intelligent UI in ChatGPT</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-19</span><span>原文 2026-12-18</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/408.jpg" alt="ChatGPTにIntelligent UIをどう構築したか">
+<button class="fav-btn fav-btn-text" type="button" data-id="408" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Intelligent UIは、Markdownの速度とトークン効率、事前構築カードの洗練度、HTMLの表現力を同時に目指し、回答ごとにモデルがUIを構成できるようにした仕組みである。</li><li>新しい応答形式はMarkdown、JSX、JavaScriptを組み合わせたMDX風の形式で、サーバー側コンパイラ、クライアント・ランタイム、ネイティブ・レンダラーという3つの新しい構成要素で支えられている。</li><li>モデルが書いたコードは隔離されたサンドボックスで実行され、Daybreakによる自動レッドチーミングで堅牢化された。Codexによる最適化で、初期に2倍超だったサーバーCPU増加は一桁台前半の割合まで下がった。</li></ul>
+<h2>ChatGPTにIntelligent UIをどう構築したか</h2>
+<p>人々がChatGPTに持ち込む質問や作業の種類に、ほとんど限りはない。公開から4年が経ち、モデルは質問に答え、物事を成し遂げる能力を大きく高めた。その多くはテキストによるものだった。やがて、回答の形式そのものが、モデルの有用性を引き出すうえでの限界になった。難しい概念を理解しているモデルは、それを腑に落ちる形にする図を描けるべきである。利用者が何をしようとしているかを理解しているモデルは、行動を助ける道具を作れるべきである。</p>
+<p>ChatGPTに表現の自由を与えながら、チャットの速さとネイティブな感触を保つため、我々はIntelligent UIを構築した。これは、ChatGPTが、その回答のためだけに設計されたユーザーインターフェース（UI）で質問に答えられる仕組みである。本稿では、利用者が何を見て、どう操作できるかを決める、より表現力の高い新しい応答形式を導入し、Intelligent UIをどう構築したかを説明する。この形式を支えるため、チームはChatGPTの応答スタックに、新しいサーバー側コンパイラ、クライアント・ランタイム、そしてプラットフォーム・ネイティブなレンダラーを構築する必要があった。これらの変更は、ChatGPTの当初の公開以来、応答システムにおける最大級の更新の一部である。</p>
+<p>&gt; 例：この草案で何が変わったか？／我々が二人とも起きているのはいつか？／直近8回の5キロメートルの記録をグラフにせよ。――ChatGPTで作成。ChatGPTの回答は今や、さまざまな形を取り得る。</p>
+<h2>Markdownの限界と、二つの先行する試み</h2>
+<p>ChatGPTの最初の数年間、Markdownは既定の応答形式としてうまく機能した。モデルにテキストを整形するコンパクトでトークン効率の高い方法を与え、その構文の単純さにより、ストリーミングされる回答を逐次描画できた。Markdownは事前学習データにも十分に含まれていたため、モデルはすでにその書き方を知っていた。しかし、Markdownはテキストのみの応答と、表や見出しのような基本的な整形に限られる。我々は以前から、回答をより視覚的で対話的なものにしたいと考えていた。モデルが良い回答を持っていても、テキストだけでは情報を理解したり活用したりしにくい場合があったからである。テキスト応答を超えるため、我々はMarkdownを拡張する二つの身近な方法から始めた。1）モデルにHTMLを直接書かせる方法、2）我々が事前に設計した回答カードを、モデルに設定させて配置させる方法である。</p>
+<h3>インラインHTML</h3>
+<p>インラインのHTML（HyperText Markup Language）は、当然の第一歩だった。モデルはすでにその書き方を知っており、ブラウザやモバイルのWebViewで表示するのは簡単だった。そのために製品コードを書き直す必要はなかった。我々は、モデルがChatGPTの応答の中で直接インラインHTMLを書ける版を公開し、特定の要望に応じた可視化や操作を作る大きな自由を与えた。しかし、HTMLには、ChatGPT応答の既定形式として広く使うことを妨げる二つの重要な限界があった。</p>
+<p>第一に、HTMLは生成が遅い。小さなインライン体験であっても、そのレイアウト、スタイル、振る舞いを記述するだけで相当な数のトークンを必要とする場合がある。我々はHTMLを、利用者が作業を開始し、いったん離れて、結果に戻ってこられるような要望のために温存した。</p>
+<p>第二に、モバイルではHTMLをWebViewで描画しなければならない。これにより性能上の限界が生じた。複数のWebViewが開いているとアプリがクラッシュすることもあった。さらに、回答の見た目が正しくても、会話の中に埋め込まれたウェブページのように感じられた。HTMLとChatGPTの他の部分との継ぎ目は明らかだった。</p>
+<p>HTMLは、一度限りのミニアプリ、サイト構築、さらには一部のインライン図表には優れていることが分かった。しかし、我々が提供するすべての応答の経路にHTMLを置くことは正当化できなかった。遅すぎ、扱いにくすぎたのである。</p>
+<h3>応答形式のトレードオフ</h3>
+<p>| 観点 | Markdown | 事前構築カード | HTML / JS | Intelligent UI || --- | --- | --- | --- | --- || モデルの表現力 | ― | ― | ― | ― || 対応できる要望の範囲 | ― | ― | ― | ― || 応答速度 | ― | ― | ― | ― || プラットフォーム・ネイティブな描画 | ― | ― | ― | ― || ストリーミング | ― | ― | ― | ― |</p>
+<p>凡例：限定的／部分的／強い。</p>
+<p>訳注：原文の取得テキストでは、この比較表の各セルの評価マークは図の形で示されており、セルごとの具体的な記号はテキストとして含まれていなかった。そのため訳文では表の構造と行・列の見出しのみを再現し、値を創作していない。</p>
+<p>&gt; 我々がChatGPTで使ってきた各応答形式には、それぞれトレードオフがあった。――ChatGPTで作成</p>
+<h3>事前構築された回答カード</h3>
+<p>事前に構築された回答カードは、異なるトレードオフをもたらした。我々のチームは各カードを事前に設計・構築し、何を表示でき、どう見えるかを決めた。天気を確認したり、株価の推移を表示したりするような、形式が予測できる一般的な要望では、回答カードは速く、美しかった。モデルはわずか数トークンでパラメーターを指定でき、クライアントは洗練されたネイティブなインターフェースを描画できた。</p>
+<p>しかし、回答カードは、利用者の求め方が少し変わるだけでも、はるかに役に立たなくなり得た。例えば、事前構築された天気カードは、1地点の予報を表示した。誰かが2都市の天気を比較したい場合、ChatGPTはカードを2回表示できたが、比較しやすくするために予報を並べて置くことはできなかった。新しい利用者の要望ごとにカードを設計し、構築し、テストすることに投資するのは理にかなわなかった。利用者が毎日ChatGPTに送る数十億件のメッセージ全体を見ると、その多様さと範囲は、我々が合理的に予測して事前に構築できるよりもはるかに多くのインターフェースを求めていた。仮にこれらすべてのインターフェースを構築したとしても（おそらくエージェント的に構築したとしても）、モデルは依然として、各要望がカードの恩恵を受けられるかどうか、受けられるならどのカードかを判断する、より多くの作業をしなければならなかった。</p>
+<h4>例：シアトルとポートランドの日曜日の天気を比較する</h4>
+<p><strong>以前・事前構築された回答カード</strong></p>
+<p>日曜日は両都市とも涼しく見え、ポートランドがシアトルより数度暖かい。</p>
+<ul><li>ワシントン州シアトル：所により霧の後、所により晴れ。</li><li>オレゴン州ポートランド：所により霧の後、おおむね晴れ。</li></ul>
+<p><strong>以後・Intelligent UI</strong></p>
+<p>日曜日は、シアトルもポートランドも快適に乾燥し、日中を通じて日差しが広がる見込みである。ポートランドの方がやや暖かく、より早く日差しが出る。</p>
+<p><strong>シアトル対ポートランド</strong></p>
+<p>シアトル（ワシントン州）：53°F。霧から晴れへ。最低気温38°F。降水確率2％。日差しが最も良い時間は午後1時から午後5時。</p>
+<p>ポートランド（オレゴン州）：56°F。おおむね晴れ。最低気温39°F。降水確率3％。日差しが最も良い時間は午前9時から午後5時。</p>
+<p><strong>どちらの都市が勝つか？</strong></p>
+<p>勝者：ポートランド</p>
+<ul><li><strong>より暖かい：</strong> ポートランドが約3°F高い。</li><li><strong>より日差しが多い：</strong> ポートランド。特に午前中。</li><li><strong>より乾燥している：</strong> 両都市とも実質的に雨はない。</li><li><strong>より涼しい朝：</strong> シアトルは霧がより長く残る。</li></ul>
+<p><strong>私の推奨</strong></p>
+<p>屋外活動を計画しているなら、ポートランドに分がある。朝の散歩、ブランチのテラス席、屋外の散策には、より良い選択である。シアトルも素晴らしいはずだが、霧が晴れた後の午後に屋外活動を計画するのがよい。</p>
+<p><strong>結論：</strong> どちらの都市でも薄手のジャケットを持っていくこと。ひんやりした朝、快適な午後、そして雨の可能性は非常に小さいことを想定してほしい。</p>
+<p>&gt; ChatGPTは同じ質問に、事前構築カードとIntelligent UIで答える。――ChatGPTで作成</p>
+<h2>目指した三つの性質</h2>
+<p>Markdown、HTML、回答カードでより豊かな回答を構築しようとした経験から、ChatGPTの応答に求めるものが明確になった。</p>
+<ol><li><strong>HTMLの表現範囲。</strong> 各回答に適したインターフェースを作るためである。</li><li><strong>回答カードの洗練度。</strong> 我々が決して予測しなかったインターフェースであっても、各プラットフォームのChatGPTに馴染むようにするためである。</li><li><strong>日常のチャットの応答性。</strong> 利用者が期待するようになった速さで、豊かな回答を届けるためである。</li></ol>
+<p>Intelligent UIにおける我々の賭けは、この三つすべてができるということだった。HTMLの力を保ちながら、すべてのプラットフォームで速く洗練された感触にし、常にChatGPTの一部であったかのように見せることである。</p>
+<p>モデルの新しい応答形式を検討する際、我々はいくつかの原則を念頭に置いた。それにより、表現力、速度、洗練度、ネイティブな感触、馴染みのある構文、トークン効率といった、複数の独立した優先事項の間でバランスを取れる選択の組み合わせに至った。その結果は、モデルの知能を豊かで新しい方法で伝える形式である。</p>
+<p>&gt; 最小のIntelligent UI応答は、Markdown、JavaScript、JSXから構成できる。Markdownでは「## Bake sale（ベイクセール）」、JavaScriptでは「const [n, setN] = useState(10)」、JSXでは「${n * 2} raised（集まった金額）」と「Sell a cookie（クッキーを売る）」というボタンが組み合わさり、描画結果は「Bake sale／$20 raised（20ドル集まった）」となる。――ChatGPTで作成</p>
+<p>我々の北極星は、必要なときにHTMLの表現力を持ち、複雑なインターフェースであってもChatGPTの自然な一部に見え、感じられる既定値を備えることだった。単純な会話のプロンプトにはテキスト応答が適し、情報を求める問いには画像、比較、図、クイズが適する場合がある。我々の応答形式には、これらすべての用途を支える範囲が必要だった。</p>
+<h4>例：腕時計の主要な寸法はどう測るかを示してほしい</h4>
+<p>腕時計の四つの主要な寸法は、ケース径、ラグ・トゥ・ラグの長さ、ケースの厚さ、ラグ幅である。これらを合わせると、時計がどれほど大きく見え、手首にどれほど快適に収まるかが決まる。</p>
+<p><strong>腕時計の寸法。</strong> 典型的な40ミリメートルの腕時計を用いて図示する。</p>
+<p><strong>各測定値の意味</strong></p>
+<p>| 寸法 | 測り方 | 典型的な範囲 || --- | --- | --- || ケース径 | リューズを除き、ケースを横切って測る | 36～44 mm || ラグ・トゥ・ラグ | 上側のラグの先端から下側のラグの先端まで | 42～52 mm || ケースの厚さ | ケース裏側から風防の上部まで | 8～15 mm || ラグ幅 | ストラップ取り付け点の内側の縁の間 | 18～22 mm |</p>
+<p><strong>手首での異なるサイズの見え方</strong></p>
+<ul><li><strong>36 mm：</strong> クラシックで控えめ。</li><li><strong>40 mm：</strong> バランスの取れた日常使いのサイズ。</li><li><strong>44 mm：</strong> 大胆でスポーティー。</li></ul>
+<p><strong>ラグ・トゥ・ラグの長さは、装着感にとって最も重要な測定値だと言える。</strong> 理想的には、ラグが手首の縁を超えてはみ出さない方がよい。ラグが短い42 mmの時計は、ラグが長い40 mmの時計よりも、実際にはよく収まる場合がある。</p>
+<h4>例：年の半ばに海岸にいるときと年末にいるときで、太陽が沈む位置が違って見えるのはなぜか</h4>
+<p>太陽が沈む位置が一年を通じて違って見えるのは、地球の地軸の傾きが23.4度であるためである。北半球では、夏は太陽がより北西に沈み、冬はより南西に沈む。春分と秋分の頃には、ほぼ真西に沈む。</p>
+<p><strong>一年を通じた日没の動き。</strong> カリフォルニア海岸から太平洋の西を見る。</p>
+<ul><li><strong>冬：</strong> 南西</li><li><strong>分点（春分・秋分）：</strong> 真西</li><li><strong>夏：</strong> 北西</li></ul>
+<p><strong>地球の傾きがこれを引き起こす理由</strong></p>
+<ul><li><strong>夏：</strong> 北半球が太陽の方へ傾く。太陽は空をより長く、より高い経路で進み、より北に沈む。</li><li><strong>冬：</strong> 北半球が太陽から離れる方へ傾く。太陽はより短く、より低い経路をたどり、より南に沈む。</li><li><strong>春と秋：</strong> どちらの半球も太陽の方へ傾いていないため、太陽はおおむね真西に沈む。</li></ul>
+<p><strong>どれほど動くのか？</strong></p>
+<p>サンフランシスコ・ベイエリアの海岸沿いでは、日没の方向は一年の間に約60度変化する。</p>
+<p>シミュレーションした日付は6月21日。日没の方位は300度。スライダーを動かすと、一年を通じて地平線沿いに日没がどう移動するかが見られる。方位は近似値である。</p>
+<p>この効果が海岸で特に目立つのは、遮るもののない地平線と、毎夕、太陽の位置を比較できる固定された目印があるためである。</p>
+<p>&gt; 各回答をスクロールすると、腕時計の測り方を見たり、日没シミュレーターを試したりできる。――ChatGPTで作成</p>
+<h2>JSXに似た形式：Markdown、JSX、JavaScript</h2>
+<p>Intelligent UIは、モデルがJSX構文の低水準のプリミティブ・コンポーネントの集合でインターフェースを構成し、JavaScriptで対話性を持たせることで、この表現範囲を実現する。目を細めて見れば、これはHTMLのように見える。ただし、HTMLのdivやspanの代わりに、boxやtextなど、我々が作ったコンポーネントの集合が見える。コンポーネントの粒度の選択は重大だった。モデルが我々の予測しなかったインターフェースを構成できるほど低水準でなければならない一方で、モデルが毎回、完全なUIシステムの細部をすべて再構築しなくて済むほど抽象化されていなければならない。対話性については、モデルは状態（state）、バインディング、コールバックといった馴染みのあるReactの概念でJavaScriptを書ける。ここでも粒度が重要である。我々は、すべてのプラットフォームに適し、安全で、十分に強力な状態プリミティブを備えた、十分に機能的なJavaScriptを必要としている。</p>
+<p>我々にとって、モデルが事前学習（テキストとコードに対する広範な初期学習）で既によく知っている構文とプログラミング構成要素の上に構築することが重要だった。これは、Intelligent UIのために各モデルを訓練する際、モデルが馴染みのある知識により多く頼ることができ、我々は新しい構文を教えるのではなく、センスと判断を教えることに時間を使えることを意味した。我々は、より独自仕様の言語など、多くのアプローチを実験した後、既存の標準に大きく依拠することにした。Markdown、JSX、JavaScriptであり、逸脱はセキュリティや遅延の要件のために慎重に制限した。結果として得られた形式はMDXに似ているが、我々独自のコンポーネント・ライブラリを使う。</p>
+<p>我々は、モデルが回答をどう配置するかについてかなりの自由を持ちながら、結果が認識できる形でChatGPTらしくあることを望んだ。視覚的な一貫性の一部は事後学習から得られたが、ChatGPTのスタイルの多くはコンポーネントの既定値に組み込んだ。すべてのコンポーネントは、プロパティが何も設定されていなくても、単独でも、回答内の他のコンポーネントと組み合わさっても、見栄えが良くなければならなかった。</p>
+<p>これらの既定値は、ChatGPTのように速く洗練されていなければならない製品では重要である。エンジニアがインターフェースを構築するときは、それを実行し、間隔がおかしいことに気づき、出荷前に直すことができる。ツール・ループを通じて成果物を構築するモデルも、ほぼ同じことができる。しかし、日常のChatGPTの回答は数秒以内にストリーミングを開始し、利用者はモデルがまだ書いている間にインターフェースを見る。各コンポーネントが既定で提供するレイアウト、スタイル、振る舞いが多ければ多いほど、モデルがその一回で正しく決めなければならない判断は少なくなり、細部に費やすトークンも少なくなる。</p>
+<p>遅延も計算コストも、モデルが生成するトークン数に比例して増える。そのため、我々には、利用者のためにも、それを提供するインフラのためにも、形式をトークン効率の良いものにする動機があった。例えば、Markdownとコンポーネントの既定値はともに二重の目的を果たす。我々のモデルはすでにMarkdownで事前学習されており、Markdownはかなりトークン効率が良い。強力なコンポーネントの既定値は、良いUIスタイルを保証し、インターフェース構築に必要なトークンを少なくする。ここでトークンを節約できたことで、最も重要な場所、すなわち独自のレイアウトや対話性に、より多くのトークンを費やすことができ、より一般的な回答やレイアウトを速くできた。</p>
+<p>応答がストリーミング可能であることを保証するため、我々はJSXタグとMarkdownを自動で閉じる。これにより、内容を小さな塊で届け、応答をより滑らかにできる。これにより、コンポーネントとレイアウトは、モデルによってまだ部分的にしか書かれていない間でもストリーミングできる。</p>
+<p>モデルが書いたHTML応答では、対話性はしばしば、応答の最後にJavaScriptが書かれるまで遅れる。利用者は、そのコードを待たなければ回答を操作できない。Intelligent UIでは、モデルがJavaScriptのブロックの周りに特殊な区切り記号を書けるようにした。そのため、モデルは、操作要素が現れる直前に、その操作のための最小限のコードを書ける。これにより、利用者は、回答の残りがまだストリーミングされている間に、回答の一部を操作できる。</p>
+<p>&gt; サイト構築、ストリーミングHTML、Intelligent UIの比較。内容、エージェント的な作業、モデルが作成したUIコード、内容の出現、操作要素の使用可能化の観点で示される。Intelligent UIでは、回答がストリーミングされるのを見ながら使うことができる。――ChatGPTで作成</p>
+<p>最後に、一部の回答は、我々が設計した形式を超える能力を求めることを我々は知っていた。例えば、複雑なゲームは十分な機能を持つ3次元（3D）ライブラリを求める場合があり、コード（和音）探求ツールはWeb Audio API（Application Programming Interface）の恩恵を受ける場合がある。そのような場合、モデルにHTMLをインラインで書かせ、ChatGPTの共有スタイルを渡すことで、同じ回答の一部であるように感じられるようにした。</p>
+<h2>コンパイラ、ランタイム、レンダラー</h2>
+<p>Intelligent UIは、ChatGPTの応答スタックに三つの新しい構成要素を導入した。モデルの応答をJavaScriptプログラムに変換するサーバー側コンパイラ、そのプログラムを実行して利用者の操作を処理するクライアント・ランタイム、そしてプログラムの出力を、利用者が見て使うインターフェースに変換するプラットフォーム・ネイティブなレンダラーである。</p>
+<p>&gt; モデルの出力、起動、チェックボックス、完了数といった図。コンパイラはトークンが到着するにつれてJSを構築する。ランタイムはJSを実行し、UIを調整する。Intelligent UIの応答スタックは、モデルの出力をネイティブなインターフェースに変換する。――ChatGPTで作成</p>
+<p>モデルに与えられた新しい表現水準を支えるため、我々のサーバーはモデルの応答を、各クライアントで実行して出力を表示できるJavaScriptプログラムにコンパイルする。</p>
+<p>コンパイラは、回答がストリーミングされる際に、より速く表示され、応答性があるように感じられる助けになる。例えば、JSXの開始タグが完成するとすぐに、コンパイラは暗黙の終了タグを補う。そのため、モデルがまだその子要素を書いている間でも、クライアントはコンポーネントを表示できる。サーバーでコンパイルすることで、画像取得のような非同期のサーバー側作業を、モデルがそれを要求した時点で開始できる。モデルがエッフェル塔の画像を表示したい場合、回答の中で画像が属する場所に検索クエリを書ける。そのタグが完成するとすぐに、モデルが書き続けている間に我々は画像検索を開始し、準備ができたら結果を所定の場所に差し込む。</p>
+<p>コンパイラがプログラムをクライアントに送ると、それを実行する場所が必要になる。各クライアントには、コンパイルされたプログラムを実行し、回答のローカルな状態を保持し、利用者からの操作を処理するJavaScriptランタイムが同梱されている。プログラムや状態が変化すると、ランタイムのカスタム・リコンサイラーが、インターフェースのどの部分が変化したかを突き止め、それらの更新を描画のためにレンダラーへ送る。</p>
+<h3>サンドボックス化</h3>
+<p>ランタイムはモデルが作成したコードを実行するため、隔離されたサンドボックスで動作する。コードをchatgpt.com上で直接実行すると、そのコードにページ自体の権限が与えられ、自身の回答以外の内容を変更する能力も含まれることになる。コードはサンドボックスで動作し、安全なUI更新をランタイムを通じてレンダラーへ送り、レンダラーがそれらを回答に適用する。コードは、制限されたAPIを通じてアクションを実行することもできる。</p>
+<p>モデルがプログラムをストリーミングしている間に、利用者はすでにその状態を変更している場合があり、それらの変更は、応答の残りが到着しても保持されるべきである。例えば、回答がまだストリーミングされている間に利用者がスライダーを動かした場合、プログラムの次の版がスライダーを初期値に跳ね戻らせるべきではない。この対話性をストリーミング中も保持するため、ランタイムはこれらの更新をまたいでコンポーネントの同一性と状態を保持する。そのため、インターフェースの残りが到着しても、スライダーは利用者が置いた場所に留まる。</p>
+<p>&gt; モデルが作成したコードはサンドボックスで動作する。――ChatGPTで作成</p>
+<p>ChatGPTの会話の大多数はモバイルで始まり、利用者は応答に高い水準の洗練度を期待している。我々はIntelligent UIでもその水準を満たし続ける必要があった。そのため、モバイル・クライアントでは、コンポーネントはネイティブ・ビューとして描画され、プラットフォームのジェスチャー、アニメーション、ナビゲーションのパターン、オーバーレイ、地図、画像ビューア、その他のシステム水準の体験とシームレスに統合される。各クライアントはランタイムからの更新を受け取り、会話の中で直接インターフェースを描画する。</p>
+<h2>Daybreakによるレッドチーミング</h2>
+<p>ランタイムとレンダラーを通じてモデルが書いたコードを実行することは、守るべき新しいセキュリティ境界ももたらした。例えば、モデルにランタイムからfetch（取得）させると、モデルがChatGPTの外へデータを送れるようになる可能性がある。システムを堅牢化するため、我々はDaybreak対応モデルを大規模な自動レッドチーミング演習で実行した。我々が管理するハニーポット（おとり）のエンドポイントへ合成データを送らせようとする試みも含まれる。成功した試みはすべて、その後、我々の最も高度なモデルでも成功できなくなるまで堅牢化された。我々のモデルのサイバー防御能力と持続性により、Intelligent UIは、能力の表面積が増えたにもかかわらず、今や我々の最もテストされたコードベースの一つである。</p>
+<p>&gt; Daybreakはレッドチーミングの規模拡大を助ける。――ChatGPTで作成</p>
+<h2>Codexによる性能最適化</h2>
+<p>我々はまた、この新しい応答スタックの性能を最適化するためにCodexを使った。Intelligent UIは、すべてのChatGPTリクエストのクリティカル・パスにコンパイラ、ランタイム、レンダラーを追加することを必要とした。しかし初期の負荷テストでは、これらを有効にすると、我々が試したすべてのワークロードでサーバーのCPU（中央処理装置）使用率が2倍超になった。Codexエージェントがスタックの異なる部分を並行してプロファイリングする中で、我々のエンジニアは数日で、時にかなり微妙な最適化を数十件適用した。公開時点までに、我々は追加のCPUコストを一桁台前半の割合まで削減した。</p>
+<h2>結び：その場で利用者に適応するソフトウェアへ</h2>
+<p>Intelligent UIは、その瞬間に利用者に適応するソフトウェアの可能性を開く。ChatGPTは、各利用者にパーソナライズされ、手元の作業に合わせて調整され、利用者がテキスト、音声、タッチのいずれで操作するかに応答するインターフェースを作ることができる。</p>
+<p>この技術は、OpenAIにおける製品開発への取り組み方も変えている。以前は、我々のチームは、モデルが選択できるインターフェースの集合を設計し、構築し、磨き上げた。Intelligent UIでは、モデルは、利用者が何をしようとしているかを理解すれば、自身のインターフェースを設計できる。これは、我々が製品努力をどこに投資するかを根本的に変える。今や、我々はこれらのインターフェースを作るシステムを構築し、形作り、モデルに優れた設計とエンジニアリングの原則を教えて、我々が決して予測しなかった状況でそれらを適用できるようにしている。</p>
+<p>将来を見据えると、モデルが改善するにつれて、モデルが作るインターフェースもそれとともに改善し得る。時間をかけて、我々のモデルは、我々が手作業で設計できるよりも、より個人的で効果的な、利用者とコミュニケーションする方法を発見するだろう。Intelligent UIは、汎用人工知能（AGI：Artificial General Intelligence）へのこのインターフェースに向けた第一歩であり、ChatGPTで我々のモデルの知能の全容をよりよく表現できるようにするものである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-407.html"><img src="images/407.jpg" alt="" loading="lazy"><span><span class="rel-t">ループの中にとどまる：エージェントが担うAI研究に対する人間の監督を測る</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-406.html"><img src="images/406.jpg" alt="" loading="lazy"><span><span class="rel-t">全二重ビデオ対応のGPT-Live-1.2を発表</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-405.html"><img src="images/405.jpg" alt="" loading="lazy"><span><span class="rel-t">手持ちのリソースを超えたマーケティングを ― ChatGPT for Marketingを発表</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-381.html"><img src="images/381.jpg" alt="" loading="lazy"><span><span class="rel-t">世界選挙後報告：2026年選挙サイクルにおける有権者支援、悪用対策、防御者支援</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/how-we-built-intelligent-ui/">https://openai.com/index/how-we-built-intelligent-ui/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
