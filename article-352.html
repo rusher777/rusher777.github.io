@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>戦略的計算資源規制は米中AI協力と両立し得る</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>戦略的計算資源規制は米中AI協力と両立し得る</h1>
+<p class="title-en">Strategic Compute Controls Can Coexist with U.S.-China AI Cooperation</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-20</span><span>原文 2026-12-18</span><span>Chris Gorin</span><span>Wadhwani AI Center</span></div>
+<img class="hero" src="images/352.jpg" alt="戦略的計算資源規制は米中AI協力と両立し得る">
+<button class="fav-btn fav-btn-text" type="button" data-id="352" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>SCCは半導体・製造装置の輸出規制、リモートアクセス制限、追跡義務、反蒸留措置を束ねた戦略であり、NDAAへの盛り込みが進められている</li><li>中国の主要AIモデルがBlackwellで学習された証拠や大規模な密輸の示唆が、規制の抜け穴の大きさと制度化を急ぐ背景となっている</li><li>透明で安定したSCCは米中関係を損なわず、AI安全性研究の時間的余裕を生み、同盟国との連携強化と組み合わせるべきだと論じる</li></ul>
+<h2>戦略的計算資源規制は米中AI協力と両立し得る</h2>
+<p>クリス・ゴリン2026年12月18日掲載論評、ワドワニAIセンター</p>
+<p>2026年12月のマイアミG20サミットで米中AI合意が実質的に前進しなかったことは、第2次トランプ政権の対中関与路線に疑問を投げかけている。このサミットは、今年に入って両国首脳が会談する4回目の機会だった。会合は、エヌビディアのジェンスン・フアン最高経営責任者（CEO）と、シンガポールに本社を置くデータセンター企業メガスピードの幹部との関係をめぐるスキャンダルの直後に開かれた。連邦検察によれば、同社は輸出規制対象の半導体を中国に密輸する行為に関与したとされる。このスキャンダルは、米国にとって経済的にも戦略的にも最も重要な技術、すなわち先進AI半導体をめぐる、中国の大規模な密輸やリモートアクセスに注目を集めた。議会が打ち出す可能性の高い対応策である半導体規制の強化を、米中AI協力への脅威とみる向きもある。だが、それは近視眼的な見方だ。</p>
+<p>エヌビディアをめぐる報道が明るみに出る前、AI業界は一つの難問に直面していた。計算資源が不足しているはずの中国が、なぜAIモデルの能力で米国の最先端にわずか6カ月遅れの水準を保てるのか。少なくとも部分的な答えは、今や明らかになった。世界はまだ、計算資源の制約を真に受けた中国を見ていないのだ。</p>
+<p>最近の研究は、6つの異なる研究機関が開発した中国の主要なオープンウェイトAIモデル8種について、世界で入手可能な最先端チップであるエヌビディアのBlackwellを使って学習が始められたことを示す証拠を提示している。複数の情報源による追加調査は、数十万個のBlackwellチップが物理的に中国国内にある可能性を示唆している。事実であれば、これは米国の輸出規制がまさに防ごうとしている事態である。</p>
+<p>このことは、議会が一連の対抗措置を急いでいる理由の一端を説明するかもしれない。その多くは、現在議会で審議が滞っているものの、2027年初頭までに成立する可能性が高い、成立が不可欠な法案とされる国防権限法（NDAA）に盛り込まれている。措置には、半導体と半導体製造装置の規制強化、リモートアクセスの制限、半導体の追跡義務、米国のAI研究機関を標的とする産業規模の蒸留攻撃への制裁が含まれる。こうした政策は輸出規制の枠内で語られることが多い。しかし、米国が特定技術の輸出に許可を求めるだけにとどまらない措置へと移行しつつある今、それぞれを個別の手段としてではなく、一つの戦略を構成する要素として捉える方が有用かもしれない。本稿では、この戦略を「戦略的計算資源規制」（SCC）と呼ぶ。</p>
+<p>議会では超党派の支持がある一方、AI業界や政策関係者の間では、SCCの是非をめぐる議論が続いている。規制は中国のAI開発にわずかな影響しか与えず、AIの安全性をめぐる協力がかつてないほど重要になっているかもしれないこの時期に、中国共産党を不必要に刺激すると考える者もいる。他方、米国のAI研究機関自身を含む人々は、SCCによって中国の開発を大幅に遅らせれば、開発競争が生む圧力を和らげ、最先端の開発ペースを調整しながらモデルの安全性に取り組む余地が生まれると主張する。</p>
+<p>懐疑論者が見落としているのは、透明性のあるSCC戦略が、AIの安全性をめぐる協議や、より広範な貿易関係の大部分を損なうことなく、米中関係における安定した、ただし双方にとって不都合な現状となり得る点だ。NDAAの条項が成立すれば、中国は報復に出る構えのようだ。しかし、その行動は限定的なものにとどまり、米国の戦略的利益に及ぼす影響も、中国にとってのAI計算資源の重要性に比べれば小さいだろう。新たなNDAA条項がエスカレーションのように見えるのは、北京が、そもそも開けておくべきではなかった抜け穴に慣れてしまったからにすぎない。安定は明確さから生まれる。SCC戦略は交渉の対象ではないと明言することで、その明確さが得られる。北京は不満に思うだろうが、米中関係全体が危機に瀕するわけではない。</p>
+<h2>SCCの論理</h2>
+<p>SCCは、米国の技術、とりわけ軍事利用が可能な技術は米国の国益に資するべきであり、同じ技術を米国の国益に反する目的に利用する外国の敵対勢力に資するべきではない、という長年の原則に基づく。AIをめぐって最も講じやすい政策手段は、こうした国々への先進的な米国製半導体の販売を防ぐことだった。その製造に必要な半導体製造装置も対象としてきた。しかし、米国製半導体を利用する方法は、物理的に所有することだけではない。そのため、リモートアクセスの禁止も並行して進められている。SCCには、輸出規制対象の装置を使う最先端の半導体工場（ファブ）、たとえばTSMC、サムスン、インテルが運営する工場が、米国の許可なく中国の半導体設計企業向けに先進半導体を製造することを禁じる規則も、引き続き含めるべきである。</p>
+<p>この戦略は輸出の規制にとどまらず、敵対的な蒸留を罰する政策にも広げるべきだ。敵対的な蒸留とは、外国の敵対勢力が米国の最先端AIモデルの出力を使い、自らのモデルを強化する行為である。規制当局、AI研究機関、クラウド事業者は、大規模な蒸留を防ぐ方法について連携すべきであり、米国政府は、この行為が横行していると判断した国・地域に制裁を科すべきである。アンソロピックなどのAI開発企業が社内で講じている反蒸留策は、すでにかなりの効果を上げているようだ。しかし、その効果を維持するには絶えず対策を更新する必要があり、規制当局は研究機関間の反蒸留策に関する協力を促すべきである。NDAAには、反蒸留措置の一部も盛り込まれている。SCCはグローバルなサプライチェーンに依存するため、海外にある米国企業の取引先にも責任を問う仕組みを設けるべきだ。輸出規制対象品の迂回輸出やリモートアクセス規制違反を繰り返すパートナー国には、国単位の制裁や米国のAI技術へのアクセス停止を含め、相応の措置を講じるべきである。</p>
+<p>米中両国の軍指導者は、それぞれの戦略の中心にAIを据えている。国防総省は「AIファースト」の戦闘部隊を目指す計画を示し、戦闘や情報活動に用いる計算資源の調達を主な目的として、AI関連予算を500億ドル増額するよう求めた。中国人民解放軍（PLA）は、21世紀半ばまでに米軍に追いつき、あるいは上回るうえでAIが鍵になるとみている。機械知能は幅広い用途に適用できるため、その軍民両用の可能性は、他のほぼあらゆる技術をはるかに上回る。AIの利用は主に商業目的かもしれないが、軍指導者がAIを不可欠な防衛技術だと言うのであれば、政策立案者はその言葉を信じるべきである。</p>
+<p>中国は、一般論として米国に拮抗する軍事大国であるだけではない。軍事力の開発の多くを、米国との紛争の可能性を具体的に見据えて進めてきた。国防総省はこれを、インド太平洋全域で米国のアクセスを制限することを狙う「対介入」戦略と呼ぶ。人民解放軍は、ミサイル実験の標的として使うため、砂漠に米空母やその他の艦艇の実物大模型まで建造している。つまり、人民解放軍は米国との戦争に備えているのだ。その戦争では、AI能力の相対的な優劣が決定要因になり得る。そして双方のAIは米国製チップを使って開発され、場合によってはその上で稼働することになる。</p>
+<p>リスクをさらに高めているのは、米国が設計したAI半導体のほぼすべてが台湾で製造されていることだ。台湾は人口2,300万人の民主主義社会であり、中国は自国の領土だと主張し、武力で奪取すると繰り返し威嚇している。こうした半導体を基盤とするAI産業は、現在、米国の経済成長を牽引する主要な産業だ。台湾への攻撃を抑止することは、国際安全保障上の課題であるだけでなく、米国にとって死活的な経済的利益でもある。SCCは、インド太平洋における米国の抑止力を損ないかねない中国の軍事AIシステムの開発を制限する。この抑止が機能しなければ、台湾海峡での衝突は地域規模の戦争へと急速に拡大し、世界経済に壊滅的な打撃を与えかねない。</p>
+<h2>AI競争が生む圧力を和らげる</h2>
+<p>商務省による半導体密輸の取り締まりの甘さや、中国へのH200半導体販売を急いで許可したことは、中国との交渉で優位に立つためのトランプ政権の戦略の一部だったと報じられている。トランプ大統領は最近、商務省が東南アジアの半導体密輸業者の疑いがある企業をエンティティ・リストに加えるのを、意図的に見送った可能性があると述べた。「中国と大問題になりかねない」からだという。しかし、2026年にトランプ大統領と習近平国家主席が4回会談した後も、AIを含め、いかなる分野でも実質的な合意は成立していない。その間、中国は米国製の先進半導体を100万個近く合法的に輸入できたうえ、2026年11月まで米国製チップに無制限にリモートアクセスできた。2026年に中国のAI研究機関が米国のモデルとの能力差を縮め続けたことも、おそらく偶然ではない（反蒸留の取り組みは、その開発をいくらか遅らせたようだが）。</p>
+<p>半導体を貿易交渉の取引材料にする策は失敗した。ワシントンはこれ以上の損失を避け、今後の交渉に向けてSCCを新たな現状として定着させる必要がある。</p>
+<p>AI能力で米国が先行することは、AI安全性をめぐる少なくとも二つの課題にも対処し得る。</p>
+<ol><li><strong>不拡散：</strong> AIの軍事利用にとどまらず、先進AIモデルは、サイバー攻撃や生物学的脅威、制御不能化など、多くの安全性上の懸念をもたらす。米国は、自国内でさえ、こうした能力がもたらす影響への対応に苦慮している。核兵器と同様に、こうした能力を保有する国が少ないほど、問題は管理しやすくなる。</li></ol>
+<ol><li><strong>「だが中国は」という論法を弱めること：</strong> 米国の最先端AI研究機関が開発を減速させたとしても、中国側がペースを落とさずに開発を続け、やがてモデルの能力で米国に追いつく、あるいは上回る可能性は否定できない――これが「だが中国は」という論法の主張だ。そのため、米国の研究機関が研究開発を減速させたり、安全性やアライメントの研究により多くの計算資源を割り当てたりしたくても、最先端の性能をめぐる競争がそれをほぼ不可能にしている。この論法が正しいかどうかは別として、最先端AI研究機関の内外で広く信じられており、その信念が開発競争をあおっている。SCCによって中国のAI開発を遅らせれば、ほぼ必然的にこの圧力の一部が和らぐ。SCCによって得られる時間的余裕を、米国の最先端AI研究機関が安全性やアライメントの研究に使う保証はない（規制当局に義務づけられない限り）。しかしSCCがなければ、そうした取り組みの実現は事実上不可能だ。AI安全性に関心を持つ人々は、この理由だけでもSCCを支持すべきである。</li></ol>
+<p>米国が優位に立つことの利点には、AI安全性の研究という重要な例外が一つあるかもしれない。計算資源を厳しく制限されても、中国の研究機関は新たなAIモデルを公開し続け、その多くはオープンウェイト型になるだろう。手持ちの計算資源は、まずモデルの学習と能力向上に使われる可能性が高い。しかし、安全性の研究にも計算資源は必要であり、それが後回しにされないようにすることは世界全体の利益にかなう。米国は、中国の研究機関に安全性研究専用の計算資源へのリモートアクセスを認める例外措置を検討すべきだ。計算資源は米国内に置き、その利用を米国側の評価担当者が検証する形が望ましい。</p>
+<p>AI安全性を優先するのと同様に、SCC戦略は米国だけの政策ではなく、同盟国と共有する政策として考えるべきだ。同盟国の支持と協力は、AIサプライチェーンで果たす役割のためだけでなく、主要な輸出市場を失うことや、中国から報復を受ける可能性を含む負担を求められるためにも不可欠である。米国はこの点を軽視してはならない。過去2年間の強硬な言辞と関税政策は、同盟国との関係を深刻に損なってきた。このため、SCCは、2025年以降に同盟国に課した関税の撤廃と組み合わせるべきである。主要なサプライチェーン・パートナーについては特にそうであり、必要であれば議会立法によって実現すべきだ。これは同盟国の輸出競争力を高めると同時に、米国の消費者向け価格を引き下げる。同盟国や戦略的パートナーには、防御力を高めるため、高度なサイバー能力を備えた最先端AIモデルへの優先アクセスも認めるべきである。また、ワシントンは共同投資や共同事業を通じて、欧州やアジアのパートナーとの経済関係を深めるべきだ。</p>
+<p>規制の執行は、資源や行政能力に乏しい国々にも負担をかける。米国は、そうした国々を財政面でも実務面でも支援すべきである。たとえば、AIサプライチェーンの確保を目的とする米国主導の有志国連合、パクス・シリカを通じて共同基金を設けることができる。同連合は、規制の執行基準を調整するための外交的な場としても活用できる。</p>
+<h2>SCCのリスク</h2>
+<p>SCCの支持者は、短期的には中国政府が独自の輸出規制を含むさまざまな経済的手段を用いて、米国とその同盟国に間違いなく報復することを認識すべきである。中国はかつてレアアースをめぐって同様の措置を取り、資源の供給と精錬・加工でほぼ独占的な地位にあることを利用した。この報復が、釜山合意として知られる2025年10月の二国間貿易休戦に大きな役割を果たした可能性もある。中国の経済的威圧手段に関する最近の研究によれば、北京は、さらに大規模な報復を可能にする法的手段を整備してきた。</p>
+<p>しかし、それは米国がSCCを恐れるべきだという意味ではない。むしろ、この政策に一貫して取り組むことで、長期的には緊張が緩和される。規制の強度を突然変えるより、開かれた、透明で安定したSCC戦略の方が挑発的ではないからだ。SCCが当初の「狭い庭、高い柵」という考え方に沿って、AIと関連技術に限定される限り、これは特に当てはまる。本格的な貿易戦争は、北京の指導者たちが避けようとする可能性の高い事態であり続ける。SCC戦略は米中貿易関係のデカップリングを想定していない。</p>
+<p>SCCは、中国が国内のAIハードウェア・エコシステムへの投資を拡大するきっかけにもなるだろう。危機感を高めるとともに、中国の国内企業に確実な需要をもたらすからだ。しかし、北京が半導体サプライチェーンの国産化を推進し始めたのは、米国が輸出規制を課すずっと前である。中国は2014年に国家集積回路産業投資基金（「大基金」とも呼ばれる）を立ち上げ、2015年には「中国製造2025」プロジェクトを開始した。同プロジェクトは、中国製半導体で国内需要の49％を2020年までに、75％を2030年までに満たすという意欲的な国産化目標を掲げた。2025年には、政府の承認を得るため、すべての新設ファブに国産装置を少なくとも50％使用するよう北京が義務づけたと報じられている。</p>
+<p>輸出規制は、中国の既存計画を超えて、国産化を戦略的に大きく加速させたのだろうか。輸出規制がなかった場合を想定した反実仮想を見極めるのは難しい。中国の現在の支出動向は、サプライチェーンの強靱性への懸念や、長年掲げてきた自立目標を反映したものとも解釈できる。</p>
+<h2>結論</h2>
+<p>SCCを制度化すれば、透明な現状を通じて米中関係に安定をもたらすことができる。エスカレーションと受け止められる措置が安定につながるのは直感に反するように見えるかもしれない。しかし、何が懸かっているのかを明確にすることで、それは安定をもたらす。現在のSCC規制はほぼ全面的に行政府の所管であり、ホワイトハウスや商務長官がほぼ自由に規制を導入・解除できるように見える。そのため各国政府は不安を抱き、企業の事業計画担当者は混乱する。規制が変わるたびに、それが挑発的なエスカレーションにも、相手への屈服にも映るのだ。政策に反対する側も、現状が維持されることには価値を認め得る。そうすれば、双方の立場が明確になるからだ。SCCの基本線を設ければ、米国のAI政策にもその明確さがもたらされるだろう。</p>
+<p><em>クリス・ゴリンは、ワシントンD.C.にある戦略国際問題研究所（CSIS）のワドワニAIセンターのアソシエイト・フェローである。</em></p>
+<p><strong>概要：</strong> 半導体や半導体製造装置（SME）の輸出、反蒸留措置、密輸の取り締まりなど、戦略的計算資源規制を強化しても、多くの人が懸念するほど米中関係を損なうとは限らない。むしろ、安定した現状をもたらす可能性さえある。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-351.html"><img src="images/351.jpg" alt="" loading="lazy"><span><span class="rel-t">ロシアの破壊工作の内幕：プーチンの情報機関はいかにNATOとの戦争を繰り広げているのか</span><br><span class="rel-m">CSIS　登録 2026-12-20</span></span></a><a class="rel" href="article-322.html"><img src="images/322.jpg" alt="" loading="lazy"><span><span class="rel-t">ヒズボラ、レバノン国家と対峙</span><br><span class="rel-m">CSIS　登録 2026-12-18</span></span></a><a class="rel" href="article-321.html"><img src="images/321.jpg" alt="" loading="lazy"><span><span class="rel-t">ホルムズ海峡封鎖が日本向けエネルギー輸送に与えた影響</span><br><span class="rel-m">CSIS　登録 2026-12-18</span></span></a><a class="rel" href="article-320.html"><img src="images/320.jpg" alt="" loading="lazy"><span><span class="rel-t">長期化する不均衡――軸の狂った世界を航行する</span><br><span class="rel-m">CSIS　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/strategic-compute-controls-can-coexist-us-china-ai-cooperation">https://www.csis.org/analysis/strategic-compute-controls-can-coexist-us-china-ai-cooperation</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
