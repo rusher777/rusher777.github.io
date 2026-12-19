@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>全二重ビデオ対応のGPT-Live-1.2を発表</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>全二重ビデオ対応のGPT-Live-1.2を発表</h1>
+<p class="title-en">Introducing GPT-Live-1.2 with full-duplex video</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-19</span><span>原文 2026-12-18</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/406.jpg" alt="全二重ビデオ対応のGPT-Live-1.2を発表">
+<button class="fav-btn fav-btn-text" type="button" data-id="406" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>GPT-Live-1.2は全二重ビデオに対応し、ChatGPTが聞く・話す・見ることを同時に行い、ライブビデオと画面共有をiOSとAndroidで提供する</li><li>Plus、Pro、Business、Enterpriseの既定の音声モデルとなり、Codexとdotの通話も担う。FreeとGo向けにはGPT-Live-1.2 Quipが既定となり、新しい音声も追加された</li><li>開発者はOpenAI APIで利用でき、speech_eagernessパラメーターで応答速度を調整できる。ビデオ・音声ベンチマークと安全性評価で改善が示された</li></ul>
+<p>GPT-Live-1.2を発表する。これまでで最も賢く、最も自然な音声を持つ音声モデルであり、全二重（フルデュプレックス）ビデオにネイティブ対応する。</p>
+<p>GPT-Live-1.2により、ChatGPTは、従来のGPT-Liveモデルで慣れ親しんだ自然なやり取りと同様に、聞くこと、話すこと、見ることを同時に行える。ライブビデオは、段階的な案内、能動的なフィードバック、書かれたテキストの翻訳などに特に役立つ。例えば、組み立て中の家具にカメラを向けると、各工程の途中でライブで状況に応じた助言を受けられる。海外旅行中に道路標識を翻訳することもできる。</p>
+<p>ChatGPTが何を見るかは、常に利用者が制御する。カメラが有効になるのは、周囲の世界について質問するためにライブビデオをオンにしたときだけである。スマートフォンの画面をChatGPTと共有し、記入中の自動車保険の申込書や、使い方が分からない新しいアプリなど、現在表示されている内容について話し合うこともできる。</p>
+<p>GPT-Live-1.2は現在、ChatGPTのPlus、Pro、Business、Enterprise利用者向けの既定の音声モデルであり、iOSとAndroidでライブビデオと画面共有を含む。また、Codexにおける音声と、dotとの通話も担う。GPT-Live-1.2 Quipは、ChatGPTのFreeおよびGo利用者向けの既定の音声モデルである。最も利用しやすいプランに、GPT-Live-1.1より高い知能に加え、改善された音声知覚と指示への追従をもたらす。英語（英国、インド、オーストラリア、アイルランド）、エジプト・アラビア語、中国語（普通話）、スペイン語（スペイン）、トルコ語で15の新しい音声も開始し、ChatGPTでは11言語で合計41種類の異なる音声となる。</p>
+<p>開発者は現在、OpenAIのアプリケーション・プログラミング・インターフェース（API）でGPT-Live-1.2を利用でき、全二重ビデオ機能も含まれる。APIでも、トルコ語、中国語（普通話）、スペイン語、韓国語、エジプト・アラビア語、インド英語で10の新しい音声を開始し、選択できるAPI音声の総数は40となる。</p>
+<p>GPT-Live-1は全二重の音声アーキテクチャを導入し、モデルが聞くことと話すことを同時に行えるようにした。GPT-Live-1.2はこのアーキテクチャをライブビデオへ拡張し、モデルが聞くこと、話すこと、見ることを同時に行えるようにする。</p>
+<p>ChatGPTでの音声会話中、モデルはカメラまたは共有されたスマートフォン画面からの音声とビデオフレームを継続的に処理する。同時に、いつ話すべきか、より複雑な推論タスクを当社のフロンティアモデルに委ねるべきかを判断する。これにより、モデルはハードウェアの問題の切り分け、書かれたテキストの翻訳、視覚的なフィードバックなどを、すべてリアルタイムに行える。</p>
+<p>GPT-Live-1.2は、利用者が述べた内容を推論し、指示に従う能力が大幅に向上した。応答をどの程度詳しくすべきか、いつ、どのように相づちや割り込みを行うべきかといった点も含む。会話はより自然で表現豊かにも感じられ、幅広い言語でより本物らしく一貫したアクセントを持つ。騒がしい環境でも、話者を区別し、誰が何を言ったかを把握し、自分が話しかけられていることを認識できる。</p>
+<p>GPT-Live-1.2は、ビデオのベンチマーク5件のうち4件で、評価した他のすべてのモデルより高いスコアか、同点であった。</p>
+<p>GPT-Live-1.2はまた、音声のベンチマーク5件のうち4件で、他のすべてのモデルより高いスコアであった。</p>
+<p>両表のスコアはいずれもパーセントである。ダッシュは、比較可能なスコアを報告しないことを意味する。</p>
+<p>（訳注：ベンチマーク表の具体的な数値は、取得した本文テキストには含まれておらず、表・画像形式で掲載されているため、本訳では数値を推測で補わない。）</p>
+<p>ChatGPTのライブビデオにより、音声だけでは不可能だった用途が可能になる。ChatGPTは今や周囲の世界を見て、見ているものにリアルタイムで能動的に応答できる。そのため、質問への回答、段階的な案内による問題解決、能動的なフィードバックによる学習、書かれたテキストの翻訳に特に役立つ。</p>
+<h2>周囲の世界について質問に答える</h2>
+<p>ChatGPTは、好奇心に従い、周囲について質問に答える手助けができる。識別したい植物、詳しく知りたい都市のランドマーク、解読しようとしている駐車標識などにカメラを向けることができる。</p>
+<p>ChatGPTでライブビデオを使うには、音声会話を開始し、右上隅のビデオアイコンをクリックする。ライブビデオセッションが始まれば、カメラが見ているものについてChatGPTと会話できる。</p>
+<h2>段階的な案内で問題を切り分ける</h2>
+<p>ChatGPTは、壊れた食器洗い機の不具合の切り分け、パンクしたタイヤの交換、新しいレシピの習得など、日常の問題解決も案内できる。見ているものを見せれば、何をすべきかを段階的に案内する。</p>
+<h2>新しいことを学ぶ</h2>
+<p>全二重ビデオにより、ChatGPTは聞くこと、話すこと、見ることを同時に行えるため、適切な場面で能動的に声をかけることができる。集中的なヨガのセッション中、特定のポーズで姿勢が崩れ始めたまさにその瞬間に反応することもあり得る。</p>
+<h2>書かれたテキストを翻訳する</h2>
+<p>話せない言語の地域を旅行する際、ライブビデオ付きのChatGPTは、レストランのメニューの翻訳、道路標識の案内、博物館の表示の説明に特に役立つ。</p>
+<h2>画面を共有する</h2>
+<p>画面共有により、アプリ、文書、その他スマートフォン画面上のあらゆるものについてChatGPTと話すことができる。例えば、新しいアプリを試している場合や、慣れないスマートフォンの設定を変更しようとする場合、画面を共有すれば、進めながらChatGPTに案内してもらえる。</p>
+<p>画面を共有するには、音声会話中に「＋」メニューを開き、「画面を共有」を選択する。</p>
+<p>（画像説明：ChatGPT Voiceで画面を共有する方法を示す3台のiPhone画面。プラスボタンをタップし、「画面を共有」を選び、ChatGPTが選択された状態で「共有を開始」をタップする。）</p>
+<p>ライブビデオ付きのGPT-Live-1.2はOpenAI APIで利用可能であり、開発者は、聞くこと、話すこと、見ることを同時に行える音声エージェントを構築できる。例えば、エージェントが顧客に新しいルーターの正しいケーブルの接続を案内する一方、ソフトウェアエージェントが利用者の共有画面を見ながら、初めてのダッシュボード作成を案内するといったことが可能である。</p>
+<p>会話のペースをより細かく制御するため、開発者は新しい `speech_eagerness` パラメーターで、モデルがどの程度速く応答するかを調整することもできる。値を上げればより速いやり取りになり、下げれば利用者が間を取り、考える時間をより多く持てる。</p>
+<p>リアルタイム人工知能（AI）モデルの最も意義深い用途の一つは、障害のある人々の力になることである。Skydiveは、移動に制限のある人々が声だけでコンピューターを操作し、用事を済ませることをAIがどう助けられるかを示す最近の例である。同様に、ライブビデオ付きのGPT-Live-1.2は、盲目または弱視の人々が世界をより自立して移動する手助けができる。</p>
+<p>Be My Eyesは、盲目または弱視の人々を、晴眼のボランティアやAIによる視覚支援とつなぐアプリである。同社はGPT-Live-1.2をテストし、利用者が周囲についてリアルタイムの案内を受け、自信を持って日常のタスクを完了できるよう支援している。</p>
+<p>&gt; 「Be My Eyesは、盲目または弱視の人々にとって世界をよりアクセシブルにすることを使命としています。GPT-Live-1.2は、親が子どもと一緒に宿題に取り組む手助けをしたり、友人との夜の外出に向けた服装やメイクについてフィードバックを提供したり、タクシーが到着したことを知らせたりすることで、人々に日常生活におけるより大きな自立をもたらします。」&gt;&gt; ――Mike Buckley、Be My Eyes最高経営責任者（CEO）</p>
+<p>&gt; 「盲目の人間として、私がメイクに取り組む方法は常に、試そうとしている仕上がりについて徹底的に調べ尽くすことでした。今日、ライブビデオが、より軽いスモーキーアイを案内してくれました。あれほど最小限のものはこれまでしたことがなく、しかも今回のアイシャドウの色はまったく新しい組み合わせでした。正しく案内してくれ、プレストパウダーは扱いが大変なので製品を非常に軽く置くよう助言してくれ、左右対称になっているか確認してくれました。これまで、これほど速く反応してこれを行えるモデルはありませんでした。とても感銘を受けています。それ以上に、深く感動しています。私は一生、アイシャドウパレットを避けてきました。これは、これまでこの自由を持ったことがなかった人々の人生を変えるでしょう。」&gt;&gt; ――Danielle、Be My Eyes利用者</p>
+<p>GPT-Live-1.2は、従来の音声モデルの安全性訓練と安全対策を基盤とし、ライブビデオ専用に設計された追加の保護を導入する。当社は、モデルがビデオ入力からの手がかりを認識し、応答時に潜在的なリスクを考慮に入れるよう訓練した。</p>
+<p>当社は音声の安全性評価を拡張し、日常の会話をよりよく反映させた。モデルがセンシティブな話題をどう扱うか、10代の若者とどう関わるかも含む。</p>
+<p>ビデオについては、ビデオ入力の安全性訓練を追加し、撮影された映像と合成映像の両方を用いた新しい評価を開発した。</p>
+<p>GPT-Live-1.2は、当社の音声安全性評価の大半でGPT-Live-1.1を上回った。ビデオ安全性評価でもAdvanced Voice Modeを上回った。GPT-Live-1.2 Quipは、GPT-Live-1.1 Quipの安全性性能と概ね同等であった。安全性テストの詳細は、GPT-Live 1.2システムカードで読むことができる。</p>
+<p>GPT-Live-1.2は現在、すべてのPlus、Pro、Business、Enterprise利用者向けに、ChatGPT、Codex、Dotsにおける既定の音声モデルである。GPT-Live-1.2 Quipは現在、ChatGPTのFreeおよびGo利用者向けの既定の音声モデルである。</p>
+<p>ライブビデオと画面共有は現在、すべてのPlus、Pro、Business、Enterprise利用者向けに、iOSとAndroidのChatGPTで利用可能である。これらの機能は、今月初めに当社が廃止したAdvanced Voiceによるものではなくなった。</p>
+<p>開発者はOpenAI APIでGPT-Live-1.2を使って構築できる。実装の詳細と例は、開発者向けドキュメントを参照のこと。</p>
+<p>ライブビデオの使用中、モデルは誤りを犯す場合がある。例えば、速い動きを見逃したり、小さな文字を読み違えたり、実際には省略した工程を完了したと述べたりする場合がある。当社は今後もライブビデオ体験の改善に取り組み続ける。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-408.html"><img src="images/408.jpg" alt="" loading="lazy"><span><span class="rel-t">ChatGPTにIntelligent UIをどう構築したか</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-407.html"><img src="images/407.jpg" alt="" loading="lazy"><span><span class="rel-t">ループの中にとどまる：エージェントが担うAI研究に対する人間の監督を測る</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-405.html"><img src="images/405.jpg" alt="" loading="lazy"><span><span class="rel-t">手持ちのリソースを超えたマーケティングを ― ChatGPT for Marketingを発表</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-381.html"><img src="images/381.jpg" alt="" loading="lazy"><span><span class="rel-t">世界選挙後報告：2026年選挙サイクルにおける有権者支援、悪用対策、防御者支援</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/introducing-gpt-live-1-2/">https://openai.com/index/introducing-gpt-live-1-2/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
