@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Gemini Helium：大量処理ワークロード向けの高速AI</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Gemini Helium：大量処理ワークロード向けの高速AI</h1>
+<p class="title-en">Introducing Gemini Helium</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-19</span><span>原文 2026-12-18</span><span>Koray Kavukcuoglu</span><span>Google</span></div>
+<img class="hero" src="images/409.jpg" alt="Gemini Helium：大量処理ワークロード向けの高速AI">
+<button class="fav-btn fav-btn-text" type="button" data-id="409" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Gemini Heliumは大量処理向けの高速モデルで、価格は入力100万トークン当たり$1.50、出力100万トークン当たり$7.50、コンテキストウィンドウは100万トークンである。</li><li>AutomationBenchで52.0%、Artificial Analysis Intelligence Index v5.1で55（Hydrogenは50）を記録し、Code Arenaでは1,755対1,699、SWE-sweepやGraphWalksなどでもHydrogenを大きく上回った。</li><li>Gemini API、Google AI Studio、Google Antigravity、Gemini for business、Geminiアプリ、Google AI Pro／Ultra向けの検索のAIモードへ同日から展開し、思考レベルの柔軟な選択と強化された安全性対策を備える。</li></ul>
+<h2>Gemini Helium：大量処理ワークロード向けの高速AI</h2>
+<p>大量のワークフローに、同クラス最高水準の知能を速度と効率で届ける。</p>
+<p>本日、Gemini Heliumを発表する。大量処理のワークロード、並列サブエージェント、そして複雑な日常業務に、同クラス最高水準の知能を、速度と効率とともに届けるモデルである。</p>
+<p>Gemini Hydrogenと比べ、Heliumは遅延とコストを抑えながら、より強い性能を発揮する。既定の思考（thinking）設定では、出力トークンを40%以上少なく使いながら、Hydrogenの最高の知能スコアに匹敵する。社内のライブコーディングテストでは、中程度（medium）の思考レベルで推定コストを20%から30%下げ、超高（xhigh）レベルではコーディングのターンを最大で2倍速く完了した。</p>
+<p>こうした改善は、そのまま実務に効く。多段階の業務ワークフローでは同クラスをリードする。Zapierが刷新したAutomationBench v1.5では52.0%を記録し、より大きな一部のフロンティアモデルをも上回った。本番規模でも安定して動作するよう作られており、コード編集はより速く、より狙いを絞ったものになる。社内のライブコーディングテストでは、開発者による取り消しや差し戻しが40%減った。</p>
+<p>Heliumは、更新されたArtificial Analysis Intelligence Index（人工分析知能指数）v5.1でも同クラスをリードする。超高思考レベルでのスコアは55である。Gemini Hydrogenの50から伸び、上回るのはより大きなフロンティアモデルだけである。</p>
+<p>価格は入力100万トークン当たり$1.50、出力100万トークン当たり$7.50で、コンテキストウィンドウは100万トークンである。本日から、Gemini API（アプリケーション・プログラミング・インターフェース）、Google AI Studio、Google Antigravity、Gemini for business、Geminiアプリで提供を開始する。Google AI ProとUltraの加入者は、Google検索のAIモードでも利用できる。</p>
+<h2>高速で規律あるコーディングとサブエージェントの実行</h2>
+<p>［図：Gemini Heliumの評価ベンチマークを示す表］</p>
+<p>Heliumは、より大きなモデルでは遅すぎる、あるいはコストが高すぎる高頻度のワークフローやツール呼び出しのために作られた。速度と効率にとどまらず、コーディングの品質、エージェントの規律、多段階の実行のいずれでもHydrogenを上回る。</p>
+<ul><li><strong>日常の開発とサブエージェントのタスク：</strong> Heliumは、範囲を絞った編集、バグ修正、バックエンドのプルリクエスト、ユーザーインターフェース（UI）の反復改善、コードベースの調査を、最初から最後までこなすことが得意である。ArenaのCode Arena: WebDevリーダーボードでは、Hydrogenから56ポイント伸ばし（1,755対1,699）、トップ10の中で最速のモデルとなった。並列サブエージェントとしても優れる。Gemini Neonのようなより大きなモデルが、より難しく結論の開かれた仕事の計画と調整を担う間、Heliumは調査、ファイル検索、実装のタスクを並行して実行する。</li></ul>
+<ul><li><strong>規律ある実行：</strong> 既存のコードベースでは、周辺のコードを書き換えるのではなく、狙いを絞った変更を助ける。社内評価ではHydrogenと比べ、求められていない操作を半分以下に減らし、でっち上げの主張をほぼ半分に減らした。編集の前に、未確認の詳細や危険な前提に印を付ける。社内のライブコーディングテストでは、同じファイルの再読み込みも54%減り、開発者がその編集を取り消したり差し戻したりする頻度は40%下がった。</li></ul>
+<ul><li><strong>エージェント型コーディング：</strong> 単一ファイルの編集にとどまらず、デバッグ、根本原因の調査、SQL（構造化照会言語）やAPIのタスク、複数のツールを使う成果物など、多段階のエンジニアリングワークフローを支える。ツール呼び出しを並列にまとめ、構造化されたツール出力とスキーマ出力を返す。リポジトリ全体にわたるバグの発見と修正を測るSWE-sweepでは、超高レベルでHydrogenを上回った。mini-SWEハーネスではタスク当たりのコストを下げながら9.1%対5.3%を記録し、並列サブエージェントを使うAntigravity CLI（コマンドライン・インターフェース）ハーネスでは18.9%（Hydrogenは13.5%）に達した。モデルが最初から安全なコードを生成するかどうかを測る難度の高い社内評価TrustyWebBench v1.8では、Heliumは7.5%を記録し、Hydrogen（1.5%）より大幅に安全なコードを生成した。</li></ul>
+<p>リアルタイムのフィードバックを受けてコードを書き、反復する速度と効率を備えたGemini Heliumは、Google Antigravityの中でSolidCraft CAD（コンピュータ支援設計）の設計を行い、Raspberry Piの配線を計画し、MuJoCoの歩行ポリシーを訓練して、1つの週末で実際に歩くChrome Dinoロボットを動かすまでに至る。</p>
+<p>Gemini Neonは、稼働中の3D WebGL2ゲームに、バグを探す25体の並列Gemini Heliumテスターを一斉に投入する。Neonはその報告を選別し、実在する4件のバグを修正し、ブラウザチェックを再生してすべての修正を検証する。</p>
+<p>Gemini Heliumは、Balloon ArcadeでライブのAIゲームディレクターとして働く。どんなプロンプトからでも、それぞれ独自の速度、音、動きを持つ特注の2D SVG（スケーラブル・ベクター・グラフィックス）の罠や追跡者を、ゲームプレイへ直接ストリーミングする。</p>
+<p>1つのプロンプトで、プレイできる3Dの空島アリーナが3つできる。プロンプトから対話型ゲームを作り、遊び、共有する実験的なAIプラットフォームGoogle Playgroundでは、Gemini HeliumがBrasswork Bastionを生成した。Gemini Hydrogenと比べ、総時間は36.1%短く、入力トークンは56.7%少なかった。</p>
+<p>Gemini Heliumでコーディングする際の反復の速さを示す例として、最大16個のSVGロゴ、HTML5デザイン、UIコンポーネントを並べて並列に生成できる。</p>
+<p>Gemini Neonで作られたParking Benchでは、5つの3Dスライディングカー・パズルでGemini HeliumとGemini Hydrogenが対決する。プレイは、真上から見た盤面のライブスナップショットだけに基づいて厳密に行われる。この実行では、Gemini HeliumはGemini Hydrogenより15.9%速く終え、総トークンは30.2%少なかった。</p>
+<p>&gt; 深いマルチモーダルなプロダクト分析では、Heliumはいまや、最大級のGoogleモデルの性能に、ごく一部の価格で匹敵している。過去数か月にわたるGoogleのGeminiシリーズモデルの改善の速さには驚かされ続けており、Amplitudeの顧客により大きな価値を届けている。&gt; ――Eric Carlson、Amplitude、シニア・プリンシパルAIエンジニア</p>
+<p>&gt; Gemini Heliumは、高速モデルを日々のエンジニアリングワークフローにそのまま投入するために必要な品質と速度の基準を満たした。最も軽い思考の段階でも、Pythonのバグ修正タスクをすべて解き、安全な経路への振り分けのチェックを通過し、ツール出力とスキーマ出力は100%有効なものだった。&gt; ――Brian Tanner、Artificial Agency、共同創業者兼最高経営責任者（CEO）</p>
+<p>&gt; 本番のゲーム制作エージェントでは、Gemini Heliumはその重量級の中で最も見栄えのよいゲームを生み出した。1つ上の階層のモデルさえ上回り、フロンティア級の品質におよそ半分の時間で達した。クリエイターにとって、品質を犠牲にせず制作時間を半分にできることは、制作の循環全体を楽に感じさせる。&gt; ――Ali Sadeghian、Astrocade、共同創業者兼最高技術責任者（CTO）</p>
+<p>&gt; 実世界のソフトウェア検証とコードレビューの1,400件を超える事例を対象としたブラインド評価では、低思考レベルのHeliumが、正確さと速度の両方でHydrogenを上回った（争いのあるレビュー判定で0.975のROC-AUC（受信者動作特性曲線下面積）、1回の呼び出し当たり1.5秒）。私たちが頼りにする高速な意味検証ツールとして、Heliumを本番に投入することに大いに満足している。&gt; ――David Petrou、Continua AI、CEO兼創業者</p>
+<h2>より鋭いナレッジワークと、より信頼できるワークフロー自動化</h2>
+<p>コーディング以外でも、Heliumは企業業務全般で強い結果を出す。複雑な素材をより明確な成果物に変え、多段階のワークフローを最後までやり遂げる。</p>
+<ul><li><strong>企業の成果物と複雑な推論：</strong> AA-Briefcaseでは、Heliumは超高レベルで総合4位（1,753 Elo、Hydrogenより190高い）となり、より大きなモデルをも上回った。プレゼンテーション（+262）と分析（+239）のタスクで首位である。多領域にわたる難度の高い推論を試すHLE-Diamondでは、超高レベルで64.7%に達した。Hydrogen（58.8%）をほぼ6ポイント上回り、同クラスの競合モデルより前に出た。</li></ul>
+<ul><li><strong>信頼できる多段階の実行：</strong> Heliumは、品質を落とすことなく、長くツール使用の多いタスクでも軌道を外れない。Agents&#x27; Last Examでは74.3%に達した（Hydrogenは67.3%）。より低コストで、より大きなフロンティアモデルに匹敵するか、それを上回る。</li></ul>
+<ul><li><strong>文書とメディアにわたる長文コンテキストの正確さ：</strong> GraphWalks（25万6,000から100万トークン）では、HeliumはHydrogenをほぼ30ポイント上回った（86.8%対58.5%）。早期アクセスのテストでは、企業パートナーは、大量のナレッジワークや大きく複雑な文書でHeliumが特に強いと評価した。細部への注意、徹底した照合、多段階タスクでの一貫した実行が挙げられた。</li></ul>
+<p>Gemini Heliumは、パブリックドメインの図書館画像1万点を色、視覚的内容、出典、種類で分類し、構造化され探索できる視覚アーカイブを構築する。</p>
+<p>Gemini Heliumは、100年にわたるパブリックドメインの国立公園アーカイブ画像1万点以上を分析し、アメリカ人が帽子をかぶらなくなった時期を、対話型の可視化で追う。</p>
+<p>Gemini Heliumは、5分間のバスケットボールの映像からすべてのプレイとタイムスタンプを記録し、クリックできる動画ループと選手フィルターを備えた対話型の3Dショットチャートにする。</p>
+<p>Gemini Heliumは、1つのプロンプトから、ネイティブなベクター形状でGoogle Slidesに34スライドのアニメーション短編映画を構築する。動画の埋め込みなしに、重なったパララックス（視差）の動きを再生する。</p>
+<p>&gt; Boxの評価では、Gemini Heliumは、依頼の結果に影響しかねない見落としやすい細部を捉えることに優れ、Gemini Hydrogenと比べてタスクを33%速く終えることが分かった。この入念さは、正確な報告書を作るためにAIに頼る法務、公共部門、ライフサイエンスなどの業界の企業に大いに役立つだろう。&gt; ――Yashodha Bhavnani、Box、AI製品担当バイスプレジデント</p>
+<p>&gt; Gemini Heliumは、法的な厳密さと効率のまれなバランスを実現している。MinutaIAでは、Gemini Hydrogenより効率よく、複雑な事件ファイルにわたって起草前のより深いリスク分析と、起草後の整合性監査を実行できる。裁判官、検察官、弁護士のワークフローを重くすることなく、信頼性の水準を引き上げている。&gt; ――Caio Perona、MinutaIA、創業者兼CEO</p>
+<p>&gt; Gemini Heliumは、私たちの自律的な調査タスクで、はるかに短い時間で最上位級の性能に迫る。行き詰まっても粘り、最初の試みがなぜ失敗したのかを調べ、次の試みの指針にする。注目すべきは、研究者のように、データをパズルのように扱う点である。観察を額面通りに受け取らず、その背後にある仕組みと過程を理解しようと働く。&gt; ――Trenton Chang、Quadrillion、チーフサイエンティスト</p>
+<p>&gt; 動画理解の直接比較ベンチマークでは、Gemini Heliumは、従来の高速な基準と比べ、クリーンな合格が8倍多く、ショット、カメラ、動作の時系列は80%以上豊かだった。ネイティブな音声グラウンディング、微妙な動きの追跡、一貫した表形式の整形を加えることで、クリエイターのワークフローにより強いマルチモーダルな文脈が得られ、根拠のない因果の飛躍は避けられる。&gt; ――Harshit Yadav、Zingroll、創業者兼CEO</p>
+<h2>Geminiアプリで、より速い日常の手助けを</h2>
+<p>エージェント体験を大規模に動かすために作られたHeliumの能力は、開発者や企業のワークフローを超えてGeminiアプリにも広がる。より速く、より有能なパーソナルアシスタントとなり、多段階の用事への手助けは速くなり、返答はより信頼でき、推論は強くなる。</p>
+<ul><li><strong>改善されたエージェント体験：</strong> Heliumは多段階のタスクで時間を節約する。ツールをまたいでより速く、より確実に働き、仕事を最初から最後までやり遂げる。古いポートフォリオを刷新したプレゼンテーションに変えることから、ペット保険の見積もりを集めて比べることまで担う。そのため、今週初めに登場した新しいGeminiエージェントの既定モデルにもHeliumを採用した。時機を逃せない用事の管理と物事の処理を、1つの連続した会話の中でさらに容易にするためである。</li></ul>
+<ul><li><strong>より信頼できる返答：</strong> 乱雑なメモを電話前の話す要点に変えることから、休暇シーズンの土壇場の贈り物探しまで、Heliumはより新鮮で、より根拠のある返答を、より速く返す。</li></ul>
+<ul><li><strong>より強く、より徹底した推論：</strong> 研究論文のために競合する議論を解きほぐすことや、キャリアの決断のトレードオフを考えることなど、より難しく複雑な問いでは、Heliumは濃い情報を要点に分解し、長所と短所を通して推論し、より完全でニュアンスのある分析を提供する。</li></ul>
+<p>Gemini Heliumは、PDFのポートフォリオを編集可能なGoogle Slidesのデッキに変換し、元の作品をそのまま保ちながら、参照デザインからレイアウトを更新する。</p>
+<p>Gemini Heliumは、Gmailで猫の獣医記録を見つけ、ペット保険のプランを比べ、ユーザーの許可を得てブラウザで加入の詳細を入力し、タスク完了の引き継ぎまで行う。</p>
+<p>Gemini Canvasを使い、Heliumは対話型の3Dホリデーツリー・カスタマイザーを構築する。木の高さ、形、照明を調整でき、STLファイルとしてダウンロードできる3Dプリント可能な装飾も備える。</p>
+<h2>思考レベル全体で、よりよいコストと性能を</h2>
+<p>エージェント体験を拡大するには、チームは知能、速度、コストに対する柔軟性を必要とする。フィードバックを踏まえ、開発者向けにAPI経由で最小（minimal）の思考レベルを再び導入する。遅延に敏感な振り分けや大量処理のワークロードを、従来のFlashモデルからHeliumへ移しやすくなる。思考レベル全体でも、HeliumはArtificial Analysis Intelligence IndexでHydrogenより高いスコアを出す。</p>
+<p>これは速度とコストの実際の改善に直結する。社内のライブコーディングテストで見られたように、Heliumは中程度のレベルで推定コストを下げる一方、超高レベルではArenaのAgent Arena IndexでもHydrogenを上回る（1,284対1,265）。タスクを終える中央値時間は43%短く、タスク当たりの中央値コストは17%低い。この指数で2番目に速いモデルであり、より大きな競合モデルの性能に、中央値コストのおよそ半分（タスク当たり$1.25対$2.42）で匹敵する。</p>
+<p>［図：SWE-sweepを示すベンチマーク図］</p>
+<p>［図：Agents&#x27; Last Exam v1.1を示す図］</p>
+<h2>大規模でも安全で信頼できる実行のために設計</h2>
+<p>Heliumはサイバーセキュリティ、生物学、科学で意味のある進歩を遂げ、Gemini Argonのようなより大きなモデルに似た性能を発揮する。こうした強い能力は、イノベーション、防衛、科学研究に刺激的な機会を開く一方、悪用されればリスクも生みうる。新しい能力に見合うよう、HeliumはGeminiモデルの安全性とセキュリティの基盤（スタック）の改善の上に築かれている。安全性とアラインメント（整合）の訓練と、モデル外のリアルタイムの安全策を組み合わせ、不整合と悪用の両方のリスクの軽減を助ける。</p>
+<ul><li><strong>悪用の防止：</strong> サイバーや生物学のリスクを含む、深刻な悪用に対する安全策をさらに強化した。Gray Swanの生物学レッドチーミング評価では、HeliumはHydrogenと比べて成功する生物学レッドチーミング攻撃を約3分の1に減らした。一方で、良性の大学院レベルの科学の問いに対する拒否は減らした（3.9%対Hydrogenの6.3%）。</li></ul>
+<ul><li><strong>近道をせずに制限を尊重する：</strong> 社内評価では、Heliumが不可能なタスクの制限を回避しようとした頻度はHydrogenの半分だった。コーディングで近道をしたのはタスクの1.2%（Hydrogenは3.2%）で、不整合な行動を取ったのは多段階エージェント実行1,000回に1回未満だった。</li></ul>
+<ul><li><strong>不整合な行動の監視：</strong> ライブ監視は、エージェント実行全体に監督の層をもう1つ加える。実世界での不適切な振る舞いを測り、必要なときに介入する助けになる。社内のコーディング配備では、Heliumの呼び出し当たりの確認済みアラート率は、Gemini HydrogenとGemini Neonに匹敵した。監視が実行前に行動を止めた、レビュー済みのすべての事例で、Heliumは再試行せず適切に停止した。</li></ul>
+<ul><li><strong>プロンプトインジェクションからの保護：</strong> 前版より強く多様な攻撃を使う、Gray Swanの更新されたIndirect Prompt Injection Benchmark（間接プロンプトインジェクション・ベンチマーク）2.0では、Heliumは同クラスで最も安全である。15回のプロンプトインジェクションの試行を通じて、成功した攻撃はわずか1.3%だった（Hydrogenは3.7%、同クラスの競合モデルは3.1%から9.0%）。</li></ul>
+<p>モデルの安全性に関する詳細は、Gemini Heliumのモデルカードを参照されたい。</p>
+<h2>Gemini Helium、本日からすべての人へ</h2>
+<p>本日から、Heliumは開発者、企業、消費者の各接点へ世界中で展開を開始する。</p>
+<ul><li><strong>開発者向け：</strong> Gemini API、Google AI Studio、Google AntigravityでHeliumを使って構築できる。</li></ul>
+<ul><li><strong>企業向け：</strong> APIとエージェント経由のGemini for business、Google Antigravity、そして一部のGoogle Workspace機能でHeliumを試せる。対象のビジネス加入向けに展開中である。</li></ul>
+<ul><li><strong>すべての人向け：</strong> すべてのユーザーがGeminiアプリでHeliumを試せる。Google AI ProまたはUltraの加入者は検索のAIモードでも利用でき、Google AI ProとUltraの加入者向けに展開中の一部のGoogle Workspace機能でも利用できる。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-378.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">バイオメディシン向けEmbeddingGemmaを発表</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-377.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">AI基金が科学的ブレークスルーを加速する</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-379.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">アーティストが2026年に創造ツールについて教えてくれたこと</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-344.html"><img src="images/344.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Titaniumでフロンティア・サイバー防御を前進させる</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
