@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>アーティストが2026年に創造ツールについて教えてくれたこと</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>アーティストが2026年に創造ツールについて教えてくれたこと</h1>
+<p class="title-en">What artists taught us about creative tools in 2026</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-18</span><span>原文 2026-12-17</span><span></span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="379" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>生成ツールは人間の想像力と意図がなければ何も生み出さず、失われた物語や記憶の再現に役立つ</li><li>独自のスタイルは、モデルのデフォルトに頼らず、ツールを導き挑むことで生まれる</li><li>ツールは実演や創造的リズムを置き換えず支援すべきであり、制作は共有ワークスペースで進む</li><li>SynthIDによる来歴の透明性、権利保護、クレジット確保など、人間の芸術性を中心に置く必要がある</li></ul>
+<p>創造的なビジョンを現実にするには、技術（クラフト）、配慮、そして持続的な技術支援が必要である。アーティストや文化機関が生成ツールを探求する中で、著作者性、芸術的な遺産、コントロールをめぐる核心的な問いは、明確な真実を指し示している。ツールは、人間の想像力と意図がなければ何も生み出さないということである。</p>
+<p>そのため私たちは過去1年にわたり、ツールを映画の撮影現場、ポストプロダクションの編集室、レコーディングスタジオ、アトリエ、美術館のギャラリーへ持ち込んだ。そしてアーティスト、キュレーター、デザイナーと共に創作を行った。共に作ることで、アーティストが実際に何を必要としているのか、テクノロジーが「これを試したらどうなるだろう」という問いと「私たちが作ったものを見てほしい」という成果との距離をどう縮められるのかについて、より深い理解を得た。</p>
+<p>この取り組みへの姿勢は、Google DeepMind、Google Labs、Envisioning Studio、Google Arts &amp; Cultureにわたる私たちの仕事を結びつけている。以下は、アーティストと文化機関が2026年に私たちに教えてくれた4つの教訓と、それが次に作るものをどう形作っているかである。</p>
+<h2>1. 新しいツールは、失われた物語や記憶を画面に蘇らせることができる。</h2>
+<p>最も力強い人間の物語の中には、視覚的な記録が存在しないものがある。薄れゆく記憶、撮影されなかった瞬間、あるいは壊れやすい文化的遺物である。</p>
+<p>リズ・ガーバスとダレン・アロノフスキーのドキュメンタリー短編「Love, Rendered」では、Google DeepMindのエンジニアが映画製作者と共に働いた。バートとエセル・シャッツが70年前に出会った日を再現するためである。その瞬間はカメラに収められていなかった。画像復元、ポーズ制御、動画から動画への変換ツールを用い、彼らはその日を1コマずつ再構築した。エセルは、階段の曲線や靴の色といった歴史的な細部を監修した。</p>
+<p>2026年に15周年を迎えたGoogle Arts &amp; Cultureは、アーティストや機関と提携した。記録されていない記憶や失われた歴史を可視化するためである。彼らはVeoを用いて、南アフリカの巨匠であるエスター・マランゲ博士の、羽根で絵を描いていた幼少期の記憶をアニメーション化した。また、SFMOMAと共に、1905年のパリとアンリ・マティスの「Femme au Chapeau（帽子をかぶった女）」に命を吹き込んだ。パリのプティ・パレでは、アーティストのプルーン・ヌーリーと共に、Geminiを活用した3次元（3D）モデリングと画像編集により、見過ごされてきた19世紀の女性彫刻家18人の、消滅したアトリエを再建した。各プロジェクトは、アーティスト、キュレーター、歴史家による緊密な指導のもとで行われた。これにより、生成ツールが実体験や歴史的正確さを書き換えるのではなく、それを尊重することが確保された。</p>
+<h2>2. 独自のスタイルは、ツールを導き、そしてツールに挑むことから生まれる。</h2>
+<p>初期の生成動画に対する繰り返しの不満は、あらゆるものが認識できる均質な見た目に引き寄せられてしまうことだった。アーティストはモデルのデフォルトの見た目を望んでいない。彼らは、自分自身の芸術的な声を反映する楽器を望んでいる。</p>
+<p>監督コニー・ヒーのアニメーション短編「Dear Upstairs Neighbors」では、テキストプロンプトでは物語の感情的な現実を捉えられなかった。チームは、彼女の手描きのコンセプトアートでカスタムモデルをファインチューニング（微調整）した。そして動画から動画への変換技術を構築した。これにより、アニメーターは手作りのアニメーションを使ってモデルを駆動できるようになった。モデルは彼女の筆致のリズムと色彩理論を学習し、人工知能（AI）を演出可能なメディアへと変えた。舞台裏の映像では、クリエイティブリードと支援ツールが実際の制作現場でどのように協力するかが解き明かされている。</p>
+<p>同様に、ビジュアルアーティストのダスティン・イェリンは、自身の特徴である層状のガラスとコラージュの彫刻を、「Goodnight, Lamby」で動く映画へと翻訳した。手作りの素材と生成AIツールを融合させ、触感のある美学を画面にもたらした。</p>
+<p>一方、スペインの監督ルーカス・オルティス・エステファネルは、Google Flow、Veo、Geminiを用いて「Les Explorateurs」を制作した。これは、合成メディアとの関係を描く自己言及的な長編映画である。彼は、AIと人間の双方のバイアスに直接向き合うという意識的な芸術的選択を行った。観客に、何が真に画像を私たちの現実の一部とするのかを問いかけるためである。</p>
+<p>ロンドンでは、アーティストのエス・デブリンとGoogle Arts &amp; Culture Labが、物理的なスタジオの技術とライブのギャラリー空間を結びつけた。ナショナル・ポートレート・ギャラリーでの「A National Portrait」である。彼らはNano Bananaとデジタルアニメーションを用いた。デブリンの30年にわたる木炭とチョークによるドローイングの実践を、対面のドローイングワークショップと組み合わせた、ライブで進化し続ける集合的なアート作品へと拡大するためである。</p>
+<h2>3. ツールは創造的なリズムに従うべきである。</h2>
+<p>ハイブリッドな撮影現場では、監督は実物大のセットとグリーンスクリーンのステージで俳優と撮影を行っている。同時に、生成モデルを使って周囲の環境を照らし、拡張し、形作っている。これらのツールは、実演の演技を置き換えるために作られているのではない。それを支援するために作られている。なぜなら、コメディのタイミング、サブテキスト、ペーシング、人間の脆弱さをプロンプトで生み出すことはできないからである。</p>
+<p>ダグ・リーマンの映画「Bitcoin: Killing Satoshi」のハイブリッドセットにある「Grey Box」での撮影風景。</p>
+<p>その実験と現実世界の技術のバランスは、プリビジュアライゼーションにも表れている。ニューヨーク・ファッション・ウィークに先立ち、デザイナーのジェーン・ウェイドとセルジオ・ハドソンは、生成ツールをデジタルスタイリングに用いた。素材の無駄や予算の負担なく、生地や演出を試すためである。</p>
+<p>Google Flow Musicでは、ミュージシャンはボーカルや楽器の音声リファレンスを用いて、自身のサウンドに合わせたカスタム楽器やエフェクトを形作ることができる。EmoTechのデュオ、Mathameとの協働でも、Lyria 4がスタジオ内でのラフスケッチやライブでの旋律の変化をどのように支援するかを直接目にした。彼らが「シェイプシフティング」と呼ぶプロセスである。</p>
+<p>同じ考え方は、私たちの「Dialogues on Technology and Society」シリーズでも響き合った。そこではLL Cool Jが、ドラムマシンからAIまで、4十年にわたる音楽テクノロジーの変化を振り返った。新しいツールは、アーティストが好奇心を持ち続け、創造プロセスを主導し、テクノロジーを杖として頼らないときに、拡張として最も力強いと述べた。</p>
+<h2>4. 制作は、孤独なチャットボックスではなく、協働的なキャンバスで繁栄する。</h2>
+<p>映画、デザイン、音楽はアンサンブルの分野である。制作チームには、キャラクターの記憶が持続し、多角的なカバレッジがあり、非破壊編集が可能な共有ワークスペースが必要である。そのフィードバックこそが、私たちがGoogle Flowをマルチユーザースタジオへと開発している理由である。監督、アニメーター、編集者が共有タイムライン上で共にショットを磨き上げることができる。Geminiの推論と、Project GenieエージェントやFlow MusicのProducerエージェントといった専門エージェントによって支えられている。</p>
+<h2>5. 人間の芸術性が中心にあり続けなければならない。</h2>
+<p>真のパートナーシップとは、最も困難な問いに正面から取り組むことを意味する。権利を保護し、クレジットを確保し、人間の芸術性を最前線に保つことである。</p>
+<ul><li><strong>透明な来歴：</strong> Google SynthIDを通じて、私たちは画像、動画、音声の生成全体にわたり、知覚できない電子透かし（ウォーターマーキング）を拡大してきた。検索、Chrome、オープンなエコシステム全体に検証ツールを構築した。これにより、観客はAIがプロセスの一部であったかどうかを知ることができる。</li></ul>
+<ul><li><strong>アーティストと文化の対話：</strong> アート・バーゼル・マイアミビーチでは、Google Arts &amp; Cultureがクリエイティブな研究開発（R&amp;D）に関するパネルに参加した。そしてウンジョ・リーのLAS Art Foundationレジデンシーの作品を初公開した。また、KADISTおよびPacificと提携し、「Autonomous Agents」を共同委嘱した。著作者性と主体性を検証する15人のアーティストへのインタビューを特集している。</li></ul>
+<ul><li><strong>業界の集い：</strong> 8月、私たちはアメリカン・フィルム・インスティテュートと共に「AI Summit: Creators at the Center」を共催した。映画、ギルド、スタジオから120人のリーダーが集まった。労働、著作権、用語、開示について足並みをそろえるためである。この取り組みは、「Human Generative Workflows」論文のアーティスト主導のAIパイプラインのための共有フレームワークに反映されている。</li></ul>
+<ul><li><strong>クリエイター研修：</strong> 200万ドルのGoogle.orgサンダンス・インスティテュートAI教育イニシアチブを拡大し、10万人を超える新進映画製作者を欧州まで研修することから、ボリウッドやナリウッドでのワークショップ運営、イドリス・エルバのAkunaと提携してアフリカのストーリーテラーを育成することまで、私たちは世界の創造的人材に投資している。また、Flow Universityを映画学校全体に拡大した。そして、Google Arts &amp; CultureのDataland AI Artist Residencyを通じて、ビジュアルアーティストに助成金、計算資源、許可ベースのモデルを提供した。</li></ul>
+<ul><li><strong>スタジオとの協働：</strong> A24との研究パートナーシップからクリエイティブスタジオとの技術的協働まで、私たちは創造的コントロールと公正な報酬を保持するフレームワークを構築している。</li></ul>
+<p>来年に向けて、私たちはアーティストと文化機関が主導権を握り続けるツールを構築し続けている。プロンプトベースの当て推量を超え、制作水準の精度とインタラクティブな実験へと移行している。Nano Banana 3、Lyria 4、Genie 4、Gemini Omniを含む最新のリリース全体にわたってである。</p>
+<p>テクノロジーが芸術や遺産を駆動するのではない。人々が駆動するのである。今年、私たちの前提に挑み、彼らの技術にふさわしいツールを構築するのを助けてくれた映画製作者、ミュージシャン、アニメーター、デザイナー、キュレーター、ビジュアルアーティストに感謝する。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-409.html"><img src="images/409.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Helium：大量処理ワークロード向けの高速AI</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-378.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">バイオメディシン向けEmbeddingGemmaを発表</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-377.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">AI基金が科学的ブレークスルーを加速する</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-344.html"><img src="images/344.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Titaniumでフロンティア・サイバー防御を前進させる</span><br><span class="rel-m">公式発表　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/">https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
