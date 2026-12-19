@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Google、より高速で高性能な低価格AIモデル「Gemini Helium」を発表 ― 価格は入力1.50ドル／出力7.50ドル、毎秒251トークン</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Google、より高速で高性能な低価格AIモデル「Gemini Helium」を発表 ― 価格は入力1.50ドル／出力7.50ドル、毎秒251トークン</h1>
+<p class="title-en">Google launches new, faster, more capable low-end AI model Gemini Helium at $1.50/$7.50 and 251 tokens per second</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-19</span><span>原文 2026-12-18</span><span></span><span>Technology</span></div>
+<img class="hero" src="images/402.jpg" alt="Google、より高速で高性能な低価格AIモデル「Gemini Helium」を発表 ― 価格は入力1.50ドル／出力7.50ドル、毎秒251トークン">
+<button class="fav-btn fav-btn-text" type="button" data-id="402" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Gemini HeliumはHydrogenの後継で、価格は入力1.50ドル／出力7.50ドルのまま、最小思考レベルを再導入し5段階の推論階層を選べる</li><li>既定設定で出力トークンを40％超削減しつつHydrogen最高水準の知能に匹敵し、GraphWalksは58.5％から86.8％へ大幅に向上した</li><li>独立評価では知能と速度で同クラス首位級だが、超高ではタスク当たり3.80ドルとなり、GPT-6.2 Solの1.14ドルより高くなる</li></ul>
+<p>5週間は、ほとんどの人間の営みにとって長い期間ではない。しかし人工知能（AI）業界では、より新しく、より速く、より高性能なモデルへ乗り換えるには十分な期間である。</p>
+<p>Google DeepMindは本日、まさにそれを行った。同社はGemini Heliumを発表した。これは小規模で高速なマルチモーダルモデルである。並列に動くサブエージェント、範囲を限定したコード編集、そして法的デューデリジェンス、ソフトウェア検証、マルチモーダル分析、複数アプリの自動化など、多段階で大量の企業ワークフローを処理するために構築された。その用途は他にも数多くある。</p>
+<p>今回のリリースは、Googleの主力の実行階層としてGemini 4 Hydrogenに取って代わる。その過程で「4」という世代のラベルは外れた。一方で、Hydrogenの定額制の価格は維持された。100万トークン当たりの出力に対するアプリケーション・プログラミング・インターフェース（API）価格である。</p>
+<p>Heliumは、高速なワーカー（作業用）モデルの群れを提供しようとするGoogleの取り組みとみられる。それらのモデルはファイルを読み、ブラウザのチェックを実行し、対象を絞ったプルリクエストを実行する。その指示は、人気のGemini 4 Neonのような、より大きく強力なモデルが出す。</p>
+<p>Artificial Analysisによる独立したテストは、微妙なトレードオフを明らかにした。Heliumは、生の知能とトークン当たりの速度では、直近の同クラスで首位に立つ。一方で、最高の推論階層では冗長さが大きい。そのため、完了したタスク当たりの価格では、OpenAIのGPT-6.2 Solより高くなる場合がある。</p>
+<h2>Gemini Heliumのアーキテクチャはどのようなものか</h2>
+<p>内部では、Gemini Heliumは前任モデルの中核となる構造の枠組みを維持した。一方で、推論トークンの使い方を全面的に見直した。</p>
+<p>このモデルは、入力、思考、出力で共有される、統一された104万8576トークンのコンテキストウィンドウで動作する。1リクエスト当たりの出力トークンの既定の上限は6万5536トークンである。テキスト、画像、音声、動画、PDF（Portable Document Format）をネイティブに入力として受け付け、テキストを出力する。</p>
+<p>開発者にとって最も実用的な技術的変更は、Gemini APIを通じて、最小（minimal）の思考レベルが再導入されたことである。Googleはこれを、思考がほぼオフの状態と説明する。</p>
+<p>これにより、開発者は5段階の推論階層を選べるようになった。最小、低（low）、中（medium）、高（high、既定）、超高（xhigh）である。これはHydrogenが引き起こした移行時の悩みに直接対処する。Hydrogenは、以前のFlashモデルが使っていた最小設定を廃止していた。思考トークンは、100万トークン当たり7.50ドルの出力料金で課金される。そのため、ルーティング層や単純な抽出ジョブを最小や低に下げると、本番環境の単位経済性が大きく変わる。</p>
+<p>Googleの最高AIアーキテクトであり、DeepMindのシニア・バイス・プレジデント（SVP）であるKoray Kavukcuoglu氏は、Heliumの主要なブレークスルーを、トークン効率と実行の規律の観点で位置づけた。「Gemini Hydrogenと比べて、Heliumはより低いレイテンシとコストで、より強い性能を発揮する。既定の思考設定では、出力トークンを40％超少なく使いながら、Hydrogenの最高の知能スコアに匹敵する」。Kavukcuoglu氏は発表記事でこのように書いた。</p>
+<p>Googleの社内のライブコーディングテストでは、Heliumは中程度の思考で推定コストを20％から30％削減した。また、超高ではコーディングのターンを最大で2倍速く終えた。</p>
+<p>過剰に積極的なコーディングエージェントに不満を持つソフトウェアチームにとって、より重要な点がある。Googleによると、HeliumはHydrogenと比べて、求められていない行動を半分以下に削減した。でっち上げの主張はほぼ半減した。ファイルの繰り返し読み込みは54％減った。開発者によるキャンセルや差し戻しは40％減った。長文コンテキストの検索では、HeliumはGraphWalks（25万6000から100万トークン、幅優先探索（BFS）のF1）で大きな飛躍を示した。Hydrogenの58.5％から86.8％へ上昇した。</p>
+<p>安全性とプロンプトインジェクションへの耐性も、測定可能な向上を受けた。Heliumは、モデル外のライブ監視を備えたGoogleのGemini 4の安全性・セキュリティスタック上で動作する。Gray Swanの評価では、Hydrogenと比べて、生物学分野のレッドチーミング攻撃の成功を約3分の1に削減した。同時に、無害な大学院レベルの科学の質問に対する誤った拒否は、6.3％から3.9％へ下がった。</p>
+<p>Gray Swanの間接プロンプトインジェクションベンチマーク2.0（Indirect Prompt Injection Benchmark 2.0）では、15回の試行を通じて攻撃が成功したのは1.3％だけだった。Hydrogenでは3.7％だった。同クラスの競合モデルでは3.1％から9.0％だった。社内のセキュアコーディング評価であるTrustyWebBench v1.8では、HeliumはHydrogenの1.5％から7.5％へ改善した。</p>
+<p>既存のパイプラインにHeliumを組み込む開発者は、注意すべき点がある。CellCogがGoogleの移行ドキュメントを監査し、破壊的なAPIの既定値の変更をいくつか指摘した。</p>
+<ul><li>動画入力は、既定で自動処理されるようになった。</li><li>PDFは、既定で、レンダリングされたページ画像のみとなる（抽出されたテキストは含まれない）。</li><li>明示的なコンテキストキャッシュはサポートされない。開発者は暗黙的なキャッシュに頼らなければならない。これは、少なくとも4096トークンのプロンプトで発動し、95％の割引が適用される（100万トークン当たり0.075ドル）。</li><li>サンプリングパラメーター（temperatureとtop_p）は無視される。Interactions APIでtop_kを渡すと、400エラーが返る。</li></ul>
+<h2>直ちに広く利用可能に</h2>
+<p>Gemini Heliumは、クローズドでプロプライエタリな商用モデルである。GoogleがホストするAPI、Google Cloud、そして自社の消費者向けおよびWorkspaceのアプリケーションを通じてのみアクセスできる。</p>
+<p>許容的なライセンス、例えばマサチューセッツ工科大学（MIT）ライセンスやApache 2.0の下で公開されるオープンソースやオープンウェイトのモデルとは異なる。例えば、DeepSeekのMITライセンスのV4.1 Flashのウェイトがそうである。Heliumは、ダウンロード可能なウェイトを提供しない。セルフホスティングの選択肢もない。企業が自社のハードウェア上で基盤パラメーターをファインチューニングしたり監査したりする能力もない。</p>
+<p>それでも、Gemini Heliumは本日から広く利用可能になる。限定的なプレビューを段階的に行うのではなく、Googleの開発者向け、企業向け、消費者向けの各領域で直ちに提供される。提供形態は3つの階層に分かれる。</p>
+<ol><li><strong>開発者：</strong> 本日から、Gemini API（モデルIDはgemini-helium）、Google AI Studio、Google Antigravityで一般提供される。無料のAPI階層がある。有料階層は、標準（1.50ドル／7.50ドル）、FlexとBatch（0.75ドル／3.75ドル）、Priority（2.70ドル／13.50ドル）である。</li><li><strong>企業：</strong> API、Google Antigravity、そして対象となるビジネス向けサブスクリプションにおける一部のGoogle Workspace機能を通じて、Gemini for businessで展開される。</li><li><strong>消費者：</strong> Geminiアプリの全ユーザーへ世界的に展開される。また、Google検索のAI Modeと一部のGoogle Workspace機能において、Google AI ProとUltraの加入者へ展開される。</li></ol>
+<p>消費者向け製品では、Heliumは、今週初めにGeminiアプリ内に導入された新しいGeminiエージェントの既定モデルとなる。</p>
+<p>GoogleはHeliumの活用例を示した。Gmailから猫の獣医療記録を取り出し、ブラウザでペット保険の見積もりを比較し、事前入力する例である。PDFのデザインポートフォリオを、編集可能なGoogle Slidesのデッキに変換する例もある。Gemini Canvas内で、3Dプリント可能なホリデーシーズンの飾りをSTLファイルとして生成する例も示した。</p>
+<p>エンジニアリングチームに向けて、GoogleはHeliumを、マルチエージェントのハーネス（実行基盤）内部の並列ワーカーとして明確に位置づけている。「Heliumは、より大きなモデルでは遅すぎたりコストがかかりすぎたりする、高頻度のワークフローやツール呼び出しのために構築された」。Kavukcuoglu氏はこのように述べた。</p>
+<p>あるデモでは、Gemini Neonが25個の並列なHeliumインスタンスの群れを送り出した。ライブの3D WebGL2ゲームをプレイテストし、バグ報告を提出し、Neonの修正を検証するためである。別のデモでは、HeliumはGoogle Antigravityを使った。CAD部品を設計し、Raspberry Piの配線を計画し、物理的なChrome Dinoロボット向けにMuJoCoの歩行ポリシーを訓練した。これらを1回の週末で成し遂げた。</p>
+<p>ほとんどの商用バイヤーにとって、実用上のトレードオフは単純である。プロプライエタリなホスティングは、グラフィックス・プロセッシング・ユニット（GPU）インフラの負担を取り除く。企業は、Googleが管理する安全監視や、100万トークンの暗黙的キャッシュを利用できる。しかし、ワークフローはGoogleのAPI利用条件、レート制限、突然の既定値の変更に縛られる。例えば、明示的キャッシュとサンプリング制御の廃止がそうである。</p>
+<p>規制産業や、エアギャップ環境での展開を必要とする組織は、引き続き、Heliumにオープンウェイトの代替モデルを組み合わせるか、それに置き換える必要がある。</p>
+<h2>進化し続けるGeminiの元素「周期表」</h2>
+<p>Gemini Heliumは、Google DeepMindによる、異例なほど凝縮された秋のリリース攻勢の最後に登場した。過去11週間にわたり、VentureBeatは、Googleが専門化されたGeminiモデルの周期表を展開する様子を追ってきた。</p>
+<ul><li><strong>Gemini 4 Argon：</strong> 9月30日に導入され、10月13日に広く公開された。導入価格は2ドル／10ドルだった（12月1日に4ドル／20ドルへ倍増する前である）。Argonは12月15日に廃止された。APIトラフィックはCarbonへルーティングされる。</li><li><strong>Gemini 4 Carbon：</strong> 10月28日に発表され、11月10日に一般公開された。Googleの重量級フラッグシップである（導入期間後は4ドル／20ドル）。</li><li><strong>Gemini 4 Hydrogen：</strong> 11月12日に発売された。Gemini 3.8 Flashの、より高速でより高価格な後継である。価格は100万トークン当たり1.50ドル／7.50ドルである。</li><li><strong>Gemini 4 Neon：</strong> 11月18日に3ドル／15ドルで発売された。Opus 5.5クラスのコーディングを狙う。VentureBeatの12月3日のデバッグベンチマークでは、Neonが首位に立った。OpenRouterのデータでは、最初の丸1週間で、週間のコーディング支出の17％を獲得したことが示された。</li><li><strong>Gemini Titanium：</strong> 12月16日に発表された。サイバーセキュリティに特化したモデルである。48時間で100件を超える重大な脆弱性を発見した。</li></ul>
+<p>VentureBeatが5週間前にGemini 4 Hydrogenのデビューを報じたとき、中心的な緊張は価格と摩擦にあった。Hydrogenは、Gemini 3.8 Flashの導入時のトークン価格を倍増させた（Flashは2027年1月1日に1.50ドル／7.50ドルへの値上げが予定されていた）。また、既定は高い思考とし、Flashの最小設定を廃止した。</p>
+<p>Heliumは、最小の思考の欠落を修正した。そして、まったく同じ1.50ドル／7.50ドルの定価を維持した。同じ0.075ドルの暗黙的キャッシュ価格、同じ100万トークンの共有コンテキストウィンドウ、同じクローズドウェイトのライセンスも維持した。</p>
+<p>GoogleはHydrogenの終了日を示していない。そのため、チームは自らのペースで移行できる。</p>
+<h2>HeliumがHydrogenに対して決定的に改善した点</h2>
+<p><strong>一般知能と推論知能：</strong> 更新されたArtificial Analysis Intelligence Index v5.1で5ポイント上昇した（超高で55対50）。HLE-Diamondではほぼ6ポイント上昇した（64.7％対58.8％）。</p>
+<p><strong>長文コンテキストとワークフロー：</strong> GraphWalksで28.3パーセントポイント急上昇した（86.8％対58.5％）。ZapierのAutomationBench v1.5では8ポイント上昇した（52.0％対44.0％）。Agents&#x27; Last Exam v1.1では7ポイント上昇した（74.3％対67.3％）。AA-Briefcaseでは190 Elo上昇した（1753対1563）。</p>
+<p><strong>エージェント型コーディングと速度：</strong> SWE-sweep（mini-SWE）で5.3％から9.1％へ跳ね上がった。Antigravity CLI（コマンドライン・インターフェース）では13.5％から18.9％へ上昇した。ArenaのCode Arena: WebDevでは56ポイント獲得した（1755対1699）。ArenaのAgent Arena Indexでは、中央値の時間を43％短縮し、中央値のコストを17％低く終えた。</p>
+<h2>HeliumがHydrogenと比べて伸び悩む、あるいは劣る点</h2>
+<p><strong>Terminal-Bench 4.1：</strong> HeliumはHydrogenをわずか0.3パーセントポイント上回るにとどまる（60.0％対59.7％）。両モデルとも、Claude Sonnet 5.5の63.9％に後れを取る。</p>
+<p><strong>マルチモーダルベンチマーク：</strong> MKA（53.8％対53.4％）とVideo-MME-v2（64.6％対64.1％）での向上は、実質的に横ばいである。</p>
+<p><strong>最大努力時のトークンの冗長さ：</strong> Googleは既定設定で40％超の出力トークン削減を強調する。一方で、Artificial Analysisの独立したv5.1の実行では、超高のHeliumは、Intelligence Indexのタスク当たり平均16万6000出力トークンを示した。これは、タスク当たり3.80ドル、タスク当たり11.0分に換算される（高では2.28ドル、6.4分だった）。</p>
+<h2>比較分析：Helium対Claude Sonnet 5.5、OpenAIの中位階層、オープンウェイトのFlashモデル</h2>
+<p>発売資料で、GoogleはGemini Heliumを、AnthropicのClaude Sonnet 5.5とOpenAIのGPT-6.1 Terraに直接対抗させた。Googleのベンチマーク表では、Heliumは共有される10件の評価のうち9件で両ライバルを上回った。負けたのは、Terminal-Bench 4.1でSonnet 5.5に敗れた場合だけである（60.0％対63.9％）。一方で、AutomationBench v1.5（52.0％対、Sonnet 5.5の35.0％、Terraの24.0％）とHLE-Diamond（64.7％対53.3％、47.3％）では、両者を大きく上回った。</p>
+<p>Artificial Analysisが本日公表した独立データと、OpenAIのラインナップに対する最近の価格監査は、より複雑な競争地図を明らかにする。特に、OpenAIのより新しいGPT-6.2 Solと、Mistral 5 FlashやDeepSeek V4.1 Flash 1214のようなオープンウェイトの高速モデルが加わると、その傾向が強まる。</p>
+<p>| モデル（努力水準） | ライセンス | API価格（入力／出力、100万トークン当たり） | コンテキストウィンドウ | AA Index v5.1 | 推定コスト／タスク（AA） | 時間／タスク（AA） || --- | --- | --- | --- | --- | --- | --- || Gemini Helium（xhigh） | プロプライエタリ | 1.50ドル／7.50ドル | 100万（共有） | <strong>55</strong> | 3.80ドル | 11.0分 || Gemini Helium（high） | プロプライエタリ | 1.50ドル／7.50ドル | 100万（共有） | 50 | 2.28ドル | <strong>6.4分</strong> || Claude Sonnet 5.5（max） | プロプライエタリ | 2.00ドル／10.00ドル | 100万 | 52 | 8.91～10.02ドル | 29.2～30.7分 || GPT-6.2 Sol（max） | プロプライエタリ | 2.00ドル／10.00ドル<em> | 100万 | 54 | 1.14ドル | 12.0分 || GPT-6.1 Terra（max） | プロプライエタリ | 1.00ドル／5.00ドル</em> | 100万 | 47 | 1.08ドル | 20.8分 || DeepSeek V4.1 Flash 1214（max） | オープンウェイト（MIT） | 0.30ドル／1.20ドル | 100万 | 38 | <strong>0.97ドル</strong> | 16.7分 || Mistral 5 Flash（max） | オープンウェイト | 0.21ドル／0.60ドル | — | 37 | 0.98ドル | 9.5分 |</p>
+<p><em>注：OpenAIは、入力トークンが27万2000を超えるリクエストでは定価を倍増させる（GPT-6.2 Solは4ドル／15ドル、GPT-6.1 Terraは2ドル／7.50ドル）。一方、Gemini HeliumとClaude Sonnet 5.5は、100万トークンのウィンドウ全体で定額価格を維持する。</em></p>
+<p>独立した数値からは、戦略的な要点が3つ際立つ。</p>
+<ol><li><strong>Heliumは、レイテンシと単位経済性ではClaude Sonnet 5.5を圧倒するが、生のターミナルコーディングではそうではない。</strong> Heliumは、Sonnet 5.5の定価を25％下回る（1.50ドル／7.50ドル対2.00ドル／10.00ドル）。AA Index v5.1では3ポイント高い（55対52）。タスクをほぼ3倍速く終える（11.0分対29.2～30.7分）。Intelligence Indexのタスク当たりコストは半分未満である（3.80ドル対8.91～10.02ドル）。それでも、Sonnet 5.5はTerminal-Bench 4.1で3.9ポイントのリードを保つ。また、VentureBeat Intelligenceの11月の調査が示したように、Anthropicの確立された企業コーディングのシェア（58％対Geminiの5％）は、一夜では覆らない。</li></ol>
+<ol><li><strong>GPT-6.2 Solは、Heliumにとって、タスク当たりコストにおける本当の脅威である。</strong> Solはより高い表示価格を持つ（27万2000トークン未満では2ドル／10ドル）。しかし、Solは劇的に簡潔である。Intelligence Indexのタスク当たりの平均出力トークンは4万5400であり、超高のHeliumの16万6000と対照的である。その結果、Solは54点を記録し（Heliumの55に1ポイント差）、タスク当たり1.14ドルだった。これは、Heliumの超高の請求額3.80ドルの3分の1未満であり、Heliumの高の請求額2.28ドルの半分である。Heliumが計算を取り戻すのは、27万2000トークンを超える長文コンテキストのワークロードである（そこではSolの価格は4ドル／15ドルへ倍増する）。また、レイテンシに敏感なジョブでも取り戻す。Heliumの毎秒251トークンの出力速度と、中／高の設定（2.9分から6.4分）は、Solの12.0分を上回る。前任のHydrogen（超高で毎秒188トークン、スループットは約34％の向上）も上回る。</li></ol>
+<ol><li><strong>オープンウェイトのFlashモデルは、別の予算階層にとどまる。</strong> 新たに発売されたオープンウェイトのライバルであるMistral 5 Flash（0.21ドル／0.60ドル）とDeepSeek V4.1 Flash 1214（0.30ドル／1.20ドル）は、トークン当たりではHeliumの何分の一かのコストである。Intelligence Indexのタスク当たりでも1.00ドル未満である。しかし、知能ではHeliumに17から18ポイント後れを取る（37と38対55）。</li></ol>
+<h2>初期のパートナーとアナリストの反応</h2>
+<p>Heliumは数時間前に発売されたばかりである。そのため、Xや開発者フォーラムでの独立したコミュニティテストは、まだ最も初期の段階にある。BenchLMは、Artificial Analysisの最初の実行を超える、第三者のテキストモデルのベンチマーク行をまだ待っていると述べる。しかし、Googleは発表の中で、早期アクセスの企業パートナーによる具体的な本番評価をいくつか公表した。</p>
+<p><strong>Box：</strong> AI製品担当バイス・プレジデントのYashodha Bhavnani氏は次のように報告した。「Boxの評価では、Gemini Heliumは、リクエストの結果に影響し得る、見落としやすい詳細を捉えることに優れていることが分かった。また、Gemini Hydrogenと比べて、タスクを33％速く終える」。</p>
+<p><strong>Continua AI：</strong> 最高経営責任者（CEO）で創業者のDavid Petrou氏は、ブラインドのソフトウェア検証テストを強調した。「1400件を超える実世界のソフトウェア検証とコードレビューの事例にわたるブラインド評価では、低思考のHeliumは、精度と速度の両方でHydrogenを上回った（係争中のレビュー裁定で0.975のROC-AUC、1回の呼び出し当たり1.5秒）。私たちは、主力の高速な意味検証器として、Heliumを本番環境に入れることに大いに満足している」。</p>
+<p><strong>Amplitude：</strong> シニア・プリンシパルAIエンジニアのEric Carlson氏は述べた。「深いマルチモーダルな製品分析では、Heliumは今や、価格の何分の一かで、最大のGoogleモデルの性能に匹敵している」。</p>
+<p><strong>Artificial Agency：</strong> 共同創業者でCEOのBrian Tanner氏は述べた。「最も軽い思考階層でも、すべてのPythonのバグ修正タスクを解き、私たちの安全性ルーティングのチェックに合格し、100％有効なツールとスキーマの出力を届けた」。</p>
+<p><strong>Zingroll：</strong> 創業者でCEOのHarshit Yadav氏は、動画理解ベンチマークについて報告した。「Gemini Heliumは、以前の高速なベースラインと比べて、クリーンな合格が8倍多く、ショット、カメラ、行動の時系列が80％超豊かだった」。</p>
+<p>独立したアナリストは既に、チームに対し、盲目的に超高を既定とせず、Heliumの思考階層を慎重にテストするよう助言している。</p>
+<p>CellCogのNitish Garg氏が、発売当日の分析で指摘したように、「思考トークンは出力として課金される。そのため、選ぶレベルは、待ち時間だけでなく請求額も動かす」。</p>
+<p>最高技術責任者（CTO）やエンジニアリングリーダーにとって、Heliumは、Hydrogenに対する、値上げなしの明確なアップグレードである。ただし、適切な思考階層に調整し、大規模に切り替える前に、完了したタスク当たりのコストをGPT-6.2 Solと比べて監査することが条件となる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-403.html"><img src="images/403.jpg" alt="" loading="lazy"><span><span class="rel-t">Mistral 5がNanoとFlashで驚きを示す――前旗艦を11分の1から5分の2のサイズで上回り、Nanoは単一GPUで動作する</span><br><span class="rel-m">VentureBeat　登録 2026-12-19</span></span></a><a class="rel" href="article-375.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">MetaのMuse Video 2、Googleを抜きAI動画モデルで世界最高スコア　30秒クリップが2.40ドル</span><br><span class="rel-m">VentureBeat　登録 2026-12-18</span></span></a><a class="rel" href="article-299.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">企業はDeepSeek V4.1-Flash-1214かOpenAI GPT-6.3 Astraか――主要AIモデル9種との比較で見えた実力</span><br><span class="rel-m">VentureBeat　登録 2026-12-16</span></span></a><a class="rel" href="article-298.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Google、音楽版「Nano Banana」ことLyria 4を発表――企業向けにも提供開始</span><br><span class="rel-m">VentureBeat　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second">https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
