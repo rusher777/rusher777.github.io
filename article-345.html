@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米軍航空機、77％超の機種が任務遂行可能率の目標を達成できず　GAO報告</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米軍航空機、77％超の機種が任務遂行可能率の目標を達成できず　GAO報告</h1>
+<p class="title-en">77% of US military aircraft types have flunked mission-readiness goal, GAO finds</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-19</span><span>原文 2026-12-17</span><span>Michael Peck</span><span>pentagon</span></div>
+<img class="hero" src="images/345.jpg" alt="米軍航空機、77％超の機種が任務遂行可能率の目標を達成できず　GAO報告">
+<button class="fav-btn fav-btn-text" type="button" data-id="345" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>53機種の77％超が10年間で一度も年次目標を達成できず、過半の期間で達成したのは2機種のみ</li><li>F-22は目標75％に対し実績32％弱にとどまり、飛行時間が減る一方で整備・運用費は増加した</li><li>海軍・海兵隊は改善したが、空軍の任務遂行可能率は約14％低下して59％となった</li></ul>
+<h2>米軍航空機、77％超の機種が任務遂行可能率の目標を達成できず　GAO報告</h2>
+<p>マイケル・ペック</p>
+<p>掲載日：2026-12-17T09:49:49</p>
+<p>出典：<a href="https://www.defensenews.com/pentagon/2026/12/17/77-of-us-military-aircraft-types-have-flunked-mission-readiness-goal-gao-finds/">Defense News</a></p>
+<p>政府説明責任局（GAO）の新たな報告書によると、米軍航空機の機種の77％超は、過去10年間に<a href="https://www.militarytimes.com/news/your-military/2026/09/11/air-force-fighter-pilots-fall-below-sortie-minimum-to-be-deemed-combat-ready/">即応性目標</a>を一度も達成していない。</p>
+<p>この<a href="https://www.gao.gov/products/gao-27-109568">調査</a>では、2016年から2025年にかけて、有人・無人航空機53機種の任務遂行可能率を調べた。任務遂行可能率とは、航空機が<a href="https://www.militarytimes.com/news/your-military/2026/06/24/f-35-program-chief-warns-fleet-has-outgrown-its-support-system-amid-record-low-readiness/">少なくとも1つの任務を遂行できる状態にある時間の割合</a>である。</p>
+<p>53機種の4分の3超は、この10年間、目標とする<a href="https://www.militarytimes.com/news/your-military/2025/12/30/lockheed-still-paid-17-billion-despite-f-35s-poor-readiness-rate/">任務遂行可能率</a>を一度も達成できなかった。また、53機種中51機種（96％）は、対象期間の半分を超える期間にわたって、年次目標を達成できなかった。</p>
+<p>期間の過半で目標を達成した航空機は、空軍のMQ-9無人機とUH-1Nヘリコプターの2機種のみだった。</p>
+<p>GAOは、同局が1月に公表する機密報告書の公開版に当たる今回の報告書で、「選定した53機種のうち34機種、約64％では、2016会計年度から2025会計年度にかけて任務遂行可能率が低下した」と指摘した。</p>
+<p>国防総省が任務遂行可能と認定する基準はかなり寛大である。それでも、目標の達成状況は芳しくなかった。</p>
+<p>例えば、F-22の主たる任務は制空で、副次的な任務として対地攻撃も担う。どちらか一方を遂行できれば、任務遂行可能と判定される。それにもかかわらず、報告書によると「2025会計年度のF-22全体の任務遂行可能率の目標は75％だったが、実績は32％をわずかに下回った」。</p>
+<p>一方、2016年から2024年にかけて、飛行時間が14％減少したにもかかわらず、整備費は9％、運用・支援費は6％増加した。</p>
+<p>GAOの防衛能力・管理チームのディレクター、ダイアナ・マウラー氏はDefense Newsに対し、「2016年と2024年を比べると、各軍種は航空機の飛行時間が36万時間少なかったにもかかわらず、38億ドル多く支出していた」と語った。</p>
+<p>各軍種の当局者は、航空機の老朽化、予備部品の不足、新型コロナウイルス感染症（COVID-19）のパンデミック下でのサプライチェーンの混乱、整備要員の不足など、さまざまな原因を挙げた。</p>
+<p>即応性の問題は軍種によって異なる。GAOによると、調査対象の10年間に空軍の任務遂行可能率は約14％低下し、最終的に59％となった。一方、陸軍の同率は73.3％から69.9％に下がった。</p>
+<p>対照的に、海軍の任務遂行可能率は約16％上昇して66％となり、海兵隊も10％超上昇して62.6％となった。ただし、この改善に先立ち、報告書に含まれる海軍の14機種と海兵隊の9機種は、2016年から2021～22年にかけて、いずれも年次目標を達成できなかった。</p>
+<p>改善の一因として考えられるのは、2022年に海軍と海兵隊が即応性の評価方法を変更したことだ。</p>
+<p>GAOは、「任務遂行可能率について90％などの年次目標を設定する代わりに、両軍種は、作戦・訓練上の要件を満たすため、各航空機隊が飛行場で任務遂行可能な状態にしておくべき機数の下限を設定するようになった」と説明した。</p>
+<p>とはいえ、この改善には、「海軍と海兵隊による航空機の整備・支援の改善と、任務遂行可能性の測定方法を変更したことの両方が反映されている」とマウラー氏は述べた。</p>
+<p>皮肉なことに、米軍がF-35などの新型機を受領しても、任務遂行可能率が低下することがある。</p>
+<p>マウラー氏は、新型機の導入は「全体の任務遂行可能率を高めるはずだ」と述べた。「しかし実際には、F-35やKC-46のような新しいシステムの中には、任務遂行可能率が低いものもある。空軍が、レーダーの改修が済んでおらず運用できない新造F-35Aを10機受領すれば、その10機がF-35全体の任務遂行可能率だけでなく、全機種を合わせた率も押し下げることになる」。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-349.html"><img src="images/349.jpg" alt="" loading="lazy"><span><span class="rel-t">国防権限法案が未決着、上院議員は週末も審議を続ける構え</span><br><span class="rel-m">Defense News　登録 2026-12-19</span></span></a><a class="rel" href="article-311.html"><img src="images/311.jpg" alt="" loading="lazy"><span><span class="rel-t">エルドアン氏、トルコはS-400を手放すためインドネシア、ロシアと協議中と発言</span><br><span class="rel-m">Defense News　登録 2026-12-17</span></span></a><a class="rel" href="article-282.html"><img src="images/282.jpg" alt="" loading="lazy"><span><span class="rel-t">韓国、米国との戦時作戦統制権移管協議の中で新たな軍司令部の設置を検討</span><br><span class="rel-m">Defense News　登録 2026-12-16</span></span></a><a class="rel" href="article-350.html"><img src="images/350.jpg" alt="" loading="lazy"><span><span class="rel-t">米下院が国防政策法案を否決、初の不成立への懸念高まる</span><br><span class="rel-m">Defense News　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/pentagon/2026/12/17/77-of-us-military-aircraft-types-have-flunked-mission-readiness-goal-gao-finds/">https://www.defensenews.com/pentagon/2026/12/17/77-of-us-military-aircraft-types-have-flunked-mission-readiness-goal-gao-finds/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
