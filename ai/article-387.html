@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>インドのディープテックへの野心、ベンチャーキャピタルのリスク選好と衝突</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>インドのディープテックへの野心、ベンチャーキャピタルのリスク選好と衝突</h1>
+<p class="title-en">India&#x27;s deep tech ambitions collide with its VCs&#x27; risk appetite</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-19</span><span>原文 2026-12-17</span><span></span><span>Artificial Intelligence</span></div>
+<img class="hero" src="images/387.jpg" alt="インドのディープテックへの野心、ベンチャーキャピタルのリスク選好と衝突">
+<button class="fav-btn fav-btn-text" type="button" data-id="387" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Tracxnの報告によると、2026年に初めて資金調達を受けたインドのディープテック企業は53％減の84社となった。全体の調達額は前年比38％増の過去最高31億ドルだが、調達ラウンド数は42％減の348件で、上位10件が調達額全体の半分超を占めた</li><li>ベンガルール発のカッパーヘッドはインドまたはインド重視のベンチャーキャピタル約30社を含む少なくとも38社と協議したが投資は得られず、創業者は米国での法人設立と一部エンジニアおよび知的財産の移転を進めている</li><li>インド・ディープテック・アライアンス（IDTA）の投資コミットメントは当初の10億ドルから約30億ドルに拡大し、初年度に56社のディープテック企業へ約217億ルピー（約2億3500万ドル）を投資した。うち約25％がシード段階向けだった</li></ul>
+<p>インドは、国産のディープテック・エコシステムを構築するために数十億ドルを注ぎ込んでいる。それでもシリコンバレーは依然として優位に立つ。複雑な技術に資金を提供する専門知識と意欲を持つ、確立された投資家ネットワークがあるためである。</p>
+<p>その格差は今、カッパーヘッド（Copperhead）の将来を形作っている。同社は、回路基板を設計するための人工知能（AI）ツールを開発するためにベンガルールで設立されたスタートアップである。創業者のアニメシュ・チョーハン氏は、創業から5カ月の同社を米国で法人化する手続きを開始した。同氏は、一部のエンジニアリングチームを移転させ、知的財産を米国に置く計画である。インドのベンチャー企業から資金を調達するのに苦労したためだと、同氏はテッククランチに語った。</p>
+<p>チョーハン氏の経験は、インドで初めての投資を確保するディープテック企業が減っている時期に重なる。市場情報会社のトラクシン（Tracxn）が木曜日に発表した報告書によると、初めて資金調達を受けたディープテック企業の数は2026年に53％減少し、84社となった。</p>
+<p>インドのディープテック資金調達全体は、前年比38％増となり、過去最高の31億ドルに達した。しかし、資金調達ラウンドの数は42％減の348件となった。最大の10件のラウンドが、その年に調達された資金の半分超を占めたとトラクシンの報告書は述べている。投資の集中が進んでいることを示している。</p>
+<p>先週Xへの投稿で、JPモルガン・チェース（JPMorgan Chase）の元アソシエイト・バイスプレジデントであるチョーハン氏は、インドのベンチャーキャピタル・エコシステムへの不満を公に表明した。同氏は、国内の投資家は自国の創業者を支援する前に、シリコンバレーのお墨付きを求めると主張した。</p>
+<p>チョーハン氏はテッククランチに対し、インドのベンチャーキャピタル（VC）コミュニティへの失望は、一部の投資家に技術的な専門知識が欠けていたことに一部起因すると語った。</p>
+<p>「電話の前に、PCB［プリント回路基板］が何かを知らなかったパートナーも何人かいた」。同氏はインタビューでそう述べた。「だから、非常に難しい会話をしなければならなかった」</p>
+<p>チョーハン氏は、当初はカッパーヘッドをインドに本社を置くグローバルなテクノロジー企業として構築するつもりだったと述べた。同氏は少なくとも38社のVCと資金調達の協議を行った。そのうち約30社はインドの企業、またはインドを重視する企業だった。しかし後者のいずれも投資しなかったと同氏は述べた。もっとも、すべてが明確に断ったわけではないという。</p>
+<p>カッパーヘッドは当初、プレシード資金として100万ドルを求めていた。しかし現在は150万ドルから200万ドルの調達を目指していると、チョーハン氏はテッククランチに語った。</p>
+<p>チョーハン氏が話をしたインドの投資家の多くは、現在の段階でカッパーヘッドを支援するのではなく、将来のシリーズAラウンドに参加することに関心を示したという。</p>
+<p>「シリーズAは遠すぎる。私たちは今すぐ資金がほしい」。チョーハン氏はそう述べた。「将来のことであるシリーズAについて、なぜ彼らと話さなければならないのか」</p>
+<p>チョーハン氏の資金調達の苦労は、インドのベンチャーキャピタル業界が直面するより広範な課題を反映している。同業界は歴史的に、消費者向けインターネット企業やソフトウェア企業を支援することで成功してきたと、セレスタ・キャピタル（Celesta Capital）のマネージングパートナーであり、インド・ディープテック・アライアンス（India Deep Tech Alliance、IDTA）の会長であるアルン・クマール氏は述べた。その結果、インドにはディープテック企業を評価できる投資家の層が比較的限られたままになっていると同氏は述べた。</p>
+<p>「米国にはより多くの資本がある。インドは、忍耐強く、ディープテックについて知識を持つ投資家の基盤をまだ発展させている最中だ」。クマール氏はテッククランチにそう語った。「この進化は進行中だが、インドがより成熟したエコシステムと真に競えるようになるには時間がかかる可能性がある」</p>
+<p>IDTAは昨年9月、インドおよび米国のVCとプライベートエクイティ企業の連合として発足した。宇宙、AI、量子コンピューティング、ロボティクスといった分野で、インドに本社を置くディープテック企業への投資を目指す。アクセル（Accel）、プレムジ・インベスト（Premji Invest）、ブルーム・ベンチャーズ（Blume Ventures）、クアルコム・ベンチャーズ（Qualcomm Ventures）がそのメンバーに含まれる。エヌビディア（Nvidia）、マイクロン（Micron）、アプライド・マテリアルズ（Applied Materials）といったテクノロジー企業も並ぶ。</p>
+<p>このアライアンスは10億ドルの投資コミットメントで始まり、約30億ドルに拡大したとクマール氏は述べた。アライアンスの初年度に、そのメンバーは56社のディープテック企業に対し、約217億ルピー（約2億3500万ドル）を投資した。その資本の約25％はシード段階の企業に向けられた。</p>
+<p>ムンバイを拠点とするベンチャーファンド、ユニコーン・インディア・ベンチャーズ（Unicorn India Ventures）の創業者兼マネージングパートナーであり、インド・ベンチャー・アンド・オルタネート・キャピタル協会（Indian Venture and Alternate Capital Association、IVCA）のディープテック特別関心グループのメンバーであるアニル・ジョシ氏は、インドにおけるディープテックおよびフロンティアテックへの投資はまだ比較的初期の段階にあると述べた。インドの投資家は、ディープテック企業を支援するために必要な技術的専門知識とリスク選好を、まだ発展させている最中だという。</p>
+<p>ニューデリーを拠点とするIVCAは、ベンチャーキャピタル、プライベートエクイティ、その他のオルタナティブ投資企業を代表する非営利の業界団体である。会員は500を超える。アクセル、ベッセマー・ベンチャー・パートナーズ（Bessemer Venture Partners）、ノーウェスト（Norwest）、ケダーラ・キャピタル（Kedaara Capital）といった企業が、そのさまざまな評議会に名を連ねる。</p>
+<p>「国際的なお墨付きは、時にさらなる安心感を与えることがある。しかし、それがインドのスタートアップの可能性を認識するための前提条件になるべきではない」。ジョシ氏はテッククランチにそう語った。</p>
+<p>チョーハン氏は、カッパーヘッドはエンジェル投資家からオファーを受け、一部の米国のベンチャー企業から関心も寄せられていると述べた。しかし同社は、まだタームシートは受け取っていない。</p>
+<p>「インドから世界に向けて構築することもできたはずだ」。同氏はそう述べた。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-385.html"><img src="images/385.jpg" alt="" loading="lazy"><span><span class="rel-t">AnthropicはAI開発のペースを調整したい。ウォール街は加速に賭けている</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-384.html"><img src="images/384.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、ChatGPTにライブ動画チャットを追加</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-383.html"><img src="images/383.jpg" alt="" loading="lazy"><span><span class="rel-t">EFF、Googleに全員が検索でAIをオフにできるよう求める、AIを除去する拡張機能も公開</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-382.html"><img src="images/382.jpg" alt="" loading="lazy"><span><span class="rel-t">a16zのスター、マーティン・カサド氏が語る、AIセキュリティの黙示録を恐れるべきでない理由</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/">https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
