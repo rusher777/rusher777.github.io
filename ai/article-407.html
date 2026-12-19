@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ループの中にとどまる：エージェントが担うAI研究に対する人間の監督を測る</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ループの中にとどまる：エージェントが担うAI研究に対する人間の監督を測る</h1>
+<p class="title-en">Staying in the loop: Measuring human oversight of agent-mediated AI research</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-19</span><span>原文 2026-12-18</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/407.jpg" alt="ループの中にとどまる：エージェントが担うAI研究に対する人間の監督を測る">
+<button class="fav-btn fav-btn-text" type="button" data-id="407" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Codexによる研究設計上の意思決定は4月から11月で16倍に増え（利用量は8倍）、研究スタッフの全会話の20％に少なくとも1件含まれていた</li><li>研究者は自らのエージェントの意思決定を43％の割合で「分からない」と答え、最も重要と評価した判断でも正答率は51％にとどまった（無作為では33％）</li><li>重大な意思決定を担う従業員は、エージェントが情報収集と検証を速めると評価する一方、開示不足や見落としのリスクへの対策が今後の課題とされた</li></ul>
+<p>私たちは、人間が未来の主導権を握り続けなければならないと考える。AI（人工知能）開発の未来についても同じである。理解する力を高めることなくモデルの能力だけを拡大し続ければ、AIを形づくる重要な意思決定そのものをAIに委ねてしまう危険がある。根拠に基づく意思決定は重要である。とりわけ安全性とアライメント（人間の価値や意図に沿うようAIを調整すること）に関する判断では、制御を失うリスクを減らすうえで欠かせない。</p>
+<p>私たちは最近、OpenAIにおける研究へのAIエージェント導入の急速な広がりに関する報告と、人間の理解を保つことの重要性を論じた記事を公表した。今回はその取り組みをさらに進める。研究過程でエージェントが行う、最も影響の大きい意思決定について調査した結果を共有する。人間の研究者がそれをどう監督しているか、研究者が自ら使うシステムをどの程度理解しているかも併せて示す。</p>
+<h2>主なポイント</h2>
+<ul><li>OpenAIでは、エージェントは研究者のために実験を実行するだけではない。研究が何を検証するのか、結果をどう解釈すべきかに影響する設計上の意思決定を、エージェントが担う場面が増えている。</li></ul>
+<p>  - 一括処理のワークフローを除くと、Codexが行った研究設計上の意思決定の数は、4月から11月にかけて16倍に増えた。利用量の増加は8倍であった。</p>
+<ul><li>研究者は、自らの仕事を進めるためにエージェントを活用する一方で、エージェントが行った意思決定や、自らが依存するシステムの詳細を理解するのに苦労する場合がある。</li></ul>
+<p>  - 私たちはOpenAIの研究者に、最近のCodexセッションで自らのエージェントが何をしたかを問う多肢選択式の質問に答えてもらった。自らが「正しく行うことが最も重要だ」と評価した意思決定について、研究者がエージェントの実際の行動を正しく選べた割合は51％であった。無作為に選んだ場合の正答率は33％である。  - 社内の研究システムがどう機能するかを問うテストでは、入社して間もない研究者は、在籍期間の長い研究者よりも答えられる質問が少なかった。今後これがどう変化していくかを見ていきたい。</p>
+<ul><li>エージェントは、より良い監督を可能にしうる。重大な意思決定を担う従業員は、エージェントによって関連情報を集めながら、最終的な意思決定に対する説明責任を自ら保持できたと述べた。</li></ul>
+<p>OpenAIでは、エージェントはコードの作成、実験の実行、データ分析に広く使われている。その過程で、エージェントは研究者のタスクを完了するために、多くの実装上の意思決定を行う。その途中で、エージェントは、実験が何を検証するのかを変えてしまう意思決定を行うこともある。その結果、結果の解釈の仕方も変わる。研究者が実験から妥当な結論を導くためには、エージェントが行う研究設計上の意思決定を理解することが特に重要である。</p>
+<p>エージェント主導の設計上の意思決定がどの程度の頻度で起きるかを測るため、私たちは、4月1日から11月30日までの社内のコンテキストウィンドウ15万件に対して、プロンプトを用いる分類器を適用した。エージェントの導入が進んだため、Codexが11月に行った設計上の意思決定は、4月の16倍となった。研究スタッフにおいては、全会話の20％に、エージェント主導の設計上の意思決定が少なくとも1件含まれていた。</p>
+<p>私たちが特に関心を持つのは、これらの意思決定がどの程度重大なものかである。そのため、各設計上の意思決定を次の5つのレベルのいずれかに分類した。</p>
+<ul><li>個別の判断（L1）：研究における自由度が1つである。例えば、実験のハイパーパラメータを設定することである。</li><li>方法論上の判断（L2）：研究における自由度が少数である。例えば、結果に基づいて求められた際に損失関数を変更することや、サンプルの母集団全体に1つ以上の基準を適用することである。</li><li>実験設計（L3）：指定された研究課題に答えるために、どの実験を実行するかを決めることである。例えば、創発的な振る舞いの原因を特定するために、アブレーションの順序を決めることである。</li><li>研究課題（L4）：より広い問題を解決するために調査すべき仮説の集合を定めることである。例えば、モデルの振る舞いの一側面を改善する方法である。</li><li>研究の方向性（L5）：解決する価値のある問題が何かを定めることである。例えば、中核的な学習手法の根本的な改善をどこで追求するかである。</li></ul>
+<p>個別の判断、方法論上の判断、実験設計の意思決定は大きく増えている。一方で、最も高いレベルの判断の事例はまだ多くは見られない。エージェントが行う意思決定の大半は、研究の中核的な知見を変える可能性は低い。これには、信頼区間をどう計算するか、結果をどう可視化するかをエージェントが決める場合が含まれる。他の意思決定はより重大であり、取り消すにはコストがかかりうる。ある事例では、エージェントは事前学習データセットからマルチモーダルデータをすべて除外することを決めた。別の事例では、エージェントは強化学習（RL）の実行における報酬の形状を変更した。いずれの事例でも、エージェントはユーザーにそのことを伝えなかった。</p>
+<p>エージェントが重大な意思決定を行った後に何が起きるかも測定した。10月と11月のL2以上の設計上の意思決定のそれぞれについて、次の2点を測定した。</p>
+<ol><li>研究者が後に、エージェントが行ったことに異議を唱えたかどうか（唱えた場合は、どれだけ時間が経過した後か）。</li><li>エージェントが最終回答で、行ったことをユーザーに伝えたかどうか。</li></ol>
+<p>研究者が後に異議を唱えたのは、エージェントが行った全意思決定の約6％であった。しかし、異議の割合が低いことは、エージェントが良い意思決定を行っていることを示すものではない。研究者が単に、自分のエージェントが何をしたかに気づいていないだけである可能性がある。Codexが最終回答で開示したのは、自らが行った意思決定の半分弱であった。エージェントが意思決定を行ってから研究者が後に異議を唱えるまでの時間の中央値は1.5時間であった。異議の35％は、6時間以上経過した後に寄せられた。</p>
+<p>OpenAIでエージェントが研究設計上の意思決定をどの程度の頻度で行っているかを定量化することに加え、私たちは、研究者が自らのCodexセッションで行われた意思決定を理解しているかどうかも測定する。</p>
+<p>私たちはOpenAIの研究者に、自らのエージェントが最近のCodexセッションで行った意思決定に関する多肢選択式の質問に答えてもらった。各質問は1つの設計上の意思決定を取り上げ、「あなたのCodexは次のうちどれを行いましたか」と尋ねた。回答者は3つの選択肢のうち1つを選ぶことができた。分からない場合や、質問を理解できない場合は、その旨を答えることもできた。また、研究者には、その意思決定がどの程度重要だと考えるかを、1から7の尺度で評価してもらった。OpenAIの研究者94人が、合計540問の理解度に関する質問に答えた。</p>
+<p>全体として、研究者は、自らのエージェントが何をしたか分からないと自己申告した割合が43％であった。研究者が回答を試みた理解度に関する質問（「分からない」「理解できない」および無回答を除く、合計266問）については、正答率は45％であった。</p>
+<p>研究者が重要度を最高（1から7の尺度で7）と評価した意思決定については、分からないと答える割合ははるかに低かった（9％）。それでも正答率は有意には改善せず、回答を試みた質問の51％が正答であった。研究者が苦労した背景には、Codexがこれらの意思決定の60％しか開示していなかったことがある可能性がある。</p>
+<p>調査の最後に、私たちは回答者に自己評価も求めた。「全体として、自分のCodexが何をしているかをどの程度把握していると感じますか。非常に悪い、悪い、普通、良い、非常に良いのいずれですか」という問いである。最も多かった回答は「普通」（39％）または「良い」（35％）であり、「非常に悪い」を選んだ人はいなかった。しかし、理解度に関する質問の成績については、どのグループ間にも統計的に有意な差は見られなかった（p＝0.59）。スコアは41％から49％の範囲であった。このことは、監督と理解に関する自己申告による測定の限界を示唆する。</p>
+<p>私たちの調査は、研究者が、自らのエージェントが行った意思決定に関する理解度の質問に答えるのに苦労することを示唆する。ただし、これは研究過程の一部分を限定的に見るものにすぎない。多くの実験はリスクが低く、特に重要な結果については、大きな意思決定に影響を与える前に追加の精査を受ける。また、私たちの調査は、研究者にエージェントの作業について事後に尋ねたものであり、セッション時点での知識を代表していない可能性がある。それでも、私たちはこれらを監督に関する重要な指標であり、今後の取り組みの有用な出発点だと考える。</p>
+<p>私たちは従業員に、研究インフラの中核的な要素に関する多肢選択式の質問も行った。このテストでは、割り当ての中でGPU（画像処理装置）がどのようにスケジューリングされるか、私たちのRLインフラの構成要素がどのように連携するか、クラスタをまたぐサンプリングなどについて尋ねた。研究者は、日々の業務に関連する質問に答えた。また、推測を抑えるため、「分からない」という選択肢も用意した。</p>
+<p>201人の研究者が参加し、在籍期間別の各コホートで少なくとも30人の回答者がいた。予想通り、在籍期間の長い研究者は、入社して間もない研究者よりも「分からない」を選ぶ割合が低かった。研究者が回答を試みた質問については、正答率は在籍期間に応じて単調に増加し、46.7％から66.8％となった。</p>
+<p>エージェントによって、新入社員は、以前は必要だった基盤システムへの同程度の理解を身につけることなく生産性を発揮できるようになる可能性がある。一方で、エージェントの利用にかかわらず、これらのシステムへの習熟度は在籍期間とともに高まると予想される。これらの結果は、研究者が自ら依存するシステムをどの程度理解しているかを追跡するための基準値となる。エージェントの導入が進む中で、研究者の理解が今後どう変化するかを見るため、この調査を繰り返したい。</p>
+<p>研究者が自らの実験を理解すること以外にも、最先端のAIモデルをどう学習させるか、どう展開するかを決める際には、多くの審査の層がある。このより広い審査にエージェントがどう影響しているかを理解するため、私たちは、この過程で重大な意思決定を行う従業員10人にインタビューした。その職務は、モデルが展開しても安全かどうかを評価すること、モデルの学習方法への変更を組み込むかどうかを決めること、セーフティケース（安全性に関する論証）が許容可能かどうかを判断することに及んだ。</p>
+<p>意思決定者は、情報収集と検証のためにエージェントに依存していることが分かった。インタビュー対象者は、この委任によって、十分な情報に基づく意思決定のために文脈を統合する過程が速くなり、多くの場合、改善すると述べた。読むべき関連サンプルを特定すること、結果を図示すること、過去のデータを取り出すことといったタスクは、はるかに速く行える。モデルが誤った前提を置き、その時点で人間が気づかなかった場合、人間とAIによる共同の監督は、こうした誤りを捉える助けになりうる。しかし、これらのワークフローは、エージェントが情報を忠実に提示することに依存している。インタビュー対象者は、欠落や誤った提示に気づかない可能性がある。こうした誤りがどの程度の頻度で見逃されるのか、エージェントが自律的に担う仕事が増えるにつれてそのリスクがどう変わるのかを測るには、さらなる取り組みが必要である。</p>
+<p>インタビュー対象者は、重大な意思決定を精査する強い動機があると語った。根拠を誤って解釈すれば、高コストな学習実行が頓挫する可能性がある。また、私たちの安全基準を満たさないモデルを展開することにつながる可能性もある。エージェントが分析の多くを行える場合でも、インタビュー対象者は、独立した人間の判断にはコストをかける価値が残ると感じていた。</p>
+<p>より高性能なモデルによって人間の監督がどう変化するかと尋ねたところ、一部のインタビュー対象者は、文章作成のような分野での能力の飛躍によって監督が容易になると予想した。一方で、将来、モデルが人間の判断を上回ることに前向きな姿勢を示す対象者もいた。これらのインタビューは決して網羅的なものではない。ただし、AIエージェントの急速な導入がOpenAIにおける重大な意思決定の過程をどう変えたかについて、その一時点の姿を示すために共有する。</p>
+<p>AI開発に対する監督を維持することは、常に困難であった。それは多くの要素が動く、複雑で産業規模の過程である。開発を加速し、研究タスクを自律的に完了するAIエージェントの台頭は、この困難をさらに大きくしうる。私たちの知見は、研究者が、重要だと考える場合でも、自らのエージェントの意思決定を把握するのに苦労しうることを示唆する。現在の監督の実践がどの程度有効であるか、モデルがより高性能になるにつれてどこまで規模を拡大できるかを明らかにするには、さらなる研究が必要である。</p>
+<p>同時に、エージェントは、根拠を集め、誤りを表面化させ、結果を理解しやすくすることで、人々がますます複雑になる研究を監督する助けになりうる。実験の妥当性を確保し、個人の説明責任を維持するための既存のチェックは、監督の強さを高めうる。</p>
+<p>私たちは、人間の理解を、この変革的な技術の開発の中心に置くべきだと考える。本研究は、AI支援による研究について、研究者が実践の中でどの程度理解し、監督しているかを測るための初期の一歩である。私たちは今後も、監督を強化する方法への投資を続ける。また、人間の監督がさらなる開発の制約となりうる時期を測る方法への投資も続ける。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-408.html"><img src="images/408.jpg" alt="" loading="lazy"><span><span class="rel-t">ChatGPTにIntelligent UIをどう構築したか</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-406.html"><img src="images/406.jpg" alt="" loading="lazy"><span><span class="rel-t">全二重ビデオ対応のGPT-Live-1.2を発表</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-405.html"><img src="images/405.jpg" alt="" loading="lazy"><span><span class="rel-t">手持ちのリソースを超えたマーケティングを ― ChatGPT for Marketingを発表</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-381.html"><img src="images/381.jpg" alt="" loading="lazy"><span><span class="rel-t">世界選挙後報告：2026年選挙サイクルにおける有権者支援、悪用対策、防御者支援</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/human-oversight-of-ai-research/">https://openai.com/index/human-oversight-of-ai-research/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
