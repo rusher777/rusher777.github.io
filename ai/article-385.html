@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AnthropicはAI開発のペースを調整したい。ウォール街は加速に賭けている</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AnthropicはAI開発のペースを調整したい。ウォール街は加速に賭けている</h1>
+<p class="title-en">Anthropic wants to pace AI development. Wall Street is betting on acceleration.</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-19</span><span>原文 2026-12-18</span><span></span><span>Artificial Intelligence</span></div>
+<img class="hero" src="images/385.jpg" alt="AnthropicはAI開発のペースを調整したい。ウォール街は加速に賭けている">
+<button class="fav-btn fav-btn-text" type="button" data-id="385" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>JPモルガンとウェルズ・ファーゴはAnthropicをオーバーウエートでカバレッジ開始し、2031年に年間売上高1兆ドル超、計算支出は年間4,000億ドル規模と予測した</li><li>Anthropicは次期最先端モデルの事前学習を少なくとも6週間延期し14日間の待機期間を実験するなど、自ら開発ペースの調整を進めている</li><li>カリフォルニア州法案SB 27や州司法長官4人による提訴など、計算資源の上限や安全性が立証されるまでの学習・公開停止を求める動きが強まっている</li></ul>
+<p>今週公表された2件のアナリストレポートが、Anthropicのカバレッジを開始し、「オーバーウエート」の投資判断を示した。両レポートは、Claudeを開発する同社が2031年までに年間1兆ドルを超える売上高を生み出す可能性があると予測している。</p>
+<p>その成長予測は、概ね次の前提に依存している。Anthropicが、学習と研究開発のための計算能力に数千億ドルを投じ、AI自体を使ってより強力な次世代のAIを構築することへの依存を強めることで、最先端AIにおける主導的地位を維持するという前提である。</p>
+<p>これは、最先端の開発ペースを調整すべきだとするAnthropic自身の警告、そして約束と矛盾する戦略である。ウォール街が1兆ドル規模の売上高予測に忙しい一方で、研究者、議員、そして州の司法長官は、それらの能力がどれほど速く進歩できるかについて、強制力のある制限を求めている。</p>
+<p>Anthropicの新規株式公開（IPO）にも関与したJPモルガンとウェルズ・ファーゴの投資仮説は、自己強化的な循環に依拠している。Anthropicが自社モデルで収益を上げ、その収益をより高性能なモデルの学習に再投資し、それらのモデルを使って自社のAI研究を加速させ、競争上の優位を広げるという循環である。</p>
+<p>対象となっている技術が、数年以内に人類すべてを滅ぼしかねないと、その開発者自身が警告するものでなければ、魅力的な事業提案と言えるだろう。</p>
+<p>その都合の悪い真実があるからこそ、Anthropicの最高経営責任者（CEO）であるダリオ・アモデイ氏は、AI開発のペースを調整するための規制を求め、最近、自らそのための措置を発表した。同社は最近、次期最先端モデルの事前学習を少なくとも6週間延期した。また、新たに学習した最先端モデルをAIの能力研究の推進に使う前に、14日間の待機期間を設ける実験も行っている。</p>
+<p>しかし、Anthropicは間もなく、自ら自発的に課す制約を超えた制約を受ける可能性がある。カリフォルニア州で最近提出された法案SB 27は、規制当局が最先端AI開発に充てる計算資源に上限を設けること、AIを加速させるためのモデルの内部利用を制限すること、そして企業に計算能力の一部を安全性のために割り当てるよう義務付けることを可能にする。</p>
+<p>水曜日には、超党派の州司法長官4人が、Anthropicとその競合数社を提訴した。安全性が独立に立証されるまで、新しいAIシステムの学習と公開の停止を求めている。</p>
+<p>そのような強制的な減速は、ウォール街の計算を複雑にする可能性がある。</p>
+<h2>加速の経済学</h2>
+<p>Anthropicの目標株価を150ドルとしたウェルズ・ファーゴは、同社が2031年までに学習と研究開発のための計算に年間4,000億ドルを支出すると予測した。これは今後5年間で計算量が10倍に増えることを意味し、その配分の約75%が学習と研究開発に向かうとの見通しである。Anthropicは、計算とAIインフラに9,000億ドルを支出する計画だと述べている。</p>
+<p>同行のアナリストは、「Anthropicに対する長期的な強気シナリオは、オープンなモデルとクローズドなモデルの双方を含む競合各社との能力格差を広げることにかかっている」と見ており、ウェルズ・ファーゴはこれが2029年までにフリーキャッシュフローの黒字化につながると期待している。</p>
+<p>JPモルガンは目標株価をさらに高い175ドルに設定した。同行は、Anthropicが今年、計算能力の約80%を学習に割り当てると推定し、「最先端における主導的地位を維持する」ために、その比率は高い水準が続くと見ている。</p>
+<p>学習と研究開発へのこの注力は、もちろん、Anthropicが最先端を押し広げ、主導的地位を維持し続けるよう促すためのものであり、それに伴う可能性のあるリスクへの言及はない。しかし、Anthropicが最先端モデルを生み出す速さが、同行にとっての売りであることは明らかである。</p>
+<p>JPモルガンのアナリストは、今秋、OpenAIとGoogle DeepMindのモデルがAnthropicのモデルを追い抜く寸前まで迫ったと指摘した。</p>
+<p>「しかし、より示唆に富むデータは、Anthropicの次期最先端モデルの公開が、それぞれ競合の公開から15日以内と12日以内に続いたことであり、その後の評価で再び首位に立ったことである」と、そのメモには記されている。</p>
+<p>言い換えれば、ウォール街は、Anthropicがますます強力なモデルを開発し、公開する速さを評価している。その速さこそが、多くの安全性研究者をこれほど心配させているものである。</p>
+<h2>安全性の警告か、投資仮説か</h2>
+<p>その乖離を最も如実に示し、眉をひそめさせる例は、JPモルガンが「Claudeがますますその後継モデルの構築を助ける研究のフライホイール」と呼ぶものに対して示した、明らかな熱意かもしれない。</p>
+<p>同行は、独立したAI評価機関であるMETRの最近のレポートを引用している。そのレポートは、Anthropicの能力進歩の速度がおよそ2倍になったことを示唆する証拠を見つけ、9月にはAnthropicのコードベースへの貢献の90%以上がClaudeによって書かれたとしている。皮肉なことに、METRがこの研究を公表したのは、潜在的に危険なAI能力がどれほど速く出現し得るかを示すためであった。一方、JPモルガンはこれを、Anthropicが競争上の優位を維持できる能力の証拠として利用している。</p>
+<p>アナリストが言及しているのは、再帰的自己改善（RSI）と呼ばれるプロセスである。これは、AIが自らの後継となる反復モデルを開発できるプロセスであり、多くの安全性専門家は、人間がこれらの強力なシステムに対する制御を失う時代の前兆になると警告している。その一因は、システムの進歩が、人間が追いつける速度を超えていることにある。</p>
+<p>Anthropicのスケーラブルな監督チームを率いるサム・マークス氏は、能力を進歩させるために必要な資源への制限を主張する最近のエッセイの中で、その力学が研究現場ですでにどのように展開しているかを説明した。</p>
+<p>「私たちは、ほぼすべてのアライメント学習が単純なチャットのやり取りという文脈で行われていたにもかかわらず、エージェント的な設定でモデルを学習し、導入していた」とマークス氏は書いた。</p>
+<p>同氏はまた、Anthropicが強化学習環境を、安全性システムが精査できる速度よりも速く生み出しており、報酬ハッキングや設定ミスが、研究者が修正できる速度よりも速く出現していたとも指摘した。</p>
+<p>Anthropicは、IPOの目論見書の中で、減速に伴う財務リスクを認めている。モデルがより高性能になるにつれて安全性対策が増え、企業の収益を圧迫する可能性があり、収益成長と、AIの食物連鎖の頂点という切望される地位を損なうおそれがあると、投資家に警告している。</p>
+<p>問題は、ウォール街がそのリスクをどれほど織り込んでいるかである。ウェルズ・ファーゴとJPモルガンによるカバレッジ開始を見る限り、あまり織り込んでいないように見える。</p>
+<p>両行のアナリストにはコメントを求めたが、連絡が取れなかった。</p>
+<p>とはいえ、業界全体にわたる制限があれば、Anthropicは主導的地位を維持しながら、AI開発のペースを落とすことができる。しかし、オープンウエートモデルの開発者を含む競合各社が、格差を縮めるまで減速する必要がないのであれば、Anthropicが自社のAIにプレミアム価格を設定する能力は低下する可能性がある。</p>
+<p>Anthropicの広報担当者はTechCrunchに対し、既存のモデルでも企業レベルではまだ十分な成長余地があると述べ、その根拠として、アモデイ氏が次期モデルの事前学習を延期する決定を発表した後、Anthropicの株価が約15%上昇したことを挙げた。もちろん、相関関係は因果関係を意味しない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-384.html"><img src="images/384.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、ChatGPTにライブ動画チャットを追加</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-383.html"><img src="images/383.jpg" alt="" loading="lazy"><span><span class="rel-t">EFF、Googleに全員が検索でAIをオフにできるよう求める、AIを除去する拡張機能も公開</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-382.html"><img src="images/382.jpg" alt="" loading="lazy"><span><span class="rel-t">a16zのスター、マーティン・カサド氏が語る、AIセキュリティの黙示録を恐れるべきでない理由</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-387.html"><img src="images/387.jpg" alt="" loading="lazy"><span><span class="rel-t">インドのディープテックへの野心、ベンチャーキャピタルのリスク選好と衝突</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/">https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
