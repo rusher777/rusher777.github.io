@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>サイバー空間で何が起きているのか？ 最近の技術障害が明らかにする米国のサイバー・デジタル領域の脆弱性</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>サイバー空間で何が起きているのか？ 最近の技術障害が明らかにする米国のサイバー・デジタル領域の脆弱性</h1>
+<p class="title-en">What’s Going On in Cyberspace? What Recent Technology Failures Reveal About America’s Cyber and Digital Vulnerabilities</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-21</span><span>原文 2026-12-17</span><span>Kuhu Badgi, A’ndre Gonawela, Lauryn Williams, and Douglas Comstock</span><span>Strategic Technologies Program</span></div>
+<img class="hero" src="images/365.jpg" alt="サイバー空間で何が起きているのか？ 最近の技術障害が明らかにする米国のサイバー・デジタル領域の脆弱性">
+<button class="fav-btn fav-btn-text" type="button" data-id="365" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>公に記録されたサイバー攻撃は61件（前期比53％増）、障害は18件（同100％増）に増えたが、連携した単一の作戦を示す証拠はない</li><li>AIは脆弱性の発見と悪用の双方を加速させており、性急なパッチ適用が新たな障害を招くという構図が生じている</li><li>提言は、パッチの時期・テスト・攻撃経路管理の改善、AI防御ツールの導入と依存関係の特定、情報共有の改善とサイバー人材の再建である</li></ul>
+<h2>サイバー空間で何が起きているのか？ 最近の技術障害が明らかにする米国のサイバー・デジタル領域の脆弱性</h2>
+<p>クフ・バドギ、アンドレ・ゴナウェラ、ローリン・ウィリアムズ、ダグラス・コムストック2026年12月17日公開クリティカル・クエスチョンズ、戦略技術プログラム</p>
+<p>今秋に相次いだサイバー攻撃や障害により、米国のデジタルインフラは崩壊しつつあるかのように見えた。しかし、実態はより複雑である。一連の事案は、AIの進歩によってリアルタイムでストレステストにさらされている米国のネットワークやインフラに、構造的な脆弱性があることを示している。いわゆる「ブラック・オクトーバー」には、インターネットの多くを支えるPHPの脆弱性をAIが発見し、国際的なパッチ適用の取り組みが始まった。11月にはMicrosoft 365の障害が世界中の利用者に影響を及ぼし、続いて連邦航空局（FAA）で全国規模の障害が発生した。その結果、9.11同時多発テロ以降2度目となる、米国内の全航空機を対象とした地上停止措置が取られた。その数日後には、JPモルガン・チェース、ビザ、マスターカードの顧客が口座にログインできなくなった。国家安全保障局（NSA）、連邦捜査局（FBI）、中央情報局（CIA）、米空軍といった主要な安全保障機関もサービス障害の影響を受けた。こうした事案は、デジタル領域の本質的な動向と一過性の雑音を、米国と国際社会がどう見分けるべきかという、より大きな問いを提起している。</p>
+<p><strong>Q1：最近のデジタル事案はどう分類すべきか。件数は過去と比べてどうか。</strong></p>
+<p><strong>A1：</strong> 2026年9月から12月にかけての事案は、（1）国家主体または犯罪集団によるサイバー攻撃、（2）インフラの障害やソフトウェア更新に起因する障害、の二つに分類できる。報告された事案の大半はサイバー攻撃で、破壊的な攻撃、DDoS攻撃、データ窃取、スパイ活動などが含まれる。障害は比較的少なく、ネットワークの更新、技術的な故障、物理的な要因によって発生し、2026年11月に急増した。</p>
+<p>全体の件数も、2024年12月から2026年12月にかけて増加した。記録されたサイバー攻撃は、2024年12月～2025年11月の40件から、2025年12月～2026年11月の61件へと53％増加した。障害は9件から18件へと100％増加した。ただし、データが公開情報で確認できる事案に限られているため、報道や調査の強化が増加の一部を説明している可能性もある。米国上場企業について、証券取引委員会（SEC）への提出書類から特定できる重大なサイバーセキュリティ事案は、前の期間が15件、後の期間が19件であり、偶然による変動と区別できない程度の差だった。</p>
+<p>図1と図2は、2026年秋に事案が急増したという一般的な認識を裏付けている。件数は2026年8月から増え始め、11月には2025年11月の5倍を超えた。2026年12月中旬までに、サイバー攻撃または障害がすでに20件、公に記録されていた。その中には、17州の失業保険制度や給与システムを狙った一連の攻撃も含まれる。少なくともメリーランド州の事案ではAIの使用が報じられ、同州は非常事態を宣言した。</p>
+<p><strong>Q2：最近のサイバー事案はすべて連携した作戦の一部だったのか。</strong></p>
+<p>2025年12月から2026年11月にかけて、米国の重要インフラを狙うものを含むサイバー攻撃が61件、公に記録された。米国がイランとの武力紛争が続く中で相当なサイバー活動にも直面していることから、これらの事案を単一の国家支援による連携攻撃とみなしたくなるかもしれない。しかし、入手可能な証拠はその結論を裏付けていない。国家情報長官のジェイ・クレイトンも、11月の事案の後、それらは連携したサイバー攻撃でも、国家主体による連携した取り組みでもないと強調した。</p>
+<p>個別の攻撃の一部は国家主体に帰属するとされている一方、帰属先が特定されていないものもある。12月4日付のニューヨーク・タイムズの報道によると、AIを活用したツールでCIAやFBIを含む複数の米国政府ネットワークにアクセスしたハッカーについて、米当局者は中国とのつながりがあるとみている。最近では、中国と関係するとみられるハッカーが欧州委員会のシステムに不正アクセスした。財務省の金融犯罪取締ネットワーク（FinCEN）、空軍のCloud Oneネットワーク、SAP、ConnectWiseに影響を及ぼした他の攻撃は、帰属先が特定されておらず、犯行声明も出ていない。</p>
+<p><strong>Q3：今秋の障害の原因は何だったのか。</strong></p>
+<p><strong>A3：</strong> 今秋の障害は、サイバー攻撃ではなく、ソフトウェアやその他のインフラの不具合に起因するとされた。FAAの事例では、新しいルーターの設置によって旧式の通信機器に過剰なデータが流れ込み、ネットワークが不安定になった。</p>
+<p>こうした事案は、パッチ適用時を含め、複雑な技術システムの維持管理に伴うリスクを示している。パッチとは、脆弱性の修正や機能の追加を目的としたソフトウェアやOSの更新である。しかし、パッチの適用自体が新たな問題を引き起こすこともある。管理された環境でのテストが、現実の複雑な運用状況を必ずしも反映するとは限らない。長年にわたり積み重なった設定や旧式の機器、技術的な依存関係が互換性の問題を招き、システムや業務プロセスの破綻、障害につながる場合がある。</p>
+<p>例えば、11月12日のマイクロソフトの障害では、ネットワークゲートウェイサーバーのソフトウェアの欠陥がテストで見つからず、本番環境で処理能力を使い果たした。その結果、世界中の利用者がマイクロソフトのサービスにアクセスできなくなった。同様に、12月8～9日のアップルの障害は、欠陥のあるソフトウェア更新が原因で、多くの顧客向けサービスへのアクセスが妨げられた。</p>
+<p><strong>Q4：最近のサイバー攻撃や障害において、AIはどのような役割を果たしたのか。</strong></p>
+<p><strong>A4：</strong> 現在までの報道によれば、AIエージェントが、記録されたサイバー攻撃を自律的に実行したり、障害を引き起こしたりした事例はない。しかし、AIはいくつかの事案に関与している。デジタル領域に大きな変化をもたらしているのは、AIがソフトウェアの脆弱性の発見と、敵対者がそれを悪用する能力の双方を加速させ、デジタルインフラの安全確保を担う組織や個人に新たな負荷をかけていることだ。</p>
+<p>図3は、2024年12月から2026年12月にかけて、米国の組織を標的としたAIを活用するサイバー攻撃の記録件数が増加したことを示している。2025年と2026年1～5月に記録された事案はわずかだったが、2026年夏には記録される攻撃の頻度が急増した。2026年9月から11月だけでも、AIを活用したサイバー攻撃が19件、公に報じられた。</p>
+<p>AIを活用したサイバー攻撃の増加は、この1年に見られた三つの重要な進展と軌を一にしている。（1）AIツールがソフトウェアの脆弱性を特定し、悪用する能力を備えたこと、（2）2026年春に登場したClaude MythosやGPT 5.5～5.6モデルに象徴される、最先端フロンティアモデルのサイバー能力の急速な向上、（3）能力水準が最先端モデルに数カ月遅れる程度にまで達した中国製オープンウェイトモデルの利用拡大、である。こうしたAIツールは、企業や政府機関が自らのシステムのセキュリティ上の欠陥を検知し、対処するのを支援するために開発・導入されてきた。一方で、敵対者も同じツールを用いて機械処理の速度でバグを特定し、悪用できるため、デュアルユースの懸念も生じている。</p>
+<p>11月13日、FBIは緊急の注意喚起を発し、悪意ある攻撃者がオープンソースのAI活用型ペネトレーションテスト・フレームワーク「ARTEX」を攻撃に悪用し、官民の組織にサイバー攻撃を仕掛けていると警告した。このツールを利用したと報じられている最近の攻撃には、英国政府、FBIとCIA、米農務省を標的としたものがある。AIを活用したサイバーツールは、敵対者が攻撃の規模、頻度、有効性を高めることを可能にする。一方、11月30日のロイターの調査報道が明らかにしたように、サイバーセキュリティ企業やインシデント対応企業は、こうした動きに追いつくのに苦労している。</p>
+<p>AIが重要インフラの強靭性に及ぼす影響は、悪意ある攻撃者による利用にとどまらない。AIを使った脆弱性の発見は防御側にとって非常に有益だが、組織が新たに特定されたセキュリティ上の弱点に対応しなければならない速度も加速させている。例えば、インターネットの70％を支えるPHPプログラミング言語の二つの脆弱性「PHP2Shell」は、AIツールを使って特定され、この言語を使用するウェブサイトを保護するための国際的な取り組みにつながった。NSAのシステム障害についても後に、同じ脆弱性に対処するパッチの適用後にシステムが再起動できなかったこととの関連が指摘された。</p>
+<p>これらの事例は、AIによって生まれた新たな構図を示している。AIが脆弱性の発見を加速させる中、組織は敵対者に悪用される前に、セキュリティ上の欠陥に迅速にパッチを適用しなければならない。しかし、急いで適用されたパッチや、十分なテストを経ていないパッチは、それ自体が障害を引き起こしかねない。開発者も当局者も、脆弱なシステムを守るため、脆弱性の検知と対策の実施との間で適切なバランスを取る必要がある。システムを強化するためのプロセスが、最終的にその信頼性を損なうことのないようにするためだ。</p>
+<p><strong>Q5：サイバー攻撃と障害の波は、戦略的な文脈でどう捉えるべきか。</strong></p>
+<p><strong>A5：</strong> 今秋のデジタル事案の波は、異常な出来事のように見えるかもしれない。しかし、2026年に記録されたサイバー攻撃とネットワーク障害の増加に加え、AIが攻撃の速度と規模を高め、これまで見えなかった脆弱性を明らかにする能力を備えていることは、障害が頻発しやすい脆弱なデジタルインフラの新時代が始まりつつあることを示唆している。</p>
+<p>今日、市民の日常生活のほぼあらゆる側面がデジタルインフラに依存している。金融取引や食料品の購入、仕事、医療も例外ではない。こうしたシステムの多くではデータ収集が急速に拡大し、AIの導入も進んでいるため、日々の活動に不可欠な基盤となっている。今後、エネルギーインフラ、金融システム、水道事業、クラウドサービスを標的とした障害が起きれば、社会と世界経済全体に必ず連鎖的な影響が及ぶ。</p>
+<p>情報技術（IT）と運用技術（OT）の接点におけるものを含め、こうした相互依存関係の拡大は、敵対者がその悪用を狙う、より広い戦略環境の中に位置づけて理解しなければならない。今日、中国とロシアは、最も高度な能力を持つサイバー脅威主体の一角を占めている。イランも、重要インフラを標的とする関心と能力を示してきた。体制とつながりのあるハクティビストは、2026年8月に少なくとも12州の水道施設を攻撃したと主張した。こうした脅威主体は、サイバー攻撃の全過程でAIツールを活用する傾向も強めている。</p>
+<p>しかし、ここから公衆が得るべき教訓は、パニックに陥ることではない。産業界や行政機関を含むすべての関係者にとって重要なのは、重要分野の強靭性を当然視してはならないということだ。組織や政策立案者は重要な依存関係を急いで特定し、デジタルインフラが個々の偶発的な障害だけでなく、連携した妨害の試みにも耐えられるようにすべきである。長年の課題は、デジタル上の被害を封じ込め、そこから復旧し、影響を軽減する組織の能力が、被害の発生頻度の高まりに追いつけるかどうかである。</p>
+<p><strong>Q6：主要な関係者は、米国のデジタル面の強靭性を高めるために何ができるか。</strong></p>
+<p><strong>A6：</strong> 個人にできることは、基本的なサイバー衛生対策を実践し、最新のデジタル脅威について情報を得ること以外にはほとんどない。本稿で取り上げた事案は、政策立案者と産業界が正面から取り組むべき、より広範なシステム上の課題を示している。</p>
+<ul><li><strong>パッチ適用の改善：</strong> この秋に発生した障害の一部は、欠陥のあるパッチや性急に適用されたパッチに起因するとされた。しかし、組織はこれをパッチ適用を避ける理由にしてはならない。むしろ、AIによって脆弱性の悪用が加速する中、脆弱性を特定し、パッチを迅速かつ安全に適用する能力を高めなければならない。</li></ul>
+<p>  - <strong>適用時期を適切に選ぶ：</strong> 組織は、業務負荷が低い時期にソフトウェアやインフラの更新を予定すべきである。全米規模の航空機地上停止措置を引き起こしたルーターを、FAAの請負業者が設置したのは、祝日を除けば旅行需要が最も高い時期の一つに当たる11月の金曜日の午後だった。FAAは事案の後、ルーターの設置を一時停止し、今後の保守や更新の時期を評価すると表明した。この実践は、重要分野全体で取り入れるべきである。</p>
+<p>  - <strong>攻撃経路管理のアプローチを取る：</strong> サイバーセキュリティ・インフラセキュリティ庁（CISA）の「既知の悪用済み脆弱性カタログ（Known Exploited Vulnerabilities Catalog）」のような従来の脆弱性管理の手法は、悪用が確認された脆弱性を記録する。しかし組織は、そうした情報を活用するとともに、攻撃経路管理のアプローチを取り入れ、自組織のシステムにある複数の弱点を攻撃者がどう組み合わせて悪用し得るかを特定しなければならない。</p>
+<p>  - <strong>パッチのテストを優先する：</strong> 組織は、適用の効率だけでなく、パッチの品質も重視すべきである。現実の運用条件を考慮してパッチを徹底的にテストし、予期しない障害が起きた場合に機能を復旧できるよう、ロールバック手順を整備しておく必要がある。</p>
+<ul><li><strong>組織の備え：</strong> 組織は、既存システムの監査と新たなシステムの導入を通じ、サイバー攻撃や障害に備えた計画をあらかじめ立てるべきである。</li></ul>
+<p>  - <strong>AIを活用したサイバー防御ツールを導入する：</strong> 連邦政府機関と地方政府機関は、可能な範囲で、常時監視や自動修復機能を備えたAI活用型の防御ツールの導入と統合を優先すべきである。トランプ政権が最近発した国家安全保障大統領覚書19（NSPM-19）は、この方向に向けた有効な一歩である。</p>
+<p>  - <strong>依存関係を特定する：</strong> 組織は、単一のノードへの攻撃が引き起こす連鎖的な影響に備えられるよう、システム内の既存の依存関係も特定しなければならない。</p>
+<ul><li><strong>コミュニケーションと人材の強靭性を高める：</strong> 米国政府やその他の組織は、新たなサイバー攻撃や障害、その一般市民への影響について、情報発信の連携を改善すべきである。また、変化する脅威環境に対応するため、サイバーセキュリティ専門家の教育と訓練にも力を入れる必要がある。</li></ul>
+<p>  - <strong>情報共有を改善する：</strong> この秋に起きたデジタル障害の原因をめぐる公衆の混乱は、より戦略的な公式発信によって和らげられた可能性がある。クレイトン国家情報長官は、事案は連携した攻撃ではないと説明して国民を安心させようとし、複数の閣僚級当局者も11月を通じて発言したが、メッセージは一貫していなかった。例えばトランプ大統領は、11月下旬の外遊中、米国民に「落ち着け」と呼びかけ、「（障害のような）ことは起きる」と述べた。そして11月19日には、デジタル事案が相次ぐさなか、ホワイトハウスが当時の国家サイバー局長ショーン・ケアンクロスを解任した。企業は、システム障害後の利害関係者とのコミュニケーションに関するCISAの指針を参考にできる。また、連携した対応を確保し、同様の障害を防ぐため、政府機関や産業界のパートナーとの情報共有を優先すべきである。同じ基準は、行政府の情報発信にも適用されるべきである。</p>
+<p>  - <strong>サイバー人材を再建する：</strong> 2025年1月以降、CISAは職員の約3分の1に当たる1,000人超を失った。急速に変化するサイバー・デジタル脅威に対応し、その先を行くため、連邦政府は経験豊富なサイバーセキュリティ専門家の再雇用と定着を優先しなければならない。数百人を採用して減少した人員を補うという同庁の方針は、いっそう急いで実行される必要がある。</p>
+<p><em>著者注：本分析で用いたデータは、公に記録された事案のみを含む。全活動を確定的に示すものではなく、公表報道から把握できる下限として扱うべきである。本分析の図表と件数はすべて、米国を標的とした事案のみを対象としている。</em></p>
+<p><em>クフ・バドギは、ワシントンD.C.にある戦略国際問題研究所（CSIS）の戦略技術プログラムのプログラム・マネジャー兼リサーチ・アシスタントである。アンドレ・ゴナウェラは、CSIS戦略技術プログラムのフェローである。ローリン・ウィリアムズは、同プログラムの副ディレクター兼シニアフェローである。ダグラス・コムストックは、CSISのアンドレアス・C・ドラコプロス iDeasラボで衛星画像分析とオープンソース・インテリジェンスを担当するフェローである。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-3.html"><img src="images/3.jpg" alt="" loading="lazy"><span><span class="rel-t">米国の軍事的優位としての周波数政策とAIにおける主導権</span><br><span class="rel-m">CSIS　登録 2026-12-02</span></span></a><a class="rel" href="article-2.html"><img src="images/2.jpg" alt="" loading="lazy"><span><span class="rel-t">宇宙をめぐる競争に勝つには、WRC-27での外交的勝利が欠かせない</span><br><span class="rel-m">CSIS　登録 2026-12-02</span></span></a><a class="rel" href="article-364.html"><img src="images/364.jpg" alt="" loading="lazy"><span><span class="rel-t">スプートニクS：核抑止戦略に影響を及ぼす対宇宙システム</span><br><span class="rel-m">CSIS　登録 2026-12-21</span></span></a><a class="rel" href="article-352.html"><img src="images/352.jpg" alt="" loading="lazy"><span><span class="rel-t">戦略的計算資源規制は米中AI協力と両立し得る</span><br><span class="rel-m">CSIS　登録 2026-12-20</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/whats-going-cyberspace-what-recent-technology-failures-reveal-about-americas-cyber-and">https://www.csis.org/analysis/whats-going-cyberspace-what-recent-technology-failures-reveal-about-americas-cyber-and</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
