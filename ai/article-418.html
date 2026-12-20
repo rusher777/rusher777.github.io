@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Googleの2026年を振り返る：エージェント時代に向けた研究のブレークスルー</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Googleの2026年を振り返る：エージェント時代に向けた研究のブレークスルー</h1>
+<p class="title-en">Google&#x27;s 2026 year in review: Research breakthroughs for the agentic era</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-20</span><span>原文 2026-12-18</span><span></span><span>Google</span></div>
+<img class="hero" src="images/418.jpg" alt="Googleの2026年を振り返る：エージェント時代に向けた研究のブレークスルー">
+<button class="fav-btn fav-btn-text" type="button" data-id="418" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Gemini Helium、Titanium、Genie 4、Gemma 4など新モデル群と、学習用TPU 8t・推論用TPU 8iを含む第8世代TPUで、エージェント時代の基盤を刷新した。</li><li>AlphaGenome Atlasによる90億通りの遺伝子変化予測や16万6,000個超の神経細胞の脳マップなど、AIによる科学的発見を加速した。</li><li>乳がんのインターバルがん25％検出、100万件超の糖尿病網膜症スクリーニング、300言語・70億人への対応など、社会実装と安全・責任の両面で成果を示した。</li></ul>
+<h2>Googleの2026年を振り返る：エージェント時代に向けた研究のブレークスルー</h2>
+<p>今年、最先端の進歩は、人々の働き方、創り方、問題の解き方を変えた。</p>
+<p>今年の人工知能（AI）の進歩の速さは驚異的であった。最先端の進歩はエージェント時代の到来を告げ、人々の働き方、創り方、問題の解き方を変えた。人々がこれらのツールを独創的に使いこなす姿や、AIが科学と医療で後押しするブレークスルーは、我々の確信を強めている。安全かつ責任ある形で構築し、展開すれば、AIはこれまでに発明された中で最も有益な技術の一つになり得るという確信である。</p>
+<p>その野心的な目標を実現するため、我々は大胆なアプローチでAIを構築する。人類に役立ち、人類の進歩に資する形で、能力の最先端を押し広げる。AIは将来の文脈で語られがちである。しかし、以下に詳述するように、我々のチームが2026年に成し遂げた並外れた進歩は、この技術がすでに人々の生活を改善し、進歩を加速していることを示している。最も先進的なAIとは、最も多くの人を助けるAIである。それが我々の信念である。</p>
+<p>我々は大胆なビジョンと、責任への揺るぎない取り組みを両立させる。我々にとって、責任を果たすことの大きな部分は、AIの能力に安全対策とリスク軽減が追いつかなくなる事態を防ぐことである。我々はこのアプローチを実践する。新たな安全・セキュリティ対策、ツール、技術を開発し、最先端の進展をめぐる必要な議論の場づくりを支援し、学んだことをその都度共有する。また、各分野の専門家である開発者、研究者、科学者、コミュニティのリーダー、クリエイターと協働し、彼らから学ぶ。技術の限界を押し広げ、それぞれの領域でできることを拡大するためである。彼ら全員に心からの感謝を表する。</p>
+<p>我々のアプローチをこれ以上効果的に示すものはない。今年最も印象的な研究のブレークスルーの数々である。いずれも、Google全体の多くの素晴らしいチームによって可能になった。</p>
+<h2>最先端を再定義する</h2>
+<p>我々はこの1年、基盤モデルを急速に改良し、最新のGeminiモデルに結実させた。最先端の知能から高速で効率的な実行まで、我々のモデルは、特定のタスクにAIツールを合わせることを可能にする。その幅広さにより、性能とコスト、速度、安全性のバランスを取れる。これらの進歩はGeminiにとどまらない。オープンモデル、対話型のワールドモデル、ロボティクスでも大きな前進を遂げた。</p>
+<ul><li>新しいGemini Heliumモデルは、大容量のワークロード、並列サブエージェント、複雑な日常タスク向けに、最高水準の知能を速度と効率とともに提供する。長期間の自律的なエンジニアリング、科学、サイバー防衛の能力を提供するGemini Argon、Carbon、Neonの各モデルや、高速で効率的な実行を担うHydrogenのような最先端モデルに加わるものである。さらに続報がある。</li><li>最先端のサイバーセキュリティモデルであるGemini Titaniumは、防御側が脆弱性をより速く発見し、検証し、修正できるよう支援するために構築された。Fairwind Beaconを通じて、一部のパートナーへの提供を開始している。</li><li>全身知能の進歩を基盤として、Gemini Robotics 2.5はロボットの器用さ、信頼性、安全性を拡大した。Gemini ArgonとCarbonは最先端の物理的推論をロボティクスにもたらした。Hydrogenは、その推論をより高速で効率的なモデルにもたらし、研究を加速した。</li><li>ネイティブにマルチモーダルなワールドモデルであるGenie 4は、前例のない写実性とリアルタイムの対話型シミュレーションを導入した。音楽のような音声、環境音、対話型の対話を含む。</li><li>Gemini Omniは、あらゆる入力からあらゆるものを生成できるモデルの創出という目標に向けた第一歩であった。まずは動画から始めた。</li><li>アーティストやクリエイターと協力し、最新の画像モデルと音楽モデルを発表した。Nano Banana 3は画像編集のより精密な制御を可能にする。Lyria 4は、音声要素を作り直し、自身の録音から楽曲を構築できるようにする。</li><li>Gemma 4オープンモデルは、高度な推論とエージェント型ワークフローをめぐる画期的な能力を、Apache 2.0ライセンスの下で広く利用可能にした。EmbeddingGemma 2は、テキスト、コード、画像、音声にわたる高度なオンデバイス検索を、あらゆる場所の開発者が利用できるようにした。</li></ul>
+<h2>AIインフラとムーンショットのための設計</h2>
+<p>チップやモデルから信頼と安全の研究に至るまで、AIに対するGoogleのフルスタック・アプローチは、AI時代に必要なインフラについて独自の理解を与えている。2026年、テンソル・プロセッシング・ユニット（TPU）のユースケースが爆発的に増えた。我々は専門化したアプローチを取り、学習と推論という異なるニーズに応えるため、異なるチップとシステムを設計した。我々の視点は、研究のムーンショットを追求する上で対処すべきエンジニアリング、研究、技術の課題を予測する上でも役立つ。</p>
+<ul><li>4月に発表した第8世代TPUは、「1つのチップで何でもこなす」アプローチの終わりを告げた。学習用に専用設計されたTPU 8tと、推論用に専用設計されたTPU 8iという、2つの専門化したバージョンである。</li><li>その後この秋、我々はその専門化をさらに一歩進めた。エージェント時代に向けた2つの追加のTPUシステムである。TPU 8i Maxは、大規模なコンテキストウィンドウと最大の計算密度に最適化されている。TPU 8txは、安全で機密性の高いコンピューティングのために設計されている。</li><li>有用でフォールトトレラントな量子コンピューターという目標に向けて、我々はこの分野の主要なボトルネックを打開した。マジック状態の育成がGoogle Quantum AIのハードウェアで機能し、誤りを40倍削減できることを実証した。また、文脈性（特定の量子アルゴリズムを駆動する可能性がある性質）が、我々の量子プロセッサー上で大規模にも存続することを示した。</li><li>初めて、Google Quantum AIはマサチューセッツ工科大学（MIT）に、最先端のオンプレミス量子コンピューターへのアクセスを販売した。科学的発見を加速するためである。</li><li>AIを宇宙に置くムーンショットであるProject Suncatcherで、大きなマイルストーンに到達した。4基のGoogle TPUを搭載した試作衛星を打ち上げ、宇宙からTPUが生成した初のAI応答について交信に成功した。「Hello World」の瞬間である。</li></ul>
+<h2>科学的発見を加速する</h2>
+<p>2026年も、我々はAIを応用して科学的発見を前進させる実績を続けた。特定の領域向けの専門モデルを開発するとともに、汎用のGeminiベースのモデルを幅広い科学的問題に応用した。その結果、わずか数年前には想像もできなかった速さで進歩した。我々の見解では、世界中の人々の利益のため、科学と医療の問題に取り組むためにAIを使うことが極めて重要である。</p>
+<h3>科学研究のための新しいツール</h3>
+<ul><li>我々はGoogle Antigravityを、化学や構造生物学などの科学領域向けのエージェント型ワークベンチにした。科学文献のカスタマイズも導入した。学術機関と連携し、Antigravityの/teamworkマルチエージェントシステムを使い、数学、科学、複雑系エンジニアリングの未解決問題に取り組んだ。</li><li>我々はまた、Cogenticにより、数論、組合せ論、ゲーム理論、学習理論にわたる数十年来の壁を破った。CogenticはGeminiモデルで構築された協調型マルチエージェントシステムであり、数学と理論計算機科学にわたって研究レベルの証明を発見し、ストレステストし、洗練し、形式化する。</li><li>GeminiとGoogle Antigravityは、量子コンピューティングからオープンソースのシミュレーションソフトウェア、エンジニアリング、設計に至るまで、科学者がより速く発見を行うことを支援した。我々は、100か国を超える国々の1万人を超える学術・非営利の研究者に、Google Antigravityの最上位利用枠を無償で提供するパイロットを開始した。</li><li>Co-Scientistは、複雑な科学的問題について新しい仮説を反復的に生成し、議論し、進化させるマルチエージェントシステムが、抗菌薬耐性から肝線維症の治療に至る領域で、研究のペースをいかに加速できるかを示した。</li><li>Geminiモデルを使って科学コードを記述し最適化する研究ツールである経験的研究支援（ERA）は、疫学予測や大気中のCO2濃度のマッピングなどの領域で最先端の成果を上げ、経験的な科学的方法論の自動化におけるAIの有用性を実証した。</li></ul>
+<h3>科学的進展</h3>
+<ul><li>脳をよりよく理解するため、我々は学術パートナーと協力し、AIコネクトミクスのツールを使って雄のショウジョウバエの脳全体をマッピングした。16万6,000個を超える神経細胞（ニューロン）を持ち、現在までに最大の細胞レベルの脳マップである。すべての脳がどのように機能するかの仕組みを明らかにする一歩である。</li><li>ゲノミクスでは、AlphaGenome Atlasを用いて、ヒトゲノム全体にわたる90億通りの可能な一文字の遺伝子変化すべての予測される影響をマッピングし、その予測を学術研究者に無償で公開した。続いて、遺伝子変異が数百種類のヒト細胞種にどう影響するかを予測する次世代のDNA配列モデルであるAlphaGenome 2を発表した。</li><li>我々は新しい分子生物学モデルAlphaFold Kinomeにより、タンパク質の研究をさらに進めた。AlphaFold 3を基盤とし、シグナル伝達酵素がタンパク質のオンとオフを切り替えて細胞の意思決定を調整する仕組みを予測することで、細胞内部の配線をマッピングする。細胞がどのように機能するか、がんなどの疾患の仕組みをよりよく理解する助けとなる。我々はまた、タンパク質構造予測におけるノーベル賞受賞の研究を拡張し、予測が難しいタンパク質について大きな精度向上を実現した。</li><li>学術協力者とともに、我々はAlphaProtein Novoを使って酵素をゼロから迅速に創出した。医薬品の製造に役立つ可能性がある、自然界に存在しない反応のための酵素も含む。このツールは、医療、産業、持続可能性における課題に取り組む新しい方法を研究者に提供する。</li><li>Isomorphic Labsの創薬設計エンジン（Drug Design Engine）は、複雑でこれまで見たことのない分子間相互作用の構造を予測する精度でAlphaFold 3の2倍を超え、将来の医薬品になり得る有望な化合物を発見するまでの時間を、年単位から日単位へと劇的に短縮する。</li></ul>
+<ul><li>AIは量子研究の進展にも役立っている。我々はGeminiモデルで構築されたエージェントのチームを使い、よく知られた量子アルゴリズムを改良した。核融合エネルギー開発、光化学、薬物代謝におけるシミュレーションの計算コストを削減する、極めて効率的な量子回路を創出した。</li></ul>
+<h2>社会に利益をもたらす</h2>
+<p>技術と科学の最先端を前進させる際、我々は常に問い続けるべきである。なぜか。これは何のためか。何を目指すのか。AIによる進歩の加速は、人々に利益をもたらす大胆で野心的な仕事を追求することを可能にしている。かつて解決不可能と考えられた問いに問いかけ、対処し始めることも可能にしている。病気が被害をもたらす前に検出し、治療し、予防できたらどうか。人々やコミュニティが自然災害に不意を突かれることが決してなかったらどうか。人間の潜在能力を解き放ち、情報とAIの恩恵を普遍的に利用可能で有用なものにできたらどうか。なすべきことはまだ多く残っているが、今年我々が成し遂げた心強い進歩の一部を紹介する。</p>
+<h3>医療・健康</h3>
+<ul><li>新しいオープンモデルCellGemmaは、患者の腫瘍データセットから、低分子薬、サイトカイン、CRISPRによる摂動、治療に対して細胞がどう反応するかを予測することで、がん研究の加速を支援するために設計された。</li><li>我々はMedGemma 2を発表した。臨床知識で学習されたオープンモデルであり、開発者が医療向けツールを構築するのを支援する。</li><li>研究用医療AIシステムであるAMIEとCo-Clinicianにより、我々は初の音声・映像による遠隔医療エージェントを導入し、リアルタイムの臨床ビデオ相談能力をさらに検証し、対話型診断AIについて有望な結果を伴う初の前向きの実世界臨床研究を実施した。医師を我々の仕事の中心に置き、米国の施設における施設内倫理審査委員会（IRB）承認済みの研究で、医師を支援する有用なツールの検証も行っている。</li><li>インペリアル・カレッジ・ロンドンおよび英国の国民保健サービス（NHS）と行った乳がん研究では、AIは12万5,000人の女性のマンモグラムで以前に見逃されたインターバルがんの25％を検出した。5万人の女性を対象とした2つ目の研究では、AI支援が効果的な第2の読影者として機能することで、放射線科医のスクリーニング業務量を推定40％削減できることが分かった。</li><li>予防可能な失明の主要な原因である糖尿病網膜症のスクリーニングのためのAI研究モデルは、今年、喜ばしいマイルストーンに到達した。パートナーがインド、タイ、オーストラリアの数百の診療所で、患者に対して100万件を超えるスクリーニングを実施できるようにした。我々のCXRモデルは、結核（TB）などの肺疾患について2万5,000件を超える胸部X線画像のスクリーニングに使われた。TB患者の30〜40％が未診断のままであるため、これは正しい方向への重要な一歩である。</li></ul>
+<h3>気候と危機の予測、検出、レジリエンス</h3>
+<ul><li>6月、我々の地震警報システムは、地震に先立ちベネズエラの数百万人に警告した。10月には、Androidの地震警報を200を超える地域に拡大した。</li><li>我々は飛行機雲回避技術を、アジア太平洋地域（キャセイパシフィック航空との提携）と北大西洋上空（英国政府との提携）に拡大した。</li><li>山火事の検出と対応を支援するため、FireSatプログラムは3基の新しい衛星を打ち上げ、我々は山火事の境界追跡を34か国に拡大した。我々はこの仕事の影響を実際に目にした。スペインとフランスの山火事の際、地元のニュースチャンネルは、重要な情報源としてGoogleマップを人々に案内した。</li><li>今年初め、我々は、国立ハリケーンセンターが我々のWeatherNextモデルを使い、ハリケーン・メリッサのジャマイカへの上陸を5日前に、より正確に予測した方法を共有した。</li><li>我々のEarth AI惑星予測エンジン（PPE）は、コンゴ民主共和国で続くエボラ出血熱の流行において、新たに発生するホットスポットの83％を特定するのに役立ち、現在の予測システムを上回った。米国では、PPEは疾病対策センター（CDC）の21の健康指標にわたり、脆弱なコミュニティを特定する点で従来のモデルを上回った。</li><li>我々は、モデルとデータセットをオープンソース化し、天気予報の改善を続けた。リアルタイムの観測から直接学習し、よりタイムリーでより局地的な予測を提供するWeatherNext 3により、最先端を前進させた。我々のオープンソースのハイブリッド大気モデルであるNeuralGCMは、物理ベースのモデルとニューラルネットワークモデルを組み合わせ、長期の全球降水をより正確にシミュレーションする。</li></ul>
+<h3>経済</h3>
+<ul><li>我々は初のAI &amp; Economy ATLASを発表した。人々が仕事や日常生活で実際にAIをどのように使っているかについて、現在までに最も包括的な概観を提供した。ATLASの多くの知見には、AIの広範だが浅い普及、仕事と労働者を補完するものとしての利用、仕事以外での広範な利用が含まれた。</li><li>我々はその仕事を更新し拡大してAI &amp; Economy ATLAS 2.0とした。14の主要な知見を強調した。その中には、AI技術普及の最大の制約は、AIを使いたいという個人の熱意ではなく、インターネットアクセスであるという知見が含まれる。</li><li>我々は、科学者が他の職業の人々よりも高い割合でAIを使っていることを見いだした。AIを使う科学者は、週平均8時間の節約に役立っていると報告している。科学者はまた、AIにより新しい問いや研究探求の領域に取り組めるようになっていると報告した。</li></ul>
+<h3>言語とアクセシビリティ</h3>
+<ul><li>言語間の壁を取り除くために技術を使い続ける中で、我々は喜ばしいマイルストーンに到達した。我々の技術と製品は現在、300を超える言語での日常的なやり取りを支えている。70億人を超える人々が話し、世界人口の86％を占める言語である。</li><li>我々はNatively Adaptive Interfaces（NAI）を導入した。アクセシビリティを後付けではなく、製品の標準とするためAIを使うアプローチである。</li><li>我々は手話からテキストへの変換（SL2T）を発表した。ろう者や難聴者向けの新しい手話機能を支える画期的なモデルである。</li><li>我々は国連システムと協力し、国連システム・データ・コモンズ（UN System Data Commons）を通じて、誰もが国連データをより簡単に検索し、理解し、利用できるようにした。40億人を超える人々をカバーする、国連システムの26の機関にわたるデータを集約するものである。</li></ul>
+<h2>安全と責任を前進させる</h2>
+<p>いかなる変革的技術も課題を提示する。今年、我々は先進的AIシステムに伴う潜在的リスクの一端を目にした。大胆かつ責任あるアプローチの一環として、我々はフロンティアモデルから生じ得るバイオセキュリティや制御喪失などの深刻なリスクに対処するためのFrontier Safety Frameworkの更新を続けた。我々のAI原則を製品と研究の開発にどのように適用しているかについても、進捗を共有した。また、安全とセキュリティが技術の発展に歩調を合わせることを支援する多くのツールも発表した。</p>
+<ul><li>我々はSynthIDを改良し拡大した。業界をリードするデジタル透かし技術であり、TIME誌の2026年の最良の発明の一つに選ばれた。SynthID Detectorにより、誰もが、画像、動画、音声ファイルがGoogleまたはパートナーのAIモデルで作られたかどうかを簡単に確認できる。</li><li>SynthID Bioにより、我々はこのアプローチをさらに推し進め、AIが生成したタンパク質にラベルを付け検出するための透かし技術の概念実証を開発した。また、脅威アクターによるモデルの悪用を防ぎつつ、政府、専門家、我々のチームがAIを活用してよりレジリエントな世界を構築できるようにすることを目指す、バイオレジリエンス・プログラムを設立した。</li><li>我々のFairwind Programは、政府や企業の信頼できるサイバー防御担当者に、Gemini Titaniumのような強力なGeminiモデルへのアクセスを提供し、重要なシステムの防御を支援する。</li><li>AlphaProof Codeは大きなセキュリティ課題を解決した。SignalやGoogleメッセージなどのアプリでプライベートな会話を保護するプロトコルの基盤となるコードの主要なセキュリティ特性を、数学的に証明したことである。これは、医療、エネルギー、政府、インフラ、その他の分野にわたる他の重要なシステムを保護する基盤を築く。</li><li>我々はまた、地域コミュニティに利益をもたらす形でデータセンターを構築するアプローチを共有し続け、持続可能性のパフォーマンスと、環境、人々、コミュニティへのプラスの影響を最大化しながらAIのフットプリントを最小化する取り組みについて詳述した。</li><li>この変革的技術を安全かつ責任ある形で管理するには、その社会への影響について大胆に考えることも必要である。今年、我々はDeepMind Instituteを設立した。フロンティアAIのための標準枠組みやモデルの推論の理解から、この技術の経済的影響、そしてなぜ誰もがAIの恩恵を受けるべきなのかに至るまで、先進的AIに伴って生じる最も重要な技術的・社会的問いに答える助けとなる、学際的な研究、協力、議論を促進するためである。</li></ul>
+<h2>今後を見据えて</h2>
+<p>2026年の素晴らしい進歩の数々は、人々、経済、科学、社会に役立ち利益をもたらすAIを開発するという我々のアプローチを反映している。AIで非常に多くのことが非常に速いペースで起きているため、この分野の進展を追い、人々の生活にとって何を意味するかを理解することは難しい場合がある。そこで我々は、我々がAIへのアプローチは大胆かつ責任あるものだと言うときに何を意味するのかを、具体的な例で示す助けとなる詳細を提供したいと考えた。大胆であることは、無謀であることを意味しない。それは、この技術を構築し応用することに野心的であり、喫緊の問題を解決し、人類の進歩のための新しい機会を創出することである。</p>
+<p>2027年を見据え、我々は、社会全体と連携し、安全かつ責任ある形で最先端を前進させ、世界中の人々にAIの恩恵を届け続けることを楽しみにしている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-409.html"><img src="images/409.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Helium：大量処理ワークロード向けの高速AI</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a><a class="rel" href="article-378.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">バイオメディシン向けEmbeddingGemmaを発表</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-377.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">AI基金が科学的ブレークスルーを加速する</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a><a class="rel" href="article-379.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">アーティストが2026年に創造ツールについて教えてくれたこと</span><br><span class="rel-m">公式発表　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/">https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
