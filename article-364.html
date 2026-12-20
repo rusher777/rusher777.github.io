@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>スプートニクS：核抑止戦略に影響を及ぼす対宇宙システム</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>スプートニクS：核抑止戦略に影響を及ぼす対宇宙システム</h1>
+<p class="title-en">Sputnik-S: A Counterspace System with Implications for Nuclear Deterrence Strategy</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-21</span><span>原文 2026-12-18</span><span>Jérôme Sansonetti</span><span>Europe, Russia, and Eurasia Program</span></div>
+<img class="hero" src="images/364.jpg" alt="スプートニクS：核抑止戦略に影響を及ぼす対宇宙システム">
+<button class="fav-btn fav-btn-text" type="button" data-id="364" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>スプートニクSは高度約2,000キロメートルでの核爆発により、即発効果・ベルトポンピング・電磁パルスで衛星をほぼ無差別に損傷し得る対宇宙システムである</li><li>同システムはロシアのエスカレーション・ラダーに新たな核使用の段階を加え、使用の閾値や既存の核ドクトリンの適用範囲が論点となる</li><li>NATO同盟国には、外交的・政治的圧力と宇宙資産の強靭性向上、宇宙資産が混乱しても運用を継続できる十分な通常戦力の確保が求められる</li></ul>
+<h2>スプートニクS：核抑止戦略に影響を及ぼす対宇宙システム</h2>
+<p>ジェローム・サンソネッティ2026年12月18日掲載論考、欧州・ロシア・ユーラシア・プログラム</p>
+<p>11月下旬、西側の情報機関が、ロシアは60日以内に「スプートニクS」と呼ばれる核兵器搭載衛星を軌道に投入できると評価している、と報じられた。西側がこうした懸念を抱くのは初めてではなく、今回の報道も、以前からの一連の問題の進展である可能性がある。2024年、米国は、ロシアが宇宙に核兵器を配備する準備として、2022年に「コスモス2553」と呼ばれる衛星を宇宙に投入していたことを明らかにした。コスモス2553は実際の核兵器を搭載しておらず、地表から高度2,000キロメートルを周回していたとされる。最近の報道が事実であれば、ロシアは核兵器を宇宙に配備し、さらに一歩踏み出す可能性がある。核兵器を搭載した衛星が追加で打ち上げられるかどうかは明らかではない。これは、大量破壊兵器の宇宙配備を禁じる1967年の宇宙条約に違反する。ロシアは、核兵器を宇宙に配備する計画があることを一貫して否定してきた。</p>
+<p>スプートニクSは対宇宙システムである。しかし同時に、ロシアの核戦力の一部となり、特異な抑止効果を生み出すことで、ロシアのエスカレーション・ラダーに核使用の新たな段階を加えることになる。これは重要な核政策上の問題を提起する。ロシアがスプートニクSにどのような戦略を適用するのか（例えば、既存の核ドクトリンが適用されるのか）、そしてNATO同盟国、とりわけ核保有国が自国の戦略を検討する際にどう考慮するのか、という問題である。</p>
+<h4>スプートニクSの対宇宙的側面</h4>
+<p>宇宙における核爆発の影響は、1960年代までに米国とソ連が宇宙空間で実施した9回の核実験を通じて、部分的に研究されてきた。影響の規模にはなお不確実性が残るものの、主に三つの効果が確認されている。</p>
+<ol><li>核爆発による放射線は、大気がないため、見通し線上にある衛星を損傷または破壊し得る。これは「即発効果（プロンプト効果）」として知られる。損傷の程度は、衛星との距離が遠いほど小さくなり、爆発の威力が大きいほど大きくなる。</li></ol>
+<ol><li>核爆発による放射線は、地球の磁場によって放射線帯に捕捉される。これは「ベルト・ポンピング」効果として知られる。爆発を見通せない衛星にも影響が及ぶ。そうした衛星も、その後、放射線帯を通過するためである。この効果は時間とともに弱まり、爆発の高度に左右される。</li></ol>
+<ol><li>爆発の高度によっては、地上で電磁パルスが発生し、地上の電子機器を損傷させたり、宇宙配備資産との通信を妨げたりする可能性がある。</li></ol>
+<p>商業衛星は、コストがかさむため遮蔽や耐性強化が施されていないことが多く、最初の二つの効果に対してとりわけ脆弱である。軍事衛星や重要衛星は、程度に差はあるものの、遮蔽や耐性強化が施されている可能性が高い。</p>
+<p>宇宙での核爆発による損害はほぼ無差別に及び、ロシア自身のものを含むすべての宇宙資産に影響する。それでもロシアは、宇宙での核爆発を、手っ取り早く米国との能力差を埋める「均衡化の手段」として用いることを検討する可能性がある。ロシアの宇宙能力は米国ほど大きくないからだ。またロシアの政治体制は、技術的な混乱に対する国民の反発を抑え込む点で、NATO諸国より有利である可能性もある。さらに、爆発の条件を調整し、自国の資産への影響を抑える方法もあり得る。</p>
+<p>予想される対宇宙上の影響にはいくつかの類型があるが、それは爆発の威力と高度に左右され、スプートニクSについては不明である。基準となるシナリオの一つとして、爆発が高度約2,000キロメートルで起きるケースが考えられる。コスモス2553の高度も約2,000キロメートルだったと報じられており、この高度は「ベルト・ポンピング」効果を生じやすい（はるかに高い高度では、放射線が地球の重力圏を離れ、地球に捕捉されない可能性がある）。</p>
+<p>純粋に戦術的な観点から見れば、宇宙での核爆発はウクライナの戦争遂行を損なう可能性がある。ウクライナは、遮蔽されていないため脆弱な低地球軌道（LEO）のスターリンク衛星に依存しているからだ。GPS衛星が損傷すれば、NATO同盟国の通常戦力も、とりわけ高性能なシステムを中心に機能が妨げられる可能性がある。GPS衛星は相互の距離が大きく、より高い高度を周回し、一般に耐性強化も施されている。そのため、損傷させるには、より高高度または高威力の爆発を複数回伴う、さらに深刻なシナリオが必要となる可能性が高い。ロシアがそのような攻撃を行えば、NATO同盟国が核の閾値を超えない範囲でエスカレーションを管理する能力は損なわれる。選択肢が、宇宙資産に依存しない比較的低性能の通常戦力システムに限られるからである。ただし、より限定的なシナリオ、例えばLEOでの単発の爆発であれば、NATOの重要衛星や軍事衛星は影響を受けない。例えば、フランスの軍事通信衛星「SYRACUSE IV」は耐性が強化され、より高い静止軌道上にある。</p>
+<p>これまで論じられてきたように、ロシアはスプートニクSを、米国の宇宙配備型迎撃体やセンサーに対する「保険」とみなす可能性がある。これらは「ゴールデン・ドーム」構想の主要な要素である。同構想は、ミサイルのブースト段階で迎撃する米国の能力向上を目指しており、そのために衛星コンステレーションを必要とする。ロシアは、宇宙配備型迎撃体が自国の核抑止力のミサイル防衛突破能力を損なうことや、米国が十分な損害限定能力を得れば、ロシアが核の先制攻撃を受ける危険が高まることを恐れる可能性がある。実際に宇宙配備型迎撃体がそうした効果をもたらせるのかは、ロシアの戦略核戦力の高度な能力を踏まえると、依然として明らかではない。</p>
+<h4>ロシアの核抑止戦略に関する主要な論点</h4>
+<p>スプートニクSは、対宇宙システムであるだけでなく、ロシアの核戦力の一部となり、抑止効果を生み出す。上に挙げた対宇宙効果の多くは、核弾頭を搭載した弾道ミサイルを発射し、宇宙空間で爆発させても実現できる。ロシアがスプートニクSを恒常的に事前配備する理由の一つは、衝撃を与えることにある。NATOの指導者は、何がその使用の引き金となるのかを想定せざるを得ず、それが抑止効果を生む。ロシアは2024年以降、宇宙での核兵器計画の存在を否定してきたが、その否定の姿勢はさほど強硬ではない。これは、曖昧さが生む恐怖をロシアが歓迎している可能性を示している。</p>
+<p>このことは、ロシアの核戦略に関して、またそれがNATO同盟国、とりわけ核保有国である米国、英国、フランスにとって何を意味するのかについて、いくつかの論点を提起する。</p>
+<ul><li><strong>スプートニクSを使用する閾値は何か。</strong> スプートニクSは本質的に、ロシアのエスカレーション・ラダーに核使用の段階を一つ加える。その使用は極めて特異なものとなる。核のタブーを破り、社会と経済に大きな混乱をもたらす一方、直接の死者は出さない（ただし、間接的な死者を生む可能性は高い）。また、地上での核爆発に比べれば、象徴性による衝撃は小さいとも考えられる。宇宙空間には、核兵器の典型的な象徴であるキノコ雲が生じないからだ。さらに、宇宙空間では関与を否定できる余地があるため、爆発をロシアの仕業だと特定することはより難しい。</li></ul>
+<p>  ロシアのエスカレーション・ラダーにおいてスプートニクSがどの位置を占めるかを、地上での非戦略核兵器の使用と比較するのは難しい。場所、威力、高度などの条件が異なり得るからだ。スプートニクSは敵対国の破壊にはつながらないため、戦略核攻撃より低い段階に位置づけられると予想される。一方、地上での核実験より上位となる可能性もある。ロシアは地上での核実験を、純粋なシグナル発信と位置づけることができるからだ。</p>
+<ul><li><strong>スプートニクSにはロシアの既存の核ドクトリンが適用されるのか。</strong></li></ul>
+<p>  ロシアの既存の核ドクトリンが適用される場合、スプートニクSは地上での攻撃を含む全般的な攻撃を抑止することも、宇宙における攻撃のみを抑止することもあり得る。ロシアのドクトリンは地上に大きく重点を置いており、前者を示唆しているように見える。後者もあり得る。ドクトリンには宇宙への言及が二つあるからだ。核使用が可能となる五つの条件の一つは「宇宙攻撃」を対象としており、核抑止を通じてロシアが管理する軍事上のリスクの一つは、宇宙配備型兵器とミサイル防衛に関するものだ。ロシアがスプートニクSについて、別個の非公開ドクトリンを持っている可能性も排除できない。</p>
+<ul><li><strong>スプートニクSにはどのような目的が与えられるのか。</strong></li></ul>
+<p>  スプートニクSの配備は、ロシアが核による威圧の効果を強める手段となり得る。ロシアは2022年以降、核の威嚇を抑止ではなく、ウクライナとNATOに譲歩を迫る目的で用いてきた。そうした威嚇の効果を強めるため、ロシアはいくつかの措置を講じてきた。2024年の核ドクトリン改定、ベラルーシへの核兵器配備の発表、そして衝撃を与える「異例の」核システムの強調である。これには、沿岸付近で爆発すれば津波を引き起こし得る核武装魚雷「ポセイドン」や、原子力推進のため原則としてほぼ無制限の射程を持つとされる核武装ミサイル「ブレヴェストニク」が含まれる。両システムは米国のミサイル防衛に対抗する役割を果たし得るが、スプートニクSと同様、衝撃を与える効果も伴う。ロシアはまた、ウクライナ紛争や将来の同様の侵略において、米国と欧州の同盟国に利害の非対称性を示すため、スプートニクSに頼る可能性もある。抑止ではなく、戦闘遂行上の機能を与えることも考えられる。ロシアの核ドクトリンは、そうした事態として、エスカレーションの緩和と紛争終結に簡潔に言及している（通常戦力が崩壊寸前となった場合を想定している可能性がある）。その場合、上に述べたスプートニクSの対宇宙効果が活用されることになる。</p>
+<ul><li><strong>NATOの核保有国の戦略にどのような影響が及ぶのか。</strong> スプートニクSの配備は、NATOの核保有国3カ国すべてに課題を突きつける。ただし、フランスと英国にとっては、米国とはやや異なる形で課題が現れる可能性がある。米国はロシアとの戦略的均衡を維持すること、場合によっては核の優位を確保することを目指してきた。スプートニクSは、その均衡を崩す、あるいは米国の核優位を相殺する手段となる可能性がある。米国は、スプートニクSが実際にそうした効果をもたらすのか、もたらすとすればどのような選択肢があるのかを検討するだろう。その選択肢には、衛星の打ち上げを先制的に阻止すること、運動的または非運動的な手段で宇宙空間にある衛星を無力化すること、抑止に頼ることなどが含まれる。選択肢によって実現可能性やリスクは異なり、エスカレーションやデブリの発生も懸念される。</li></ul>
+<p>  これに対し、フランスと英国はロシアとの戦略的均衡を求めておらず、常に相手の防衛を突破できる能力を確保して相互確証破壊を維持することに重点を置いている。スプートニクSがそれを損なうことはない。例えばフランスは、必要であれば、宇宙資産なしでも核攻撃を十分に実施できる。フランスの弾道ミサイル搭載原子力潜水艦との通信には、地上局から送信される超長波（VLF）信号が使われており、それが妨害されても、同国には最後の手段となる強靱な代替手段がある。同様に、フランスのラファール戦闘機は衛星航法がなくても運用でき、「ASMP-A」スタンドオフ・ミサイルは衛星航法を使用しない。</p>
+<h4>今後の展望</h4>
+<p><strong>ロシアの計画に中国はどう反応するか</strong></p>
+<p>中国の反応は、NATO、とりわけ核兵器を持つ同盟国にとって極めて重要となる。「三体問題」への影響があり得るからだ。一方で、中国はロシアに対し、スプートニクSの配備を、まして使用を控えるよう警告する可能性がある。宇宙での核爆発は、拡大を続ける中国の宇宙能力に深刻な影響を及ぼす。中国が10月に宇宙配備型のミサイル迎撃を実証した可能性があることからも、その点がうかがえる。中国は過去にも、ウクライナをめぐる核エスカレーションについてロシアに警告したと報じられている。他方で、将来、宇宙への核兵器配備をめぐって中国がロシアと協調するシナリオもあり得る。中国の関心はロシアと同様、米国の宇宙配備型迎撃体への対抗や、台湾有事における利害の非対称性の提示にある。その見返りとして、ロシアは例えば、宇宙核実験のデータを中国と共有する可能性がある。</p>
+<p>中国の立場が不確かであることは、2024年の国連安全保障理事会における日米提出の決議案への投票にも表れている。この決議案は、宇宙条約の禁止規定を強化し、ロシアが計画しているとされる動きに対抗することを目指した。ロシアは決議案に拒否権を行使したが、中国は拒否権を行使せず、棄権を選んだ。</p>
+<p><strong>NATO同盟国はスプートニクSにどう臨むべきか</strong></p>
+<p>スプートニクSの配備と使用を避けるため、同盟国は以下の取り組みに重点を置くことができる。</p>
+<ul><li><strong>外交的・政治的圧力をかける：</strong> 宇宙条約だけではロシアの行動を抑え込めない可能性が高い。同条約には検証制度がなく、ロシアは国際規範を一貫して無視してきた。実際、ロシアはあらゆる兵器の宇宙配備を禁じる条約を提唱し続ける一方、スプートニクSの配備を計画していると報じられている。NATO同盟国は政治的圧力をかけ続けることもできるが、2024年の対応からは、十分な成果が得られない可能性もうかがえる。具体的な手段としては、「名指しして非難する」ことや多国間外交が挙げられる。ロシアと中国の間にくさびを打ち込むことは有効だが、難しい。</li></ul>
+<ul><li><strong>スプートニクSの爆発は核のタブーを破ると強調する：</strong> NATO同盟国は、平時も含めて、「NATOに対するいかなる核兵器の使用も、紛争の性質を根本的に変える」と一貫して表明し続けることができる。</li></ul>
+<p>スプートニクSが使用される可能性に備えるため、同盟国は以下の取り組みに重点を置くことができる。</p>
+<ul><li><strong>宇宙関連主体に、宇宙での核爆発に対する強靱性の向上を促す：</strong> 商業衛星の遮蔽や耐性強化、可能な範囲での軌道の分散、低地球軌道（LEO）への依存低減、冗長性の確保、必要に応じて宇宙システムを再構築する能力の重視などが含まれる。</li></ul>
+<ul><li><strong>十分な数の通常戦力システムが運用を継続できるようにする：</strong> 宇宙での核爆発によって宇宙資産が混乱した場合にも、核の閾値を超えない範囲でエスカレーションを管理する能力を維持するうえで役立つ。</li></ul>
+<p>スプートニクSのものとされる計画は、ロシアが非対称的な手段を用いてNATO同盟国を威嚇しようとしていることを改めて示している。この状況は、P3諸国間およびNATO同盟内の連携を求めるものである。</p>
+<p><em>ジェローム・サンソネッティは、ワシントンD.C.の戦略国際問題研究所（CSIS）欧州・ロシア・ユーラシア・プログラムの客員フェローである。</em></p>
+<p>更新：2026-12-18T16:38:15-0500</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-74.html"><img src="images/74.jpg" alt="" loading="lazy"><span><span class="rel-t">立ち止まることの危険――ロシアのハイブリッド・エスカレーションと欧州の抑止のジレンマ</span><br><span class="rel-m">CSIS　登録 2026-12-07</span></span></a><a class="rel" href="article-9.html"><img src="images/9.jpg" alt="" loading="lazy"><span><span class="rel-t">米国政府によるルクオイル資産買収合意を解説する</span><br><span class="rel-m">CSIS　登録 2026-12-02</span></span></a><a class="rel" href="article-365.html"><img src="images/365.jpg" alt="" loading="lazy"><span><span class="rel-t">サイバー空間で何が起きているのか？ 最近の技術障害が明らかにする米国のサイバー・デジタル領域の脆弱性</span><br><span class="rel-m">CSIS　登録 2026-12-21</span></span></a><a class="rel" href="article-352.html"><img src="images/352.jpg" alt="" loading="lazy"><span><span class="rel-t">戦略的計算資源規制は米中AI協力と両立し得る</span><br><span class="rel-m">CSIS　登録 2026-12-20</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/sputnik-s-counterspace-system-implications-nuclear-deterrence-strategy">https://www.csis.org/analysis/sputnik-s-counterspace-system-implications-nuclear-deterrence-strategy</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
