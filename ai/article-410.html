@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Anthropicは安全のためにAI研究を制限するのか、それとも競合を「妨害」するためか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Anthropicは安全のためにAI研究を制限するのか、それとも競合を「妨害」するためか</h1>
+<p class="title-en">Is Anthropic restricting AI research for safety — or to &#x27;kneecap&#x27; its competitors?</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-20</span><span>原文 2026-12-19</span><span>Anthony Ha</span><span>Artificial Intelligence</span></div>
+<img class="hero" src="images/410.jpg" alt="Anthropicは安全のためにAI研究を制限するのか、それとも競合を「妨害」するためか">
+<button class="fav-btn fav-btn-text" type="button" data-id="410" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Anthropicは次のOpusで事前学習に関する研究を遮断し、AI研究の分野でClaude Opus 5.5の能力を大きく超える進展を防ぐ方針を示した。</li><li>同社は計算乗数（コンピュート・マルチプライヤー）の発見が危険なモデルの拡散や中国の追い上げにつながる恐れがあると理由を説明し、政府による規制も望ましいとした。</li><li>批判側は反競争的な措置だと主張し、内部利用には同様の制限を課さない点への指摘や、安全を口実にした独占との批判が相次いだ。</li></ul>
+<p>Anthropicの共同創業者サム・マッキャンドリッシュ氏が金曜日、同社のモデルを人工知能（AI）研究にどう使えるかについて新たな制限を発表した際、同氏は「このアプローチは不評だろうと予想している」と書いた。</p>
+<p>その予想は当たったようだ。少なくともソーシャルメディアでの反応を見る限りそうである。多数の投稿が、同社を反競争的な行為だと非難した。（AIエンジニアのテジャス・クマール氏は実際に、X、Hacker News、Redditに寄せられた374件の反応を集計した。同氏の集計では、291件の投稿がAnthropicの決定に反対し、賛成はわずか8件だった。）</p>
+<p>発表の中でマッキャンドリッシュ氏は、Anthropicの最も先進的なモデルの一つであるOpusの次のバージョンでは、同社は「大規模言語モデルを構築する最初の段階である事前学習に関する研究を遮断する」と述べた。</p>
+<p>利用者の作業が遮断された場合、その旨は利用者に伝えられるとマッキャンドリッシュ氏は述べた。利用者には、より古いモデルを使ってその作業を続ける選択肢もあるという。同氏はまた、同社は「すべてのAI研究を遮断しているわけではない」とも主張した。金融モデルや不正防止ツールを構築しようとしている場合、それが遮断されることはないはずだという。ただし同氏は、「遮断は完璧ではなく、特に大規模言語モデル（LLM）の学習に関連する作業など、遮断するつもりのなかった作業に誤って反応する可能性がある」と認めた。</p>
+<p>マッキャンドリッシュ氏は、これらの遮断と、以前に発表されたClaude Fableの学習に関する制限とを合わせることで、同社はAI研究に関して「これらのモデルがClaude Opus 5.5の能力を大きく超えて進歩しないようにする」ことを目指していると述べた。</p>
+<p>なぜそれが必要なのか。マッキャンドリッシュ氏は、AI研究が「計算乗数（コンピュート・マルチプライヤー）」を見つける助けになり得ると示唆した。計算乗数はAIモデルをより強力にし、「より少ないチップで同じ作業ができるようにする」ものだという。同氏の主張では、それが「危険なモデル」の拡散につながったり、人間の制御を超えてAI開発を加速させたり、中国がAI競争で追いつくことを可能にしたりする恐れがある。</p>
+<p>マッキャンドリッシュ氏は「私はClaudeが、安全対策のない危険なモデルの構築を助けたり、人間が制御できない知能爆発を助長したりすることを望まない」と書いた。「中国のような権威主義的な政府が民主主義国家との差を縮めることを、Claudeが助けることも望まない」とも述べた。</p>
+<p>同氏は、Anthropicはこれらの措置を自主的に講じているが、同社としては政府が法律を制定することを「望ましい」と考えていると述べた。その法律は「私たちを含むすべてのフロンティア開発者に適用され、おそらく60日から90日の待機期間を設け、政府が学習の実行やモデルの公開を阻止する権限を持つ」ものだという。</p>
+<p>多くの点で、この発表はAIのリスクと規制に関するAnthropicの公の立場に沿ったものだ。最高経営責任者（CEO）のダリオ・アモデイ氏は「フロンティアのペースを調整する」ことについて複数の投稿を公表し、この技術の危険性を警告するインタビューに応じている。（Saturday Night Liveは同氏の主張を「私を止めるよう、私に強く求めるよう、あなたに強く求める」と風刺した。）同社は最近、ClaudeとClaude Codeの利用者490,074人を対象とした調査で、最も多かった要望はAIをより安全に開発することだったとも共有した。</p>
+<p>しかし今回の発表は、Anthropicが利用者の作業を妨害しているとの非難が拡散し、同社の広報担当者が公に反論せざるを得なくなった後のことでもある。広報担当者は、Anthropicは「提供時にAI研究に関する回答を劣化させることはしない」と強調した。</p>
+<p>新たな発表の中でマッキャンドリッシュ氏は、同社は「作業を妨害したり、能力を隠したり、人々を欺いたりするようClaudeを学習させてはいない」ものの、「そうではないかと疑う」人々がいると述べた。同氏は、これは「部分的には」Anthropicの責任だと認めた。同社が以前、「利用者の要請に影響を与えた際に、そのことを利用者に知らせることなく、Claudeの回答を弱める安全対策を導入した」ためだという。</p>
+<p>同氏は「私たちがそうしたのは、安全対策の対象をより狭く絞り込み、誤検知を減らしてより迅速に導入できるようにするためでした」と述べた。「私たちはすぐに、目に見える形で以前のモデルにフォールバックするよう更新しましたが、安全対策を目に見えない形で発動させたのは誤った選択でした」とも述べた。</p>
+<p>批判に先回りして答えようとするマッキャンドリッシュ氏の試みは、批判者の懸念を和らげることにはあまりつながっていないようだ。</p>
+<p>例えば、AppleのApp Storeの制限をめぐって長く法廷闘争を繰り広げてきたEpic GamesのCEO、ティム・スウィーニー氏は、この決定は「絶対に安全機能ではなく、安全と関係があるという主張を信じる者はいない」と書いた。</p>
+<p>スウィーニー氏は「Appleが収益を増やし、競争を妨害するために自社製品を劣悪なものにしたとき、本当のことが起きていると皆が気づくまで10年間、それを逃れ続けた」と投稿した。「Anthropicにはそのような猶予期間はない。誰もが今まさに、あなたが何をしているか正確に分かっている」とも述べた。</p>
+<p>Xの別の論者、マーク・クレッチマン氏はさらに辛辣で、Anthropicは「世界の科学的自由と技術進歩に対する最大の脅威の一つに急速になりつつある」と書いた。</p>
+<p>クレッチマン氏は、Anthropicがこれらのモデルを内部で使う際には同様の制限を課していないと指摘した。「再帰的な自己改善は、人類に対する重大な存亡の脅威であるらしい。ただし、それがAnthropic社内で起きている場合を除いては」というのだ。（マッキャンドリッシュ氏はこの区別を擁護しようとし、「当社のモデルが計算乗数を見つける助けをしたとき、私たちはそれを守り、それを使って構築するモデルをテストし、必要であれば速度を落とすことができる。公開されたモデルが他の誰かが計算乗数を見つける助けをしたとき、私たちはそのどれもできない」と述べた。）</p>
+<p>同様に、ベンチャーキャピタリスト（VC）であり、ポッドキャスターであり、トランプ政権の当局者でもあるデビッド・サックス氏は（同氏は長年、Anthropicを「ウォーク」なAI企業だと批判してきた）、「Anthropicが成し遂げた最大の策略は、競争（『競争』）を中核的な安全上の問題だと定義したことだ」と書いた。</p>
+<p>サックス氏は「その枠組みが一度固定されてしまえば、あらゆる反競争的な動きは定義上、安全対策になる」と述べた。「彼らの独占は、あなたを守るために必要なのだ」という。</p>
+<p>そしてBlueskyでは、生物学者のカール・T・バーグストローム氏が、Anthropicの立場は「明らかな反競争的活動」に見えると書いた。</p>
+<p>バーグストローム氏は「AnthropicとOpenAIによる突然で異常なAI破滅の予言は、［AI研究者エリエゼル・］ユドコウスキーのカルトが暴走したものだけではなく、政府の規制を通じて研究開発（R&amp;D）上の優位性を維持しようとする試みでもあるのではないかと、私は長く疑ってきた」と述べた。「Anthropicの最新の発表は、その見方を払拭するものではまったくない」とも述べた。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-411.html"><img src="images/411.jpg" alt="" loading="lazy"><span><span class="rel-t">FAA内部告発者、AI導入で航空管制官は「混乱し不満を抱えている」と指摘</span><br><span class="rel-m">TechCrunch　登録 2026-12-20</span></span></a><a class="rel" href="article-385.html"><img src="images/385.jpg" alt="" loading="lazy"><span><span class="rel-t">AnthropicはAI開発のペースを調整したい。ウォール街は加速に賭けている</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-384.html"><img src="images/384.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、ChatGPTにライブ動画チャットを追加</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a><a class="rel" href="article-383.html"><img src="images/383.jpg" alt="" loading="lazy"><span><span class="rel-t">EFF、Googleに全員が検索でAIをオフにできるよう求める、AIを除去する拡張機能も公開</span><br><span class="rel-m">TechCrunch　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/">https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
