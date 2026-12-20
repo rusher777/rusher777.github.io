@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>北朝鮮の新たなドローン活用型戦争様式</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>北朝鮮の新たなドローン活用型戦争様式</h1>
+<p class="title-en">North Korea’s Emerging Drone-Enabled Way of War</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-21</span><span>原文 2026-12-18</span><span>Choong-Koo Lee</span><span>Commentary</span></div>
+<img class="hero" src="images/366.jpg" alt="北朝鮮の新たなドローン活用型戦争様式">
+<button class="fav-btn fav-btn-text" type="button" data-id="366" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>北朝鮮はクルスクでの実戦経験とロシアからの技術移転を通じて、近接戦闘型ドローン戦術とミサイル・ドローンを組み合わせたハイ・ローミックス攻撃を発展させた</li><li>目標までの距離が短いため警告時間はウクライナの場合の半分程度しかなく、数百機のドローンによる飽和攻撃が韓国の防空の中核的課題となる</li><li>韓国はドローン・対ドローン政策と国防ドローン司令部で対応を進めるが実証と戦術開発は遅れており、同盟には情報共有基盤の構築や抗堪性の高い指揮統制が求められる</li></ul>
+<h2>北朝鮮の新たなドローン活用型戦争様式</h2>
+<p>著者：Choong-Koo Lee</p>
+<p>掲載日：2026-12-18T03:30:12</p>
+<p>出典：<a href="https://warontherocks.com/north-koreas-emerging-drone-enabled-way-of-war/">War on the Rocks</a></p>
+<p>北朝鮮はロシア・ウクライナ戦争からどのような教訓を学んだのか。また、その教訓は北朝鮮の軍事イノベーションをどのように促すのか。北朝鮮はロシアとの軍事協力を強化し、2年前に<a href="https://www.csis.org/analysis/north-korean-troops-deploy-russia-whats-military-effect">4個の特殊作戦旅団</a>をロシアに派遣して以来、ロシアが戦時下で進める軍事イノベーションに関与し、<a href="https://warontherocks.com/in-brief-what-lessons-is-north-koreas-military-taking-from-the-russo-ukrainian-war/">本格的なドローン戦から教訓を得る</a>ことができた。</p>
+<p>2026年10月、北朝鮮は<a href="https://www.washingtonpost.com/world/2026/10/29/north-korea-kim-drones-missiles-border/2ac68e06-d3f4-11f1-9931-2a41b76fc976_story.html">無人航空技術開発展示会</a>でドローン技術の進展を披露し、同年<a href="https://www.nknews.org/2026/03/kim-jong-un-unveils-new-battle-tanks-oversees-war-preparation-drills/">3月</a>と<a href="https://www.chosun.com/english/national-en/2026/09/15/AWOCLTR4AFDMPJPSXFV67OEQIM/">9月</a>には、ドローンを取り入れた軍事演習を通じて新たな作戦能力を示した。これまでの分析では、北朝鮮の<a href="https://warontherocks.com/north-koreas-deadly-drone-bonanza-is-coming-to-a-peninsula-near-you/">広範なドローンの脅威と対ドローン措置</a>、さらにはドローンによる破壊工作を含む<a href="https://warontherocks.com/north-koreas-irregular-warfare-after-ukraine/">非正規戦</a>が検討されてきた。本稿では、これに加えて、2026年の軍事演習における北朝鮮のドローン戦術を論じ、朝鮮半島の地理が平壌独自のハイ・ローミックス攻撃をどのように形作るかを分析する。北朝鮮は韓国に地理的に近いため、ドローン能力の向上はますます深刻な脅威となり得る。韓国は、2026年6月に発表した<a href="https://www.reuters.com/world/asia-pacific/south-korea-expand-drone-forces-train-500000-operators-ministry-says-2026-06-26/">ドローン・対ドローン政策</a>や、同年11月の<a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8702048">国防ドローン司令部の設立</a>を通じて、対ドローン能力を強化する必要がある。</p>
+<p>とりわけ、損耗を前提とするドローンをめぐる軍事イノベーションは、ウクライナ戦争を背景にロシアとの軍事パートナーシップが形成されなければ、北朝鮮で加速しなかったであろう。北朝鮮の最高指導者、金正恩は2013年8月の演説で、「<a href="https://ncnk.org/sites/default/files/KJU_August2013_Talk.pdf">精密で、軽量で、無人かつ知能化された</a>」軍事装備の生産を呼びかけた。しかし、2020年までに平壌が実現した成果は、「高度な知能水準」を備えるとうたわれた<a href="https://www.abc.net.au/news/2013-10-12/an-nkorea-warships/5018560">新型軍艦</a>と、あらかじめ飛行計画をプログラムした<a href="https://www.38north.org/2016/01/jbermudez011916/">小型偵察ドローン</a>に限られていた。2021年1月の<a href="https://www.38north.org/2021/01/key-results-of-the-eighth-party-congress-in-north-korea-part-2-of-2/">第8回党大会</a>では無人プラットフォームがより重視され、その後、<a href="https://www.38north.org/2023/04/north-koreas-new-unmanned-underwater-nuclear-attack-craft-red-october-or-white-elephant/">ヘイル</a>、<a href="https://www.38north.org/2025/09/current-status-of-north-koreas-drone-program/">セッピョル4</a>、<a href="https://www.chosun.com/english/north-korea-en/2023/07/31/AJMFSR3EX6NHXGJNCXZZQNIWT4/">セッピョル9</a>といった水中・空中ドローンの開発が続いた。だが、これらは少数の高性能プラットフォームであり、低コストで大量配備を前提とするドローンではなかった。</p>
+<p><a href="https://www.kida.re.kr/frt/board/frtPcrmBoardDetail.do?sidx=366&amp;idx=2592&amp;depth=3">核能力を軸とする北朝鮮の既存の軍事戦略</a>では、空中ドローンは主に長距離監視を担う支援用装備と見なされていた。戦争とモスクワとの軍事協力の深化を機に、その位置づけは変化した。北朝鮮は短距離・長距離の片道攻撃型ドローンの試験と運用に強い関心を示し始めた。ここ数年で、ドローンは北朝鮮の軍事政策における<a href="https://www.nbcnews.com/news/world/kim-observes-tests-north-koreas-new-reconnaissance-attack-drones-rcna198307">最優先課題の一つ</a>にまで浮上している。</p>
+<p>こうした背景を踏まえ、韓国と米国は、北朝鮮の近接戦闘型ドローン戦術と深部攻撃用ドローン能力に対抗するための能力に投資すべきである。ソウルは北朝鮮との国境沿いに<a href="https://www.janes.com/defence-intelligence-insights/defence-news/air/south-korea-plans-rapid-expansion-of-uav-c-uas-capabilities">対ドローン能力</a>を配備する計画であり、人口密集地と重要インフラを守る統合防空システムをさらに整備する必要がある。</p>
+<p>だが、韓国軍と米軍の対応は十分に速いのだろうか。米軍が最近、イランのドローンや低コストミサイルへの対処に苦慮したこと、そして中央軍が、戦争で<a href="https://www.washingtonpost.com/investigations/2026/05/06/iran-us-bases-satellite-images/">深刻な被害が出た</a><a href="https://apnews.com/article/iran-war-drone-strike-army-kuwait-port-b59ffacc52283d5c7b6425c2db312230">後になってようやく</a><a href="https://www.washingtonpost.com/national-security/2026/03/06/us-unprepared-iran-drones-ukraine/">対ドローン対策の導入を急いだ</a>ことは、ウクライナから得た教訓を取り入れ、制度化することに米軍が<a href="https://warontherocks.com/what-ukraine-hath-wrought-lessons-for-war-if-were-listening/">不可解なほど失敗している</a>ことを示す最近の事例である。北朝鮮は同じ過ちを犯していないようだ。</p>
+<p><strong>ドローン時代に向けた北朝鮮の軍備強化</strong></p>
+<p>平壌がロシアに部隊を派遣する前から、ロシアからのドローン技術移転が北朝鮮の損耗を前提とするドローンの開発を加速させていた。ロシア国営メディアの<a href="https://tass.ru/obschestvo/18768963"><em>TASS</em></a>によると、ロシア沿海地方のオレグ・コジェミャコ知事は、2023年9月にウラジーミル・プーチン大統領との首脳会談を終え、ウラジオストク経由で帰国する金正恩に、爆発物搭載ドローン5機と垂直離着陸型のゲラン25ドローン1機を<a href="https://warontherocks.com/north-koreas-deadly-drone-bonanza-is-coming-to-a-peninsula-near-you/">贈った</a>。2024年6月にロシアとの包括的戦略パートナーシップ条約に署名した後、北朝鮮は片道攻撃型ドローンの試験を始めた。2024年8月24日の<a href="https://www.reuters.com/world/asia-pacific/north-koreas-kim-jong-un-oversees-drone-test-2024-08-25/">初のドローン試験</a>では、短距離のランセット型ドローンと長距離のゲラン型ドローンを公開した。2025年9月には、ランセット型ドローンを<a href="https://www.globalsecurity.org/military/world/dprk/kumsong-uav.htm">クムソン（「金星」）シリーズ</a>の一部として公開した。このシリーズには<a href="https://www.38north.org/2025/09/current-status-of-north-koreas-drone-program/">複数の機体形式</a>が含まれるようだ。北朝鮮のゲラン型ドローンの性能がロシアやイランの同型機に匹敵するなら、航続距離は<a href="https://www.csis.org/analysis/unpacking-irans-drone-campaign-gulf-early-lessons-future-drone-warfare">1,000キロを超える</a>可能性がある。</p>
+<p>ドローンの試験開始に伴い、金正恩は軍用ドローンに人工知能を取り入れ、国内生産を拡大する方針を表明した。2024年11月には、新設された<a href="https://www.aljazeera.com/news/2024/11/15/north-koreas-kim-orders-mass-production-of-attack-drones-state-media">無人航空技術複合施設</a>を視察した。この施設には研究センターと防衛産業の工場が併設されている。2025年11月、ウクライナ情報機関は、北朝鮮が、ロシアのゲラン型ドローン生産拠点である<a href="https://beyondparallel.csis.org/a-closer-look-at-the-yelabuga-uav-factory/">アラブガ経済特区</a>に<a href="https://www.bushcenter.org/publications/human-rights-abuses-in-drone-production-at-yelabuga-how-china-iran-and-north-korea-are-enabling-the-russian-war-machine">1万2,000人の労働者</a>を派遣する計画だと報告した。これにより、<a href="https://www.csis.org/analysis/long-arm-china-and-north-koreas-repression">北朝鮮の労働者や技術者</a>は<a href="https://thediplomat.com/2026/09/russia-is-helping-supercharge-north-koreas-military-drones/">ロシアの製造ノウハウに触れる機会</a>を得ることになる。2026年2月の朝鮮労働党第9回党大会で、金正恩は今後5年間に<a href="https://www.38north.org/2026/02/expert-takes-on-north-koreas-ninth-party-congress/">さまざまなAI搭載型無人攻撃システム</a>を開発する計画を示した。2026年9月、平壌は生産施設に数十機のゲラン型ドローンが並ぶ写真を公開したが、こうした画像は演出された可能性もある。翌10月の<a href="https://www.twz.com/air/highlights-from-north-koreas-drone-a-palooza">無人航空技術開発展示会</a>では、棚に並んだ<a href="https://www.reuters.com/business/aerospace-defense/north-koreas-kim-urges-absolute-superiority-drone-technology-weapons-exhibition-2026-10-29/">数百機の一人称視点（FPV）クアッドコプタードローン</a>や、<a href="https://www.38north.org/2026/11/soft-reveal-of-new-north-korean-stealth-strategic-uav/">ステルス形状のドローン</a>を展示した。ドローン製造の急拡大とともに、運用戦術やドクトリンも発展している。</p>
+<p><strong>ロシアの戦場から北朝鮮のドクトリンへ</strong></p>
+<p>2024年10月、北朝鮮は<a href="https://en.yna.co.kr/view/AEN20241018006852315">1万2,000人の部隊</a>をロシアのクルスク州に派遣し、ロシア・ウクライナ戦争に加わった。その後、平壌はドローン戦に対応して軍事戦術とドクトリンを見直す必要性を認識した。2024年11月、無人航空技術複合施設を視察した金正恩は、ドローンが現代戦に不可欠な要素となったと述べ、軍事の客観的現実が「<a href="https://edition.cnn.com/2024/11/15/asia/north-korea-self-detonating-drones-intl-hnk">軍事理論の多くの部分を緊急に更新するよう求めている</a>」とし、軍事実践や教育についても同様の見直しが必要だと表明した。その後、ロシア・ウクライナ戦争の戦闘様相を踏まえ、北朝鮮のドローン戦術は<a href="https://www.cnas.org/publications/reports/evolution-not-revolution">近接戦闘と深部攻撃のドローン作戦</a>という二つの主要な類型に発展した。</p>
+<p><em>地上攻勢の再構築</em></p>
+<p>北朝鮮兵は、近接戦闘におけるドローン運用をロシアの教官、指揮官、兵士から直接学んだ。到着後まもなく、ロシアの教官は一人称視点ドローン、監視ドローン、ランセット型の片道攻撃ドローンの操縦方法を<a href="https://www.businessinsider.com/russia-passing-deadly-drone-techniques-to-north-korea-ukraine-official-2024-11">教え</a>、<a href="https://www.rfa.org/english/korea/2024/12/26/nkorea-ukraine-drones/">3人編成の対ドローン班</a>で行動する戦術も指導した。2024年11月、ウクライナの偽情報対策センター長アンドリー・コバレンコは、「ロシアは北朝鮮兵に攻撃ドローンや偵察ドローンの運用を訓練している」と<a href="https://www.businessinsider.com/russia-passing-deadly-drone-techniques-to-north-korea-ukraine-official-2024-11">述べた</a>。翌月、クルスクで戦死した北朝鮮兵のものとされる日記には、<a href="https://abcnews.com/International/north-korean-killed-russia-wrote-sacred-duty-fight/story?id=117175019">3人編成の班を組み</a>、1人を囮にしてドローンをおびき寄せ、撃墜する方法が記されていたという。</p>
+<p>北朝鮮部隊が到着した2024年末頃、クルスクではロシア軍が、軍用ドローンを組み込んだ<a href="https://www.rusi.org/explore-our-research/publications/special-resources/tactical-developments-during-third-year-russo-ukrainian-war">諸兵科連合戦術</a>を用いてウクライナの防衛線を突破していた。北朝鮮兵はクルスクで<a href="https://warontherocks.com/north-koreas-deadly-drone-bonanza-is-coming-to-a-peninsula-near-you/">突撃部隊</a>として諸兵科連合作戦に参加したため、ドローン、砲兵、歩兵を組み合わせた作戦の経験を積んだ可能性が高い。2026年8月、ウクライナ軍情報機関は、約8,500人からなる新たな派遣部隊に、およそ<a href="https://edition.cnn.com/2026/08/21/europe/russia-north-korea-ukraine-drones-intl">400人の北朝鮮人ドローン操縦者</a>が含まれていたと報告した。その多くは、クルスクへの前回派遣中に、あるいはその派遣を通じて経験を積んでいたという。</p>
+<p>その結果、平壌は<a href="https://www.defensenews.com/global/asia-pacific/2024/08/26/north-korea-tests-exploding-drones-as-seoul-us-hold-military-drills/">2024年8月</a>の初のドローン試験以来、戦車や砲兵を標的とするドローン攻撃を軍に訓練させている。2024年と2025年に行われた4回のドローン試験では、模擬敵戦車を含む試験目標の破壊にランセット型ドローンを用い、その<a href="https://www.reuters.com/world/asia-pacific/north-koreas-kim-jong-un-oversees-drone-test-2024-08-25/">性能</a>を示した。さらに2026年10月には、<a href="https://www.koreajoongangdaily.com/korea/north-korea-showcases-drone-strikes-rocket-fire-targeting-mock-south-korean-guard-posts/12947531">イスラエルのハロップに似たデルタ翼ドローン</a>が、堅固な目標である韓国軍の前線警戒所を模した施設を破壊する様子を公開した。また、<a href="https://www.donga.com/en/article/all/20261031/6440851/1">イスラエルのヒーローに似たX字翼型ドローン</a>は、韓国軍のK9自走榴弾砲と米軍のM1エイブラムス戦車の模型を攻撃した。</p>
+<p>クルスクにおけるロシア軍の作戦を模倣し、北朝鮮もドローンを活用した諸兵科連合作戦を編み出した。<a href="https://en.yna.co.kr/view/AEN20260320000800315">2026年3月の演習</a>では、北朝鮮軍は片道攻撃型ドローンで<a href="https://www.mk.co.kr/en/politics/11993648">指揮所と対装甲火力陣地</a>を攻撃した後、対戦車ミサイルを一斉射撃した。ドローンと武装ヘリコプターを用いた反撃を退けると、歩兵と戦車による攻勢を開始した。</p>
+<p><em>集中火力への新たなアプローチ</em></p>
+<p>一方、ロシアは、相手の防空網を突破して弱体化させる戦術として、さまざまなミサイルとドローンを組み合わせた<a href="https://warontherocks.com/re-thinking-the-high-low-mix-part-i-origins-story/">ハイ・ローミックス型の深部攻撃</a>を発展させてきた。<a href="https://www.cnas.org/publications/reports/evolution-not-revolution">2022年後半以降</a>、ロシアはウクライナの後方地域に対して深部攻撃用ドローンを投入し、<a href="https://www.mod.go.jp/j/press/wp/wp2026/pdf/DOJ2026_Digest_EN.pdf">2024年11月</a>以降、ハイ・ローミックス攻撃の規模を拡大してきた。攻撃全体に占めるドローンの割合は、<a href="https://www.csis.org/analysis/geography-coercion-russian-missile-and-drone-campaigns-ukraine">2025年を通じて増加し続けた</a>。</p>
+<p>北朝鮮もロシアと同様、韓国や朝鮮半島上の米軍基地を防護するミサイル防衛網を突破し、弱体化させることに<a href="https://www.38north.org/2020/10/melleman100220/">作戦上の関心</a>を持つ。新たなドローン能力を活用するハイ・ローミックス作戦は、北朝鮮の既存の作戦上の要件を満たすうえで有効となり得る。さらに2025年2月、北朝鮮の航空当局者は、ドローン操縦者の訓練センターを含むモスクワ国立民間航空技術大学を<a href="https://www.nknews.org/2025/02/north-korean-aviation-officials-tour-leading-russian-drone-training-center/">訪問した</a>。同センターは代表団にドローン操縦者の訓練について説明しており、ハイ・ローミックス作戦を含む基本的なドローン運用モデルを学ぶ機会となった可能性がある。</p>
+<p>確かに、北朝鮮はロシア・ウクライナ戦争以前から集中火力攻撃を重視してきた。しかし、ロ朝軍事協力以前の北朝鮮の集中火力演習は、ミサイルの一斉発射か長距離砲兵火力の集中運用であり、異なる種類のミサイルとドローンを組み合わせるハイ・ローミックス作戦ではなかった。例えば、<a href="https://apnews.com/article/north-korea-kim-jong-un-artillery-nuclear-058911e8dc87620ba994988099a665b4">2023年3月</a>の火力攻撃演習では、韓国空軍基地を模した目標に向けて、戦術弾道ミサイル6発を同時に発射した。一方、<a href="https://www.nknews.org/2016/03/north-korea-holds-largest-ever-artillery-exercise/">2016年3月</a>の集中火力攻撃演習と、<a href="https://apnews.com/article/north-korea-kim-artillery-firing-drills-159809790d105e3f66dc67693ab54914">2024年3月</a>の大規模砲兵射撃演習は、長距離砲兵による一斉射撃を典型的に示した。これらの演習は、平壌が長年にわたり集中火力を重視してきたことを示すものだが、ハイ・ローミックス作戦ではなかった。</p>
+<p>2023年後半にロ朝軍事協力が始まる前、平壌が異なる種類のミサイルとドローンを同じ地域への攻撃に投入したとの公表例はなかった。ドローンの生産能力を得た国がミサイルとドローンを組み合わせるのは自然なことだとしても、ロ朝軍事協力は平壌のドローン生産への関心を高めただけでなく、北朝鮮軍にハイ・ローミックス攻撃の作戦モデルを与え、その導入を加速させた。</p>
+<p>この見方を裏付けるように、北朝鮮の軍事演習でもハイ・ローミックス攻撃が次第に明確になっている。北朝鮮はまず、異なる種類のミサイルと砲兵システムを組み合わせて運用する様子を示した。<a href="https://en.yna.co.kr/view/AEN20250509000851315">2025年5月</a>の合同火力攻撃演習では、KN-23短距離弾道ミサイルとKN-25多連装ロケット砲を使用した。<a href="https://en.yna.co.kr/view/PYH20260527010700315">2026年5月</a>には、実戦的な兵器試験で、戦術弾道ミサイル、戦術巡航ミサイル、240ミリ誘導多連装ロケットシステムを試験した。こうした動きは、多様なミサイルシステムを連携させて運用することへの平壌の関心の高まりを示していたが、高性能ミサイルと低コストのドローンを組み合わせるハイ・ローミックス作戦には至っていなかった。2026年9月、北朝鮮は初のハイ・ローミックス攻撃作戦として、「<a href="https://en.yna.co.kr/view/AEN20260914000852320">合同火力攻撃演習</a>」を実施した。さまざまな攻撃ドローン、「<a href="https://www.yna.co.kr/view/AKR20260914007551504">戦略</a>」巡航ミサイル、戦術弾道ミサイル、大口径熱圧力多連装ロケット砲が投入された。公開された映像では複数の攻撃システムが指定された島の目標を攻撃しており、ハイ・ローミックス作戦の実施が確認できる。4種類の攻撃システムのうち、戦術弾道ミサイルは<a href="https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260914/n-korea-reports-latest-missile-launches-calling-it-strike-drill">KN-23</a>とみられ、北朝鮮の発表で言及された大口径多連装ロケット砲は<a href="https://www.koreajoongangdaily.com/korea/pyongyang-says-latest-missile-launches-part-of-coordinated-firepower-strike-drill/12874596">KN-25</a>と評価されている。</p>
+<p>注目すべきは、北朝鮮が射程<a href="https://missilethreat.csis.org/missile/kn-25/">380キロ</a>の比較的短射程のKN-25を投入した点である。これに対してロシアのハイ・ローミックス作戦では、射程500キロの<a href="https://missilethreat.csis.org/missile/ss-26-2/">イスカンデル短距離弾道ミサイル</a>、最大射程が2,000キロを超える<a href="https://missilethreat.csis.org/missile/kh-101-kh-102/">Kh-101</a>/<a href="https://missilethreat.csis.org/missile/kh-55/">Kh-555</a>巡航ミサイル、射程1,000キロ以上の長距離攻撃ドローンが用いられた。この違いは、ウクライナ側の目標とロシア領との距離に比べ、人口密集地や主要軍事基地が北朝鮮にかなり近いことを反映している可能性がある。例えば、在韓米軍司令部が置かれる<a href="https://edition.cnn.com/2024/09/02/asia/camp-humphreys-us-south-korea-dst-intl-hnk">キャンプ・ハンフリーズ</a>は、南北境界から<a href="https://edition.cnn.com/2024/09/02/asia/camp-humphreys-us-south-korea-dst-intl-hnk">約100キロ</a>の距離にある。飛行速度や軌道によっては、KN-23、KN-25、長距離巡航ミサイルは数分でキャンプ・ハンフリーズに到達し得る。一方、<a href="https://missilethreat.csis.org/missile/shahed-131-and-136/">時速180キロ</a>で飛行するゲラン型ドローンが基地に到達するには、およそ30分かかる。このように、潜在的な目標が地理的に近いことから、北朝鮮のハイ・ローミックス攻撃は韓国にとってさらに差し迫った脅威となり得る。</p>
+<p>北朝鮮は、より近距離からミサイルとドローンを発射して防空網の飽和を狙うことで、米韓の航空・ミサイル防衛を困難にし得る。キーウから最も近いロシア国境までの直線距離はおよそ<a href="https://www.fw-mag.com/shownews/977/ukraine-the-case-of-the-lancet-loitering-munition-over-kyiv">200キロ</a>であり、ウクライナは侵入するドローンに対し、<a href="https://warontherocks.com/cogs-of-war/lessons-from-ukraine-for-defending-gulf-airspace-from-shaheds/">多層的な対ドローン能力</a>で対処できる。理論上、時速180キロで飛行するゲラン型ドローンがウクライナ領空に侵入した場合、キーウにはドローンが市内に到達するまで約1時間の警告時間がある。これに対し、北朝鮮が平沢のキャンプ・ハンフリーズを狙ってハイ・ローミックス攻撃を行えば、警告時間はウクライナの場合の半分となる。また、迎撃されたドローンは、南北境界とキャンプ・ハンフリーズの間に位置するソウル首都圏に落下する可能性が高い。</p>
+<p>このように警告時間が短ければ、ソウル首都圏の住民2,600万人の大半は、地下鉄駅などの地下施設に避難する時間を確保できない。韓国は国境地域でドローンを迎撃するだけでなく、人口密集地、在韓米軍基地、韓国軍の主要基地、重要インフラの周辺にも航空・ミサイル防衛システムを配備する必要がある。ドローンとミサイルの保有数が限られる北朝鮮は、長期化する紛争で韓国の迎撃ミサイルを消耗させるよりも、数百機のドローンと数十発のミサイルを用いた集中的なハイ・ローミックス攻撃によって、同盟の航空・ミサイル防衛能力を<a href="https://www.aspistrategist.org.au/not-just-drones-but-massed-swarms-of-them-defences-cant-cope/">飽和させる</a>ことを狙う可能性が高い。このような集中的な攻撃と、それによる飽和効果こそ、韓国にとって防衛上の中核的な課題となる。</p>
+<p>ただし、北朝鮮が大規模なハイ・ローミックス攻撃を実行するには、産業・技術・制度面の制約を克服しなければならない。平壌はドローン生産の拡大を目指しているものの、<a href="https://msmt.info/Publications/detail/MSMT%20Report/4221">プロペラ、カメラ、バッテリー</a>などの高度な部品を依然として海外から輸入する必要がある。ロシアや<a href="https://www.bbc.com/news/articles/ck1exgw3j115o">中国</a>との協力拡大によってこの問題を解決できたとしても、衛星やドローンを用いた広域監視能力と、AIを活用した指揮統制能力の欠如は解消されないだろう。広範かつ継続的な監視と、データや選択肢のAI分析は、ドローンを<a href="https://www.hudson.org/technology/ukraines-drone-war-rise-machine-speed-adaptive-hyperwar-can-kasapoglu">スマートな戦闘ネットワーク</a>の一部として活用する低コスト精密戦の必要条件である。</p>
+<p>こうした能力がなければ、北朝鮮のハイ・ローミックス作戦や近接戦闘型ドローン攻撃は、移動目標に対処する防衛能力としてではなく、固定目標に対する威圧手段にとどまる。さらに北朝鮮には、民間部門の起業家精神や柔軟な調達制度が欠けている。ロシアでさえ、戦時下のイノベーションに民間部門の<a href="https://www.csis.org/analysis/how-russia-building-sovereign-drone-ecosystem-ai-driven-autonomy">革新的な人材</a>を活用し、戦場の経験を装備の改良に結びつける<a href="https://www.csis.org/analysis/shahed-geran-how-russia-continues-reinvent-one-way-attack-drone">継続的な適応サイクル</a>を示してきた。この点で、北朝鮮のドローン・イノベーションは、国内の仕組みよりも外部から得る経験に依存する可能性が高い。</p>
+<p>War on the Rocks 会員プログラム</p>
+<p>ニュースレター。ポッドキャスト。分析。</p>
+<p>会員限定のレポート、マイケル・コフマンとの <em>The Russia Contingency</em> などのプレミアム番組、国家安全保障を形作る紛争に関する専門家の分析をお届けする。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる→</a><a href="https://warontherocks.com/category/members/">会員向けコンテンツを見る</a></p>
+<p>軍関係者、政府関係者、学生向け</p>
+<p>.milまたは.govのメールアドレスで<strong>33％割引</strong>、.eduのメールアドレスで<strong>50％割引</strong></p>
+<p>年額プランを選び、そのメールアドレスで登録する。クーポンコードは不要。</p>
+<p>対象外の方は、<a href="https://warontherocks.com/membership/">14日間、すべてのコンテンツを無料でお試しいただける。</a></p>
+<p><img src="https://warontherocks.com/wp-content/uploads/2026/10/wotr-membership-phones-ir-logo.png?v=1793223280" alt="War on the Rocks会員プログラム" loading="lazy"></p>
+<p><strong>同盟の防空上の課題</strong></p>
+<p>ロシア・ウクライナ戦争が<a href="https://www.washingtonpost.com/world/2022/12/02/drones-russia-ukraine-air-war/">初の本格的なドローン戦</a>となる中、北朝鮮がそこから教訓を取り入れてきた一方、韓国も軍用ドローンの能力と戦術の開発を加速させている。2026年6月に発表された<a href="https://www.korea.kr/news/policyNewsView.do?newsId=156768313">ドローン・対ドローン開発政策</a>に基づき、韓国は訓練用ドローン6万機と、監視・片道攻撃任務用の損耗を前提とするドローン2万機を含め、訓練用・損耗前提型ドローンの調達を拡大する計画である。同政策には、北朝鮮との国境沿いにある韓国の前線地域全体に、対ドローンシステムを短期的に配備する計画も盛り込まれた。迎撃ドローンの短期調達や、指向性エネルギーを用いた対ドローンシステムの中長期的な開発も、政策の一環として掲げられている。</p>
+<p>また、新設された<a href="https://en.yna.co.kr/view/AEN20261102002200315">国防ドローン司令部</a>は、各軍種の教育訓練・ドクトリン担当司令部と連携し、ドローン戦実証部隊からのフィードバックを踏まえて、ドローンおよび対ドローン戦術の開発を主導する。これは、本格的な軍用ドローン・イノベーションに備え、韓国が制度面の再編を重視していることを示している。</p>
+<p>しかし、北朝鮮がロシア・ウクライナ戦争への参加で得た経験をもとにドローン作戦を急速に発展させているのに対し、韓国では、平時の軍事イノベーションに伴う制約から、実証と戦術開発の取り組みが遅れている。ソウルは実証を目的とした<a href="https://en.sedaily.com/politics/2026/03/04/south-korea-to-host-drone-combat-competition-in-2026">ドローン戦闘競技会</a>を各種開催し、実証部隊からのフィードバックを活用してきた。だが、対ドローン演習の一つは、戦場での経験に基づく訓練ではなく<a href="https://en.defence-ua.com/news/south_korea_lines_up_eight_vulcan_cannons_to_shoot_50_static_fpv_drones_still_fails_to_kill_all_of_them_leaves_6_for_soldiers_with_shotguns-18960.html">見せ物</a>だと海外の観察者から批判された。ドローンに関する明確な作戦概念が欠ける中、国内ドローン産業の強化も目的とする韓国の調達は、兵士にドローンを扱い慣れさせるための訓練用機材に偏っている。さらに米韓両国は、対ドローン作戦の<a href="https://www.upi.com/Top_News/World-News/2026/08/02/us-drone-military-information-sharing/6891785713199/">情報共有</a>や、ドローンの共同開発・共同生産を支える統合的な仕組みをまだ整備していない。</p>
+<p>米韓同盟のドローン戦能力を強化するため、ソウルはまず、ドローン政策の策定に関する国際協力を通じて、他国のドローン戦の経験を積極的に取り入れるべきである。韓国のドローン作戦を分析・批判する<a href="https://breakingdefense.com/2026/11/nato-taps-ukraine-as-red-team-in-drills-to-trigger-an-adaptation-cycle/">レッドチーム</a>を設ければ、ドローン戦術の開発に役立つ。さらにソウルは、北朝鮮の近接戦闘型・深部攻撃型ドローン作戦に対処できるドローンおよび対ドローン能力の調達を優先すべきである。南北境界沿いの緊張を不必要に高めずに北朝鮮のドローンを無力化する<a href="https://www.war.gov/News/Releases/Release/Article/4425023/jiatf-401-faa-to-conduct-advanced-counter-drone-laser-test-at-white-sands-missi/">非運動エネルギー型の対ドローン能力</a>、反撃作戦を支援する短距離の対火力ドローン、北朝鮮のハイ・ローミックス作戦に対処するための<a href="https://www.cnas.org/publications/reports/countering-the-swarm">ドローン探知システム</a>や<a href="https://www.war.gov/News/News-Stories/Article/Article/4401450/jiatf-401-announces-kinetic-counter-drone-system-enhancing-warfighter-lethality/">迎撃ドローン</a>が必要となる。資源が限られる以上、ソウルは、任務の多くをドローンが担うようになり得る従来型プラットフォーム、例えば<a href="https://www.chosun.com/english/national-en/2026/07/22/DRAF3ZGHVBAVLFWL4YFGX7MZEY/">攻撃ヘリコプター</a>への新規投資の優先順位を下げるべきである。</p>
+<p>米韓の防衛体制をより緊密に統合するため、同盟は米陸軍の<a href="https://missilethreat.csis.org/defsys/ibcs/">統合防空・ミサイル防衛戦闘指揮システム</a>を参考に、情報共有の基盤を構築すべきである。また、調達需要を満たすため、米韓の<a href="https://warontherocks.com/south-koreas-500000-drone-warriors-will-be-a-hollow-force/">防衛産業協力</a>を通じて、ドローン本体と<a href="https://www.cto.mil/sea/mosa/">そのモジュール式システム</a>の規格をさらに<a href="https://www.news1.kr/en/politics/1000006892">統一する</a>必要がある。ドローン戦には攻撃用プラットフォームだけでなく、広範な監視や<a href="https://www.csis.org/analysis/what-maven-smart-system-and-what-does-it-do">AIを活用した指揮統制</a>も不可欠であるため、同盟はこれらの分野で技術協力を深めるべきだ。</p>
+<p>長期的には、<a href="https://www.csis.org/analysis/battle-networks-and-future-force">AIを活用した指揮統制と宇宙ベースの監視</a>に強みを持つ韓国は、大規模な精密打撃作戦を遂行する潜在力で北朝鮮を上回る。そのため北朝鮮は、韓国の指揮・監視システムを弱体化させ、機能を麻痺させる領域横断作戦を追求する可能性が高い。第9回党大会で金正恩は、敵の指揮中枢を麻痺させる<a href="https://www.38north.org/2026/02/expert-takes-on-north-koreas-ninth-party-congress/">電磁戦システム</a>や、敵の衛星を攻撃するための<a href="https://www.nknews.org/2026/02/anti-satellite-weapons-ai-tech-headline-north-koreas-new-military-wishlist/">特殊な手段</a>を開発する計画を発表した。こうした動きを見越し、韓国と米国は、ドローン戦の時代における軍事作戦を支えるため、抗堪性の高い指揮統制ネットワークを構築し、衛星を活用した監視能力を強化すべきである。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる</a></p>
+<p><em><a href="https://www.linkedin.com/in/choongkoolee/">Choong-Koo Lee</a>博士は、<a href="https://kida.re.kr/index.do?lang=en">韓国国防研究院</a>の新興安全保障研究部門長であり、高麗大学校の兼任教授、<a href="https://www.cilos.org/expert/choong-koo-lee">国際法・秩序・安全保障評議会</a>の非常勤シニアフェローでもある。研究テーマは北朝鮮の対外関係、米中関係、防衛イノベーションである。本稿の見解は著者個人のものであり、韓国国防研究院や韓国国防部の公式見解を反映するものではない。</em></p>
+<p>画像：KCTV（<a href="https://www.38north.org/2025/09/current-status-of-north-koreas-drone-program/">38 North</a>提供）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-335.html"><img src="images/335.jpg" alt="" loading="lazy"><span><span class="rel-t">欧州をつなぐもの：NATO 3.0と分断のリスク</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-332.html"><img src="images/332.jpg" alt="" loading="lazy"><span><span class="rel-t">スーダン紛争が映し出す世界</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-296.html"><img src="images/296.jpg" alt="" loading="lazy"><span><span class="rel-t">プラボウォ政権下で、インドネシアの外交政策は失敗している</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a><a class="rel" href="article-288.html"><img src="images/288.jpg" alt="" loading="lazy"><span><span class="rel-t">AIがサイバー戦に及ぼす最大の影響は、気づかれないままかもしれない</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/north-koreas-emerging-drone-enabled-way-of-war/">https://warontherocks.com/north-koreas-emerging-drone-enabled-way-of-war/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
