@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>中国の新型単発戦闘機を初めて捉えたのか？（更新）</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>中国の新型単発戦闘機を初めて捉えたのか？（更新）</h1>
+<p class="title-en">Is This Our First Glimpse Of A New Single-Engine Chinese Fighter? (Updated)</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-21</span><span>原文 2026-12-20</span><span>Joseph Trevithick</span><span>news-features</span></div>
+<img class="hero" src="images/355.jpg" alt="中国の新型単発戦闘機を初めて捉えたのか？（更新）">
+<button class="fav-btn fav-btn-text" type="button" data-id="355" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>貴州省で目撃された新型単発機はラムダ翼・双垂直尾翼・DSIとみられる吸気口を備え、降着装置を格納して飛行していたことから、すでに飛行試験を重ねてきた可能性が示唆される</li><li>珠海で公開されたAVICのLDMF模型と主翼・尾部の構成がよく似るが直接のつながりは未確認で、STOVL機や無人機である可能性も残されている</li><li>更新で機体を正面から捉えた新たな画像が登場し、実際に有人戦闘機であることが確認された</li></ul>
+<h2>中国の新型単発戦闘機を初めて捉えたのか？（更新）</h2>
+<p>著者：Joseph Trevithick</p>
+<p>掲載日時：2026-12-20T13:43:33</p>
+<p>出典：<a href="https://www.twz.com/news-features/is-this-our-first-glimpse-of-a-new-single-engine-chinese-fighter">TWZ掲載記事</a></p>
+<p>12月になると中国では、重要な<a href="https://www.twz.com/air/yes-china-just-flew-another-tailless-next-generation-stealth-combat-aircraft">航空関連の新展開</a>が<a href="https://www.twz.com/air/china-stuns-with-heavy-stealth-tactical-jets-sudden-appearance">相次いで表面化する</a>。とりわけ<a href="https://www.twz.com/air/chinas-new-domestically-developed-y-20-airborne-early-warning-jet-spotted">26日前後</a>に多い。この日は中華人民共和国の創設者、毛沢東の誕生日である。今年はその恒例の動きが少し早く始まったのかもしれない。本日、新型単発戦闘機とみられる機体の写真や動画が登場した。</p>
+<p>問題の機体は、オンライン上で一部の人々がすでに「F-XX」あるいは「J-XX」と呼んでいる。中国南部の貴州省で<a href="https://www.linkedin.com/feed/update/urn:li:activity:7540358848633561088/">目撃された</a>とされるが、正確な時期は不明だ。中国航空工業集団（AVIC）が最近公開した<a href="https://www.twz.com/air/chinas-new-lightweight-stealth-fighter-aimed-at-export-market">軽量デュアルモード戦闘機（LDMF）計画</a>との比較もすでに行われている。また、新たに姿を現した機体の特徴からは、<a href="https://www.twz.com/sea/chinas-type-076-supersized-amphibious-assault-ship-heads-to-sea-on-its-maiden-voyage">大型飛行甲板を備える強襲揚陸艦</a>での運用を想定した短距離離陸・垂直着陸（STOVL）機ではないかとの疑問も浮上している。</p>
+<p>こうした事例ではいつも指摘していることだが、今回もまず確認しておきたい。中心となる画像は本物のように見えるものの、現時点で確証はない。写真や動画は携帯電話のカメラで撮影されたとみられ、解像度もズームも限られている。さらに、画像をAIで補正したように見えるものがオンライン上に出回っており、実際の姿を見極めにくくなっている。</p>
+<p>&gt; 飛行中の中国の新型ステルスVSTOL機とされる機体。&gt; この映像で確認できる限りでは単発、ラムダ翼、双垂直尾翼の構成。&gt; ステルスSTOVL機は以前から開発されており、縮小模型の画像や特許情報などからすでに判明していた機体構造と、この機体との間に大きな違いはない。&gt; 076型が搭載すると以前から噂されている。<a href="https://t.co/p5Ws0JCM4V">画像</a>――お砂糖wsnbn（@sugar_wsnbn）<a href="https://x.com/sugar_wsnbn/status/2134582723226542402?ref_src=twsrc%5Etfw">2026年12月20日</a></p>
+<p>&gt; そして、もう一本の動画とされるものも！ 🤔🤔🤔&gt;&gt; 経由：<a href="https://t.co/Dqlae6GkwI">https://t.co/Dqlae6GkwI</a> <a href="https://t.co/I2Hu2zFzpG">動画</a>――@Rupprecht_A（@RupprechtDeino）<a href="https://x.com/RupprechtDeino/status/2134606543144488971?ref_src=twsrc%5Etfw">2026年12月20日</a></p>
+<h2>現時点で確認できる特徴</h2>
+<p>現時点で確認できる範囲では、この機体はラムダ翼、双垂直尾翼、一対の水平安定板を備えている。前部胴体の左右には、単発エンジンに空気を送る吸気口がある。</p>
+<p>吸気口の形状は<a href="https://www.twz.com/20881/the-yf-23s-air-inlet-design-was-its-most-exotic-feature-you-never-heard-of">ダイバータレス超音速吸気口（DSI）</a>を示唆している可能性があるが、画像の解像度が低すぎて断定はできない。<strong><a href="https://www.twz.com/21324/image-of-chinas-stealthy-dark-sword-fighter-like-combat-drone-emerges">TWZが以前解説したように</a></strong>、DSI全般については次のとおりである。</p>
+<p><em>「DSIを使えば、エンジン前面に到達する前に空気を亜音速まで減速させる複雑な可動式ランプを用いずに、超音速飛行が可能になる。また、機体胴体表面の境界層を取り除き、ステルス性を損なうスプリッター・プレートなどの構造を必要とせずに、飛行領域全般にわたって安定した一貫性のある気流をエンジンに供給する。さらに、複数の方法でレーダー反射断面積（RCS）を低減できる。まず、前述した複雑なスプリッター・プレートや可動式ランプ、あるいは電波（RF）領域での低被探知性を損なうブリードエア・ドアが不要になる。DSIの『膨らみ』と上向きに反った前縁も、到来するレーダー波から反射の強いエンジン前面を覆い隠すのに役立つ」</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/inlet-angling-new-chinese-jet.jpg?strip=all&amp;quality=85&amp;w=800" alt="" loading="lazy"></p>
+<p>本日登場した画像の一つに写る機体前部を拡大したもの。ここに見える吸気口の形状は、DSI構成を示唆している可能性がある。<em>中国のネット上の画像</em></p>
+<p>機体全体の平面形状からも、第5世代機に似たステルス性を高める特徴がうかがえる。ただし、そうした特徴がどの程度備わっているかは、現時点で入手可能な写真や動画からは判別しにくい。</p>
+<p>映像では、機体は降着装置を格納し、単機で飛行しているように見える点にも留意したい。新型機は初飛行時だけでなく、その後の複数回の試験飛行でも、安全策として降着装置を下ろしたまま飛行するのが通例だ。通常は追跡機も随伴する。したがって、今回の画像が本物なら、この機体はすでにある程度の期間、飛行試験を重ねてきたことを示唆する。</p>
+<p>一方、機首からは大型のエアデータプローブが突き出している。これは少なくともこの機体が、飛行試験の初期段階にあることを示している。</p>
+<h2>輸出重視の計画とのつながりか</h2>
+<p>前述のとおり、「F-XX」とAVICのLDMFとの比較はすでに行われている。LDMFは今月上旬、今年の珠海航空ショーで<a href="https://www.twz.com/air/chinas-new-lightweight-stealth-fighter-aimed-at-export-market">模型の形で初めて公開された</a>。有人型と無人型の両方が提示されたが、その時点では、いずれの型についても試作機や実証機が飛行試験に入っていることを示す情報はなかった。</p>
+<p>珠海で展示された有人型と無人型のLDMFの模型は、後縁が折れ曲がったラムダ形状をしている点を除けば、どちらも今回の機体に似た主翼を備えていた。胴体に収められた排気口や安定板の配置を含む尾部の構成も、非常によく似ている。ただし、コンセプト模型が実際の機体設計や開発に伴う変化を常に反映しているとは限らない。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/new-jet-ldmf-model.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>左は新たに姿を現した機体、右は珠海で展示されたLDMF無人型の模型。LDMFの有人型と無人型の模型は、主翼と尾部の構成が共通していた。<em>中国のネット上の画像／Michael Jerdev／@MuxelAero</em></p>
+<p>LDMFが初めて公開された際、<strong><a href="https://www.twz.com/air/chinas-new-lightweight-stealth-fighter-aimed-at-export-market">TWZは、能力と価格の両面で</a>、<a href="https://www.twz.com/air/chinese-fighter-jet-exports-set-to-grow-significantly">第4世代のJF-17</a>サンダーと、<a href="https://www.twz.com/chinas-fc-31-stealth-fighter-officially-being-sought-by-pakistan">第5世代FC-31ファミリー</a>の発展型との中間に位置づけられる可能性があると、いち早く評価した</strong>。FC-31系列には現在、<a href="https://www.twz.com/air/chinas-j-35a-stealth-fighter-officially-breaks-cover">発展型J-35の輸出向け派生型</a>も含まれる。その後AVICは、少なくとも有人型のLDMFについて、JF-17の次世代後継機として構想していることを認めた。中国はパキスタンと共同でサンダーを開発し、パキスタンは同機の最初の顧客となった。アゼルバイジャン、ミャンマー、ナイジェリアもJF-17を取得している。</p>
+<p><strong><em>以下のパキスタン空軍の動画は、JF-17の全体像をよく伝えている。</strong></em></p>
+<p>また、新たに登場した写真や動画の撮影場所とされる貴州省には双陽航空機製造工場があり、少なくとも過去には<a href="https://www.globalsecurity.org/military/world/china/gaig.htm">JF-17の生産に関与していた</a>とみられている。双陽工場は貴州航空工業集団（GAIC）の傘下にある。GAICはAVICの子会社で、<a href="https://www.twz.com/air/chinas-j-10c-fighter-separating-myth-from-reality">J-10戦闘機</a>、<a href="https://www.twz.com/air/new-chinese-advanced-training-jet-breaks-cover">JL-9ジェット練習機</a>、ジェット推進の<a href="https://www.twz.com/air/first-known-chinese-wz-7-high-altitude-drone-flight-over-sea-of-japan">WZ-7無人機</a>を生産することでも知られている。</p>
+<p>LDMFとの直接的なつながりは確認されていない。飛行する実機が存在するなら、この計画はAVIC自身がこれまで示してきたよりも、はるかに成熟していることになる。今回姿を現した機体は、LDMFと間接的な関係を持つ別設計か、あるいは輸出市場を狙う別の競合機である可能性もある。</p>
+<p>余談だが、パキスタンは過去に、<a href="https://www.globalsecurity.org/military/world/pakistan/fgfa-2024.htm">PFXやProject AZMと呼ばれることもある計画</a>に関連して、今回の機体に漠然と似たレンダリングも、平面形状がまったく異なるレンダリングも公開してきた。この計画はJF-17の国産後継機を目指すものと位置づけられてきたが、中国との協力が含まれる可能性も十分にある。これまでに公開されたPFX／Project AZM関連の画像が、実際の設計構想を反映しているのか、まして具体的な開発計画を示しているのかは、依然として明らかでない。パキスタン当局者は過去に、<a href="https://www.twz.com/chinas-fc-31-stealth-fighter-officially-being-sought-by-pakistan">FC-31／J-35派生型の取得について公然と議論した</a>こともある。</p>
+<p>&gt; パキスタン空軍のアサド准将、Project PFXについて：&gt;&gt; パキスタン空軍は現在、国産技術とサブシステムを最大限活用するため、「Project AZM」のもとで次世代戦闘機の開発に取り組んでいる。&gt;&gt; 機体のDNAはJF-17サンダーを受け継ぐが……<a href="https://t.co/oCbLgIz84F">画像</a>――Armed Forces Update（@ArmedUpdat1947）<a href="https://x.com/ArmedUpdat1947/status/2084324212819276121?ref_src=twsrc%5Etfw">2026年8月3日</a></p>
+<h2>まったく異なる可能性</h2>
+<p>もう一つの可能性は、米国の<a href="https://www.twz.com/category/f-35b">F-35B統合打撃戦闘機</a>におおむね近い、新たな先進STOVL戦闘機の姿を初めて捉えたというものだ。</p>
+<p>中国機のエンジン排気口は、左右に延びたテールブームの間に設けられている。その形状と位置から、一部の観察者は、下向きに傾転または旋回するノズルの可能性を指摘している。さらに、前部胴体には、垂直ホバリング時の安定性を確保する補助垂直推進システムを収める空間が必要となる。システムは、<a href="https://www.twz.com/no-the-f-35b-does-not-use-afterburner-in-vertical-landing-mode">F-35Bのようなリフトファン</a>でも、ノズルの配置によるものでも、その他の方式でもあり得る。ただし、そのスペースは内部兵器倉や他の構造部材とも取り合いになる。現時点では、この機体がSTOVL機であることを決定づける明白な外見上の特徴は確認できない。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/f-35b-flight-transition.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>試験中、水平飛行から垂直飛行へ移行するF-35B。排気ノズルは旋回の途中にあり、胴体前部のリフトファンを覆う背面側の扉が大きく開いている。<em>Darin Russell／Lockheed Martin</em></p>
+<p>F-35Bに触れると、最終的に統合打撃戦闘機（JSF）ファミリーへと発展した、さまざまな通常型およびSTOVL型の設計も思い起こされる。JSF計画に先立つ複数の取り組みは、最終的に統合されていった。その一つが統合先進打撃技術（JAST）プロジェクトである。マクドネル・ダグラスが<a href="https://aerospaceweb.org/aircraft/fighter/jsf/pics07.shtml">JAST向けに提案した</a>通常離着陸型の設計は、今回の機体と外観上、興味深い類似点がある。ただし、類似はあくまで外観上のものにとどまり、大きな違いもある。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/mdd-jast-renders.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>マクドネル・ダグラスによるJAST設計案のレンダリング。<em>McDonnell Douglas／Joint Strike Fighter Office、aerospaceweb.org経由</em></p>
+<p>今回、新たな写真や動画が登場したことを受け、ほぼ同様の構成を持つSTOVL戦闘機に関する中国の特許資料の一部とされる画像も、線画を含めて<a href="https://x.com/shreedharsingh9/status/2134630662401593460">再び出回っている</a>。特許資料とされる図には、上部の吸気口と、機体前部で垂直推力を生み出す下部ダクトをつなぐダクト系統の中に、水平に配置されたエンジンが描かれている。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/stovl-chinese-patent-line-drawing.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>STOVL戦闘機の設計に関するものとされる中国特許の線画。<em>中国のネット上の画像</em></p>
+<p>過去には、艦載型FC-31／J-35がF-35BのようなSTOVL構成を可能にする設計になっているとの推測もあったが、これまでそれを裏づける情報は出ていない。むしろ、FC-31／J-35ファミリーの<a href="https://www.twz.com/our-best-look-yet-at-chinas-j-35-carrier-capable-stealth-fighter">より鮮明な姿</a>が<a href="https://www.twz.com/air/chinas-j-35a-stealth-fighter-officially-breaks-cover">年を追って明らかになる</a>につれ、その正反対であることが次第にはっきりしてきた。<a href="https://www.twz.com/43323/chinas-new-carrier-capable-stealth-fighters-canopy-is-its-most-intriguing-feature">一連の機体の姿が明らかになるほど</a>、この推測を支持する材料は見当たらない。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2025/09/J-35-ON-FUJIAN.jpg?strip=all&amp;quality=85&amp;w=1024" alt="中国人民解放軍海軍（PLAN）は、初のカタパルト搭載空母である福建から航空機を発艦・回収する能力を実証した。PLANが本日公開した公式画像により、新型のJ-35艦載ステルス戦闘機とKJ-600早期警戒管制機が空母上で運用されていることが確認された。こうした運用が確認されたのは今回が初めてだ。一方、単座型艦上戦闘機J-15Tが福建から発艦・着艦する様子も、以前よりはるかによく見えるようになった。これまでは、アフターバーナーを作動させ、カタパルト発艦位置についた姿が確認されていた。" loading="lazy"></p>
+<p>中国空母「福建」の甲板上にある艦載型J-35。<em>PLAN</em></p>
+<p>中国がSTOVL戦闘機の開発を目指す可能性そのものも、最近、新型の<strong><a href="https://www.twz.com/sea/chinas-type-076-supersized-amphibious-assault-ship-heads-to-sea-on-its-maiden-voyage">076型強襲揚陸艦「四川」</a></strong>との関連で再び話題に上っている。076型は<a href="https://www.twz.com/sea/chinas-monster-type-076-amphibious-assault-ship-seen-like-never-before-at-launch-ceremony">航空運用を重視した設計であることが明らかで</a>、航空機発艦用の電磁カタパルトを1基備えている点が特に注目される。</p>
+<p>「四川」の航空団では、ドローンが大きな役割を担うと見込まれている。その中には、<a href="https://www.twz.com/air/china-lifts-the-veil-on-the-gj-11-mysterious-dragon-stealth-ucav">GJ-11ミステリアス・ドラゴン</a>の艦載型である、全翼型のステルス無人戦闘航空機（UCAV）GJ-21も含まれる。人民解放軍（PLA）は10月、同艦の甲板からGJ-21が<a href="https://www.twz.com/air/stealthy-gj-21-drone-has-launched-and-recovered-from-type-076-amphibious-assault-ship-china-claims">初めて発艦・回収されたと発表した</a>が、この節目を裏づける映像や画像はまだ公開していない。<strong><a href="https://www.twz.com/sea/chinas-type-076-is-shaping-up-to-be-a-monster-amphibious-warship">TWZが長年指摘してきたように</a>、076型の大きさと構成なら、特定の種類の有人固定翼機を発艦・回収することも可能だ。</strong></p>
+<p>将来のSTOVL戦闘機を、より小型の既存の075型強襲揚陸艦に搭載することも可能かもしれない。さらに、<strong><a href="https://www.twz.com/singapore-commits-to-f-35b-stealth-jets-with-follow-on-order">TWZが以前、</a><a href="https://www.twz.com/inside-developing-the-playbook-for-island-hopping-f-35b-operations">F-35Bについて論じた際に指摘したように</a>、短距離離着陸性能に優れ、垂直離陸または垂直着陸も可能な現代の戦闘機は、長い滑走路を容易に確保できない陸上拠点での遠征・分散運用に役立つ可能性がある。</strong></p>
+<p>本日姿を現したように見える中国の新型単発戦闘機については、まだ分からないことが多い。過去に提示されてきたLDMF案やSTOVL案とはまったく別の機体である可能性も残されている。</p>
+<p>貴州省上空で飛行中に撮影されたとされる機体は、必ずしも有人機とは限らない。中国は、数多くの<a href="https://www.twz.com/air/glimpses-of-chinas-new-air-combat-drones-emerge-ahead-of-massive-military-parade">先進的な航空戦闘用無人機</a>の開発を積極的に進めている。その多くは、現在「協調戦闘航空機（CCA）」と呼ばれるカテゴリーに分類される。一方、中国では<a href="https://www.twz.com/air/chinas-unveils-large-unmanned-stealth-fighter-design-during-military-parade">軽戦闘機級の大きさを持つ設計</a>も複数確認されており、これらは<a href="https://www.twz.com/news-features/fleet-of-at-least-500-collaborative-combat-aircraft-by-2032-now-in-usafs-plans">米国や世界各地でこれまでに登場した大半のCCA機種</a>よりも明らかに大型だ。たとえば、<a href="https://www.twz.com/news-features/general-atomics-developing-strike-recon-flying-wing-called-nextgen-that-uses-hybrid-electric-propulsion">米国の開発計画</a>や、<a href="https://www.twz.com/air/germany-drops-boeing-mq-28-ghost-bat-rapid-procurement-plan">他地域の計画</a>、<a href="https://www.twz.com/air/brontanax-fighter-drone-is-the-uks-big-leap-into-collaborative-combat-aircraft">英国の計画</a>と比べても、規模の違いは際立つ。また、LDMF構想には無人型も含まれていることを忘れてはならない。</p>
+<p>中国では、新型軍用機が初めて姿を現すと、たとえ非常に先進的な機体であっても、その後、少しずつ情報が増え、全容が明らかになっていくのが通例だ。</p>
+<p><strong><em>更新</strong></em></p>
+<p>機体を正面から捉えた新たな画像が登場し、これが実際に有人戦闘機であることが確認された。</p>
+<p>&gt; GAICの謎の新型ステルス戦闘機について、新たな画像2点が流出した。<a href="https://t.co/pD9VGwCcDi">画像</a>――@Rupprecht_A（@RupprechtDeino）<a href="https://x.com/RupprechtDeino/status/2134721841927508154?ref_src=twsrc%5Etfw">2026年12月20日</a></p>
+<p><em>著者への連絡先：joe@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-342.html"><img src="images/342.jpg" alt="" loading="lazy"><span><span class="rel-t">ドローン群を無力化する高出力マイクロ波兵器、米国内基地に初配備へ</span><br><span class="rel-m">The War Zone　登録 2026-12-19</span></span></a><a class="rel" href="article-340.html"><img src="images/340.jpg" alt="" loading="lazy"><span><span class="rel-t">ウクライナ、ケルチ橋の鉄道橋部分の破壊を再び狙う</span><br><span class="rel-m">The War Zone　登録 2026-12-19</span></span></a><a class="rel" href="article-330.html"><img src="images/330.jpg" alt="" loading="lazy"><span><span class="rel-t">黒海で最も一般的な不発弾の脅威、機雷から撃墜・漂流したドローンへ</span><br><span class="rel-m">The War Zone　登録 2026-12-18</span></span></a><a class="rel" href="article-310.html"><img src="images/310.jpg" alt="" loading="lazy"><span><span class="rel-t">ペルシャ湾北部で石油タンカーに新たな脅威</span><br><span class="rel-m">The War Zone　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/news-features/is-this-our-first-glimpse-of-a-new-single-engine-chinese-fighter">https://www.twz.com/news-features/is-this-our-first-glimpse-of-a-new-single-engine-chinese-fighter</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
