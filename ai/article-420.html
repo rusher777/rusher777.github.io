@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>a16zのマーティン・カサド氏、AIで大きな成功を収め、自ら「ウエストワールド」を作る</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>a16zのマーティン・カサド氏、AIで大きな成功を収め、自ら「ウエストワールド」を作る</h1>
+<p class="title-en">a16z&#x27;s Martin Casado has been so successful in AI, he&#x27;s building his own Westworld</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-21</span><span>原文 2026-12-20</span><span></span><span>Artificial Intelligence</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="420" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>カサド氏の投資先であるCursorは600億ドルでSpaceXに、OpenRouterは約75億ドルでStripeに、World Labsは82億ドルでAMDに売却され、この3件だけでa16zに100億ドル近い価値をもたらした。</li><li>カサド氏は、現在のAIエージェントはコーディング作業以外では基本的に「ひどい」水準にあり、AIが過去の作業をこなす力は強いが全く新しいものを生む力はまだ弱いと指摘した。</li><li>同氏は持続するAIのベンチマークを目指す仮想世界と、Grokbotに2万ドルの予算を与えて自宅を運営させるスマートホームの二つのプロジェクトを公開しながら進めている。</li></ul>
+<p>2026年は、アンドリーセン・ホロウィッツのスター・ベンチャーキャピタリスト、マーティン・カサド氏にとってかなりの一年だった。</p>
+<p>同氏の投資先であるCursorは、600億ドルでSpaceXに売却された。ベンチャー投資を受けた企業の出口としては史上最大級の一つである。（カサド氏は、同社が保有する10％の株式を監督する取締役だった。）同氏の投資先であるOpenRouterは約75億ドルでStripeに売却され、a16zは17％の株式を保有していたとされる。World Labsも、同氏が取締役を務め、AMDに82億ドルで売却された。a16zの保有分は約14％だった。この3件の売却だけでも、同社に100億ドル近い価値をもたらした。</p>
+<p>当然、カサド氏は人工知能（AI）の信奉者である。しかし同氏は同時に、現在のAIエージェントはコーディング作業を除けば、基本的には「ひどい」ものだと考えている。</p>
+<p>「面白いのは、誰もがAIをとても恐れ、AIがいかに強力かを語ることだ。だが、ソフトウェアが実際に良くなったと感じたことがあるだろうか」。同氏はTechCrunchにそう語る。「AIによって可能になり、これまで手に入らなかった新しい製品を挙げられるだろうか。AIは、私たちが過去に行ってきたことを行ううえでは非常に強力だと感じる。だが、これまでになかった全く新しいことをするために使えたら、素晴らしいのではないか」。</p>
+<p>そのために同氏は、二つの個人的なプロジェクトに取り組み、その様子をXで公開している。一つ目は、AIキャラクターが、人間がそこにいて関わり、遊んでいるかどうかに関係なく、模擬的な生活を続けていくことになっている、持続的な仮想世界の構築である。</p>
+<p>「本格的な『ウエストワールド』にしたい」。同氏はそう語る。これは、人間が自らの空想を演じられるよう、合成されたホストが置かれたテーマパークを描いたSFテレビ番組と、1970年代のマイケル・クライトン監督による古典的な映画への言及である。</p>
+<p>ただし、カサド氏のウエストワールドは、それほど致命的でも写実的でもない。現在は、1990年代のスーパーファミコン風のドット絵によるロールプレイングゲーム（RPG）である。娯楽以外の当面の目標は、持続するAIのベンチマークとすることである。</p>
+<p>「ある程度は動いている。だが、私が望む姿にはまだほど遠い。そしてこのことは、これらのツールは強力ではあるが、そこに到達するには人間による膨大な作業が依然として必要だということを示している」。同氏はそう述べた。</p>
+<p>同氏は、最新のあらゆる大規模言語モデル（LLM）とワールドモデルを使って作業しながら直面する多くの問題を公開している。その問題には、コンテキストの腐敗（エージェントが監視なしに長く働くほど話の筋を見失うこと）、スケジュールされた作業の問題、第三者のサービスとの連携の欠如が含まれる。</p>
+<p>二つ目のプロジェクトは、さらに楽観的で、信頼に基づくものである。カサド氏は、1985年の映画『ときめきサイエンス』を思わせる、エージェントが運営するスマートホームへと、実際の自宅を変えようと試みている。</p>
+<p>「このプロジェクトでは、こう言った。『いいか、Grokbot、2万ドルを与える。クレジットカードはこれだ。予算はこれだ。私の家の中で自らを体現してほしい。1970年代のSFの決まり文句のような姿が欲しいのだ。私が部屋に入ったら、君もその部屋に現れてほしい。すべてのものを制御してほしい。そして私はそのことについて何も知りたくない。必要なものを自分で買って、稼働させてほしい』」。同氏はそう語った。</p>
+<p>SpaceXのエージェントであるGrokbotは、まだウエストワールドのような合成人間ではないため、手を持たない。そのためカサド氏は、玄関先に届く得体の知れない箱を絶えず開け、Grokbotがその指示に従って買ったものを設置し続けている。</p>
+<p>「スマート電球を買うし、Mac Miniを買ったし、スマートサーモスタットも買ったし、必要だったアンテナも買った。そうしたものがすべて、ランダムに自宅に届く。動くものもあれば、動かないものもある」。同氏はそう語る。</p>
+<p>AIが、指示通りに照明を実際に点けられたかどうかを判断できなかったとき、AIはカメラを注文し、カサド氏に設置場所を指示した。</p>
+<p>今のところ、そのどれもが、同氏の内なる11歳の少年が望むようには連動していない。</p>
+<p>「今、私のオフィスに入ると、壁にiPadがあり、その画面にこのロボットが現れて、『こんにちは、マーティン。調子はどうですか。……夜更かしですね』と言う。完全な会話ができる。『部屋を居心地よくして、照明をくすぶるような明かりにして、ビル・エヴァンスをかけて、テレビに雰囲気のある映像を映して、温度を下げてくれ』と言える。そして彼女はそのすべてを実行できる」。同氏はそう説明する。インターネットに接続されているため、ニュースや天気を確認するといった作業もできる。</p>
+<p>「私のオフィスの部屋では動く。寝室でも動く。だが、依然として頻繁に壊れる。2日前の午後2時には、私の部屋のテレビが勝手に点いた」。同氏は笑う。「これは一種のルーブ・ゴールドバーグ・マシンだ。ある程度は動く。ある程度は動かない……。妻はとても忍耐強い」。</p>
+<p>同氏は、このようなプロジェクトこそが、AIの終末論的な恐怖に対する究極の解毒剤だと言う。「自分で野心的なプロジェクトをやってみて、絶えず苛立ってみるといい。そうすれば、この終末論的な実存的不安はなくなる。約束する。電球一つ、まともに点けることさえできないのだから」。同氏は笑った。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-423.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">「デューン」監督、「この映画にAIはない」と語る</span><br><span class="rel-m">TechCrunch　登録 2026-12-21</span></span></a><a class="rel" href="article-422.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">米上院、新たな半導体輸出規制を可決</span><br><span class="rel-m">TechCrunch　登録 2026-12-21</span></span></a><a class="rel" href="article-421.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">ティモシー・シャラメ、SNLの締めくくりでAIのガードレールを訴える</span><br><span class="rel-m">TechCrunch　登録 2026-12-21</span></span></a><a class="rel" href="article-411.html"><img src="images/411.jpg" alt="" loading="lazy"><span><span class="rel-t">FAA内部告発者、AI導入で航空管制官は「混乱し不満を抱えている」と指摘</span><br><span class="rel-m">TechCrunch　登録 2026-12-20</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/">https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
