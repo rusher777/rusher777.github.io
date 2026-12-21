@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米陸軍の新たな戦い方の青写真を評価する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米陸軍の新たな戦い方の青写真を評価する</h1>
+<p class="title-en">An Assessment of the U.S. Army’s New Warfighting Blueprint</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-22</span><span>原文 2026-12-21</span><span>Gian Gentile</span><span>Commentary</span></div>
+<img class="hero" src="images/383.jpg" alt="米陸軍の新たな戦い方の青写真を評価する">
+<button class="fav-btn fav-btn-text" type="button" data-id="383" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>同文書は陸軍がすでに殺傷力の高い戦術部隊を構築したと述べるが、対ドローン能力や自律型能力、防護・秘匿・生存性など戦術レベルの課題は未完であり、主張と文書自身の証拠との間に未解決の緊張がある</li><li>ヘッジホッグ2025やホーエンフェルスの演習ではウクライナのドローン部隊がNATO・米陸軍部隊の戦闘力の大半を失わせ、訓練部隊には対ドローンの確立した標準作業手順も戦闘手順もなかった</li><li>提言は、近接戦闘で十分な殺傷力を得る必要性を未解決の課題として扱い九つの接触形態を基礎に近接戦闘の枠組みを構築することと、独立したドローン兵科を創設することである</li></ul>
+<h2>米陸軍の新たな戦い方の青写真を評価する</h2>
+<p>著者：Gian Gentile</p>
+<p>掲載日：2026-12-21T03:30:36</p>
+<p>出典：https://warontherocks.com/an-assessment-of-the-u-s-armys-new-warfighting-blueprint/</p>
+<p>1987年、ドイツに駐留する米陸軍戦車大隊の駆け出しの少尉だった私は、陸軍の戦闘教範『FM 100-5, Operations（作戦）』を読んだことを覚えている。この教範は後に<a href="https://books.google.com/books?id=5sErAAAAYAAJ&amp;printsec=frontcover&amp;source=gbs_ge_summary_r&amp;cad=0#v=onepage&amp;q&amp;f=false">エアランド・バトル</a>として知られるようになった。ほぼ40年が経った今でも、自分の戦車小隊が陸軍全体の作戦レベルの戦いの中でどのような役割を担うのか、実感できたことを覚えている。しかし、この教範は、私の戦車小隊が近接戦闘ですでに殺傷力を発揮できるとは教えなかった。むしろ、適切な装備とシステムを用いた、質の高い厳しく現実的な訓練によって、私と部下の兵士たちは将来戦の緒戦を戦い、勝利する準備を整えられると説いていた。兵士に「すでに戦う準備ができている」と告げることと、「戦う準備を整えなければならない」と告げることには、明確な違いがある。</p>
+<p>陸軍副参謀総長クリストファー・C・ラネーブ大将は最近、<a href="https://api.army.mil/e2/c/downloads/2026/10/07/1af84728/how-the-army-fights.pdf"><em>How the Army Fights</em>（陸軍はいかに戦うか）</a>を発表した。陸軍はこれを「作戦レベルの戦い方に関する指針」と説明している。報道によれば、これは2月までに、前陸軍参謀総長ランディ・ジョージ退役大将が発出した指針に<a href="https://breakingdefense.com/2026/11/laneves-campaign-plan-aims-for-top-down-guidance-flipping-transformation-in-contact-era/">取って代わる予定</a>だという。陸軍にはすでに最上位のドクトリン文書である<a href="https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43326-FM_3-0-000-WEB-1.pdf"><em>FM 3-0, Operations</em></a>があり、そこでは陸軍が2018年に初めて確立した「<a href="https://api.army.mil/e2/c/downloads/2021/02/26/b45372c1/20181206-tp525-3-1-the-us-army-in-mdo-2028-final.pdf">マルチドメイン作戦</a>」の概念を引き続き掲げている。この新たな文書は、マルチドメインの概念を発展させ、陸軍の変革と革新、装備調達、兵站支援、指揮統制のあり方を導く、戦い方の青写真、あるいは基礎となるモデルを示すものだ。</p>
+<p>これは出発点であり、エアランド・バトルのように、まだドクトリンとして具体化されてはいない。そして、まさに出発点であるからこそ、私が大きく懸念するのは、何をすでに解決済みとみなしているように見えるかだ。ラネーブは序文で、陸軍はすでに「殺傷力の高い戦術部隊を構築した」と述べたうえで、「作戦レベルに、組織としてより大きな比重を置かなければならない」と主張している。ところが、文書自体は、戦術レベルに相当な未完の課題が残っていることを認めている。対ドローン能力や自律型能力は、本格的な規模で配備されるにはほど遠い。部隊は依然として、近接戦闘で敵と戦える態勢への移行途上にある。さらに、防護、秘匿、生存性への追加投資も必要だ。最近の訓練演習、陸軍自身の教訓報告、そしてイランとの戦争から得られた証拠は、こうした懸念を裏付けている。したがって『How the Army Fights』には、陸軍上層部が発する全体的なメッセージと、文書自体が示す陸軍の戦術能力の評価との間に、未解決の緊張がある。前者が組織内で既定の前提として固まり、後者に必要な注意と資源が向けられなくなることで、陸軍が将来戦に勝利するための備えが損なわれるのではないかと懸念している。</p>
+<p>この文書については、すでに議論が始まっている。ロバート・G・ローズとパトリック・サリバンは『Modern War Institute』への寄稿で、『How the Army Fights』には中国との紛争における勝利の理論が欠けていると論じた。同誌に続編の評価を寄せたチェイス・メトカーフは、収束（コンバージェンス）における米統合軍の役割を<a href="https://mwi.westpoint.edu/convergence-is-a-joint-problem-how-the-army-fights-and-joint-all-domain-operations/">強調している</a>。<a href="https://atlasinstitute.org/fight-unfunded-and-win-inside-the-us-armys-new-warfighting-guidance/">レヴェンテ・バルタは</a>、この文書は自らをエアランド・バトルの系譜に位置づけているものの、それを機能させた予算、指導力、戦力設計を欠いていると指摘する。陸軍第5軍団司令官は部下の将校とともに、軍団の階梯が作戦機動で果たす役割を支える枠組みを示し、第四の<a href="https://www.ausa.org/articles/follow-force-sequenced-attack-exploits-tactical-success">見解</a>を提示している。また、米陸軍西半球司令部の司令官も部下の将校とともに、この文書の作戦レベルの枠組みを、米本土と西半球全体の<a href="https://www.armyupress.army.mil/journals/military-review/online-exclusive/2026-ole/how-the-army-fights/">防衛</a>に適用している。しかし、彼らはいずれも、有力な敵との戦闘に備えた部隊を陸軍が整備できているという見方に疑問を呈していない。私の見るところ、副参謀総長のこの文書は、その目標に向けた陸軍の進捗に過度に満足している。</p>
+<h2><strong>ラネーブが的確に捉えている点</strong></h2>
+<p>重要なのは、とりわけ<a href="https://www.nytimes.com/2004/01/11/magazine/professor-nagl-s-war.html">一世代の陸軍将校</a>が<a href="https://thenewpress.org/books/wrong-turn/">対反乱作戦</a>に従事してキャリアを積んだことを考えれば、『How the Army Fights』が、決意を固めた敵に対する戦術的・作戦的機動は依然として可能だと明確に示している点だ。批判者は、ロシア・ウクライナ戦争と、戦場を透明化するセンサーの遍在は、攻勢機動が戦術・作戦のいずれのレベルでも<a href="https://www.bloomsbury.com/us/maneuver-is-dead-9781350530874/">もはや成り立たない</a>ことを強く示唆していると論じるだろう。ウクライナでは、上空センサーが至る所に存在し、電磁スペクトラムと兵站も争奪の対象となることで、接触線の両側に少なくとも20キロメートルの深さを持つ「<a href="https://warontherocks.com/update-from-the-battlefield-drones-distance-and-diminishing-returns-for-russia/">キルゾーン</a>」が生まれている。そこでは、車両での移動であれ徒歩での移動であれ、ほとんどあらゆる動きが探知され、おそらく攻撃される。</p>
+<p>評価すべきことに、『How the Army Fights』は、ウクライナやガザの市街戦に表れたこうした変化を認めつつも、友軍は依然として「敵の作戦状況図を攪乱し、歪めることで、戦場の透明性が決して保証されているわけではないと示す」ことができ、それによって作戦機動が可能になると論じている。そのために同文書は、収束、打撃、近接戦闘、持続という四つの要素からなる枠組みを示す。四要素のうち「収束と持続が条件を整え、打撃と近接戦闘が決定的な成果をもたらす」としている。攻勢機動が依然として可能であることを示す<a href="https://mickryan.substack.com/p/ukraines-push-for-lethality-more?utm_source=post-email-title&amp;publication_id=1198399&amp;post_id=227115353&amp;utm_campaign=email-post-title&amp;isFreemail=false&amp;r=revu6&amp;triedRedirect=true&amp;utm_medium=email">ウクライナの事例</a>もある。ウクライナが最近ドネツクで実施した<a href="https://www.reuters.com/business/aerospace-defense/operation-vivaldi-ukraine-melds-man-machine-repel-russians-2026-11-18/">ヴィヴァルディ作戦</a>は、適切な計画と準備に加え、縦深にいるロシアの増援部隊と兵站を攻撃することで、ウクライナ地上部隊がロシア占領地域のかなりの範囲を奪還する条件が整ったことを示した。</p>
+<p>『How the Army Fights』が、第三の要素である近接戦闘について、「陸上戦力の決定的要素であり、敵が最も価値を置くものを奪取または破壊して敵を直接打ち破る唯一の要素である」と述べるのは正しい。しかし、近接戦闘が地上戦で決定的な成果をもたらす枠組みの支点であるなら、陸軍の戦術部隊はすでに殺傷力が高いという文書の主張は、その評価方法はともかく、四要素からなる枠組み全体を支える前提となる。その主張が誤っていれば、『How the Army Fights』が近接戦闘を決定的要素と位置づける、まさにその部分で枠組みは破綻する。陸軍が裏付けるべきなのは、殺傷力が十分だという主張である。</p>
+<p>War on the Rocks 会員プログラムニュースレター。ポッドキャスト。分析。会員限定の配信、マイケル・コフマンによる『The Russia Contingency』のようなプレミアム番組、そして国家安全保障を形作る紛争についての専門的な分析。<a href="https://warontherocks.com/membership/">会員になる→</a><a href="https://warontherocks.com/category/members/">内容を見る</a></p>
+<p>軍関係者、政府職員、学生の方.milまたは.govのメールアドレスで<strong>33％割引</strong>、.eduのメールアドレスで<strong>50％割引</strong>年間プランを選び、そのメールアドレスで登録すればよい。コードは不要。対象外の方は、<a href="https://warontherocks.com/membership/">すべてのコンテンツを14日間無料でお試しください。</a></p>
+<h2><strong>主張と証拠</strong></h2>
+<p>『How the Army Fights』の結論部分は、陸軍は「独立機動旅団の戦術的殺傷力における最近の向上を土台にしなければならない」と述べている。部隊固有の火力を豊富に備えた陸軍の戦術部隊は、確かに殺傷力の高い戦闘部隊だ。しかし、平時の陸軍が現時点で備える殺傷力は、ドローン、遍在するセンサー、争われる電磁スペクトラムに直面する将来の高強度戦闘環境で、初戦を戦うのに十分な殺傷力につながるのだろうか。歴史が示すのは、陸上戦での<a href="https://kansaspress.ku.edu/9780700626618/">初戦</a>に決定的な勝利を収めようと軍隊やその政治指導者がどれほど望んでも、戦争はしばしばそのようには進まず、<a href="https://thehill.com/opinion/international/5981050-ukraine-attrition-strategy-russia/">長期化する</a>ということだ。『How the Army Fights』が評価に値するのは、陸軍の<a href="https://www.law.cornell.edu/uscode/text/10/7062">合衆国法典第10編</a>に基づく戦闘任務、とりわけ戦争の作戦レベルに焦点を当てている点である。問題は、作戦レベルが、そこさえ正しく実行すれば近接戦闘を含め他のすべてがうまくいくと米陸軍に告げる<a href="https://www.militarystrategymagazine.com/article/the-accidental-coindinista-a-historians-journey-back-from-the-dark-side-of-social-science/">万能薬</a>になりかねないことだ。</p>
+<p>陸軍の現在の戦術部隊が、近接戦闘で実際に「殺傷力」を発揮できる段階に達するまでには、なお課題が残ることを示す証拠がある。バルト諸国やドイツの米軍訓練センターで行われた最近のNATOおよび米軍の訓練演習では、ウクライナ軍のドローン部隊が敵役を務め、NATO軍や米陸軍の部隊と対抗した。「ヘッジホッグ2025」と呼ばれるNATOの訓練では、エストニア・NATO混成部隊が、偵察・攻撃能力を持つウクライナのドローン部隊と対戦した。必要な対ドローン技術や戦術を備えていなかったNATO部隊の装甲車両などが、ウクライナのドローン部隊によってかなりの数破壊されたと<a href="http://wsj.com/opinion/nato-has-seen-the-future-and-is-unprepared-887eaf0f?mod=Searchresults&amp;pos=1&amp;page=1">報じられている</a>。</p>
+<p>翌年、ドイツのホーエンフェルスで行われた、より大規模な旅団規模の訓練演習の一環として、米陸軍の機械化歩兵中隊が、「ネメシス」と呼ばれるウクライナの精鋭ドローン部隊の一つを加えた敵役部隊と交戦した。ウクライナのドローン部隊は米兵と装甲車両を容易に探知して攻撃し、<a href="https://san.com/cc/ukraines-drone-war-offers-hard-lesson-for-us-armory/">報道によれば</a>、演習開始から最初の3日間で、大規模な旅団全体の戦闘力の大半を失わせた。先の事例が示すとおり、陸軍内にはウクライナから学ぼうとする動きが数多くある一方、将来の戦争では<a href="https://mwi.westpoint.edu/we-fight-differently-is-not-a-plan-the-risk-of-dismissing-ukraines-drone-warfare-lessons/">米陸軍は異なる戦い方をする</a>という考えから、<a href="https://www.csis.org/analysis/are-united-states-and-its-allies-learning-quickly-enough-war-ukraine">ウクライナの教訓や知見</a>を退ける陸軍内の一部の傾向も依然としてあり、懸念される。</p>
+<p>米陸軍の訓練行事に関する分析にも、陸軍の戦術部隊が決意を固めた敵との近接戦闘で十分な「殺傷力」を備えているという主張に疑問を投げかけるものがある。カリフォルニア州フォート・アーウィンにある陸軍の主要訓練施設での対無人航空機システム（C-UAS）の運用について、陸軍教訓センターがまとめた<a href="https://www.dvidshub.net/publication/issues/75116">最近の研究</a>によれば、2025年の訓練ローテーションでは、部隊の対ドローン能力に改善が必要であることが示された。また、訓練に参加した陸軍部隊には、敵ドローンに対処するための確立された「標準作業手順」も、練り上げられた「戦闘手順」もなかったという。</p>
+<p>これらの訓練に参加した米陸軍の戦術指揮官たちも、同様の見解を示している。フォート・アーウィンの訓練で大隊を指揮したある指揮官は、自部隊と上級部隊である旅団が攻勢機動を行ううえで、最大の「能力ギャップ」は敵ドローンへの対処だと<a href="https://defensescoop.com/2026/07/16/army-heavy-units-face-counter-drone-capability-gaps/">指摘した</a>。旅団長も部下の大隊長に同意し、対UASへの取り組みは今のところ「まだ表面をなぞっている段階だ」と述べた。統合即応訓練センターでの別の最近の<a href="https://api.army.mil/e2/c/downloads/2026/02/20/22fa6898/call-insider-newsletter-1st-qtr-2026.pdf">米陸軍訓練についての報告</a>では、「訓練ローテーションを重ねるなかで、ある現実がますます明らかになっている。近代化によって、戦術レベルの基礎の弱さを補うことはできない」という指摘があった。確かに、<a href="https://taskandpurpose.com/opinion/op-ed-ukraine-drone-commander/">陸軍の戦術部隊はこうした訓練から学び</a>、ウクライナ、ガザ、そして願わくはイランでの戦闘を念頭に、将来の戦場で通用する<a href="https://www.stripes.com/branches/army/2026-07-13/armor-unit-switchblade-kamikaze-drones-22249918.html">戦術的殺傷力の向上</a>に懸命に取り組んでいる。しかし、証拠が示すところでは、陸軍はまだその段階に達していない。</p>
+<p>米陸軍の訓練環境を離れて実戦に目を向けても、陸軍の戦術部隊が現時点で近接戦闘に必要な殺傷力を備えているという主張に疑問を投げかける証拠がある。イラン戦争の開始時に起きた、クウェートのシュアイバ港にある<a href="https://www.washingtonpost.com/national-security/2026/12/01/us-defenses-failed-detect-iranian-drone-that-killed-6-troops-military-finds/">陸軍兵站指揮所へのイランの攻撃</a>は、将来の戦場での殺傷力にも関わる戦術的防護について、示唆に富む教訓を与えている。周辺にはわずかながら防護資産があったものの、この攻撃は、『How the Army Fights』の「持続」の要素に属する兵站部隊の米兵が、敵のドローンに対して脆弱であることを示した。現代戦におけるドローンだけが、陸軍が備えるべき十分な戦術的殺傷力の重要な要素だと言いたいのではない。しかし、ウクライナ、ガザ、イランでの戦争は、ドローンを諸兵科連合機動に効果的に組み込むことが、戦術・作戦の両レベルで極めて重要であり、陸軍が習熟すべき要素であることを示している。</p>
+<p>国防長官ピート・ヘグセスは、将来の戦闘に向けて陸軍の戦術的殺傷力を高める取り組みを進めている。2025年4月、ヘグセスは陸軍に対し、2026年までに機動小隊へ、2027年までに機動中隊へ対ドローン能力を組み込むよう指示する<a href="https://arpa-h.gov/sites/default/files/2025-05/DoD_ArmyTransformationAcqReform_Apr2025.pdf">覚書</a>を発出した。また、「<a href="https://media.defense.gov/2025/Jul/10/2003752117/-1/-1/1/UNLEASHING-U.S.-MILITARY-DRONE-DOMINANCE.PDF">軍用ドローン優勢化</a>」プログラムでは、2026会計年度末までにすべての陸軍歩兵分隊が<a href="https://breakingdefense.com/2025/07/hegseth-signs-unleashing-us-military-drone-dominance-memo/">一人称視点（FPV）の攻撃ドローン</a>を運用できるようにすることも指示した。陸軍のドローン優勢化担当責任者グレゴリー・マークルは、このプログラムの支援により、陸軍は全分隊に片道攻撃型ドローンを配備できるだけの「数量」を確保したものの、部隊を「適切なレベル」で訓練するにはまだ「やるべきことが残っている」と<a href="https://breakingdefense.com/2026/09/army-has-enough-drones-for-each-unit-now-it-needs-to-train-soldiers-to-use-them/">述べた</a>。さらに、大隊や旅団の諸兵科連合機動を可能にする大型ドローンは、まだ不足しているとも指摘した。</p>
+<p>将来戦に向けて戦術的殺傷力を高める取り組みを進めるなか、陸軍は残念ながら、<a href="https://www.techradar.com/pro/us-army-drilled-by-senators-over-deep-concerns-surrounding-shutdown-of-cutting-edge-drone-battalion-and-the-wars-in-ukraine-and-iran-show-that-back-to-basics-might-not-be-a-smart-move">実験大隊を解散した</a>ことで後退した。この措置を受け、議会議員から超党派の懸念表明書簡が出された。今年初め、陸軍次官マイケル・オバダルは、陸軍の即応態勢に関する防衛会議で、航空機と地上装備の双方について主要兵器システムに「深刻な問題がある」と言わないのは「不誠実だろう」と<a href="https://breakingdefense.com/2026/03/army-is-not-satisfied-with-readiness-rates-says-services-undersecretary/">述べた</a>。ここで重要なのは、国防総省と陸軍という二つの組織が、その行動と評価を通じて、将来戦の初戦に勝つために必要な戦術的殺傷力を、なお取り組むべき未完の課題として扱っていることだ。</p>
+<h2><strong>この主張が重要な理由</strong></h2>
+<p>この主張が陸軍の戦術部隊にどのようなシグナルを送るか、考えてみてほしい。歩兵分隊長、戦車長、騎兵大隊の作戦将校、兵站大隊長、旅団長に向けて、「あなたとあなたの部隊は、近接戦闘ですでに殺傷力を備えている」と告げるシグナルだ。1987年のエアランド・バトル・ドクトリンは、私の戦車小隊がソ連軍との将来の近接戦闘ですでに十分な殺傷力を備えた部隊だとは言わなかった。今日、近接戦闘ですでに十分な殺傷力があると言われた米陸軍の戦術部隊は、一定の殺傷力はあるものの、将来の地上戦の初戦に勝つためにはさらに厳しい努力が必要だと言われた部隊とは、訓練の重点を異にするだろう。1980年代後半、ドイツで駆け出しの少尉だった私が念頭に置いていたのは、後者の考え方だった。</p>
+<p>もう一つ、見逃せないシグナルがある。この文書が、近接戦闘を地上戦における「決定的要素」と位置づけるのは正しい。さらに、陸軍のキャンペーン計画と主要司令部が、この文書に関わる「資源配分の決定を主導する」と述べている。『How the Army Fights』が近接戦闘で十分な殺傷力を得る問題を解決済みとみなせば、陸軍のキャンペーン計画は、資金、資源、注意を作戦レベルの収束、打撃、持続に振り向けるだろう。ここに問題がある。将来戦の近接戦闘に勝つのに十分な戦術と部隊編成をすでに備えていると信じる陸軍は、証拠が必要性を示している改善策を講じないだろう。</p>
+<h2><strong>提言</strong></h2>
+<p>平時に十分な戦術能力を身につけるということは、実戦で試されたときに、米陸軍の戦術部隊が将来戦の初戦で敵を打ち破れることを意味する。したがって、『How the Army Fights』を補う後続の取り組みでは、近接戦闘で十分な殺傷力を得る必要性を未解決の課題として扱い、作戦レベルの枠組みと同様の、近接戦闘のための枠組みを構築すべきだ。その基礎となるのは<a href="https://www.lineofdeparture.army.mil/Journals/Armor/Armor-Archive/Summer-2026/DINO-Train-Forms-of-Contact/">九つの接触形態</a>である。そのうち七つは、敵部隊との近接戦闘の状況を扱うため、近接戦闘に最も関係する。残る二つの接触形態である「非敵対的接触」と「影響」は重要だが、近接戦闘で決定的な成果をもたらすものではない。こうした戦術要素を陸軍の訓練センターやウォーゲーム、その他の分析手法で検証・評価し、最適な偵察手段、兵器、支援システムと組み合わせた新たな戦術部隊の編成を見極めるべきだ。</p>
+<p>近接戦闘で十分な力を発揮するには、陸軍は部隊編成に重大な組織変更を加える必要がある。具体的には、機甲、歩兵、砲兵、工兵と同様の、<a href="https://mwi.westpoint.edu/imagining-a-us-army-drone-corps/">独立したドローン兵科</a>を創設すべきだ。既存の各兵科から人員などを集めて新兵科を立ち上げる必要があるため、この変更は議論を呼ぶだろう。それでも、ウクライナ、ガザ、イランでの教訓と、電磁スペクトラムが争われる環境でドローンが極めて重要であることを踏まえれば、新兵科の創設は不可欠だ。</p>
+<p>陸軍内外でドローン能力を高める動きが進んでいることは認識している。陸軍は航空兵科に戦術無人システム専門職の<a href="https://api.army.mil/e2/c/downloads/2026/01/13/fb3bc9a7/15x.pdf">キャリア分野</a>を設け、<a href="https://www.army.mil/article/295913/army_announces_futures_and_autonomous_systems_command">未来・自律システム司令部</a>も設立した。数年前、議会は陸軍に専任のドローン軍団を設置する<a href="https://federalnewsnetwork.com/federal-newscast/2024/06/congress-looks-to-require-military-drone-corps-which-army-leaders-oppose/">法案を提案した</a>。しかし当時、陸軍上層部とバイデン政権は、独立したドローン兵科の創設は逆効果であり、ドローンを陸軍部隊に統合する柔軟性を損なうと主張して、この提案に<a href="https://taskandpurpose.com/news/congress-proposed-army-drone-corps-leaders-disagree/">反対した</a>。だが、ウクライナ、ガザ、イランでの戦争は、ドローン戦の複雑さを示している。小型から大型まで大量のドローンを購入し、既存の陸軍戦術部隊に渡すだけでは不十分だということだ。陸軍には、砲兵兵科のような独立したドローン兵科が必要である。独立したドローン兵科は、現代戦におけるドローン運用を陸軍内に制度として定着させるうえで大きな役割を果たすだろう。これは、ドローンがドローン専任の部隊にしか配備されないという意味ではない。ドローンは戦闘部隊全体に組み込まれるべきだ。歩兵の小部隊に迫撃砲が組み込まれている一方で、その運用が砲兵兵科に蓄積された間接射撃の幅広い知見も活用するのと同じである。</p>
+<p>陸軍の訓練センターでは現在もこうした接触形態を訓練しているが、副参謀総長の監督下で作成する上位の後続文書にその重要性を明記すれば、関連訓練をさらに充実させられるだろう。また、陸軍の訓練センターでドローン訓練を行うのは難しい課題だが、実地訓練と仮想訓練を組み合わせ、ドローンが大量に飛び交い、電磁スペクトラムも争われる環境をより適切に再現する方法を陸軍は考えるべきだ。</p>
+<p>『How the Army Fights』は作戦レベルの文書であり、陸軍にはすでに<a href="https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN38160-FM_3-90-000-WEB-1.pdf">近接戦闘に関する戦術マニュアルがある</a>、という反論もある。しかし、『How the Army Fights』は、近接戦闘を作戦レベルでの成功の支点に据えている。したがって、後続の取り組みでは、既存の戦術部隊がその任務を果たせるかどうかを検証すべきだ。『How the Army Fights』は完璧ではない。しかし、古い格言にあるように、今すぐ積極的に実行する良策は、遠い将来の完璧な策を待つより、はるかに優れている。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる</a></p>
+<p><em>Gian Gentileは退役した米陸軍将校である。2003年のイラク侵攻時には旅団戦闘団の副指揮官を務め、2006年にはバグダッド西部で騎兵大隊を指揮した。ウェストポイントの米陸軍士官学校で米国史と軍事史のプログラムを統括した。現在は独立研究者・著述家である。</em></p>
+<p>画像：Kaleb Lampkin（<a href="https://www.dvidshub.net/image/9639982/combined-resolve-26-07">DVIDS</a>提供）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-366.html"><img src="images/366.jpg" alt="" loading="lazy"><span><span class="rel-t">北朝鮮の新たなドローン活用型戦争様式</span><br><span class="rel-m">War on the Rocks　登録 2026-12-21</span></span></a><a class="rel" href="article-335.html"><img src="images/335.jpg" alt="" loading="lazy"><span><span class="rel-t">欧州をつなぐもの：NATO 3.0と分断のリスク</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-332.html"><img src="images/332.jpg" alt="" loading="lazy"><span><span class="rel-t">スーダン紛争が映し出す世界</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-296.html"><img src="images/296.jpg" alt="" loading="lazy"><span><span class="rel-t">プラボウォ政権下で、インドネシアの外交政策は失敗している</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/an-assessment-of-the-u-s-armys-new-warfighting-blueprint/">https://warontherocks.com/an-assessment-of-the-u-s-armys-new-warfighting-blueprint/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
