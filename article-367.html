@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>警告を受けていなかったとは言えない――AIサイバー攻撃が豪州企業を襲う</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>警告を受けていなかったとは言えない――AIサイバー攻撃が豪州企業を襲う</h1>
+<p class="title-en">Can’t say they weren’t warned: AI cyberattacks hit Australian companies</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-21</span><span>原文 2026-12-18</span><span>Jack Evans</span><span>General</span></div>
+<img class="hero" src="images/367.jpg" alt="警告を受けていなかったとは言えない――AIサイバー攻撃が豪州企業を襲う">
+<button class="fav-btn fav-btn-text" type="button" data-id="367" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>オーストラリア・サイバーセキュリティ・センターは2023年11月以降AI関連資料を64件公表し、政府は産業界への情報提供と指針の提示を続けてきた</li><li>AIを組み込んだ攻撃ツールは2024年から2026年にかけて自動化・高度化し、国内ではスーパーや郵便事業者など多様な組織が被害を受けた</li><li>サイバー強靱性は知識と運用経験の積み重ねで築かれるものであり、インシデント後に支出を増やしても準備に充てるべき年月は取り戻せない</li></ul>
+<h2>警告を受けていなかったとは言えない――AIサイバー攻撃が豪州企業を襲う</h2>
+<p>著者：ジャック・エヴァンス掲載日：2026年12月18日原文：https://www.aspistrategist.org.au/cant-say-they-werent-warned-ai-cyberattacks-hit-australian-companies/</p>
+<p><img src="https://www.aspistrategist.org.au/wp-content/uploads/2026/12/GettyImages-2307436621.jpg" alt="" loading="lazy"></p>
+<p>人工知能（AI）を活用したサイバー攻撃能力の台頭は、オーストラリアの産業界にとって予想外ではなかったはずだ。AIを活用した攻撃ツールの開発や導入の動きは、数年前から公に確認できた。各組織には、その影響を調査し、防御能力を適応させる十分な機会があった。</p>
+<p>2023年11月以降、オーストラリア・サイバーセキュリティ・センターはAI関連の資料を64件公表してきた。これは、オーストラリアのサイバー強靱性を高めるための政府の継続的な取り組みを示している。</p>
+<p>オーストラリア政府は、新たな脅威への備えに向けた産業界への情報提供や支援という責務を果たすだけでなく、それを上回る取り組みをしてきた。AIを活用したサイバー脅威への懸念が強まるなか、産業界が利用可能な指針をどう活用し、どの程度備えてきたかに、より厳しい目を向けるべきだ。</p>
+<p>11月後半以降、オーストラリアの組織に対するサイバー攻撃では、全国展開するスーパーマーケットチェーンと国の郵便事業者で大規模なデータ侵害が発生した。ほかにも、不妊治療クリニック、高齢者介護事業者、ホームセンター、旅行代理店、エネルギー企業が被害に遭っている。</p>
+<p>AIをサイバー攻撃に組み込む動きは、段階的に進んできた。2024年を通じて、国家支援型の攻撃主体が、一般に利用できるAIモデルを偵察、脆弱性調査、その後のエクスプロイト開発の各段階で活用していることが確認された。こうした初期の活用事例は、攻撃者がこの技術によって作戦遂行の効率を高める可能性を示していた。</p>
+<p>2025年半ばまでには、この技術が攻撃用ツールそのものにも<a href="https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools">組み込まれる</a>ようになっていた。FunkLockerやPromptStealなどのマルウェアは、マルウェアの開発や運用にAIを活用するさまざまな方法を示した。PromptLockのような実験的な機能は、AIをランサムウェアに直接組み込む可能性について、さらなる知見をもたらした。2026年を通じて、攻撃用フレームワークはますます高度化し、攻撃者は侵入の複数段階を自動化するとともに、侵害につながる複数の経路を同時に探れるようになっている。</p>
+<p>こうした展開がもたらす影響は、次第に明らかになっていた。従来は人間のオペレーターが担っていた活動を自動化すれば、攻撃者はより確信をもって目的を追求できる。攻撃ツールが個々の環境に適応する能力を高めるにつれ、各組織は、悪意ある活動を検知する従来の手法に依存し続けてよいのかを見直す必要があった。</p>
+<p>こうした展開は、各組織が自らのセキュリティ態勢を支える前提を問い直す機会となった。次世代の攻撃キャンペーンが自組織のインフラ、セキュリティ対策、対応手順にどう作用するかを把握していれば、そうした能力が国内で確認されるはるか前から、防御態勢の整備に生かせたはずだ。</p>
+<p>オーストラリアは歴史的に、国際紛争から地理的に隔たっていることの恩恵を受けてきた。しかしサイバー空間では、オーストラリアの組織は海外の多くの組織と共通する技術基盤に依存している。AIを活用した攻撃ツールがオーストラリアの標的に使われたとの公表情報がなかったからといって、オーストラリアの組織がどの程度防御態勢を整えていたかは、ほとんど分からなかった。</p>
+<p>海外の報告は、オーストラリアの組織が他国の経験から学ぶ機会となる。新たな脅威を緊急に対処すべきものと判断する前に、国内や特定の業種で実際に悪用された証拠を求めれば、早期警告を生かす意義が損なわれる。</p>
+<p>オーストラリア政府は、AIがもたらす安全保障上の影響を比較的早い段階から認識していた。2023年11月24日、オーストラリア・サイバーセキュリティ・センターは初のAI関連指針を公表し、悪意ある攻撃者がこの技術を使って脆弱性を特定し、標的の選定を改善する可能性を指摘した。</p>
+<p>2024年から2025年にかけて攻撃用フレームワークが発展するにつれ、政府の報告にも、攻撃者の活動の高速化、大規模化、高度化への懸念が次第に色濃く反映されるようになった。2026年7月までには、大企業と重要インフラ事業者を対象とする<a href="https://www.cyber.gov.au/publication/defending-against-ai-enabled-cyber-attacks-guidance-for-government-critical-infrastructure-and-large-enterprises?ref=search">指針</a>が公表され、脆弱性の修正を急ぐこと、既存のセキュリティ対策の有効性を検証すること、より迅速なインシデント対応に備えることを推奨していた。</p>
+<p>オーストラリア・サイバーセキュリティ・センターが過去3年間に公表したAI関連資料64件は、変化する脅威情勢の評価から、技術的な助言、AIを安全に導入するための提言まで多岐にわたる。全体として、これらの資料は、この技術とそのセキュリティ上の影響に対する産業界の理解を深めるための政府の継続的な取り組みを示している。オーストラリアの組織は、こうした情報に加え、国際的な脅威報告や技術研究も豊富に入手できる環境にあった。</p>
+<p>サイバー強靱性は、知識と運用経験の積み重ねによって築かれる。後から資金を投じても手に入るものではない。各組織には、自らの環境を理解し、検知能力を磨き、セキュリティ対策の有効性を評価し、侵入を受けた際の対応を訓練する時間が必要だ。インシデント発生後にサイバーセキュリティへの支出を増やしても、準備に充てるべきだった年月は取り戻せない。セキュリティ能力の有効性は、それが実際の運用環境に即してどのように構築され、検証され、適応されてきたかに大きく左右される。</p>
+<p>AIを活用した攻撃能力がオーストラリアの組織に対して使われるケースが増えていることを受け、産業界が脅威の進化にどう対応してきたかを改めて検証すべきだ。最近の国内インシデントにAIがどの程度関与したかにかかわらず、AIの攻撃への応用は何年も前から確認できた。</p>
+<p>オーストラリア政府は、産業界がこうした動きを理解し、調査し、備えるための十分な機会を提供してきた。新たな脅威について継続的に情報を発信し、組織が防御を強化するための実践的な指針を示してきた。最終的に、オーストラリア全体のサイバー強靱性は、個々の組織がその情報を実際の備えに結びつけられるかどうかにかかっている。産業界は今、与えられてきた時間と警告をどのように生かしてきたかを示さなければならない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-368.html"><img src="images/368.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年の編集部おすすめ記事：「米国のミサイル在庫が減る中、豪州の産業界は一段と貢献すべきだ」</span><br><span class="rel-m">ASPI　登録 2026-12-21</span></span></a><a class="rel" href="article-370.html"><img src="images/370.jpg" alt="" loading="lazy"><span><span class="rel-t">戦争が私に教えたシニシズムの限界</span><br><span class="rel-m">ASPI　登録 2026-12-21</span></span></a><a class="rel" href="article-369.html"><img src="images/369.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年の「今年の言葉」が示すオーストラリアの国家安全保障</span><br><span class="rel-m">ASPI　登録 2026-12-21</span></span></a><a class="rel" href="article-334.html"><img src="images/334.jpg" alt="" loading="lazy"><span><span class="rel-t">オーストラリアは北を見ている。今こそ未来を見据えるべきだ</span><br><span class="rel-m">ASPI　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/cant-say-they-werent-warned-ai-cyberattacks-hit-australian-companies/">https://www.aspistrategist.org.au/cant-say-they-werent-warned-ai-cyberattacks-hit-australian-companies/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
