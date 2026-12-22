@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>分析：中国の衛星兵器実験、新たな宇宙競争の「スプートニク・モーメント」に</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>分析：中国の衛星兵器実験、新たな宇宙競争の「スプートニク・モーメント」に</h1>
+<p class="title-en">Analysis: Chinese satellite weapon test marks ‘Sputnik moment’ in new space race</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-23</span><span>原文 2026-12-22</span><span>Joey Roulette and David Jeans, Reuters</span><span>space</span></div>
+<img class="hero" src="images/388.jpg" alt="分析：中国の衛星兵器実験、新たな宇宙競争の「スプートニク・モーメント」に">
+<button class="fav-btn fav-btn-text" type="button" data-id="388" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>中国のShiyan-33衛星が10月に軌道上からミサイルを発射し、米国がゴールデン・ドームで目指す宇宙配備型迎撃技術を先に実証した</li><li>常時迎撃態勢の維持には武装した宇宙機が数千機必要とされ、技術・財政面の課題が大きく、民主党の支持も未確定で資金面の不透明さが残る</li><li>ロシアが軌道上に核兵器を配備する可能性への懸念も高まっており、米国は同盟国との共同宇宙作戦の強化を進めている</li></ul>
+<h2>分析：中国の衛星兵器実験、新たな宇宙競争の「スプートニク・モーメント」に</h2>
+<p>ジョーイ・ルーレット、デービッド・ジーンズ（ロイター）</p>
+<p>掲載日：2026-12-22T08:42:24</p>
+<p>出典：<a href="https://www.defensenews.com/space/2026/12/22/analysis-chinese-satellite-weapon-test-marks-sputnik-moment-in-new-space-race/">Defense News</a></p>
+<p>ワシントン発――中国の衛星が10月、秘密裏に軌道上からミサイルを発射したことは、<a href="https://www.defensenews.com/global/asia-pacific/2026/12/08/us-air-force-confirms-space-weapons-testing-amid-chinas-own-acceleration/">宇宙の兵器化をめぐる競争</a>で驚くべき進展を示すとともに、国防総省に懸念すべき現実を突きつけた。中国が米国に先んじていたのだ。</p>
+<p>Shiyan-33衛星が発射したミサイルは、地上から発射された試験用ミサイルのいずれにも命中せず、大気圏で燃え尽きた。それでも中国は、ドナルド・トランプ大統領が総額1,850億ドル規模のミサイル防衛計画「ゴールデン・ドーム」の一環として開発を公約している技術を実証した。</p>
+<p>この進展は、軌道上で中国の軍事力が増大していることと、宇宙での優位をめぐる米国との競争が激化していることを浮き彫りにした。競争の対象は兵器、衛星を利用した監視・通信に加え、今後数年以内に宇宙飛行士を再び月へ送ることにも及ぶ。</p>
+<p>米防衛企業トゥルー・アノマリーの最高経営責任者（CEO）、イーブン・ロジャーズは「これはスプートニク・モーメントだ」と述べた。1957年にソ連が世界初の人工衛星スプートニク1号を打ち上げ、米国の不意を突いて技術格差を露呈させ、冷戦下の宇宙競争に火をつける一因となったときの衝撃を指した発言だ。</p>
+<p>「米国が保有していない、あるいは実証したことのない能力を示した。これは氷山の一角だ」とロジャーズは述べた。同社は、ゴールデン・ドーム向けの宇宙配備型迎撃兵器の開発で国防総省と契約を結んでいる。</p>
+<p>ロイターが最初に報じた中国の実験を受け、トランプ政権や軍当局者は米国の能力を強調し、懸念を和らげようとする発言を相次いで公表した。この反応は、敵衛星の破壊やミサイルの迎撃、さらには地上目標への攻撃も可能な軌道兵器の開発競争が、重大な局面を迎えていることを浮き彫りにした。</p>
+<p>中国は実験を認めていない。今月、中国外務省の報道官は、北京は宇宙の兵器化に反対すると述べた。</p>
+<p>冷戦期に米国と宇宙をめぐる競争を繰り広げたロシアも、軌道上での軍事活動を活発化させており、ウクライナでの戦争に関連する監視や妨害を強めている。NATOの情報機関は、<a href="https://www.defensenews.com/global/europe/2026/11/24/russia-may-launch-nuke-laden-satellite-by-years-end-german-report-warns/">モスクワが今年中に核兵器を搭載した衛星を打ち上げる計画だと</a>みているが、ロシアはこの主張を否定している。</p>
+<p>国防総省はロイターへの声明で中国の実験を確認し、「10月下旬、中国は軌道上のプラットフォームからミサイルを発射し、宇宙配備型ミサイル防衛システムの実験を行った」と述べた。また、中国は衛星を攻撃し、軌道上からミサイルを迎撃できる兵器の開発に10年を費やしてきたとした。米国も来年、同様の実験を目指して公然と競争を繰り広げている。</p>
+<p>ゴールデン・ドームを率いるマイケル・ゲットライン大将は4月、中国、ロシアなどの進展を挙げ、「この一世代で初めて、わが国の安全保障上の余裕は失われた」と議員らに語った。米国が国外の脅威に目を向けている間に、敵対国は「米国内でわれわれに挑むため、昼夜を問わず取り組んできた」と警告した。</p>
+<h2>新たな宇宙軍拡競争</h2>
+<p>ゴールデン・ドーム型のシステムを構築するには、どちらの国にとっても技術面、財政面で大きな課題がある。衛星は常に地球を周回しているため、いつでもミサイルを撃墜できる位置に迎撃兵器を配置しておくには、武装した宇宙機が数千機必要になると、アメリカン・エンタープライズ研究所の上級研究員トッド・ハリソンは述べた。</p>
+<p>「敵がミサイルを2発発射すれば、今度はその2倍の衛星を軌道上に配備しなければならない」と同氏は語った。</p>
+<p>ゴールデン・ドームに近い幹部や業界関係者は匿名を条件に、米国では調達・契約上の規則や政治的な障壁が計画の進展を遅らせている一方、中国では北京が宇宙産業をより強く統制していると語った。</p>
+<p>ゲットラインは今月、オーランドで開かれた会議で別の障害にも言及した。計画の加速に向けた取り組みが進む一方で、受注企業は依然としてリスクを取ることに慎重だという。</p>
+<p>「何世代にもわたって築いてきたわれわれの文化は、今もややリスク回避的だ」と同氏は述べた。</p>
+<p>もう一つの大きな障害は資金だ。2027年に議会の主導権を握る見通しの民主党は、ゴールデン・ドームへの支持をまだ確約していない。米軍当局者は、資金がなければ計画が頓挫しかねないと述べている。</p>
+<p>ゴールデン・ドームは、1980年代にロナルド・レーガン大統領が「スター・ウォーズ」計画の一環として推進した構想を復活させるものだ。同構想は、飛来する核ミサイルを破壊するため、軌道上に兵器を配備することを想定していた。米国は技術面、財政面の障害から計画を断念したが、再使用可能なロケットや低価格の衛星が進歩し、この構想は以前より実現可能になった。</p>
+<p>「宇宙配備型迎撃兵器の分野を切り開いてきたのは米国だ」と、スタンフォード大学の国際安全保障研究者ジェフリー・ルイスは述べた。「この構想は長年検討されてきた。誰もが、他国が先に実行に移すのではないかと懸念している」</p>
+<p>一方、中国は軌道上での米国の優位に挑戦できる兵器の開発に、20年近く取り組んできた。</p>
+<p>2007年、中国は地上から発射したミサイルで自国の気象衛星を1基破壊し、大量の危険な宇宙ごみを発生させた。近年は、他の衛星に接近して別の軌道へ移動させたり、小型宇宙機を放出したりできる、機動性の高い宇宙機の実験も行っている。</p>
+<p>西側の情報機関がとりわけ懸念しているのは、ロシアが軌道上に核兵器を配備する可能性だ。ロイターが内容を確認した2024年の米情報機関の評価は、核爆発が起きれば数千基の衛星が機能を失い、広範な経済的混乱を招きかねないと警告した。</p>
+<h2>警戒を強める同盟国</h2>
+<p>米国、ロシア、中国の三つどもえの競争が加速するなか、ワシントンは同盟国との協力を一段と深めようとしている。</p>
+<p>今月初め、米宇宙コマンドと宇宙軍の幹部らはノルウェーで同盟国の関係者らと会談し、ロシアが核兵器を宇宙空間に打ち上げる可能性を抑止するため、共同宇宙作戦を強化する計画を協議した。米宇宙コマンド司令官のスティーブン・ホワイティング大将は、この事態は「到底容認できない」と述べ、「万一そうなれば、備えはできている」と語った。</p>
+<p>米当局者は、中国の実験やロシアの軌道上での活動をめぐる懸念についても英国と協議した。トーマス・ディナンノ国務次官のXへの投稿で明らかになった。在オーストラリア米大使館は、中国の軍備増強がもたらすリスクに触れ、中国の実験は同盟国としてのオーストラリアの重要性を示していると述べた。</p>
+<p>オーストラリア外務貿易省の報道官はロイターに対し、「オーストラリアは宇宙空間で軍拡競争が起きることを望んでいない。パートナー国が自国の宇宙能力について透明性を保つことを歓迎する」と語った。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-392.html"><img src="images/392.jpg" alt="" loading="lazy"><span><span class="rel-t">グリーンランド、米・デンマークの軍事力増強を経済発展につなげたい</span><br><span class="rel-m">Defense News　登録 2026-12-23</span></span></a><a class="rel" href="article-391.html"><img src="images/391.jpg" alt="" loading="lazy"><span><span class="rel-t">スイス、スカイレンジャー防空機関砲を購入　IRIS-T SLMも追加調達</span><br><span class="rel-m">Defense News　登録 2026-12-23</span></span></a><a class="rel" href="article-390.html"><img src="images/390.jpg" alt="" loading="lazy"><span><span class="rel-t">米海軍のバージニア級潜水艦、予定より3年遅れ</span><br><span class="rel-m">Defense News　登録 2026-12-23</span></span></a><a class="rel" href="article-389.html"><img src="images/389.jpg" alt="" loading="lazy"><span><span class="rel-t">ドイツ、レオパルト2 A8戦車75両を追加発注　発注総数は200両近くに</span><br><span class="rel-m">Defense News　登録 2026-12-23</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/space/2026/12/22/analysis-chinese-satellite-weapon-test-marks-sputnik-moment-in-new-space-race/">https://www.defensenews.com/space/2026/12/22/analysis-chinese-satellite-weapon-test-marks-sputnik-moment-in-new-space-race/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
