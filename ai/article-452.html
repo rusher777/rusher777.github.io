@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Reflection AI、Beam 2.0 Baseへのアクセスを開始――承認された企業がカスタムの事後学習モデルを構築し所有可能に</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Reflection AI、Beam 2.0 Baseへのアクセスを開始――承認された企業がカスタムの事後学習モデルを構築し所有可能に</h1>
+<p class="title-en">Reflection AI opens access to Beam 2.0 Base, allowing approved enterprises to build and own custom post-trained models</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-22</span><span>原文 2026-12-21</span><span></span><span>Technology</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="452" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Beam 2.0 Baseは8390億パラメーター（トークン当たり390億を活性化）のスパースなMixture of Experts（MoE）モデルであり、事前学習の計算効率はBeam 1.0 Baseの2.03倍に達する。</li><li>基盤モデルはTrusted Access Program（TAP）経由の独自ライセンスで提供され、事後学習後の重みは顧客が所有する。完成版のBeam 2.0は来年初めにApache 2.0で公開される予定である。</li><li>併せて発表されたLaser Investigateは、複数エージェントによる盲検クロスチェックを備えたオンプレミス型のフォレンジック調査ツールであり、困難なDFIR課題で単一エージェントを21ポイント上回った。</li></ul>
+<p>Reflection AIは、ニューヨーク市に本社を置くスタートアップである。同社はこれまで、トークン効率に最適化したオープンソースの人工知能（AI）言語モデルの学習と公開で名を知られてきた。トークン効率とは、冗長さを抑え、それによってタスク完了にかかるコストを下げることである。同社は今回、モデルをさらにカスタマイズし、最終的に自ら所有したい企業や開発者に向けた新製品を発表した。</p>
+<p>同社はこの日、Beam 2.0 Baseを発表した。これは8390億パラメーターのスパースな専門家混合（Mixture of Experts、MoE）型の事前学習済み基盤モデルであり、トークン当たり390億パラメーターを活性化する。事前学習の計算効率はBeam 1.0 Baseの2倍である。さらに、多トークン予測により、強化学習（Reinforcement Learning、RL）と推論のロールアウトを30％から50％高速化する。</p>
+<p>ただし、モデルの重み（動作に必要な内部設定）は、Beam 1.0のようなApache 2.0ではなく、独自ライセンスの下で、ReflectionのTrusted Access Program（TAP）を通じてのみ提供される。Reflectionによれば、その理由は、アラインされていない事前学習済みモデルを公開することに固有のリスクがあるためである。こうしたモデルは、まだ指示に従うことが得意ではない。同社はなお、事後学習を終えた完成版のBeam 2.0モデルを、来年初めにApache 2.0のような許容的なライセンスで公開する計画である。</p>
+<p>Reflectionの事前学習研究責任者であるAlex Polozov氏は、発表に先立ちVentureBeatとの独占ビデオ通話インタビューで次のように述べた。「［Beam 2.0の］ベースモデルは、われわれが評価したベースモデルの中で、市場全体で見た最良のものである」。</p>
+<p>しかし、これを活用したい企業は、自社データまたは第三者のデータでさらに事後学習やファインチューニングを行わなければならない。求めるタスクで十分な性能を発揮させるためである。Polozov氏は次のように説明した。「ベースモデルの性質上、それらのすべては、ワークフローに組み込めるようになる前に事後学習されなければならない」。</p>
+<p>それでも、Reflectionがベースモデルを公開する意図は明確である。高度な企業AIチームに、独自のドメイン固有データに対する専用の中間学習を行うための、きれいな基盤を提供することである。対象となるデータの例は、金融記録や医薬品記録である。こうした深いカスタマイズは、モデルがすでに事後学習された後では実行が難しい。Reflectionによれば、企業がその工程を終えれば、生成されたモデルの重みを完全に所有できる。これは、競合他社との差別化につながる、社内のカスタムAI能力を構築したい企業にとって優れた道筋である。</p>
+<p>ベースモデルプログラムと併せて、同研究所はLaser Investigateも発表した。これは、従来のBeam 1.0モデルを活用する、オンプレミス型のマルチエージェント型サイバーセキュリティ・インシデント調査ハーネスである。</p>
+<p>この二つの発表は、大きな商業的勢いの直後に行われた。Reflectionは月曜日の早い段階で、数億ドル規模の受注を締結したと開示した。顧客名簿には、Fortune 500企業、スタートアップ、米国政府機関が含まれる。今回、Accenture Federal Servicesと英国の国民保健サービス（National Health Service、NHS）が新たに加わった。同研究所は、2027年第1四半期末までに総契約額を2倍にする見通しである。</p>
+<p>精査された企業に生の、アラインされていないベースの重みを提供する一方で、本番環境向けの防御型サイバーハーネスを出荷することで、Reflectionは米国のオープンウェイト・エコシステムの成熟を示している。</p>
+<h2>Beam 2.0 Baseの内側：アーキテクチャ、規模、効率の向上</h2>
+<p>高度な企業AIチームがなぜベースモデルを求めるのか、そしてReflectionがなぜその配布に異例の慎重さで臨むのかを理解するには、内部を見ることが役立つ。</p>
+<p>Beam 2.0は、Beam 1.0から大きく進化したアーキテクチャである。Beam 1.0は、Reflectionが2026年10月にApache 2.0ライセンスで公開したモデルであり、総パラメーター数は5010億、活性パラメーター数は230億であった。今月初めのReflectionの事前学習に関する技術開示によれば、Beam 2.0 Baseは総パラメーター数8390億、トークン当たりの活性パラメーター数390億まで拡大した。学習には30.7兆トークンが用いられ、コンテキスト長は32Kである。学習はReflectionのNvidia GB300クラスターで実施された。</p>
+<p>このアーキテクチャには、学習のすべてのフロップからより多くの知能を引き出すために設計された、複数の構造的な改良が組み込まれている。</p>
+<ul><li><strong>インターリーブ型アテンションを備えたスパースMoE：</strong> モデルは60層で構成される。局所的なアテンションと全体的なアテンションを交互に配置し、各トークンをMoE層ごとに256のエキスパートのうち8つに振り分ける。</li><li><strong>4ストリームの残差設計：</strong> Beam 1.0の単一の残差ストリームを、トークンごとに固定されたL2ノルムを用いる4つの残差ストリームに置き換えた。これにより、Reflectionのスケーリングラダー全体で計算効率が20％から25％向上した。追加されるパラメーターは0.1％未満である。</li><li><strong>GLAD-MTPヘッド：</strong> ベースの重みと並行して学習された多トークン予測ヘッドである。投機的デコーディングを加速し、RLのロールアウト生成を30％から50％高速化する。</li><li><strong>オプティマイザーとクラスターの安定性：</strong> AdamCオプティマイザーをMuonHに置き換えたことで、Reflectionはグローバルバッチサイズを5000万トークンから1億3400万トークンへ引き上げることができた。スケーリングテストにおける損失の急上昇は解消され、GB300クラスターのグッドプットはBeam 1.0の76.9％からBeam 2.0の92.4％へ向上した。</li></ul>
+<p>Reflectionによるトークナイザーに依存しない事前学習評価では、検証損失が測定された。測定はバイト当たりビット数で行われた。評価対象は、保持された非公開のコードリポジトリ、2026年11月以降のarXiv論文、最近のウェブエッセイである。Beam 2.0 Baseは検証損失0.3823ビット／バイトを達成した。Beam 1.0 Baseの0.3990から改善し、計算効率は2.03倍に向上した。Reflectionは学習コーパスも再調整した。プロジェクトレベルのコード依存関係グラフ、プルリクエスト、開発者の編集を取り入れた。その結果、キュレーションされた言語別検証セットにおいて、Beam 1.0 Baseと比べて多言語の計算効率が最大140％向上したと報告している。</p>
+<p>事前学習は完了し、モデルは中間学習を経た。Reflectionの研究者は現在、本格的な事後学習と強化学習を実行している。主要なRLの実行が終わる前からでも、チームは強い兆候を確認している。対象分野は、コーディング、企業の知識労働、エージェント型のツール利用、多言語タスク、サイバーセキュリティである。</p>
+<p>Reflectionの最高製品責任者（Chief Product Officer）であるVijay Patnaik氏は、同じ発表前インタビューでVentureBeatに次のように述べた。「モデルはまだ学習を終えておらず、大規模なRLの実行も経ていない。それでも、サイバーセキュリティのタスクでも強い性能を示す兆候がすでに出ている」。</p>
+<h2>企業がベースの重みを求める理由――そしてそのままでは使えない理由</h2>
+<p>オープンウェイトのチェックポイントをvLLMやSGLangに投入し、直ちにエージェントを接続することに慣れた技術リーダーにとって、ベースモデルには異なる考え方が必要である。事前学習済みのベースモデルは、指示に従うアシスタントではない。それはテキストの続きを予測する、生の統計エンジンである。</p>
+<p>Polozov氏はインタビューで次のように説明した。「事前学習は、その作業を通じてモデルに知識を持たせるための準備である。事後学習は、モデルが指示に従い、対話し、エージェント型のタスクを実行し、周囲のツールを使って世界と関わり、責任ある形でそれを行うようアラインされるように形作る」。</p>
+<p>事前学習と最終的なRLアラインメントの間にある、その中間段階こそが、価値の高い垂直化が起こる場所である。クオンツ金融、医薬品、防衛請負といった業界では、組織が大量の独自の機密データを保有している。公開ウェブのクロールには決して含まれないデータである。</p>
+<p>深いドメイン知識の注入は、通常、ベースの重みの直上で行われる中間学習の段階で起こる。すでに大量の事後学習を受けたモデルに対してこの工程を試みると、性能が低下したり、実行が極めて困難になったりする。</p>
+<p>Beam 2.0 Baseのライセンスを受けることで、社内に機械学習（Machine Learning、ML）研究チームを持つ企業は、8390億パラメーターのフロンティアモデルをゼロから事前学習するために必要な数千万ドルの費用と、数か月に及ぶクラスター運用を回避できる。同時に、中間学習、事後学習、評価指標に対する完全な管理権を保持できる。</p>
+<h2>ライセンス、知的財産の所有権、Trusted Accessという防護策</h2>
+<p>Beam 2.0 BaseをTrusted Access Programの背後に置くという決定は、2026年を通じてオープンウェイトの研究所を悩ませてきた疑問を直ちに呼び起こす。Reflectionはオープンソースから後退しているのか、という疑問である。</p>
+<p>経営陣は、生のベースチェックポイントと完成品との間に明確な線を引く。ベースモデルは安全面のアラインメントを一切受けていない。そのため、8390億パラメーターのフロンティアチェックポイントを公開することには、事後学習されアラインされたモデルを公開する場合とは異なる二重用途のリスクがある。ブリーフィングの後、ReflectionのチームメンバーであるAbby Reider氏は改めて次のように述べた。「これほど大規模なベースモデルを、事後学習やアラインメントの前に公開することには、異なる意味合いがある」。</p>
+<p>Patnaik氏は次のように述べた。「特定の能力には追加の配慮が必要である。だからこそ、われわれは、こうしたフロンティア能力やサイバーツールへのアクセスを、責任ある形でどのように提供すべきかを慎重に考えたい」。</p>
+<p>Reflectionの2トラックのライセンス戦略は次のとおりである。</p>
+<ol><li><strong>Beam 2.0 Base（ゲート付き／カスタムライセンス）：</strong> TAPに受け入れられた、精査済みの組織のみが利用できる。対象組織は、モデルを事後学習し安全にアラインできる社内AI研究人材を示さなければならない。重みは、ReflectionのOpen Safety Frameworkに基づく安全性レビューの後、来年初めに独自のカスタムライセンスで出荷される。その時期は、エンドツーエンドの完全版モデルの発売に合わせる。</li><li><strong>Beam 2.0 End-to-End（許容的なオープンウェイト）：</strong> Reflectionは、完全に学習されアラインされたBeam 2.0モデルを、Apache 2.0のような許容的なライセンスで公開する意向である。公開先にはHugging Faceも含まれる。これはBeam 1.0と同様である。</li></ol>
+<p>Patnaik氏は次のように明確にした。「われわれが公開する完全なエンドツーエンドモデル、すなわちBeam 2については、許容的なライセンスにする計画を維持している。それはApache 2.0である。ただし、発売日に近づいた時点で確認する。このベースモデルについては、Trusted Access Programを通じて公開されるものであり、カスタムライセンスが適用される。具体的には、このTrusted Access Programを経由する」。</p>
+<p>Polozov氏は、精査プロセスは、下流のアラインメントがReflectionの社内基準に合致することを確保するために設計されていると強調した。「ベースモデルの上に構築し、それを特化させるのであれば、われわれが自社の事後学習で行ってきたように、取り組むユースケースにおいてもモデルを責任ある形でアラインしてほしい。人材と知識があれば、それを行う大きな機会がある」。</p>
+<p>カスタムライセンスの基盤に計算資源を投資することに慎重な企業の法務・調達チームにとって重要な点がある。Patnaik氏は、Reflectionは顧客の特化した派生モデルに対する所有権を主張しないと確認した。</p>
+<p>同氏は次のように述べた。「事後学習後の重みは顧客が所有する。データは顧客のものであり、モデルの重みも顧客のものである。われわれが保持する知的財産（Intellectual Property、IP）はベースモデルであり、その重みは引き続きわれわれのIPである」。</p>
+<h2>Laser Investigate：オンプレミス型サイバーフォレンジックのための並列AIエージェント</h2>
+<p>Beam 2.0 Baseが2027年に向けた企業のAI研究所を対象とするのに対し、Reflectionの二つ目の発表は、直ちにTAPのプライベートアクセスとして出荷される。Laser Investigateは、同研究所にとってTAPにおける二つ目の防御型サイバーセキュリティツールである。一つ目はLaser Exposeである。これは、防御側が侵害前にシステムをテストできるよう支援するために2026年11月に発売された、自律型ペネトレーションテスト用ハーネスである。Laser Investigateは、その後の段階に対応する。インシデント後のデジタルフォレンジックとインシデント対応（Digital Forensics and Incident Response、DFIR）である。</p>
+<p>Beam 1.0を活用するLaser Investigateは、脆弱な単一エージェントのパターンを、協調する並列AI調査員のチームに置き換える。セキュリティチームが内部ログ、レジストリエントリ、パケットキャプチャをハーネスに入力すると、複数のエージェントが証拠を同時に分析する。一人の調査員がフォレンジックの問いに答えると、二人目の調査員が、一人目の作業を見ずに、生の記録に対してその発見を独立に検証する。Reflectionはこの手法を「盲検クロスチェック（blinded cross-checking）」と呼ぶ。</p>
+<p>すべての出力は、番号付きの出典証拠（特定のJSONLログ行やVPNセッション記録など）に直接リンクする。不一致は並べて明示され、証拠が不十分な場合は問いは未解決のまま残される。人間のアナリストは、結論を受け入れることも、却下することも、上書きすることもできる。システムは監査証跡のためにすべての判断を記録する。インシデント対応は従業員の認証情報や機密性の高い企業データに触れるため、ハーネスとBeam 1.0のいずれも完全にオンプレミスで動作する。認証は組織の既存のIDプロバイダーを通じて行われ、証拠がローカルの境界の外に出ることはない。</p>
+<p>Reflectionのベンチマークでは、Beam 1.0上のLaser Investigateと、Z.aiのGLM 5.3を実行する単一の素のMirrorエージェントが対決した。使用されたのは同じオフラインのフォレンジックツールキットであり、対象は合計57の目標を持つ9件の公開調査である。</p>
+<p>| ベンチマーク区分 | Laser Investigate（Beam 1.0） | 素のGLM 5.3エージェント | 差／効率 || --- | --- | --- | --- || 全体（57目標） | 77.2％ | 70.2％ | +7.0ポイント || 困難なDFIR（19目標） | 68.4％ | 47.4％ | +21.0ポイント || 技術（16目標） | 62.5％ | 62.5％ | 同点；1.3倍高速 || NISTリーケージ（22目標） | 95.5％（21/22） | 95.5％（21/22） | 同点；5.5倍低コスト |</p>
+<p>生の精度を超えて、Laser InvestigateはGLM 5.3と比べて誤答を全体で35％削減した（11件対17件）。フォレンジックにおいては、幻覚によるIPアドレスや誤って帰属されたユーザーアカウントが、修復作業全体を脱線させかねない。そのため、これは重要な指標である。35件の公開SIABench Alert Triageシナリオでは、94.3％の精度（35件中33件）を達成し、偽陽性はゼロであった。2件の合成インシデントテスト（APT29とBOTS v1）では、8人の調査員からなるチームが各ケースを5分未満で完了し、32問すべてに正しく答えた。</p>
+<h2>市場比較分析：2026年後半におけるBeam 2.0 Baseの位置付け</h2>
+<p>Reflectionの二つの発表は、ますます混み合い、哲学的に分裂したオープンウェイトの市場に投入される。過去数か月間、米国と中国の研究所はいずれも、2つの面でオープンモデルを積極的に推進してきた。フロンティア規模のMoEと、超効率的なローカルモデルである。同時に、アナリストが「ライセンスドリフト」と呼ぶ現象が市場を再形成した。複数のフラッグシップモデルが、純粋なMITやApache 2.0の条件から離れ、カスタムの商業的閾値へ移行した。</p>
+<p>以下は、2026年後半に企業が利用できる主要なオープンウェイトおよびカスタマイズ可能な代替モデルと、Beam 2.0 Baseとの比較である。</p>
+<p>| モデル／研究所 | 規模（総計／活性） | ベースの重みとライセンス | 主な企業適合性 || --- | --- | --- | --- || Beam 2.0 Base（Reflection AI） | 839B／39B MoE | ベース：ゲート付きカスタム（TAP）；完全版：Apache 2.0を計画 | 主権的な米国内中間学習とカスタムフロンティアの垂直化 || Inkling 2 Mini Base（Thinking Machines） | ローカル規模 | Hugging Faceで公開（Apache 2.0）＋Tinker API | アラインメント研究、LoRAファインチューニング、ノートパソコン／エッジ展開 || Muse Glimmer 1.5（Meta） | 30Bデンス | 完全版モデルApache 2.0；ローカルマルチモーダル | 単一GPUのオフラインコーディングとエージェント（RTX 4090/5090、M5 Max） || DeepSeek V4.1-Flash（DeepSeek） | 552B／8B～16B MoE | 完全版モデルMIT | 高スループット、低コストの推論とコーディングエージェント || Kimi K3.1 Pro（Moonshot AI） | 2.8T／104B MoE | カスタムKimi K3ライセンス；公開ベースチェックポイントなし | 大規模なマルチノードサーバークラスター（64台以上のアクセラレータ） |</p>
+<p>この競合マトリックスからは、3つの戦略的な差別化要因が際立つ。</p>
+<p><strong>フロンティアのベースウェイトの空白：</strong> Thinking Machines Labは12月11日、TinkerファインチューニングAPIと併せてInkling 2 Mini BaseをApache 2.0で公開し、開発者から称賛を集めた。しかし、そのチェックポイントは、フロンティア規模の企業推論ではなく、コンパクトなローカルデバイスのワークフローを対象とする。</p>
+<p>対照的に、Moonshot AIの2.8兆パラメーターのKimi K3.1 ProやAmazon Ergo（1.1兆）といった重量級の競合は、公開ベースチェックポイントを一切公開していない。そのため、Reflectionはベンチマークを行うためだけに「ベースリカバリー」のファインチューニングを行わなければならなかった。</p>
+<p>Reflectionは、まれなニッチを切り開いている。顧客所有の中間学習のために明示的に設計された、8390億パラメーターの米国製フロンティア・ベースチェックポイントである。</p>
+<p><strong>主権的な米国のオープンウェイト対中国の効率リーダー：</strong> 生のオープンウェイトのリーダーボードでは、中国の研究所が引き続き、能力とAPI価格の面で積極的なペースを設定している。具体的にはDeepSeek V4.1-Flash（MITライセンス）と、Terminal-Bench 4.0でオープンモデルをリードしたZ.aiのGLM 5.3である。</p>
+<p>しかし、規制を受ける西側企業、防衛請負業者、Accenture Federal ServicesやNHSのような公共部門の購入者は、中国由来の重みに対する厳格な調達禁止に直面することが多い。</p>
+<p>米国の研究所の中では、Metaの真新しいMuse Glimmer 1.5（12月18日にApache 2.0で公開）が単一GPUのローカルコーディングを支配する。しかし、幅広い世界知識では弱い（Artificial Analysisの知識ベンチマークで21％）。一方、Mistral 5はカスタムの収益閾値ライセンスを導入した。大規模なホスティング展開では、依然として法務レビューが必要である。</p>
+<p>Reflectionが計画するApache 2.0のエンドツーエンド公開は、実践的な企業展開支援と組み合わさり、西側の規制対象購入者に直接位置付けられる。</p>
+<p><strong>自己ホスティングの実証としてのサイバーフォレンジック：</strong> オープンウェイトモデルは、インシデント対応において不可欠であることをすでに証明している。2026年7月の侵入事件では、Hugging Faceは自己ホスティングのオープンウェイトモデル（GLM-5.2）に頼り、攻撃者のログを分析した。商用APIモデルが、硬直した安全フィルターのためにフォレンジックのプロンプトを拒否したためである。</p>
+<p>Laser Investigateは、まさにその現実を製品化したものである。オンプレミスの米国のオープンウェイトモデルと、盲検マルチエージェント検証、そしてReflectionが以前にオープンソース化したサイバー悪用プローブを組み合わせている。</p>
+<p>Patnaik氏は次のように指摘した。「現時点では、Fortune 500企業も、スタートアップも、米国政府機関も、すべてわれわれのモデルを積極的に利用している企業がある」。同氏は、Reflectionの差別化は、単に重みを出荷することではなく、顧客と直接協力してそれらを展開し運用することにあると強調した。</p>
+<h2>戦略的ガイダンス：企業リーダーはBeam 2.0とLaser Investigateをどう評価すべきか</h2>
+<p>最高技術責任者（Chief Technology Officer、CTO）、最高情報セキュリティ責任者（Chief Information Security Officer、CISO）、AIエンジニアリング責任者にとって、Reflectionの発表は万能のアップグレードではない。それは3つの異なる導入階層からなるメニューであり、それぞれに異なるインフラと人材の要件がある。</p>
+<p><strong>今すぐBeam 2.0 Baseに応募すべき組織とは？</strong></p>
+<p>TAPを通じて応募すべきなのは、すでに社内に事後学習とアラインメントのチームを抱え、マルチノードのGPU計算資源へのアクセスを維持し、独自のドメインコーパスを保有する組織に限る。8390億パラメーターのMoEモデルは、活性パラメーターが390億であっても、真剣なクラスター容量を必要とする。ドメインコーパスの例は、臨床試験データ、独自の取引シグナル、専門的な産業テレメトリであり、これらが専用の中間学習を正当化する。</p>
+<p>その基準を満たせば、Beam 2.0 Baseは、ゼロからの事前学習に5000万ドル以上を費やすことなく、真に独自の、顧客所有のフロンティアモデルを構築するまれな機会を提供する。TAPのカスタムライセンスに署名する前に、法務チームは、Reflectionが条件を確定した時点で、再配布、商業的サービング、安全監査に関する正確な義務を精査すべきである。</p>
+<p><strong>完全版Beam 2.0のApache 2.0公開を待つべき組織とは？</strong></p>
+<p>企業の大多数にとって（中規模のエンジニアリングチームやSaaS構築者を含む）、生のベースの重みから始めることは不要なオーバーヘッドである。</p>
+<p>Patnaik氏がインタビューで認めたように、ほとんどのチームは、来年初めのエンドツーエンドで事後学習されたBeam 2.0の公開を待ち、その上に軽量なファインチューニング、LoRA、または検索拡張生成（Retrieval-Augmented Generation、RAG）を適用することで、大幅に低いコストで強い性能を達成する。</p>
+<p>組織が現在、コーディングエージェントや企業の文書ワークフローのためにクローズドAPIに依存しているが、データレジデンシーと予測可能な自己ホスティングの経済性を必要とするなら、完全版Beam 2.0の発売を2027年第1四半期の評価ロードマップに載せるべきである。</p>
+<p><strong>直ちにLaser Investigateを試験導入すべき組織とは？</strong></p>
+<p>セキュリティオペレーションセンター（Security Operations Center、SOC）と企業のインシデント対応チーム（特に金融、医療、重要インフラ、政府分野）は、今すぐLaser InvestigateのTAPアクセスを評価すべきである。</p>
+<p>その最も強い価値提案は、困難なフォレンジックケースで単一のGLM 5.3エージェントを21ポイント上回ることだけではない。それは、オンプレミスのデータ主権、誤答を35％削減する盲検クロスチェック、そして人間のアナリストが数分ですべての主張を検証できる証拠レベルの出典提示の組み合わせである。</p>
+<p>本番環境への展開前に、CISOはLaser Investigateを、過去の、終了した社内インシデントログに対して実行すべきである。自社のセキュリティ境界の内側で、レイテンシ、偽陽性率、Beam 1.0のハードウェア要件（NVFP4で約353GBのGPUメモリ、すなわちNvidia B200／B300 GPUが4台、またはH100が8台）を検証するためである。</p>
+<p>Reflectionの最新の動きは、2027年に向かうより広い変化を浮き彫りにする。オープンウェイトAIは、もはや単なるコミュニティの科学プロジェクトでも、安価なAPIの代替でもない。</p>
+<p>ゲート付きの企業級ベースモデルプログラムと、重要度の高い防御ツールを組み合わせ、その両方を数億ドル規模の商業的受注で裏付けることで、Reflectionは賭けている。次世代の企業AIの勝者は、プロンプトだけでなく、重みそのものを所有する組織になる、という賭けである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-454.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">OpenAI、数学・チップ・ゲーム設計に強い新モデル「GPT-Ada」を発表 ― ただし新プログラム「Voyager」で選ばれた企業のみ利用可能</span><br><span class="rel-m">VentureBeat　登録 2026-12-22</span></span></a><a class="rel" href="article-453.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Anthropic、API価格据え置きでClaude Opus 5.6とSonnet 5.6を発表、Claude 3D Buildsと新たなマルチエージェント憲法も公開</span><br><span class="rel-m">VentureBeat　登録 2026-12-22</span></span></a><a class="rel" href="article-426.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">MetaのMuse Glimmer 1.5、32GBメモリのMacBook ProとハイエンドWindows PCにオフラインAIコーディングエージェントをもたらす</span><br><span class="rel-m">VentureBeat　登録 2026-12-21</span></span></a><a class="rel" href="article-403.html"><img src="images/403.jpg" alt="" loading="lazy"><span><span class="rel-t">Mistral 5がNanoとFlashで驚きを示す――前旗艦を11分の1から5分の2のサイズで上回り、Nanoは単一GPUで動作する</span><br><span class="rel-m">VentureBeat　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models">https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
