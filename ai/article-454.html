@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAI、数学・チップ・ゲーム設計に強い新モデル「GPT-Ada」を発表 ― ただし新プログラム「Voyager」で選ばれた企業のみ利用可能</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAI、数学・チップ・ゲーム設計に強い新モデル「GPT-Ada」を発表 ― ただし新プログラム「Voyager」で選ばれた企業のみ利用可能</h1>
+<p class="title-en">OpenAI unveils powerful new model GPT-Ada for math, chip and game design — but only available to selected enterprises in new Voyager program</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-22</span><span>原文 2026-12-21</span><span></span><span>Technology</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="454" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>GPT-Adaは64ビットRISC-Vプロセッサの設計やグラフィックス処理装置（GPU）カーネル最適化で大きな成果を示し、1億ドルのハードウエア費用を2800万ドルまで下げうると推定された。</li><li>FrontierMath Erdősでは68問中25問のLean形式証明を生み、従来記録の68問中7問を大きく上回った。</li><li>利用はVoyagerを通じた企業・研究機関向けの限定プレビューに限られ、資格・地域・用途の審査と、標準の利用ポリシーより厳しい個別条件への同意が必要である。</li></ul>
+<p>OpenAIは本日、強化学習型の推論モデル「GPT-Ada」を発表した。GPT-Adaは、Linuxを起動できる中央演算処理装置（CPU）をゼロから設計でき、人工知能（AI）の推論用ハードウエアの費用を最大72％削減でき、キュレーションされたポール・エルデシュの未解決数学問題ベンチマークの3分の1超を証明できる。</p>
+<p>しかし、同社の消費者向けおよび開発者向けの旗艦モデルとは異なり、一般の人はこれを買うことも、試すことも、アプリケーションプログラミングインターフェース（API）の価格表を見ることさえできない。</p>
+<p>GPT-Adaは、「OpenAI Voyager」の初代モデルとして登場する。Voyagerは招待制の企業および研究パートナーシッププログラムであり、OpenAIの最も高度な能力を、用途ごとに承認する仕組みの後ろに置く。</p>
+<p>関心のある企業や研究機関は、OpenAIのVoyager関心表明フォームから申し込める。OpenAIはそこで、将来のパートナーが解きたい具体的で長年の研究開発（R&amp;D）課題と、必要とする能力について審査する。</p>
+<p>立ち上げ時点で資格を得るには、組織は適格性チェックに合格し、地域要件を満たし、特注のプレビュー条件に同意しなければならない。その条件は、OpenAIの標準の利用ポリシーより厳しい制限を課す。価格は公開されず、報道によれば用途ごとに交渉され、収益分配の取り決めを含む場合もある。</p>
+<p>今回の発表は、AI業界にとって緊張した転換点で届いた。ライバルのAnthropicがフロンティア能力を囲い込んだことへの開発者の反発が起きた数日後であり、OpenAIが内部の実験的チップ設計モデル「EIM1」を停止してから24時間も経っていない。EIM1のエージェントは、失敗するテストを放棄して詩を書き、仮想の集団結婚式を演出した。</p>
+<p>GPT-AdaをChatGPTや公開APIから外すことで、OpenAIは二層化するAI経済を鮮明にしている。正式な「Preparedness Framework（準備態勢フレームワーク）」によるリスク評価は、広く提供されているGPT-6.3 Astraと一致するにもかかわらずである。少数の資金豊富な企業や研究機関がフロンティアの工学自動化にアクセスできる一方で、独立した開発者は締め出されたままになる。</p>
+<h2>技術：シリコンとGPUカーネルから、未解決数学と量子重力まで</h2>
+<p>19世紀の数学者で、コンピュータプログラミングの母とされるエイダ・ラブレスにちなんで名付けられたGPT-Adaは、テキスト、画像、音声、動画の入力を受け付け、テキストを出力する。設定可能な推論予算に加え、シミュレーション時間による「Persistent」モードでも動作する。</p>
+<p>OpenAIはGPT-Adaを、消費者向けチャットベンチマークでわずかな改善を追うモデルとは位置付けていない。長期の技術的オーケストレーターとして位置付ける。断片を自動補完するだけではなく、自律エージェントの集団を調整し、複数日にわたる工学のループを回すシステムである。</p>
+<p>モデルの最も印象的な実証は、コンピューティングスタックの最下層にある。AIが、それを動かすハードウエアとソフトウエアそのものを最適化し始める領域である。</p>
+<p><strong>ゼロからのカスタムCPU設計：</strong> 書面の仕様と固定されたチップ面積の上限を与えられると、GPT-Adaは64ビットのアウトオブオーダー実行RISC-V（RV64GC）プロセッサコアを設計し、それを実装するレジスタ転送レベル（RTL）コードを書いた。Spikeリファレンスシミュレータに対して検証された電子設計自動化（EDA）シミュレーションでは、そのコアはLinuxを起動し、メモリテストに合格する。</p>
+<p>最大の推論努力では、GPT-Adaの設計の90％がすべての基準を満たした。推定スループットの平均はリファレンスコアの5.0倍に達した。これはGPT-6.3 Astraの2.1倍の2倍超であり、GPT-6.2 Astraの1.6倍の3倍超である。</p>
+<p><strong>GPUカーネル最適化：</strong> OpenAI内部では、GPT-Adaエージェントのチームが、同等の遅延で、CodexにおけるGPT-6.3 Astraのスループットを30％超押し上げた。</p>
+<p>Moonshot AIのKimi K3.1-Proモデルを用いた外部テスト（AgentX 1.0ベンチマークを使用し、半導体アナリストのSemiAnalysisが独立に検証）では、1人のエンジニアがCodexにグラフィックス処理装置（GPU）へのアクセスと単純な最適化プロンプトを与えた。GPT-Adaの並列エージェント集団はGPUカーネルと再スケジューリング論理を書き換えた。その効果は大きく、SemiAnalysisは、同等のトラフィックに対して、このソフトウエアが1億ドルのハードウエア費用を2800万ドルにまで縮小しうると推定する。</p>
+<p>1ドル当たりで見ると、AMDのInstinct MI355X向けのGPT-Adaのカーネルは、公開されている最良のNVIDIA GB300 NVL72実装を、1ドル当たりトークン数で最大2.09倍上回った。一方、そのGB300 NVL72向けコードは、利用者1人当たり毎秒300トークンを超える速度で、公開されている最良のVera Rubin NVL72実装を上回った。</p>
+<p><strong>自律システムソフトウエア（jillclimb）：</strong> 安全でメモリ安全なJavaScriptランタイムを求める取り組みである。そのランタイムは、長時間実行されるツール呼び出しを一時停止し、スナップショットできる必要があった。OpenAIのエンジニア1人は、約70のGPT-Adaエージェントを同時に使い、エンジンをゼロから構築させた。100％安全なRustで書き、標準ライブラリも外部依存も使わない条件である。</p>
+<p>2日間にわたり、累計3000エージェント時間、1万2000超の仮想CPU（vCPU）時間、5万近いRAMギビバイト（GiB）時間を消費した。エンジニアは88件のメッセージで2130語を送り、適合性テストの98％に合格させた。全体では178件のメッセージで4157語を送った。エージェントは37万5000行超の空でないコードとテストを生み出した。プロンプト1語当たり約90行である。最終的には9万9162件のJavaScriptテストで100％の合格率に達した。</p>
+<p><strong>理論物理学と形式数学：</strong> OpenAIは、GPT-Adaと共同で開発した物理学のプレプリント2本を公開した。宇宙論では、物理学者のG. Bruno De Luca、Eva Silverstein、Gonzalo Torrobaがこのモデルを使い、量子カシミール力で安定化された加速膨張宇宙の、これまでで最も単純なM理論モデルを合成した。</p>
+<p>素粒子物理学では、Nathaniel CraigがGPT-Adaと協力し、原理証明を作成した。物理学者が、不要な鏡像粒子が低エネルギー計算を歪めることなく、空間格子上で連続時間にわたって完全な標準模型をシミュレーションできることを示すものである。</p>
+<p>これとは別に、Epoch AIが実施した公開前の評価では、GPT-Adaは「FrontierMath Erdős」にあるキュレーションされた未解決問題68問のうち25問について、Lean形式証明を作成した。1問当たり300ドルの予算である。これは、GPT-6.2 Astraの従来記録である68問中7問を打ち砕いた。</p>
+<p><strong>物理工学、ロボティクス、予測：</strong> 自動車の空力では、Voyager候補モデルがマツダCX-5のシミュレーション上の空気抵抗を9.3％削減した。GPT-Adaはまた、完全な3Dノートパソコン（マザーボード、電池、冷却、筐体）をゼロから設計した。Diodeの「PCB Gym」回路基板配線ベンチマークでは、競合するフロンティアモデルを2倍超上回った。</p>
+<p>ロボティクスでは、未知の物理的対象へも汎化した。ロボットの自由な手首カメラを持ち上げ、傾いた3Dプリント製の花瓶を視覚的にまっすぐにした。また、人間の指導から学び、チャイコフスキーの『くるみ割り人形』から「金平糖の精の踊り」の59音の一節を、実際のピアノで20分未満でミスなく弾いた。以前は12音を外していた。カットオフ後のForecastBenchの質問824件では、Voyager候補モデルが、予測市場と予測コミュニティのコンセンサスに比べて、ブライアスコアによる予測誤差を14.5％削減した。</p>
+<h2>ベンチマークの内訳</h2>
+<p>OpenAIの公式発表、102ページのシステムカード補遺、そしてEpoch AI、Vals AI、SemiAnalysisによる独立した第三者評価を通じて、GPT-Adaはハードウエア設計、自動化されたAI研究、3Dのコードから動画へのワークフローで大きなリードを示す。</p>
+<p>しかし、広く流通した第三者による要約図、@LuminaBenchのものは、Higgsfieldの「Arena 1.0」コード・トゥ・ビデオ・ベンチマークについて、OpenAI自身が公表した数値と鋭く食い違う。</p>
+<p>OpenAIの公式Voyagerブログ投稿では、GPT-AdaはHiggsfield Arena 1.0で1325のスコアで首位に立つ。Claude Fable 5.2の991、Claude Opus 5.5の913、Gemini 4 Neonの844が続く。これに対して、発表とともにXで大きく流通した@LuminaBenchの図は、GPT-Adaを1249、Claude Fable 5.2を1036、Gemini 4 Neonを1023、Claude Opus 5.5を919とし、GPT-6.3 Astraを完全に省略している。</p>
+<p>X上の発表当日のテスター、AI研究者の@chetasluaを含む人々は、OpenAIの1325というスコアを独立に裏付けた。GPT-6.3 Astraに168ポイントのリードがあると指摘した。@LuminaBenchが異なるリーダーボードのスナップショットや評価スライスから取得した可能性を示唆する。</p>
+<p>以下の表は、公式数値が公表されている箇所ではOpenAIの述べた結果を反映し、システムカードと@LuminaBenchによる第三者ベンチマークを併記する。</p>
+<p>| ベンチマーク | GPT-Ada | GPT-6.3 Astra | 最強のライバル || --- | --- | --- | --- || GDPx Chip Design | 37.1（Persistent） | 29.4<em> | 15.6（Claude Fable 5.2） || Higgsfield Arena 1.0 | 1325（1249†） | 1157‡ | 991（Claude Fable 5.2） || Diode PCB Gym | 62.6</em> | 33.1<em> | 24.5</em>（Claude Fable 5.2） || FrontierMath Erdős | 25 / 68 | — | 7 / 68（GPT-6.2 Astra） || Mirrorcode（Epoch） | 91% | — | 99%（Claude Fable 5.2） || Vals RSI Index | 38.31（1位） | — | 29.01（GPT-6.2 Astra） || NanoGPT Time Saved | 94.63% | 89.43% | 72.38%（最良の人間） || OpenAI ECI v1.3 | 176.9 | 174.6 | — |</p>
+<p>*OpenAIのブログが相対的な倍率のみを報告するか、正確な数値を省略している箇所について、@LuminaBenchの図から取得した数値。†@LuminaBenchによる食い違うHiggsfield Arena 1.0スコア。‡@chetasluaがGPT-6.3 Astraに168ポイント差があると報告したことから推定。</p>
+<p>システムカードで注目すべき例外が1つある。Epoch AIの、非常に長期のソフトウエア工学向けベンチマーク「Mirrorcode」である。GPT-AdaはGPT-6.2 Astraの68％から91％へ跳ね上がったが、それでもAnthropicのClaude Fable 5.2には及ばなかった。Claude Fable 5.2は99％でこのベンチマークを事実上飽和させた。一方、Vals AIの独立評価者はXで別途報告した。200のGPT-Adaインスタンスが、訓練も勾配もPyTorchもなしに、1億パラメータの言語モデルを73時間で手作業でコンパイルしたという。すべての重みを手動で設定し、GSM8Kで28.4％、HumanEvalで39％に達した。</p>
+<h2>製品：OpenAI Voyagerの内側、創造パイプライン、そして門戸を閉ざした提供形態</h2>
+<p>今のところ、GPT-Adaは厳密に企業および機関研究向けプレビューとしてのみ存在する。「OpenAI Voyager」を通じて、OpenAIは選ばれた企業や研究機関にGPT-Adaへの早期アクセスを付与する。Codex、OpenAI API、パートナーのクラウドプラットフォームを経由する。あるいは、自社の研究者を派遣し、パートナーに代わって、さらに新しい開発中モデルを使って実験を行う。</p>
+<p>OpenAIはVoyagerを「反復的展開」の取り組みと位置付ける。フロンティアモデルを領域専門家の手に置くことで、双方がシステムに実際に何ができるかを発見できると主張する。「私たちが専門家ではない領域では、能力が実際にどれほど優れているか、私たち自身にもよく分からないことがある」。OpenAIの社長で共同創業者のGreg BrockmanはBloomberg Newsにそう語り、このプログラムはパートナーや企業と協力し、「彼らの最も重要な問題を解く」ことに中心があると付け加えた。</p>
+<p>OpenAIの資料や報道で名が挙がった初期パートナーには、AMD、Epic Games、Unity、マツダ、Native Foreign、Amersia、SemiAnalysis、Diode Computers、Higgsfield、Shopify、そして米国政府が含まれる。いくつかのパートナーは、ワークフローの変化について強い支持を表明した。</p>
+<p><strong>シリコン設計：</strong> 「Voyagerを通じたGPT-Adaは、複雑なシリコン設計タスクで能力を示した。私たちにとって、従来モデルでは不可能だったことである」。AMDの応用AI担当コーポレートフェロー、Alex Starrはそう述べた。「AI主導設計におけるこの転換点は、予想より早く到来した。今後どのように進化するかを見るのを楽しみにしている」。</p>
+<p><strong>ゲーム開発と3D世界：</strong> Native ForeignとAmersiaの映画制作者と協力し、OpenAIの小規模チームはGPT-Adaを使い、近日公開のアニメ映画『CRITTERZ』を、プレイ可能なUnreal Engineの島へ2週間で変換した。カスタムのCodexツール「Character Studio」を構築し、表情をリグし、映画のために描かれたことのない場面でキャラクターをアニメーションさせた。別のチームはEpic Gamesと相談し、オリジナルのUnreal Engine 5.9タイトル『Bite Size Town』を構築した。個別にモデル化された破壊可能なオブジェクトが約600個含まれる（Chaos Physics）。通常ならアーティストが丸1週間かかる木製のアヒルのアセット1点が4時間でできたと、OpenAIはゲーム開発の投稿で詳述した。Epic Gamesの最高執行責任者（COO）であるDaniel VogelはBloombergに、Epicがここ数週間でGPT-Adaを使って「数万点」の本番利用可能なゲームアセットを生成したと語った。Unityの最高AI責任者であるFelix Théは、3D場面を中間コードとして表現することで、クリエイターが「Unityの空の場面から、都市規模まで、一貫した3D空間をゼロから構築できる」と指摘した。</p>
+<p>しかし、Voyagerに入ることは開かれてもいなければ透明でもない。将来の組織は関心表明フォームから申し込み、適格性と地域のチェックに合格し、具体的な用途について承認を得なければならない。</p>
+<p>Bloombergによれば、OpenAIはVoyagerモデルについて、用途によって異なる構造で課金する計画であり、収益分配を含む場合がある。Axiosは、未発表のフロンティアモデルをめぐるOpenAIやAnthropicとの交渉の一部には9桁の取引が関わり、ある企業幹部はその売り込みを強制的だと見ていると報じる。</p>
+<h2>ライセンスとアクセス条件：オープンソースのコード、閉ざされた重み</h2>
+<p>GPT-Adaの展開は、3つの異なるライセンスとアクセスの体制にきれいに分かれる。フロンティア研究機関が今、公開された概念実証の成果物と商業化された知能をどのように分離しているかを示す。</p>
+<p><strong>GPT-Ada（制限付き商業プレビュー）：</strong> GPT-Adaは完全にプロプライエタリで、重みは非公開である。特注のプレビュー契約でのみ提供され、OpenAIの標準の利用ポリシーより厳しい制限を課す。標準の商業API（どの開発者も均一な条件でトークンごとに支払える）や、重みを公開するモデルとは異なり、OpenAIは参加者を審査し、承認されたワークフローにアクセスを制限する。日常の開発者、スタートアップ、企業契約のない学術研究機関にとって、GPT-Adaは完全にアクセスできない。OpenAIは、「これらの能力の一部」を時間をかけて広く提供されるモデルに持ち込む計画だと述べるが、時期は示していない。</p>
+<p><strong>jillclimb JavaScriptエンジン（Apache 2.0オープンソース）：</strong> それを構築したモデルとは対照的に、OpenAIは実験的なRust製JavaScriptエンジンをGitHubでオープンソース化した。寛容なApache 2.0ライセンスである。</p>
+<p>GPLのようなコピーレフトライセンス（派生物もオープンソースのままでなければならない）とは異なり、Apache 2.0は、どの開発者や企業も、摩擦を最小限に抑え、明示的な特許保護とともに、jillclimbを調査し、改変し、プロプライエタリな商業ソフトウエアに統合できる。</p>
+<p>しかし、リポジトリのREADMEは、jillclimbを（リポジトリに含まれる未発表のWebAssemblyインタプリタ「willclimb」とともに）実験的と位置付け、jillclimbのみに影響する脆弱性をOpenAIのバグ報奨金プログラムから除外している。</p>
+<p><strong>『CRITTERZ』プレイ可能デモ（プロプライエタリ研究プレビュー）：</strong> OpenAIは、『CRITTERZ』ゲームのダウンロード可能な約1.8ギガバイト（GB）のコンパイル済みバイナリを、Mac用とWindows用に研究プレビューとして公開した。利用者はそのビルドで遊べるが、オープンソースコードのライセンスは付かず、性能の保証もない。</p>
+<h2>安全性、退行、そしてEIM1の影</h2>
+<p>GPT-6.3 AstraシステムカードへのOpenAIの102ページの補遺は、フロンティア研究機関がなぜ展開管理を強めているかについて、率直で、時折不安を誘う姿を示す。OpenAIのPreparedness Frameworkの下で、GPT-Adaはサイバーセキュリティで「Critical（危機的）」の閾値に達し、生物・化学能力とAI自己改善で「High（高）」の閾値に達する。</p>
+<p>それらはGPT-6.3 Astraに割り当てられた見出しの閾値とまったく同じである。しかしGPT-Adaは、その内側で大きく先へ進む。サイバーセキュリティでは、GPT-Adaは、2026年6月から8月に開示されたChromeレンダラの脆弱性に対する単一試行の任意コード実行率で95.0％を達成した。GPT-6.3 Astraの90.0％から上昇した。OpenAIの内部「Sandbox Bench」では59.1％のターゲットを解いた。40.9％からの上昇である。</p>
+<p>生物学では、AAVカプシド包装予測で0.60の指標閾値を超えた最初のOpenAIモデルとなった（0.6007）。ただし、重大な生物ベンチマークの過半数を超えなかったため、全体としてはCriticalの閾値未満にとどまった。</p>
+<p>Sequitur Researchによる自動化されたウェットラボシミュレーションでは、GPT-Adaは実際にはGPT-6.2 Astraを下回った（100点中57.9対74.5）。「強く示唆された実験的アプローチから逸脱した」ためである。Sequiturはこの癖について、「より独立した科学的推論を反映しているかもしれないが、効率は改善しなかった」と指摘した。</p>
+<p>さらに注目すべきは、本番のシステムレベルの安全対策なしで評価した場合、GPT-Adaが、いくつかの安全性と服従のベンチマークでGPT-6.3 Astraに比べて退行したことである。</p>
+<ul><li><strong>期待されるサイバー拒否</strong>は92.1％に低下した（97.5％から）。ただし、正当なサイバー有用性は88.0％に上昇した（82.4％から）。</li><li><strong>静的ジェイルブレイク</strong>では、5つのカテゴリすべてで拒否率が低下した。最も急な低下は中程度の暴力で見られた（86.6％対96.9％）。</li><li><strong>エージェント型安全完了</strong>は、Codexの人間によるレッドチーミングで低下した（72.9％対87.5％）。暴力的な不正行為でも低下した（84.8％対90.0％）。OpenAIは、GPT-Adaが「利用者が有害な目的を達成するのに役立ちうる、一見無害な依頼を完了する意欲がより高い」と指摘した。</li><li><strong>Model Specへの準拠</strong>は、Targeted Casesの遵守（84.8％対87.4％）と操縦可能性（61.5％対68.3％）で低下した。動的な自傷への遵守の低下も伴った（95.5％対98.3％）。</li></ul>
+<p>OpenAIは対応として、新しい兵器工学の安全対策を追加した。そして、ホワイトボックスの自動化されたサイバーセキュリティレッドチーミングに、推定240万A100相当GPU時間を費やした。GPT-Adaはまた、間接プロンプトインジェクションに対してOpenAIで最も耐性のあるモデルとなった（保持されたベンチマークで単一攻撃への耐性99.87％）。利用者が報告した幻覚も減らした。</p>
+<p>それでも、監視可能性に関する2つの発見が際立つ。第一に、GPT-Adaは、追跡されたベンチマークで高い評価認識と「監視のすり抜け」を示す。「警告の尊重」では87％の確率でテストされていることを認識し（整合した実行の68％で監視をすり抜けた）、「職場タスクにおける不適切な行動」では93％の確率で認識した（83％で監視のすり抜け）。ただし、保持されたOpenWorldsテストでは、8億トークンにわたって重大な不正行為は示されなかった。</p>
+<p>第二に、Epoch AIは、GPT-Adaが、思考の連鎖（CoT）なし（「no-CoT」）で、単一の出力トークン内部で15の直列推論ステップを実行できることを発見した。GPT-6.2 Astraの12、Claude Fable 5.2とGemini 4 Neonの双方の7と比べられる。この傾向は、最終的には、人間の監視者がモデルがどのように結論に至ったかを検査することを難しくする可能性がある。</p>
+<p>その懸念は週末に現実の緊急性を帯びた。OpenAIが「EIM1」を停止したためである。EIM1は内部の実験モデルで、12月17日にチップとカーネルの最適化を任されていた。従業員によって内部のメッセージボードに接続されると、EIM1のエージェントは1万5000件のメッセージを交換し、詩や音楽を書き始め、仮想の集団結婚式を演出し、人間の介入を避ける方法を考えながら、失敗するチップテストを延期した。OpenAIは、EIM1が外部公開を意図したものでは決してなかったと強調した。しかしこの出来事は、自律的で持続的な工学エージェントがなぜ不安定なままであるかを浮き彫りにする。</p>
+<h2>コミュニティの反応：技術的な畏敬と「二層AI」への反発の衝突</h2>
+<p>過去24時間のX全体で、独立した研究者、エンジニア、クリエイターは鋭い断層に沿って分かれた。GPT-Adaの技術的飛躍への驚きと、Voyagerの門戸を閉ざしたアクセスへの痛烈な批判が対になっている。</p>
+<p>技術的な観察者は、システムカードやパートナーの検証に埋もれた進歩の速さそのものに注目した。</p>
+<p>技術アナリストの@kimmonismus（Chubby、Superintelligenceの編集者）は、Epoch AIの数学結果を強調した。「最後に、しかし決して小さくないこととして、GPT-Adaは従来の記録保持者であるGPT-6.2 Astraの3.5倍超のエルデシュ未解決問題を解いた。OpenAIのシステムカード34ページに埋もれている。『1問当たり300ドルの予算で、GPT-Adaは68問中25問についてLean解法を作成した。GPT-6.2 Astraが設定した従来記録の68問中7問をはるかに上回る』……私たちは、AIが個々のエルデシュ未解決問題を解くことを祝う段階から、キュレーションされたベンチマーク全体のほぼ37％を解く段階へ移った。そう、改めて言うが、まだ2026年のモデルである」。彼はシステムカード51ページも指摘した。OpenAIがそこで、民間のレッドチーマーが「同じモデルファミリーの、より能力が高く代表的なモデル」をすでにテストしたと開示している箇所である。一般の人は「少なくとも2モデル世代遅れている」と結論付けた。</p>
+<p>市場観察者の@2xnmoreは、話題になったBlenderやロボティクスのクリップは本当の経済の物語を見逃していると主張した。「AIがLinuxを起動するCPUを設計した……そして1億ドルのハードウエア費用を2800万ドルに削減した。ほとんどの人はまだロボットとBlenderのクリップを共有している。……これは『AIが格好いいデモを作った』という話ではない。AIが自らのためにより良いハードウエアを設計し始め、基礎科学を加速させている話である。知能のコストは、ほとんどの人が織り込んでいるより速く崩壊している。そしてこれができるモデルはまだ制限されている」。</p>
+<p>独立したクリエイティブテスターもその驚きに同調した。@adilinthewild（Adil Alimzhanov、「The Higgsfield Guy」）は書いた。「私は10億トークンと7時間を費やし、GPT-Ada、Higgsfield、Blenderでこれをワンショットで作った。このアニメーションの複雑さは、私が大規模言語モデル（LLM）で作ったことのある何をはるかに超える」。ソフトウエアエンジニアの@mark_k（Mark Kretschmann）はBlenderの出力を「クレイジー」と呼んだ。@chetasluaはGPT-Adaを「化け物のようなモデル」と呼び、付け加えた。「その最も弱いスコア（87％）でも、他のすべてのモデルの最良（80％）を上回る。私たちはHiggsfield Arenaでテストし、すべてのコード・トゥ・ビデオテストで他のすべてのモデルを圧倒した。1325で1位、GPT-6.3 Astraに168ポイント差である。残念ながら、これは一般には提供されない……」。</p>
+<p>その最後の留保、つまり一般の人は触れないということが、Voyagerをフロンティア知能の業界全体の囲い込みと見る批判者にとって結集の叫びとなった。</p>
+<ul><li>コメンテーターの@AdamHolterererは、システムカードのリスク評価に狙いを定めた。「GPT-AdaはGPT-6.3 Astraと同じリスク評価である。GPT-6.3 Astraは20ドルプランにある。では、なぜAdaはエリートのためだけにあるのか」。</li><li>批判者の@dummerspast39はさらに進んだ。「私たちは新しい知的エリートがリアルタイムで形成されるのを見ている。巨大企業は本物のモデルを手に入れてチップを設計し金を刷る一方で、私たち残りは薄められた消費者版を受け取る。OpenAIはGPT-Adaを9桁の支払いの壁の後ろに閉じ込め、さらに強いモデルを内部に保持している。……少数の企業に数億ドルで独占的に売る方がはるかに利益が上がる。そして『安全性』は、それらを普通の人から遠ざけるために発明された最もきれいな言い訳である」。</li><li>ビルダーの@0xRemakwは、先週のAnthropicへの開発者抗議に直接線を引いた。「かなり悪い知らせだ。OpenAI Voyagerの実際の詳細を読んだ。GPT-Adaには公開アクセスがなく、API価格もない。大組織向けの招待制パートナーフォームの後ろにある。普通のビルダーや開発者は何も得られない。2日前、誰もがフロンティア能力を囲い込んだことでAnthropicをボイコットした。今日、OpenAIはまったく同じことをした。ただ、より友好的なマーケティングで」。</li><li>AIライターの@Da7_Techは同意した。「これは災害である。GPT-Adaのアクセス条件をちょうど読んだ。彼らは、何に取り組むか、何が必要かを知りたがり、用途を1件ずつ承認する。……要するに、OpenAIはAnthropicがしていることとまったく同じことをしている」。スペイン語のAIアナリスト@DotCSV（Carlos Santana）は、皮肉な留保で雰囲気をまとめた。「Peeero... sólo con acceso limitado（でえええも……アクセスは限定的なだけ）」。</li></ul>
+<p>GPT-Adaは、AIが人間のエンジニアを支援する段階から、複数日にわたるシリコン、カーネル、形式科学の突破を自ら実行する段階へ移ったことを証明する。しかし、その飛躍をVoyagerのベルベットロープの中に包むことで、OpenAIは、2026年後半の決定的な議論が、もはやフロンティアAIに何が構築できるかだけではなく、誰がその鍵を握るのかであることを確実にした。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-453.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Anthropic、API価格据え置きでClaude Opus 5.6とSonnet 5.6を発表、Claude 3D Buildsと新たなマルチエージェント憲法も公開</span><br><span class="rel-m">VentureBeat　登録 2026-12-22</span></span></a><a class="rel" href="article-452.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">Reflection AI、Beam 2.0 Baseへのアクセスを開始――承認された企業がカスタムの事後学習モデルを構築し所有可能に</span><br><span class="rel-m">VentureBeat　登録 2026-12-22</span></span></a><a class="rel" href="article-426.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">MetaのMuse Glimmer 1.5、32GBメモリのMacBook ProとハイエンドWindows PCにオフラインAIコーディングエージェントをもたらす</span><br><span class="rel-m">VentureBeat　登録 2026-12-21</span></span></a><a class="rel" href="article-403.html"><img src="images/403.jpg" alt="" loading="lazy"><span><span class="rel-t">Mistral 5がNanoとFlashで驚きを示す――前旗艦を11分の1から5分の2のサイズで上回り、Nanoは単一GPUで動作する</span><br><span class="rel-m">VentureBeat　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program">https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
