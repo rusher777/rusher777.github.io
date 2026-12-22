@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>死地にあって――サイバー攻撃の包囲下で州政府を持ちこたえさせる</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>死地にあって――サイバー攻撃の包囲下で州政府を持ちこたえさせる</h1>
+<p class="title-en">On Desperate Ground: Keeping States Standing Under Cyber Siege</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-23</span><span>原文 2026-12-22</span><span>Kathleen Lord Fallon</span><span>Defense and Security Department</span></div>
+<img class="hero" src="images/398.jpg" alt="死地にあって――サイバー攻撃の包囲下で州政府を持ちこたえさせる">
+<button class="fav-btn fav-btn-text" type="button" data-id="398" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>17を超える州で失業給付が利用できなくなるなど、州行政インフラへのサイバー攻撃が常態化し、州はほぼ独力での対応を余儀なくされている</li><li>MS-ISACは2025年の連邦資金打ち切りで利用が21州・5,618組織に縮小した。年間2,700万ドルの資金復活が求められ、上院は5,000万ドルへの増額法案を提出した</li><li>相互援助協定（EMAC）による州兵サイバー部隊の融通と、スタッフォード法に基づく大統領の緊急事態宣言が、州の能力を超えた場合の備えとして提言される</li></ul>
+<h2>死地にあって――サイバー攻撃の包囲下で州政府を持ちこたえさせる</h2>
+<p>論評キャスリーン・ロード・ファロン2026年12月22日掲載防衛・安全保障部門</p>
+<p>今月初め、17を超える州で住民が州の失業給付を利用できなくなった。連邦・州・地方政府は、米国民の日常生活を支える行政インフラに対するサイバー攻撃を、ほぼ絶え間なく受けている。ハッカーは、州の失業保険関連サイト、医療保険取引所、決済システム、州政府機関や市町村の行政組織を標的とした。攻撃を受けた州機関の一部は、その対応として一時的にサービスを停止した。テクノロジー、政府、市民社会の各分野の指導者たちは、この猛攻が、少なくとも当面は新たな常態となる可能性が高いと警告している。連邦政府のサイバーセキュリティ分野で指導体制と対応能力が弱まるなか、容赦ない攻撃が続き、州はほぼ独力で危機に立ち向かうことを余儀なくされている。州は攻撃をしのいでいるが、行政システムの混乱が続き、銀行、病院、食料品店など民間部門の組織への攻撃も重なれば、州政府の対応能力はたちまち限界を超えかねない。</p>
+<p>州が一息つき、今後の攻撃に対する防御を強化するための時間と資源を確保するには、次の三つの措置が有効である。</p>
+<ol><li>議会は、多州間情報共有・分析センター（MS-ISAC）への資金を直ちに復活させ、すべての州と準州、さらに数千の地方自治体が、サイバーセキュリティとサイバー防衛に関する支援や資源を無償で利用できるようにできる。</li></ol>
+<ol><li>州は相互援助協定を発動できる。協定がない場合は新たに締結し、攻撃が発生した際に州兵のサイバー部隊やインシデント対応要員を相互に派遣できる。</li></ol>
+<ol><li>州の対応能力が限界を超えた場合、大統領はスタッフォード法に基づく緊急事態を宣言し、サイバー攻撃の被害を受けた州政府に資源を迅速に投入し、調整面の支援を強化できる。</li></ol>
+<p>孫子は軍の指導者に、「包囲された地では策を練り、死地では戦え」と説いた。サイバー攻撃に耐えている州政府は死地にある。他の州も包囲地に置かれ、猶予は長くない。攻撃前に州が自らを守り、攻撃が始まってから対処する能力が試されており、連邦政府でさえ自らのサービスを維持するのに苦慮している。各州は防衛態勢を整えつつあり、FBI、サイバーセキュリティ・インフラセキュリティ庁（CISA）、情報機関も、自らのシステムへの攻撃を防ぎながら現場で対応にあたっている。それでも、サイバー攻撃の頻発は人々に不安を広げている。不安がパニックに変わる前に、連邦・州の指導者は協力し、州政府と地方政府が行政インフラを守り、攻撃から迅速に復旧するために必要な資源、ツール、被害軽減策を確保すべきである。</p>
+<h4>議会はMS-ISACへの資金を復活させることができる</h4>
+<p>MS-ISACは、米国の州、地方、部族、準州の各政府がサイバー脅威を防止・検知し、対応・復旧するのを支援するサイバーセキュリティの協力組織である。2025年に連邦資金が突然打ち切られるまで、MS-ISACは50州すべてと6準州、さらに18,000を超える地方自治体や組織に、こうしたサービスを無償で提供していた。現在、MS-ISACは利用料を負担できる州に限り、サブスクリプション方式でサービスを提供している。2026年6月時点で利用できるのは、21州、2準州、5,618の地方自治体・管轄機関および組織にとどまる。</p>
+<p>MS-ISACへの資金復活は、現場の支援となるだけでなく、長期的な戦略面・経済面でも合理的である。2026年、米国で発生したデータ侵害1件あたりの平均損失額は1,150万ドルに上った。州政府や議会の超党派の指導者たちは、MS-ISACへの年間2,700万ドルの資金を復活させるよう求めている。上院は2026年6月、資金を復活させ、年間5,000万ドルに増額する法案を提出した。MS-ISACへの資金が復活すれば、すべての州、地方自治体、部族、準州に加え、中小企業などの組織も、その資源を無償で利用できるようになる。資源には、脅威インテリジェンスと分析、サイバーセキュリティ監視、サイバー攻撃を防御し対応するためのツールやサービスが含まれる。とりわけ重要なのは、州がMS-ISACを全面的に利用できるようになれば、州や地方自治体から連邦政府へ情報を集約する中核的な窓口も復活することだ。これにより、サイバー攻撃をめぐるより広範な傾向や脅威の把握が進み、連邦法執行機関やサイバー防衛担当者に貴重な情報と資源がもたらされ、対応時間の短縮にもつながる。</p>
+<h4>州は相互援助協定を発動できる</h4>
+<p>50州すべてが、緊急事態管理援助協定（EMAC）への加盟を認める法律を制定している。また、州の緊急事態宣言を要するには至らないサイバー事案に対応するため、州間協定を結んでいる州もある。EMACでは、州知事が緊急事態を宣言すると、被災州は他州にサイバーセキュリティ支援や州兵のサイバー部隊を要請できる。州は動員に先立ち、提供する資源、任務、費用について合意する。州内相互援助協定を設けている州もあり、サイバー攻撃への地方の対応能力が限界を超えた場合、地方自治体がこれを発動できる。</p>
+<p>相互援助協定があれば、連邦政府のサイバーセキュリティ分野の指導体制、人員、予算が縮小しているなかでも、州は連邦政府を介さず、自らの行政系サイバーインフラを防御するための支援、人員、資源を迅速に融通し合える。州が緊急事態を宣言した後、サイバーセキュリティ対応能力を最も速く補強する手段は相互援助である。任務、費用、動員の枠組みが事前に整っているからだ。サイバー事案に関する協定をまだ締結していない州は、今すぐ締結すべきである。独自の州兵サイバー部隊を持たない州は、部隊を保有する州と連携し、自州の部隊創設を目指すべきだ。支援の条件を交渉するのは攻撃の最中ではなく、攻撃が起きる前である。</p>
+<h4>大統領はスタッフォード法に基づく緊急事態を宣言できる</h4>
+<p>ホワイトハウスが連邦政府の支援が必要だと判断した場合、大統領は州の要請を受けて、または自らの発意で緊急事態を宣言する権限を持つ。正式には1974年災害救援法と呼ばれるスタッフォード法をサイバー攻撃への対応に発動できるかどうかは、長年議論の対象となってきた。同法の「大規模災害」の定義にサイバー攻撃を含めるよう改正を求める声も、これまで議会に受け入れられていない。スタッフォード法に基づくサイバー攻撃の緊急事態宣言は、行政インフラへの攻撃の影響を受けている州に、資源や支援を提供するために活用できる。同法は緊急事態を、「大統領が、人命を救い、財産ならびに公衆衛生と安全を守り、または米国内のいずれかの地域における大惨事の脅威を軽減・回避するため、州および地方の取り組みと能力を補う連邦政府の支援が必要だと判断する、あらゆる事態または状況」と定義している。州政府に対するサイバー攻撃の緊急性を踏まえれば、州を支援する方向で法律を解釈するには、相応に高いリスクを許容する必要がある。議会は、現代技術がもたらす甚大な被害や混乱に対応できるよう、スタッフォード法の適用範囲を拡大すべきである。</p>
+<p>事態が州の対応能力を超え、州だけでは対処しきれない場合、州は大統領に緊急事態宣言を要請できる。州が要請を行う際には、事案が州政府と地方政府の能力・資源を超えていることを示さなければならない。州がなお満たせていないニーズは、知事または部族政府の最高行政責任者による要請を通じて、州レベルで評価される。緊急事態宣言の後も、州は連邦政府と対応の責任を分担し、自らの緊急対応計画を発動して資源を投入するとともに、連邦政府の支援を活用する。</p>
+<p>一方、緊急事態の対象分野を連邦政府が所管している場合は、州からの要請がなくても連邦政府が緊急事態を宣言できる。最近のサイバー攻撃が外国の敵対勢力またはその代理勢力によるものであれば、連邦政府は州を防御・支援する第一義的な責任と権限を持ち、国家を守るために攻勢に出る責任も担う。大統領が自ら緊急事態宣言を行う場合、可能であれば知事と協議すればよい。スタッフォード法は大統領の単独行動を認めているが、自らの緊急対応と復旧のニーズを判断するうえでは、州が最も適した立場にある。大統領が単独で行動するのは、州が十分な速さで支援を要請できない場合に限るべきであり、それ以外の場合は、州主導の危機対応に取って代わるのではなく、それを可能にすべきである。</p>
+<h4>死地では戦え</h4>
+<p>攻撃を受けている州政府はすでに死地にある。州は、他州やMS-ISAC、必要に応じて連邦政府と連携しながら、自らのインフラをサイバー攻撃から守るために戦わなければならない。それ以外の州政府も計画を立てる必要がある。攻撃に備え、地域のパートナー、企業、連邦政府、MS-ISAC、市民と協力すべきである。連邦政府は、攻撃者に代償を負わせることも含め、州が自らを防衛できるよう、あらゆる機会を活用して後押しし、支援すべきだ。包囲戦はいずれ終わる。資金が確保されたMS-ISACの支援を受け、大統領の緊急権限に裏打ちされた州主導のサイバーセキュリティ協力こそが、今そして将来にわたり州政府を持ちこたえさせる最善の道である。</p>
+<p><em>このテーマについてさらに学びたい方は、CSISのエグゼクティブ教育講座『Decoding D.C.: Policy, Power, and People』もご覧いただきたい。</em></p>
+<p><em>キャスリーン・ロード・ファロンは、ワシントンD.C.の戦略国際問題研究所（CSIS）防衛・安全保障部門のミリタリー・フェローである。ここに示された見解は筆者自身のものであり、米国沿岸警備隊の公式見解、あるいは同隊の見解を反映したものと解釈されるべきではない。</em></p>
+<p>概要：州政府は、行政サービスを妨害し、収束の兆しもない前例のないサイバー攻撃に直面している。州政府、議会、ホワイトハウスは、攻撃を食い止めるため三つの措置を講じるべきである。更新：2026-12-22T09:14:00-0500</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-351.html"><img src="images/351.jpg" alt="" loading="lazy"><span><span class="rel-t">ロシアの破壊工作の内幕：プーチンの情報機関はいかにNATOとの戦争を繰り広げているのか</span><br><span class="rel-m">CSIS　登録 2026-12-20</span></span></a><a class="rel" href="article-320.html"><img src="images/320.jpg" alt="" loading="lazy"><span><span class="rel-t">長期化する不均衡――軸の狂った世界を航行する</span><br><span class="rel-m">CSIS　登録 2026-12-18</span></span></a><a class="rel" href="article-396.html"><img src="images/396.jpg" alt="" loading="lazy"><span><span class="rel-t">プルヴァ・イスクラ爆発を受け、西側はロシアと対峙すべきだ</span><br><span class="rel-m">CSIS　登録 2026-12-23</span></span></a><a class="rel" href="article-397.html"><img src="images/397.jpg" alt="" loading="lazy"><span><span class="rel-t">東南アジアで米国の半導体規制の効果を最大化する</span><br><span class="rel-m">CSIS　登録 2026-12-23</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/desperate-ground-keeping-states-standing-under-cyber-siege">https://www.csis.org/analysis/desperate-ground-keeping-states-standing-under-cyber-siege</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
