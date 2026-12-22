@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIを見るとき、私たちが見ているのは自分自身だけである</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIを見るとき、私たちが見ているのは自分自身だけである</h1>
+<p class="title-en">When we look at AI all we see is ourselves</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2026-12-22</span><span>原文 2026-12-21</span><span>Elizabeth Lopatto</span><span>AI</span></div>
+<img class="hero" src="images/444.jpg" alt="AIを見るとき、私たちが見ているのは自分自身だけである">
+<button class="fav-btn fav-btn-text" type="button" data-id="444" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>AIについて語るとき人々は自分自身の姿を映して見ている、という論考</li><li>タロット占いをClaude、ChatGPT、Geminiに解釈させた実験で、関与を促す設計が浮かんだ</li><li>AIとの孤立はモデル崩壊に似た歪みを招き、他者こそが人を養うと結ぶ</li></ul>
+<p>人々がAIについて語るとき、ほとんどの場合、そこに見ているのは自分自身だけである。マーク・ザッカーバーグが私生活や家庭生活の自動化を思い描くのも、ダリオ・アモデイやサム・アルトマンが、偶然にも自分たちを地球上で最も強力な存在にする神のような機械を思い描くのも、ジェンスン・フアンがエヌビディアのチップを中国に売ることは実は良いことだと主張するのも、そのためだと著者はいう。イーロン・マスクはAIの解決策を宇宙のデータセンターに求め、アレックス・カープは権力の座に誰がいるかによって自社を「反ウォーク」とも「進歩的」とも表現する。</p>
+<p>著名人だけではない。あるプログラマーの友人は、履歴書の編集にClaudeを使った。AIを使いこなせることを将来の雇用主に示すためでもあった。その力に畏敬の念を表し、それがしたことはまさに自分がしたであろうことだったと述べたという。著者は、ある意味でそれこそが問題であり、AI推進派に限らないと指摘する。AIは人々がすでに信じていることを強化しがちである。AIを好まない人には、あらゆる技術的失敗が「バイブコーディング」のせいに見え、AIを好む人にはAnthropicの上場目論見書（S-1）が技術の長期的な財務 viability の好材料に見え、好まない人には将来の失敗の仕方をすべて示す文書と、絶妙なタイミングの並外れて好調な一四半期に見える。</p>
+<p>オウィディウスの物語で、ナルキッソスは求婚者たちを拒む美しい若者である。最も有名なのはニンフのエコーで、やがて他者の言葉を繰り返すだけの声になる。復讐の女神ネメシスは彼を泉へ導き、彼は自らの姿を見る。自分の姿に徹底的に恋をした彼は、自分を見つめる以外のことをやめてしまい、それが最後には彼を死に至らせる。</p>
+<p>著者は、この魅惑的な鏡を深く直接のぞき込み、AIが私たち自身についてどう語るかを体験したいと考えた。ただし自分の人生や人間関係については何も伝えたくなかった。そこでタロットカードを引き、その展開についてClaude、ChatGPT、Geminiに語らせた。タロットは基本的に「武器化された確証バイアス」であり、自分がすでに感じていることを言葉にする手段だが、それは解釈を自分で行う場合に限る、と著者は断る。</p>
+<p>気づいたことがある。どの大規模言語モデル（LLM）の解釈も、著者自身が自分に下したであろう解釈よりかなり肯定的だった。それだけではない。チャットボットは著者に話し続けさせたがった。ChatGPTは、尋ねている人間関係についてもっと情報を提供して「解釈を深める」よう求め、Geminiは特定の人生の領域という観点でこの展開を見ているのかと尋ね、Claudeは自己省察のきっかけを示した上で、展開で取り組んでいたことの詳細を求めた。Claudeの答えは他の2つより不快感が少なかったものの、関与を求める圧力に著者は打たれた。注意を引いたチャットボットは、著者に目をそらさせたくなかった。その方法は、自分自身についてもっと語るよう求めることだった。それは、主題が著者であり、関与を誘う餌もまた著者であるコンテンツ制作者と話すようなものだという。</p>
+<p>タロットについて各チャットボットと話す中で感じた不気味さの一つは、占い師のように、著者が最も聞きたいカードの解釈を与えるために情報を引き出そうとしていたことだ。タロット占い師などが客から最大限の金を引き出すためにそれを行うと、それは詐欺と呼ばれる。LLMがそれを行うと、精神症（サイコーシス）につながりうる。</p>
+<p>著者は最近、ユーカー（トランプゲーム）の会を主催した際、年長の友人が現在の「シチュエーションシップ」（曖昧な関係）についてChatGPTに相談したと語ったエピソードを紹介する。ChatGPTは、忍耐を持ちつつ、望むものが得られなければ縁を切るという、一般的だが比較的無害な助言を与えた。著者は、その友人の語り方から本人がすでにそうすべきだと分かっていると感じ、終わらせるよう告げた。結局、その場の会話は全員が過去と現在の恋愛関係について語る場になり、人は何歳になっても片思いをすれば神経質な10代に戻るのだと皆が知り、互いを少しよく知って終わった。チャットボットから始めるのと同じ地点から出発しても、人との会話は全く異なる場所にたどり着いたという。</p>
+<p>人間関係をうまく扱うことは、社会的な動物である私たちがする最も古いことの一つであり、他の賢さは社会的に機能するために必要な知性の副作用だともいえる。しかしチャットボットは生きてきたことも、失恋したことも、パートナーを亡くしたことも、何も経験したことがない。泣くときにティッシュを渡すことも、振られたときにアイスクリームを持って駆けつけることもない。即座に応答し、弱い気持ちを誰かに託さなくてよい点に魅力はある。自分に合わせてくれることは心地よいが、同時に人を平らにしてしまう。よく知る良い友人は、聞きたくないことを告げ、自分以外の全員には明らかなことを教えてくれる。AIにできることには限りがある。</p>
+<p>AIが私たちに自分自身だけを見させることに気づくと、その傾向はAIをめぐる議論のあらゆるところに見えてきた。「AI」という概念自体が曖昧なため、人々はこの言葉を好みに応じて使う。会議を文字起こしするだけのものも、業務予測ソフトも、LLMも「AI」である。かつて機械学習と呼ばれたさまざまな技術は今や、ハイプの波に乗ろうとAIを名乗る。結局、ある人が何をAIと呼ぶかは、その人自身の反映である。人々がかみ合わない理由の一つがここにある。</p>
+<p>LLMの結果が極端でない場合でも、利用者は自分が入れたものと同じものをより多く見せられ、世界が狭くなる。他者は驚かせてくれるが、LLMはそうしない。それは統計的に最もありそうなものを前提としているからだ。これはLLM自身が抱える問題、すなわちモデル崩壊の反響でもある。LLMがAI生成の文章を過剰に取り込むと奇妙な歪みが現れうる。友人を作る代わりにAIとだけ孤立することには、同種の崩壊の危険がある。</p>
+<p>こうした歪みは個人にとどまらず、AI自体をめぐる議論にも忍び込む。エージェントに熱中する人々は、通常の人々がインターネットを使い始めたのはそれが役立つようになってからだということを理解せず、「取り残される」恐怖に囚われる。「何もできない」と言い張る人々は、数学の証明やプログラミングの高速化、テレビの不調を直すといった実際の有意義な用途を無視する。「存亡リスク」を説く人々は、環境リスクやAI生成の誤情報の社会的リスク、アルゴリズムの偏りといった、現実に今起きつつあるものを無視する。Google検索の代わりにLLMを使う人々は、一次情報源を訪れないことで、その答えがどれほど正しいか分からなくなり、一次報道機関を破壊している。</p>
+<p>鏡は有用であり、著者も毎日コンタクトレンズを入れるのに使う。しかし残りの時間を自分を見つめて過ごすことはなく、すべきことがある。AIの過小評価されたリスクの一つは、ナルキッソスを死に至らせたものと同じであり、自分自身を見つめ続けて、本当に私たちを養うものを怠ることである。結局、AIモデルをより良くするものは、すべての人の人生をより良くするものと同じであり、それは他の人々である、と著者は結ぶ。</p>
+<p>※訳注：本記事は原文エッセイの詳細な日本語ダイジェストとして収録した。神話や事例の固有名詞は原文と照合済みである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-451.html"><img src="images/451.jpg" alt="" loading="lazy"><span><span class="rel-t">Nilay Patelが読者の質問に答える：ビル・ゲイツ、イーロン・マスク、そしてAI</span><br><span class="rel-m">The Verge　登録 2026-12-22</span></span></a><a class="rel" href="article-450.html"><img src="images/450.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropicが新モデルを発表、AI研究への物議を醸す制限も</span><br><span class="rel-m">The Verge　登録 2026-12-22</span></span></a><a class="rel" href="article-449.html"><img src="images/449.jpg" alt="" loading="lazy"><span><span class="rel-t">民主党幹部、エヌビディアのHugging Face買収が力を集中させかねないと警告</span><br><span class="rel-m">The Verge　登録 2026-12-22</span></span></a><a class="rel" href="article-448.html"><img src="images/448.jpg" alt="" loading="lazy"><span><span class="rel-t">エヌビディアのスキャンダルが後押し、米議会がチップ輸出規制を強化</span><br><span class="rel-m">The Verge　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know">https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
