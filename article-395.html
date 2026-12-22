@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>X-BAT垂直離着陸ステルス無人機のエンジン試験、重要な設計上の特徴が明らかに</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>X-BAT垂直離着陸ステルス無人機のエンジン試験、重要な設計上の特徴が明らかに</h1>
+<p class="title-en">X-BAT VTOL Stealth Drone’s Engine Test Shows Crucial Design Feature</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-23</span><span>原文 2026-12-22</span><span>Joseph Trevithick</span><span>news-features</span></div>
+<img class="hero" src="images/395.jpg" alt="X-BAT垂直離着陸ステルス無人機のエンジン試験、重要な設計上の特徴が明らかに">
+<button class="fav-btn fav-btn-text" type="button" data-id="395" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>X-BATの垂直姿勢でのエンジン試験で、胴体上面の開口部が補助吸気口であることが判明。必要に応じて開閉するドアが取り付けられる</li><li>補助吸気口とコブラ機動を組み合わせた飛行経路により、姿勢遷移中もエンジンへの空気供給を維持する設計である</li><li>次段階はクレーン吊り下げ試験と無係留飛行。2028年の任務装備での飛行、2029年の量産開始が目標とされる</li></ul>
+<h2>X-BAT垂直離着陸ステルス無人機のエンジン試験、重要な設計上の特徴が明らかに</h2>
+<p>著者：Joseph Trevithick</p>
+<p>公開日時：2026-12-22T17:02:16</p>
+<p>出典：https://www.twz.com/news-features/x-bat-vtol-fighter-drone-engine-test-shows-crucial-design-feature</p>
+<p>シールドAIが開発する<a href="https://www.twz.com/news-features/x-bat-vtol-fighter-drone-prototype-unveiled">X-BAT「戦闘機」型無人機の初号試作機</a>は最近、発進・回収用トレーラー上に垂直姿勢で据えた状態で、初回のエンジン運転試験を終えた。試験の実施自体は予想されていたが、新たに明らかになったのは、映像に、無尾翼のジェット推進無人航空機の胴体中央部上面にある、これまで見られなかった大きな開口部が映っていることだ。</p>
+<p>判明したところでは、この開口部は主エンジン用の補助吸気口であり、X-BATの野心的な構想の中核をなす、尾部を下にして機体を立てた姿勢から垂直離着陸する能力に欠かせないものだ。この補助吸気口は、<em>TWZ</em>が2025年10月に、同社航空機部門の上級副社長兼ゼネラルマネジャーであるアーマー・ハリスへの詳細なインタビューとともに<a href="https://www.twz.com/air/the-rise-of-x-bat">その存在を初めて報じて</a>以来、設計をめぐって抱いてきた疑問にも関わる。</p>
+<p><em>TWZ</em>は本日、以下のエンジン試験映像で無人機上面の開口部を確認したことを受け、シールドAIに問い合わせた。</p>
+<p>「上部の開口部は補助吸気口だ」と、同社の広報担当者は問い合わせに対して答えた。「補助吸気口は、低速時や高迎角時に適切な気流を確保する」</p>
+<p>「上部には必要に応じて開閉するドアが取り付けられる」と担当者は付け加えた。「今回の試験では、補助吸気口のドアはまだ取り付けていない」</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/x-bat-prototype-view-top-down.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>シールドAIが以前公開した、X-BAT 001としても知られる初号試作機の俯瞰写真。胴体前部上面の大型パネルの下に補助吸気口があることが、今回明らかになった。<em>Shield AI</em></p>
+<p>改めて述べると、X-BATはトレーラーを用いた発進・回収システムにより、垂直姿勢で離着陸するよう設計されている。降着装置を備えないため、その重量や収納スペースを省ける。これは<a href="https://www.twz.com/air/x-bat-autonomous-vtol-fighter-looks-dramatically-different">この構想の主要な利点の一つ</a>だ。</p>
+<p>X-BATの設計には、推力偏向排気ノズルを備えたゼネラル・エレクトリックF110ターボファンを含む、特殊な推進系の構成が必要となる。シールドAIは、1990年代に実験用の<a href="https://www.nasa.gov/image-article/patch-f-16-multi-axis-thrust-vectoring-matv/">推力偏向型F-16</a>戦闘機向けに開発された軸対称推力偏向排気ノズル（AVEN）の過去の開発成果を、X-BATに活用した。同社はAVENの試験用実機も確保し、開発初期の段階で使用している。</p>
+<p>排気ノズルが垂直飛行モードで担うのは、ピッチとヨーの制御のみだ。シールドAIは以前、ロール制御には、無人機の翼内に設けたスラスターに導く抽気を使うと説明している。</p>
+<p>無人機のF110エンジンは、主に機体前部の吸気口から空気を取り込む。では、垂直飛行から水平飛行へ移行する際、またその逆の際に、エンジンへの適切な空気の流入をどう維持するのか。</p>
+<p>「降下して戻ってくる際、気流に問題はないのか。その局面で、吸気口が気流に背を向けていない状態でも、ミリタリー推力を高くしたときに吸気口に入る空気量が不足しないのか」。<em>TWZ</em>のタイラー・ロゴウェイは昨年のインタビューで、シールドAIのアーマー・ハリスに率直に尋ねていた。</p>
+<p>「それは実は、設計上最も難しい点の一つだ。下に示した［コンピューター生成］映像は、降下の様子をある意味で理想化している。実際の飛行経路では、機体は進入して<a href="https://migflug.com/jetflights/the-incredible-pugachevs-cobra-maneuvre/">コブラ機動</a>を行い、水平姿勢から垂直姿勢へ移行した後、垂直姿勢のまま下降する」とハリスは説明した。「吸気口はこの姿勢遷移に対応し、水平姿勢だけでなく垂直姿勢でも適切に機能するよう、綿密に設計されている。飛行経路も、機体が気流を遮ってエンジンへの空気供給が絶たれる『吸気口のブランキング』が起きないように設定されており、常に吸気を確保できる」</p>
+<p>ハリスは当時、吸気口の設計には「大規模なコンピューターモデリング」も役立ったと説明していた。その後、風洞試験を行い、「CFD（数値流体力学）解析の結果を検証し、迎角（AOA）90度から0度へ、さらにその逆へ移行できることを示した」という。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2025/10/x-bat-wind-tunnel-front-quarter.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>風洞試験中のX-BAT供試体。<em>Shield AI</em></p>
+<p><a href="https://www.twz.com/air/x-bat-autonomous-vtol-fighter-looks-dramatically-different">X-BATはこのインタビュー以降、大幅に進化しており</a>、<a href="https://www.twz.com/news-features/navy-doubles-down-on-x-bat-vtol-fighter-drone-development"><em>TWZ</em>はその後の動きを詳しく追ってきた</a>。少なくとも今年4月の時点では、補助吸気口はパネルの下に隠れる形で設計に加わっていたが、正確な大きさや位置ははっきりしていなかった。この機能がいつから設計に組み込まれていたのか、追加にあたってどのようなトレードオフがあったのか、そして無人機についてシールドAIに初めてインタビューした時点から、構成がどのように変わった可能性があるのかも不明だ。</p>
+<p>なお、シールドAIによると、現在試験中の試作機は想定される量産仕様をよく反映しているものの、両者には違いもある。2機目の実物大試作機も製造中だ。</p>
+<p>無人機を垂直姿勢にした状態でのエンジン試験は、設計を実証するためのシールドAIの計画の第2段階にあたる。第1段階では、試作機を水平に置いてエンジン運転試験を行った。</p>
+<p>次の段階について、アーマー・ハリスは今年10月、<a href="https://www.twz.com/news-features/navy-doubles-down-on-x-bat-vtol-fighter-drone-development">X-BATの進捗に関する詳細な説明</a>の中でこう語っていた。「現在、カンザス州の試験場では世界最大級のクレーンの一つを設置しているところだ。機体をそのクレーンから吊り下げ、自由飛行に関するさまざまな試験を行う。その後はクレーンを使わず、実際に無係留飛行を行う」</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/10/x-forge-2-render.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>X-Forge 2としても知られる、カンザス州ニュートンにあるシールドAIの試験施設の完成予想図。<em>Shield AI</em></p>
+<p>シールドAIは以前、2028年に任務遂行に必要な装備をすべて備えたX-BATを飛行させ、翌2029年に量産を開始することを目標に掲げている。</p>
+<p>X-BATの開発は現在、<a href="https://www.twz.com/news-features/navy-doubles-down-on-x-bat-vtol-fighter-drone-development">米海軍から多額の資金提供を受け</a>、<a href="https://www.twz.com/news-features/navy-doubles-down-on-x-bat-vtol-fighter-drone-development">滑走路に依存しない海上遠征打撃</a>（Runway Independent Maritime Expeditionary Strike、RIMES）というプログラムを通じて進められている。RIMESには、戦争省の取得・維持担当次官室からも追加資金が拠出されている。</p>
+<p>海軍はRIMESを、少なくとも運用能力の獲得につながる道筋の一つとみている。必要な甲板スペースを備えたあらゆる艦艇や、滑走路のない<a href="https://www.twz.com/news-features/navy-doubles-down-on-x-bat-vtol-fighter-drone-development">陸上拠点からも運用できる</a>無人機は、将来の分散型作戦や遠征任務、とりわけ広大な太平洋地域での活動に、多くの新たな可能性をもたらし得る。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/10/lha-8-x-bat-render.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>米海軍の将来のアメリカ級強襲揚陸艦USS <em>ブーゲンビル</em>の甲板上にX-BAT無人機を配置した想像図。これは無人機の艦上運用構想の一例にすぎず、陸上から運用することもできる。<em>Shield AI</em></p>
+<p>「海軍省即応能力室（DONRCO）は、防衛イノベーション・ユニット（DIU）と連携し、滑走路に依存しない長距離海上打撃能力を、艦隊が必要とする時期に提供できるよう、RIMESの開発と試験を強力に加速させている」と、海軍の広報担当者は10月に<em>TWZ</em>へ語った。「運用能力を獲得する具体的な時期は、運用評価、飛行試験の結果、その後に示される艦隊の要求によって決まる」</p>
+<p>シールドAIは、X-BATが2029年に少なくとも限定的な運用能力を得られる可能性があるとしている。しかし、3年以内にそこまでの成熟度に達するという計画は、控えめに言っても極めて野心的だ。</p>
+<p>今回のエンジン試験では、主エンジン用の補助吸気口を初めてはっきりと確認できた。試験はシールドAIが着実に前進していることを示す一方、この設計について実証すべきことがまだ多く残されていることも浮き彫りにしている。</p>
+<p><em>著者への連絡先：joe@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-374.html"><img src="images/374.jpg" alt="" loading="lazy"><span><span class="rel-t">ウクライナ、ケルチ橋の切断に特化した弾頭を搭載する自爆型ドローンを保有</span><br><span class="rel-m">The War Zone　登録 2026-12-22</span></span></a><a class="rel" href="article-355.html"><img src="images/355.jpg" alt="" loading="lazy"><span><span class="rel-t">中国の新型単発戦闘機を初めて捉えたのか？（更新）</span><br><span class="rel-m">The War Zone　登録 2026-12-21</span></span></a><a class="rel" href="article-342.html"><img src="images/342.jpg" alt="" loading="lazy"><span><span class="rel-t">ドローン群を無力化する高出力マイクロ波兵器、米国内基地に初配備へ</span><br><span class="rel-m">The War Zone　登録 2026-12-19</span></span></a><a class="rel" href="article-340.html"><img src="images/340.jpg" alt="" loading="lazy"><span><span class="rel-t">ウクライナ、ケルチ橋の鉄道橋部分の破壊を再び狙う</span><br><span class="rel-m">The War Zone　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/news-features/x-bat-vtol-fighter-drone-engine-test-shows-crucial-design-feature">https://www.twz.com/news-features/x-bat-vtol-fighter-drone-engine-test-shows-crucial-design-feature</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
