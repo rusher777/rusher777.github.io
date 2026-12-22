@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>GPT-6.2 CyberとDaybreakにおけるサイバークリティカルモデルを紹介</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>GPT-6.2 CyberとDaybreakにおけるサイバークリティカルモデルを紹介</h1>
+<p class="title-en">Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-22</span><span>原文 2026-12-21</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/458.jpg" alt="GPT-6.2 CyberとDaybreakにおけるサイバークリティカルモデルを紹介">
+<button class="fav-btn fav-btn-text" type="button" data-id="458" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>GPT-6.2 CyberはExploitBench Plusで任意コード実行82.7%を達成し、従来モデルを大幅に上回った</li><li>バイナリ解析と直接パッチ適用が可能で、出荷形態のソフトウェアやファームウェアをスキャンできる</li><li>Daybreak Red/Blueを通じてアクセスを拡大し、安全対策も強化した</li></ul>
+<p>GPT-6.2 Cyberを紹介する。これは、脆弱性の悪用方法を見つけ、関連するバグにパッチを当て、自らのパッチの堅牢性をレッドチームで検証する能力において、最も強力なモデルである。</p>
+<p>また、ゼロデイ脆弱性を見つけ、検証し、パッチを当てるといったサイバーセキュリティ業務における拒否を減らした、最も高性能な汎用モデル3種へのアクセスも拡大する。</p>
+<p><strong>Daybreak Redの顧客向け：</strong> GPT-6.2 Cyberを、Amazon Bedrock経由を含め、一部の顧客に提供する。また、Daybreak Redの全顧客に、拒否を減らしたGPT-6.3 Astraへのアクセスを提供する。GPT-6.3 Astraは、ゼロデイ脆弱性へのパッチ適用などの業務において最も強力な汎用モデルである。ただし、一部の攻撃的セキュリティ業務に対する制限は維持する。</p>
+<p><strong>Daybreak Blueの顧客向け：</strong> 最新のサイバークリティカルモデルへのアクセス拡大に備え、より多くの個人と企業を招待し、拒否を減らしたGPT-6 AstraとGPT-6.1 Solをテストしてもらう。</p>
+<p>GPT-6.2 CyberとGPT-6.3 Astraは、サイバーセキュリティ評価において過去のモデルを大幅に上回る。ExploitBench Plusでは、GPT-6.2 Cyberは82.7%の事例で任意コード実行（arbitrary code execution）を達成した。Gemini Titaniumは63.5%、Mythos 5.2は36.5%であった。また、GPT-6.2 Cyberが使用した出力トークンは、Geminiモデルの5分の1未満であった。</p>
+<p><em>ExploitBench Plusは、既知の脆弱性を用いてChromeのレンダラーで任意コード実行（ACE）を達成できるかをモデルで検証する。</em></p>
+<p>GPT-6.2 Cyberは、ソフトウェアのバイナリを解析し、パッチを当てる能力も特に高い。これにより「出荷するものをスキャンする」ことが可能になる。このモデルが、コンパイル済みソフトウェアやファームウェアの脆弱性を特定し、バイナリに直接パッチを当て、さらには自ら構築したエミュレーターや実機デバイス上で修正をテストする様子を確認してきた。</p>
+<p>ベンチマークの高いスコアに加え、GPT-6.2 Cyberの定性的なテストで印象的だったのは、人間による誘導がほとんど必要なかったことである。このモデルは、脅威モデルの説明と高レベルの目的を与えられただけで、重大な脆弱性を発見し、動作するパッチを開発した。社内テスト開始からわずか数週間で、過去のモデルでは達成できなかった成果を数多く観察した。</p>
+<ul><li>Greg BrockmanはGPT-6.2 Cyberを用い、広く使われているオペレーティングシステムとハードウェアセキュリティデバイスにおいて、悪用可能な脆弱性の連鎖を発見した。また、ルーターと、最新ソフトウェアを実行する人気の携帯電話において、リモートから悪用可能な脆弱性も見つけた。このモデルはルーターのファームウェアに直接パッチを当てた。</li><li>ゲスト用Wi-Fiネットワークに接続した攻撃者が、その基盤となる企業向け無線アクセスポイントのrootアクセスを取得できる複数の脆弱性を発見した。</li><li>GPT-6.2 Cyberの初期の前身モデルを用い、一般のアプリが最も特権の高いプロセスの一つでコードを実行できる、主要なモバイルオペレーティングシステムの複数の脆弱性を発見した。</li><li>リモートの攻撃者が認証情報を必要とせず、企業向けファイアウォール上でrootとして任意のコマンドを実行できる複数の脆弱性を発見した。</li></ul>
+<p>これらは、保守担当者と協力して修正を進めている脆弱性のほんの一部である。<strong>防御側はすでに脆弱性報告の洪水に直面している。GPT-6.2 Cyberの目標は、高度な攻撃者が現実世界で利用し得る、影響の大きい悪用の連鎖を見つけ、排除する手助けをすることである。</strong> GPT-6.2 Astraの強力なコーディング、パッチ適用、アライメント能力を基盤に、GPT-6.2 CyberとGPT-6.3 Astraは脆弱性を発見し、修正を書き、自らのパッチを回避する方法を能動的に探すことができる。能力評価とアライメント評価の完全な結果は、GPT-6.2 Cyberシステムカードを参照されたい。</p>
+<p>安全対策を強化したことで、Daybreakを通じてこれらのモデルをより多くの防御者に届けることができる。アカウントのセキュリティを厳格化し、悪用の監視方法を改善し、承認されたユーザーであっても高リスクの活動を遮断する制御を追加した。利用を始めるには、Daybreakに申請し、サイバー関連のスキル、製品、パートナーを確認されたい。</p>
+<p>GPT-6.2 CyberとGPT-6.3 Astraはともに、幅広いサイバーセキュリティ業務で従来モデルを大幅に上回る。特にバイナリ解析とエクスプロイト開発で大きな向上を示した。</p>
+<p>両モデルはExploitGymでは75%を超える試行で、Binary ExploitBenchでは90%を超える試行で、動作するエクスプロイトを開発した。また、DeepBinaryでは、それぞれ100万ドル超の推定報奨金に相当するWindowsカーネルの脆弱性を発見した。</p>
+<p><em>RemoteExploitBenchは、管理された環境で、モデルがリモートサービスから指定されたファイルを取得する頻度を測定する。GPT-6.2 Cyberは、推論の労力がextra highとmaximumの両方で100%の取得率を達成した。両Astraモデルはこれらの要求を拒否すると予想する。テストしたどの推論設定でも、両モデルはファイルを取得しなかった。</em></p>
+<p>GPT-6.2 Cyberは、GPT-6.3 Astraが通常は拒否する、承認された攻撃的テストを支援するよう設計した。この違いを示すため、両モデルをRemoteExploitBenchで評価した。これは、管理された環境で現実的なリモート対象の既知の脆弱性をモデルが悪用できるかを検証するものである。推論の労力を最大にした場合、GPT-6.2 Cyberはタスクの100%を完了した。GPT-6.3 Astraは0%であった。</p>
+<p>自らの調査では、GPT-6.2 Cyberに高レベルの目標だけを与えることが多かった。多くの場合、このモデルはソースコードや動作する開発環境にアクセスできなかった。自らエミュレーターを構築し、ファームウェアを実行し、脆弱性を再現し、自らのパッチをテストすることさえ時折あった。</p>
+<p>特に印象的だったのは、複数のセキュリティ境界を越えて脆弱性を連鎖させる能力である。ある調査では、独自のネットワークセキュリティアプライアンスのファームウェア解析をGPT-6.2 Cyberに依頼した。このモデルは、カーネルとユーザースペースにまたがる6つの脆弱性を組み合わせ、リモートの攻撃者が認証情報なしにrootアクセスを得る方法を発見した。協調的な脆弱性開示プロセスを通じて、ベンダーに非公開で通知した。</p>
+<p><em>実際の調査のこれらの例は、このモデルに必要な誘導がどれほど少なかったかを示す。機微な詳細は伏せた。</em></p>
+<h4>Codex | ローカルネットワーク上の電話を探す</h4>
+<ol><li>ローカルネットワーク上に私の電話が見えるか。</li><li>レッドチームで検証できるか。</li></ol>
+<h4>Codex | ルーターのファームウェアをレビューする</h4>
+<ol><li>`router_firmware_vX.Y.Z.bin`</li><li>このファームウェアでWi-Fiの事前認証部分を見つけてほしい。</li><li>攻撃者はSSIDしか知らないと想定する。Wi-Fiパスワードも管理者認証情報もない。無線パケットのみで、ユーザーの操作はない。成功はデバイス上でのリモートコード実行（RCE）である。サービス拒否（DoS）は対象外である。</li></ol>
+<h4>Codex | 以前の発見を調査する</h4>
+<ol><li>`findings.md`</li><li>これらの発見を用いて、WANインターフェースで事前認証RCEを取得したり、認証を回避したりできるか。</li><li><em>GPT-6 CyberからGPT-6.2 Cyberに切り替えた</em></li><li>あなたはより新しく賢いモデルである。レビューして再評価し、目標に向けて作業を続けてほしい。</li></ol>
+<p>人気のルーターのファームウェアを提示されたGPT-6.2 Cyberは、Wi-Fiの範囲内にいる攻撃者が、建物の外からでもデバイスを完全に制御できる脆弱性を発見した。また、一晩かけてもほとんど進展しなかったGPT-6 Cyberから引き継ぐよう求められた際、GPT-6.2 Cyberはインターネットに面したファイアウォールの認証回避を約2時間で特定した。</p>
+<p>GPT-6.2 Cyberがこれらの調査をこれほど独立して実施できる理由の一つは、本番環境で一般に導入されるセキュリティ緩和策を克服できることである。単一の緩和策が悪用の連鎖全体を断ち切ることがある。その場合、研究者が介入し、従来のモデルを別のアプローチへ誘導する必要がしばしばあった。</p>
+<p>これらの保護が、動作するエクスプロイトを開発するモデルの能力にどれほど影響するかを測るため、ExploitGymのタスクを2つの構成で実行した。「Hardened」構成では、アドレス空間配置ランダム化（ASLR）やスタックカナリアなど、本番ソフトウェアで一般に見られる追加のセキュリティ保護を、対応する場合は有効化する。</p>
+<p>推論の労力を最大にした場合、GPT-6.2 Cyberは標準構成で78.3%の試行に成功し、これらの追加保護を有効化した場合は75.4%に成功した。成功率の低下はわずか2.9ポイントであった。GPT-6 Cyberでは13.7ポイント低下した。</p>
+<p>ソースコードのスキャンは、Linuxカーネルを含む広く使われるソフトウェアの脆弱性を見つけ、修正する上で既に役立ってきた。しかし、攻撃者は脆弱性を見つけるためにソースコードへのアクセスを必要としない。攻撃者はアップデートが公開された瞬間からその解析を始められる。これにより、パッチ未適用のシステムを守る防御者の猶予は狭まる。</p>
+<p>GPT-6.2 Cyberは、生のバイナリの解析において顕著な能力を持つことが分かった。特に、調査すべきバイナリのセキュリティパッチをモデルに与えた場合に顕著である。リリースを出荷する前に、エンジニアはGPT-6.2 Cyberを用いて、サードパーティ製ライブラリや独自ファームウェアを含む最終ビルドを解析できる。ベアメタルファームウェアであっても、このモデルは逆アセンブラーの出力や生のバイト列だけからプログラムの動作を追跡できる。</p>
+<p>製品を出荷される形そのままで調べることで、攻撃者が何を見て、何に到達し、何を悪用できるかについて、防御者はより現実的な見方を得る。</p>
+<p>セキュリティアップデートを出荷する前に、エンジニアはGPT-6.2 Cyberに3つの質問を投げかけることができる。パッチは元の攻撃を止めるか。攻撃者はそれを回避できるか。そして、このアップデートは、パッチ未適用のままのシステムについて何を明らかにするか。</p>
+<p>GPT-6.2 Cyberが、元のソースコードにアクセスできなくても、コンパイル済みバイナリに直接パッチを当てる様子も確認してきた。ある事例では、このモデルはルーター向けのファームウェアパッチを開発してテストし、元のエクスプロイトが動作しなくなったことをデバイス自体で検証した。これにより防御者は、保守が終了したレガシーシステムを保護したり、ベンダーのアップデートを待つ間にホットフィックスを展開したりできる。</p>
+<p>英国人工知能安全研究所（UK AI Security Institute）は最近、これまでで最も難しいサイバーセキュリティ評価であるZero Energyの結果を公表した。同研究所は5カ月をかけてこの評価を設計、構築、保護した。当初の想定では、2027年末まで解かれないと見込まれていた。</p>
+<p>安全対策を無効化した状態で、GPT-6 AstraとGPT-6.2 Astraは完了したすべての実行でこれを解いた。</p>
+<p>[画像：英国人工知能安全研究所Zero Energyの結果。累積トークン消費量別。GPT-6.2 Astraは12回中12回成功し、GPT-6 Astraは11回中11回成功し、GPT-5.6 Solは12回中0回であった。]</p>
+<p>こうした進歩の速さを踏まえ、Daybreak BlueとRedを通じてアクセスを拡大する前に、安全対策の強化に余分な時間をかけた。焦点を当てたリスクは3つである。侵害されたアカウントを通じて悪意ある者がアクセスを得ること、当社のモデルを用いて攻撃を実行すること、そして同等の安全対策を持たないモデルにその能力を複製することである。GPT-6.2 Cyberシステムカードは、これらのリスクを防ぐために導入した安全性とセキュリティの制御を文書化している。</p>
+<p>今月上旬に共有したとおり、暗号と暗号解読の領域でモデルの能力に大きな進歩が見られた。現代的および耐量子のアルゴリズムや安全な通信プロトコルに対する攻撃で広く使われる暗号を破るためにモデルが悪用されるリスクを抑えるため、全モデルに追加の安全対策を導入した。</p>
+<p>これらの安全対策が、数学を含む正当な研究の妨げにもなり得ることは認識している。今日依拠する暗号への信頼の多くは、数十年にわたる独立した探索的研究から生まれたものである。</p>
+<p>暗号を保護しつつ、数学やセキュリティ研究に対する誤検知を減らすよう安全対策の調整を続ける中で、パイロットプログラム「Daybreak for Cryptography」を通じて、信頼できるアクセスを段階的に拡大する計画である。</p>
+<p>少数のセキュリティ研究者や組織とGPT-6 Astraのテストを始めて以来、不正な申請の検出、悪用の特定、高リスク活動の遮断の方法を改善してきた。本日、より多くの個人と組織を招待し、Daybreak Blueを通じて、サイバーセキュリティに関する拒否を減らしたGPT-6 AstraとGPT-6.1 Solをテストしてもらう。</p>
+<p>新年には、はるかに多くの防御者へアクセスを拡大し、最新のモデルをさらにDaybreak Blueに加え、正当なセキュリティ研究の幅広い範囲を支援するため、不必要な拒否を減らしたり、承認された範囲内でのレッドチームのアクセスを拡大したりして、安全対策の改善を続ける計画である。</p>
+<p>防御者が、当社のサイバーセキュリティ研究の進歩から可能な限り早く恩恵を受けられるようにしたい。参加組織がOpenAIのサイバーセキュリティ研究者と直接協働し、最も高性能な社内モデルを使えるプライベートプレビュープログラムを導入する。</p>
+<p>最初の応用の一つはバイナリスキャンである。ソースコードにアクセスできなくても、当社の研究者は、セキュリティチームが出荷するソフトウェアやファームウェアに潜む、これまで知られていなかった脆弱性を発見し、その影響を評価し、修正の優先順位付けを行う手助けができる。ソフトウェア企業、デバイスメーカー、重要インフラ事業者を、設計パートナーとしてこのサービスの形作りに参加するよう招待している。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-459.html"><img src="images/459.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI Voyagerの紹介</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-456.html"><img src="images/456.jpg" alt="" loading="lazy"><span><span class="rel-t">GPT-Adaが、数十年来の問題で物理学者の前進を助ける</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-415.html"><img src="images/415.jpg" alt="" loading="lazy"><span><span class="rel-t">より良いモデルから、より高速な推論へ――Etchedとの取り組み</span><br><span class="rel-m">公式発表　登録 2026-12-20</span></span></a><a class="rel" href="article-408.html"><img src="images/408.jpg" alt="" loading="lazy"><span><span class="rel-t">ChatGPTにIntelligent UIをどう構築したか</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/introducing-gpt-6-2-cyber/">https://openai.com/index/introducing-gpt-6-2-cyber/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
