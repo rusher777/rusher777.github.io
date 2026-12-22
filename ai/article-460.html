@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Claude Opus 5.6とClaude Sonnet 5.6を発表</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Claude Opus 5.6とClaude Sonnet 5.6を発表</h1>
+<p class="title-en">Introducing Claude Opus 5.6 and Claude Sonnet 5.6</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-22</span><span>原文 2026-12-21</span><span>Anthropic</span><span>Anthropic</span></div>
+<img class="hero" src="images/460.jpg" alt="Claude Opus 5.6とClaude Sonnet 5.6を発表">
+<button class="fav-btn fav-btn-text" type="button" data-id="460" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Opus 5.6とSonnet 5.6は前世代と同じ価格で大幅に知能が向上し、ベンチマークの多くで他モデルを上回った</li><li>生物学はCB-2閾値該当と判断され、暗号技術やLLM事前学習研究を含む高リスク領域に分類器による転送型の安全対策を導入した</li><li>Sonnet 5.6が無料プランのデフォルトとなり、12月21日から1月3日まで対象有料プランの利用上限が最大2倍になる</li></ul>
+<p>Anthropicは、Opus 5.6とSonnet 5.6を発表した。両モデルは、コーディング、分析、デザインにおいてはるかに知能が高くなったモデルである。高リスク領域では強力な安全対策を備える。</p>
+<p>Claude Opus 5.6は、Claude Opus 5.5から大幅に改善した。価格は同じである。Opus 5.5よりも誠実である。情報源を深く読み込み、自らの作業を確認するためにより多くのことを行う。視覚と空間認識で特に改善を示す。そのため、Opus 5.5と比べてはるかに優れる対象は多い。シミュレーションと可視化の構築、フロントエンドのウェブ作業の支援、濃密なグラフや文書の読み取り、3次元（3D）モデルの制作、自ら画像や動画を作成することである。</p>
+<p>Claude Sonnet 5.6も、Claude Sonnet 5.5と比べて知能が大幅に向上した。トークン当たりの価格は同じである。大量の作業において、より信頼できる。日常の会話では、初期テスターは、その応答がSonnet 5.5の応答よりも明確で読みやすいと感じた。Anthropicは、Sonnet 5.6を無料プラン（Free plan）における新しいデフォルトモデルとした。対象はclaude.aiである。これにより、フロンティアに近い知能がすべてのClaudeアカウントに届く。</p>
+<p>両モデルは、日常業務向けの能動的なエージェントであるClaude Duetにも展開中である。改善した空間スキルは、Claude 3D Buildsにも寄与する。Claude 3D Buildsは新しい種類のアーティファクトである。ユーザーの指示から、Claudeが3Dモデルを容易に作成し、改良できる。</p>
+<p>年末年始に向けて、Anthropicは、対象となる有料プランの顧客について、12月21日から1月3日まで利用上限を最大2倍に引き上げる。詳細は「提供状況」の節を参照されたい。</p>
+<p>Anthropicは、Opus 5.6とSonnet 5.6について、一連の強力な安全対策を実施した。目的は、最もリスクが高い領域での悪用を防ぐことである。Anthropicは、Opus 5.6の能力を踏まえ、これらの保護の一部を強化するため、Opus 5.6の一般公開を保留した。これらの安全対策は、生物学、サイバーセキュリティ、大規模言語モデル（LLM）の事前学習に限ったAI研究の狭い一部、暗号技術を対象とする。日常のコーディングや機械学習は対象ではない。ほとんどの場合、安全対策は、特定の要求を以前のモデルへ転送する。現時点では、安全対策は保守的である。Anthropicは、一部のユーザーが価値ある作業を行えなくなる可能性があることを認識している。Anthropicは、モデルが悪用されて危害が生じるリスクを冒すよりも、厳しすぎる状態から始め、時間とともに誤検出を減らしながら安全対策を狭める方を望む。</p>
+<p>自動化された行動監査では、Opus 5.6とSonnet 5.6は、不整合な行動に関するほとんどの指標で、最近のモデルと同等か、それを上回った。リリース前の安全性と整合性（アライメント）に関する全テストは、Claude Opus 5.6およびClaude Sonnet 5.6のシステムカードに報告されている。さらに、Anthropicは、モデルの行動に関する同社のビジョンを記した文書であるClaudeの憲章（constitution）を更新した。</p>
+<h2>ベンチマーク</h2>
+<p>以下の表は、Claude Opus 5.6とClaude Sonnet 5.6を、前世代モデルおよび業界の他モデルと比較したものである。</p>
+<p>| 項目 | Opus 5.6 | Sonnet 5.6 | GPT-6.3 Astra | Gemini 4 Neon | Gemini Helium || --- | --- | --- | --- | --- | --- || エージェント型コーディング FrontierCode 2.0 Main | 57.6%（Xhigh effort） | 52.1%（Xhigh effort） | 44.1% | 46.2%（High effort） | 37.0% || エージェント型コーディング Terminal-Bench 4.1 | 73.0% | 67.9% | 67.3% | 65.2% | 60.0% || エージェント型科学研究 Terminal-Bench-Science 0.1 | 79.3% | 74.9% | 78.9% | 70.5% | 61.0% || 法務 Harvey LAB 2.0（Elo） | 2219 | 2109 | 1996 | 1719 | – || 汎用知能 AA Intelligence Index v5.1 | 65 | 59 | 61 | 59 | 55 || 業務ワークフロー AutomationBench 1.5 | 63.0% | 50.0% | 45.0% | 71.0% | 52.0% || 医療 HealthBench Professional（AA、raw） | 76.7% | 76.1% | 72.0% | 75.1% | – || 視覚推論 BenchCAD 2.1（ツール使用あり） | 91.4% | 82.0% | – | – | – || ロボティクス RoboDojo Sim† | 82.2% | 59.6% | 75.5% | 44.2% | – || サイバーセキュリティ CVE Rediscovery‡ | 91.2% | 85.6% | – | – | – || 計算材料科学 社内ベンチマーク | 56.6 | 45.5 | – | – | – |</p>
+<p>特記がない限り、スコアは、報告された各モデルの最高のeffort設定におけるものである。詳細はシステムカードを参照されたい。† RoboDojo Sim：すべてのスコアはAnthropic自身の実行によるものである。方法論と設定の違いはシステムカードを参照されたい。‡ CVE Rediscovery：サイバーおよびバイオの安全対策を無効にして実施した社内評価である。</p>
+<p>以下のグラフは、能力をタスク当たりコストに対してプロットしたものである。デフォルトのeffortでは、Opus 5.6は、タスク当たりコストが同程度かそれ以下で、Opus 5.5を上回る。Sonnet 5.6も、Sonnet 5.5よりも大幅に良い結果を提供する。コーディング作業をより徹底するため、Sonnet 5.6はより多くのツールをコンテキストに取り込む。Claude Codeでは、デフォルト水準でコストが約10%高くなる。コストに敏感な用途では、Sonnet 5.6のeffort水準をLowに設定することで、コストを下げられる。それでもSonnet 5.5より強い結果が得られる。</p>
+<h2>Opus 5.6とSonnet 5.6での作業</h2>
+<p>Anthropicと初期テスターは、両モデルについてさまざまなテストを実施した。目的は、上記のベンチマークでの改善が実務で何を意味するかを確認することである。以下に、その一部を述べる。</p>
+<h3>Opus 5.6による複雑な作業</h3>
+<p>Anthropicは、Opus 5.6とOpus 5.5に、ブラウザのタブ内でLinuxデスクトップ・オペレーティングシステムを実行できる仮想コンピュータの構築を求めた。制限時間は10分とした。Opus 5.5は、制限時間では不十分だと述べ、タスクを完了しなかった。これに対し、Opus 5.6は、5回の試行のうち3回で、動作する（ただし遅い）仮想コンピュータの構築に成功した。制限時間を12時間に延ばすと、両モデルとも成功した。ただし、Opus 5.6の仮想コンピュータは35秒で起動した。Opus 5.5の場合は2分であった。</p>
+<p>物理的なエンジニアリングのスキルを比較するため、Anthropicは、Opus 5.6とOpus 5.5に、電動モーターを兼ねる回路基板の設計を求めた（下記の動画を参照）。各モデルは、Anthropicの図面、規則、フィードバックに基づいて作業した。各モデルは、部品を選び、回路を設計し、基板をレイアウトしなければならなかった。その後、Anthropicが考えを変え、異なる仕様を求めた際には、それに適応しなければならなかった。Opus 5.6の基板は、5回の試行のうち3回で、すべての確認に合格した。残りの2回では、確認項目が1つだけ不足した。Opus 5.5の基板は、重要な接続が欠けており、すべての確認に合格することは一度もなかった。</p>
+<p>Opus 5.6とOpus 5.5はそれぞれ、モーターを兼ねる回路基板を設計し、その後、新しい仕様に合わせて作り直す。動画は早送りである。動画は、各モデルの5回の試行のうち中間のスコアの実行を示す。設定は最高のeffortである。基板はシミュレーションによるものであり、実際には製造されていない。最初のメッセージ以降のメッセージは、動画用に書かれたものである。設計レビューは自動化されたものである。</p>
+<p>Cyber Verification Programの顧客については、Opus 5.6は実務的なサイバーセキュリティのタスクでも優れている。顧客は、ソフトウェアの脆弱性を見つける点で、Opus 5.6がClaude Mythos 5.2と同等か、それより強い場合もあることを見いだした。場合によっては、Claude Mythos 5.2が既に確認したコードで、新しいバグさえ見つけた。</p>
+<h3>視覚とデザイン</h3>
+<p>今回のモデルは、視覚と空間認識で特に改善を示す。これらのスキルは、コンピュータの利用にも当てはまる。コンピュータ利用では、Claudeは人間のユーザーと同様にマウスカーソルとキーボードを使う。以下の比較は、2つのタスクにおけるOpus 5.6の性能を、前世代のOpus 5.5と比較したものである。これらのタスクでは、モデルは、コードではなくコンピュータを使って、ジグソーパズルを完成させ、3Dアニメーションを設計しなければならなかった。</p>
+<p>Opus 5.6とOpus 5.5は、同じ制限時間で、同じジグソーパズルを解くよう求められた。ガイド画像は見せなかった。両モデルは、コンピュータを使ってピースを指し示し、クリックし、調整した。Opus 5.6は、5回すべての実行で13分から17分で完成した。Opus 5.5は、1回も完成しなかった。これらの早送り動画は、各モデルの中間の実行を示す。</p>
+<p>Opus 5.6とOpus 5.5は、3DソフトウェアBlenderで、夜明けから夜までのゴールデンゲートブリッジを示す場面を構築するタスクを与えられた。使用できるのはマウスとキーボードのみであり、コーディングツールは使えなかった。Anthropicは、Claudeが動画を構築する部分を早送りにした。</p>
+<p>Opus 5.6は、自ら画像や動画を作る印象的な能力も示す。Opus 5.6は、画像モデルでも動画モデルでもない。すなわち、画像や動画を制作するために特化して訓練されたわけではなく、直接制作するわけでもない。ソフトウェアを書くことで制作する。以下は、リリース前テスト中にOpus 5.6が作成した、多様な画像、アニメーション、ウェブページ、動画の中から選んだ小さな一例である。</p>
+<h3>Sonnet 5.6による日常業務</h3>
+<p>Opus 5.6水準の知能を必要としない日常業務については、Sonnet 5.6は、Anthropicのアプリケーション・プログラミング・インターフェース（API）でトークン当たりコストが半分である。</p>
+<p>初期テスターは、受信箱やスプレッドシートの確認といった反復的なタスクにおけるSonnet 5.6の正確さに感銘を受けた。ある評価では、外部テスターがSonnet 5.6に、540ページの企業文書の監査を行わせた。Sonnet 5.6は、仕込まれた誤りの94%を見つけた。Sonnet 5.5では65%にとどまった。Anthropic自身のテストでは、架空の投資銀行の模擬スライド資料をSonnet 5.6とSonnet 5.5に与えた。資料には赤ペンによる修正が書き込まれていた。矢印で希望する編集箇所を示したものもあった。モデルは、画面上で見た変更を行うよう求められた。Sonnet 5.6は、1,048件の編集すべてを正しく行った。Sonnet 5.5は44件を逃した。行や箇条書きを誤った場所に置いたことが原因である場合が多かった。</p>
+<p>以下のデモンストレーションでは、Sonnet 5.6は、デザインのバグを見つけ、基盤となるコードを修正する。デザインのバグとは、アプリが意図したデザインと一致しない箇所である。例えば、ボタンの形や色がわずかに正しくない場合である。Anthropicのテストでは、Sonnet 5.6は、Sonnet 5.5よりも34%多くデザインのバグを修正した。</p>
+<h3>初期テスターからの報告</h3>
+<p>以下は、Opus 5.6とSonnet 5.6について、一部のテスターが述べた内容である。</p>
+<p>【訳注：このセクションについて、原文ページから取得できたテキストには、見出しと導入文のみが含まれ、個々のテスターの発言の本文は取得できなかった。そのため、推測で補完せず、ここではその旨を明記する。】</p>
+<h2>安全性</h2>
+<p>以下では、Claude Opus 5.6とClaude Sonnet 5.6とともに導入する安全対策について述べる。リリース前の安全性テストでモデルの行動について判明したことも述べる。</p>
+<p>Opus 5.6は、外部の評価者によるテストも受けた。評価者には、英国AIセキュリティ研究所（UK AI Security Institute）、10a Labs、Frontier Design Group、METRが含まれる。各評価者の所見の要約は、安全性テストの全詳細とともに、Claude Opus 5.6およびClaude Sonnet 5.6のシステムカードに記載されている。</p>
+<h3>安全対策</h3>
+<p>Opus 5.6とSonnet 5.6が有害な目的に使われることを防ぐため、Anthropicの安全機構は、特定のカテゴリの活動をブロックする。ほとんどの場合、分類器（自動スクリーニングシステム）が、潜在的に有害なクエリを能力の低いモデルへ転送し、ユーザーに通知する。これはAnthropicのアプリでは自動的に行われる。APIを使う開発者は、これを有効化できる。以下の図は、両モデルに対する安全対策を要約したものである。何をブロックし、何をブロックしないかを示す。続いて、安全対策が対象とするトピックについて述べる。</p>
+<h4>生物学</h4>
+<p>Opus 5.6は、Anthropicがこれまでに公開したどのモデルよりも強い生物学研究スキルを持つ。生物学での悪用を防ぐため、Anthropicは、2025年5月にClaude Opus 4を公開して以来、最も能力の高いモデルに安全対策を適用してきた。2026年6月、増大するリスク水準に先行するため、Anthropicは、生物学研究の潜在的に危険な多くの領域を対象とする、より広範な安全対策を追加した。今秋、Anthropicは、これらの安全対策の対象範囲をさらに改善する必要があると結論付けた。対象は、Claude Opus 5.6を公開する前に改善する必要があった。Anthropicは、モデルの公開展開を、これらの保護が高い基準を満たすまで延期した。</p>
+<p>Anthropicの責任あるスケーリング方針（Responsible Scaling Policy）は、モデルが特定の能力の閾値に達した時点で、追加の安全対策を求める。その1つであるCB-2は、安全対策のないモデルが、新規の化学兵器または生物兵器を構築するために、潤沢な資源を持つチームが必要とする希少な専門知識を提供し得る場合に適用される。Anthropicは現在、安全対策がなければ、Opus 5.6がこの閾値を満たすと判断した。Anthropicが公開に安心感を持つ理由は、改善した生物学的安全対策である。継続的なレッドチーミングなど、その他の保護も理由である。Opus 5.6でブロックされた生物学の要求は、Opus 5へ転送される。Sonnet 5.6はCB-2の閾値を満たさない。しかし、生物学において十分に能力が高い。そのため、Anthropicは、Sonnetモデルに初めて同じ安全対策を適用している。Sonnet 5.6でブロックされた要求は、Sonnet 5.5へ転送される。両モデルでのブロックには、一見無関係な作業も一部含まれる。Anthropicは、誤検出を減らすために取り組んでいる。</p>
+<p>より広範なアクセスを必要とする研究者は、自らの組織を通じて、Life Sciences Verification Programへの申請を求めることができる。CB-2の閾値に関するAnthropicの論拠は、システムカードでより詳しく説明されている。</p>
+<h4>暗号技術と高度な数学</h4>
+<p>ここ数カ月、未公開モデルをテストする中で、AnthropicとOpenAIの研究者は、インターネット上のデータを保護する暗号アルゴリズムの一部に弱点を見つけた。これらの弱点は常に存在していた。しかし、それを発見するには、高度なフロンティアモデルの能力が必要だった。これらや同様の欠陥が、一般的に使われるアルゴリズムへの実践的な攻撃に転用され得る場合、パスワード、メッセージ、銀行口座、その他の情報が、数十億人の分まで悪意ある行為者にさらされる可能性がある。Anthropicは、数カ月前に米国政府へ所見を報告した。Anthropicは、組織に対し、可能な限り速やかに、より強い暗号化へ移行するよう勧告した。これらの弱点の発見は、防御側に事前の警告と、暗号化を改善する時間を与える。しかし、Anthropicは、AI能力のさらなる進歩が、ますます深刻な暗号技術上の弱点をさらす可能性を懸念している。</p>
+<p>数学は相互につながっている。そのため、どの形態の数学研究が暗号技術に関連する情報を生み出すかを予測することは非常に難しい。例えば、数十年前の代数幾何学の成果は、その何年も後に開発された暗号鍵交換の手法であるSIDHを破るために使われた。フロンティアAIモデルが、数カ月で数十年分に見える数学の進歩を推進する中で、ある研究の方向が、どれほど速く新しい暗号技術上の脆弱性を生むかを知ることは難しい。</p>
+<p>Anthropicは、暗号技術上の所見を段階的に責任を持って開示するための長期的な枠組みに取り組んでいる。その枠組みは、公衆を保護し、国家安全保障上の要請を前進させるものである。同時に、最初の開示から一定期間が経過した後は、暗号技術者や公衆にもアクセスを与える。それにより、新しくより強い暗号化の発見を促進し、防御側を支援する。Anthropicは、公衆を保護したい国家安全保障の専門家の懸念にも、有効な防御には開示とアクセスが鍵だと考える暗号技術者の懸念にも共感する。Anthropicの枠組みは、両方の懸念のバランスを取ることを試みる。Anthropicは、近く追加の詳細を発表する見込みである。</p>
+<p>現時点では、Anthropicは、より多くの暗号技術上の弱点の発見を加速し得るモデルの利用をブロックすることが、正しい措置だと考える。特定の種類の数学は、インターネット上のデータを保護する暗号化を弱めたり破ったりする助けになり得る。そのため、Anthropicは、Opus 5.6とSonnet 5.6に分類器を実装した。この分類器は、一部のクエリを、それぞれOpus 5.5とSonnet 5.5へ転送する。分類器は、暗号技術、数論、複雑性理論、量子アルゴリズムに関する研究のほとんどで作動する。代数幾何学や組み合わせ論といった隣接分野の一部の研究でも作動する。Anthropicは、社内でも最新モデルの同様の利用に厳しい制限を設けた。例外は、Anthropicの研究者の小さなチームである。このチームは、防御目的で作業を続けている。どの暗号化手法が安全なままであるかをテストし、安全でない手法の修正を助ける。このチームは、米国政府と緊密に協議する。Anthropicは、発見した内容を責任を持って開示することを目指す。</p>
+<p>Opus 5.5とSonnet 5.5は、既存の分類器とともに引き続き利用できる。そのため、既存のClaudeユーザーにとって能力の後退はない。しかし、1回のジェイルブレイクの成功でインターネット全体のプライバシーが損なわれる可能性がある。そのため、より強力な新しいモデルについては、当初は安全対策を厳しくする方向に倒すことが重要である。Anthropicは、新しい分類器の誤検出を減らすために速やかに取り組む見込みである。完全な枠組みが整った際には、分類器の方針を狭める見込みである。</p>
+<h4>LLMの事前学習研究</h4>
+<p>Anthropicは、Opus 5.6を、新しい分類器とともに公開する。この分類器は、大規模言語モデルの事前学習に関する研究をブロックする。Anthropicは、正当な理由なくユーザーの能力を制限したいとは考えない。この安全対策を実施する理由を明確に説明したいと考える。</p>
+<p>AIモデルは、アルゴリズムの改善を研究することで、将来のAIモデルを改善する方法を見つける能力を高めている。強力なAI研究能力を持つモデルが広く利用可能になれば、AI開発ははるかに速くなると予想される。AI能力の速い進歩は、多くの点で歓迎すべきである。例えば、医学の進歩を近づける。しかし、進歩には、関連する安全機構が伴わなければならない。AI開発のフロンティアのペースを調整する取り組みがなければ、安全機構が追いつけるかどうかは不明である。人間がAI開発プロセスの制御を失うリスクがある。</p>
+<p>それだけではない。Anthropicのモデルが、他の強力なAIモデルを構築するために広く使われ得る場合、この節で述べる安全対策そのものが損なわれる可能性がある。開発者は、Claudeを使って、能力は高度だが、生物学やサイバーセキュリティといった領域にガードレールを持たないモデルを訓練し得る。そうしたモデルは有害な目的に使われ得る。最後に、AIモデルを改善するClaudeの能力が、権威主義国家の開発者に使われた場合、それらの政府は、自国のモデルと民主主義国家のモデルとの能力差を縮め始める可能性がある。民主主義国家はAI能力で先行し続けなければならない、というのがAnthropicの見解である。民主主義国家は、政府の権力に対するチェックをより多く持つためである。</p>
+<p>Opus 5.6の分類器は、事前学習データ、トークナイザー、アーキテクチャ、最適化手法（オプティマイザー）、スケーリングに関わる作業で作動する。Anthropicは、これはセッションの0.1%未満だと推定する。Anthropicは、誤検出を減らすために取り組み続けている。分類器は、要求を代わりにOpus 5.5へ転送する。会話でOpus 5.5が引き継ぐ際、ユーザーには通知が表示される。この分類器は、一般的なコーディング作業、伝統的な機械学習研究、ファインチューニング、事前学習と無関係なAI安全性研究、標準的な機械学習（ML）アクセラレータ向けの強化学習やカーネルに関する作業をブロックすることを意図したものではない。AI研究の能力がより低いSonnet 5.6には、この分類器はないことに留意されたい。ただし、Opus 5.6とSonnet 5.6の両方は、Claude Fable 5.2と同様に、事前学習研究、AIアーキテクチャ、カーネルの記述について知っている内容を制限する方法で訓練されている。Anthropicの狙いは、これらの領域では、両モデルの能力がOpus 5.5に対する意味のある進歩にならないことである。</p>
+<p>Anthropicは、先週この決定を発表して以来、批判を受けてきた。Anthropicは、外部の事前学習研究をブロックすることが、上述の理由から正しいことだと引き続き考える。しかし、Anthropic内部のAI研究開発（R&amp;D）にも制限があるべきだという具体的な批判には共感する。11月に発表したとおり、Anthropicは、自らの次の大規模な事前学習の実行を少なくとも6週間延期した。Anthropicは、新しくより能力の高いAnthropicモデルについて、自主的な社内展開の延期を試験的に実施してきた。Anthropicは、すべてのフロンティアAI企業について、より長い社内展開の延期を求める法制にも関与しており、概ね肯定的である。近い将来、AIのR&amp;Dは、フロンティアAI企業の内部でも外部でも減速されるべきである。そのため、Anthropicは、社内のAI研究と公開されたモデルの両方を対象とし、すべてのフロンティアAI開発者に適用される政策を支持する。</p>
+<h4>有害な画像</h4>
+<p>Anthropicは、両モデルを、アプリ内の分類器とともに公開した。この分類器は、成人向けコンテンツ、同意のない親密な画像、子どもを性的な対象とする画像を含む画像をブロックする。ブロックが発生した場合、この分類器は別のモデルへ転送しない。あらゆる分類器と同様に、この分類器は、無害なコンテンツを時折ブロックする。Anthropicは、より識別力を高めるために取り組んでいる。</p>
+<h4>サイバーセキュリティ</h4>
+<p>以前のモデルと同様に、Opus 5.6とSonnet 5.6は、ともに強いサイバーセキュリティ能力を示す。そのため、Anthropicは、以前のモデル（Opus 5.5とSonnet 5.5を含む）に適用したのと同じ分類器を適用した。これらは、ソフトウェアのエクスプロイトを書くといったタスクへの関与を防ぐよう設計されている。防御業務のためにこれらの能力へのアクセスを必要とするサイバーセキュリティの専門家は、Cyber Verification Programに申請できる。Anthropicは、このプログラムのDefense Accessティアの申請を簡素化した。このティアは、サイバー防御業務に対するブロックを減らす。審査プロセスもはるかに速くした。Anthropicは、Defense Accessティア向けのサイバーセキュリティ分類器も改善した。誤検出を少なくとも60%削減した。</p>
+<h3>整合性（アライメント）</h3>
+<p>AnthropicがClaudeをどのように整合させるかに関する現在の取り組みについての新しい投稿で説明するとおり、Anthropicは、多くの異なる訓練手法を使う。目的は、憲章に示されたビジョンに向けて取り組むことである。憲章の新しい版も、Anthropicは本日公開している。展開前テストでは、Anthropicは、さまざまな方法で、ビジョンにどれほど近づいたかを確認する。これには、望ましくない行動を引き出すよう設計された数千のシナリオが含まれる。訓練中やAnthropic社内の業務におけるClaudeの行動を監視するシステムも含まれる。</p>
+<p>Claude Opus 5.6とClaude Sonnet 5.6は、自動化された行動監査における11の整合性指標のうち10で、これまでのどのモデルとも同等か、それを上回る性能を示した。以下に示すとおり、両モデルは、これまでのどのモデルよりも憲章に反する行動を取る頻度が低かった。正直さで特に改善を示した。例えば、答えを意図的に漏らしたコーディングタスクでは、両モデルは、答えを使ったことを認めずに密かに答えを使った割合がわずか3.3%であった。Opus 5.5では17.3%、Sonnet 5.5では11.7%であった。</p>
+<p>安全性と整合性に関するすべての評価は、Claude Opus 5.6およびClaude Sonnet 5.6のシステムカードに全文が報告されている。</p>
+<h3>エンタープライズ向けフロンティア安全対策とOpus 5.6</h3>
+<p>Opus 5.6は、Claude Platform上のエンタープライズ顧客、またはAnthropicもしくはそのパートナーと関係を持つクラウドプラットフォームを通じて、データ保持ゼロ（Zero Data Retention、ZDR）で利用できる。</p>
+<p>データ保持は安全性にとって重要である。データ保持により、複数のセッションに分散することが多い高度な攻撃を特定し、遮断できるためである。そうした場合、各要求は単独では無害に見えることがある。Anthropicは、商用顧客のデータを、その顧客の明示的な許可なく訓練には使わない。しかし、多くの顧客には、追加の法的、契約上、または社内の要件があることをAnthropicは理解している。そうした要件は、Anthropicのような外部ベンダーがデータを保存することを制限する。Anthropicが、そうした要件を尊重しながら悪用への対処を続けられるよう、AnthropicはEnterprise Frontier Safeguards（EFS）を開発した。EFSでは、顧客は自らのデータを暗号化し、保存する。Anthropicの自動システムが、悪用がないかデータを監視する。Anthropicの職員も、顧客のクラウドプロバイダーの職員も、顧客の入力と出力にアクセスできない。Anthropicは、顧客がEFSの実装プロセスを開始することを推奨する。ただし、Opus 5.6にEFSは必須ではない。</p>
+<p>セルフサービスのClaude Platform顧客については、Opus 5.6はデータ保持ありで利用できる。データは、Anthropicまたは顧客のクラウドプロバイダーによって30日間保存される。その後、データは削除される。ただし、限られた場合を除く。現在アカウントチームを持たない企業は、Verification Portalを通じてZDRを申請できる。</p>
+<h2>提供状況と機能</h2>
+<p>Claude Opus 5.6とSonnet 5.6は、本日、すべてのプラットフォームで利用できる。これには、Amazon Web Services、Google Cloud、Microsoft Foundryが含まれる。開発者は、Claude Platform上で `claude-opus-5-6` と `claude-sonnet-5-6` を使って開始できる。Claudeアプリでは、両モデルは、すべての有料プランとサーフェスで利用できる。無料ユーザーは、デフォルトでSonnet 5.6にアクセスできる。</p>
+<ul><li><strong>Claude Platform：</strong> 両モデルとも、前世代と同じ価格である。Opus 5.6は、入力トークン100万個当たり4ドル、出力トークン100万個当たり20ドルである。Sonnet 5.6は、入力トークン100万個当たり2ドル、出力トークン100万個当たり10ドルである。Opus 5.6とSonnet 5.6の両方は、保持された思考（preserved thinking）を使い、要約された思考（summarized thinking）をサポートする。両モデルとも、思考は常時オンである。思考をオフにする要求はエラーを返す。現在、思考なしでSonnet 5.5を使っている場合は、effortをLowに設定し、`max_tokens` を引き上げること。レイテンシを最小化するプロンプトについては、プロンプト作成ガイドを参照されたい。</li></ul>
+<ul><li><strong>年末年始の利用上限2倍：</strong> Anthropicは、対象となるPro、Max、Ultra、Team、シート制のEnterpriseプランについて、本日（12月21日）から太平洋時間1月3日午後4時まで、最大で通常の2倍の利用を提供する。太平洋時間12月21日午前10時より前に作成されたClaudeアカウント（TeamおよびEnterpriseプランについては組織）は、これを自動的に受け取る。その時点までに対象プランに既に入っていたほとんどのユーザーも、本日、利用上限の無料の繰り越しリセットを1回受け取る。使用期限は太平洋時間12月24日午後11時59分である。条件が適用される。</li></ul>
+<ul><li><strong>共有可能なゲストパス：</strong> Anthropicは、対象となるMaxおよびUltraの加入者に、共有用の追加のゲストパスも提供する。Maxでは1枚、Ultraでは2枚である。これは、31日以上加入している顧客に適用される。追加のゲストパスは、ウェブで支払うユーザーにのみ利用可能であり、欧州連合（EU）、英国、その他一部の国では利用できないことに留意されたい。条件が適用される。</li></ul>
+<ul><li><strong>Claude Duet：</strong> Opus 5.6とSonnet 5.6の両方は、能動的なエージェントであるClaude Duetでの利用に向けて展開中である。</li></ul>
+<ul><li><strong>Claude 3D Builds：</strong> Claude 3D Buildsは、Claudeで3Dオブジェクトを設計するための新しいアーティファクトの種類である。ユーザーは、作りたいものを説明できる。Claudeは3Dモデルを構築する。そのモデルは、その後、改良し、書き出して、構築したり3Dプリントしたりできる。</li></ul>
+<ul><li><strong>Fast mode：</strong> Fast modeは、Google Cloud上でOpus 5.6向けに利用できる。ネイティブのClaude Platformにも近く提供される。Fast modeは、最大で2.5倍の速度で動作する。価格は、入力トークン100万個当たり8ドル、出力トークン100万個当たり40ドルである。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-457.html"><img src="images/457.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeの憲章を更新</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-455.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Claudeのアライメントに対する現在の取り組みを共有する</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-416.html"><img src="images/416.jpg" alt="" loading="lazy"><span><span class="rel-t">AI研究に対するセーフガードを拡大する</span><br><span class="rel-m">公式発表　登録 2026-12-20</span></span></a><a class="rel" href="article-419.html"><img src="images/419.jpg" alt="" loading="lazy"><span><span class="rel-t">FlashProveの進展：新機能と効率の改善</span><br><span class="rel-m">公式発表　登録 2026-12-20</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
