@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAI Voyagerの紹介</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAI Voyagerの紹介</h1>
+<p class="title-en">Introducing OpenAI Voyager</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-22</span><span>原文 2026-12-21</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/459.jpg" alt="OpenAI Voyagerの紹介">
+<button class="fav-btn fav-btn-text" type="button" data-id="459" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>GPT-Adaが設計した64ビットRISC-Vコアは推定スループットでリファレンスの5.0倍を達成し、GDPxチップ設計部門で37.1を記録した</li><li>約70のエージェントが2日間でJavaScriptエンジンjillclimbを構築し、エンジニアの入力は178件・4,157語にとどまった</li><li>GPT-AdaはVoyagerを通じてCodex、OpenAI API、パートナープラットフォームで提供される最初のモデルである</li></ul>
+<p>チップ設計の能力は、AIシステムをより高速で効率的にする最大の手段の一つである。OpenAIは以前、自社のモデルが、初のカスタム推論チップであるJalapeñoの改良に役立ったこと、またAMDの主力グラフィックス処理装置（GPU）と中央処理装置（CPU）の設計の改良に役立ったことを示した。GPT-Adaによる最新の成果は、AIがゼロからますます複雑なチップを設計する能力において、転換点に達したことを示唆する。</p>
+<h3>アウト・オブ・オーダー実行のRISC-V CPUコアをゼロから設計する</h3>
+<p>複雑な独自チップ設計の取り組みにおいて、GPT-Adaは従来モデルでは対応できなかった問題を解いた。その進歩を示すため、OpenAIは以前の評価を拡張した。以前は、モデルに比較的単純な32ビットのRISC-Vコアの設計を求めた。今回は、GPT-Adaに文書化された仕様を与え、大幅に複雑で高性能な64ビットのRISC-V CPUコアをゼロから設計するよう求めた。目標は、チップ面積の上限を固定した範囲内で、アウト・オブ・オーダー実行のRISC-Vリファレンスコアを上回る性能を出すことである。コアは、標準のRISC-V RV64GC命令セットを正しく実行し、システム全体でデータを共有する方法を定める規則に従わなければならなかった。マイクロアーキテクチャはモデルに委ねた。モデルはそれを実装するレジスタ転送レベル（RTL）コードを書いた。</p>
+<p>OpenAIはプロセス全体を通じて電子設計自動化（EDA）ツールを使い、設計を検証し、性能を見積もった。各コアが意図どおりに動作するかを確認するため、シミュレーションでの挙動を、RISC-VのリファレンスシミュレータであるSpikeと比較した。推論の労力を最大にした条件では、モデルの設計の90％が3つの基準すべてを満たし、保持しておいたすべてのワークロードでリファレンスコアを上回った。</p>
+<p>シミュレーションにおいて、GPT-Adaが設計したRISC-VコアはLinuxを起動し、メモリテストに合格する。</p>
+<p>スループットを見積もるため、1秒当たりの命令数で測り、シミュレーションで各設計が1クロックサイクル当たりに完了した命令数に、推定した最大クロック速度を掛けた。モデルの合格した設計は、推定スループットが平均でリファレンスコアの5.0倍に達した。比較すると、GPT-6.3 Astraの合格した設計は平均2.1倍、GPT-6.2 Astraのものは平均1.6倍であった。</p>
+<p>推定スループットは合格した設計について平均した。トークン数は、使用量データが得られたすべての試行について重み付けした。</p>
+<h3>GDPxベンチマーク</h3>
+<p>OpenAIは、SemiAnalysisが開発したベンチマークであるGDPxのチップ設計部門でもモデルを評価した。GDPxは、AIが設計上の欠陥を特定できるか、消費電力とチップ面積の厳しい制約の中で性能を改善できるか、チップの物理レイアウトを最適化できるかを測る。</p>
+<p>GPT-Adaは永続モードで37.1を記録した。これはClaude Fable 5.2のスコア15.6の2倍以上である。これらの結果は、AIが回路の設計から意図どおりに動作するかの検証まで、チップ開発プロセス全体でますます複雑な作業を担えることを示唆する。</p>
+<p>GPT-AdaとGPT-6.3 Astraは永続モードを使った。Claude Fable 5.2とGPT-6.2 Astraは最大の推論を使った。</p>
+<p>GPU上で動くカーネルを最適化すると、既存ハードウェアの性能を大幅に改善できる。チームは同じ計算資源でより多くの作業を行える。数か月前、OpenAIはGPT-5.6 Solが推論サービスを支えるソフトウェアの改善に役立ち、効率向上の成果を人々や企業に還元したことを記録した。それ以降、GPT-Adaは、エンジニアからの指導をはるかに少なくしながら、大幅に大きな性能向上をもたらすのに役立った。例えば、GPT-Adaを使うエージェントのチームは、同等のレイテンシで、CodexにおけるGPT-6.3 Astraのスループットを30％以上高めた。</p>
+<p>すでに強いベースラインをGPT-Adaがどれほど加速できるかを検証するため、OpenAIはこのワークフローを、NVIDIA GB300 NVL72（ラック当たり72基のGPU）とAMD Instinct MI355X（サーバー当たり8基のGPU）上で動くMoonshot AIのKimi K3.1-Proに適用した。AgentX 1.0ベンチマークを使い、モデルのコードを、Kimi K3.1-Proの最も効率的な公開実装と比較した。</p>
+<p>各プラットフォームについて、エンジニア1人がCodexにGPUへのアクセスを与えた。あわせて、モデルの品質を保ちながら既存コードを高速化するという単純なプロンプトを与えた。モデルはその後、エージェントのチームを調整し、並行して実験を実行した。GPUカーネルを書き換え、GPU間でのスケジューリング方法を変更した。</p>
+<p>SemiAnalysisが検証したOpenAIのベンチマークは、目標とする生成速度によっては、GPT-Adaのソフトウェアが、同じトラフィックに対して1億ドルのハードウェア費用をわずか2800万ドルまで削減できる可能性を示唆する。</p>
+<p>出典：SemiAnalysis</p>
+<p>AMDのGPUでは、モデルが書いたMI355X向けコードは、1ドル当たりの性能で、Kimi K3.1-Pro（本文中ではKK3.1Proとも表記）の最良の外部公開GB300 NVL72実装を上回る。NVIDIAのGPUでも同様の世代的な向上が見られた。モデルが書いたGB300 NVL72向けコードは、1ドル当たりの性能で、推論速度がユーザー当たり毎秒300トークンを超える条件において、KK3.1Proの最良の外部公開Vera Rubin NVL72実装を上回る。</p>
+<p>OpenAIは現在、次世代モデルがAMDのMI455XとNVIDIAのVera Rubinプラットフォーム向けのカーネルを書けるよう訓練している。</p>
+<p>Voyagerプログラムのモデルは、ますます現実的で、完全に編集可能な3次元（3D）世界を作れる。</p>
+<p>これらのモデルは、そうした世界の構築に関わる作業の多くを担える。同時に、見た目や動き、音について、アーティストに精密な制御を与える。これらのモデルにより、達成可能な現実感の水準に段階的な変化が見られる。</p>
+<p>書面による説明から出発し、Voyagerの候補モデルは、Blenderを使って、濡れた森林の道を走るラリーカーの3Dシーンを構築した。カメラの揺れを正しく表現するため、モデルは物理シミュレーションを書いた。このシミュレーションは、各タイヤの下の路面を1秒間に480回確認する。各段差がサスペンションを圧縮し、運転者をシートの中で揺らし、カメラマウントを通じて振動を伝える。</p>
+<p>モデルは、路面の水たまりに映る空や、運転者が頭を回すたびにバイザーを横切って移る、通り過ぎる木々の反射の様子まで捉えた。モデルは全12の音声トラックを、すべてコードで生成した。フロントガラスに当たる雨の音は、ワイパーが払いのけるのを見るのと同じ雨滴から生じる。</p>
+<p>そして、基になるシーンが完全に編集可能であるため、アニメーターはシーンの残りをそのままにしながら、外の天候だけを変更できる。</p>
+<p>濡れた森林の道を走るラリーカーの3Dワイヤーフレームと完成したアニメーションである。</p>
+<p>OpenAIは、これらの能力が、小規模なチームが担える創作作業の規模や、大規模なチームの反復速度にとって何を意味するかも見ている。</p>
+<p>短期間のスプリントの過程で、OpenAIの小規模なチームは、アニメ映画を手がけたCRITTERZチームと協力し、GPT-Adaを使ってCRITTERZ IslandをUnreal Engineで遊べるゲームに変えた（Mac版とWindows版をダウンロードできる）。</p>
+<p>ゲーム開発者は、開発コストと時間のトレードオフのため、試せるアイデアが限られることが多い。CRITTERZについては、モデルがすべてのキャラクター、アニメーション、環境、ゲームメカニクスを構築した。そのため開発者は、より多くのアイデアを試し、CRITTERZ Islandに命を吹き込む創作作業に集中できた。以下のデモに含まれるものは、音楽を除き、すべてモデルが生成した。</p>
+<p>映画・制作スタジオにとっては、観客が愛する世界やキャラクターのより多くをゲーム化することが現実的になる。ゲーム開発者にとっては、プロトタイピングが速くなることで、異なるアイデアを並行して探る創作の自由が広がり、最終的により良いゲーム体験につながる。モデルのゲーム開発能力については、こちらで詳しく読める。</p>
+<p>GPT-Adaは、Higgsfieldの新しいコードから動画へのベンチマークで新たな最高記録を打ち立てた。</p>
+<p>数十年にわたり、ロボティクスで最も難しい課題の一つは、性能と汎用性のトレードオフであった。GPT-Adaにより、OpenAIはこれを克服する能力に段階的な変化を見ている。</p>
+<p>モデルがより知的で、より効率的になり、周囲をよりよく理解するようになるにつれて、ロボットを操作することも著しく得意になった。OpenAIの社内ロボティクス評価は、単一のモデルが家庭や工場で一般的な幅広い作業をどれだけうまく実行できるかを測る。OpenAIは特に、モデルが訓練中に一度も遭遇したことのない作業や物体をどれだけうまく扱うかに驚いた。実行できる作業の範囲が広がるにつれて、個々の作業も速く、熟達したものになった。</p>
+<p>以下の動画は、OpenAIが検証した作業の一部を示す。左側では、モデルが3D物理シミュレーションの中で仮想ロボットを制御する。AIモデルが各シーンを構築し、現実の環境に密接に一致させた。シミュレータは、ロボットの動きに対して物体がどう反応するかを計算する。右側では、GPT-AdaがOpenAIの研究室で実物のロボットを使ってそれらの作業を実行する。</p>
+<p>倍率は、その場面で動画が何倍速で再生されているかを示す。</p>
+<p>OpenAIの社内ベンチマークは、鍵で南京錠を開ける作業から、動くベルトコンベア上でブロックを仕分ける作業まで、同じ50の作業について、モデルがロボットをどれだけ制御できるかを検証する。GPT-Adaは、現実世界でもシミュレーションでも、従来のOpenAIモデルを上回った。</p>
+<p>BEHAVIOR-1Kは、シミュレーション環境における100の日常的な家庭作業についてロボットを評価する。</p>
+<p>ある実験では、GPT-Adaにロボットを操作させ、3Dプリンターを開け、印刷したばかりの花瓶を取り出し、扉を閉めるよう求めた。ロボットが花瓶を持ち上げると、モデルは花瓶が傾いていることに気づいた。モデルはロボットの空いている手を上げ、手首のカメラを通して横から見た。その映像を使って他方の手を誘導し、花瓶をまっすぐにして、プリンターの横に置いた。</p>
+<p>この動画は、4回のセッションにわたる約73分を58秒に凝縮した。合計時間には、接続の問題による中断も含まれる。</p>
+<p>OpenAIは、GPT-Adaがフィードバックにどれだけうまく応えるかにも驚いた。以下の動画では、研究者1人が、ピアノ教師が生徒に指導するようにフィードバックを与えながら、ロボットがチャイコフスキーの「くるみ割り人形」から「金平糖の踊り」を練習するのを助けた。</p>
+<p>試行の合間に、モデルはピアノで試す前に、シミュレーションで異なる手の動きを検証した。ある一節では、ロボットは59音のうち12音を外していた状態から、20分足らずですべての59音を正しく弾けるようになった。</p>
+<p>OpenAIは特に、フィードバックから学び、物理世界で実験するこの能力が、科学と工学にとって何を意味しうるかに期待する。人が学ぶことの多くは、物を作り、分解し、試すことから生じる。Voyagerモデルがエンジニアのソフトウェアでのアイデア開発と検証を助けるのと同様に、自社のロボットを含む物理製品の反復も助けている。間もなく、Voyagerモデルは科学者が実験を最初から最後まで設計し、実行するのを助けるだろう。汎用知能を物理世界に持ち込むことで、OpenAIは、人類が作り、生産し、提供できるものを制限するボトルネックを根本的に変えることを目指す。</p>
+<p>Voyagerプログラムを通じて、OpenAIはロボットを構築または使用する組織との提携を求めている。作業をより確実に自動化したい場合でも、複雑なシステムをより速く稼働させたい場合でも、ロボットが未知の物体や状況に遭遇した際に制御するリアルタイムロボティクス・アプリケーション・プログラミング・インターフェース（API）を使いたい場合でも、OpenAIは協力を望む。</p>
+<p>モデルの能力がロボティクスにどう結びつくかを理解する点では、まだ初期段階にある。この作業は、安全性と信頼性について相当に高い基準を要求する。これらのシステムが安全に、人間の意図に従って、定められた制限の範囲内で行動することを確保することは、引き続きOpenAIの取り組みの中核である。</p>
+<p>OpenAIは、研究開発（R&amp;D）の加速がAIにおける最大の商業機会の一つであると考える。物理製品の設計と出荷には、歴史的に、数百人から数千人のエンジニアによる膨大なエネルギー、調整、技術的専門知識が必要であった。</p>
+<p>定量的推論、2D／3D理解、コーディング能力、そして現在の工学知識における最近の進歩は、物理製品を作る企業に新たな機会を生んでいる。構想から設計、製造まで、業務のあらゆる側面を圧縮する機会である。</p>
+<p>Voyagerプログラムのモデルは、複雑性の高い工学ワークフローにおける性能の新たな基準を設定した。マツダとの取り組みで強調したとおり、OpenAIのモデルは現在、工学設計、シミュレーション、エージェントの調整を組み合わせ、変更を現実世界の物理に根づかせながら、数十回の反復を並行して探れる。マツダでは、Voyagerの候補モデルが、CX-5のシミュレーション上の空気抵抗を9.3％低減する設計を特定した。</p>
+<p>回路基板の配置と配線を検証するDiodeのPCB Gymベンチマークの最も難しい問題において、GPT-Adaはこれまでで最高のスコアを達成した。これは競合するフロンティアモデルの2倍以上である。</p>
+<p>配置と配線のスコアは0から100の尺度である。</p>
+<p>OpenAIは、幅広い工学作業についてもモデルを検証した。自動車設計の研究では、モデルは自律的に材料の選択肢を探り、荷重を受ける部品の形状を最適化し、ダウンフォース、空気抵抗、速度のバランスを取るようシャシーを調整した。</p>
+<p>以下の例では、GPT-Adaはノートパソコンをゼロから設計した。マザーボード、バッテリー、冷却システム、筐体を単一の3D設計に統合した。別の検証では、大規模に製造した際に製品が確実に動作するために必要な詳細な工学チェックも実行した。</p>
+<p>Voyagerモデルは、ある出来事が起こる可能性を推定し、それを予測するのに役立つシグナルを特定する点で、OpenAIの中で最も優れている。</p>
+<p>正確な確率推定は、産業全体で極めて重要である。ある出来事の確率が55％か95％かの違いは、トレーダーがどれだけリスクをヘッジするか、航空会社が便の経路を変更するか、製造業者がどれだけ在庫を抱えるかを変えうる。これらの推定における小さな改善でも、企業における数千件の意思決定に積み重なれば、大きな経済価値を生みうる。</p>
+<p>ForecastBenchの824件の質問を使ったバックテストでは、Voyagerの候補モデルは、予測市場と予測コミュニティのコンセンサスと比較して、予測誤差を14.5％低減した。予測市場と予測コミュニティには、人間と自動システムの双方が参加する。質問は、5つのモデルすべての知識カットオフ後に開催された9回のForecastBenchラウンドから得られたものであり、暗記のリスクを排除した。</p>
+<p>バックテストの間、OpenAIはウェブ検索を、各予測の期限前にアーカイブされたページに限定した。各質問について、モデルの推定を、その期限時点の市場価格またはコミュニティ予測が示唆する確率と比較した。</p>
+<p>初期の産業導入者は、オープンエンドな研究問題において、新規で影響力のあるアイデアを自律的に生み出し、追求するGPT-Adaの強みを強調した。</p>
+<p>OpenAIは予測誤差をブライアスコアで測る。ブライアスコアは、予測した確率を実際の結果と比較し、自信を持った誤りにより重いペナルティを与える。</p>
+<p>OpenAIは、複雑なソフトウェアを自律的に構築するGPT-Adaの能力に段階的な変化を観察した。このモデルは、低レベルのインフラや移行のような、意欲的な複数段階・複数エージェントのソフトウェアプロジェクトに取り組むことに優れる。社内の例では、Codexチームのエンジニア1人が、このモデルを使って、OpenAIのセキュリティとインフラのニーズに合わせたJavaScriptエンジンを2日間で構築した。</p>
+<p>綿密にプロンプトを与えたエージェントの段階的な出力を監督するために専門家チームを配置する代わりに、このモデルは、最小限の誘導で、深く複雑なプロジェクトの最初のバージョンを仕様どおりに生み出した。モデルのアーキテクチャ上の判断力により、OpenAIは制約と目標の集合を与えることができ、エージェントが作業を行えた。このプロジェクトは、ソフトウェア設計のセンスを持つエージェント群を調整し、複雑なシステムを構築するGPT-Adaの前例のない能力を示す。</p>
+<h4>完全にカスタムな解決策を試みる動機</h4>
+<p>OpenAIの製品では、モデルはツールを呼び出すためにJavaScriptを書ける。これは一般に、プログラムによるツール呼び出し（Programmatic Tool Calling）、またはコードモードと呼ばれる。OpenAIは3月からこれを提供しており、GPT-5.6以降のモデルではデフォルトになっている。ユーザーにとって有益である一方、OpenAIの実装には、長時間実行されるプログラムに関する制限があり、関連インフラの保護にも多大な投資が必要であった。</p>
+<p>OpenAIが現在使うエンジンは、任意の時点での保存と復元に対応していない。モデルが何らかの操作を待つためにJavaScriptを使うことは一般的である。OpenAIの現在のインフラでは、積極的に実行中のプログラム1件当たり、常に約100件の待機中プログラムが存在する。エンジンが任意の保存／復元に対応していないため、OpenAIの製品は、保守のためにJavaScriptインスタンスを破棄する際に、待機していたモデルが個々のJavaScriptインスタンスを容易に再構築できることに依存している。</p>
+<p>OpenAIは、ジャストインタイム（JIT）コンパイラを無効化したにもかかわらず、フロンティアモデルをレッドチーミングに適用する中で、V8 JavaScriptエンジンに意味のある脆弱性を引き続き発見している。JavaScript仕様の膨大な複雑さと、使用しているJavaScriptエンジンのメモリ安全でない実装を考えると、これはある程度予想できることである。OpenAIは、積極的かつ継続的なスキャンへの多大な投資と、インプロセスのメモリ隔離から完全なハイパーバイザーおよびネットワーク隔離まで、多くの層のサンドボックス化により、この懸念を緩和している。</p>
+<h4>ドメイン固有の制約のためのJavaScriptエンジンを構築する</h4>
+<p>エンジニア1人には、既存の選択肢では対応できない2つの主要な目標があった。第1は、安全なインプロセス実行（悪意のあるJavaScriptに対する保護コストを下げるため）である。第2は、任意の一時停止時点におけるランタイム状態の細かくバージョン管理されたスナップショット（コードを再生成する必要を防ぐため）である。</p>
+<p>エンジニアは初期設計を設定し、テストを選び、エンジンが標準ライブラリや外部依存関係なしに、安全なRustのみを使うよう求めた。GPT-Adaを使うことで、エージェントは作業を分担し、エンジンを構築し、テストを実行した。エンジニアからの指導は散発的であった。エンジニアは、エンジンの適合合格率を98％超にするために、88件のメッセージでわずか2,130語を使った。ここで述べるすべての出力については、178件のメッセージで合計4,157語に寄与した。合計で、エージェントは375,000行を超える空でないコードとテストを書いた。これは、入力プロンプト1語当たり約90行の、徹底的にテストされたコードに相当する。GPT-Adaは、このプロジェクトにおけるエンジニアとエージェントのすべての会話を取り込み、この対話型ツアーを作成した。</p>
+<p>エンジニアが書いたプロンプトのログと、現在のVoyagerモデルが各ターンで何を構築したかを見るには、クリックして進む。OpenAIは、動作するエンジンに到達するためにどれだけ少ない誘導で済んだかを示すために、これを共有する。</p>
+<p>2日間で、常時約70のGPT-Adaエージェントからなる群れが、累計3,000エージェント時間以上にわたり協力し、jillclimbを構築した。常時平均で約270基のCPUと1TiBを超えるランダムアクセスメモリ（RAM）を使った。作業者は累計で12,000 vCPU時間以上と、50,000 RAM-GiB時間近くを使った。2日間の終わりに、このプロジェクトは、エンジニアが選んだJavaScriptテストのほぼすべてに合格した。</p>
+<h3>JavaScriptエンジンの合格率</h3>
+<p>各点は、構築中に実施した99,162件のテストのうちの1件を追跡する。</p>
+<p>8％（57分）、41％（2.5時間）、59％（3時間）、97％（9.5時間）、98％（45.5時間）、100％（最終）、Uppercase.js</p>
+<p>まだ不足している2％のうちの1つである。</p>
+<p>最終結果には、複数のモデルによる作業が含まれる。初期のスコアは推定値である。</p>
+<p>2日間で、jillclimbエンジンは合格率を劇的に改善した。</p>
+<p>エンジニアにとって驚きであったのは、ソフトウェアが変化する中で、エージェントが持続可能なアーキテクチャ上の意思決定を作る能力である。この性質は、従来モデルではこの程度まで観察されなかった。エージェントは、アーキテクチャの劣化や脆いソフトウェア層を引き起こすことなく、システムをゼロから自律的に構築した。jillclimbをどのように構築したか。</p>
+<h2>安全性</h2>
+<p>GPT-Adaは、第三者によるものを含む、OpenAIの安全性、セキュリティ、アライメント検証の全套一式を経ており、広く提供されるすべてのモデルと同様に、組み込みの安全対策を備える。OpenAI自身の安全性とアライメント評価に加え、OpenAIは独立した評価者と協力し、GPT-Adaの能力を評価し、その安全対策を検証した。GPT-6.3 Astraと同様に、GPT-Adaは、OpenAIの準備態勢フレームワーク（Preparedness Framework）の下で、サイバーセキュリティについてはCritical（危機的）の閾値、生物・化学能力とAIの自己改善についてはHigh（高）の閾値に該当する。Voyagerを通じて、OpenAIは選ばれた企業や研究組織と緊密に協力する。新しい能力を反復的に導入し、特定の用途における性能とリスクを評価し、学ぶにつれて安全対策を洗練させる。</p>
+<p>AIの能力が進歩するにつれて、これらのシステムを理解し、整合させ、保護するOpenAIの能力は、それに先行し続けなければならない。以前に共有したとおり、OpenAIは、モデルの訓練、検証、展開の方法に関する安全対策とアライメントの要件を強化した。</p>
+<p>GPT-Adaは、新しい能力が意味のある影響を持ちうる一方で、展開方法に特に注意を要するいくつかの領域でフロンティアを前進させる。チップ設計とカーネル最適化の改善は、将来のAIシステムの開発を大幅に加速しうる。一方、ロボティクスと物理工学の進歩は、AIが物理世界でより複雑な作業を担うにつれて、ますます高い安全性と信頼性の基準を要求する。OpenAIは、パートナーが解決したい問題に基づき、特定のユースケースについてアクセスを許可する。共に学ぶことが、将来これらの能力へのアクセスをどのように拡大するかについてのOpenAIの考え方に情報を与える。</p>
+<p>評価と安全対策の詳細は、システムカードで読める。</p>
+<h2>提供状況</h2>
+<p>OpenAIの最も先進的なAIを活用するのに最適な立場にある人々の多くは、OpenAIの外部にいる。OpenAIは、OpenAI Voyagerを、これらの企業や研究組織の小規模なグループから開始する。各パートナーとどのように協力するかは、解決しようとする問題と、それに必要な能力によって異なる。</p>
+<p>場合によっては、パートナーはOpenAIのモデルを直接使う。別の場合には、OpenAIの研究者が、OpenAIでまだ開発中のモデルを使って、パートナーに代わって実験を実行する。共に学ぶことが、次に追求する研究の形を決めるのに役立つ。</p>
+<p>ここで共有した成果の背後にあるモデルの一つであるGPT-Adaは、OpenAIがVoyagerを通じて提供する最初のモデルである。顧客は、Codex、OpenAI API、パートナープラットフォームを通じてこれを使える。</p>
+<p>OpenAIはGPT-Adaの名を、19世紀の数学者エイダ・ラブレスにちなんで付けた。彼女は、算術を行うために設計された機械が、いつの日か音楽を作曲できるかもしれないと想像した。彼女の発見の精神は、このモデルで加速を目指すものを体現する。</p>
+<p>研究が進むにつれて、OpenAIは新しいモデルと能力をVoyagerパートナーに引き続き提供する。また、これらの能力の多くを、広く提供されるモデルにも導入する計画である。</p>
+<p>貴組織が何年も解決しようとしてきた問題、追求するには常に時間がかかりすぎたアイデア、あるいは貴業界を変革する課題がある場合は、OpenAIは連絡を望む。関心を登録してほしい。</p>
+<p>エイダ・ラブレス。マーガレット・サラ・カーペンター画、1836年。英国政府アートコレクション。Wikimedia Commons経由。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-458.html"><img src="images/458.jpg" alt="" loading="lazy"><span><span class="rel-t">GPT-6.2 CyberとDaybreakにおけるサイバークリティカルモデルを紹介</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-456.html"><img src="images/456.jpg" alt="" loading="lazy"><span><span class="rel-t">GPT-Adaが、数十年来の問題で物理学者の前進を助ける</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-415.html"><img src="images/415.jpg" alt="" loading="lazy"><span><span class="rel-t">より良いモデルから、より高速な推論へ――Etchedとの取り組み</span><br><span class="rel-m">公式発表　登録 2026-12-20</span></span></a><a class="rel" href="article-408.html"><img src="images/408.jpg" alt="" loading="lazy"><span><span class="rel-t">ChatGPTにIntelligent UIをどう構築したか</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/voyager/">https://openai.com/index/voyager/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
