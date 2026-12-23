@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米軍が新たな対ドローン・ハンドブックを公表　主なポイントを紹介</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米軍が新たな対ドローン・ハンドブックを公表　主なポイントを紹介</h1>
+<p class="title-en">The US military just released a new counter-drone handbook. Here are the highlights.</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-24</span><span>原文 2026-12-23</span><span>Daniel Terrill</span><span>industry</span></div>
+<img class="hero" src="images/403.jpg" alt="米軍が新たな対ドローン・ハンドブックを公表　主なポイントを紹介">
+<button class="fav-btn fav-btn-text" type="button" data-id="403" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>対UASに単一のシステム・技術・戦術は存在せず、探知・追尾・識別・指揮統制・撃破を組み合わせた多層的なアプローチが必要</li><li>最も効果的で費用対効果に優れた措置は敵にドローンを発進させないことであり、運用者のネットワークやサプライチェーン、製造拠点など敵のsUASインフラを標的とする</li><li>各軍種は標準化されたC-sUAS射撃訓練プログラムを設けるべきであり、将来は指向性エネルギー兵器（レーザー）が対ドローン作戦の中核を担うと予測される</li></ul>
+<h2>米軍が新たな対ドローン・ハンドブックを公表　主なポイントを紹介</h2>
+<p>ダニエル・テリル</p>
+<p>掲載日：2026-12-23T12:43:52</p>
+<p>出典：https://www.defensenews.com/industry/techwatch/2026/12/23/the-us-military-just-released-a-new-counter-drone-handbook-here-are-the-highlights/</p>
+<p>今週、国防総省は、小型無人航空機システム（sUAS）がもたらす脅威への対処について、軍の指揮官に実践的な指針を示すため、対ドローン作戦の基本をまとめたハンドブックを公表した。</p>
+<p>ミリタリー・タイムズへの電子メールで、<a href="https://www.militarytimes.com/news/your-military/2026/01/13/pentagon-task-force-to-deploy-ai-powered-uas-systems-to-capture-drones/">統合省庁間タスクフォース401</a>（JIATF-401）の報道官を務めるアダム・シャー中佐は、この基礎ハンドブックは既存の統合ドクトリンを補完するものだと説明した。</p>
+<p>同氏によれば、このハンドブックは「軍全体で得られつつある教訓を集約し、各組織が任務に適した解決策を策定するための共通基盤を提供する」。</p>
+<p><a href="https://media.defense.gov/2026/Dec/21/2004049158/-1/-1/1/JIATF-401-C-SUAS-FUNDAMENTALS-HANDBOOK.PDF">ハンドブック</a>の作成にあたり、当局者は進行中の紛争から得られた教訓を共有した。その一つが<a href="https://www.militarytimes.com/news/pentagon-congress/2026/10/23/us-military-needs-urgent-revolutionary-institutional-change-to-prepare-for-modern-war-petraeus-says/">ロシア・ウクライナ戦争</a>である。双方が毎月数万機のドローンを投入していることから、当局者はこれを「sUASの運用とC-sUAS作戦に関するデータが豊富な作戦上の実験場」と呼んだ。また、中国との<a href="https://www.militarytimes.com/news/your-military/2026/09/15/us-marine-stand-in-forces-in-the-pacific-a-concern-to-china-report-details/">産業面での競争の激化</a>や、米・メキシコ国境沿いでの<a href="https://www.militarytimes.com/news/your-military/2026/10/05/us-army-tests-counter-drone-tech-at-mexican-border-as-cartel-drone-use-rises/">ドローン密輸活動</a>についても検討した。</p>
+<p>全8章で構成されるハンドブックは、グループ1～3に分類されるドローンへの対処に関するさまざまな論点を扱う。このグループには、機体重量が20～1,320ポンドの航空機が含まれる。</p>
+<p>主なポイントを紹介する。</p>
+<h2>あらゆるドローンに通用する単一の技術や戦略はない</h2>
+<p>この基礎ハンドブックから読者が一つだけ教訓を得るとすれば、それは「対UASの課題を解決できる単一のシステム、技術、戦術はない」ということだと、シャー氏は述べた。同氏は「効果的な防衛には多層的なアプローチが必要だ」と付け加えた。</p>
+<p>このアプローチは、「探知、追尾、識別、指揮統制、撃破の能力を、確かな計画、訓練に裏打ちされた運用、適切な権限、そして環境や任務に即した戦術と組み合わせる」ものだと同氏は説明した。</p>
+<p>ハンドブックは、重要資産の周囲に探知手段と対ドローン兵器を配置した図を使い、多層防衛を示している。ただし、この考え方は個々の資産を守るだけにとどまらず、敵のドローン運用能力を攻撃する作戦にも及ぶ。</p>
+<p>「多層型」の対ドローン防衛態勢（JIATF-401のスクリーンショット）</p>
+<p>ハンドブックは、「対sUASで最も効果的かつ費用対効果に優れた措置は、敵に（無人航空機を）発進させないことだ」と述べている。また、「発進前の脅威低減措置」には、敵のsUAS運用能力を実際に投入される前に特定し、所在を突き止め、無力化することが含まれるという。</p>
+<p>「これには、運用者のネットワーク、サプライチェーン、製造拠点、組み立て・改造施設など、敵のsUASインフラを標的とすることが含まれる」とハンドブックは述べ、より大型のUASを支えるインフラも標的とすべきだと付け加えた。</p>
+<h2>ドローンの脅威は地域によって異なる</h2>
+<p>ハンドブックは、地域別および統合軍司令部別にドローンの脅威を整理し、世界各地で軍の指揮官が直面する具体的な課題を示している。</p>
+<p>例えば、太平洋軍司令部は「広大な海域を越えて」飛行できる中国のドローンに直面する可能性がある。一方、中央軍司令部は「半自律型システムの投入増加」に対処しなければならない。</p>
+<p>小型ドローンは安価で広く入手できるため、利用者はさまざまな目的に合わせて改造しやすい。ハンドブックによれば、国家主体と非国家主体は、80か国以上で約600種類の異なるsUASを運用している。</p>
+<p>ハンドブックは、「国家の支援を受けた情報・監視・偵察（ISR）能力として始まったものが、多用途の兵器システムへと発展した」と述べ、小型ドローンは「軍人・民間人およびインフラへの脅威」になると指摘した。</p>
+<p>ブルフロッグM240は、ドローンなどの空中脅威を探知・追尾し、火器を脅威に向けて自動的に照準する、AIを活用した兵器システムである。（アレン・コントロール・システムズ）</p>
+<h2>各軍種は対UAS射撃訓練を標準化すべきである</h2>
+<p>米軍のすべての軍種でドローン運用と対ドローン作戦の訓練が拡充されているが、ハンドブックは、各軍種が標準化されたC-sUAS射撃訓練プログラムを設けるよう推奨している。</p>
+<p>ハンドブックは、「既存の直接射撃兵器の射撃基準を参考に、C-sUAS射撃訓練プログラムでは、個人操縦者向けの課目から、乗員資格の認定、さらに部隊単位の交戦シナリオへと段階的に進む射撃訓練課目を設定すべきだ」としている。</p>
+<p>また、ドローン運用と対ドローン作戦を別々の分野として扱うのではなく、「部隊の防護機能と連動させる必要がある」相互に結びついた活動として扱うべきだと強調した。</p>
+<h2>ドローン戦の将来に関する予測</h2>
+<p>ハンドブックの結論では、ドローン運用と対ドローン作戦の将来についていくつかの予測を示し、AIと自律システムはすでに「すべてのsUASの殺傷能力を高め、作戦の複雑性を増している」と指摘している。</p>
+<p>その一例がドローン・スウォームだ。複数の無人航空機が共通の目標を達成するために連携して行動し、多くの場合、AIを使って各機の動きを調整する。</p>
+<p>一方、ハンドブックによれば、同じ技術は、統合火力の運用や目標選定をより精緻化し、作戦上の意思決定を迅速化することで、対ドローン作戦の改善にも役立つ可能性がある。</p>
+<p>今後について、ハンドブックは、<a href="https://www.militarytimes.com/industry/techwatch/2026/10/06/pentagon-names-4-directed-energy-weapons-for-counter-drone-program-at-us-bases/">指向性エネルギー兵器</a>、すなわち<a href="https://www.militarytimes.com/industry/techwatch/2026/04/28/what-we-know-about-the-us-militarys-new-joint-laser-weapon-system/">レーザー</a>が、対ドローン作戦の「中核を担う」と予測している。これらの兵器は「拡張性に優れ、費用対効果が高く、精密な防御手段」を提供するためだという。</p>
+<p>基礎ハンドブックに加え、JIATF-401は<a href="https://www.militarytimes.com/industry/techwatch/2026/07/10/inside-the-pentagons-new-handbook-on-countering-drones/">『Small Drones Big Problems』</a>とクイックリファレンスガイドも公表している。シャー氏によれば、戦術・技法・手順の進化に合わせて、タスクフォースは今後も指針を公表し、更新していく方針だ。</p>
+<p>シャー氏は、今後の米国には「問題を理解し、得た教訓を共有し、能力を効果的に統合し、自らの運用を絶えず改善する軍」が必要だと述べた。</p>
+<p>「脅威は進化し続ける。我々も進化し続ける」と同氏は語った。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-404.html"><img src="images/404.jpg" alt="" loading="lazy"><span><span class="rel-t">スペースX、ウクライナでスターリンクに速度制限を実施と認める　無許可のドローン使用が理由と主張</span><br><span class="rel-m">Defense News　登録 2026-12-24</span></span></a><a class="rel" href="article-390.html"><img src="images/390.jpg" alt="" loading="lazy"><span><span class="rel-t">米海軍のバージニア級潜水艦、予定より3年遅れ</span><br><span class="rel-m">Defense News　登録 2026-12-23</span></span></a><a class="rel" href="article-381.html"><img src="images/381.jpg" alt="" loading="lazy"><span><span class="rel-t">米海軍のMQ-25Aスティングレイ、初の回送飛行で約900マイルを無着陸飛行</span><br><span class="rel-m">Defense News　登録 2026-12-22</span></span></a><a class="rel" href="article-362.html"><img src="images/362.jpg" alt="" loading="lazy"><span><span class="rel-t">ドイツ、RTX傘下レイセオンと19億ドルのパトリオット射撃システム契約を締結</span><br><span class="rel-m">Defense News　登録 2026-12-21</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/industry/techwatch/2026/12/23/the-us-military-just-released-a-new-counter-drone-handbook-here-are-the-highlights/">https://www.defensenews.com/industry/techwatch/2026/12/23/the-us-military-just-released-a-new-counter-drone-handbook-here-are-the-highlights/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
