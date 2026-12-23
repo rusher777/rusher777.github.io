@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>科学におけるAI：5つの根源的な問いに答える</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>科学におけるAI：5つの根源的な問いに答える</h1>
+<p class="title-en">AI in science: 5 existential questions, answered</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-23</span><span>原文 2026-12-22</span><span>Daniel Grushkin</span><span>Artificial Intelligence</span></div>
+<img class="hero" src="images/461.jpg" alt="科学におけるAI：5つの根源的な問いに答える">
+<button class="fav-btn fav-btn-text" type="button" data-id="461" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>自律的に研究を行う初期のロボット「Adam」を作ったロス・キング氏は、ノーベル賞級の科学を生むAIを目指す「ノーベル・チューリング・チャレンジ」が2040年より前に達成されると予測する</li><li>AIを使う研究者は同僚より1.37年早く地位を確立し、論文数は3倍、被引用数は5倍になる一方、同僚との関わりは22％減り、研究範囲は約5％狭まる</li><li>博士課程の学生の75％はAIが作業効率を高めると考えるが、65％は批判的思考や研究・執筆の力が弱まる可能性を懸念する</li><li>公開データに基づく粗悪な論文が急増し、PLOSは原データの提出を求める方針転換後、公衆衛生データ由来の投稿の94％を却下した</li></ul>
+<p>自ら科学研究を行うために設計された最初のロボットは、Adamと呼ばれた。イチジクの葉をまとったアンドロイドというわけではない。機械の腕を3本持ち、遠心分離機を備え、科学的事実を読み込んだ人工知能（AI）の「脳」を搭載していた。2000年代半ば、酵母の遺伝学の未知の側面を調べるよう求められたAdamは、見事にこなした。19の仮説を立てて証明し、そのうち12は、それまで誰も提示したことのないものだった。Adamは、自ら発見を生み出し、それを物理的に検証したと認められた最初の機械である。</p>
+<p>20年後、AIは科学全体に広がった。発見を積み重ねる一方で、この技術が自分たちのアイデアを奪うのではないかと心配する研究者もいる。しかし、大きな数学の難題が解かれたとか、予測モデルがより精密になったといった見出しはどれも、機械があまりに進歩し、最も賢い人間でさえ追いつけなくなる時代を予感させる。社会学者のジェームズ・エバンスと哲学者のイーモン・デュードは、この時代を「科学の後の科学（Science After Science）」と呼ぶ。</p>
+<p>一流の研究についてはどうか。「AIはまだそこには達していない」。Adamを作ったケンブリッジ大学の教授、ロス・キング氏はそう語る。「全体像を十分に理解できていない。まだだ」。だが同氏は、その道を切り開いている。キング氏は「ノーベル・チューリング・チャレンジ（Nobel Turing Challenge）」の共同主催者である。ノーベル賞受賞者レベルの科学を生み出せるAIをプログラムしようという取り組みだ。当初の目標時期は2050年だった。キング氏は現在、この課題が2040年より前に解けると予測する。</p>
+<p>その未来までには、人間でいえば一世代ほどの隔たりがあるかもしれない。しかし変化はすでに始まっており、科学がどのように行われるのかについて、根源的な問いを投げかけている。</p>
+<h3>AIが自ら発見できるなら、人間は何のためにいるのか</h3>
+<p>やった！</p>
+<p>モデルは、人間には思いもよらない解を見つけている。</p>
+<p>だが、待ってほしい。</p>
+<p>ときに、その結果を私たちはつかみきれない。</p>
+<p>ドイツのテュービンゲン大学では、量子物理学者のマリオ・クレン氏が、仮想空間の中でアルゴリズムを解き放ち、独自の実験を行わせている。同氏が探しているのは「創発現象」である。物理学の数式では予測できるが、科学者がまだ記述できていない宇宙の性質だ。</p>
+<p>クレン氏の仕事は、作り手さえ当惑させる発見をAIが生み出せることを示す、注目度の高い事例となった。2021年、ある物理学者グループが同氏に声をかけた。レーザー干渉計重力波天文台（Laser Interferometer Gravitational-Wave Observatory、LIGO）のための新しい構成を生成してほしいという依頼だった。LIGOは、長さ2.5マイル（約4キロメートル）の真空管を2対備え、その中に鏡のセットを置き、それぞれを「L」字形に配置した装置で、時空の伸び縮みを検出する。このゆがみのパターンは、ブラックホールの衝突のような巨大な恒星現象の証拠となる。</p>
+<p>問題は、要素の構成が無限にある中で、装置を具体的にどう調整すればよいかを知ることだ。クレン氏は、自ら作ったUraniaというアルゴリズムにパラメータを与えた。中央処理装置（CPU）で150万時間（およそ6カ月）の後、Uraniaは、LIGOが観測できる宇宙の体積を50倍にできる構成を返してきた。</p>
+<p>ただ、一つ問題があった。なぜそれが機能するのか、誰にも分からなかったのだ。数学的には完璧だったが、それを説明できる物理学の概念がなかった。「何か奇妙で魔法のようなパラメータがあって、それは機能するのに、1ビット変えるともう機能しなくなる」とクレン氏は語る。6カ月後、クレン氏とLIGOのチームは諦め、物語に基づく説明を付けないまま、論文を『Physical Review X』に投稿した。それはほろ苦い節目だった。Uraniaは前例のない設計図を生んだが、新しい科学的洞察は生まなかった。「過去にも、非常に奇妙に見える解の例はあった。本来機能するはずがないようなものだ。しかし数日か数週間かけて調べると、一般化でき、その背後にある全体像が見えてきた」とクレン氏は語る。</p>
+<p>発見における人間と機械の役割に疑問を投げかけているのは、同氏だけではない。2026年5月、『Nature』は「科学に人間性は必要なのか」と問う論説を掲載した。あわせて2本の論文も載った。一つはGoogleから、もう一つは非営利のAI研究機関FutureHouseからである。両グループは、有意義な仮説を考案し、それを検証する実験を設計できるAI科学者システムを作っていた。</p>
+<p>&gt; 『Nature』に掲載された2025年の博士課程学生調査では、75％がAIは作業効率を高めると考え、65％が批判的思考、研究、執筆の力が弱まる可能性があると考えた。</p>
+<p>『Nature』の問いは修辞的なものだった。もちろん人間は必要だ。しかし、どのような立場でか。FutureHouseのシステムRobinは、黄斑変性の新しい治療法を探した。この場合、人間は「手」の役割を担い、実験室の作業を行った。AIは「脳」の役割を担い、新しい実験を提案し、結果を解釈した。GoogleのCo-Scientistの場合、人間は助言者だった。AIが文献をくまなく調べ、34種類のがんに対する適応外治療法を探す間、助言を与えた。</p>
+<p>クレン氏にとって、人間が担う役割は、機械の生徒であることかもしれない。解読可能性という課題を乗り越えるため、同氏はAI版の教授を作ることを思い描く。概念を少しずつ紹介し、演習を課す教授だ。「コースの終わりには、その解が理解できるようになる」という。</p>
+<h3>AIは若手科学者を不要にしつつあるのか</h3>
+<p>やった！</p>
+<p>科学者はAIに全力を注いでいる。AIが実際の仕事をこなすからだ。</p>
+<p>だが、待ってほしい。</p>
+<p>AIは、新人科学者が訓練を受けるための作業を奪っている。</p>
+<p>米国に拠点を置く非営利組織、全米経済研究所（National Bureau of Economic Research、NBER）の2026年のワーキングペーパーで、研究者らは労働力全体にわたる2万人に尋ね、どの職種でAIの導入率が最も高いかを調べた。コンピューター・情報研究の科学者が87％の利用率で首位だったが、研究者の中では生命科学者が69％でそれに続いた。</p>
+<p>それは理にかなっている。大規模言語モデル（LLM）は膨大な情報を消化し、整理できる。少なくとも表面上は、博士課程の学生の学術的な仕事を映し出している。実験室の仕事と並んで、その仕事の大部分は勉強することだ。文献を読み解き、文脈を解釈するのに苦労し、分野を前進させる研究に狙いを定める。数年前、大学院生にはGoogle Scholar、PubMed、そして図書館があった。今はAIもある。</p>
+<p>&gt; 「私たちの文化では、訓練生よりアルゴリズムを好むことは、学問の使命への裏切りのように感じられる。それでも私は、こうした計算が周囲の研究室を形作るのを見ている」&gt;&gt; アリエル・ローゼンフェルド、バル＝イラン大学のコンピューター科学者</p>
+<p>駆け出しの科学者にとって、AIは諸刃の剣だ。文献レビューを近道にし、データ分析を速め、実験さえ設計できる。しかし、AIは自分が間違っているときにそれを見抜けない。そして、新人を専門家へと少しずつ変えていくような仕事をしなければ、若手科学者にも見抜けなくなる可能性がある。博士課程の学生の両価的な感情は、その苦境を映している。『Nature』の2025年の調査では、75％がAIは作業効率を高めると考えたが、65％が批判的思考、研究、執筆の力が弱まる可能性があると考えた。「人々が分析力を失うことを心配している」と、コロンビア大学で生物医学工学の博士候補者であるマリアン・ショー氏は語る。「鋭さを保つよう努めるのは、私たち一人ひとりの責任だ」。</p>
+<p>一方、ベテランの科学者も同じ道具を使える。「AIには、導入教育も、会議も、精神的な支援も一切必要ない」と、バル＝イラン大学のコンピューター科学者アリエル・ローゼンフェルド氏は、この3月に『Science』に書いた。「私たちの文化では、訓練生よりアルゴリズムを好むことは、学問の使命への裏切りのように感じられる。それでも私は、こうした計算が周囲の研究室を形作るのを見ている」。</p>
+<p>この状況は、次世代の科学者に危機をもたらす可能性がある。「彼らの仕事を自動化すれば、彼らはどうやって学習曲線を終えるのか」と、AIと科学の過程を研究する北京の清華大学の研究者、Fengli Xu氏は語る。「身体に根づいた技能として身につけるのではなく、教科書から学ぶ比重が大きいほど、それだけ置き換えなどにさらされやすくなる」。</p>
+<h3>AIは研究の土俵を傾けているのか</h3>
+<p>やった！</p>
+<p>AIは科学者のキャリアを押し上げるかもしれない。</p>
+<p>だが、待ってほしい。</p>
+<p>おや、集団思考か。</p>
+<p>清華大学とシカゴ大学のチームが、1980年から2025年に発表された4100万本の科学論文と個々の科学者のキャリアを照合したところ、一つのパターンが浮かび上がった。1980年代の初期の機械学習モデルから今日の生成モデルまで、AIを使った者は、より早く地位を確立し、同僚を1年以上、正確には1.37年追い越した。彼らは3倍の数の論文を発表し、それらの仕事は同僚の5倍引用された。出版、昇進、同僚からの尊敬。キャリアにジェットパックを取り付ける要素のすべてだ。</p>
+<p>だが、欠点もあった。AIは同僚との関わりを22％低下させ、研究の範囲を5％近く狭めた。大したことではないように聞こえるかもしれないが、死角を生む可能性がある。典型的なAI利用科学者の姿が形作られた。野心的で、多作だが、孤立し、あまりに一点に集中するあまり、科学におけるパラダイムシフトにつながりうる予期せぬ探求の方向を見逃す姿だ。個人にとって良いことが、全体にとって必ずしも良いとは限らないと、この研究の共著者であるXu氏は語る。</p>
+<p>Xu氏は、研究範囲の狭まりを、現在のAIツールの性質に帰している。「人気の高い山にエレベーターを付けるようなものだ。頂上まで非常に速く、便利に行ける。ただ、未知の山を探索する助けにはならない」と同氏は語る。</p>
+<p>これらの発見は、成熟した科学分野におけるAIの役割をめぐる、より大きな物語と一致する。過去20年間、一部の研究者は発見のペースが鈍っていることを嘆いてきた。その一因として、複雑さの増大と文献の膨大な量を挙げる。ある主題について知られていることが増えるほど、それを統合するのに時間がかかり、そのため分野の前進は遅くなる可能性がある。出版物の数が増えても、突破口のペースは鈍った。2020年、スタンフォード大学とマサチューセッツ工科大学（MIT）のチームは『American Economic Review』で「アイデアは見つけにくくなっているのか」と問うた。AIは、膨大なデータセットを分析し、文献全体にわたるパターンの認識を助ける道を開く。その意味で、AIは前進する道を示す。</p>
+<p>これまでのところ、その成功はまだら模様だ。Xu氏は、Google DeepMindのAlphaFoldを例に挙げる。タンパク質の3次元構造を予測する、ノーベル賞を受賞したモデルだ。構造生物学の分野にいなければ、たとえば動物行動学者であれば、それは自分の分野もキャリアも前進させない。『Research Policy』の2026年の分析によれば、天文学やバイオインフォマティクスのような大規模なデータセットを持つ分野では、AI支援の論文が新しい概念を導入する可能性が高い。細胞生物学のような、より小さなデータセットの分野に比べると、そうだという。</p>
+<p>AIは意図せぬ結果も生むと、この研究の筆頭著者で、フランスのストラスブール大学の経済学者ステファノ・ビアンキーニ氏は語る。研究がより複雑になるにつれ、科学者は専門化する傾向があり、AIはその過程を速めただけだと同氏は説明する。逆説的に、科学者が専門化しすぎると、機械に置き換えられる可能性が高くなる。</p>
+<p>ビアンキーニ氏が提示する解毒剤は、博士課程の学生に与える助言だ。「何かに好奇心を持ちなさい」。機械は、宇宙を探求したり、自然の謎を解き明かしたりする意欲を共有していない。不思議に思う感覚は、今も人間に宿っている。</p>
+<h3>学術誌はAIスロップからどう身を守れるのか</h3>
+<p>やった！</p>
+<p>大規模言語モデル（LLM）は分析と執筆を加速させる。</p>
+<p>だが、待ってほしい。</p>
+<p>粗悪な論文への扉も開いてしまう。</p>
+<p>ミヤット・テット氏は名門の経歴を持つ。ロンドンで最も古い病院であるセント・バーソロミュー病院で働きながら、インペリアル・カレッジで博士号の取得を終えようとしている。起業家でもある。2025年7月、同氏はMetysisというAI対応プラットフォームと、付随するブートキャンプを立ち上げた。995ポンド（約1300ドル）のこのプログラムは、通常は1年以上かかることもある、出版可能なメタ分析を、研究者が2日以内に書けるよう支援する。</p>
+<p>盗用をめぐる問題や、著者であることに値段を付けることの倫理を超えて、Metysisは出版社の中で高まる懸念を象徴している。論文を量産することが、ますます容易になっているのだ。</p>
+<p>学術論文の総体は、科学的知識の総和を構成する。そして、ますます負担が増す無給の査読者の集団が、「AIスロップ（AI slop）」に対する防衛線を守っていると、サリー大学の生化学者で、AIペーパーミル（論文工場）との闘いの主導的な声であるマシュー・スピック氏は語る。</p>
+<p>スピック氏は、一部の研究者が公開データセットを大規模言語モデル（LLM）に与え、弱い相関に基づく論文を量産していると考える。同氏は、編集者を務める『Scientific Reports』で、ほぼ同一の投稿が相次いでいることに気づいた。いずれも、国民健康栄養調査（National Health and Nutrition Examination Survey、NHANES）のデータを用いて、心血管疾患をインスリン抵抗性の指標と結びつけていた。同氏は全体で、一つの疾患と一つの健康因子の相関を描いた341本の論文を特定した。2022年より前、学術誌はそのような研究を年平均4本掲載していた。2024年までに、その数は190本に跳ね上がった。</p>
+<p>スピック氏はすべての論文の質を審査したわけではなく、論文がAI生成かどうかを確実に見分ける方法もない。しかし同氏のチームはそのうち28本を審査し、統計的に有意な結果を実際に生んでいたのは半数未満だったことを見つけた。</p>
+<p>このスロップを防ぐため、『PLOS』や『Frontiers』を含む学術誌は2025年に投稿方針を変更した。現在は、研究者に投稿時に原データを含めることを求めている。この方針を実施してから1カ月以内に、『PLOS』は公衆衛生データ由来の投稿の94％を却下した。以前の40％から上昇した。</p>
+<p>&gt; 2022年より前、NHANESデータベースに言及する研究は年平均4本が学術誌に掲載されていた。2024年までに、その数は190本に跳ね上がった。</p>
+<p>一握りの学術誌を締め出すだけでは不十分だ。「川の真ん中に巨大な岩を置いても、実際には何の違いも生まない。水はその周りを流れるだけだ」とスピック氏は語る。「文献が守られるのは、全員が守るときだけだ」。</p>
+<h3>科学の目的は今、何なのか</h3>
+<p>やった！</p>
+<p>AIは、より大きな予測力と制御力を私たちに与えるかもしれない。</p>
+<p>だが、待ってほしい。</p>
+<p>人間がどのような役割を維持するのかは明らかではない。</p>
+<p>科学の目的をめぐる議論は、「すべての人間は生まれながらに知ることを欲する」という文から始まる。アリストテレスは紀元前4世紀にこれを書き、科学を本質的にそれ自体が目的であると宣言した。約2000年を経て、フランシス・ベーコンは、科学の目的は「人間の境遇の救済」、すなわち人間の状態の改善であると反論した。どちらの側を選んでも、AIについては結論はまだ出ていない。</p>
+<p>AIは、自然現象を分析し予測する力を証明してきた。たとえば、Googleの2026年5月のプレプリント論文は、同社のAIが、カリフォルニア州の流域における季節的な雪解けを、既存の手法より正確に予測できることを示した。これは同州の水供給を予測するうえで重要だ。一方、産業界は、自律型研究室が今日の技術を改善することに賭けている。より精密な薬を磨き上げるにせよ、新しい材料を発明するにせよ、だ。</p>
+<p>しかし全体として、AIはベーコンの基準を満たし、人間の状態を改善する科学を行うだろうか。Anthropicの最高経営責任者（CEO）ダリオ・アモデイ氏は、2025年9月に、「物事が本当に、本当に悪くなる」可能性は4分の1あると警告した。「良い」ががんの治癒を意味し、「本当に、本当に悪い」が『ターミネーター』の筋書きを意味しうる場合、それはあまり良い確率ではない。</p>
+<p>逆に、クレン氏のLIGOでの経験が当たり前になり、いつの日かAIが人間の理解を超えた科学を行うようになれば、アリストテレスは敗れるのか。クレン氏は、自らの創造物に困惑させられる感覚を「極めて苛立たしい。ほとんど受け入れがたい」と表現する。</p>
+<p>ドイツのドルトムント工科大学の物理学者で科学哲学者であるフロリアン・ボーゲ氏は、AIが私たちを未知の領域（terra incognita）へ導いたと考える。「AIが重要な役割を果たすことは明らかだ。しかし私たちの大半にとって、その役割が何になるのかは、まだ本当には明らかではない」。</p>
+<p>この両価性を表すため、クレン氏と多くの科学者は、2000年に『Nature』に掲載されたテッド・チャンの短編小説を挙げる。「テーブルから落ちたパンくずを拾う（Catching Crumbs from the Table）」と題されたこの物語では、AIの代役と見ることもできるメタヒューマンが、人間の理解にはあまりに複雑な科学を生み出した。人間は、せいぜいリバースエンジニアリングを試みるか、最悪の場合、自分たちが何の役割も果たさなかった発明にただ驚嘆するしかない。</p>
+<p>AIはまだ私たちをチャンの未来へ運んではいない。しかし、おそらくその思索の中には、より奇妙な根源的な問いが埋め込まれている。科学は純粋に人間だけの営みでなければならないと、誰が言ったのか。なぜなら、科学はもはやそうではなく、おそらく二度とそうなることはないからだ。</p>
+<p><em>ダニエル・グルシュキンは、ベテランの科学ジャーナリストであり、10年以上運営されている科学教育の非営利団体、GenspaceとBiodesign Challengeの創設者である。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-423.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">「デューン」監督、「この映画にAIはない」と語る</span><br><span class="rel-m">TechCrunch　登録 2026-12-21</span></span></a><a class="rel" href="article-422.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">米上院、新たな半導体輸出規制を可決</span><br><span class="rel-m">TechCrunch　登録 2026-12-21</span></span></a><a class="rel" href="article-421.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">ティモシー・シャラメ、SNLの締めくくりでAIのガードレールを訴える</span><br><span class="rel-m">TechCrunch　登録 2026-12-21</span></span></a><a class="rel" href="article-420.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">a16zのマーティン・カサド氏、AIで大きな成功を収め、自ら「ウエストワールド」を作る</span><br><span class="rel-m">TechCrunch　登録 2026-12-21</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/">https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
