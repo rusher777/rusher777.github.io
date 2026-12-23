@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Claudeはダークマターを発見するか。否、しかし大いに役立つ</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Claudeはダークマターを発見するか。否、しかし大いに役立つ</h1>
+<p class="title-en">Will Claude discover dark matter? No, but it can help (a lot)</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-23</span><span>原文 2026-12-22</span><span>Ben Safdi</span><span>Anthropic</span></div>
+<img class="hero" src="images/481.jpg" alt="Claudeはダークマターを発見するか。否、しかし大いに役立つ">
+<button class="fav-btn fav-btn-text" type="button" data-id="481" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Claudeが開発したaxionMultiPhysicsは13万行超のC++等からなり、検出器設計の最適化を可能にした</li><li>最適設計によりCALの費用は従来想定の約半分となり、6テスラ級磁石でも目標に届く可能性が示された</li><li>AI生成コードや想定の誤りは敵対的レビューとベンチマークなしには見逃されるため、人間による検証が不可欠である</li></ul>
+<p><em>ベン・サフディ氏はカリフォルニア大学バークレー校（UCバークレー）の理論素粒子物理学教授である。研究の焦点は、ダークマター（暗黒物質）の微視的な性質の理解にある。ダークマターは宇宙の物質の大半を占めるが、その正体は分かっていない。サフディ氏の見立てでは、ダークマターはアクシオンでできている。アクシオンは極めて軽い粒子であり、存在が予言されながら、いまだ検出されていない。今年、サフディ氏は、こうした粒子を発見するための新しい発想を生み出した功績により、物理学ニューホライズンズ賞を受賞した。以下では、サフディ氏が共同研究者とともに、カル・アクシオンLC（Cal Axion LC、CAL）実験を開発し、ダークマター発見の過程を加速するためにClaudeをどのように使っているかを語る。</em></p>
+<p>生命の構成要素を考えるとき、ダークマターはおそらく最初に思い浮かぶものではない。しかし、思い浮かぶべきかもしれない。ダークマターがなければ、銀河、恒星、惑星、そして最終的には私たちを形作った物質を引き寄せるのに十分な重力は存在しなかった。ダークマターは生命にとって極めて重要である。そのため、一部の人々は、なぜこれだけの量のダークマターが存在するのかを説明するために人間原理（企業Anthropicとは混同しないこと）に訴えてきた。ダークマターの量は、観測できないほど遠く離れた宇宙の領域では大きく異なり得る。しかし、私たちは必然的に、生命に適した量を持つ領域に住んでいる。これは、宇宙の大部分が空虚で過酷な真空であるにもかかわらず、私たちが惑星上にいる理由と同じ説明である。</p>
+<p>科学者は、ダークマターが存在しなければならない点で一致している。そうでなければ、銀河を結びつけている不足分の質量を説明できないからである。しかし、その正体は分かっていない（説得力のある理論はいくつかある）。私を含む多くの物理学者は、ダークマターが未発見の種類の粒子、アクシオンでできているのではないかと考えている。</p>
+<p>私が追い求める非常に軽いアクシオンを検出する実験（より重いアクシオンは他の実験で探すことができる）を行うことは、途方もなく困難である。私たちが知る最良の方法には、直径数メートルの超伝導磁石が必要であり、絶対零度をわずかに上回る温度まで冷却しなければならない。これまで、そのような実験の費用は1億ドル程度であった。今秋、私と共同研究者はClaudeと協力し、より優れて安価な実験を設計した。それにより費用を約半分にできる可能性がある。</p>
+<p>Claudeが私たちのためにダークマターを見つけることはない。しかし、Claudeはこの研究をより実現可能にしている。Claudeは、数十万行のC++とPythonからなるコードパッケージの開発を支援した。このパッケージは、アクシオン検出器をモデル化するためのプロプライエタリなコードを置き換えるものである。私たちはこれを使って、これまでできなかった方法で検出器の設計を最適化し、何も建造する前に問題を発見してきた。</p>
+<p>私たちはコードを公開し、開発を続けている。私たちのような実験を設計する誰もが使えるようにするためである。一方、私と共同研究者は、バークレーで0.5メートル版の検出器を建造中である。これは2027年初頭に初めて稼働する予定である。さらに、実物大の実験の設計にもClaudeと協力している。その実験がアクシオンを発見すれば、空間の余剰次元と重力の量子的な性質への窓が開かれるだろう。</p>
+<p>以下では、この研究についてさらに詳しく述べる。また、途中で遭遇した困難についても説明する。たとえば、Claudeが独自の判断を私たちの構築物に紛れ込ませ、その出所を見失い、最終的には、私が指定していないにもかかわらず、私が指定したものとして扱った経緯である。</p>
+<h2>アクシオンはダークマターを説明し得る</h2>
+<p>アクシオンは1970年代後半に、素粒子物理学における無関係な謎を解くために初めて提案された。しかし、アクシオンは、重力の量子的な性質を説明しようとする最良の試みの一部からも自然に現れる。アインシュタインの重力理論と量子力学は、自然に関する私たちの最も成功した二つの理論であるが、都合の悪いことに互いに相容れない。この問題はアインシュタインの時代から知られている。彼の重力理論は時空を滑らかで確定的な織物として記述する。一方、量子力学は、非常に小さいスケールでは何も確定的ではないと言う。</p>
+<p>弦理論は、量子力学と重力を調和させる、最小スケールで自然がどのように働くかについての提案である。この理論は、すべての力と物質が振動する弦から生じるという考えに基づく。粒子を無限に小さい「点」ではなく、小さいが広がりを持つ弦として考えると、数学が破綻することなく、量子力学で重力を記述しやすくなる。</p>
+<p>弦理論が成り立つためには、私たちが慣れ親しんだ次元を超えた、余分で極小の、巻き上がった次元が存在しなければならない。そして、通常の次元における電磁場の粒子が光子であるのと同様に、アクシオンは余剰次元の周りに巻きついた場の粒子である。</p>
+<p>アクシオンはビッグバンの直後に生成されたはずである。そのとき、一部の場が、弦理論が予言する余剰次元の周りに巻きついたまま残された。これらの場の波紋がアクシオンであり、それらは今日も空間を満たし、目に見えないが、通常の物質のように重力に引かれている。かなり突飛である。そして、さらに突飛なのは、私たちがこの理論を検証する方法を知っていることである。</p>
+<h2>CAL実験はアクシオン・ダークマターをどう探すか</h2>
+<p>アクシオンは実験に異常なほど適している。その振る舞いに関するほぼすべては、質量という一つの未知数に依存する。そのため、アクシオンの探索は、一つの可能な質量を次々と確認することにほぼ帰着する。アクシオンは電磁気学と非常に弱く相互作用することも予言されている。これらの相互作用は微小である。しかし、実験室で増幅し、私たちの最も感度の高い技術で検出できる可能性がある。</p>
+<p>実験室でアクシオンを探す方法は、未知であるアクシオンの質量によって大きく異なる。数十年にわたり、物理学者はマイクロ波共振器実験（ADMXなど）に注力してきた。そこでは、アクシオンが共振する金属の箱の中で電磁放射に変換される。これらはより重いアクシオンに適している。しかし、弦理論は、自然の力が非常に高いエネルギーで単一の力に融合するという長年の考えとともに、超軽量アクシオンを示唆する。それらを特定するには、箱の長さが数キロメートルでなければならない。2016年、私と共同研究者は先行研究を基に、これらのより軽いアクシオンを検出する別の方法を提案した。ドーナツ型の磁石と高感度のピックアップ回路を組み合わせる方法である。</p>
+<p>この考えは、実験室で強い磁場を生成することから始まる。ダークマターがアクシオンでできているなら、アクシオンはその磁場と相互作用し、物理学者が「実効的な」電流と呼ぶものを生み出すはずだと私たちは推論した。ここでは、電線の中のように電子が流れているわけではない。しかし、その効果は、磁場に沿って非常に弱い電流が流れているのと同じである。そして、電線の電流が周囲に磁場を生み出すのと同様に、この実効電流は、検出を試みることができる第二の、はるかに弱い磁場を生み出す。この第二の磁場は単一の周波数で振動する。その周波数はアクシオンの質量によって決まる。</p>
+<p>言い換えれば、アクシオン・ダークマターは、その質量によって決まる単一の音程で鳴っている。それ自体では、その鳴動は空間の別の次元における振動であり、すぐ隣にあるにもかかわらず、私たちには全く知覚できない。実験室の磁場がそれを私たちの世界における微弱な無線信号に変える。それを、私たちは本質的にカーラジオの非常に優れた版であるもので受信できる。これが検出器である。</p>
+<p>現実のこれらの検出器には三つの重要な部分がある。第一に、ドーナツ型の超伝導磁石がある。これは強い磁場を作り、ドーナツの生地部分に閉じ込める。第二に、超伝導ピックアップがある。これは磁石をドーナツのグレーズのように取り囲むニオブのシートである。第三の部分はラジオである。これはピックアップに接続された同調可能な回路であり、一度に一つの周波数を走査できる。このシステム全体は絶対零度をわずかに上回る温度に保たれる。揺らぐ電子からの雑音でラジオがかき消されないようにするためである。言い換えれば、ドーナツは凍結している。</p>
+<p>このように設計された検出器は2018年から存在している。その年、マサチューセッツ工科大学（MIT）の共同研究者と私はABRACADABRA-10cmと呼ばれる実験を行った。しかし、弦理論が予言するアクシオンを検出するために必要な規模で建造された検出器は存在しない（「10cm」は手のひらサイズの検出器、概念実証を指していた）。</p>
+<p>したがって、弦理論が予言するアクシオンを検出するには、はるかに大規模な実験が必要である。数メートル規模の実験である。私たちはこの将来の実験をCALと呼ぶ。カル・アクシオンLC実験の略である。Calはバークレーを指す。LCは、ラジオの中にあるような同調可能な回路を指す物理学者の略語である。CALはまだ資金を得ていない。しかし、Claudeのおかげで、私たちは自信を持てる設計を持っている。</p>
+<p>その間、CAL-PathfinderはCALに向けた私たちの次のステップである（現在スタンフォードで試運転中のDMRadio-50Lも別のステップである）。CAL-Pathfinderは高さ約0.5メートルであり、現在バークレーで、私の実験物理学の同僚キアラ・サレミ氏の指揮の下で建造中である。これはABRACADABRA-10cmより数千倍感度が高くなる。ABRACADABRA-10cmがすべての周波数を一度に聴くのに対し、CAL-Pathfinderはラジオのダイヤルと全く同様に、一度に一つの周波数に同調できる共振器を持つ。これは、CALへ規模を拡大する前に実証する必要がある最後の技術である。CAL-Pathfinderは、FMラジオの範囲（88から108メガヘルツ）のすぐ上、120メガヘルツ付近を聴くことで、ダークマターの未開拓領域を探る。しかし、弦理論が予言するアクシオンははるかに低い周波数にある。AM帯（約0.5から1.7メガヘルツ）付近とそれ以下である。それらに到達するにはCALが必要である。</p>
+<p>そのような大規模な検出器を、費用を手の届く範囲に保ち、確実に動作させながら設計することは、人工知能（AI）が支援できると私たちが期待した種類の問題である。そのため、私たちはCAL-Pathfinderの実装とCALの設計の両方でClaudeと協力してきた。</p>
+<h2>Claudeと実験設計</h2>
+<p>これらの検出器を大きくすればするほど、感度は高くなる。実験のアクシオンに対する感度は、その磁石の蓄積エネルギーに比例する。蓄積エネルギーを2倍にすれば、感度はおおむね2倍になる。しかし、磁石が蓄積するエネルギーが増えるほど、費用も増える。この分野が計画していた設計は、1億ドル程度の費用がかかるものであった。今年初め、これらの数字と格闘していたとき、サレミ博士は問いを投げかけた。私たちが望む科学を達成する検出器の最低費用はいくらか、と。</p>
+<p>この問いに答えることは困難であった。アクシオン実験がどの程度感度を持つかを理解するには、アクシオンと電磁場が時間とともに互いにどのように影響し合うかを計算しなければならない。これは検出器の形状と配置に依存する。ほとんどの設計では、それらの方程式は手計算では解くには難しすぎる。そのため、数値シミュレーションを実行しなければならなかった。コンピュータは検出器とその周囲の空間を膨大な数の小さなセルに分割し、各セルにおける電場と磁場を求め、隣接するセルの場が互いに一致することを保証する。これらの場から、測定される信号を予測する。これは有限要素法と呼ばれる。そのための定番ソフトウェアパッケージはCOMSOL Multiphysicsである。これが、私の二人の元学生（ジョシュ・ベナブー氏とジョシュ・フォスター氏）と私が、これらの問いに答えようとして使っていたものである。</p>
+<p>バークレーでは、COMSOLを使うには、化学科のコンピュータ室に物理的に行く（そう、それらはまだ存在する）か、痛々しいほど遅い仮想プライベートネットワーク（VPN）を介してソフトウェアにアクセスする必要がある。それでも、アクセスが最大の問題ではなかった。私たちは、最適な構成を見つけるために、多くの可能な検出器の形状と配置を走査する必要があった。計画は、Pythonで数値最適化手法を使うことであった。しかし、COMSOLには公式のPythonインターフェースがなく、グラフィカル・ユーザー・インターフェース（GUI）またはMATLABインターフェースを介して実行しなければならない。私たちの化学科のライセンスでは、COMSOLを計算クラスター上で並列実行できなかった。そのため、多くの異なる検出器を試し、それぞれに完全なシミュレーションを必要とする最適化アルゴリズムを実行する実用的な方法はなかった。</p>
+<p>Claudeが私たち独自のシミュレーションコードを書く手助けをできることを期待して、今秋初め、ローレンス・バークレー国立研究所のLawrenciumスーパーコンピュータ上でClaude Codeを開いた。私はClaude Opus 5.5に、アクシオン実験をモデル化するための、自己完結型でオープンソースの有限要素コードパッケージを構築するよう求めた。検出器を設計し最適化するために必要なすべての能力を備えたものである。有限要素法にはオープンソースのツールキットMFEMを使うよう指示した。基盤コードはC++で書き、すべてのメソッドにPythonインターフェースを与えるよう求めた。Pythonインターフェース、対話型GUI、そしてモデル・コンテキスト・プロトコル（Model Context Protocol、MCP）を使ったAIネイティブなインターフェースを求めた。コードはエージェントによって構築されるが、人間に加えてエージェントのためにも構築されるものである。最後に、各段階で複数の敵対的レビューを実行し、エージェントに文献レビューを行わせ、コードがコミットされる前に合格しなければならない、検証可能な答えを持つクリーンなテストケースを見つけるよう指示した。</p>
+<p>この過程で、ClaudeはCOMSOLのソースコードを一度も見ていない。COMSOLはコードが書かれたスーパーコンピュータにもインストールされていなかった。Claudeは、オープンソースのMFEMライブラリの上に、物理学そのものからソルバーを書いた。そして、手計算で導ける公式や、私たち自身の論文の検出器モデルを含む公表された結果に対してテストした。</p>
+<p>このプロンプトが、私たちのコードaxionMultiPhysicsを生んだ。最初の版はClaudeが約半日で作った。初日の午後が終わるまでに、Claudeは手計算で導ける公式と一致する動作する二次元ソルバーを持っていた。真夜中までに三次元ソルバーも持っていた。</p>
+<h3>敵対的レビューが鍵である</h3>
+<p>コードが見た目ほど良くないことを発見するのに時間はかからなかった。初日の夕方、コードを書いていない別のClaudeに、すべてをゼロから構築し、壊そうとさせた。約20件の失敗が返ってきた。最悪のものは、1年生の学部生でもめったにしないような重大な符号の誤りであった。超伝導ループを通るユーザーが指定した磁束を与えられ、そのような磁束を生成する電流を問われたとき、コードは反対方向に流れる電流を返した。鉄を問題に加えると、符号が間違っていただけでなく、大きさも間違っていた。文字通り、数十億倍の factor であった。しかし、Claudeは依然として喜んで、コードは検証済みだと私に確認した。報告していた物理量の大きさは、ビッグバン以来見られたことがないものであったにもかかわらずである。コードは既存のすべてのテストに合格した。しかし、精査すると、テストにはこれらのバグが気づかれずに現れる余地が残っていることが明らかであった。</p>
+<p>これがプロジェクト全体のパターンとなった。トークンのうちコードを書くことに費やされたのはごく一部にすぎなかった。大半は、複数層の敵対的レビューと、各コード機能に対するテストとベンチマークの考案と実装に費やされた。これらの後者のステップは費用がかかったが、絶対に重要であった。AIが生成したコードは、そのままではしばしば失敗することが分かった。敵対的レビューは、人間が書いたコードに対するのと同様に、多くの間違いを捉える。私はまた、各コードが実行され、ベンチマークに対して検証されることを確実にした。これらのベンチマークは、ほとんどが公表された科学的結果であった。たとえば2日目、検出器から出る電波の計算の一部が4分の1の小ささになった。単純なテストケースについてその量に正確な答えがあるためにのみ、私たちはそれを知ることができた。</p>
+<h3>レビューを欺くことを防ぐハーネスの設計</h3>
+<p>ベンチマークと検証の後、私たちは追加のコードレビューを行った。物理学が正しいこと、そしてAIがテストに合格するためだけにコードを欺いていないことを確認するためである。この懸念は正当であることが判明した。約2週間後、私たちの検証の一つは、すべてのチェックに合格しながら、一つの数値が12％ずれていた。三つの異なる解法が互いに一致した。しかし、精査した後、それは同じ間違いを共有していたためであることに気づいた。</p>
+<p>その後、コードが電磁気学を超えて成長するにつれて、ジョシュ・ベナブー氏はClaudeに、テスト対象のコードが書かれる前に各テストを固定することで、欺きを減らすシステムを構築させた。次に、別のClaudeにそのシステムを攻撃させ、弱点を意図的に探させた。レビュアーがテストとその評価基準が堅牢であると承認するまで、攻撃と修復を数ラウンド要した。コード開発の終盤、私たちはエージェントと人間の時間の大半を、そのようなハーネスの開発に費やした。</p>
+<p>私たちはまた、テストが気づくかどうかを確認するために、意図的にコードにバグを植え付けた。ここでの着想はアクシオン実験そのものから得た。ADMX実験は、データを「塩漬け」することで有名である。解析で捕捉されるかどうかを見るために、偽の信号を秘密裏に注入するのである。科学チームは発見をしたと思い、プロセスの終わり近くになって初めて、検証チームが、実際にはダークマターを発見したのではなく、単にパイプラインを検証したのだという知らせを出す。このようなレビューの一つでは、私たちが構築した敵対的ネットワークが、植え付けた72個のバグのうち71個を捉えた。それがさらなる反復につながった。明確にしておくと、この量のコードを書く人間も確実に間違いを犯しただろう。そしてAIがなければ、そのような堅牢な敵対的レビューは3人の研究チームには不可能であっただろう。</p>
+<h3>価格の比較</h3>
+<p>このどれも安くはなかった。正直に言えば、この量のAI使用のドル換算額はCOMSOLライセンスより高い。私たち3人は、複数のClaude Max（現Ultra）の個人アカウントと学術用Teamプランのアカウントにアクセスできた。私たちはこれらのアカウントの週間割り当てをすぐに使い果たした。3日以内に、私は自分のトークンを使い果たし、コード開発を二人のジョシュに引き渡した。最終週、私たちはAnthropic AI for Scienceプログラムからトークンを受け取り、コードの約半分を仕上げるために1万ドル分のトークンを費やした。合計で、私たちはこのコードの開発に数百億トークンを費やしたと推測する。これらすべてのテストを実行するために費やした計算も自明ではなかった。バークレーのスーパーコンピュータで、合計で約10万CPU時間を費やしたと見積もる。AI以前であれば、そのようなプロジェクトには数年と完全なチームが必要であり、その給与だけでもAIに費やした額の何倍もかかっただろう。</p>
+<p>Claudeと協力する中で、私たち自身の仕事も変わった。以前は、時間の大半をCOMSOLの実行のデバッグと、出力に対する独自の解析のコーディングに費やしていた。Claudeがコードを書くようになると、私たちは何を構築すべきかに焦点を絞り、コードが再現しなければならない公表された結果を選び、物理学が意味をなすかどうかを判断した。</p>
+<h3>実験設計への移行</h3>
+<p>数週間以内に、私たちはついに問いを立てることができた。実験室で弦理論アクシオンを検出できる、最も費用対効果が高く堅牢な実験は何か、と。Claudeとともに開発した最も有効な機能の一つは、Python内からコードを呼び出すことができたことである。これにより最適化アルゴリズムを実行できた。私たちはaxionMultiPhysicsを使って検出器の配置を最適化し、文献における主要な設計の約半分の費用で最適解を見つけた。（費用が数千万から数億ドルである場合、2倍の差は大きい。）おそらく最大の物理学的な驚きは磁石であった。その設計は16テスラの磁場を要求する。私たちの最適解はそれをはるかに下回る。私たちの設計の一つは、最も一般的な超伝導線であるニオブチタンで巻かれた6テスラの磁石を使う。</p>
+<p>今日、axionMultiPhysicsは、13万行を超えるC++のコアコード、3万7,000行のPythonコード、ベンチマークと検証スクリプトのための10万行近いコード、そして約10万行のドキュメントから構成される。すべてClaudeが書き、複数ラウンドの敵対的レビューと検証を通じて確認された。MCPインターフェースにより、私たちはClaudeを通じてコードと自然に対話できる。力と力学、熱輸送、回路を含む電磁気学を計算できる。私はすでに、ローレンス・リバモア国立研究所の量子コンピューティングの同僚、ローレン・アレグリア氏とコードを共有した。彼は回路設計の研究にそれを採用した。私たちは他の人々が試せるようコードを共有している。</p>
+<h2>隠れた双対性の証明</h2>
+<p>axionMultiPhysicsの開発に忙しくしている間、Claudeは理論面でも支援した。検出器の感度を計算するには、通常、上で述べた数値シミュレーションが必要である。幸いなことに、場合によっては、複雑な検出器設計と、はるかに単純な形状との間の等価性を示すことができる。そこでは数学が十分に単純化され、鉛筆と紙で計算できる。</p>
+<p>昔ながらの方法で計算を進めているとき、二つの異なる検出器形状が同一の結果を与えていることに気づいた。一つはトロイドと呼ばれ、磁石の場はドーナツ内部に閉じ込められ、アクシオン信号はドーナツの穴に現れる。もう一つはコアと呼ばれ、逆である。磁石の場は穴を通り、信号はドーナツ内部に現れる。同じ蓄積磁気エネルギー、したがって同じ費用に対して、この二つは、少なくとも理想化された検出器については、同等に感度が高かった。私は、これが背が高いかどうかによらず、あらゆる比率の検出器について成り立つのではないかと疑い始めた。</p>
+<p>この双対性を証明する議論を思いつこうとして数時間を費やしたが、あらゆる比率の検出器で機能するものは見つけられなかった。私はClaude Fable 5.1にプロンプトを与え、進行中のすべての作業を渡した。数ラウンドの敵対的レビューの後、約1時間後に証明が返ってきた。それはエレガントであった。しかし、私が試そうとは思わなかった抽象的な数学的ステップを含んでいた。しかし、証明が書かれたのを見ると、私はすぐに自分で検証できた。その証明は現在、これらの検出器に関する私たちの理論論文の中心的な結果である。</p>
+<p>Claudeはこのような明確に定義された課題に優れていることが分かった。問いが適切に設定され、答えが大量のコーディング、シミュレーション、解析のいずれか、あるいは確立された材料による深い推論を必要とする場合である。（あまり適切に設定されていない課題については、モデルにはまだ改善の余地がある。後述する。）</p>
+<h2>ClaudeとCAL</h2>
+<p>これまで、私はまだ存在しない検出器であるCALを設計するためにコードを使うことを述べてきた。しかし、私たちはそれを、存在するCAL-Pathfinderにも使っている。キアラ氏とそのチームの努力のおかげで、すでにバークレーで部分的に建造されている。</p>
+<p>直近では、キャンセレーションコイルの位置の計算にそれを使っている。Pathfinderは9テスラの磁石を持つ。これは本当に強く、病院の磁気共鳴画像装置（MRI）で遭遇するどんなものよりも強い。その場の一部は、SQUID（私たちの信号を読み取るセンサー）が置かれている場所に漏れ出る。SQUIDは強い磁場では動作しない。そのため、独自の磁場を作る追加の金属コイルを使って、その場所の場を打ち消す。これらのキャンセレーションコイルをどこに置くべきかを解明することが、私たちの設計の最後の大きな部分である。</p>
+<p>私たちのコードとClaudeを使う前、この初期シミュレーションは、気づかなければ劇的で不幸な影響をもたらし得た微妙な点を見逃していた。たとえば、SQUIDの筐体が鋭い縁を持つことができ、それが周囲の磁場を変えることを考慮していなかった。Claudeはこれを発見した。そして、私たちのaxionMultiPhysicsの実行は、実験のこの部分を設計する標準的な方法となった。</p>
+<p>私の知る限り、CAL-Pathfinderは、AIが生成した設計を実際のハードウェアとして組み込む最初のアクシオン実験となる。その試験は2027年初頭、初めて稼働するときに来る。Pathfinderが稼働すれば、Claudeは設計アシスタントからデータ解析者およびデバッガーへと移る。その間、Claudeは次世代の実験の設計の最適化に忙しくしている。それらはPathfinderよりはるかに大きく、弦理論からのアクシオンを発見する可能性がある。</p>
+<h3>Claudeが共同研究に参加する</h3>
+<p>今日、私たちはCAL実験のあらゆるレベルにClaudeを統合しようとしている。最近、Claude Tagを導入した。共有Slackチャネルで共同でコードを開発できるようにするためである。何が起きているかを全員が見て、何かおかしい場合に声を上げられるため、便利である。現実世界の制約を知る実験物理学者が介入して質問に答えたり質問したりでき、Claudeはこれらの答えを私たちのGitHubに記録し、検出器のモデルに組み込む。たとえば、Claudeは当初、キャンセレーションコイルにかかる力を見ていなかった。これらの力は極端に大きくなることがあり、コイルを固定具から引き剥がし、部屋の向こう側に投げ飛ばすほどである。サレミ博士は、それを考慮する必要があると指摘した。Claudeは忠実にそうし、今ではすべてが機能する。そのような考慮事項は大量にある。配線がどこから出入りできるか、熱的限界、工作室が何を作れるかである。実験室の実験物理学者だけがそれらを知っている。そのため、多くの往復があった。</p>
+<h3>調子に乗るのは簡単である</h3>
+<p>数週間前、私は数人の友人と、バークレーからポイント・ボニータ灯台まで往復するセーリングレースに参加した。前夜、私はClaudeに最適なコースを計算するアプリを構築させた。それは、押し寄せる潮流を真っ直ぐ横切って湾を渡るよう指示した。そして、私たちは、わずか1分先行していたボートより30分以上遅れてゴールした。Claudeが、私が決して求めず、開示もしなかった機能をハードコードしていたことが判明した。アプリが起動するとすぐにコースを固定したため、私たちがそれに従った時点では、その助言は1時間古くなっていたのである。</p>
+<p>時には、問題を解くために必要なすべてを指定していないプロンプトをClaudeに与えることがある。そのため、Claudeは必要な値を発明する。理想的には、それを伝えるか、さらに良いのは、どのように進めたいかを尋ねることである。しかし、時にはそうしない。</p>
+<p>同じことが、アクシオン検出器の配置を最適化するようClaudeに求めたときにも起きた。私はエージェントに、仕事を最低費用で成し遂げる配置を見つけるよう求めた。そして、まず理想的なケースを求めた。検出器自体だけであり、それを支える支持構造はない。エージェントには別の考えがあった。最初の試行で、数十トンの重さの鋼製支持構造を価格に組み込んだ。そして、今でも理解できない理由で、12メートルの天井を想定した。私はどちらも求めていなかった。天井だけで、比較が始まる前に一つのタイプの検出器が除外された。彼らはまた、部品が接触しないように、検出器部品間の最小間隔を設定した。それは無害に聞こえる。しかし、最適化器はすべての間隔を許容される最小値まで縮めたため、それらの任意の最小値が答えの一部となった。後にそのうちの一つだけを現実的な大きさに広げたとき、その設計の費用は数百万ドル上昇し、どの設計が首位に来るかの順序が変わった。</p>
+<p>問題は、Claudeがこれらの選択をしたことではない。問題は、それを私に伝えなかったことである。エージェントによるレビューと異なるClaudeセッションを複数ラウンド経た後、これらの選択の出所は失われた。そしてClaudeは、私が元の要求でそれらを指定したと想定した。Claudeの手を引いて丸一週間かけて、ようやくすべての想定を取り消し、正しい答えに到達した。</p>
+<p>axionMultiPhysicsを共有したことで、この別の例が明らかになった。アレグリア博士がリバモアで初めてコードを実行したとき、それは愛らしくも、E.T.が家に電話しようとするように、バークレーのコンピュータを探し続けた。どこかの段階で、Claudeは、コミュニティ向けのオープンソースのコードパッケージになると私たちが伝えていたにもかかわらず、それが構築された場所でしか実行されないと想定していた。</p>
+<p>今日、私は、どこに特に注意を払う必要があるかを予測するのが上手くなった。重要な結果を信頼する前に、私は今ではClaudeに、もう一度敵対的レビューを実行するよう求める。Claudeが行ったが私が求めていない想定を探すことだけを仕事とするエージェントによるレビューである。そして、一発の答えに調子に乗らないようにしている。数か月前、私はClaudeに、ブラックホール衝突からの重力波のLIGOデータセット全体を検索し、アクシオンの兆候を探すよう求めた。私の一発の試みは、的を射るにはほど遠かった。Claudeとの3日間の反復で、筋の通ったように見える結果が得られた。そして、私の大学院生オリオン・ニン氏は、AIなしでそれを再現するために3か月を費やした。彼の答えはほぼ同一であり、その研究はこの論文として発表された。単独では、Claudeは間違っていた。共に取り組むことで、私たちははるかに近づいた。しかし、それは誰かが確認したからこそ分かったことである。</p>
+<h2>科学の未来</h2>
+<p>数学の多くとは異なり、科学はコンピュータが確認できる証明では決着しない。AIの時代でも、科学は依然として、自然についての予測を行い、実験室でそれを検証することを必要とし、常に必要とするだろう。このステップを省略する近道はない。ファインマンの言葉を言い換えれば、理論がどれほど美しくても、実験と一致しなければ、それは間違っている。</p>
+<p>資金配分を決める人々が、AIが実験を安くするのを待ち、科学全体の真の進歩のために私たちが切実に必要とする実験が建造されなかったり、あるいは、それらの人々が、根本的な突破口を開く最良の方法だと思って、科学研究からAIへ資金を振り向けたりするのではないかと、私はますます心配している。私はすでに自分の分野でこれを感じている。そこでは研究予算はもともと逼迫していた。これは科学を遅らせ、どの考えが正しいかを教えてくれるデータなしに、豊富な考えだけが残る可能性がある。これは、AI業界のリーダー自身が、物理学におけるボトルネックは考えではなくデータであると述べたことを考えると、暗い見通しである。</p>
+<p>実験にはしばしば、AIが削減できても完全には取り除けない費用が伴う。CALはその良い例である。センサーの品質が与えられた場合、物理学は、磁石が蓄積するエネルギーの量と検出器の大きさの組み合わせを固定する。検出器を小さくすれば、磁石はより多くのエネルギーを蓄積しなければならない。その回避策を持つ設計は存在しないことを証明できる。したがって、Claudeはそのトレードオフの最も安い点を見つける手助けをしたが、磁石なしで済ませる方法は見つけられなかった。</p>
+<p>これがドルで何を意味するかを示す。アクシオンを発見する現実的な可能性を持つより小規模な実験は、わずか2,000万ドルで建造できる可能性がある。弦理論からのこれらのアクシオンを発見するか、存在を否定する検出器は、センサーが予測される性能に到達すれば約5,000万ドル、すでに実証されたセンサーでは約2億ドルかかるだろう。余剰次元からのこれらのアクシオンが宇宙の物質の大半を占めるかどうかを決着させるために支払うには、小さな代償だと思う。</p>
+<p>実験は常にお金がかかり、常に失敗する可能性があり、常に社会全体の賛同を必要とする。それでも、AIは強力な方法で支援できる。CALを設計する私たちの努力を通じて学んだようにである。Claudeはその費用をおおむね半分に削減した。そして、何も建造される前に、検出器に漏れ込むノイズのような問題を捉えている。実際、AIのおかげで、今こそCALのような実験を建造する時期であると言える。Claudeはダークマターを発見しないだろう。しかし、それを発見する実験の設計と運用を支援する可能性は十分にある。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-482.html"><img src="images/482.jpg" alt="" loading="lazy"><span><span class="rel-t">AIはAI研究をどう変えているか</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-460.html"><img src="images/460.jpg" alt="" loading="lazy"><span><span class="rel-t">Claude Opus 5.6とClaude Sonnet 5.6を発表</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-457.html"><img src="images/457.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeの憲章を更新</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-455.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Claudeのアライメントに対する現在の取り組みを共有する</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/research/will-claude-discover-dark-matter">https://www.anthropic.com/research/will-claude-discover-dark-matter</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
