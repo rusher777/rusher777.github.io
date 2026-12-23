@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>分析：2027年、終わらぬ戦争の年か</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>分析：2027年、終わらぬ戦争の年か</h1>
+<p class="title-en">Analysis: 2027, the year of unfinished wars?</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-24</span><span>原文 2026-12-23</span><span>Samia Nakhoul, Reuters</span><span>global</span></div>
+<img class="hero" src="images/402.jpg" alt="分析：2027年、終わらぬ戦争の年か">
+<button class="fav-btn fav-btn-text" type="button" data-id="402" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>イランは米国とイスラエルの攻撃を生き延び、核・軍事能力の再建か交渉かの選択を迫られている。トランプ政権下での包括合意の可能性は低く、せいぜい暫定合意との見方</li><li>湾岸諸国では1991年以降、米国の保護を軸に築かれてきた安全保障秩序の脆さが露呈し、GCC各国がそれぞれ独自の外交的取り決めを模索している</li><li>ウクライナでは領土と安全保障体制をめぐる隔たりが大きく、交渉で戦闘が停止しても終結ではなく一時的な休止にとどまる可能性が高い</li></ul>
+<h2>分析：2027年、終わらぬ戦争の年か</h2>
+<p>サミア・ナクール（ロイター）</p>
+<p>掲載日：2026-12-23T11:47:15</p>
+<p>出典：<a href="https://www.defensenews.com/global/europe/2026/12/23/analysis-2027-the-year-of-unfinished-wars/">Defense News</a></p>
+<p>ドバイ発――世界は2027年を、戦争が未決着のまま、停戦は脆弱で、敵対勢力もなお健在な状態で迎える。これは、米国、その同盟国イスラエル、ロシアのいずれもが、軍事的優位を持続的な政治的成果に転換できていない現実を浮き彫りにしている。</p>
+<p>イランは打撃を受けながらも屈せず、ハマスとヒズボラは、武力で安全を確保しようとするイスラエルの試みに対抗し続けている。キーウも、ロシアが得た領土を固定化し、ウクライナの長期的な安全保障を不確かなままにする和平合意を受け入れるよう求める圧力に屈する兆しを見せていない。</p>
+<p>来年は、ドナルド・トランプ米大統領が軍事的圧力を外交上の突破口に変えられるのか、それとも、武力でも交渉でも解決できない紛争が大統領としての任期を特徴づけることになるのかが試される。</p>
+<p>アナリストらによれば、より大きな危険は、必ずしも戦争の拡大ではない。停戦が平和に取って代わり、抑止が外交に取って代わり、地域大国がワシントン、北京、モスクワの間で選択肢を残しながら立ち回る――そうした先行きの定まらない状態が長引くことだ。</p>
+<h2>イラン：最初の試練</h2>
+<p>イランが最初の試練となる可能性がある。米国とイスラエルによる壊滅的な攻撃を生き延びたテヘランの支配層は、制裁緩和を求めて交渉するのか、それとも自らの存続に不可欠とみなす核・軍事能力を再建するのか、選択を迫られている。</p>
+<p>ワシントンも選択を迫られている。声高に掲げてきた要求を取り下げるのか、それとも地域紛争をさらに拡大させ、原油価格を再び高騰させかねない戦争を再開するのか。</p>
+<p>中東研究所のイラン専門家、アレックス・バタンカ氏は、せいぜい、テヘランへの圧力を和らげ、ホルムズ海峡の航行を再開させる暫定合意が成立する程度だと予想する。</p>
+<p>2026年4月8日、レバノンのベイルートで、イスラエルの攻撃によって損壊した建物に閉じ込められ、救助を待つ女性。（ロイター／エミリー・マディ／資料写真）</p>
+<p>同氏は、トランプ氏の在任中にイランの核開発計画を抑制する包括合意が成立する可能性は低いと述べた。テヘランはトランプ氏に成果を与えるよりも、後任者との協議に向けた土台づくりを優先するだろうからだ。</p>
+<p>「ドナルド・トランプの性格はイラン側にとって問題だ。彼らの最高指導者を殺害したという事実も問題になっている」とバタンカ氏は述べた。「イランの現体制が、トランプに勝利と受け取られる成果を与えられるとは思わないし、トランプも、イランの現体制に彼らが勝利と受け取るようなものを与えないだろう」</p>
+<p>同氏の2027年の見通しはこうだ。「紛争も決着も未解決のまま、ただ暫定合意はあるかもしれない年だ」</p>
+<h2>湾岸：旧秩序の終わり</h2>
+<p>ワシントンと同盟関係にある湾岸アラブ諸国にとって、懸かっているものは極めて大きい。サウジアラビア、アラブ首長国連邦（UAE）、カタールは、地域の安定を前提に経済戦略を築いてきた。テヘランに対する米国とイスラエルの攻撃後、イランとその同盟勢力であるフーシ派が行った攻撃は、その前提を崩し、エネルギーインフラや貿易ルートに加え、投資家の信頼も損なった。</p>
+<p>エミレーツ政策センターの所長、エブテサム・アル＝ケトビ氏は、この戦争によって、1991年のクウェート解放以降、米国の保護を軸に築かれてきた湾岸の安全保障秩序の脆さが露呈したと述べた。同氏によれば、2027年の焦点は、湾岸諸国がそれに代わる体制の形成に関与できるかどうかだ。</p>
+<p>湾岸協力会議（GCC）の6か国は、かつては比較的一枚岩だったが、利害の隔たりが広がるなか、それぞれ独自の外交上の取り決めを模索している。</p>
+<p>「共同の外交努力はない。各国がイランと個別に交渉している」とアル＝ケトビ氏は述べた。しかし、こうした取り決めがあっても、次の米イラン対立で攻撃が再発しない保証にはならない。</p>
+<p>イランの弱体化も安心材料にはならない。むしろ、イランがイエメンなどに残る代理勢力を一段と活用するよう促すだけだと、同氏は述べた。</p>
+<h2>イスラエル：新政権、古い制約</h2>
+<p>一方、イスラエルは2027年、新政権の下で迎える。この政権も前政権と同様、パレスチナ国家の樹立に反対し、国内政治の制約に縛られている。</p>
+<p>元米国交渉担当者のアーロン・デービッド・ミラー氏は、ベンヤミン・ネタニヤフ氏に代わってガディ・エイゼンコット氏が首相に就任したことで、イラン問題に外交の糸口が開ける可能性があるとみている。同氏によれば、エイゼンコット氏は、イランに核爆弾の製造につながり得る核技術の放棄を迫るネタニヤフ氏の要求を引き継ぐ一方、体制転換にはそれほどこだわらないだろう。体制転換は交渉で実現できるものではないからだ。</p>
+<p>より根本的な問題は、ワシントンとイスラエルが軍事攻撃の先にある一貫した戦略を打ち出せるかどうかだと、ミラー氏は述べた。トランプ氏とネタニヤフ氏が2月28日にイランに対する戦争を始めて以来、米国の政策にはそれが欠けていたという。</p>
+<p>イスラエル周辺では、ガザのパレスチナ武装組織ハマスと、レバノンのイラン支援下にあるヒズボラの武装解除が、イスラエルにとって最も厄介な未解決問題であり、戦闘再燃の可能性が最も高い争点だと、レバノンとパレスチナの当局者は述べる。</p>
+<p>2026年3月31日、レバノンのベイルートで、イスラエルの攻撃を受けた建物で爆発が起きた。（ロイター／モハマド・ヤシン／資料写真）</p>
+<p>トランプ氏は火曜日、ハマスが武装解除を拒めば、同組織に対するイスラエルの軍事行動強化を支持すると述べた。エイゼンコット氏は、ハマスの武装解除、イスラエル軍の撤退、ガザ地区の再建を求めるトランプ氏の20項目のガザ和平計画の履行に取り組むと約束している。</p>
+<p>イスラエルの評論家アビブ・ブシンスキー氏は、イスラエルはイランに関して単独で行動するのではなく、ワシントンの方針に従うと予想する。そのうえで、エイゼンコット氏の外交的な働きかけが、ガザと占領下のヨルダン川西岸での具体的な措置を伴うかどうかが試されると述べた。措置には、規制の緩和や入植者による暴力への対処が含まれる。同氏は懐疑的だ。</p>
+<p>「劇的な変化への期待と現実の間には大きな隔たりがある」と同氏は述べた。「言葉は変わった。それは良いことだ。だが、実際の行動がすべてを物語る」</p>
+<h2>ウクライナ：戦闘の一時停止はあっても、平和には至らないのか</h2>
+<p>中東以外に目を向けると、年末年始の限定的な停戦にもかかわらず、ロシアとウクライナは和平合意の核心的な条件をめぐって、依然として大きく隔たっている。米国が仲介する次回協議の日程は決まっていない。</p>
+<p>モスクワは、ウクライナのNATO加盟やNATO加盟国の平和維持部隊の受け入れに強く反対している。また、東部ドネツク地域の残る部分を、武力であれ交渉の場であれ、掌握する構えだ。ウクライナのウォロディミル・ゼレンスキー大統領は、ウクライナ軍はいかなる領土からも自発的に撤退せず、ロシアにウクライナの将来の安全保障体制を決めさせることもないと述べている。</p>
+<p>トランプ政権は、譲歩の責任を公然とキーウ側に負わせてきた。ワシントン研究所の上級研究員、アンナ・ボルシェフスカヤ氏は、ウクライナは平和を望んでいるものの、モスクワへの屈服を受け入れるわけにはいかず、戦い続ける以外に選択肢はほとんどないと述べた。</p>
+<p>交渉によって戦闘を停止しても、紛争は終わらないだろうとボルシェフスカヤ氏は述べた。モスクワにとって、この戦争は領土をはるかに超える問題だからだ。「ロシアは、ウクライナが独立国家であるという理念そのものを破壊したいのだ」と同氏は述べた。</p>
+<p>ロシアの外交政策アナリストらによれば、モスクワは、領土を縮小されたウクライナが国家として存続することを認める用意がある。ただし、冷戦期のフィンランドと同様に中立を保ち、軍事的脅威とならないことが条件だという。</p>
+<p>ロシアは、キーウとその欧州の同盟国が平和への第一歩とみなす長期停戦に関心を示していない。仮に停戦が成立しても、ロシアはそれを利用して自国の戦力を立て直し、米国とその同盟国の安全保障上の利益を損なうだろうと、ボルシェフスカヤ氏は述べた。</p>
+<p>「軍事作戦が縮小されても、終結ではなく一時的な休止にとどまる可能性が高い」と同氏は述べた。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-401.html"><img src="images/401.jpg" alt="" loading="lazy"><span><span class="rel-t">日本、硫黄島に新たな軍事基地を建設し防衛態勢を強化へ</span><br><span class="rel-m">Defense News　登録 2026-12-24</span></span></a><a class="rel" href="article-392.html"><img src="images/392.jpg" alt="" loading="lazy"><span><span class="rel-t">グリーンランド、米・デンマークの軍事力増強を経済発展につなげたい</span><br><span class="rel-m">Defense News　登録 2026-12-23</span></span></a><a class="rel" href="article-391.html"><img src="images/391.jpg" alt="" loading="lazy"><span><span class="rel-t">スイス、スカイレンジャー防空機関砲を購入　IRIS-T SLMも追加調達</span><br><span class="rel-m">Defense News　登録 2026-12-23</span></span></a><a class="rel" href="article-389.html"><img src="images/389.jpg" alt="" loading="lazy"><span><span class="rel-t">ドイツ、レオパルト2 A8戦車75両を追加発注　発注総数は200両近くに</span><br><span class="rel-m">Defense News　登録 2026-12-23</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/global/europe/2026/12/23/analysis-2027-the-year-of-unfinished-wars/">https://www.defensenews.com/global/europe/2026/12/23/analysis-2027-the-year-of-unfinished-wars/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
