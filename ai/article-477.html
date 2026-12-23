@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>金融サービス向けの新しいChatGPT、GPT-6.3 Astraでさらに賢く</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>金融サービス向けの新しいChatGPT、GPT-6.3 Astraでさらに賢く</h1>
+<p class="title-en">The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-23</span><span>原文 2026-12-22</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/477.jpg" alt="金融サービス向けの新しいChatGPT、GPT-6.3 Astraでさらに賢く">
+<button class="fav-btn fav-btn-text" type="button" data-id="477" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>GPT-6.3 Astraは社内投資銀行タスク56件で平均50.9%を記録し、Claude Fable 5.2の46.8%を上回り、コストは約70%低かった。</li><li>新しい金融検索インデックスとカンパニー・スクリーナーにより、脚注を含む財務文書の横断検索と投資基準に合う企業の絞り込みが可能になった。</li><li>LSEG I/B/E/Sのコンセンサス予想とGrata Intelligenceの非上場企業データを追加し、10,000超のプラグインとも連携する。</li></ul>
+<p>今月初め、当社はGPT-6.3 Astraを発表した。同モデルは、財務に関する推論と判断において大幅な改善をもたらした。モデルの開発の一環として、当社は金融検索ツールをより効果的に使うよう同モデルを訓練した。これにより、複雑な財務文書を横断して情報を発見し、統合できるようになった。</p>
+<p>本日、当社はこれらの進歩を基に、ChatGPT for Financial Servicesのアップデートを提供する。カンパニー・スクリーナーと、より精密になった金融検索により、投資家は投資基準に合う企業を見つけ、その業績を動かしている要因を理解できる。また、LSEGによるコンセンサス予想と、Grata Intelligenceによる非上場企業のデータを新たに追加する。</p>
+<p>BBVA、Evercore、Millennium、Cantor Fitzgerald、a16zといった大手金融機関や投資会社との協業を通じて、当社は分かっている。人工知能（AI）から価値を引き出すうえでの最大の課題の一つは、最先端の知能を金融業務の細かなニュアンスに適用することである。この隔たりを埋めるため、当社は金融の専門家と緊密に連携する。彼らの知見を、モデルの訓練方法、性能の評価方法、そして金融の専門家が日々使うツールの構築に取り入れている。</p>
+<p>財務分析では、企業が報告した業績の先を見ることがしばしば求められる。例えば、ある企業が2桁の売上成長を報告しても、その成長の多くが最近の買収によるものかもしれない。その成長のうち、どれだけが基盤となる事業から生じたのかを理解することは、アナリストによるその企業の評価を実質的に変えうる。GPT-6.3 Astraは、こうした問いに対してより強い推論と判断をもたらす。アナリストが財務文書を横断して情報を結び付け、企業の業績を動かしている要因をよりよく理解する助けとなる。</p>
+<p>当社は、社内の投資銀行業務のタスク56件でGPT-6.3 Astraを評価した。各モデルには、課題を完了するために必要なすべての情報を与えた。これにより、財務の問題を推論し、判断を下す能力に焦点を当てることができた。GPT-6.3 Astraの平均スコアは50.9%であった。これに対し、Claude Fable 5.2は46.8%であった。しかも、タスク当たりのコストは約70%低かった。</p>
+<p>財務調査では、届出書類、決算説明会の記録、投資家向けプレゼンテーションといった数百ページに散らばる情報を見つけ、結び付けることがしばしば求められる。たった一つの脚注が、アナリストによる企業の財務状況の理解を実質的に変えることがある。例えば、ある企業の年次報告書では、翌年に返済期限を迎える債務が8億ドルあると示されるかもしれない。その後の四半期届出書類の脚注で、その債務のうち5億ドルがすでに借り換えられ、満期が5年延長されたことが明らかになる場合がある。その開示を見つけることで、アナリストは企業の短期的な借り換えの必要性について、より正確な見通しを得られる。</p>
+<p><strong>当社は、ChatGPTのウェブ検索を支えるのと同じ基盤上に、新しい金融検索インデックスを構築した。</strong> ChatGPT for Financial Servicesにおいて、当社のモデルは、ユーザーが文書を検索する前に、その文書を処理し要約することにより多くの時間を費やすようになった。これにより、長い届出書類や脚注に埋もれた詳細を含め、ChatGPTが関連情報を見つけやすくなった。</p>
+<p><strong>当社はまた、当社の金融インデックスをより効果的に検索するようGPT-6.3 Astraを訓練した。</strong> 実際の金融取引から引き出したタスクを通じて、同モデルは財務文書を横断して情報を発見し、整合させ、複雑な財務の問いを推論する方法を学んだ。</p>
+<p>新しい検索インデックスの影響を測るため、当社は2つの外部ベンチマーク、FrontierFinanceとVals AIのFinance Agent v2.1を用いて、従来のインデックスと更新後のインデックスの両方でGPT-6.3 Astraを評価した。どちらのベンチマークでも、テストした5つの推論努力レベルのすべてにおいて、GPT-6.3 Astraは新しいインデックスでより高いスコアを記録した。</p>
+<p>推論と検索の改善に加え、当社は新しいツールと財務データセットを導入する。これらは、チームが企業を調査し、投資機会を評価し、顧客との対話に備える助けとなる。</p>
+<p>カンパニー・スクリーナーにより、投資家は投資基準に合う企業の候補リストを迅速に作成できる。ヘッジファンドのアナリストは、年間売上成長率が10%を超え、営業利益率がプラスである上場ソフトウェア企業を特定できる。そのうえで、基盤となる財務開示への引用付きで、その成長を動かしている要因をChatGPTに尋ねることができる。</p>
+<p>ChatGPTとの電子メール連携により、投資銀行の担当者は、貸し手の当初のタームシートと改訂版タームシートを転送し、受信箱で並べて比較した結果を受け取ることができる。ChatGPTは、金利、手数料、借入限度額の変更点を浮き彫りにできる。これにより、銀行の担当者は、顧客と協議する価値のある条件を特定しやすくなる。</p>
+<p>当社は、Excel、Word、PowerPointのアドインを更新する。共有されたChatGPTの履歴、スキル、プラグイン、アカウントのメモリ、スマートな推奨プロンプトに対応させる。アナリストは、ChatGPTで企業を調査できる。その後、Excelで会話を引き継ぎ、売上成長の鈍化がその企業の評価にどう影響するかを試したり、PowerPointで自社のテンプレートを使って顧客向けプレゼンテーションを準備したりできる。</p>
+<p>決算説明会とライブイベントの機能により、株式調査担当者は、決算記録の一行から、録音・録画の対応する瞬間へ移動できる。売上予測を修正する前に、経営陣による受注遅延に関する発言を再生できる。これにより、企業が新しい出荷日を確認したのか、それとも単に見積もりを示しただけなのかを確認できる。</p>
+<p>当社は、ChatGPT for Financial Servicesに組み込まれた財務データを拡充する。Daloopa、PitchBook Data Essential Feed、LSEG News、Quartr、Crunchbase、Nasdaq、FMP、Fiscal.aiのデータに加え、2つの新しいデータセットを追加する。</p>
+<ul><li><strong>LSEG I/B/E/S</strong> はコンセンサス予想を提供する。これにより、アナリストは企業の報告された財務実績を市場の期待と比較し、差異が生じた要因を調査できる。</li><li><strong>Grata Intelligence</strong> は、非上場企業のプロフィール、所有情報、売上見積もりを提供する。これにより、コーポレート・デベロップメントのチームは、潜在的な買収対象を特定し、比較できる。</li></ul>
+<p>ChatGPTのディレクトリには、10,000を超えるプラグインが含まれる。ChatGPT for Financial Servicesに組み込まれた財務データにとどまらず、当社はS&amp;P Global、MSCI、Moody&#x27;sなどと連携している。これにより、チームはChatGPTのサインインを使って、自社がすでに契約しているサブスクリプションでカバーされるデータにアクセスできる。</p>
+<ul><li><strong>拡充されたDatasite連携</strong> により、権限を持つディールチームは、Datasiteへのモデル・コンテキスト・プロトコル（MCP）接続を通じて、ChatGPT内からデューデリジェンス文書を開き、分析できる。これにより、アクセス権限が確保され、コンテンツはDatasite内で安全に保持される。</li></ul>
+<p>管理者は、従業員がアクセスできるアプリやデータソースを制御できる。また、役割に応じてチームが取れる行動を選択したり、ExcelやPowerPoint向けの承認済みテンプレートを公開したりできる。企業は、別々のワークスペースを使うことで、チーム間の情報障壁を維持することもできる。</p>
+<p>対象となる企業は、ChatGPTがコンテンツを保存する場所を選ぶことができる。また、対応する地域では、モデルの推論が実行される場所も選ぶことができる。ChatGPTデスクトップアプリでのローカルなワークフローについては、企業はChatGPT Workを設定できる。既存のAmazon Web Services（AWS）の権限を使い、対応モデルのリクエストをAmazon Bedrockへ直接送信するよう設定できる。自社の金融アプリケーションを構築する企業は、Microsoft Foundry on AzureやGoogle Cloudを通じてOpenAIのモデルにアクセスすることもできる。その際、すでに整備している基盤とアクセス制御を利用できる。</p>
+<p>当社は、企業の業務データを転送中も保存時も暗号化し、デフォルトではモデルの訓練に使用しない。管理者はデータ保持ポリシーを設定できる。また、コンプライアンスチームは、対応するワークスペースのログを既存の監査システムへエクスポートできる。</p>
+<p>ChatGPT for Financial Servicesは本日から、銀行、資産運用会社、投資会社を含む金融機関向けに提供される。既存のChatGPT Enterpriseの顧客は、アカウントチームを通じてアクセスを申請できる。新規の顧客は、営業担当に連絡することで利用を開始できる。</p>
+<p>企業がアクセス権を得た後は、ワークスペースを設定できる。財務データや接続されたツールへのアクセスを管理し、自社のテンプレートやスタイルガイドを設定することで、チームが自社の形式と文体で成果物を作成できるよう支援できる。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-480.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">OpenAIのセーフティケースへのアプローチに関する最新情報</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-459.html"><img src="images/459.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI Voyagerの紹介</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-458.html"><img src="images/458.jpg" alt="" loading="lazy"><span><span class="rel-t">GPT-6.2 CyberとDaybreakにおけるサイバークリティカルモデルを紹介</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-456.html"><img src="images/456.jpg" alt="" loading="lazy"><span><span class="rel-t">GPT-Adaが、数十年来の問題で物理学者の前進を助ける</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/chatgpt-financial-services-updates/">https://openai.com/index/chatgpt-financial-services-updates/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
