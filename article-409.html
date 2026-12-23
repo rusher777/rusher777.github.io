@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>大陸軍初のクリスマス：ワシントンとヘッセン兵</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>大陸軍初のクリスマス：ワシントンとヘッセン兵</h1>
+<p class="title-en">The First U.S. Army Christmas: Washington and the Hessians</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-24</span><span>原文 2026-12-23</span><span>Alexander Burns</span><span>Commentary</span></div>
+<img class="hero" src="images/409.jpg" alt="大陸軍初のクリスマス：ワシントンとヘッセン兵">
+<button class="fav-btn fav-btn-text" type="button" data-id="409" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>トレントンの戦いの通説（酔ったヘッセン傭兵への奇襲勝利）は神話であり、ヘッセン兵は職業軍人として当時の標準的な補助金条約に基づき派遣されていた</li><li>ワシントンは市民兵の愛国心ではなく、報奨金や待遇面の要求に応える交渉によって兵士の再入隊と忠誠を確保した</li><li>敵を本質主義的に捉える神話は軍事史の理解を歪める。ヘッセン兵を正当に評価してこそワシントンの指導力の真価が分かる</li></ul>
+<h2>大陸軍初のクリスマス：ワシントンとヘッセン兵</h2>
+<p>著者：Alexander Burns</p>
+<p>掲載日：2026-12-23T03:00:06</p>
+<p>出典：https://warontherocks.com/the-first-u-s-army-christmas-washington-and-the-hessians-4/</p>
+<p>_編集者注：<a href="https://warontherocks.com/2023/12/the-first-u-s-army-christmas-washington-and-the-hessians/">本記事</a>は2023年に初めて掲載された。_</p>
+<p>あまりにもよく知られた話で、<a href="https://freerangeamerican.us/washington-crossing-the-delaware/">ミームにまでなっている</a>。「アメリカ人――クリスマスに寝込みを襲って殺すためなら、凍った川でも渡る」。ジョージ・ワシントン率いる大陸軍は、1776年夏から秋にかけてニューヨーク市周辺の戦闘で大きな敗北を重ねた後、同年12月26日に意表を突く反撃に出た。クリスマスの夜に凍りついたデラウェア川を渡ったワシントン軍は、クリスマスの祝いで酔っていた残忍なヘッセン傭兵を、奇襲して1,000人近く捕虜にした。彼らは貪欲な君主たちにアメリカへ送り込まれ、イギリス側について戦っていた。この酔った傭兵たちに勝利したことで大陸軍の士気は高まり、多くの愛国派兵士が再入隊し、さらに6週間軍にとどまるよう説得された。その結果、その後の戦闘の帰趨はトレントンでの勝利にかかることとなり、この戦いは戦争の転換点となった。この物語では、アメリカ市民兵からなる自由な軍隊が、ヨーロッパ専制君主制の腐敗した雇兵制度に勝利したことになる。つまり、一種のアメリカ版クリスマスの奇跡である。</p>
+<p>問題は、<a href="https://sofrep.com/news/the-surprising-reason-george-washington-attacked-across-the-delaware-river-on-christmas-day/">この</a><a href="https://nypost.com/2010/07/04/the-battle-that-turned-a-revolution/">よく知られた</a>物語に含まれる多くの<a href="https://www.history.com/this-day-in-history/washington-crosses-the-delaware">要素</a>が、必ずしも正確ではないことだ。こうした要素は、独立戦争に対する<a href="https://nationalinterest.org/feature/dangers-military-essentialism-past-and-present-207412">過度に単純化された</a>理解に基づいている。上記の物語はアメリカの遺産の一部ではあるが、厳密にはアメリカ史の一部とは言い難い。クリスマスの季節には、心地よい物語に手を伸ばしたくなる。事実を越えて神話となった物語は、私たちが何者であるかを考えるうえで大切な真実を伝えることもある一方、注意をそらし、軍事史や軍事問題について誤った、あるいは曖昧な理解を招くこともある。このクリスマスには、アメリカ建国の実像をよりよく理解するため、神話の一部を取り払ってみよう。伝承を越えて歴史に目を向ければ、敵についても、自分たちについても、より多くを知ることができる。ヘッセン兵を正当に評価してこそ、ワシントンの英知の真価を理解できるのである。</p>
+<p>##### <strong>ヘッセン兵とは何者だったのか</strong></p>
+<p>敵を注意深く理解することは、重要な第一歩である。ヘッセン兵とは何者だったのか。ワシントンのドイツ人の敵は長らく実像が見えにくかったが、<a href="https://books.google.com/books?id=p2NjEAAAQBAJ&amp;printsec=frontcover&amp;dq=The+Hessians+Friederike+Baer&amp;hl=en&amp;newbks=1&amp;newbks_redir=0&amp;sa=X&amp;ved=2ahUKEwjW_ej9hI2DAxXjvokEHem9A1cQ6AF6BAgIEAI#v=onepage&amp;q=The%20Hessians%20Friederike%20Baer&amp;f=false">フリーデリケ・ベーア</a>や<a href="https://books.google.com/books?id=ah-yIi_sgm4C&amp;printsec=frontcover&amp;dq=Daniel+Krebs+Generous+and+Merciful+Enemy&amp;hl=en&amp;newbks=1&amp;newbks_redir=0&amp;sa=X&amp;ved=2ahUKEwiz55-yhY2DAxVvFVkFHdC5BQoQ6AF6BAgHEAI#v=onepage&amp;q=Daniel%20Krebs%20Generous%20and%20Merciful%20Enemy&amp;f=false">ダニエル・クレブス</a>のような研究者の成果によって、その姿が明らかになりつつある。</p>
+<p>独立戦争をめぐる数々の神話の中でも、「ヘッセン兵」は「傭兵」だったという見方ほど広く浸透したものはない。まず、彼らは全員がヘッセン出身だったわけではない。大半は中規模の領邦ヘッセン＝カッセルから来ていたが、ブラウンシュヴァイク＝ヴォルフェンビュッテル、ヘッセン＝ハーナウ、アンスバッハ＝バイロイト、ヴァルデック、アンハルト＝ツェルプストの諸侯領から来た部隊もあった。さらに、独立戦争がその一部をなした、より大きな世界規模の戦争に目を向けると、ハノーファー領（ブラウンシュヴァイク＝リューネブルク）の部隊も、ジブラルタルやインドなど遠く離れた場所でイギリス側について戦っていた。つまり、「ヘッセン兵」の60パーセント以上はヘッセン出身だったが、残りの40パーセントは神聖ローマ帝国の西部・中部各地――おおむね現在のドイツにあたる地域――から来ていたのである。</p>
+<p>また、ヘッセン兵を含むこれらの部隊は、厳密には傭兵ではなかった。これは受け入れがたい話かもしれないが、この誤解は<a href="https://www.archives.gov/founding-docs/declaration-transcript">独立宣言</a>にも書かれている。信じられないだろうか。1980年代の米陸軍兵士として、冷戦期の西ドイツに駐留しているところを想像してほしい。そこに駐留しているのは、長年にわたる合意や同盟があるからだ。アメリカ政府と西ドイツ政府の間には、駐留経費を賄うための取り決めがある。あなたは傭兵だろうか。</p>
+<p>アメリカ独立戦争で戦ったドイツ語圏の兵士たちも、これとよく似た立場にあった。彼らとイギリスとの関係は数十年にわたって続いていた。1714年のハノーファー継承（イギリス王室がハノーファー出身だった）を経て、彼らの支配者たちはイギリス王室と婚姻関係で結ばれていた。1730年代のイギリスの政治家ホレス・ウォルポールは、ヘッセン兵をイギリスの<a href="https://books.google.com/books?id=VNJbAAAAQAAJ&amp;printsec=frontcover&amp;dq=The+Case+of+Hessian+Forces+in+the+Pay+of+Great+Britain&amp;hl=en&amp;newbks=1&amp;newbks_redir=0&amp;sa=X&amp;ved=2ahUKEwj79tWDho2DAxXvl4kEHVtyA0wQ6AF6BAgNEAI#v=onepage&amp;q=Triarii&amp;f=false">「トリアリイ」</a>、つまり信頼できる最後の防衛線と呼んだ。兵士たちは個人としても部隊としてもイギリスと契約を結んでいたわけではなく、自国の軍隊に所属していた。彼らの政府は、自国の軍隊をイギリスの戦争に参加させる見返りに、イギリスから補助金を受け取っていたのである。</p>
+<p>彼らの多くは、戦った相手であるアメリカ兵の一部と同じく、経済的な理由から志願した。一方、彼らとともに戦ったイギリス兵の一部や、戦場で彼らと対峙したアメリカ兵の一部と同じく、徴兵された兵士もいた。そのため、現代ドイツ語では彼らを _Subsidientruppen_（補助金部隊）と呼ぶ。したがって、ヘッセン兵や傭兵と呼ぶより、「ドイツ語圏の補助金部隊」と呼ぶほうが適切かもしれない。</p>
+<p>傭兵に近い関係があったとすれば、それはイギリスと、これらの諸侯領の支配者たちとの間だった。そのため、彼らの部隊は、諸侯が貪欲で、宮殿を建てたり非嫡出子の養育費を払ったりするために、北アメリカで戦う兵士を売り渡したのだと<a href="https://www.jstor.org/stable/3143864">しばしば</a><a href="https://books.google.com/books?newbks=1&amp;newbks_redir=0&amp;id=lK5CAAAAIAAJ&amp;dq=The+American+War+of+Independence+Higginbotham&amp;focus=searchwithinvolume&amp;q=Landgrave">語られる</a>。しかし、こうした見方も、政策の背景にある現実を見落としている。神聖ローマ帝国西部の諸侯は、18世紀のきわめて危険な世界に生きていた。彼らの領地は農村部の小さな諸侯領で、フランス、オーストリア、プロイセンという軍事大国に挟まれていた。そのため、アメリカ独立革命の約100年前にあたる1670年代以降、<a href="https://www.cambridge.org/core/books/war-state-and-society-in-wurttemberg-16771793/6BE3AE1AED8855E174CD27CCCED4BAC3">諸侯たちは補助金契約を利用して</a>自国の軍隊を増強した。それによって独立を保ったのである。補助金契約は、ヨーロッパの政治、外交、紛争解決において標準的な仕組みだった。小さな領地をよりよく守ることを可能にしたのである。アメリカ独立戦争中にイギリスと補助金契約を結んだ諸侯は、特に目新しいことや貪欲なことをしていたわけではない。むしろ、補助金契約で得た資金はしばしば軍隊に再投入され、フランスから小国を守るための軍事力の増強に使われた。</p>
+<p>支配者の中には、補助金を自国の経済振興に使った者もいた。ヘッセン＝カッセル方伯フリードリヒ2世は、契約で得た資金の一部を、領内の経済発展や繊維産業の振興に充てた。もちろん、諸侯が皆同じだったわけではない。非嫡出子をもうけた者もいれば、豪華な宮殿を構えた者もいた。しかし、彼らを好色で強欲な守銭奴として描けば、補助金政策を実際に支えていた経済面・安全保障面の必要性を見誤ることになる。1670年代からフランス革命までの100年以上にわたり、こうした政策は諸侯領の存続と独立を支えたのである。</p>
+<p>これらの部隊は、全員がヘッセン兵でも傭兵でもなかったとすれば、特に残忍だったり、酒に溺れたりしていたのだろうか。七年戦争中、イギリス軍の将校たちは、自軍兵士のほうがヘッセン兵よりも略奪を理由に叱責されることが多かったと<a href="https://books.google.com/books?id=GejQdlQrD-kC&amp;printsec=frontcover&amp;dq=The+Hessians+Rodney+Atwood&amp;hl=en&amp;newbks=1&amp;newbks_redir=0&amp;sa=X&amp;ved=2ahUKEwiJ28_S0oqDAxX_k4kEHTNyD_8Q6AF6BAgHEAI#v=onepage&amp;q=The%20Hessians%20Rodney%20Atwood&amp;f=false">記録している</a>。独立戦争でも、ヘッセン兵はイギリス兵より行動が規律正しかった。戦争初期にはヘッセン兵の残虐さに対する恐怖が広がったものの、開戦から数年がたつと、アメリカの民間人は、補助金部隊のほうがイギリス兵よりも自分たちを丁重に扱うと考えるようになった。アメリカの兵士で後に副大統領となるアーロン・バーは、ヘッセン兵の残虐行為について<a href="https://www.gutenberg.org/cache/epub/7852/pg7852.html">こう記している</a>。「ヘッセン兵が犯した野蛮な行為についてはさまざまな報告があったが、その大半は信じがたく、虚偽である」。ヘッセン兵がアメリカで犯罪を犯したことは間違いない。しかし、そうした犯罪が18世紀の戦争として異例に過酷なものだったわけではない。</p>
+<p>では、ワシントンが到着したとき、クリスマスの祝いで酔っていたとされるヘッセン兵は、実際にはどのような状態だったのか。マサチューセッツ連隊に所属する16歳の兵士ジョン・グリーンウッドは、<a href="https://archive.org/details/revolutionaryser00gree/page/40/mode/2up?q=drop">こう回想している</a>。「その夜、一滴の酒も飲まれなかったことは確かだ……敵側の兵士で酔っている者は一人も見なかったと、宣誓してもよい」。グリーンウッドの連隊は至近距離からヘッセン兵を攻撃し、彼自身も戦闘後にヘッセン人捕虜を監視していた。証言するには格好の立場にあったのである。ヘッセン兵をめぐる神話は、1770年代のアメリカ人に広く見られた固定観念に由来する。彼らは、ドイツのクリスマスの祝いを少し度を越したものと<a href="https://books.google.com/books?id=Oreq1YztDcQC&amp;printsec=frontcover&amp;dq=washington%27s+crossing&amp;hl=en&amp;newbks=1&amp;newbks_redir=0&amp;sa=X&amp;ved=2ahUKEwiI6vv3ko2DAxWIAHkGHbU_BZ8Q6AF6BAgMEAI#v=snippet&amp;q=Christmas%20in%20Germany&amp;f=false">見ていた</a>のである。あるアメリカ人将校は<a href="https://archive.org/details/battlesoftrenton00stry/page/360/mode/2up">こう書いている</a>。「ドイツではクリスマスを盛大に祝う。ヘッセン兵も今夜は、きっとビールをたくさん飲んで踊るだろう」。しかし、グリーンウッドの証言が示すとおり、<a href="https://warontherocks.com/2015/04/how-sobriety-lost-the-battle-beer-and-the-battle-of-trenton/">実際にはそうではなかった</a>。</p>
+<p>War on the Rocksの会員プログラム</p>
+<p>ニュースレター、ポッドキャスト、分析記事。</p>
+<p>会員限定の特別レポート、マイケル・コフマンの _The Russia Contingency_ などのプレミアム番組、国家安全保障を形作る紛争についての専門家による分析をお届けする。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる→</a><a href="https://warontherocks.com/category/members/">会員向けコンテンツを見る</a></p>
+<p>軍・政府関係者、学生向け</p>
+<p><strong>33％割引</strong>：.milまたは.govのメールアドレスで登録<strong>50％割引</strong>：.eduのメールアドレスで登録</p>
+<p>年間プランを選び、そのメールアドレスで登録すればよい。コードは不要。</p>
+<p>対象外の場合は、<a href="https://warontherocks.com/membership/">14日間、すべてのコンテンツを無料で試せる</a>。</p>
+<p><img src="https://warontherocks.com/wp-content/uploads/2026/10/wotr-membership-phones-ir-logo.png?v=1793223280" alt="War on the Rocksのアプリを表示した3台のスマートフォン" loading="lazy"></p>
+<p>##### <strong>クリスマス：戦いと妥協</strong></p>
+<p>ヘッセン守備隊の状態がどうであれ、ワシントンの計画は大胆だった。当時最先端のヨーロッパ戦術を取り入れ、<a href="https://books.google.com/books?id=j3GkzgEACAAJ&amp;dq=the+changing+face+of+old+regime+warfare&amp;hl=en&amp;newbks=1&amp;newbks_redir=0&amp;sa=X&amp;ved=2ahUKEwjA7uOoz4qDAxVhRzABHbeZC9QQ6AF6BAgMEAI">複数の独立した縦隊</a>がトレントンに集結し、約1,500人のヘッセン兵に対して約6,000人で攻撃する作戦を立てた。ところが、天候に加え、この種の作戦が当時としては目新しかったこともあり、実際に到着したアメリカ兵は約2,400人にとどまった。雨でヘッセン側の防御射撃が妨げられると見込んで、彼らは攻撃を開始した。<a href="https://www.si.edu/object/siris_sil_375159">ヘッセン側</a>と<a href="https://archive.org/details/revolutionaryser00gree/page/40/mode/2up?q=drop">アメリカ側</a>の双方が、天候のため銃器に不具合が生じたと報告している。</p>
+<p>トレントンの戦闘は激しかった。アメリカ側は戦死者が一人も出なかったと主張したが、複数のヘッセン将校は、戦闘後に地面に倒れているアメリカ兵の遺体を見たと<a href="https://www.si.edu/object/siris_sil_375159">報告している</a>。彼らは見間違えたのか、それとも自分たちの名誉を守るために嘘をついたのか。アメリカ側の死傷者数が少なかったのは、士気を高めるための情報工作の一環だったのか。確かなことを言うのは難しい。</p>
+<p>戦闘の記録で、ヘッセン将校たちはアメリカ側の戦術を批判し、とりわけ早まって発砲する傾向を問題視した。ヘッセン将校アンドレアス・ヴィーダーホルトは<a href="https://www.si.edu/object/siris_sil_375159">こう回想している</a>。</p>
+<p>&gt; ジョンズ・フェリーへ通じる道で、約200歩先の森から反乱軍およそ60人がこちらへ向かってくるのを見た。彼らは自分の哨戒部隊に3度発砲した。最初は敵が遠すぎると思い、応射しなかった。彼らが3度目に発砲したとき、哨戒部隊にも敵に向けて発砲するよう命じた。</p>
+<p>ヘッセン将校たちの記録には、アメリカ兵を遠ざけて自軍の兵士が退却する時間を稼ぐため、散兵を前面に展開して遮蔽とするなど、複雑な機動を行ったことも記されている。しかし、この巧みな戦術は奏功しなかった。マスケット銃の不具合により、散兵は後退を余儀なくされたのである。250年近くたった今も、記録からはヘッセン将校たちの苛立ちが伝わってくる。彼らは職業軍人として優れていたが、作戦上の不利な状況から戦術だけで活路を開くことはできなかった。部隊は一斉に降伏した。</p>
+<p>ワシントンの反撃がもたらした成果を、アメリカ軍が喜んだのは当然である。軍の誇りを取り戻したのだ。この戦いは、兵士たちが戦闘後に愛国心から再入隊したという物語を<a href="https://www.history.com/this-day-in-history/washington-wins-first-major-u-s-victory-at-trenton">簡潔に語る際</a>に、しばしば引き合いに出される。この見方は一面では正しい。ワシントンと部下の指揮官たちは、兵士に残って戦ってもらおうと懸命に交渉していた。しかし、トレントンで勝利した後も、兵士たちを引き留めるにはまだ説得が必要だった。</p>
+<p>ワシントンは成功の具体例を示しただけでなく、兵士たちの現実的な要求にも応えなければならなかった。愛国心に訴えて部隊の士気を高める一方、再入隊に対してかなりの額の報奨金を約束したのである。ワシントンは議会への<a href="https://founders.archives.gov/?q=January%201%201777&amp;s=1111311111&amp;sa=&amp;r=157&amp;sr=">報告</a>では比較的楽観的に、「東部の兵士（ニューイングランド兵）のかなりの数に、10ドルの報奨金を支給する条件で、任期満了後さらに6週間軍にとどまるよう約束させた。これが法外な額であることは承知している」と述べている。1月1日水曜日、ジョン・ハンコックに宛てた<a href="https://founders.archives.gov/?q=January%201%201777&amp;s=1111311111&amp;sa=&amp;r=160&amp;sr=">手紙</a>では、さらに率直にこう記した。</p>
+<p>&gt; 何度も説得し、将校たちも尽力した結果、東部出身兵の半数、あるいはそれ以上が、10ドルの報奨金で6週間とどまることに同意した。この支出の大きさは身にしみているし、そこからどのような結果が生じるかも承知している。しかし、ほかにどうしようがあっただろうか。ペンシルベニア州は民兵に同額を認めていた。兵士たちは自分たちの重要性を自覚し、それに見合う対価を求めたのだ。彼らの支援がこれほど不可欠で、欠かすこともできない以上、彼らがさらに高い額を求めなかったことのほうが不思議なくらいである。</p>
+<p>ここでワシントンが頼ったのは、市民兵の愛国心ではなく、兵士たちの生活や待遇面の要求に応える約束だった。このように交渉を通じて兵士の協力を取り付ける指揮のあり方は、ヨーロッパの多くの軍隊で<a href="https://www.jstor.org/stable/26547462">一般的だった</a>。ワシントンは部下の要求に応え、その結果、彼らの忠誠を得た。入隊者の減少が見込まれる状況で、兵士の待遇や生活面の要求を規律上の問題として<a href="https://taskandpurpose.com/military-life/army-general-isenhower-mold-barracks-discipline-adulting/">片づけたりはしなかった</a>のである。</p>
+<p>##### <strong>結論</strong></p>
+<p>心地よいクリスマスの物語の多くと同じく、トレントンの戦いも幾重もの神話に包まれてきた。実際のトレントンの戦いは、21世紀の軍事実務者にどのような教訓を与えるのか。「自分たちは何者か」「敵は何者か」についての安易な思考や本質主義的な見方は、正確な理解をほとんどもたらさない。むしろ、アメリカの敵は、文脈に照らせば理にかなう選択や政策決定をしばしば行う。残忍で酔った傭兵どころか、1776年12月にジョージ・ワシントンが対峙したヘッセン兵は、それぞれ固有の歴史と価値観を持つ職業軍人だった。ワシントンの大胆で革新的な作戦計画は彼らを困難な状況に追い込み、戦術的な技量があったにもかかわらず、彼らは捕虜となった。この物語におけるワシントンは、構想力と作戦上の卓越した能力で部下に鼓舞する勝利をもたらす一方、彼らの待遇や生活面の要求に応じるために交渉する柔軟性も備えた指導者として描かれている。何はともあれ、アメリカが決して忘れることのないクリスマスだった。</p>
+<p><a href="https://warontherocks.com/membership/">会員になる</a></p>
+<p>_Alexander S. Burnsは、スチューベンビルのフランシスカン大学で歴史学の助教を務め、ジョージ・ワシントンの軍隊とヨーロッパ諸国の軍隊とのつながりを研究している。編著書『<a href="https://www.amazon.com/Changing-Face-Old-Regime-Warfare/dp/1915070384">The Changing Face of Old Regime Warfare: Essays in Honour of Christopher Duffy</a>』は2022年に刊行された。@KKriegeBlogでフォローできる。_</p>
+<p>画像：<a href="https://upload.wikimedia.org/wikipedia/commons/9/9c/Battle_of_Trenton_by_Charles_McBarron.jpg">Wikimedia Commons</a></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-410.html"><img src="images/410.jpg" alt="" loading="lazy"><span><span class="rel-t">15の対話で振り返る2026年：スタッフが選んだ会員限定エピソードとニュースレター</span><br><span class="rel-m">War on the Rocks　登録 2026-12-24</span></span></a><a class="rel" href="article-383.html"><img src="images/383.jpg" alt="" loading="lazy"><span><span class="rel-t">米陸軍の新たな戦い方の青写真を評価する</span><br><span class="rel-m">War on the Rocks　登録 2026-12-22</span></span></a><a class="rel" href="article-366.html"><img src="images/366.jpg" alt="" loading="lazy"><span><span class="rel-t">北朝鮮の新たなドローン活用型戦争様式</span><br><span class="rel-m">War on the Rocks　登録 2026-12-21</span></span></a><a class="rel" href="article-335.html"><img src="images/335.jpg" alt="" loading="lazy"><span><span class="rel-t">欧州をつなぐもの：NATO 3.0と分断のリスク</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/the-first-u-s-army-christmas-washington-and-the-hessians-4/">https://warontherocks.com/the-first-u-s-army-christmas-washington-and-the-hessians-4/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
