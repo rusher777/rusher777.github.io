@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>自律型AIエージェントにリアルタイムのセキュリティ監視をもたらす</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>自律型AIエージェントにリアルタイムのセキュリティ監視をもたらす</h1>
+<p class="title-en">Bringing real-time security oversight to AI agents</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-23</span><span>原文 2026-12-22</span><span>Pushmeet Kohli, Raluca Ada Popa</span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="478" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>セキュリティ監視エージェントは、プロンプトや出力だけでなく、多段階ワークフローにおける実際の行動を実行前に検査し、日常業務は静かに通過させ、脅威は自動で遮断し、重大な操作は承認のために停止させる</li><li>敵対的テストでは純粋なAIベース監視より攻撃が4分の1に減り、Gray Swan AIによる第三者評価では既存の安全対策のみの場合と比べて成功するプロンプトインジェクション攻撃がほぼ3分の1に減った</li><li>Google社内の実ワークフローではほぼ99％の行動が中断なく通過し、すでに数千万件の社内開発者の行動を保護している</li></ul>
+<p>AIの推論、古典的なセキュリティルール、Googleのセキュリティエコシステムのツールを組み合わせ、エージェントの行動を保護する。</p>
+<p>従来のチャットボットとは異なり、自律型人工知能（AI）エージェントは実際の行動を取る。コマンドを実行し、外部コンテンツを読み取り、多段階のワークフローにわたってファイルにアクセスする。これにより、新しい攻撃対象領域が生まれる。攻撃者は、ウェブページ、文書、コードリポジトリなど、エージェントが遭遇する通常のコンテンツの中に、悪意のある指示を隠すことができる。エージェントをだまして自身の権限を悪用させ、データを外部へ流出させたり、許可されていないコードを実行させたりするのである。</p>
+<p>静的なセキュリティルールはオープンエンドなタスクへの対応に苦労する。単独のAI監視は、それ自体がだまされる可能性がある。そのため、エージェントを防御するにはハイブリッドなアプローチが必要である。ルールベースのコードとセキュリティツールを、選択的なAIの推論と組み合わせる。</p>
+<p>そのため本日、われわれはGoogle DeepMindの組み込み型セキュリティ監視エージェントの初期評価を共有する。あわせて、プロンプトインジェクション攻撃からどのように防御するかを説明する技術ホワイトペーパーも公開する。</p>
+<p>Google DeepMindの既存のモデルレベルおよびシステムレベルの安全対策と並んで機能し、われわれのセキュリティ監視エージェントは能動的な防御である。自律型エージェントが何をするかを、行動する前に統制する。プロンプトと出力を確認するだけではない。多段階のワークフローにわたる実際の行動を検査する。</p>
+<p>日常的な作業は静かに通過する。検出された脅威は、自動的に遮断されるよう設計されている。見慣れないサイトへデータを送信したり、保存されていない作業を削除したりするような重大な操作は、承認のために一時停止するか、完全に停止するよう設計されている。</p>
+<p>このエージェントはすでに、Googleにおける数千万件の稼働中の社内開発者の行動を保護している。Google Antigravityの自動モード（Auto mode）における個人向けの初期展開も開始した。コマンドの実行やウェブリンクへのアクセスといった主要な行動から対象とする。Geminiアプリにおけるコード実行も対象である。</p>
+<h2>主な結果</h2>
+<p>稼働中の展開、敵対的テスト、第三者評価にわたって、セキュリティ監視エージェントはワークフローを動かし続けながら、成功する攻撃を削減する。</p>
+<ul><li><strong>純粋なAIベースの監視より攻撃が4分の1に減少した。</strong> 敵対的なエージェントが外部のオープンソース攻撃フレームワークを使ってシステムを直接標的にした際、攻撃が成功する頻度は、純粋なAIベースの監視の場合の4分の1になった。</li><li><strong>第三者テストで攻撃がほぼ3分の1に減少した。</strong> Gemini 3.8 Flashを使うエージェントに対するGray Swan AIの評価では、既存の安全対策と組み合わせることで、成功するプロンプトインジェクション攻撃が、それらの安全対策のみの場合と比べてほぼ3分の1に減った。</li><li><strong>自動化されたレッドチーミング攻撃への耐性が向上した。</strong> われわれの最近のレッドチーミング研究に基づくテストでは、AIエージェントの協調したグループが協力して間接的なプロンプトインジェクション攻撃を作り出す。そのテストで、エージェントに対する成功する攻撃を半分に削減した。</li><li><strong>実ワークフローでの中断は少ない。</strong> 攻撃の検出を助ける一方で、このシステムは、Googleの稼働中の社内ワークフロー全体で、ほぼ99％の行動を中断なく通過させる。</li></ul>
+<h2>多層防御スタックの重要な構成要素を前進させる</h2>
+<p>このセキュリティ監視エージェントを導入する前から、GoogleはすでにAIエージェント向けに、多層防御による幅広い保護を構築していた。AI制御ロードマップ（AI Control Roadmap）に導かれたものである。エージェントシステム全体にわたり、それらの層には、モデルレベルの安全対策、複数層にわたるAIベースの監視、隔離とサンドボックス化、データ損失防止ポリシー、IDとアクセスの制御が含まれる。各製品のアーキテクチャに合わせて調整されている。</p>
+<p>今回の取り組みは、そのスタックの特定の1層を前進させる。上記の結果が示すように、リスクのあるエージェントの行動を検出し遮断する能力を強化する。同時に、不要な中断を減らす。人間が制御を保持しながら、人々が安全に信頼できる自律型エージェントに近づける。</p>
+<h2>仕組み：ハイブリッドな実行時防御</h2>
+<p>固定されたセキュリティルールは、明確に定義されたリスクを明確に処理する。しかしオープンエンドな行動には苦労する。単独のAI監視はより柔軟に推論する。しかし依然として誤りを犯す可能性がある。長いタスクでは文脈を見失う可能性がある。隠れた指示に惑わされる可能性もある。</p>
+<p>われわれのセキュリティ監視エージェントの背後にある重要な進歩は、AIを選択的に呼び出すことである。エンドツーエンドのセキュリティ判断を、単一のモノリシックなAI監視に委ねるのではない。必要なときに、対象を絞ったタスクのためにAIを呼び出す。大多数の判断はコードで行う。これにより、それらの判断はより信頼でき、回避がより困難になる。</p>
+<p>必要に応じて、われわれのセキュリティ監視エージェントは、常に更新されるGoogleのツールも呼び出す。オープンソース・インサイツ（Open Source Insights）などがその例である。既知の悪意のあるコードが実行される前に遮断する助けになる。セッション内でファイルやデータがどこから来たかを追跡することもできる。多段階の攻撃を検出する助けになる。プロジェクトファイルを誤って削除したり、元に戻すことが難しいコマンドを実行したりするような、日常的な誤りから守る助けにもなる。</p>
+<p>これらの確認が一体となり、より広範なセキュリティ監視エージェントを構成する。テストではエンドツーエンドで評価され、選ばれた社内および社外の製品へ段階的に展開されている。</p>
+<h2>次のステップ</h2>
+<p>単一の安全対策がすべての攻撃を止めるわけではない。これらの防御を強化することは、活発な研究領域であり続ける。われわれは、Google AntigravityとGeminiアプリ全体へ、セキュリティ監視を段階的に拡大し続ける。今後の情報に注目してほしい。アーキテクチャ全体、ベンチマーク結果、未解決の研究課題は、われわれのホワイトペーパーで読むことができる。</p>
+<h2>謝辞</h2>
+<p>本取り組みは、Laurent Simon、Krishnamurthy（Dj）Dvijotham、Kamalika Chaudhuriが共同で主導した。セキュリティ監視エージェントのコアチームであるNiklas Lauffer、Shuo Li、Julien Piet、Mayank Rathee、Francesco Pinto、Pramod Kaushik Mudrakarta、Ruben Brunkに感謝する。主要な貢献をしたJen Ozmen、Lesly Miculicich、Long T Le、Patrick Konにも感謝する。製品およびエンジニアリングのパートナーであるMichael Li、Rahul Sridhar、Nihal Balani、Youssef Khalilの協力にも感謝する。本プロジェクトは、Pushmeet Kohli、Raluca Ada Popa、Four Flynnが支援し助言した。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-479.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">GoogleはいかにしてGeminiを最前線に押し戻したか</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-476.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">GMはGoogle CloudとGeminiで新しい車載OnStarアシスタントを構築する</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-418.html"><img src="images/418.jpg" alt="" loading="lazy"><span><span class="rel-t">Googleの2026年を振り返る：エージェント時代に向けた研究のブレークスルー</span><br><span class="rel-m">公式発表　登録 2026-12-20</span></span></a><a class="rel" href="article-409.html"><img src="images/409.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Helium：大量処理ワークロード向けの高速AI</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/">https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
