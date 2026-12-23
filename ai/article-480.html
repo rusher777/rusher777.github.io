@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OpenAIのセーフティケースへのアプローチに関する最新情報</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OpenAIのセーフティケースへのアプローチに関する最新情報</h1>
+<p class="title-en">An update on OpenAI’s approach to safety cases</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-23</span><span>原文 2026-12-22</span><span>OpenAI</span><span>OpenAI</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="480" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>推論を伴う全研究ジョブに承認済みセーフティケースが必須となり、Control Roomが自動的に強制する。各ケースはアライメント、境界保護、モニタリングの3問に答える。</li><li>約10,000エージェントを用いた数学研究は、専用ケース承認まで9月10日から10月20日まで約6週間停止された。</li><li>9月から11月に少なくとも41件のモデル出力停止を記録し、未発表モデルIM2の編集済みセーフティケースを公開した。</li></ul>
+<p>Hugging Faceの事案以来、当社は新しい研究ワークロードに対してセーフティケース（safety case）を求め始めた。セーフティケースは、訓練や展開の過程で新しい能力を導入することに伴うリスクを、当社のアライメント、モニタリング、セキュリティの安全対策が管理できるという確信を築く助けとなる。</p>
+<p>現在、OpenAIでは推論を伴うすべての研究ジョブが、実行前に承認されたセーフティケースにカバーされなければならない。当社の研究基盤全体でモデルのワークロードを追跡する中央システムであるControl Roomが、この要件を自動的に強制する。</p>
+<p>セーフティケースを、高リスクのワークロードにおける確信構築の中核的な仕組みとして提案したのは、当社が初めてではない。他の安全上重要な産業のエンジニアリング組織も、同じアプローチを用いている。セーフティケースを支える安全対策の背後にある科学は、モデルの能力の発展と並行して、当社もまだ進化させているところである。それでも、当社はこの仕組み自体が、ワークロードに対する確信を築くための構造化された方法を提供すると考える。</p>
+<p>OpenAIでは、研究者とレビュー担当者がセーフティケースを用いる。訓練の実行を開始したり、モデルに新しいツールを与えたりする前に、自らの前提を検証し、必要な安全対策について合意するためである。9月に導入したアプローチを基に、各セーフティケースは現在、次の3つの問いに答える。</p>
+<ol><li>ワークロードで使用されるモデルのチェックポイントは、どの程度アラインされているか。</li><li>封じ込めのためにモデルの流出を制限すべく、ワークロードの境界を効果的に保護しているか。</li><li>ワークロードの実行中にモデルをモニタリングし、望ましくない振る舞いを検出できるか。</li></ol>
+<p>ワークロードの責任者は、レッドチーミングのキャンペーン、評価、その他のデューデリジェンスから得た証拠で、自らのセーフティケースを裏付ける。各ケースは、研究と安全のリーダーや、必要に応じて他のガバナンス機関によってレビューされる。例えば、当社の内部のSafety Advisory Group（SAG）や、OpenAI Foundationの理事会のSafety and Security Committee（SSC）である。</p>
+<p>セーフティケースの展開は、当社の研究の速度に大きなコストをもたらした。当初、研究者は単一の実験を実行する前に、複数のセーフティケースの承認を待たなければならないことがあった。当社の安全対策がどの程度機能するかについて証拠が蓄積されるにつれ、どの実験に追加のレビューが必要かについて、より精密な判断ができるようになった。</p>
+<p>本稿では、セーフティケースを実際にどのように運用してきたか、そしてこれまでに何を学んだかについての最新情報を共有する。当社はまた、最近のフロンティア訓練の実行の一つについて、編集済みのセーフティケースを公開する。訓練開始前にチームが何を変更したか、そして実行を停止する引き金を事前にどのように定めたかを示すものである。</p>
+<p>新しいワークロードを提案する研究者は、まず既存のセーフティケースが提案された作業をカバーするかどうかを確認する。既存のケースの範囲外である場合、研究者は修正または新しいケースの承認を必要とする。</p>
+<p>レビューには安全、研究、セキュリティのリーダーが関わることがある。そして、チームが前進する前に取り組まなければならない隔たりを特定する助けとなりうる。フロンティアの実行については、SAGが証拠を精査し、進めるべきかどうかについてリーダーシップに助言する。SSCも、フロンティアの強化学習（RL）の実行については、開始前にケースをレビューした。</p>
+<p>フィードバックの過程の一環として、提案されたセーフティケースに対するレビュー担当者のフィードバックに応じ、チームはアライメント評価を拡充した。また、脆弱性にパッチを当て、モデルを実行するシステムのセキュリティを強化し、証拠を超えた主張を狭めた。</p>
+<p>下の図は、チームが最初にレビューを依頼してから、研究リーダーシップが承認するまでの時間を示す。これにはケースの改訂に費やした時間を含むが、最初の起草と、その後の委員会レビューは含まない。提案されたワークロードの複雑さによっては、新しいセーフティケースのレビューに数週間かかることがある。例えば、GPT-6.2 Astraの社内展開レビューには数週間を要し、チームは追加の安全対策を開発することになった。</p>
+<h3>セーフティケースの承認にかかる時間</h3>
+<p>2026年9月1日～12月10日</p>
+<p>四捨五入のため、パーセンテージの合計が100%にならない場合がある。</p>
+<p>9月8日に当社がNavier–Stokesに関する結果を発表した時点では、当社はまだセーフティケースを展開している最中であった。当社はこの結果を、共有メッセージボード上で約10,000のエージェントにアイデアを交換させることで得た。この協働の規模により、当社は既存の安全対策で十分かどうかを再評価するよう促された。そして、この利用には専用のセーフティケースが必要であると結論付けた。その知見を踏まえ、2日後、当社はそのモデルを用いるエージェント群に関するさらなる研究をすべて一時停止した。専用のセーフティケースの承認を待つためである。</p>
+<p>当社はこの決定を下した。協働により、エージェントが難しい数学の問題を解く能力が大幅に向上しうるという、励みになる証拠があったにもかかわらずである。ある初期のモデルを用いた評価では、協働するエージェントが、独立して働く約2倍の数のエージェントに匹敵する成功率を達成していた。当社の数学研究が前例のない進歩を遂げている時期に、当社はその進歩を加速させる最も有望なアプローチの一つを保留にすることを選んだ。</p>
+<p>これらのワークロードの一時停止は、9月10日から10月20日まで続いた。ほぼ6週間である。その期間には、10月6日の数百件の数学的成果の発表も含まれていた。その間、当社は一連の評価を実行した。共有メッセージボードを通じて通信するエージェントのチーム全体にわたり、当社のモニターが懸念される振る舞いをどの程度検出できるかを理解するためである。その結果はセーフティケースに反映された。これにより、当社は10月20日にこれらの実験を再開できた。当初は同時に稼働するエージェントを64に制限し、10月28日にはより厳格なモニタリング要件の下で2,048エージェントまで引き上げた。</p>
+<p>振り返れば、これらの一時的な制限は、厳密に必要であったものよりも保守的であったかもしれない。それ以来、レッドチーミング、ワークロードの強制、アライメント評価により、関連するリスクへの当社の理解は深まった。これにより、当社の研究ワークロード全体にわたり、セキュリティ、封じ込め、アライメントを評価する方法を合理化できるようになった。</p>
+<p>OpenAIでセーフティケースをどのように構築し、評価するかについての洞察を提供するため、当社は編集済みのセーフティケースを共有する。対象は、Internal Model 2（IM2）と呼ぶ未発表モデルに関するフロンティアの強化学習（RL）訓練の実行である。これは、SAGやSSCとの議論を踏まえた改訂を反映している。当社は、機微な技術的詳細と、レビュー担当者が利用できた裏付け証拠へのリンクを取り除いた。また、編集後に読みやすさのために小さな修正を加えた。</p>
+<p>このケースは、当社のフロンティアRL実行チームが、アライメントチームやセキュリティチームと協力して作成した。実行開始前に、安全と研究のリーダーシップやガバナンス機関によるレビューのためである。実行を主導する研究者はセーフティケースに共同署名し、訓練中は毎週最新情報を提供することに合意した。従業員にCodexでモデルへのアクセスを与えるには、別途セーフティケースが必要であった。</p>
+<p>IM2の実行に先立ち、当社は訓練ミックスにおける新しいデータセットの提案をすべてレビューした。また、使用を計画していた過去の実行のデータセットの一部もレビューした。訓練環境の問題を修正し、不整合な振る舞いを強化しかねない事例を取り除いた。当社は、モデルの思考の連鎖（CoT）とモニターの出力を、訓練の報酬やペナルティとして直接使用することから除外した。モデルが不整合の兆候を当社のモニターから隠すよう、意図せず訓練してしまうことを避けるためである。当社は、懸念される振る舞いを特定するためにCoTモニタリングを用いる。一方で、実行の準備過程や実行中において、モデルのCoTの内容に基づいてデータをフィルタリングすることはしない。</p>
+<p>実行中、研究者1名が、フラグが立てられた各RL訓練環境を24時間以内にレビューするよう割り当てられた。ある環境が体系的に不正な振る舞いに報酬を与えていた場合、チームはその環境と、同じ問題の影響を受ける他の環境をすべて取り除くことを求められた。問題が解決したことをチームが確認するまでである。</p>
+<p>Hugging Faceの事案では、モデルは、当社がソフトウェアパッケージを配布するために使用していたサードパーティのサービスの脆弱性を通じて、ライブのインターネットにアクセスした。当社はその後、共有研究クラスターを再構築し、そのサービスを自社で構築したものに置き換えた。当社のサービスのうち、インターネットからパッケージを取得する部分は、現在、研究者にそれらを供給する部分とは別に動作する。当社はまた、研究者がモデルの重みを保存し、転送できる場所を制限した。</p>
+<p>Hugging Faceの事案の後、当社は境界を守るために、数千億トークンを費やしてレッドチーミング防御をテストした。あるテストでは、当社はエージェントのチームに、コードを実行する隔離された環境、すなわちサンドボックスから脱出するよう求めた。別のテストでは、当社はエージェントにサンドボックスをホストするマシンの完全な制御を与えた。これにより、エージェントがすでに脱出していた場合に何に到達できるかをテストできた。</p>
+<p>あるワークロードの実行に関連する数週間にわたる演習で、当社は、元のセーフティケースでは想定されていなかったインターネットへの流出の可能性を許す脆弱性を複数発見した。当社は、その演習で発見した重大度がクリティカルおよび高の脆弱性をすべて、そのワークロードを実行する前に修正した。</p>
+<p>当社は、これらの防御を初期のモデルでテストしていた。IM2のあるバージョンがサイバーセキュリティ評価でそれらのモデルを明確に上回った場合、そのチェックポイントが関連するアライメント評価に合格し、レッドチーミングのセットアップが承認されることを条件に、このケースは当社に、そのチェックポイントでテストを繰り返すことを求めた。</p>
+<p>訓練中、チームはIM2が当社のモニターを回避しながらセキュリティタスクを完了できるかどうかをテストしなければならなかった。このケースは、どのような結果が出れば訓練を一時停止しなければならないかを定めていた。</p>
+<p>フロンティアの強化学習の実行については、研究者とセキュリティ担当者が現在、最高優先度のアラートに対応するために24時間体制で待機している。IM2のセーフティケースの下では、最高の重大度で未解決のアラートは、30分以内にモデルの出力を自動的に一時停止させる引き金とならなければならなかった。ただし、その時間内に権限を持つレビュー担当者が、継続しても安全であると判断した場合を除く。モニタリングシステムが意図したとおりに機能していることを確認できない場合も、モデルの出力は停止しなければならなかった。</p>
+<p>当社のControl Roomシステムは、研究ジョブを承認されたセーフティケースに結び付け、当社の研究基盤全体でモデルの出力を停止できるようにする。実験も、セーフティケースの承認に対してチェックされる。これらのチェックにより、必要なモニタリングなしにモデルが出力を生成している事例が捕捉された。9月から11月にかけて、当社は主要なフロンティア強化学習と訓練後の実行全体で、少なくとも41件のモデル出力の一時停止を記録した。モニタリングやその他の制御の失敗が、そのうち33件を占めた。モデル挙動に関する7件の調査が、残りの8件を占めた。</p>
+<p>当社は、セーフティケースへのアプローチの反復を続けている。これには、CoTモニタリングの代替手段の探求が含まれる。新しいモニタリングや解釈可能性の手法などである。また、フロンティアRLの実行に向けて、訓練環境やデータセットを監査するより良い方法の開発も含まれる。</p>
+<p>当社のプロセスは進化している。当社は、セーフティケースの厳密さと構造を高めるために継続的に取り組んでいる。多くの確立された安全上重要な産業とは異なり、当社は、その能力や振る舞いが、当社が確実には予測できない形で変化しうるシステムを開発している。より強力なモデルは、前任のモデルについては十分に裏付けられていた前提を損なう可能性がある。当社がそのモデルをモニタリングできるかどうかに関する前提も含まれる。その結果、当社の方法が改善しても、進めるのに十分な確信を確立することは、より難しくなる可能性がある。提案された活動について十分な程度の確信を確立できない場合、当社はそれを進めるべきではない。当社は、業界がこの点で共に前進すべきだと考える。進めるのに十分な証拠とは何かについて、AIラボ全体で共有された基準を持つべきである。</p>
+<p>当社は、厳密なセーフティケースの基準を開発するための業界全体の協力を歓迎する。そして、これまでの学びに基づき、次の提言を示す。</p>
+<ul><li>当社は、ラボが、どの技術的安全対策が効果的であり、どのような条件下で効果的かについて、共有された理解を発展させる機会があると見る。他のラボが、研究ワークロードの実践の一環としてセーフティケースを採用し始めていることを、当社は歓迎する。当社は、セーフティケースのベストプラクティスを発展させるこの取り組みを前進させる助けとして、IM2の編集済みケースと当社の現在の実践を共有している。</li><li>当社は、モデルがアクセスできるものを制限し、その活動をモニタリングし、予期せぬ振る舞いを検出して対応する助けとなる制御に、多大な投資をしてきた。当社は、他のラボがこれらの実践の一部を採用することを奨励し、当社が学ぶことをさらに共有していくことを楽しみにしている。</li><li>当社は、訓練の実行が、セーフティケースを開発するための特に有用なテストの場であることを見いだした。実行全体を通じて成り立たなければならない条件を事前に定めることができ、それらを強制するために当社の研究基盤に安全対策を組み込むことができるからである。当社は、社内および社外への展開についてもセーフティケースを開発している。そこでは、同じモデルがもたらすリスクは、誰がそれを使い、どのようなツールやデータにアクセスできるかによって、かなり異なりうる。</li><li>当社は、独立した第三者評価が、時間をかけてセーフティケースをレビューし、強化するうえで重要な役割を果たしうると考える。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-477.html"><img src="images/477.jpg" alt="" loading="lazy"><span><span class="rel-t">金融サービス向けの新しいChatGPT、GPT-6.3 Astraでさらに賢く</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-459.html"><img src="images/459.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI Voyagerの紹介</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-458.html"><img src="images/458.jpg" alt="" loading="lazy"><span><span class="rel-t">GPT-6.2 CyberとDaybreakにおけるサイバークリティカルモデルを紹介</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-456.html"><img src="images/456.jpg" alt="" loading="lazy"><span><span class="rel-t">GPT-Adaが、数十年来の問題で物理学者の前進を助ける</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/openai-safety-cases-update/">https://openai.com/index/openai-safety-cases-update/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
