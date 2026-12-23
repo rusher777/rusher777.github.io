@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>モジュラー航空機にモジュラー搭乗員を――空軍の人間・機械協働を先取りする</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>モジュラー航空機にモジュラー搭乗員を――空軍の人間・機械協働を先取りする</h1>
+<p class="title-en">Modular Aircrew for Modular Aircraft: Getting Ahead of Air Force Machine Teaming</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-24</span><span>原文 2026-12-23</span><span>James Schmitt</span><span>Cogs of War</span></div>
+<img class="hero" src="images/411.jpg" alt="モジュラー航空機にモジュラー搭乗員を――空軍の人間・機械協働を先取りする">
+<button class="fav-btn fav-btn-text" type="button" data-id="411" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>空軍が目指す大量配備型モジュラー航空機500機は現行MQ-9保有機数の4倍規模で、今後6年間で約2,000人の搭乗員の移行が必要になる</li><li>運用者が効果的に指揮できる自律機は約3機が上限。4機編成にパイロット2人・センサー操作員2人を置く方式なら必要搭乗員数を半減できる</li><li>MQ-9運用を急縮小しないよう「進化型」（既存任務の代替）と「革新型」（新技術の活用）の二路線を並行させ、操作システムの共通化で訓練負担を抑えるべきだ</li></ul>
+<h2>モジュラー航空機にモジュラー搭乗員を――空軍の人間・機械協働を先取りする</h2>
+<p>著者：James Schmitt</p>
+<p>掲載日：2026-12-23T04:00:31</p>
+<p>出典：<a href="https://warontherocks.com/cogs-of-war/modular-aircrew-for-modular-aircraft-getting-ahead-of-air-force-machine-teaming/">War on the Rocks掲載記事</a></p>
+<p>空軍がMQ-1プレデターの運用を開始してから10年が経った頃、ある遠隔操縦航空機飛行隊は、事実上、反乱寸前の状態にあった。飛行隊の搭乗員は何か月にもわたり、週6日、1日最大12時間働いていた。パイロットの大半は、本人の意思に反して有人機部隊から異動させられた者たちで、本来なら数か月、場合によっては数年も前に元のジェット機部隊へ戻っているはずだった。彼らはもう我慢の限界だった。士気は<a href="https://kclpure.kcl.ac.uk/ws/portalfiles/portal/103271945/2016_Lee_Caitleen_1213970_ethesis.pdf">「最悪」で、飛行班長が立ち上がって話し始めると、自分の部下たちから公然とブーイングを浴びるほどだった</a>。</p>
+<p>今、空軍は新世代の自律型航空機の導入を検討するなかで、20年前の問題を再び招くおそれがある。</p>
+<p>9月、空軍長官トロイ・マインクは、<a href="https://www.af.mil/News/Article-Display/Article/4600887/meink-offers-blueprint-for-modernizing-air-space-forces-affordably/">空軍省が数十年ぶりの規模で航空機を生産する方針である</a>と発表した。空軍は2032年までに、MQ-9リーパーの低コストな後継となる大量配備型モジュラー航空機を500機製造する計画である。</p>
+<p>この目標は大きな意欲を示すものだが、それは第一歩にすぎない。2017年に再訓練を受けた際に私が身をもって知ったように、<a href="https://www.airforcetimes.com/news/your-air-force/2017/02/27/air-force-transition-from-the-mq-1-predator-to-the-mq-9-reaper-is-underway/">新型機を製造するほうが、その搭乗員を訓練するより簡単なこともある</a>。空軍が航空機の生産拡大に合わせて搭乗員の訓練課程も拡充できなければ、MQ-1のときと同じボトルネックに直面しかねない。そのためには、次世代の搭乗員を次世代機に見合う能力を備えた人材に育てるため、必要な人員を確保し、必要なリスクを引き受け、資源を投入しなければならない。</p>
+<p><a href="https://warontherocks.com/cogs-of-war-newsletter-sign-up/">ニュースレターに登録</a></p>
+<p>##### <strong>自律性の類型</strong></p>
+<p>大量配備型モジュラー航空機は、別の自律型システムである協働戦闘機と混同されがちだが、両者は大きく異なる。<a href="https://www.airandspaceforces.com/wildly-successful-skyborg-program-of-record-developing-st/">協働戦闘機は、近くの有人戦闘機に搭乗するパイロットが指揮する自律型戦闘機である</a>。<a href="https://www.airandspaceforces.com/f-22-pilot-directs-cca-in-flight-as-airborne-qb/?_gl=1<em>1sy88ek</em>_up<em>MQ..</em>_ga<em>MTg5MTcyMDEzMy4xNzk2NzY3Mzk0</em>_ga_6ZPT8CC738*czE3OTY3NjczOTMkbzEkZzAkdDE3OTY3NjczOTMkajYwJGwwJGg3OTI2Mzc1OTM">このプログラムは、機体に搭乗員を割り当てない方針で意図的に開発されてきた</a>。代わりに、高度な自律機能と、有人機のパイロットが編隊を率いる体制に依拠している。</p>
+<p>大量配備型モジュラー航空機は、自律型航空機のもう一つのモデルであり、国防イノベーション・ユニット（Defense Innovation Unit）が<a href="https://www.airandspaceforces.com/pentagon-wants-cheap-drones-to-take-on-mq-9-missions/">7月に出した募集要項で初めて言及された</a>。空軍当局者によれば、大量配備型モジュラー航空機は<a href="https://www.airandspaceforces.com/air-force-new-low-cost-drone-program-heavy-mq-9-losses-iran/">協働戦闘機より自律性が低く</a>、標的の捜索や兵器の運用を担う専任搭乗員が必要となる。さらに、形状、速度、搭載量の面で概して戦闘機に似ているというより、高アスペクト比の翼を持つ長航続・低速の<a href="https://defensescoop.com/2026/09/04/air-force-accelerate-mq-9-reaper-drone-replacement-after-combat-losses/">MQ-9後継機になるとみられる</a>。重要な違いは二つある。第一に、イランやイエメンでの作戦でMQ-9が被ったような損失を上回るペースで生産できるほど、安価で単純な機体になる。第二に、パイロットとセンサー・オペレーターが1機ずつ遠隔操縦するのではなく、<a href="https://www.airandspaceforces.com/air-force-new-low-cost-drone-program-heavy-mq-9-losses-iran/">搭乗員がマウスとキーボードによる操作システムを通じて複数機を同時に制御する構想である</a>。</p>
+<p>搭乗員の所要数を減らすという目標は魅力的だが、開発にあたっては歴史から学ぶべきことがある。</p>
+<p>空軍には、無人航空機の人員配置と訓練の所要を過小評価してきた不幸な歴史がある。<a href="https://www.airandspaceforces.com/article/0611rpa/">2001年から2011年まで、空軍は義務付けられた1日当たりの任務をこなすのに必要なパイロットをかろうじて確保し</a>、有人機部隊からの本人の意思に反する異動に頻繁に頼っていた。こうした異動の一部は、近年の空軍史上<a href="https://warontherocks.com/air-force-in-crisis-part-ii-how-did-we-get-here/">最も不人気な施策の一つ</a>である「Transformational Aircrew Management Initiative 21」のもとで行われた。この施策の名称は、誰もが「タミー・トゥエンティワン」と読んでいた。異動してきた有人機パイロットは、黎明期のMQ-1およびMQ-9計画における戦術面と専門性の向上に欠かせない存在だった。しかし、彼らを元の航空機部隊から強制的に引き離したことは、飛行隊の士気に深刻な打撃を与えた。</p>
+<p>そこで空軍は、遠隔操縦を専門とするパイロットの養成に乗り出した。養成を急ぐあまり、初期訓練の要件を切り詰めた。専任のMQ-1パイロットを養成する最初の課程では、有人機パイロットの訓練期間を1年からわずか15週間に短縮した。その結果、<a href="https://www.airandspaceforces.com/article/0710drones/">最初の修了者たちは、基本的な「エアマンシップ」に苦労した</a>。これは幅のある概念だが、航法、航空管制機関との調整、飛行計画、搭乗員間の連携、航空機の緊急事態への対処などが含まれることが多い。空軍は方針転換を余儀なくされ、将来の遠隔操縦パイロットが有人機を飛行させる時間を18時間から37時間へ倍増させ、課程の期間も22週間に延長した。</p>
+<p>空軍は、MQ-9のパイロットとセンサー・オペレーターに定期訓練の時間を割り当てることにも後手に回った。<a href="https://www.af.mil/News/Article-Display/Article/2720333/new-force-generation-model-builds-high-end-readiness-sustainability-for-joint-f/">有人機の搭乗員は、展開任務6か月ごとに18か月の訓練を受ける</a>。一方、2019年まで遠隔操縦の搭乗員には、作戦飛行以外に訓練へ充てる時間が実質的にほとんどなかった。この制度のもとでは、2回目の3年間の任務を終えようとする有人機パイロットは、<a href="https://warontherocks.com/forever-deployed-combat-dwell-reform-mq-9-crews-beyond-overdue/">昇格訓練、高度な戦術訓練、大規模部隊演習</a>を合わせて4年半経験していたことになる。同じ立場のMQ-9搭乗員は、訓練をまったく受けていなかった可能性がある。受けていたとしても、実務を通じた資格向上訓練程度だったかもしれない。空軍は問題を認識し、遠隔操縦の搭乗員にも独自の展開・非展開サイクルを適用したが、<a href="https://www.gao.gov/products/gao-20-320">実現までにはほぼ8年を要した</a>。計画の開始から持続可能な訓練体制が整うまで、25年を要したのである。</p>
+<p>搭乗員の能力が損なわれたのは当然だろう。<a href="https://warontherocks.com/getting-drones-ready-for-conventional-war/">対反乱作戦で痛ましい誤りが起きた</a>だけでなく、搭乗員は準同格国との作戦にもまったく準備ができていなかった。現在、MQ-9の搭乗員は作戦飛行6か月に対して6～12か月の訓練を受けている。これを踏まえると、過去に起きた誤りのうち、どれほどを防げたのかと考えずにはいられない。空軍が人間と機械の協働の限界を押し広げる新計画を始めるにあたり、今回は過去20年にわたる誤りと準備不足をどうすれば避けられるのだろうか。</p>
+<p>##### <strong>新技術、古い問題</strong></p>
+<p>空軍が大量配備型モジュラー航空機の生産を拡大するなか、自律型航空機は操作が容易だから、その運用要員の訓練を減らせるという、過去と同じ前提に立つ強い誘惑に駆られるだろう。それは誤った出発点である。エアマンシップとは、的確な意思決定を支える状況認識を確保するために、熟達した能力、技能、規律を発揮することだ。<a href="https://www.amazon.com/clp/0070342849?">自律機能はこの要件を満たせないだけでなく、状況認識をかえって難しくすることもある</a>。<a href="https://www.smithsonianmag.com/air-space-magazine/interview-tony-kern-180960964/">自動化された判断によって機体の状況把握が後手に回ったパイロットは、緊急時に状況認識を取り戻すのに苦労しかねない</a>。</p>
+<p>さらに、<a href="https://warontherocks.com/cogs-of-war/a-rulebook-for-surprises-commanding-autonomous-aircraft/">自律システムそのものが緊急事態の原因になりうる</a>。協働戦闘機計画の初期のテストパイロットたちが見いだしたように、自律ソフトウェアはさまざまな入力に対し、予想外の反応を示す。思いがけず見事な解決策を導き出すこともあれば、有人機の飛行経路に向かって飛ぶこともある。エージェント型の航空システムをリアルタイムで指揮するのは、エアマンシップにとって極めて厳しい試練である。搭乗員は多数の入力を選別・統合して状況認識を形成し、そのうえで的確な判断を下さなければならない。空軍が技術マニュアルの作成方法を見直すことは、解決策に欠かせない。しかし、それだけでは不十分であり、マニュアルに従って任務を遂行できるようにする訓練と組み合わせなければならない。とりわけ任務上の極度の緊張下では、なおさらである。</p>
+<p>比較的穏やかな状況でエアマンシップを発揮するだけでも難しいのに、現代の任務はさらに複雑で、自動化も難しい。「エピック・フューリー作戦」はその一例である。関与した搭乗員が旧式のMQ-9技術に頼っていたなら、大規模戦闘作戦では<a href="https://taskandpurpose.com/news/air-force-reaper-drone-retirement/">MQ-9は役に立たなくなる</a>と見ていた計画担当者の主張を裏付けてしまっただろう。実際には、十分な訓練を受けた搭乗員が状況に適応して任務を成し遂げ、指導部は彼らを称賛してやまなかった。空軍参謀総長ケネス・ウィルズバック大将は、<a href="https://www.airandspaceforces.com/wilsbach-airmen-epic-fury-battlefield-promotions-dude-44-rescue/">攻撃を受けている航空基地からMQ-9を発進させ</a>、標的を攻撃した後、修理要員が対応できるよう損傷状況を確認したパイロットを、特に取り上げて称賛した。その前にも、MQ-9の搭乗員が他のどの航空機よりも効果的な攻撃を行ったとして、<a href="https://www.airandspaceforces.com/mq-9-reaper-mvp-iran-war-despite-losses-wilsbach/">MQ-9をこの紛争の「MVP」と評していた</a>。大量配備型モジュラー航空機は、難度の高い動的ターゲティング任務だけでなく、<a href="https://aviationweek.com/defense/aircraft-propulsion/raf-speed-protectors-role-maritime-surveillance-mission">海洋監視</a>や<a href="https://www.airandspaceforces.com/growing-mq-9-presence-latin-america-southcom/">麻薬対策作戦</a>といった比較的新しい任務にも対応しなければならない。搭乗員が技術だけに頼らざるを得ず、充実した訓練で培った技能に立ち返れないなら、状況に適応するのは難しいだろう。</p>
+<p>大量配備型モジュラー航空機を有効に活用するには、搭乗員が安全に運用できなければならない。難しい戦術課題を解決するには、柔軟な発想で運用する力も必要だ。遠隔操縦搭乗員の養成体系は、さまざまな困難な状況下で的確な判断を下すためのエアマンシップを、今後も育てていかなければならない。</p>
+<p>##### <strong>大量配備型航空機に、搭乗員も大量に？</strong></p>
+<p>幸いなことに、空軍は2005年のように、訓練を受けた搭乗員を一から育成する必要はない。既存のMQ-9搭乗員を<a href="https://warontherocks.com/keep-mq-9-pilots-flying/">新たな大量配備型モジュラー航空機の運用に移行させることができる</a>。ただし、移行の規模は大きな課題となる。空軍が生産を目指す500機は、現在のMQ-9保有機数の4倍にあたる。自律性が高まれば必要な搭乗員数は減るだろうが、どの程度減らせるのだろうか。</p>
+<p>その答えは、新型機の技術に大きく左右される。少なくとも、いくつかの基本原則は分かっている。前述のとおり、大量配備型モジュラー航空機は協働戦闘機より自律性が低く、標的を自律的に発見して破壊することはない。また、一人の運用者が把握できる自律型航空機の数には上限がある。研究によれば、高度な自律機能を備え、任務が単純な場合でも、<a href="https://www.mdpi.com/1424-8220/20/19/5467">運用者が効果的に指揮できるのは約3機にとどまる</a>。その数字でさえ多すぎるかもしれない。1機が故障や任務上の要請などで運用者の注意を必要とすると、<a href="http://www.dodccrp.org/html4/journal_v1n2_01.html">運用者は残る2機の状況把握を失う</a>。最後に、過大な任務を課された運用者のミスは、実戦では許容されない。私が2013年に第15偵察飛行隊に着任したとき、<a href="https://www.airandspaceforces.com/article/0411reaper/">部隊はちょうど複数機を制御する専用コックピットを廃止したところだった</a>。最大5人の搭乗員で最大4機を制御するこの計画は、自動化機能を改善していたものの、安全性と運用実績が芳しくなかったため、あっさり打ち切られていた。</p>
+<p>いくつかの前提を置けば、まず初期要件を定め、その後、大量配備型モジュラー航空機の成熟に合わせて見直すことができる。指導部が安全性や有効性を欠く運用を容認する可能性は低い。したがって、機体1機当たりの運用者を1人未満に減らし、注意が特定の対象に固定される問題を招くのは得策ではない。それでも、これは大幅な改善となる。MQ-9は1機につきパイロット1人とセンサー・オペレーター1人を必要とし、搭乗員は機体当たり2人である。大量配備型モジュラー航空機では、4機編成ごとにパイロット2人、センサー・オペレーター2人を配置する方式から始められる。これなら必要な搭乗員数を半減できる。（4機を一つの単位とするのは意図的であり、同じ職種の搭乗員同士が相互に支援できる。）</p>
+<p>次に、搭乗員が何機を制御する必要があるかについて前提を置く必要がある。大量配備型モジュラー航空機の重要な特徴が、損失を補充で埋められることにあるなら、<a href="https://www.cbo.gov/system/files/2021-06/57090-UAS.pdf">MQ-9の約80％という稼働率</a>を維持しない前提で考えるのが妥当だろう。代わりに、<a href="https://www.cbo.gov/publication/57713">戦闘機の40～67％程度の稼働率</a>になる可能性がある。イエメンとイランでの作戦以前に定められていた<a href="https://www.airforcetimes.com/news/pentagon-congress/2026/05/13/air-force-mq-9-fleet-drops-to-135-aircraft-after-iran-combat-losses/">MQ-9の所要数</a>を基準にすれば、この稼働率でも、現在と同水準の任務所要を継続的に満たし、損耗・試験・訓練用の予備機も確保できるだけの大量配備型モジュラー航空機を空軍は保有できる。先ほどの搭乗員比率の低下を踏まえると、空軍は今後6年間で約2,000人の搭乗員を新型機へ移行させることになる。</p>
+<p>しかし、2,000人のMQ-9搭乗員を一度に大量配備型モジュラー航空機へ投入すれば、二つの問題が生じる。第一に、<a href="https://defensescoop.com/2026/09/04/air-force-accelerate-mq-9-reaper-drone-replacement-after-combat-losses/">MQ-9の運用を急激に縮小せざるを得なくなり、統合軍司令部の任務を危険にさらす</a>うえ、行政府や<a href="https://www.airandspaceforces.com/senate-panel-wants-air-force-regrow-mq-9-fleet-2028/">議会</a>の反発を招く。第二に、<a href="https://www.airuniversity.af.edu/Portals/10/ASPJ/journals/Volume-29_Issue-5/F-Byrnes.pdf">自律性を活用した新たな運用に対する文化的・組織的な障壁を取り除く機会</a>を失う。そこで搭乗員の移行も、新型機の設計思想にならってモジュール化すべきである。</p>
+<p>安全に飛行できる機体が用意され次第、作戦部隊の搭乗員は大量配備型モジュラー航空機への移行を始めるべきだ。能力をすべて開発して試験を終えてから運用者を訓練する従来の方式ではなく、搭乗員の移行は二つの路線を並行して進めるべきである。第一の「進化型」路線では、MQ-9の任務を再現し、統合軍司令部に提供してきた能力を代替することを目指す。偵察、動的ターゲティング、近接航空支援の順に、それぞれに必要な技術と戦術を開発していく形が考えられる。第二の「革新型」路線では、新技術の新たな活用法を追求し、たとえば協働型ターゲティング、長距離攻撃、メッシュ・ネットワークなどを構築する。二つの路線を並行させれば、MQ-9の運用縮小を早めて、より多くの搭乗員を移行計画に組み入れると同時に、自律技術の可能性をさらに押し広げられる。</p>
+<p>訓練と革新をさらに加速するため、大量配備型モジュラー航空機計画には外部の知見も取り入れるべきである。少なくとも、複数機の調整を担う航空戦闘管理官、<a href="https://www.afsoc.af.mil/News/Article-Display/Article/3662206/understanding-afsocs-adaptive-airborne-enterprise/">特殊作戦要員</a>、そして将来の任務分野の専門家から知見を得る必要がある。たとえば、スタンドオフ攻撃にはB-52の搭乗員、近接航空支援にはA-10の搭乗員が考えられる。自律型航空戦力の取り組みが広がるなか、<a href="https://www.militarytimes.com/news/your-military/2026/09/30/hegseth-announces-new-four-star-command-for-autonomous-warfare/">自律戦争司令部（Autonomous Warfare Command）</a>との連携が、全軍種にまたがる知見を取り入れる道となる可能性もある。配備よりかなり前から移行を計画すれば、過去のように本人の意思に反した場当たり的な施策を繰り返すのではなく、志願者を中核とする人員集団を意図的に編成できる。</p>
+<p>最後に、大量配備型モジュラー航空機計画は、操作システムを簡素化することで訓練の負担を軽減することもできる。<a href="https://www.airandspaceforces.com/seven-companies-make-first-cut-mma-drone-program/">空軍は開発過程に多くのメーカーを参加させており</a>、協働戦闘機計画で<a href="https://www.airandspaceforces.com/air-force-general-atomics-anduril-cca-production-contracts/">ジェネラル・アトミクスとアンドゥリル</a>に対して行ったように、複数社を同時に競わせる可能性がある。これは優れた考えだが、すべての試作機で操作機器とソフトウェアを共通化しなければならない。そうしなければ、ただでさえ難しい訓練の複雑さをさらに高めかねない。</p>
+<p>##### <strong>計画づくりに向けた計画</strong></p>
+<p>この記事の目的は、搭乗員を大量配備型モジュラー航空機へどのように移行させるべきか、具体的な手順を定めることではない。私が所属していた飛行隊のMQ-1プレデターからMQ-9リーパーへの移行は、ジェネラル・アトミクス製の機体から同社製の別の機体へ移る比較的単純な機種転換だった。それでも、飛行隊が取り組むのを私が見てきたなかで、最も困難な作業の一つだった。今回のような変革には、本稿の範囲外にある多くの要素も関わる。整備員の訓練、空軍州兵と空軍予備役の統合、長期的な訓練基盤の整備などである。大量配備型モジュラー航空機の導入は複雑で困難な取り組みとなり、計画担当部門には山積みの課題が待ち受けている。</p>
+<p>ここでは、三つの要点を示したい。第一に、空軍は大量配備型モジュラー航空機に十分な搭乗員を配置しなければならない。第二に、搭乗員の初期訓練と継続訓練のため、時間、航空機、資源を確保しなければならない。第三に、この計画では、現在の任務と新たな任務の双方について、試験、戦術開発、作戦搭乗員の訓練を並行して進める革新的な方法を見いだす必要がある。それができれば、空軍はMQ-9を置き換えるだけでなく、空軍の戦争の勝ち方を変えうる新たな搭乗員集団を育てることができる。</p>
+<p><a href="https://warontherocks.com/how-to-contribute-to-cogs-of-war/">Cogs of Warに寄稿する</a></p>
+<p>_James “Hot” Schmittは、アメリカ空軍の上級遠隔操縦パイロットであり、MQ-1とMQ-9で3,000時間を超える飛行経験を持つ。世界各地の戦闘作戦を支援し、空軍本部の幕僚を務めたほか、最近では米空軍兵器学校（U.S. Air Force Weapons School）の教官としての任務を終えた。現在はメリーランド州ベセスダのNational Intelligence Collegeに在籍している。_</p>
+<p>_本稿で示された見解は著者個人のものであり、米国政府、国防総省、空軍省の公式な方針や立場を反映するものではない。_</p>
+<p>画像：アイザイア・ペドラッツィーニ空軍上等兵（<a href="https://www.aetc.af.mil/News/Photos/igphoto/2003272688/">空軍教育訓練司令部</a>提供）。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-336.html"><img src="images/336.jpg" alt="" loading="lazy"><span><span class="rel-t">請負業者が管理するインフラの時代における軍の即応態勢</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-331.html"><img src="images/331.jpg" alt="" loading="lazy"><span><span class="rel-t">「数年ではなく30日」：人材訓練の所要期間を短縮する</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-289.html"><img src="images/289.jpg" alt="" loading="lazy"><span><span class="rel-t">リスクのパーフェクトストーム：ネオプライムの台頭と独立試験の後退</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a><a class="rel" href="article-242.html"><img src="images/242.jpg" alt="" loading="lazy"><span><span class="rel-t">ペンタゴンはいかにして商用技術に門戸を開いたか</span><br><span class="rel-m">War on the Rocks　登録 2026-12-11</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/cogs-of-war/modular-aircrew-for-modular-aircraft-getting-ahead-of-air-force-machine-teaming/">https://warontherocks.com/cogs-of-war/modular-aircrew-for-modular-aircraft-getting-ahead-of-air-force-machine-teaming/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
