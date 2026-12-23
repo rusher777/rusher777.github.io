@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>GoogleはいかにしてGeminiを最前線に押し戻したか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>GoogleはいかにしてGeminiを最前線に押し戻したか</h1>
+<p class="title-en">How we got Gemini back to the frontier</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-23</span><span>原文 2026-12-23</span><span>News from Google Team</span><span>Google</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="479" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>コーディングとエージェント向けデータ、ポストトレーニング、評価を基礎から再構築し、Flash 3.5から3.8での高速な反復を新しい事前学習ベースモデルに反映させた</li><li>Gemini NeonはGemini Carbonと比べてサービス不足を43％、過剰な介入を13％削減し、HeliumはHydrogenの最高の知能スコアを出力トークン40％超削減しながら達成した</li><li>10万人超のGoogleエンジニアがエージェント優先のワークフローに移行し、毎日のブラインドテストが翌日の学習課題になるフィードバックループを構築した</li></ul>
+<p>Google DeepMindのバイスプレジデント（VP）であるMelvin Johnson氏は、Geminiのポストトレーニングを率いている。同氏はGoogleに10年以上在籍する。10月以降、Googleは速いペースで新しいモデルを出荷し続けている。有料のGoogle AI Ultraのサブスクリプションは、Gemini Argon、Carbon、Hydrogen、Neonの提供開始以降、2倍以上に増えた。Geminiアプリの利用も過去最高に達している。先週だけでも、Googleはさらに2つのモデルを出荷した。1つはGemini Titaniumである。これはFairwind Beaconを通じて承認されたパートナー向けに提供する、最前線のサイバーセキュリティモデルである。もう1つはGemini Heliumである。これは最高水準の知能と、速度および効率を組み合わせ、大量のワークロードに対応する。</p>
+<p>本問答では、Melvin氏が、Neonや今回のHeliumといった、最も愛されるモデルの開発の裏側へ案内する。同氏は、信頼でき安全なエージェントをチームがどのように構築するのか、10万人のGoogleエンジニアでどのようにテストするのか、そして日常的なフィードバックをどのように使って最前線にとどまるのかを説明する。</p>
+<p><strong>News from Google（NFG）：Googleはこのペースと品質で、どのように最前線に戻ったのですか。</strong></p>
+<p>Melvin Johnson（MJ）：率直に言おう。1年前、Gemini 3は強力だった。しかしエージェント型コーディングが離陸したとき、われわれには本当の弱点があった。外部の騒音に反応するのではなく、われわれは基礎に集中した。コーディングとエージェント向けのデータ、ポストトレーニングのレシピ、評価パイプラインを、土台から作り直したのである。</p>
+<p>小型モデルでは反復がはるかに速いため、われわれはFlash 3.5から3.8にかけて緊密なフィードバックループを回した。同時に、過去最も野心的な事前学習を並行して実行した。そうした高速な反復から学んだことを新しいベースモデルに適用した。その結果が、過去数カ月に見られた連続リリースである。</p>
+<p>モデル開発は、並行する複数のトラックの流れのように機能する。外から見ると静かだが、すべての層が一斉に積み重なる。最新のGeminiモデルでは、それらのトラックが同時に結集した。新しい事前学習ベース、強化学習の成果、そして10年にわたるカスタムのテンソル・プロセッシング・ユニット（TPU）とサービングの取り組みである。</p>
+<p>ハードウェア、研究、製品はゼロサムのトレードオフではない。われわれのチップチームとモデルチームは、数年先を見据えて共同設計する。そのフルスタックこそが、最前線でのリーダーシップを持続可能なものにする。一時的な急上昇ではない。</p>
+<p><strong>NFG：人々はGemini Neonが「とにかく違う感じがする」と言います。モデルの振る舞いと使いやすさのために、実際にはどのように学習させるのですか。</strong></p>
+<p>MJ：Neonへの反響は並外れている。速く、一緒に作業していて心地よく、利用者が何をしようとしているかを理解する。それは幸運ではなかった。ベンチマークは重要である。しかし利用者の信頼は、日々の仕事の中で得られる。われわれはNeonを信頼できる協力者になるよう学習させた。コードとエージェント型ワークフローでより鋭くし、いつ押し進めるべきか、いつ止まるべきかをよりよく判断できるようにした。</p>
+<p>われわれはモデルの振る舞いを工学の一分野として扱う。意図、実行、対話、成果物にわたってエージェントを測定し、2つの領域のバランスを取る。早すぎる段階で諦めることと、求められたことを超えて踏み込むことである。前者をわれわれはサービス不足（under-service）と呼び、後者を過剰な介入（overreach）と呼ぶ。</p>
+<p>その規律は、公開された安全性レポートにも表れている。Gemini Carbonと比べて、Neonはサービス不足を43％削減し、過剰な介入を13％削減した。</p>
+<p><strong>NFG：Google内部の実世界からのフィードバックは、次のモデルの反復をどのように形作るのですか。</strong></p>
+<p>MJ：われわれにとって大きな変化は、自社のモデルを自社のクリティカルパスに置き、エンジニアとのフィードバックループを緊密にしたことだった。10万人を超えるGoogleのエンジニアが、エージェント優先のワークフローへ移行した。私もその1人である。私は在籍11年のうち10年間、同じ社内Google統合開発環境（IDE）を使ってきた。それは非常に高い基準だと言える。</p>
+<p>チームが毎日ブラインドテストを行うと、われわれは速く反復できる。今日壊れたものが、明日の学習課題になる。</p>
+<p><strong>NFG：Gemini Heliumを発表したばかりです。CarbonやNeonのような最前線のリリースと並んで、より速く効率的なモデルはどこに位置するのですか。</strong></p>
+<p>MJ：実世界の仕事は、1つですべてに対応できるものではない。CarbonやNeonのような最前線モデルは、最も難しく長期にわたる問題を計画し推論するために構築されている。しかし開発者や日常の利用者には、大量のワークロード、並行するサブエージェント、複雑な日常業務のための、速く信頼できるモデルも必要である。</p>
+<p>Heliumでは、トークン当たりの知能とエージェントの規律に集中した。デフォルトの思考設定では、HeliumはHydrogenの最高の知能スコアに匹敵する。しかも出力トークンは40％超少ない。</p>
+<p>社内のライブコーディングテストでも、中程度の思考設定では、推定コストを20％から30％低減する（Hydrogenとの比較）。これとは別に、同じ社内ライブコーディングテストでは、開発者がその編集を取り消したり元に戻したりする頻度が40％少なくなった。より大きなモデルと一緒に働くよう構築もされている。Gemini Neonがオープンエンドな作業を計画し調整する一方で、Heliumはサブエージェントとして並行して動作できる。調査、ファイル検索、範囲を限定した実装を速く処理する。</p>
+<p>同じエージェント面の進歩は、日常の製品へそのままつながる。Heliumは現在、Geminiアプリの新しいGeminiエージェントのデフォルトモデルである。Google AI ProおよびUltraの加入者向けに、検索のAIモードでも利用できる。開発者向けおよび企業向けツール全体でも利用できる。</p>
+<p><strong>NFG：安全とアライメントを、最初から学習にどのように組み込むのですか。</strong></p>
+<p>MJ：モデルがより速く動き、実作業を引き受けるにつれ、安全は進歩と切り離せない。安全に展開できて初めて、進歩は意味を持つ。飛行機や橋を造ってから安全を後付けでボルト留めするようなことはしない。初日から安全であるよう設計する。</p>
+<p>そのため、われわれは振る舞い、安全、アライメントを具体的な工学の問題として扱う。学習では、エージェントに境界を尊重し、近道を避け、検証できなかったことを知らせ、行き詰まったときに認めるよう教える。</p>
+<p>その規律は評価にも表れている。Neonは、エージェント安全性スイートで0.09％の不整合な行動率を達成し、エージェントの誠実さ評価では99.2％の合格率を記録した（コーディングタスクの2.45％で近道をした）。Gemini Heliumは、その厳密さを大量のエージェント作業へ引き継ぐ。多段階のエージェント実行1,000回当たり、不整合な行動は1回未満である。社内評価では、コーディングの近道はタスクの1.2％まで削減された（Hydrogenでは3.2％だった）。</p>
+<p><strong>NFG：学習以外に、実世界での利用におけるエージェントの周囲に、どのような安全対策を置くのですか。</strong></p>
+<p>MJ：われわれは、振る舞いとアライメントの学習に、多層防御を組み合わせる。悪用と不整合への対策である。これには、権限の境界を設けたサンドボックス環境でエージェントを実行することが含まれる。あわせて、隠れたプロンプトインジェクションのような安全でない要求を、正当な作業の妨げにならずに検出するリアルタイムの安全対策も行う。</p>
+<p>それに加えて、われわれは自動化された不整合監視を使う。これはエージェントの行動と段階的な推論を観察するよう設計されている。これにより、エージェントを利用者の意図に沿わせ続ける助けになる。社内コーディングツールでも製品でも、近道を検出する。</p>
+<p>決定的に重要なのは、厳格な学習ルールに従うことである。モデルが思考の連鎖（chain of thought）に書いた内容に対してペナルティを与えず、監視に対して最適化しない。これにより、推論は生のまま、透明で、監視可能な状態に保たれる。近道を隠すよう教えることにはならない。</p>
+<p><strong>NFG：人々は再帰的自己改善（RSI）について問い続けています。モデル開発の内部でGeminiは実際にどのような役割を果たし、次に何が来るのですか。</strong></p>
+<p>MJ：人々が「再帰的自己改善」と聞くと、エージェントが人間なしで完全に独立して動作する姿を想像することが多い。Google DeepMindの内部で起きているのは、それではない。研究者は、人間の完全な監督の下でGeminiエージェントを使う。人間がアイデアを考え、どの実験を実行するかを決める。一方、エージェントはジョブを実行し結果を分析する。そのためチームは、次にどの実験をテストすべきかを深く考える時間をより多く持てる。</p>
+<p>われわれは、フロンティア安全フレームワーク（Frontier Safety Framework）を通じて、これに意図的に取り組む。特に、機械学習の研究開発（R&amp;D）における能力の跳躍と、制御を失う可能性に目を向ける。研究を速く進めながら、人間がしっかりと主導権を握り続ける。</p>
+<p>最前線に戻ることが第1段階だった。そこにとどまるとは、次の最前線がどのようなものかを定義することである。研究の深さと広さをもって、われわれはそれを主導するために構築されている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-476.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">GMはGoogle CloudとGeminiで新しい車載OnStarアシスタントを構築する</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-478.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">自律型AIエージェントにリアルタイムのセキュリティ監視をもたらす</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-418.html"><img src="images/418.jpg" alt="" loading="lazy"><span><span class="rel-t">Googleの2026年を振り返る：エージェント時代に向けた研究のブレークスルー</span><br><span class="rel-m">公式発表　登録 2026-12-20</span></span></a><a class="rel" href="article-409.html"><img src="images/409.jpg" alt="" loading="lazy"><span><span class="rel-t">Gemini Helium：大量処理ワークロード向けの高速AI</span><br><span class="rel-m">公式発表　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/">https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
