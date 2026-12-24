@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>全数学のための黄金のライブラリを築く道具</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>全数学のための黄金のライブラリを築く道具</h1>
+<p class="title-en">Tools for building a golden library for all of mathematics</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-24</span><span>原文 2026-12-23</span><span>David Jordan</span><span>Anthropic</span></div>
+<img class="hero" src="images/502.jpg" alt="全数学のための黄金のライブラリを築く道具">
+<button class="fav-btn fav-btn-text" type="button" data-id="502" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>ライブラリは421のピナクル（385の画期的定理と36の著名な予想）を含み、1,819の証明済み定理、24,957の定義、356,248のLeanファイル、約7,700万行のLeanの上に成り立つ。コボルディズム仮説を述べるだけでも15,661行が必要だった。</li><li>Leanの証明はカーネルが検査するが、定義が誤れば定理は空虚になり得る。外部ライブラリ11件の監査では重大・主要な誤りが3,916件（重大2,037件、主要1,879件）見つかり、標本の約1％に誤りがあったため、誤り率をゼロにする仕組みが求められる。</li><li>カタロガー、オーサー、レフェリー、オーディターの4道具に、コンダクター、トリビュナル、エンジニア、バルーニスト、ブリッジャーを加えた運用により、定義の漂いを防ぎながら2週間で量子トポロジー全体の最終コンパイルを終え、今後1年で全数学の黄金のライブラリを目指すと提案する。</li></ul>
+<h2>全数学のための黄金のライブラリを築く道具</h2>
+<p>本稿はゲスト投稿である。数学教授で量子トポロジーを専門とするデイビッド・ジョーダン（David Jordan）が、自身の分野の現状をリーン（Lean）で形式化する取り組みを述べる。Anthropicのエンジニアとの協働で行われたこの作業は、高品質な形式数学を大規模に構築し、試験し、監査するためのツールキットを生んだ。得られたリポジトリは、量子トポロジーの最も重要で活発な部分を覆う。これには、コボルディズム仮説と幾何学的ラングランズの証明が含まれる。これらはこれまで、Leanではほぼまったく表されていなかった。</p>
+<h2>定義、定理、証明の共有された体系</h2>
+<p>多くの数学者と同様、私は人工知能（AI）が生み出す数学の最近の急増を、畏敬と不安の入り混じった気持ちで見てきた。その進歩への興奮は、厳密さの水準、査読の欠如、独創性、再利用可能性、理解可能性への懸念によって和らげられる。以下では、Formal CommonsやTau Cetiといったコミュニティの取り組みが先導する、数学を形式化するためのAIの利用が、形式化が誤る道筋に対処する限り、これらの懸念を和らげ、分野を前進させ得るという私の考えを述べる。</p>
+<p>形式化とは、数学の証明を自然言語からLeanのようなプログラミング言語へ翻訳し、コンピュータがすべての段階を形式的に検査できるようにする過程である。AIがますます多くの数学的記述を生むなか、LeanによってAIが自身の正確さと完全性を検査できるようになり、同時に数学的知識の基盤を補強し統一できるのではないかと、数学者もフロンティアラボも期待している。</p>
+<p>9月、Anthropicは、Claudeがフェルマーの最終定理（Fermat&#x27;s Last Theorem、FLT）のよく知られた証明を形式化したと発表した。FLTは、解くのに何世紀もかかった有名な数学的予想である。そしてほぼ3か月後、Anthropicで働く数学者レヴェント・アルプオゲ（Levent Alpöge）が、数学で最も捉えにくい未解決問題と広く見なされるリーマン仮説（Riemann Hypothesis、RH）のLeanによる証明を与えた。</p>
+<p>これらの取り組みは、Claudeが極めて難しい定理の形式的証明を生み出せることを示す。しかし、どちらの定理も比較的初等的な語彙で述べることができる。そのため、数学全体を形式化するうえでの本質的な課題、すなわち定義を正しくすることについては、ほとんど何も教えてくれない。</p>
+<p>数学は、公理と呼ばれる基本的な仮定の小さな集まりと、定義、そしてそれらから推論するための論理の規則から組み立てられる。定義は、すべての定理が何についてのものかを決める。誤った定義で述べられた定理は、見かけ通りの意味を持たないかもしれず、その形式的証明は何も教えてくれない。FLTとRHを述べるのに必要な定義は、Leanの人間が精選したコミュニティライブラリであるMathlibにすでに存在した。FLTは、整数、加法、乗法だけを用いて1行で述べることができた。RHの記述は、無限和や解析学を含み、かなり精緻であるが、2023年に人間の数学者によってMathlibに追加された。</p>
+<p>対照的に、私の分野である量子トポロジーで最も基礎的な結果であるコボルディズム仮説は、それを証明するどころか、述べるためにさえ15,661行のLeanコードを書く必要があった。（付録で論じるように、正しい数学的記述を見つけること自体が、実は20年にわたる研究の取り組みであった。）</p>
+<p>コボルディズム仮説と同様、現代数学の定義の大部分はMathlibにはない。私はAnthropicとともに、プログラマーなら「黄金のライブラリ（golden library）」と呼ぶものの始まりを築いてきた。数学コミュニティが自ら使い、改良していける、定義、定理、証明の共有された体系である。私たちは私の分野である量子トポロジーから始めた。その基礎は数十年前にできたばかりで、まだLeanでは書かれていない。本プロジェクトを通じ、私たちはClaude Opus 5.5、Claude Opus 5.6、Claude Fable 5.2と協働した。各モデルがLeanコードを書き、さまざまな時点で互いに連携した。</p>
+<p>現在、このライブラリは421のピナクル（頂点）を含む。385の画期的な定理と、さらに36の著名な予想の記述である。これらすべては、1,819の裏付けとなる証明済み定理と58の関連する予想の上に載っている。さらにそれらは、356,248のLeanファイルに符号化された24,957の定義と、約7,700万行のLeanの上に成り立つ。ピナクルのリストは、各結果の重要性によって選ばれ、またそれらを述べ証明するのに必要な定義が分野全体を本質的に覆うように選ばれた。各概念は、文献におけるその先行物に忠実に固定され、引用されている。</p>
+<p>本プロジェクトを通じて、私は、数学が今必要としているのはライブラリ自体だけではなく、それを築く道具と、信頼を確立するのに役立つ監査記録であると確信するようになった。</p>
+<p>人々がライブラリを探求できるよう、私たちはnLabとStacks Projectの精神にのっとったウィキの試作品を作った（リポジトリでアクセスできる）。GitHubから描画されれば、1つの辞書として、421の記事として、あるいは888本の論文として見ることができる。</p>
+<h2>なぜ大規模言語モデルに自然言語の証明を書かせるだけではだめなのか</h2>
+<p>過去数か月の私の仕事は、現世代のAIモデルが書く自然言語の証明が脱線する道筋を理解することに集中してきた。私はAIが生成した数学のバッチを監査し、自ら試験管内（in vitro）の実験を行い、大規模言語モデル（large language model、LLM）をその数学的能力の限界を超えて追い込み、プログラマーがLLMの書いた証明の「故障モード（failure modes）」と呼ぶものを観察した。特に3つが際立つ。</p>
+<p>第1に、現在のLLMは引用を「広げる」傾向がある。つまり、目標を達成しやすくする形で事実を不正確に引用する。例えば、証明に必要な重要な段階を別の論文に虚偽に帰属させたり、適用できない領域でよく知られた定理を用いたりする。第2に、証明の深部に、ばかげているが最終的には致命的な誤りを導入し、その上に暫定的に正しい推論の山を築く。そのすべては、誤りが掘り起こされたとき（むしろ、掘り起こされれば、と言うべきだが）に崩れ落ちる。第3に、証明されていない命題を事実として断言することで、小さいが重要な隙間を覆い隠すことがある。</p>
+<p>これらおよび関連する故障モードと、それらを捉える方法は、最初のFirst Proof論文、Abouzaid、Srivastava、Ward、Williams、Barkallah、Bailey、Wen、Abouzaid、Ma、Kongと共著者、Petrovと共著者、Dekoninckと共著者、Guo、Liuと共著者、そしてSunによって、より体系的に研究されてきた。</p>
+<p>それでもLLMは、難しい定理を確立する自然言語の証明を書くのが非常に上手くなった。しばしば、何世紀にもわたる人間の努力を決定的な結果へ統合した、息をのむような解法を伴う。しかし、エージェントが行き詰まったとき、求める解法が真に手の届かないところにあるとき、あるいはLLMの著者が、誠実には証明できない証明についてLLMの査読者を繰り返し切迫して説得するよう求められたとき、何が起こるか。そのときモデルは、別の戦略へ漂うことがある。実際に正しいかどうかに関わらず、正しく見える数学を書くという戦略である。</p>
+<h2>では、なぜLLMにLeanの証明を書かせるだけではだめなのか</h2>
+<p>証明については、信頼してよい。LLMが書いたLeanの証明は、信頼できるLeanカーネルによって機械的に検査されるため、正しく見えるだけの数学は捉えられる（脚注1）。モデルは作業しながらその検査を実行できるため、自らの証明が成り立つかを知ることができる。正しい証明を書くか、できないことを認めて「sorry（すみません）」と言うかのどちらかである（脚注2）。</p>
+<p>しかし、注意しなければならないのは定義であり、したがってそれを用いる定理の記述である。LLMに、記述と意図した証明のテキストによる説明が与えられ、Leanへ翻訳し、次に証明を試みると想像してほしい。最善を尽くしても、それができないかもしれない。ここで新しい戦略が現れる。Leanへ形式化する際に仮定を強めたり結論を弱めたりして、証明の課題全体を易しくするのである。こうしてLLMは、私たちが意図したものを証明するかどうかに関わらず、何かの証明を構成するという課題に成功する。試験問題を鉛筆で書き、学生に消しゴムを渡すようなものだ。学生は問題をさりげなく易しくし、それでも満点を得ることができる。</p>
+<p>誤って形式化された定義の帰結は深刻であり得る。最も劇的な事例は、空虚さ（vacuity）の導入を伴う。言葉だけからは人間にもLLMにも信じがたいほど見つけにくい。空虚さとは、ライブラリの定義から引き継いだ定理の仮定が矛盾していることを意味する。証明可能に存在しないものを記述しているのである。そのような場合、定理は技術的には真だが、まったく役に立たない。</p>
+<p>12月10日に行った、外部のAI生成ライブラリ6件（10月6日のOpenAIの公開、AxiomMathによるStacks Projectの形式化、DeepMindのformal-papers、Math, Inc.の球充填、コミュニティプロジェクトのTau Ceti（脚注3）とProve2Me）の無作為な抜き取り検査では、標本とした13,605の定理と定義の約1％に、重大または主要な誤りがあった。ライブラリ平均であり、範囲は0.2％から1.6％であった。これら6件とさらに5件（MetaのAtlas、Math, Inc.の強い素数定理、フェルマーの最終定理、リーマン仮説、広中による特異点解消のLean証明）への敵対的監査では、11のライブラリ全体で、重大または主要な誤りのある定理と定義が3,916件見つかった。重大が2,037件、主要が1,879件である。これらは私たちの道具によって文献との疑わしい不一致として旗が立てられたものであり、まだ人間の検査によって確認されていない。重大な誤りとは、認証を完全に無意味にするものであり、主要な誤りとは、定理とその形式化が証明可能に異なるものにするものである。以下の統計に数えられていないのは、軽微な誤りである。ドキュメント文字列やコメントでの過剰な主張、誤解を招く名前、弱いまたは欠けたテスト、同値な符号化、無害な慣習、未完成と公然と残された証明である。これらは以下のカルーセルに表示される。</p>
+<p>数学者でない人には、誤り率1％は特に高く聞こえないかもしれない。しかし、数学の複合的な性質のため、1つの欠陥のある定義は、その上に載るすべての結果を汚染する。こうした隠れた誤りと虚偽の前提の上に、多くの虚偽の数学的結論を生成できる。結局のところ、Leanはコンピュータコードであり、Claude Mythosによって発見された最近のサイバーセキュリティの欠陥の急増は、（a）コードベースの深部に埋もれた微妙で一見重要でない弱点が、展開時に有害な影響を持ち得ること、（b）LLMがそのような欠陥を見つけ悪用するのに極めて巧妙であることを示す。自動形式化された定義の目標が自動形式化された証明を可能にすることであるなら、誤り率をゼロまで下げなければならない（脚注4）。</p>
+<p>これは、LLMを使ってLeanで定義を生産的に書くことはできないという意味ではない。私たちは定義について、どのように書き、どのように審査し、どのように信頼できる形で展開するかを、体系的かつ機械的に考える必要があるだけである。本日公開するライブラリは、それを試みるものである。以下では、それをどのように作ったかをもう少し述べる。</p>
+<h2>ツールキット</h2>
+<p>このライブラリは、4つの道具の相互作用の上に築かれる。各道具は、PythonスクリプトとMarkdownファイルの、かなり単純な集まりである。</p>
+<ul><li><strong>カタロガー（cataloger）</strong> は数学文献を巡回し、出典の該当箇所を、テストとして役立つ例や事実とともに記録する。次にそれらをカーネルに裏付けられたテストとして書く。Leanで書かれた定義を見ることは決してない。</li><li><strong>オーサー（author）</strong> はLeanで数学を書く。各定義と定理の記述を出典から条項ごとに書き、次に各定理の証明を書く。いずれかの証明の作業が始まると、その定理の記述や付属する定義への変更はロックされる。これにより、著者が仮定と結論をさりげなく互いに近づけるよう移す圧力が取り除かれる。</li><li><strong>レフェリー（referee）</strong> は、各定義と定理の記述が出典と一致するかを判定する。Leanを読み戻したものと書かれたページを比較する意味的な正確さと、カタロガーのテストによる機械的な正確さの両方を検査する。テストをテストするために意図的な誤りを植え付け、保留されたテストの証明を確認する。レフェリーはすべてを見るが、オーサーには1語の判定だけを与える。</li><li><strong>オーディター（auditor）</strong> は、完成したすべてのモジュールを検査し、失敗したテスト、検出されなかった植え付けられた誤り、既知のLeanの技術的問題のリスト（ジャンク値、カーネルの抜け穴、ユニバースの不一致、自動束縛された暗黙の変数、過小決定された仕様、住むことのできない構造、外来のまたは誤った型クラスインスタンスなど）を探す。オーディターによる確認された各発見は、壊れたモジュールについてはオーサーへの修理命令となり、検出されなかった植え付けられた誤りについてはカタロガーとレフェリーへの作業命令となる。</li></ul>
+<p>上記の各道具は、その役割を概説する簡潔で直感的な.mdファイルと.pyファイルによって実体化される。実際、この非公式な説明だけからでも、かなり効果的に再現できるだろう。</p>
+<h2>カタログ</h2>
+<p>このライブラリを築きながら学んだ教訓の1つは、Leanコード自体は、一貫した数学ライブラリに付随するデータの、小さいが重要な一部にすぎないということである。</p>
+<p>書誌データ、出典の宣言、Leanへの翻訳に加え、ライブラリの各定義や定理の記述には、カタロガーが収集した以下の広範なメタデータが付随する。</p>
+<ul><li><strong>条項（Clauses）</strong> は、各定義と定理の記述を、その個別の要件に分割する。探査を工夫する際に独立に操作できる。</li><li><strong>慣習（Conventions）</strong>、例えば符号、向き、添字、正規化、テキストの他の場所で宣言された常設の仮定が記録される。</li><li><strong>テスト事実（Test facts）</strong> は、文献で定義とともによく見られる標準的で容易な命題からなり、オーサーの作業の指針として共有される。</li><li><strong>保留テスト（Held-back tests）</strong> は同種であるが、オーサーには与えられない。代わりにレフェリーが、オーサーの作業への独立した検査として用いる。</li><li><strong>例（Examples）</strong> はカタロガーが指定し、オーサーが構成する。十分に豊かであることが求められる。空集合、零ベクトル空間、単位対象など、ほぼすべての定義を満たすほど単純な退化した例は除外される。例は、定義における満たせない仮定、最も悲惨な故障モードを排除するのに役立つ。</li><li><strong>誤った変種（Incorrect variants）</strong>、例えば条項を落としたり、慣習を取り替えたり、誤って一般化したり、過度に特殊化したりすることで生じ得るものが記録される。</li></ul>
+<p>定理の記述については、空虚さを排除するため、カーネルで検査されたデータをさらに記録する。</p>
+<ul><li><strong>仮定の必要性（Necessity of hypotheses）</strong> は、1つを除くすべての仮定を満たすが結論を満たさない反例を示すことでテストされる。定理が文献で追加の不必要な仮定とともに述べられることはまれだが、知られていないわけではない。起こる場合、それに言及する予想や注意を伴うことが多い。</li><li><strong>小さい場合（Small cases）</strong> は定理の具体例を与える。一方、退化した場合は「ジャンク」値を露わにするのに役立つ。Leanは、数学的には定義されない場所でも関数が適切に定義されることを要求する。そのためMathlibは「ジャンク」値を割り当て、特に特殊な場合に問題を引き起こし得る。</li><li><strong>非退化な証人（Non-degenerate witnesses）</strong> は、すべての仮定が成り立ち、結論がその例について非自明なことを述べる、標準的な主要例である。例のない定理、あるいは結論が標準的な例で認識できない定理は、疑わしいものと見なされる。</li></ul>
+<h2>オーケストレーション</h2>
+<ul><li><strong>コンダクター（conductor、指揮者）</strong> は、各エージェントのコピーを、ブリーフとそのファイルアクセスだけを持たせて起動し、各モジュールを自律的に動かし続け、コーン（cone）が成長したときに作業を再起動する。オーケストレーターは、各定義と記述について0％から100％の間の忠実度スコア（faithfulness score）を保持する。テストが証明された割合、植え付けられた誤りが捉えられた割合、一致した独立した読みの割合の加重平均であり、すべて、それが依存する概念のうち最も低いスコアによって上限が定められる。忠実度スコアが進捗を駆動する。結果が届くたびに再計算される継続的な信号であり、証拠が最も薄く、したがって次に取り組むべき場所を群れに示す。証明は、その記述が書かれ次第、定義と定理の記述が100％に達するのを待たずに開始される。しかし、コンダクターはそれらを別々に数え、証明は、その忠実性が保証された定理の記述と、それが依存するすべての定理と定義の忠実性に対して機械検査されたときにのみ数えられる。</li><li><strong>トリビュナル（tribunal、審判所）</strong> は、他の作業がすでに依存している定義、定理の記述、またはテストに修正が必要だと考えられるときに呼ばれる。オーサリングエージェントが旗を立てる。その証拠がコンパイルされた証明（虚偽と証明された記述、反証されたテスト）であれば、欠陥は自動的に裁定される。欠陥が意味的にしか読み取れない場合、3人の独立した判定者が、現在のテキストと新たに書かれた置換を出典と条項ごとに比較し、3人のうち2人が決定する。彼らは、どちらのテキストが現行のものか、誰が誤りを報告したか、証明がその答えに依存しているかを決して知らない。</li><li><strong>エンジニア（engineer）</strong> は、将来の実行を改善する機会を求めて、全体の運用を絶えず評価する。壊れた定義や定理の記述の生成や、植え付けられた誤りが検出されなかったことの根本原因を診断する。また、計算資源のボトルネックを監視し助言し、リアルタイムで方針の変更を提案する。</li></ul>
+<h2>クリーンアップ</h2>
+<p>一握りのピナクルで数回のテスト実行が成功した後、私たちは最初の大きなテストを実行する準備が整った。最初の24時間で、私たちはいくつかの高くつく失敗をし、それが新しい道具をいくつか必要とした。</p>
+<ul><li><strong>バルーニスト（balloonist）</strong> は、サーストン（Thurston）のモストウ剛性（Mostow rigidity）の証明を検査した後に作られた。「この証明は、総体積が有限な多様体の場合にも拡張される。詳細は省略する」という無害に聞こえる一節が、49の定義、838の定理とその証明を捉えた25,238行のLeanコードへ膨らんだ。すべてがその場しのぎでインラインに書かれ、ライブラリの標準には達していなかった。バルーニストの仕事は、これらすべてをピナクルの下に再カタログ化し、記述をライブラリの標準へ修理することである。</li><li><strong>ブリッジャー（bridger）</strong> は、新しい定義の蓄積がライブラリに入るたびに呼ばれる。ブリッジャーの仕事は、意味が重なるモジュールを直接統合するか、2つの概念の同値性を確立する橋渡し定理を書くことである。すべての概念はちょうど1回だけライブラリに入り、関連する概念は、それらを統一する作業命令とともに登録される。</li></ul>
+<h2>Claudeとの協働</h2>
+<p>専門家としての監督者である私の役割は、時間とともに自然に進化した。すべての段階を細かく制御し検査することから、大部分を自律的に動かせるようにすることへ移った。</p>
+<p>最初、私は個々のモジュールの生成を注意深く監督し、各段階を手で促した。私はClaudeに自分の過程を記録し、自分が犯したかもしれないすべての誤りを考え、この方法で大規模に運用するシステムを工夫した。促されれば、Claudeは大量のLeanコードを書く。</p>
+<p>…そして私は、それが生んだものを検査した。がらくた（Rubbish）だった。大規模なライブラリを読むLLMは、その完全さと配慮に感嘆し、そのライブラリが注意深く作られたと私に言うことに気づいた。もともと幾分不安な性質である私は、作ったばかりのものを壊そうとするエージェントの波を送り込んだ。これはまずまずうまくいった。Claudeは、疑わしいほど短い証明、不可解な定義、空虚さに気づいた。この過程をともに改善するなかで、Claudeはユニットテストの概念を提案した。答えがすでに分かっている小さな検査であり、健全性検査に役立つものである。</p>
+<p>次の反復では、品質ははるかに良くなった。以前と同様にカーネルで検査可能な水準では、築いたものに明白な弱点を見つけるのに苦労した。しかし、意味的検査（semantic check）で特定の定義を掘り下げ、Claudeにコードを英語へ翻訳し戻すよう求めると、定義が漂っていることが分かることがあった。第1回の実行のような空虚で完全に壊れた数学へではなく、正しく自己整合的な数学へ、しかしそれが意味すると述べたこととは異なるものへ漂っていたのである。私たちは、健全性検査と例の完全性をテストする方法として、植え付けられた誤りという考えに行き着いた。</p>
+<p>この時点で、私はClaudeに文献のコーパスを自律的に進ませる準備が整った。容易に監視できるよう、私自身の領域である量子トポロジーを選んだ。10月初め、私はAnthropicでモデルの訓練と数学・科学のためのAIに取り組むシェイン・ロングプレ（Shayne Longpre）と組んだ。私たちはより大きなエージェントの群れへ規模を拡大し、約1か月間、私は毎朝目覚めるたびに、自分の分野のあらゆる詳細についてのClaudeからの信じがたいメッセージの流れを受け取った。私はそれらに答え、コーヒーを飲み、散歩に行き、学生と会い、1時間ほど後に戻ると、さらに20件が届いていた。</p>
+<h2>規模の課題</h2>
+<p>この期間を通じて、Claudeが進捗の障害を報告するとき、しばしば丁寧に、足を引っ張っているのは…私だと指摘することに気づいた。私は、だいたい知っているが、ついていくのに多大な思考を要する話題についての質問の量に、ただ圧倒されていた。最初、私は単に「ここでは何を提案しますか」と尋ね、それを次に決定カードへ形式化した。質問と、素早く理解できる十分な文脈、4つの選択肢に加えて「分からない／気にしない」、そして4つの選択肢のうち1つに推奨の印を付けたものである。</p>
+<p>3週間、私は各質問を熱心に読んだ。そして、90％ほどの確率で、次に99％で、次に基本的には常に、「はい、それでよい」とクリックしていることに気づいた。確信が持てないときでさえ、提案が誤っていれば、トークンをいくらか消費するが、すぐに発覚するだろうと考えた。私はClaudeに次のように伝えた。「質問があるときはいつでも、私のために決定カードとして書き上げ、推奨する選択肢に印を付け、そして自分で選んでください」。驚くべきことに、これにより、私が選んでいたときよりも代替案を選ぶ頻度が高くなった。しかし、より重要なのは、私がプロジェクトのより大きな部分について考える自由を得たことである。</p>
+<hr>
+<p>エージェントが私にもたらし、後に自ら決着させた質問35件の標本。分野の慣習、その文献の厄介な読み、手続き上の論点である。各裁定は、誰がそれを与えたか、私かClaudeかを示す。</p>
+<p>しかし次に、私は自分版の苦い教訓（the bitter lesson）に突き当たった。注意深く手作りされた規則は、最終的には一般的な方法と大量の計算力に負けるという考えである。ハーネスを築くために懸命に働いた後では、学ぶのがつらい教訓だった。私が作った過程は機能した。ただ、本当にゆっくりと機能したのである。</p>
+<p>明らかになったように、私はエンジニアの洞察を必要としていた。この頃には、私はシェイン、物理学者のニマ・アフカミ＝ジェディ（Nima Afkhami-Jeddi）、数学者の同僚アグネス・ボードリー（Agnes Beaudry）と毎週会っていた。11月、私たちは次に、Prove2Meの共同創業者で、AnthropicのFLTの証明に関わったエンジニアであるティアンイー・ペン（Tianyi Peng）を紹介された。ティアンイーは、並列化に到達するには論理的な階層化への愛着を手放さなければならないことを直ちに理解した。コンダクターについてのティアンイーの提案は、私の巨大な論理的なYes／Noゲートの積み重ねを、各ゲートに1つのスコアを持つ単純な線形和へ変えた。最も本質的な基準を満たさない状態への上限を強制するmin(a,b)関数によって媒介されるものである。</p>
+<p>しかし、実行すると失敗した。約25％の確率で、それが避けたかったまさにそのこと、すなわち定義を漂わせることを許すことが分かった。それらを漂わせるだけでなく、漂うことに報酬を与えていた。これはティアンイーによる見事な設計上の選択だったが、異なる種類の問題に対してであった。Prove2MeでもFLTでも、仮定と結論の間にある定義と定理への忠実性（どちらも実行時に固定されている）は要点ではない。それらは道標であり、足場のための信号であり、掴む縁を探すロッククライマーのようなものである。その意味では、それらが移り、手元の証明に適合すれば、それは良いことである。ティアンイーの報酬関数が「定義と定理は証明を進める助けとなるために存在する」という信号を設定し、適応させることができるという意味である。</p>
+<p>私たちの目的にとって、定義と定理の記述は異なる、必然的に不変の役割を果たした。そこで私たちは、定義の漂いにつながる交差チャネルを排除するよう、彼の関数を単に再編成した。翌朝、私が目覚めると、Claudeが3週間かかると予測したことが、一晩の実行の最初の数時間で起こったことを告げる画面があった。ピナクルは1日に約1件のペースで届き始めた。シェインからは、より大きな機械での彼の実行が1時間に1件のピナクルを生んだという知らせを受けた。</p>
+<p>私は、緊密な監督を徐々に手放した。単に機械を問題へ向け、「取りかかれ」と言ったのではない。それに自らを私へ説明させ、報告させ、まずこれらの決定をするよう私に助言すること、そして最終的には自ら決定することを信頼するようになった。そして最終的に、この信頼は、生成AIへの信念ではなく、誤りを方向転換させるLeanカーネルの矯正力に基づいていた。</p>
+<p>自分の記録を見返すと、本プロジェクトの最初の試作品のLeanファイルが10月6日に書かれたことに驚く。同日はOpenAIの大規模な公開の日でもあった。しかし、この物語は数か月前に始まっていた。その頃、私は、Anthropicが内部で見つけていた数学の結果についてどう考え、数学コミュニティと責任を持って関わるかを助言するために招かれた数学者のチームの一員であった。</p>
+<p>現在のプロジェクトは、それらの会話から生まれた。私は、来るべき、査読されていないAI生成数学の急増を理解する必要を見た。人間の数学者がAI生成数学を信頼できなければ、自らの仕事でその上に築くことはできないだろう。そうなればAI生成の出力はより杜撰になり、その間ずっと人間の数学者の役割を置き換えることになる。私にとって、AI生成数学が理解可能で、信頼でき、再利用可能になる地点に到達することは、存亡に関わることのように思えた。</p>
+<p>このライブラリを築いた経験は、私たちがこの課題に応えることができ、しかも速く応えることができることを示した。量子トポロジーの本質的にすべてを覆う最終的なコンパイル全体は、比較的制約された計算予算で、2週間の過程で起こった。Tau Ceti、Prove2Me、Formal Commons、AxiomMathなどの取り組みは皆、この規模のライブラリが今や手の届くところにあることを示す。私の希望は、私たち人間の数学コミュニティが、コミュニティ組織と学会に率いられ、フロンティアラボと公正に連携して、今後1年以内に、知られているすべての数学を、オープンソースで普遍的な標準へ自動形式化すること、すなわち黄金のライブラリを担うことである。そして、その上に、各新しい発見とともに築いていくことである。</p>
+<h2>付録：コボルディズム仮説</h2>
+<p>ピナクルのなかには、未解決の予想が多数ある。その1つがコボルディズム仮説であり、量子トポロジーの分野における基礎的な発展である。1995年にジョン・ベイズ（John Baez）とジェームズ・ドーラン（James Dolan）によって最初に予想された。これは、LLMの定理証明についての他の100万件の投稿と本稿を区別するまさにそのことによって、他の予想と区別された。ベイズとドーランは定理を求めていたのではない。定義を求めていたのである。</p>
+<p>彼らは、拡張された位相的場の理論の非常に優雅な分類が可能になるような「高次圏（higher category）」の概念が存在するはずだと提案し、その形を詳述した。双対的に、彼らは、この単一の定義が、位相的量子場理論における局所性の普遍的な数学的モデルを符号化すると提案した。</p>
+<p>ジェイコブ・ルーリー（Jacob Lurie）は、マイケル・ホプキンス（Mike Hopkins）との仕事の上に築き、2009年にコボルディズム仮説の証明の概略を描いた。ルーリーの証明の概略には、開示された隙間がいくつか含まれていたため、彼は当時、その定理が証明されたと主張しなかった。代わりに彼は、今日まで本質的な数学的参考文献であり続ける解説的な著作を共有した。</p>
+<p>実際、ルーリーは主要な定義の1つ、ボルディズム高次圏の定義さえ特定していなかった。これは2015年にカラク（Calaque）とシャイムバウアー（Scheimbauer）によって初めて与えられ、こうして、コボルディズム仮説を予想として述べるための正しい定義を求めるベイズとドーランの画期的な呼びかけに答えた。これらは深く難しい概念であり、その発展には、多くの優れた人々による20年間の深い思考が必要だった。</p>
+<p>ピナクルを索引化する際、私たちはエージェントに、未解決の予想を証明しようとしないよう指示した。これは私自身の設計上の選択であった。私の目標は、歴史のこの時点における量子トポロジーの現在の研究のスナップショットをコミュニティに与え、同僚にそれを使って何ができるかを見てもらうよう招くことであり、自分で定理狩りに出ることではなかったからである。</p>
+<p>友人諸君、Claudeはときに混乱する。コボルディズム仮説の場合、Claudeはルーリーの証明の概略と、クリス・ショマー＝プリース（Chris Schommer-Pries）、デイビッド・アヤラ（David Ayala）とジョン・フランシス（John Francis）、ダニエル・グレイディ（Daniel Grady）とドミトリ・パブロフ（Dmitri Pavlov）による後の仕事、そしてコボルディズム仮説を当然のものとする多数の定理（私自身のものも多く含む）を知っていた。Claudeはそれが定理だと思い、1週間静かにそれと格闘した。アグネスと私は、大きな誇りと謙虚さをもって言うことができる。12月8日、私たちは、まったく驚いたことに、ルーリーの証明の完全な査読報告を、その後に続いた同僚たちのアイデアによって強化され補強された形で受け取った最初の数学者となった。</p>
+<p>同じ精神で、Claudeは文献における疑わしい軽微な誤植やその他の正誤を多数旗立てした。これらもリポジトリに列挙されている。</p>
+<h2>さらに読むために</h2>
+<p>自動形式化の主張の多くは、AIの時代において、道具とライブラリを手で築いた人々によってすでに述べられている。さらに読むために、彼らの著作へのリンクを以下に示す。</p>
+<ul><li>Jeremy Avigad、Kevin Buzzard、Johan Commelin、Rémy Degenne、Kim Morrison、Oliver Nash、Adam Topaz、『How to Formalize All of Mathematics』、2026年10月16日。</li><li>Thomas Hales、『What mathematicians should know about the Lean theorem prover: questions of reliability and AI』、2026年10月9日。</li><li>Terence Tao、『Palomar, a registry of Lean-verified mathematics』、2026年8月18日、およびShaoming Guo、『Starting a new journal』、2026年10月17日。</li><li>Timothy Gowers、『How might we get to a new model of mathematical publishing?』、2011年10月、『Elsevier: my part in its downfall』、2012年1月、および『Discrete Analysis, an arXiv overlay journal』、2015年9月。</li><li>Terence Taoと共同研究者、『The Equational Theories Project』、2024年以降。</li><li>Kevin Buzzard、『FLT: Anthropic has beaten me to it』、2026年9月4日、Anthropicの『Formalizing Fermat&#x27;s Last Theorem』とともに。</li><li>arXiv、『Fair Moderation, Equitable Access, and AI: arXiv&#x27;s Updated Rate Limit Policy』、2026年10月1日。</li><li>Quanta Magazine：Konstantin Kakaes、『AI Proved the Quasi-Riemann Hypothesis. What Happens Now?』、およびBen Brubaker、『As AI Closed In on &#x27;Unique Games&#x27; Proof, Researchers Raced to Beat the Machines』、2026年10月。</li><li>Terence Tao、『Machine-Assisted Proof』、Notices of the AMS、2025年1月。Boris Alexeev、『Formalization of Erdős problems』、2025年12月。Math Inc、『Introducing Gauss』、2025年。</li><li>Peter Scholze、『Half a year of the Liquid Tensor Experiment』、2021年6月。Thomas Hales、『Formal Abstracts』、2017年。Kevin Buzzard、『Mathematical reasoning and the computer』、2025年。Vladimir Voevodsky、『The Origins and Motivations of Univalent Foundations』、2014年。</li></ul>
+<h2>追加の詳細</h2>
+<p>説明：私たちのエンジニアは、量子トポロジーの現状をLeanで形式化するため、数学者と協働してきた。ゲスト投稿で、量子トポロジーの研究者デイビッド・ジョーダンが、このライブラリを築くことと、それが数学者の助けになることへの彼の希望について論じる。</p>
+<p>公開：2026年12月23日</p>
+<p>訳注：原文ページの取得テキストには、本文中で参照される脚注1〜4の本文、および本文中で言及されるカルーセル（誤りの事例表示）の内容が含まれていなかったため、その部分は訳出できなかった。それ以外の本文、付録、参考文献一覧はすべて訳出した。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-481.html"><img src="images/481.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeはダークマターを発見するか。否、しかし大いに役立つ</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-482.html"><img src="images/482.jpg" alt="" loading="lazy"><span><span class="rel-t">AIはAI研究をどう変えているか</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-460.html"><img src="images/460.jpg" alt="" loading="lazy"><span><span class="rel-t">Claude Opus 5.6とClaude Sonnet 5.6を発表</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-457.html"><img src="images/457.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeの憲章を更新</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/research/tools-for-a-golden-library">https://www.anthropic.com/research/tools-for-a-golden-library</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
