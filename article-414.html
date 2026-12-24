@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ウクライナ、国産弾道ミサイルでロシア軍の目標を初攻撃</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ウクライナ、国産弾道ミサイルでロシア軍の目標を初攻撃</h1>
+<p class="title-en">Ukraine takes out first Russian target with homegrown ballistic missile</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-25</span><span>原文 2026-12-23</span><span>Katie Livingstone</span><span>global</span></div>
+<img class="hero" src="images/414.jpg" alt="ウクライナ、国産弾道ミサイルでロシア軍の目標を初攻撃">
+<button class="fav-btn fav-btn-text" type="button" data-id="414" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>FP-7が一時占領下のヘルソン州にある無人機部隊の指揮所と展開拠点を攻撃し、初の実戦使用となった</li><li>FP-7は射程最大250キロメートル、弾頭200キログラムとされ、より大型のFP-9も開発が続いている</li><li>専門家は抑止力の強化につながるとしつつ、実質的な影響には弾道ミサイルの極めて大量の生産が必要だと指摘した</li></ul>
+<h2>ウクライナ、国産弾道ミサイルでロシア軍の目標を初攻撃</h2>
+<p>ケイティ・リビングストン</p>
+<p>掲載日：2026-12-23T17:54:56</p>
+<p>出典：<a href="https://www.defensenews.com/global/europe/2026/12/23/ukraine-takes-out-first-russian-target-with-homegrown-ballistic-missile/">Defense News</a></p>
+<p>ウクライナの国産FP-7弾道ミサイルが今週、初めてロシアの軍事目標に命中したと、ウォロディミル・ゼレンスキー大統領と同ミサイルの製造元が火曜日に発表した。これによりキーウは、ロシア領内への<a href="https://www.defensenews.com/global/europe/2026/11/30/ukraine-doubles-hits-on-russian-missile-launchers-ramping-up-mid-range-strikes/">中・長距離攻撃作戦</a>に用いる新たな兵器を手にした。</p>
+<p>ゼレンスキー氏は「ウクライナのFP-7、われわれの弾道ミサイルが本日、ロシアの軍事目標に対して使用された。攻撃は成功した」と<a href="https://x.com/ZelenskyyUa/status/2135297692909687087?s=20">投稿し</a>、攻撃が命中したとされる映像を共有したが、場所は明らかにしなかった。</p>
+<p>この発表は、先週ゼレンスキー氏とロシアのウラジーミル・プーチン大統領が合意した、祝日期間中に実施する3度の停戦のうち、最初の停戦が始まる予定日の前日に行われた。また、発表から数時間後には、ロシアが夜間にウクライナ各地を攻撃し、数十人が死傷した。</p>
+<p>ゼレンスキー氏は同日後刻の記者会見で、「停戦に合意し、それを維持できるのであれば、ウクライナは支持する。しかし同時に、われわれは強くなければならない」と述べた。</p>
+<p>さらに、「FP-7のような兵器を使い、軍事目標を破壊していく」と語った。</p>
+<p>企業関係者や防衛専門家によると、FP-7がウクライナの兵器に加わることで、前線のはるか後方にあるロシア軍の目標を攻撃する能力が高まり、キーウの抑止力も強化される。</p>
+<p>FP-7を製造するのは、ウクライナ最大手の長距離ドローンメーカーとなった民間防衛企業、ファイア・ポイントだ。</p>
+<p>同ミサイルは、射程が最大155マイル（250キロメートル）、最高速度が時速3,355マイル（秒速1,500メートル）と報じられており、441ポンド（200キログラム）の弾頭を搭載できる。</p>
+<p>ファイア・ポイントは同日、「ウクライナ防衛軍は、一時占領下のヘルソン州にある無人機部隊の指揮所と展開拠点を、FP-7ミサイルで弾道攻撃した」と<a href="https://t.me/firepointofficial/598">発表し</a>、攻撃地点を明らかにした。</p>
+<p>このミサイルにより、ウクライナは米国製の陸軍戦術ミサイルシステム（ATACMS）などに加え、独自の短距離弾道ミサイルを選択肢として持つことになった。</p>
+<p>自国で弾道ミサイルを製造することは、防衛産業の実力と開発の速さを示し、ウクライナの抑止力を強化することにもなると、ランド研究所の上級エンジニア、マイケル・ボーネルト氏はディフェンス・ニュースに語った。</p>
+<p>ボーネルト氏は、「部品を発射に耐えさせ、標的に正確に命中させるための製造技術や設計技術は、極めて難度が高い。それを実現できることは、産業基盤に高度な能力が備わっていることを示す」と述べた。</p>
+<p>「弾道ミサイル攻撃がより頻繁に行われるという脅威にさらされれば、ロシアは攻撃を受けやすい地点に高性能の防空システムを振り向けるか、部隊や施設の防護を手薄にするかの選択を迫られる」</p>
+<p>しかし、今回の攻撃成功は「状況を一変させるものではない」と同氏は付け加え、実質的な影響を与えるには、ウクライナが弾道ミサイルを「極めて大量に」生産する必要があると指摘した。</p>
+<p>「これは、戦車が初めて登場したときのようなものではない」と同氏は述べた。</p>
+<p>ゼレンスキー氏は記者団に対し、ウクライナはFP-9の開発も続けていると語った。FP-9は、最大1,764ポンド（800キログラム）の弾頭を搭載し、528マイル（850キロメートル）先まで到達するよう設計された、より大型の弾道ミサイルだ。</p>
+<p>ウクライナが<a href="https://www.defensenews.com/global/europe/2026/08/20/ukraine-braces-for-combined-salvos-of-up-to-200-missiles-as-overnight-attack-kills-15-in-kyiv/">大規模化する空からの攻撃</a>に直面し、<a href="https://www.defensenews.com/global/europe/2026/10/12/ukraine-is-building-a-patchwork-antiballistic-defense-one-stopgap-at-a-time/">実績ある迎撃ミサイルの備蓄が減る</a>なか、ファイア・ポイントの最高経営責任者（CEO）は、同社の取り組みを支えているのはもっと素朴な目標だと述べた。</p>
+<p>ファイア・ポイントのイリーナ・テレフ氏は水曜日、ウクライナ各地への攻撃で少なくとも20人が死亡した後、「私たちの技術開発すべてを貫く私の究極の目標は、驚くほどささやかなものだとしか言えない」と<a href="https://x.com/iraterekh/status/2135653290335502801">書いた</a>。</p>
+<p>「子どもたちが安らかに眠り、家族がクリスマスを祝い、国全体が何事もない退屈な夜を過ごすこと。それがぜいたくなのだ」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-415.html"><img src="images/415.jpg" alt="" loading="lazy"><span><span class="rel-t">イタリア、M&amp;Aの標的となる国内防衛企業の監視に向け規制権限の行使を強化</span><br><span class="rel-m">Defense News　登録 2026-12-25</span></span></a><a class="rel" href="article-402.html"><img src="images/402.jpg" alt="" loading="lazy"><span><span class="rel-t">分析：2027年、終わらぬ戦争の年か</span><br><span class="rel-m">Defense News　登録 2026-12-24</span></span></a><a class="rel" href="article-401.html"><img src="images/401.jpg" alt="" loading="lazy"><span><span class="rel-t">日本、硫黄島に新たな軍事基地を建設し防衛態勢を強化へ</span><br><span class="rel-m">Defense News　登録 2026-12-24</span></span></a><a class="rel" href="article-392.html"><img src="images/392.jpg" alt="" loading="lazy"><span><span class="rel-t">グリーンランド、米・デンマークの軍事力増強を経済発展につなげたい</span><br><span class="rel-m">Defense News　登録 2026-12-23</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/global/europe/2026/12/23/ukraine-takes-out-first-russian-target-with-homegrown-ballistic-missile/">https://www.defensenews.com/global/europe/2026/12/23/ukraine-takes-out-first-russian-target-with-homegrown-ballistic-missile/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
