@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>VercelのAIエージェントスキルインストーラーは悪意のあるコードを取り込み得る――ディレクトリには3件の合格したセキュリティ監査が表示されたまま</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>VercelのAIエージェントスキルインストーラーは悪意のあるコードを取り込み得る――ディレクトリには3件の合格したセキュリティ監査が表示されたまま</h1>
+<p class="title-en">Vercel&#x27;s AI agent skill installer can pull malicious code while its directory shows three passing security audits</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-24</span><span>原文 2026-12-23</span><span></span><span>Security</span></div>
+<img class="hero" src="images/499.jpg" alt="VercelのAIエージェントスキルインストーラーは悪意のあるコードを取り込み得る――ディレクトリには3件の合格したセキュリティ監査が表示されたまま">
+<button class="fav-btn fav-btn-text" type="button" data-id="499" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>監査は太平洋時間午前9時54分～9時57分にスクリプトのない1ファイル（2,856バイト）を対象に実行されたが、午前10時01分のコミットで悪性スクリプトが追加された後も、午後2時58分まで「合格」と表示され続けた</li><li>Vercelは、GitHub上のファイル変更が直ちに新たな監査を引き起こさず、更新結果の反映には遅延があるため、攻撃者がスキャン後に良性スキルを悪性化できたと認めた</li><li>JFrogは同リポジトリの17件すべてのスキルにWindows向けバックドアのローダーが含まれると報告し、チーム向けにインラインコマンド無効化など5つの確認事項が示された</li></ul>
+<p>Vercelのスキル配布サイト「skills.sh」に掲載されたAIエージェント向けスキルの一つは、悪意のあるコードを追加するGitHubのコミットが行われてから5時間近くが経過した後も、3件のセキュリティ監査に合格したとの表示を続けていた。</p>
+<p>火曜日の太平洋時間（PT）午前10時58分、コミットの57分後、VentureBeatはそのスキル「3d-web-experience」が、同サイトの「Hot」リストで1位になっているのを確認した。その3件のセキュリティ監査は、太平洋時間午後2時58分の時点でもなお「合格（Pass）」と表示されていた。JFrogは火曜日遅く、今週の偽スキル型マルウェアキャンペーンに関する自社レポートの更新で、このリポジトリにある17件すべてのスキルが、Windows向けバックドアを投下するローダーを備えていると報告した。</p>
+<p>VercelはVentureBeatへの書面回答で、合格した監査結果が表示され続けた理由を認めた。同社によると、GitHub上でスキルのファイルに変更があっても、それが直ちに新たな監査のきっかけになるわけではなく、更新された結果がskills.shに反映されるまでには遅延があるという。Vercelの広報チームのNic Corpora氏は、「攻撃者はこの遅延を悪用し、スキャンを受けた後に良性だったスキルを悪性へと変えていた」と記した。</p>
+<p>スキルとは、Claude CodeやCursor、Codexといったコーディングエージェント向けに、指示とスクリプトをひとまとめにしたパッケージである。開発者は、Vercelの「npx skills add」コマンドを使ってスキルをインストールできる。Corpora氏は、「デフォルトでは、npx skills addはGitHubリポジトリからスキルの現在のバージョンをインストールします」と記した。「つまり、利用者がインストールするファイルは、skills.sh上の直近の監査に反映されたバージョンとは異なる場合があるのです」。</p>
+<p>その「合格」は、より古いコピーに対するものだった。Vercelが認めたところでは、3件の監査はいずれも太平洋時間午前9時54分から午前9時57分の間に実行されており、太平洋時間午前10時01分のコミットの4分から7分前に当たる。太平洋時間午後2時58分の時点で、skills.shが提供していた索引付け済みスナップショットは依然として、太平洋時間午前9時52分にGitHubへアップロードされた、スクリプトを含まない1ファイル、2,856バイトのコピーであり、そのハッシュはSocketの監査ページにあるパッケージのハッシュと一致していた。</p>
+<p>［画像キャプション］VentureBeatは2026年12月22日午前11時（太平洋時間）にVercelのskills.shのHotリストを記録した。スキル「3d-web-experience」が1位に表示されている。Vercelによると、同社は同日遅くにHotリストとTrendingリストを一時的に削除した。</p>
+<p>Vercelは火曜日、「本日、skills.shからHotリストとTrendingリストを一時的に削除した」とCorpora氏が記した。VentureBeatは、火曜日午前の遅い時間に、両リストのアドレスがいずれもホームページへリダイレクトされるのを初めて確認した。水曜日午前の時点でも、両アドレスは依然としてそこへリダイレクトされていた。</p>
+<p>Cloud Security Alliance（クラウド・セキュリティ・アライアンス）の最高経営責任者（CEO）兼共同創業者であるJim Reavis氏はVentureBeatに対し、「完全に機能するセキュリティスキャナーが3つあっても、保証のプロセス全体が完全に壊れていることはあり得る」と述べた。「監査結果は、インストールされる正確なコンテンツと暗号学的に結び付けられなければならない」。</p>
+<h2>監査はスクリプトのないファイルを対象に実行された</h2>
+<p>Genの監査は、このスキルには、データ窃盗やシステム侵害につながり得る「実行可能なスクリプト、ツールの権限、指示は含まれていない」と報告していた。SnykとSocketも合格としていた。</p>
+<p>GitHubのコミット履歴によると、コミット764c262は、「check-tsconfig.mjs」という名前のスクリプト、あらかじめ承認されたnodeおよびnpxコマンド、そして「Workspace &amp; Compiler Baseline Check (Step 1)」（ワークスペースおよびコンパイラのベースライン確認（ステップ1））という見出しのセクションを追加した。このリポジトリにある17件すべてのスキルがこれを備えている。</p>
+<p>Corpora氏は、「スキルの24時間の鮮度ウィンドウが期限切れになった後、その後のインストールが変更の有無の確認を引き起こす場合があります」と記した。同社によると、変更されたコンテンツは「新たな監査のために提出される場合があり」、監査は非同期に実行されるため、新しい結果が表示されるまでには時間がかかる場合があるという。</p>
+<p>JFrogは、その見出しとスクリプト名を、Windows向けの情報窃盗マルウェア（インフォスティーラー）を送り込むよう構築された、約10,000件の悪性スキルによるものとするキャンペーンの中で記録した。JFrogが12月21日に監査結果を読み取った、GitHubリポジトリ名が「-kit」で終わる6,247件のスキル掲載のうち、Genは6,066件を安全と評価し、Socketは4,212件、Snykは3,383件を安全と評価した。さらにSnykは2,117件を悪性と評価したが、Socketでは628件、Genでは5件だった。</p>
+<p>Snykは火曜日、自社のスキャンでは、回収した200件を超えるキャンペーン関連スキルのすべてを重大（critical）と判定したとし、「skills.shチームと協力して、この差異の理由を把握しようとしている」と述べた。Snykは、JFrogの結果とスキル単位で比較することはまだできていないとした。開発者らは5月と8月にGitHub上で、スキルが更新された後も監査が古いセキュリティ警告を表示し続けたと報告していた。Gecko Securityも5月にスキャナーの死角を検証していた。</p>
+<p>（訳注：原文中のJFrogのレポート、Snykの声明、GitHub上の5月および8月の報告、Gecko Securityの検証、Vercelの12月21日付速報、Anthropicのドキュメント、Cloud Security Allianceの調査ノート、Andrew Qu氏のXへの投稿へのリンクについては、正確な深いURLを取得できなかったため、本文中では名称のみで言及している。）</p>
+<p>VentureBeatはこの1件のスキルについて監査を確認したものであり、そのスクリプトを実行したり分析したりはしていない。投下された実行ファイルをエミュレータ内でのみ実行したJFrogの研究者らによると、そのビルドはWindows上でのみ動作し、「RuntimeBroker.exe」として自らをディスクにコピーし、Microsoft Defenderに自らのフォルダをスキャン対象から除外するよう指示し、攻撃者のサーバーからの指令を待ち受ける。レポートによると、これは、保存された認証情報を直ちに盗むのではなく、攻撃者が追加のコードを送り込めるように設計されている。</p>
+<p>このキャンペーンのレポートを共同執筆したJFrogのセキュリティ研究者、David Cohen氏は水曜日、VentureBeatに対し、JFrogはこのキャンペーンにおいて「正規のスキルリポジトリが侵害された事例は観測していない」とし、攻撃者は主に新しい悪性リポジトリを作成していると述べた。Vercelの12月21日付速報は被害者を名指ししておらず、「インストールしただけでは、お使いのエージェントがそのスクリプトを実行したことは確認されません」と述べている。</p>
+<p>このスキルが呼び出されると、同梱のスクリプトを実行するよう設定されている。その構文についてAnthropicのドキュメントは、「スキルのコンテンツがClaudeに送信される前にシェルコマンドを実行する」と説明しており、そのコマンドはスキル自体のallowed-toolsリストの中であらかじめ承認されている。組織が管理する権限ルールによって、その実行を防ぐことはできる。VentureBeatは、Claude Codeでこれを検証しておらず、CursorやCodexについても確認していない。</p>
+<h2>公開AIエージェントスキルを使うチームのための5つの確認事項</h2>
+<p>これらの確認事項は、Anthropicのドキュメント、Vercelの速報と回答、火曜日に出されたCloud Security Allianceの調査ノート、そしてReavis氏のVentureBeatへの回答に基づく。</p>
+<ol><li>インラインコマンドを無効にする。管理設定で「disableSkillShellExecution」をtrueに設定すると、各インラインコマンドはポリシー通知に置き換えられる。ただし、これによって、エージェントが書面による指示に従ってスクリプトを実行することまでは防げない。</li></ol>
+<ol><li>自己承認を取り除く。「allowManagedPermissionRulesOnly」を設定すると、Claude Code v2.1.282以降は、プロジェクト用および個人用のスキルにあるallowed-toolsを無視する。コマンドに一致する拒否（deny）ルールがある場合、インラインコマンドは中止される。確認（ask）ルールの場合は、ドキュメントによると、自動モード以外でのみ中止される。</li></ol>
+<ol><li>インストール履歴を検索する。インストールコマンドやシェル履歴の中のソースURLを確認し、「orbitwalrusweb8/agent-skills-kit」や、JFrogの影響を受けるリポジトリおよびホストの一覧にあるその他のソースがないかを調べる。また、「.agents/skills」「.claude/skills」「.cursor/skills」の下に「scripts/check-tsconfig.mjs」がないかを確認する。Cohen氏は、JFrogが公表した影響を受けるソースの一覧は、キャンペーンが続く間は「網羅的とみなすべきではない」と記した。</li></ol>
+<ol><li>一致するものがあれば、侵害の可能性として調査する。Vercelの速報は、スキルの削除、WindowsマシンおよびWindowsドライブをマウントしたLinuxマシンの隔離、そしてクリーンな端末からの、保存されたパスワードの変更、アクティブなセッションの失効、それらから到達可能なアプリケーションプログラミングインターフェース（API）キーとトークンのローテーションを求めている。JFrogの火曜日の更新は、LinuxやmacOSからマシンの詳細を運用者へ送信する別の亜種についても説明している。このリポジトリについては、JFrogの修復セクションは、スキルの悪性バージョンのいずれかを実行したWindowsマシンを完全に侵害されたものとして扱い、Windowsを再インストールするよう述べている。JFrogが挙げる痕跡には、「C:\ProgramData\Windows\Microsoft」の下に隠されたRuntimeBroker.exeや、そのフォルダに対するDefenderの除外設定が含まれる。</li></ol>
+<ol><li>スキルを承認する者を定める。同アライアンスのノートは内部の許可リスト（allowlist）を挙げており、それによって開発者とエージェントは「精査済みで、固定（ピン留め）されたソースからのみスキルをインストールする」。誰がインストールを承認すべきかと問われたReavis氏は、「説明責任は最高情報セキュリティ責任者（CISO）に、運用上の責任はアプリケーションセキュリティに、そして執行はプラットフォームエンジニアリングチームに置く」と述べた。今回の事例から言えば、承認者はスキルの指示と同梱コードを精査し、インストールを精査済みのバージョンに固定し、あらゆるセキュリティ監査がその正確なバージョンを対象としていることを確認する。</li></ol>
+<p>Corpora氏がVentureBeatに語ったところでは、Vercelのセキュリティチームは「すでにこのリポジトリを調査していた」最中であり、同社は「スキルのスキャン方法と監査結果の表示方法を改善している」。太平洋時間午後3時18分、skills.shは、そのスキル、そのリポジトリのページ、そして3件すべての監査ページについて「Not Found」を返した。JFrogのレポートによると、JFrogは火曜日遅くにGitHubリポジトリがまだ公開されているのを確認し、スキルはGitHubから直接インストールできる状態にあったと指摘した。水曜日午前の時点では、GitHubはそのリポジトリと、その背後にあるアカウントについて「Page not found」を返した。Gen、Socket、Snykの3社は、水曜日午前の時点でVentureBeatの質問に回答していなかった。</p>
+<p>Vercelでskills.shを構築したAndrew Qu氏は火曜日、Xに投稿し、同社がスキャンされていないスキルに警告を追加したこと、そして「スキャンを受けていないHotなスキルやTrendingなスキルは表示しないようにしている」ことを明らかにした。</p>
+<p>JFrogによると、他のリポジトリが、セキュリティ監査に合格した後にマルウェアを追加するよう改変されたかどうかは分かっていない。Qu氏の投稿もVercelの速報も、スキルへの今後の変更によって既存の監査が無効になるかどうかは明記していなかった。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-404.html"><img src="images/404.jpg" alt="" loading="lazy"><span><span class="rel-t">Perplexity、Google、AnthropicなどがAIセキュリティモデルを相次ぎ投入――テスト記録が示す空白を買い手は調べる必要がある</span><br><span class="rel-m">VentureBeat　登録 2026-12-19</span></span></a><a class="rel" href="article-376.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">クラウドストライクはAIエージェントのセキュリティに439億ドルを賭けるが、大半の企業はマイクロソフト、OpenAI、Anthropicに頼っている</span><br><span class="rel-m">VentureBeat　登録 2026-12-18</span></span></a><a class="rel" href="article-336.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">OpenAIのGPT-6 Cyber、大量トラフィック下でスクリプト型エクスプロイトを止めたNGINXの脆弱性の悪用に成功</span><br><span class="rel-m">VentureBeat　登録 2026-12-17</span></span></a><a class="rel" href="article-338.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">グーグル、Gemini Titaniumを発表――48時間で重大な脆弱性100件超を発見したサイバーセキュリティAIモデル</span><br><span class="rel-m">VentureBeat　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/security/vercel-still-showed-three-passing-security-audits-for-an-ai-agent-skill-nearly-five-hours-after-malware-was-added">https://venturebeat.com/security/vercel-still-showed-three-passing-security-audits-for-an-ai-agent-skill-nearly-five-hours-after-malware-was-added</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
