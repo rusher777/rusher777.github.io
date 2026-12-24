@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>世界をアニメーション化する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>世界をアニメーション化する</h1>
+<p class="title-en">Animating worlds</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-24</span><span>原文 2026-12-23</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/501.jpg" alt="世界をアニメーション化する">
+<button class="fav-btn fav-btn-text" type="button" data-id="501" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>GPT-Adaはコードと専門3Dツールで登場人物・環境・カメラの動きを生成し、各要素を独立して編集できるため、制作中も判断の見直しや実験が可能である。</li><li>物理シミュレーションの具体例として、スカーフの布の反応、900万格子セルでの気泡の動き、0.14ミリメートル解像度での重力・表面張力、1,200万本超の光路による稲妻の描画などが示された。</li><li>OpenAI Voyagerを通じて一部の企業・研究機関に早期アクセスを提供し、対話や手作業での編集、音響の調整まで含め、個人や小規模チームの制作を支援する可能性を探っている。</li></ul>
+<p>私たちは、アーティストが最も先進的なモデルを使い、完全に編集可能なアニメーションを作る方法について、より詳しいプレビューを公開する。より知的なモデルを構築することに私たちが最も期待するのは、より多くの人が美しいものを作れるよう支援できる可能性である。コーディングとツール利用の進歩により、これらのモデルは世界全体を構築し、アニメーション化できるようになった。同時に、アーティストは場面の照明から登場人物の笑顔のタイミングまで、あらゆる要素を精密に制御できる。</p>
+<p>私たちは OpenAI Voyager を通じて、一部の企業と研究機関に対し、これらの最も先進的な人工知能（AI）能力への早期アクセスを提供している。</p>
+<p>このプログラムの最初のモデルの一つが GPT-Ada である。GPT-Ada はコードを書き、専門的な三次元（3D）ツールを使って、アニメーション映画を構成する登場人物、環境、カメラの動きを作ることができるモデルである。アーティストはこれらの要素をそれぞれ独立して編集できる。そのため、制作の全過程を通じて創造上の判断を見直し、異なる方向性を試し、残したい場面の細部を保持できる。</p>
+<p>冒頭の映画とそれに続く事例は、アーティストが私たちのモデルをアニメーションにどう使えるかを示す最初の紹介である。各事例は創造過程の異なる側面を探る。詳細な環境の構築や登場人物のアニメーションから、構図、照明、カメラの動きの実験までが含まれる。</p>
+<p>アニメーションの世界を構築するには、物体がどう動き、光が異なる素材とどう相互作用し、場面の一部における変化が周囲のすべてにどう影響するかについて推論する必要がある。私たちのモデルは、コードを使ってこれらの相互作用をシミュレーションできる。</p>
+<p>同じ基盤となる3Dの世界は、他の創造的なプロジェクトにも応用できる。例えばゲーム開発では、私たちは GPT-Ada を使ってアニメーション映画の世界をプレイ可能なゲームに変えた。これにより、プレイヤーは元の物語を超えて、環境を自由に探索し、登場人物と交流できる。</p>
+<h2>演出例：市場の屋台から山羊の角へ赤いスカーフを運ぶ</h2>
+<h3>1.</h3>
+<p>```26 def draw(s,times):27     p,q = map(cloth,times)28     n,m = normals(p),normals(q)29     s.mesh(p,TRI,mat,end=q,normal=n,normal_end=m,uv=UV)```</p>
+<h3>2. カメラ</h3>
+<p>shot.py</p>
+<p>```208 def eye(t):210     at = _boom(t)211     az, el = np.radians(_head(t))215     focal = _zoom(t) / 36.```</p>
+<h3>3. イカット柄</h3>
+<p>scarf/costume.py</p>
+<p>```9 def scarf(s):10     color, feature = ikat.swatch()```</p>
+<p>GPT-Ada はスカーフに作用する力を振り付け、物理シミュレーションがその旅の全過程を通じて布がどう反応するかを解き明かした。スカーフが山羊の角に引っかかる瞬間でさえ、同じ連続したシミュレーションの中で起きる。</p>
+<h2>演出例：手すりをたどって氷の下の都市へ降りる</h2>
+<h3>1. 手すり</h3>
+<p>shot/rail.cpp</p>
+<p>```440 barrier(r,in);441 barrier(r,out);```</p>
+<h3>2. プラットフォーム</h3>
+<p>shot/station.cpp</p>
+<p>```395 Station kit(s);396 kit.build(Build(a),portSign(s));397 a.finish(s).place(s,translate({-17,14,268})<em>rotateZ(8</em>deg));```</p>
+<h3>3. カメラ</h3>
+<p>camera.py</p>
+<p>```196 lens = zoom_at(t) * breathing200 return Camera(track(t), rotation,201               lens=lens, aperture=lens/5., inv_focus=focus)```</p>
+<h3>4. 氷の壁</h3>
+<p>shot/ice.cpp</p>
+<p>```15 return scene.add(Material{16     .inside=Medium::ice, .shader=Shader::wall17 });```</p>
+<p>GPT-Ada は900万個の格子セルにわたって水中の流れをシミュレーションし、昇降機の後流の中で気泡がどう動くかを計算した。また、ガラス窓の両面で光がどう屈折し、反射するかも追跡した。</p>
+<h2>演出例：一滴の露から始めて引きの画で雲の中の都市を明らかにする</h2>
+<h3>1. 葉身</h3>
+<p>dew/macro.py</p>
+<p>```27 hem.tailor(leaf,mark)28 v = Varnish(leaf,mark)29 p,rel,n,tris = blade.mesh(leaf)```</p>
+<h3>2. 焦点</h3>
+<p>world/glide.py</p>
+<p>```117 def camera(t):119     D = focus(t)123     return Camera.lens(position(t), basis, mm=mm, focus=1/D, fstop=mm/aperture)```</p>
+<h3>3. 水滴</h3>
+<p>dew/skin.py</p>
+<p>```202 M = poise.matrix(poise.times)203 for i,s in enumerate(take):204     s.place(B,f&#x27;meniscus{i}&#x27;,M,poise.times)```</p>
+<p>雨滴が離れる瞬間を捉えるため、このモデルは0.14ミリメートルの解像度で重力と表面張力をシミュレーションした。風が葉のしなり具合に与える影響まで考慮した。</p>
+<h2>演出例：さびゆく機械の中に2羽の鳥が巣を作る場所を与える</h2>
+<h3>1. ハウジング（外装部）</h3>
+<p>refuge/mech/collar.py</p>
+<p>```80 # The cassette. Hard plane underneath to mount to84 case = g.plate(body, .171, .019, rounding=.038,pitch=.060)```</p>
+<h3>2. 締結具</h3>
+<p>refuge/mech/collar.py</p>
+<p>```128 foot.add(g.lathe(shoulder,rounding=.0008,segments=38), &#x27;ore&#x27;)129 foot.bolts([[0,0,.039]], .026, &quot;zinc&quot;)```</p>
+<h3>3. 雨滴</h3>
+<p>refuge/rain.py</p>
+<p>```23 Bolt = np.array([-.61755, -.89157, .5585])84 def _center(h, x, y):85     return Bolt + np.array([x, y, -h])*.001```</p>
+<p>GPT-Ada は巣の材料を、シミュレーションされた4種類の繊維にわたって可視化できた。各繊維はそれぞれ固有の剛性と空気抵抗を持つ。</p>
+<h2>演出例：宇宙ステーションを木星の雲の中へ落下させる</h2>
+<h3>1. ステーションの車輪</h3>
+<p>fall/station.py</p>
+<p>```35 b = Builder(stock)36 b.install(wheel.ring)37 self.hoop = b.group()```</p>
+<h3>2. スポーク</h3>
+<p>fall/station.py</p>
+<p>```39 b = Builder(stock)40 b.install(hub.rotor)41 self.spokes = bend.spokes(b.group())```</p>
+<h3>3. 帆</h3>
+<p>fall/station.py</p>
+<p>```68 self.chassis.add(g,t0,t1)69 for i in range(3):70     g.place(self.sails.wing(i,t0,t1))```</p>
+<h3>4. 大気</h3>
+<p>fall/production.py</p>
+<p>```80 self.station = station.Station()82 self.planet = atmos.create(device,quality.bake,palette.air,palette.pigments)```</p>
+<p>GPT-Ada は1,200万本を超えるシミュレーションされた光の経路を計算し、稲妻が雲をどう照らしたかを描画した。このモデルはまた、帆が外れた瞬間の帆の速度と回転を計算し、帆がどう転落するかをシミュレーションした。</p>
+<p>アーティストは、場面が形作られていく過程で GPT-Ada とやり取りを重ねることができる。視覚的なデザインを入力し、考えていることを説明し、結果を確認し、追加のプロンプトを通じて個々の細部を磨き上げることができる。</p>
+<p>あるアニメーションでは、私たちは GPT-Ada に恐竜の視点から世界を想像するよう求めた。そこから、照明、天候、カメラアングル、さらには恐竜の外見の変更までを探った。アーティストは対話を通じて同じ場面を磨き続けることもできれば、引き継いで手作業で編集することもできる。</p>
+<p>場面で何が起きているかを推論する同じ能力は音にも及ぶ。画面上の動作に効果音を合わせることに役立ち、各動作のタイミングと物理にまで及ぶ。アーティストはプロンプトを使って異なる音を試し、その後、個々の細部を手作業で微調整できる。</p>
+<p>アニメーターは当初からこの研究の形作りに協力し、私たちのモデルがどこで役立ち、どこで不十分かを示してきた。</p>
+<p>私たちはこの研究を続ける中で、これらの能力が、個人のアーティストや小規模なチームが以前は手の届かなかったプロジェクトに取り組むことをどう助けられるか、そしてアーティストに制作の全過程を通じて実験するより大きな自由をどう与えられるかを理解したいと考えている。</p>
+<p>私たちは OpenAI Voyager を通じて、これらの能力を私たちと共に探り、形作ることに関心を持つパートナーと、この取り組みを続けている。私たちの最新モデルがアニメーションと映画におけるあなたの仕事をどう支援できるかを探ることに関心がある場合は、ぜひ連絡してほしい。</p>
+<p>※原文ページに複数回表示された「The film couldn&#x27;t load.（映画を読み込めませんでした）」は、動画読み込みに関するページ上の表示であり、本文ではないため訳出していない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-480.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">OpenAIのセーフティケースへのアプローチに関する最新情報</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-477.html"><img src="images/477.jpg" alt="" loading="lazy"><span><span class="rel-t">金融サービス向けの新しいChatGPT、GPT-6.3 Astraでさらに賢く</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-459.html"><img src="images/459.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI Voyagerの紹介</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a><a class="rel" href="article-458.html"><img src="images/458.jpg" alt="" loading="lazy"><span><span class="rel-t">GPT-6.2 CyberとDaybreakにおけるサイバークリティカルモデルを紹介</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/animating-worlds/">https://openai.com/index/animating-worlds/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
