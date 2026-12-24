@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>国境での死の真相を連邦監視映像は明らかにできるはずだった。しかし地元捜査官はそれを見ることがない</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>国境での死の真相を連邦監視映像は明らかにできるはずだった。しかし地元捜査官はそれを見ることがない</h1>
+<p class="title-en">Federal surveillance video could reveal the truth about border deaths. But local investigators don&#x27;t see it.</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-24</span><span>原文 2026-12-23</span><span></span><span>Artificial intelligence</span></div>
+<img class="hero" src="images/484.jpg" alt="国境での死の真相を連邦監視映像は明らかにできるはずだった。しかし地元捜査官はそれを見ることがない">
+<button class="fav-btn fav-btn-text" type="button" data-id="484" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>国境沿いの800を超える監視塔の近くで過去10年に1,000人を超える移民が死亡したが、100件を超える検視報告のいずれにも監視塔映像の確認記録はなかった。</li><li>テキサス州の9か所の保安官事務所を含む各地の地元機関は、死亡捜査で連邦監視映像を要請した事例を特定できず、一部は塔の存在自体を知らなかった。</li><li>塔の最大30％の故障、AIカメラの死角、30日間の映像保存期間といった技術・運用上の制約も、映像が存在しない、あるいは失われる可能性を生んでいる。</li></ul>
+<p>息子Edsonの死の後、Armando Ramírezはサンディエゴ郡検視局（San Diego County Medical Examiner&#x27;s Office）から電話を受けた。電話口の捜査官はRamírezに、検視の結果を順に説明した。</p>
+<p>Ramírezは、息子Edsonが2022年9月に徒歩で米国とメキシコの国境を越えたこと、国境警備隊（Border Patrol）の隊員が米国内で彼の遺体を発見したこと、そして遺体の取り扱いの責任が地元の法執行機関に移ったことを知っていた。検視では、死因は高体温症と結論づけられた。</p>
+<p>Edsonの死について行われた捜査は、ここまでだった。「目を閉じて彼らを信頼していた」とRamírezは言う。</p>
+<p>地元当局は、息子の遺体が発見された場所が、米国政府が運用する強力な監視カメラの視界に明瞭に入る場所であることに、一度も触れなかったと彼は言う。</p>
+<hr>
+<p><em>本記事は、MIT Technology ReviewとTimes of San Diegoによる共同企画「Dying on Camera」の一部である。両報道機関の記者は過去1年にわたり、国境監視技術の失敗を検証し、国境地帯で命を落とす人々の物語を掘り起こしてきた。</em></p>
+<hr>
+<p>監視機器を積み重ねた塔が、28歳のEdson Ramírez Medinaが死亡した地点を直接見通せる丘の上に、1マイル未満の距離で立っている。同様の塔は数百基が、米国とメキシコの国境沿いの地形の多くを見渡している。そして毎年、移民がその監視範囲内で死亡している。その数は過去10年で1,000人を超え、過去4年間ではカリフォルニア州だけで130人を超える。</p>
+<p>近くの塔から得られる映像があれば、多くの疑問に答えが得られる可能性がある。犯罪が行われたかどうかを明らかにし、引き取り手のない遺体の身元を特定し、愛する人に何が起きたのか分からないままにされている家族に区切りをもたらすことができる。地元当局が一貫して映像を確認していれば、である。</p>
+<p>しかし当局はそうしていない。Times of San DiegoとMIT Technology Reviewの調査で明らかになった。</p>
+<p>南カリフォルニアでは、国境沿いの地元警察機関は、死亡捜査では他の監視映像は日常的に確認するが、国境の塔からの映像を見ることはめったに、あるいはまったくないと述べた。一度も要請したことがないと述べた機関もあった。近年、カメラの近くで死亡した移民100人超について検視報告を調べたところ、監視塔の映像を確認したことを示す報告は1件もなかった。</p>
+<p>国境の他の地域でも、状況はほぼ同じである。アリゾナ州で移民の死亡の大半を扱う事務所の検視官は、そのような映像を入手したことは一度もないと述べた。テキサス州の9か所の保安官事務所は、合わせて米国とメキシコの国境の5分の1を超える範囲を占める郡を代表しているが、カメラの近くで数百件の死亡が発生したにもかかわらず、死亡捜査の際に国境警備隊に映像を要請した事例を特定できなかった。</p>
+<p>すべての事例で映像が存在するとは限らない。カメラが故障していたり、特定の区域を監視しないよう設定されていたりする場合がある。カメラが死亡の様子を捉えたとしても、地元当局がそのような映像の存在を知らない場合や、それを管理する連邦当局者が映像を公開できない、あるいは公開を望まない場合がある。</p>
+<p>理由が何であれ、結果として、他の死亡捜査では典型的な映像の確認が行われない。外傷や不正行為の兆候がある事例でも同様である。</p>
+<p>「法執行機関の捜査手法として、これより基本的なことがあるだろうか」と、公民権団体Public Counselの上級特別顧問Mark Rosenbaumは言う。</p>
+<p>2,000マイルに及ぶ米国とメキシコの国境沿いに配備された800を超える塔は、長距離レンズ、光学センサー、人工知能（AI）による追跡機器を組み合わせて装備し、国境監視への数十億ドル規模の公的投資を象徴している。これらの塔は国境の数百マイルを監視し、米国の主要都市の広い範囲も含む。</p>
+<p>しかし移民が死亡すると、まるで塔が存在しないかのようである。</p>
+<p>「あのカメラは、人の役に立たないのであれば、何のためにそこにあるのか」と、サンディエゴを拠点とする捜索グループのリーダーCesar Ortigozaは言う。</p>
+<h3>裸の遺体、不審な死。カメラは起きたことを見ていた可能性がある</h3>
+<p>国境では、活動家グループ、ハイカー、ハンター、そして国境警備隊員自身によって人間の遺体が発見される。しかし遺体が発見された後の、何が起きたのかの捜査は、通常は地元の法執行機関と検視官の仕事となる。</p>
+<p>この仕事の一部は、犯罪が死につながった可能性があるかどうかを判断することである。そして遺体自体が残す手がかりは、しばしば曖昧である。記録によれば、カメラの近くで死亡した人々の中には、半分埋められたり、焼け焦げたり、裸であったり、負傷していたり、手足を失っていたりした状態で発見された人々がいた。</p>
+<p>そのような遺体の1つは、2022年4月26日に発見された。国境警備隊員は、サンディエゴの南端にあるティフアナ川（Tijuana River）の氾濫原を横切って移民の集団を追跡した。そこは、野鳥保護区とふれあい動物園に挟まれた湿地帯が広がる場所である。隊員が追跡する中で、岸から約20ヤード離れた川の中に浮かぶ遺体に気づいた。</p>
+<p>水から引き揚げられた女性は、20代前半と推定された。彼女は裸で、額に裂傷があった。</p>
+<p>検視報告では、彼女は「人種不明、婚姻状況と居住地が不明の身元不明の女性」と記載されている。文書上の彼女の名前はJane Doeとなった。</p>
+<p>報告によれば、検視官の捜査官がサンディエゴ警察（San Diego Police Department）の殺人捜査官に連絡したが、殺人捜査官はこの事件への関与を辞退した。</p>
+<p>質問への回答で、同警察のJoel Tien刑事巡査部長は、「検視官の捜査官は現場の警察官に、不正行為は疑われていないと伝えた。その場合、その時点ではそれ以上の調査は行われなかった」と述べた。</p>
+<p>副検視官のGreg Pizarroは、裂傷について「外傷の結果である可能性がある」と書いたが、後には「明らかな明白な外傷や不正行為の証拠はない」と書いた。</p>
+<p>18ページに及ぶ検視官の報告は、彼女の遺体が発見された地点を見渡せる複数の連邦監視塔について一切触れていない。それぞれ1マイル離れた場所に設置された2基の塔は、数マイル先まで見渡すことができ、川を直接見下ろすことができる。そして、彼女の遺体が発見される数日前に撮影された衛星画像には、約1マイル離れた尾根のすぐ向こう側に、新しいAI対応の塔が設置されたことが写っている。ただし、そのカメラが直接見通せたかどうかは不明である。</p>
+<p>カリフォルニア州の国境沿いの2郡で、2022年から2025年にかけてカメラの近くで死亡した移民に関する100件を超える検視官の報告を精査したところ、死因が不明であった事例、捜査官が殺人の可能性について論じていた事例、あるいは外傷の兆候を記録していた事例が少なくとも9件あった。しかしこれらのうち8件では、地元の法執行機関は連邦カメラの映像を要請しなかったと述べた。</p>
+<p>「サンディエゴ郡保安官事務所（SDSO）が死亡捜査に関連して国境警備隊の監視塔の監視映像を要請した事例を、私たちは把握していない」と、サンディエゴ郡保安官事務所の殺人部門の警部補Juan Marquezは質問への回答で書いた。</p>
+<p>サンディエゴ警察は、近年、国境警備隊のカメラの映像を確認したことがあると述べたが、その映像が監視塔からのものであったかどうか、あるいはその問い合わせが移民の死亡に関連していたかどうかは確認できなかった。塔の近くで市域内において発見された遺体に関する検視官の報告は、監視映像について触れていない。</p>
+<p>インペリアル郡保安官事務所（Imperial County Sheriff&#x27;s Office）は、塔の近くで死亡した移民のどの事例でも、監視映像は要請されなかったと述べた。</p>
+<p>「死亡捜査の一環として、国境警備隊の監視塔の映像を当署が要請した事例は思い出せない」と、カレクシコ警察（Calexico Police Department）のArmando Orozco署長は書いた。</p>
+<p>他の地域の法執行機関も、同様の対応を説明した。テキサス州の国境沿いの9か所の保安官事務所は、映像を要請したことがある時期を挙げることができなかったと述べた。一部の事務所は塔の存在を知らなかったり、データ入手の手続きが過度に煩雑だと考えたりしていた。他の国境沿いの5郡は回答しなかった。</p>
+<p>テキサス州の国境沿いのある保安官は、連邦の塔から映像を入手しようとして失敗した。バルベルデ郡（Val Verde County）の保安官Joe Frank Martínezは、2022年にリオグランデ川（Rio Grande）で溺死した父親と2歳の娘の死亡を担当した。現場は、国境警備隊が以前に川沿いで人命救助に役立ったと評価していた種類の監視カメラ3台から明瞭に見える場所であった。彼は、国境警備隊員がその出来事はカメラに捉えられたと話すのを耳にさえした。</p>
+<p>Martínezは、カメラが何かを見ていたかどうかを知りたかった。「当時は、遺体が次々に上がってきていた」と彼は言った。映像は役に立つはずだったと彼は言った。「実際に何が起きたのかを見るためだ。誰かが彼の頭を殴って投げ込んだりしていないかを確認するためだ」。彼は、要請に応えて国境警備隊が映像を送ってきたことは一度もなかったと言う。税関・国境警備局（Customs and Border Protection、CBP）は、この出来事に関する質問に回答しなかった。</p>
+<p>遺体が長期間発見されないままである場合、それは移民の遺体ではしばしばあることだが、不正行為があったかどうかを判断することも難しくなる。捜査官が骨格しか発見できない場合、骨折は明らかかもしれないが、他の傷はそうではない場合がある。</p>
+<p>「骨格に影響しない傷は数多く起こり得る」と、アリゾナ州ピマ郡検視局（Pima County Office of the Medical Examiner）で行方不明者の身元特定に取り組むCaitlin Vogelsbergは言う。カメラはより多くの証拠を提供できる可能性がある。</p>
+<p>公民権団体Public CounselのRosenbaumにとって、移民の死亡事例で基本的な捜査手順さえ踏まないことは、それ自体が差別の一形態である。「人種プロファイリングは、誰を逮捕するかだけではない。誰を逮捕しないか、そしてどの事件を捜査するかでもある」と彼は言う。</p>
+<p>「誰かが死亡したり危害を受けたりした場合、警察は捜査すべきであり、死因を理解し、正義と責任追及が確保されるよう最善を尽くすべきだ」とサンディエゴ市議会議員のSean Elo-Riveraは言い、警察は「それらの死を、米国市民であると知っている誰かの死と異なる扱いをしてはならない」と付け加えた。</p>
+<p>監視塔の映像は、犯罪の可能性を排除する助けにもなり得る。</p>
+<p>2025年9月にサンディエゴ郊外で死亡したメキシコ出身の30歳の移民Graciela Gómez Hernándezの遺体を当局が回収した際、彼女の遺体は裸で発見された。彼女の衣服は近くの山積みの状態で残されていた。</p>
+<p>しかし、彼女が自分で衣服を脱いだのかどうかを知る方法はなかった。脱水によるせん妄の一般的な症状である。あるいは他の誰かが関与したのかも分からなかった。彼女の姉Irmaによれば、Gracielaが死亡する直前に音声メモを送った際、背景で男性の声が聞こえたという。</p>
+<p>彼女が発見された時点までに、遺体は腐敗していた。検視官は、検査に十分な組織が残っておらず、死因を「不詳」と判定したと書いた。</p>
+<p>Gómez Hernándezが死亡した地点からは、国境警備隊の監視塔が見え、1マイル未満離れた丘の上からその一帯を見渡しているにもかかわらず、彼女の検視報告には、地元捜査官が塔の映像を要請したり確認したりしたことは示されていない。</p>
+<p>「姉の死が本当に捜査されたのかどうかという疑問が残った」とIrmaは言う。</p>
+<p>彼女は、映像を見ることで、姉がどのように死亡したかだけでなく、誰かを訴追できるかどうかを判断する助けにもなると考えている。</p>
+<p>「カメラが起きたことのすべてを記録していた可能性があり、捜査してもらいたかった。そうすれば、彼女がどのように死亡したのかという疑問が残らずに済んだはずだ」とIrmaは言う。</p>
+<h3>人々は行方不明になり、遺体は身元不明のままである。カメラは起きたことを明らかにできる可能性がある</h3>
+<p>2023年1月、国境警備隊員はカリフォルニア州テカテ（Tecate）の郊外で、国境の壁を見下ろす尾根で遺体を発見した。「故人は山腹で、頭を茂みの下にした仰向けの姿勢で発見された」と検視捜査官Alysia Houghは書いた。</p>
+<p>Houghは、男性が着ていた複数のジャケットとズボンのすべてのポケットを確認したにもかかわらず、身元を示すものは何も発見されなかったと記録した。それらはすべて最近の雨でびしょ濡れになっていた。</p>
+<p>死因は「不詳」と記載され、遺体は身元が特定されることはなかった。AI対応の監視塔が、隣接する丘の上にわずか0.5マイル離れて設置されている。しかし検視官の報告は、当局が塔の映像を見せてほしいと求めたことに一切触れていない。</p>
+<p>サンディエゴ郡検視局は、監視塔の映像に関する質問に回答しなかった。</p>
+<p>テカテ郊外で発見された男性は、過去10年間に全国の国境沿いで監視カメラの近くで死亡し、公式記録で身元不明のままである350人を超える人々の1人である。</p>
+<p>これらの事件の解決を担う法医学人類学者は、監視カメラの映像やデータにアクセスできれば、真相が明らかになる可能性があると言う。</p>
+<p>ピマ郡検視局のVogelsbergは、人が死亡してから時間が経っている場合、手がかりがほとんどないことが多い。「多くの場合、状況の手がかりは自然環境によって隠されてしまうことがある」と彼女は言う。「Tシャツに何かがあったかもしれないが、今はぼろぼろになっている」。そのため、移民支援団体に誰かが行方不明として報告されていないか尋ねる際に、具体的に伝えることが難しくなる。</p>
+<p>激しく腐敗した遺体の場合、監視映像は衣服、動き、さらには顔といった詳細を提供し、国境で発見された遺体と行方不明者を照合する助けになり得る。</p>
+<p>映像は、Vogelsbergが事件を捜査する際に抱く無数の疑問に答えることができる。「5人の集団の中にいたのか。1人でいたのか。逃げているように見えたのか」。</p>
+<p>Vogelsbergによれば、彼女の事務所は死亡捜査の際、国境警備隊に頻繁に情報提供を求める。たとえばDNAサンプルの照合が取れた場合、彼女はその人物の国籍や機関が持つ他の情報について機関に尋ね、どの領事館に連絡すべきかを知る。しかし、国境警備隊とのやり取りの中で、監視映像が要請できる資源として話題に上ったことは一度もなかった。彼女は、今後は要請するつもりだと言う。共有のための手順があるかどうか確信が持てなくてもである。</p>
+<p>親族は、行方不明の愛する人が国境を越えようと計画していたおおよその場所、さらには正確な日付と時刻さえ知っていることが多い。しかし彼らは、その情報を行動に移すことに苦労する場合がある。映像は、それらの人々がどこを移動したかを示し、死亡した場合に遺体の発見場所を特定する助けになり得る。</p>
+<p>「国境警備隊に電話すると、領事館に電話するよう言われる」と、サンディエゴを拠点とする捜索グループのリーダーRafael Larraenzaは言う。「そして領事館に電話すると、応答しなかったり、助けると言いながら助けなかったりする」。</p>
+<p>質問への回答で、サンディエゴのメキシコ領事館の広報担当者は、行方不明者の報告は、その機関が行方不明者を拘束していないか確認するために国境警備隊に転送され、関係する検視局と地元の病院にも転送されると述べた。「監視映像を受け取ったことも、要請したことも一度もない」と広報担当者は述べた。</p>
+<p>「腐敗の段階で発見する人々が数多くいて、完全に誰か分からなくなっているため、本当に悲しい光景だ」と捜索グループのリーダーOrtigozaは言う。「塔は機能していると思うが、彼ら（国境警備隊員）は効果的な方法でそれを使っていない」。</p>
+<h3>カメラは隊員に情報を与えるはずである。現実はそれほど明確ではない</h3>
+<p>カメラを備えた塔が誰かの死亡した区域を監視していたとしても、役立つ可能性のある映像が入手できるとは限らない。</p>
+<p>両報道機関による以前の調査では、「仮想の壁（virtual wall）」の背後にある技術に関するいくつかの問題が明らかになった。その中には、少なくとも1つの塔のシステムで、最大で30％の塔が故障していたという報告も含まれていた。塔が機能している場合でも、あらゆる方向を常時見たり記録したりしているわけではない。</p>
+<p>カリフォルニア州のテクノロジー企業Andurilが提供する高度なAI搭載カメラは、内部アルゴリズムがカメラに見るよう指示したものだけを見る。以前の利用者はこのシステムに欠陥があると説明し、人を牛と誤認したり、出来事全体を捉えられなかったりすることがあると報告した。</p>
+<p>国境警備隊は、AI駆動カメラの視野内の特定の区域を立ち入り禁止区域として指定できる。これは、プライバシーの理由から、システムにそこを見ないよう本質的に指示することである（近くの学校や牧場が監視されたくない場合など）。</p>
+<p>このことは、一部の移民の死亡の映像が存在しない可能性を提起する。</p>
+<p>2023年11月、サンディエゴのLas Americas Premium Outletsの近くで堆積物を除去していた作業班が、ティフアナ川で別の遺体、部分的に白骨化した男性の遺体を発見した。</p>
+<p>到着した検視官の捜査官は、男性の「頭蓋骨が断片化していた」こと、上半身の骨に「焼け焦げ」の兆候があったことを記録し、この事件を「既知の、あるいは疑われる殺人」と分類した。捜査官は警察と話したが、警察によれば殺人捜査官は現場への出動も検視への立ち会いも辞退した。</p>
+<p>サンディエゴ警察のJoel Tien刑事巡査部長は両報道機関に、彼の部門は近くの塔から映像を入手することについて「問い合わせを行った」が、「問題の区域はCBPのカメラで捉えられていなかった」と語った。国土安全保障省（Department of Homeland Security）は、映像に関する警察の要請についての質問に回答しなかった。</p>
+<p>映像が捉えられた場合でも、具体的に何が保持され、どのくらいの期間保持されるのかは明確ではない。政府のプライバシー文書によれば、Anduril製の最新のAI対応塔の記録は、より長期間の保持を必要とする捜査が開始されない限り、30日間保持される。しかし、最近退職したCBP職員によれば、遺体を発見してもそのような捜査は開始されず、隊員はカメラが近くにあったかどうかを調査したり、可能性のある映像を保全したりすることもない。CBPは、他のカメラシステムからどのような映像が保存され、どのくらいの期間保持されるのかについての質問に回答しなかった。</p>
+<p>両報道機関とのやり取りで、Andurilと監視塔のもう1つの製造業者であるGeneral Dynamicsは、連邦政府が最終的に塔を管理し、それらが収集するデータを所有していると述べた。</p>
+<h3>息子は監視塔の近くで死亡した。父親は闇の中に置き去りにされた</h3>
+<p>Edson Ramírez Medinaがメキシコ西部の故郷の町を離れたとき、彼はカリフォルニアへ行き、イチゴ摘みの仕事を見つけ、メキシコに戻って家を建てるのに十分なお金を貯めることを計画していた。</p>
+<p>当初、米国への旅は予想どおりに進んだ。彼はメキシコの故郷からティフアナまで短い飛行機の旅をし、コンビニエンスストアで水のボトルと食料をリュックサックに詰めた。</p>
+<p>彼は国境を越える直前の午後7時ごろ、父親Armandoに電話した。</p>
+<p>国境の壁をよじ登った後、Edsonと他の数人の移民は夜通し歩き、サンディエゴの東にある岩だらけの山岳地帯を5マイルから6マイル進んだ。集団は案内人の後を追った。案内人は、1人当たり3,000ドルの費用で、移民をその地域を通して運び、国境警備隊による捕捉を逃れる手助けをした。</p>
+<p>午前8時ごろ、彼は父親に再び電話し、徒歩の移動は成功したと伝えた。集団は最初の目的地、湖のそばの湿地帯に到着していた。そこで彼らは、近くの高速道路に逃走用の車が現れるのを待つことになっていた。</p>
+<p>それが、Armando Ramírezが息子と話した最後の機会となった。</p>
+<p>午後4時までに、RamírezはEdsonが逮捕されたのではないかと疑い始めた。彼はEdsonの電話に繰り返し電話したが、応答はなかった。</p>
+<p>Ramírezは次に、保存していた電話番号に電話した。それは集団の中の他の移民の1人の番号であった。その男性は、Edsonが気を失い、車がようやく到着したとき、集団は彼を木の下に残していったと語った。</p>
+<p>国境警備隊員は、高速道路から800フィート離れたその地点を、2日後まで発見しなかった。その時点までに、Edsonの遺体は暑さの中で腐敗し始めていた。</p>
+<p>Ramírezは、息子の死が不審なものであったとは考えていない。しかし彼は、その日に何が起きたのかを今も知りたいと願っている。彼は、両報道機関とのインタビューまで、監視塔が息子の死亡した地点を観察できることを知らなかった。</p>
+<p>「当時そこにカメラがあるとは思わなかった」とRamírezは言った。「奇妙に感じる。なぜなら、向こう（米国）では、もっと権利があるはずだからだ。何も隠されていないはずだ」。</p>
+<p>AI対応の塔がその日、移民の集団を観察していたなら、Edsonの父親は、息子の死について聞かされた話を信じることができると知ることができたはずである。カメラは、草の中で数時間身を寄せ合い、車が現れるのを待つ男性たちの映像を捉えていたかもしれない。リュックサックを背負った男性たちの動きは、近くの隊員に送られる警報を引き起こしたはずである。</p>
+<p>塔は、Edsonが倒れた瞬間、集団が木の下に横たわる彼を置いて立ち去った瞬間、そして彼の体が静止した瞬間を捉えていたかもしれない。</p>
+<p>その映像が実際に捉えられたかどうか、そしてそのコピーが今も存在するかどうかは不明である。両報道機関は連邦当局者にその日の塔の映像を求めたが、回答を受けていない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-483.html"><img src="images/483.jpg" alt="" loading="lazy"><span><span class="rel-t">国境での死をめぐる調査の裏側にあるデータを見る</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-24</span></span></a><a class="rel" href="article-427.html"><img src="images/427.jpg" alt="" loading="lazy"><span><span class="rel-t">生物学者がAIとの「清算の時」の到来を予感する理由</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-22</span></span></a><a class="rel" href="article-313.html"><img src="images/313.jpg" alt="" loading="lazy"><span><span class="rel-t">ボットがインターネットを乗っ取った。データがそれを裏付けている</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-17</span></span></a><a class="rel" href="article-246.html"><img src="images/246.jpg" alt="" loading="lazy"><span><span class="rel-t">医師たちは自分のAIクローンを作り、時給500ドルを受け取っている</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/">https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
