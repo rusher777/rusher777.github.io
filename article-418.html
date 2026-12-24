@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>クリスマスに欲しいのは融通の利く対ドローン・システム</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>クリスマスに欲しいのは融通の利く対ドローン・システム</h1>
+<p class="title-en">All I Want for Christmas Is Fungible Counter Drone Systems</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-25</span><span>原文 2026-12-24</span><span>Benjamin Jensen</span><span>Cogs of War</span></div>
+<img class="hero" src="images/418.jpg" alt="クリスマスに欲しいのは融通の利く対ドローン・システム">
+<button class="fav-btn fav-btn-text" type="button" data-id="418" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>融通性の高い対ドローン・システムは複数任務・複数領域に転用でき、切替コストと取引コストを下げて費用対効果を高める</li><li>具体例としてCoyote、火砲のスマート対空弾化、レーザー誘導70mmロケット（VAMPIRE等）が挙げられる</li><li>脅威の変動が大きい遠征部隊は融通性を優先し、固定基地防御など変動の小さい任務では低コストの専用システムが適する</li></ul>
+<h2>クリスマスに欲しいのは融通の利く対ドローン・システム</h2>
+<p>著者：Benjamin Jensen</p>
+<p>掲載日：2026-12-24T04:00:45</p>
+<p>出典：https://warontherocks.com/cogs-of-war/all-i-want-for-christmas-is-fungible-counter-drone-systems/</p>
+<p>現在の態勢のままでは、米軍は<a href="https://thehill.com/policy/defense/5713637-lockheed-martin-quadruples-thaad/">1発1,200万ドルの迎撃弾</a>を無駄撃ちすることになる。たとえば、<a href="https://www.noradsanta.org/">NORADのサンタ追跡サイト</a>が、12頭のトナカイを従え、片道攻撃型ドローンを夜空にまき散らしながら接近する聖ニコラウスを追跡したときだ。</p>
+<p><a href="https://warontherocks.com/exploring-the-implications-of-precise-mass/">現代戦の現実は、精密火力を大量に運用する時代が到来し、その能力が拡散していることだ</a>。イランとその代理勢力からロシア、中国、北朝鮮に至る敵対勢力は、<a href="https://www.csis.org/analysis/art-swarming">無人システムの群れを使って米軍を攻撃できる</a>。巡航ミサイルや弾道ミサイルの斉射と組み合わせ、相手に複数の対応を同時に迫ることも多い。</p>
+<p>新たな斉射環境が生まれつつあり、コスト曲線の低価格帯を担う片道攻撃型ドローンへの対処に、新たな手段が必要となっている。この構造的な傾向は過去10年にわたって進んできたもので、今後さらに加速する見込みだ。2020年、アゼルバイジャンは徘徊型ドローンを無人偵察・攻撃機や遠隔操縦のAn-2複葉機の囮と組み合わせ、<a href="https://www.iiss.org/online-analysis/military-balance/2021/07/nagorno-karabakh-armed-uavs/">アルメニアの防空網を無力化した</a>。一方、<a href="https://www.twz.com/air/russias-new-geran-5k-pelargonia-heavy-warhead-jet-drone-reportedly-used-against-kherson-bridge">モスクワはゲラン5型片道攻撃ドローンを大量生産している</a>。未来はすでに到来しているのだ。ウクライナの戦闘地域では毎日、ドローン同士の戦闘が起き、その背後では砲撃や滑空爆弾による攻撃が地上部隊の機動を制約している。前方展開した米軍基地は、囮、電子攻撃、サイバー作戦、宇宙配備の情報支援を組み合わせたドローンの斉射を食い止めるのに苦慮している。</p>
+<p><a href="https://media.defense.gov/2026/Sep/08/2003992822/-1/-1/1/JOINT-INTERAGENCY-TASK-FORCE-401-2026-COUNTER-SMALL-UNMANNED-AIRCRAFT-SYSTEMS-QUICK-REFERENCE-GUIDE.PDF">合同省庁間タスクフォース401のような組織</a>や<a href="https://media.defense.gov/2026/Sep/30/2004009304/-1/-1/1/PROJECT-AGINCOURT-PATHWAY-TO-THE-AUTONOMOUS-WARFARE-COMMAND.PDF">プロジェクト・アジャンクール</a>による取り組みが加速しているにもかかわらず、米軍には、現代戦で機動的な縦深防御を実現するために必要な、大規模に配備できる手頃な対ドローン・システムが依然として不足している。片道攻撃型ドローンの大規模な斉射が目標に命中する確率を下げる手段がなければ、米軍の作戦上の到達力は損なわれ、機動もせいぜい困難になる。</p>
+<p>そこでサンタへ、ホリデーシーズンに向けた私の願いは、<a href="https://warontherocks.com/nato-after-next-from-interoperability-to-fungibility/">融通性の高い</a>対ドローン・システムだ。中心となる考え方は、複数の任務に転用でき、複数の領域から発射できるシステムが、選択肢の幅を広げるということだ。システムをさまざまな任務に組み込めれば、指揮官は部隊を防護し、敵を脅かす手段をより多く持てる。さらに、切替コストを抑えて<a href="https://www.jstor.org/stable/pdf/2298075.pdf">再配分の限界費用を下げ</a>、<a href="https://archive.org/details/natureoffirmorig0000unse">取引コストも削減できる</a>。したがって、あるシステムが高価に見えても、さまざまな任務で使えることを考慮すれば、実際には費用対効果に優れる場合がある。今年のクリスマスには、ツリーの下に三つの品を置いてほしい。ドローンを撃墜するドローン、ドローンを撃墜する火砲、そしてドローンを撃墜する安価なミサイルだ。</p>
+<p>これは、<a href="https://www.anduril.com/news/anduril-s-lattice-a-trusted-dual-use-commercial-and-military-platform-for-public-safety-security">専用のソフトウェア基盤</a>と結びついた低コスト・システムに偏重する、現在主流の考え方への異議申し立てでもある。そうしたソフトウェアは、統合されたネットワーク効果を得るための入口として売り込まれている。これまで対ドローン戦で重視されてきたのは、コスト曲線を有利な方向へ動かし、消耗戦におけるコスト交換比で優位に立つことだった。ドローンは安価で数も多く、敵部隊を攪乱する手段として、大規模な斉射が好まれている。その結果、低コストの迎撃手段を見つけ、独自ソフトウェアでドローン編隊全体をネットワーク化しようと競争が進んでいる。たとえば、<a href="https://droneintelligence.ai/companies/perennial-autonomy">元グーグル最高経営責任者のエリック・シュミットが支援する企業、ペレニアル・オートノミー</a>は、<a href="https://defensescoop.com/2026/05/19/pentagon-awards-500-million-contract-to-perennial-autonomy-for-counter-drone-systems/">ウクライナで製造したMerops迎撃ドローンを国防総省向けに改修する5億ドルの契約</a>を結んでいる。この契約に先立ち、イランがシャヘド片道攻撃型ドローンを使用したことを受け、<a href="https://www.defensedaily.com/army-bought-13000-merops-interceptors-after-iran-operations-began-driscoll-says/army/">米陸軍はMerops迎撃機を1機1万5,000ドルで1万3,000機購入していた</a>。</p>
+<p>しかし、融通性を考慮に入れると、切替コストと取引コストによって実際の費用はさらに膨らむ。切替コストとは、システムを別の任務に転用したり、ある供給元から別の供給元に切り替えたりするために必要な時間、費用、手間を指す。取引コストとは、部隊全体で個別のシステムを契約し、統合し、管理するためにかかる諸経費だ。たとえば、安価な運動エネルギー式迎撃システムに電子攻撃や情報収集など別の任務を担わせる場合、融通性が低ければ実際の費用は高くなる。元の専用ソフトウェア基盤以外のソフトウェアを使う際に追加負担が生じれば、問題はさらに深刻になる。こうした状況では切替コストと取引コストが高くなり、兵器システムの限界費用と限界便益の双方に影響する。言い換えれば、運用上の融通性が高ければ、10万ドルのシステムが1万ドルのシステムより費用対効果に優れることもある。</p>
+<p>これは、対ドローン分野では状況に応じて経済合理性の異なる選択が必要になることを示している。脅威の変動が大きく、攻勢と防勢を切り替えながら幅広い脅威に対処しなければならない部隊は、融通性の高いシステムを選ぶべきだ。つまり、海兵遠征部隊、空挺歩兵旅団、海軍任務部隊のような遠征部隊は、より融通性の高いシステムを求めるべきである。反対に、固定基地を攻撃する多数の低速ドローンへの対処など、防御に専念する任務のように脅威の変動幅が小さい環境では、融通性が低くても低コストのシステムを優先すべきだ。安価なドローンが必要なときもある。スイス・アーミーナイフのような多用途の装備が必要なときもある。安価な迎撃ドローンが必要な場合でさえ、複数のペイロードを搭載し、対応できる任務の幅を広げてはどうだろうか。</p>
+<p>サンタの「悪い子リスト」に載っていないなら、私が米軍に望むのは、融通性の高いスイス・アーミーナイフだ。米軍が直面する世界規模の脅威は、他のどの軍隊よりも幅広い。そこから、私のクリスマス・リストには三つの品が並ぶ。ドローンを撃墜するドローン、ドローンを撃墜する火砲、そしてドローンを撃墜するミサイルだ。</p>
+<p><a href="https://warontherocks.com/cogs-of-war-newsletter-sign-up/">ニュースレターに登録する</a></p>
+<p>##### <strong>ドローンでドローンを撃墜する</strong></p>
+<p>他のドローンへの対処に使う融通性の高いドローンは、別の任務も遂行できる能力を備えるべきだ。先に取り上げたMeropsのような、特定任務向けで融通性の低いドローン迎撃機とは異なり、切替コストが低くなければならない。つまり、部隊がペイロードを交換でき、異なる戦闘ネットワークに組み込むために兵站や運用手順を根本から変える必要がないということだ。</p>
+<p>たとえば、<a href="https://www.thomasnet.com/insights/raytheon-reusable-coyote-interceptor/">Coyoteを考えてみよう。Block 3NK型は、グループ1～3に分類されるドローンや、高速飛行・高高度飛行するドローンに対処できる</a>。高出力マイクロ波型なら、密集したドローンの群れにも対処できる。ロケットで加速し、タービンエンジンで推進するため、巡航ミサイルへの対処にも使える速度に達する。対ドローン任務以外にも、電子攻撃や情報収集など複数の任務に合わせて構成できる。回収も可能で、通常の運動エネルギー式迎撃兵器より費用対効果を高められる。</p>
+<p>Coyoteは陸上からも海上からも発射できる点も利点だ。2025年には、<a href="https://www.navalnews.com/naval-news/2026/04/mystery-u-s-navy-launcher-identified-as-upgraded-coyote-missile-launcher/">アーレイ・バーク級駆逐艦に正体不明の発射機が搭載された</a>との報道があった。これには、運動エネルギーで目標を撃破するBlock 2型と、<a href="https://www.defensedaily.com/rtxs-new-non-kinetic-coyote-variant-defeated-drone-swarms-at-recent-army-demo/army/">接近するドローンの群れを撃破するための非運動エネルギー型ペイロードを備えたBlock 3型</a>が含まれる。このシステムは、<a href="https://www.rtx.com/raytheon/what-we-do/integrated-air-and-missile-defense/kurfs">360度をカバーするKuバンド無線周波数センサー</a>と連接されており、約9マイル先までのドローンや、ロケット弾・砲弾・迫撃砲弾による攻撃への対処を支援する。陸上配備型・艦載型のシステムとの統合も可能だ。</p>
+<p>もう一つの例は、<a href="https://www.anduril.com/altius">Altius</a>に搭載できる、<a href="https://www.lockheedmartin.com/en-us/news/features/2021/Counter-Swarm-Technology-Combats-Threats-Evolving-at-the-Speed-of-Commercial-Innovation.html">ロッキード・マーティンの小型高出力マイクロ波ペイロードMORFIUS</a>だ。このシステムにより、<a href="https://migflug.com/afterburner/altius-700-black-hawk-rocket-launch-anduril-project-convergence-2026/">MH-60</a>や<a href="https://www.army.mil/article/291369/apache_helicopter_integrates_launched_effects_in_rapid_six_month_development_effort">AH-64</a>などの航空機や、<a href="https://www.twz.com/40606/the-army-is-testing-arming-its-light-tactical-vehicles-with-drones">超軽量戦術車両</a>から、融通性の高いドローンを発射できる。このプラットフォームは速度に制約があり、Coyoteより交戦できる目標数は少ないものの、幅広い任務に対応できる有力なシステムだ。</p>
+<p>##### <strong>火砲でドローンを撃墜する</strong></p>
+<p>昔ながらの火砲も、ドローンへの対処に使える。野戦砲から機械化車両の砲塔に搭載されたシステムまで、その用途は幅広い。<a href="https://www.northropgrumman.com/what-we-do/advanced-weapons/cannon-based-air-defense">ノースロップ・グラマンは、鋳造技術を活用して30mmから155mmまでの弾薬にデータリンクを組み込みやすくするシステムを持つ</a>。これにより、いわば無誘導弾を「スマート対空弾」に変えられる。この技術を使えば、<a href="https://www.defensenews.com/land/2021/08/10/us-army-orders-more-strykers-with-30mm-cannons-from-oshkosh/">ストライカー歩兵輸送車</a>や戦車からアーレイ・バーク級駆逐艦まで、費用対効果の高い対ドローン・システムにできる。駆逐艦の場合、射程20マイル超の5インチ砲と、約3マイル先まで有効な<a href="https://www.seaforces.org/wpnsys/SURFACE/MSI-Mk-38-Mod-4-RWS.htm">30mm Mk 38 Mod 4艦載機関砲システム</a>を組み合わせることで、二層構造のドローン防御を実現し、より有効な防空システムの弾薬を温存できる。</p>
+<p>この考え方は、戦場で容易に移動できる、よりモジュール化されたシステムにも当てはまる。<a href="https://www.northropgrumman.com/what-we-do/advanced-weapons/armament-systems/raid-hunter">Raid Hunterは搭載プラットフォームを問わない火砲システムで、飛行中に軌道を変えられる50mm弾を発射し、ドローンや巡航ミサイルを迎撃する確率を高める</a>。<a href="https://www.defensedaily.com/northrop-grumman-unveils-aion-as-competitor-to-replace-faad-c2-for-countering-drones/unmanned-systems/">接続されたセンサーで脅威を追跡するAiON指揮統制ソフトウェア</a>と組み合わせることもできる。接続するセンサーには、さまざまなレーダーを利用できる。このシステムはC-130で輸送でき、前方の設備が限られた拠点でも少人数で運用可能だ。</p>
+<p>航空機搭載の火砲も、ドローンを撃墜する手段となる。複数の国が、<a href="https://ahblicklive.com/en/video_share.php?id=277433&amp;u_id=DxM1smybyVAs5NcuGWY&amp;allowed_categories=0">AH-64攻撃ヘリコプターの30mmチェーンガンで片道攻撃型ドローンを撃墜する有効性</a>を実証している。<a href="https://militarnyi.com/en/news/drapatyi-ukraine-s-air-defense-f-16s-down-40-of-russian-shahed-jet-drones/">ウクライナ</a>や<a href="https://migflug.com/afterburner/romanian-f-16s-shoot-down-drone-black-sea-snake-island-december-2026/">ルーマニア</a>から<a href="https://www.youtube.com/shorts/nVBRrvk8Qqs">アラブ首長国連邦</a>に至る各国が、ドローンの波に対処するうえでF-16が有効であることを示してきた。</p>
+<p>標準的な火砲に対ドローン能力を付与するキットを整備することこそ、融通性の核心だ。地上戦闘の機動指揮官は、こうしたキットによって攻勢と防勢を柔軟に切り替えられる。また、海上の現代ミサイル戦で避けがたい弾薬搭載量の管理上の課題も緩和できる。艦艇の指揮官は火砲を通常の艦砲任務と対ドローン任務の両方に使い、垂直発射セルを打撃任務やより複雑な防御任務のために確保できる。複数のペイロードを組み合わせた攻撃ヘリや航空機は、層状防空任務を遂行した後、基地に戻ってペイロードを交換し、近接航空支援や航空阻止任務に就くことができる。</p>
+<p>##### <strong>ロケットでドローンを撃墜する</strong></p>
+<p>最後に、昔ながらのロケット兵器も（カクテルの「オールド・ファッションド」ではなく、ロケットの話だ）、ウクライナから中東まで、その有効性を示してきた。<a href="https://www.army-technology.com/projects/l3harris-vampire-multi-purpose-weapon-system-usa/">L3Harrisの車両非依存型モジュール式パレット搭載ISRロケット装備</a>は、VAMPIREの名でも知られ、レーザー誘導70mmロケットを中心とする可搬型の対ドローン・システムだ。火砲を用いる方式と同じく、近接信管と、より大きな戦闘ネットワークに接続できる単独操作者用のタブレット制御装置を使って、無誘導弾を事実上「スマート対空弾」に変える。<a href="https://en.wikipedia.org/wiki/Hydra_70">70mmロケットは1940年代後半から航空機搭載兵器の主力であり</a>、ベトナム戦争中には近接航空支援兵器として広く使われるようになった。このシステムを対ドローン任務に転用すれば、部隊は有効な近接航空支援兵器を維持しながら、現代の斉射の効果を抑える手段も得られる。</p>
+<p>L3Harrisのシステムは地上配備型だが、レーザー誘導ロケットを航空機に搭載する方法もある。これまでの試験やイランとの戦争では、<a href="https://www.twz.com/air/navy-mh-60-seahawk-shot-down-its-first-drone-during-red-sea-barrage">米軍のMH-60シーホーク・ヘリコプターがレーダーで目標を捕捉・追尾し、レーザー誘導ロケットで片道攻撃型ドローンを攻撃した</a>。<a href="https://www.twz.com/air/usmcs-old-f-a-18-hornets-to-get-drone-swatting-laser-guided-rockets">2026年の海兵隊航空計画は、この能力を既存のF/A-18にも広げることを掲げている</a>。さらに、<a href="https://www.twz.com/air/hunting-drones-from-sloppy-airstrips-is-general-atomics-future-vision-for-mojave">Mojave短距離離着陸型無人機</a>のような無人システムへの搭載も試みられている。</p>
+<p>課題は、レーザー誘導ロケットの射程が約4マイルと短いことを踏まえ、複数のセンサーを連接し、迎撃手段を目標へ誘導する戦闘ネットワークを構築することだ。具体的に言えば、<a href="https://drone-warfare.com/research/geran-5/">時速400マイルで飛行するジェット推進型の片道攻撃ドローンは、36秒で4マイル進む</a>。極めて応答性の高いシステムが必要となる。</p>
+<p>##### <strong>次の戦場</strong></p>
+<p>戦争は複雑な現象である。米国のような世界的大国は、いつ、どこで戦うことになるかを正確に知ることはできない。分かっているのは、いずれ戦闘に投入されるということだけだ。だからこそ、重要地形を確保し、敵の目標達成を阻み、新たな斉射環境のもとでエスカレーションのリスクを管理するための実効的な選択肢を備えておく必要がある。状況の変動幅は大きい。変化の激しい状況では、同じ装備を複数の任務に使える、融通性の高いシステムが最善の選択となる。</p>
+<p>さらに、<a href="https://armypubs.army.mil/ProductMaps/PubForm/Details.aspx?PUB_ID=1025593">現代戦では攻勢任務と防勢任務を同時に遂行する能力が求められ</a>、どちらの任務でもネットワーク化されたドローンの数は増え続ける。部隊が完全に攻勢一辺倒、あるいは防勢一辺倒となることはほとんどない。むしろ、重要地形の奪取から敵の行動阻止まで、任務の目的に照らして攻勢と防勢の比重を調整する。両者の重点を切り替える際の切替コストと取引コストが低いほど、柔軟性と機動の余地は大きくなる。教義上、これは相対的優位を確保することを意味する。</p>
+<p>したがって、融通性は現代戦で作戦テンポを生み出す決定的な要素となる。戦力設計や迅速な調達の取り組みでは、複数の任務を遂行できるシステムへの投資を最大限重視すべきだ。重要な区域を防御する陸軍師団は、Coyoteを組み合わせて対ドローン任務と情報収集・監視・偵察（ISR）任務の両方に用いると同時に、砲兵火力、火砲、70mmロケットを諸兵科連合機動に活用できるようにすべきである。同じ考え方は、水陸両用艦に乗艦する海兵遠征部隊にも当てはまる。海兵遠征部隊は、襲撃から、打撃任務やセンサー運用、航空機への給油・再武装を支える遠征拠点の設置まで、幅広い任務を担う。</p>
+<p>また、<a href="https://www.doctrine.af.mil/Portals/61/documents/Doctrine_Advisory/Point%20Defense%20Doctrine%20Advisory.pdf">点防御か区域防御かをめぐる軍種間の任務分担について、長年の政策を再考させる可能性もある</a>。<a href="https://www.nytimes.com/1956/11/27/archives/text-of-wilsons-memorandum-on-guided-missiles.html">1956年のウィルソン覚書</a>で、国防長官チャールズ・E・ウィルソンは、重要拠点を最大100マイルの範囲で防衛する地上配備型地対空ミサイルの開発・配備を、陸軍の主たる責任とした。一方、空軍には区域防空の一環として爆撃機を迎撃する任務を割り当てた。しかし、現代の斉射環境はこうした境界を曖昧にしている。<a href="https://www.twz.com/air/russias-new-geran-5k-pelargonia-heavy-warhead-jet-drone-reportedly-used-against-kherson-bridge">ジェット推進のゲラン5型片道攻撃ドローンは、射程600マイル超の巡航ミサイルに近い存在である</a>。一方、<a href="https://missilethreat.csis.org/missile/shahed-131-and-136/">シャヘド131はより低速で飛行するが、射程は400～600マイルに及ぶ</a>。その結果、米空軍や米海軍などの軍種は、ドローン防御に追加の資源を投じる必要がある。その投資効果を高めるには、システムに融通性を持たせ、他の任務にも活用できるようにするのが最善だ。空軍の場合、<a href="https://www.airuniversity.af.edu/Wild-Blue-Yonder/Article-Display/Article/4008841/agile-combat-employment-interoperability-and-integration/">分散配置された拠点を想定するアジャイル・コンバット・エンプロイメント（ACE）構想を支える</a>ため、C-130で輸送可能なRaid HunterやCoyoteのようなシステムへの投資が考えられる。</p>
+<p>海軍・海兵隊にとっては、艦艇を防御し、外国の港で再武装・燃料補給を行うとともに、重要な海上要衝で海上拒否作戦を支援できる、より強力な遠征部隊を検討することを意味する。そのためには、Raid HunterやCoyoteのようなシステムを導入し、海兵隊部隊向けの70mmロケット・キットを増強する必要がある。既存の部隊編成を大幅に見直すことも必要になるだろう。現在、海兵遠征軍1個当たり、低高度防空大隊は1個しかない。</p>
+<p>サンタクロースへ。クリスマスでも、この時期にあなたが祝う別の祝日でも、私が望むのは、現在の作戦環境に内在するリスクを低減する融通性の高いシステムだ。融通性を支える基盤、すなわち切替コストと取引コストの低さを損なうシステムには警戒すべきである。具体的には、他のシステムとの接続を制限する独自仕様のソフトウェアや、システムの量産・拡充を妨げる脆弱なサプライチェーンに、常に注意を払う必要がある。</p>
+<p><a href="https://warontherocks.com/how-to-contribute-to-cogs-of-war/">『Cogs of War』への寄稿について</a></p>
+<p>_ベンジャミン・ジェンセンは、_War on the Rocks_の看板ポッドキャストのエグゼクティブ・プロデューサー兼ホストである。また、戦略国際問題研究所（CSIS）のシニアフェローであり、米陸軍の予備役将校でもある。_</p>
+<p>画像：フレッド・ブラウン二等軍曹（<a href="https://www.dvidshub.net/image/8982902/coalition-forces-test-coyote-uas-base-defense-exercise-al-tanf-garrison">DVIDS</a>経由）。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-411.html"><img src="images/411.jpg" alt="" loading="lazy"><span><span class="rel-t">モジュラー航空機にモジュラー搭乗員を――空軍の人間・機械協働を先取りする</span><br><span class="rel-m">War on the Rocks　登録 2026-12-24</span></span></a><a class="rel" href="article-336.html"><img src="images/336.jpg" alt="" loading="lazy"><span><span class="rel-t">請負業者が管理するインフラの時代における軍の即応態勢</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-331.html"><img src="images/331.jpg" alt="" loading="lazy"><span><span class="rel-t">「数年ではなく30日」：人材訓練の所要期間を短縮する</span><br><span class="rel-m">War on the Rocks　登録 2026-12-18</span></span></a><a class="rel" href="article-289.html"><img src="images/289.jpg" alt="" loading="lazy"><span><span class="rel-t">リスクのパーフェクトストーム：ネオプライムの台頭と独立試験の後退</span><br><span class="rel-m">War on the Rocks　登録 2026-12-16</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/cogs-of-war/all-i-want-for-christmas-is-fungible-counter-drone-systems/">https://warontherocks.com/cogs-of-war/all-i-want-for-christmas-is-fungible-counter-drone-systems/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
