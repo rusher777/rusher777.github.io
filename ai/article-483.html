@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>国境での死をめぐる調査の裏側にあるデータを見る</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>国境での死をめぐる調査の裏側にあるデータを見る</h1>
+<p class="title-en">See the data behind our investigation of deaths at the border</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-24</span><span>原文 2026-12-23</span><span></span><span>Artificial intelligence</span></div>
+<img class="hero" src="images/483.jpg" alt="国境での死をめぐる調査の裏側にあるデータを見る">
+<button class="fav-btn fav-btn-text" type="button" data-id="483" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>MITテクノロジーレビューは、監視塔の記録と国境沿いで発見された遺体の場所に関するデータセットを公開した。</li><li>テキサス州の14か所の保安官事務所から得た4,000ページを超える文書により、公に記録されていなかった1,000件を超える死を分析できた。</li><li>公開された分析には、2015年以降に監視塔の範囲内で起きた既知のすべての死亡事例が、塔から遺体発見場所までの距離などの詳細とともに示されている。</li></ul>
+<p>米国で最も高度な監視技術の一部が米国とメキシコの国境を見張る場所で、なぜ人々が死んでいるのか。私たちの調査では、大量のデータを扱うことになった。MITテクノロジーレビューは今、そのデータを公開する。他の人々が分析し、その上に新たな知見を築けるようにするためだ。この情報は幅広い研究者にとって役立つと私たちは考える。遺体の身元確認に取り組む法医学人類学者や、移民政策に携わる人々も含まれる。</p>
+<p>私たちのデータセットには、監視塔に関する記録と、国境沿いで発見された人の遺体の場所に関する記録が含まれる。監視塔の記録は、電子フロンティア財団（EFF）のデータに由来する。私たちはEFFの記録を土台に、各塔の衛星画像を分析した。塔がいつ建設され、いつ移設され、あるいは撤去されたのかを特定するためだ。</p>
+<p>［この記事は「Dying on Camera（カメラの前で死ぬ）」の一部である。MITテクノロジーレビューとTimes of San Diegoによる共同企画だ。両報道機関の記者は過去1年間、国境監視技術の失敗を検証し、国境地帯で死ぬ人々の物語を掘り起こしてきた。］</p>
+<p>人々が国境を越える途中でどこで、いつ死んだのかを知るため、私たちは既存の団体が集めた記録に頼った。非営利団体No More Deathsや、アリゾナ州ピマ郡検視局などだ。ただし、一部の記録は私たち自身で請求した。私たちはテキサス州の14か所の異なる保安官事務所から、4,000ページを超える文書を受け取った。テキサス州は歴史的に、移民の死が過少に数えられてきた州だ。新たに請求した記録のおかげで、これまで公に記録されていなかった1,000件を超える死を分析できた。</p>
+<p>私たちは今、これらすべての記録に対する分析を公開する。その分析でMITテクノロジーレビューは、2015年以降に監視塔の範囲内で誰かが死んだ既知のすべての事例を地図上に示した。各事例の詳細も含まれる。塔から遺体が発見された場所までの距離や、その塔が個人の死亡場所を明確に見通せたと考えられるかどうかなどだ。この分析は、国境沿いの死を示す私たちのインタラクティブマップの基になっている。だが今、私たちはそれを独立したデータセットとして利用可能にする。</p>
+<p>追加の記録には、テキサス州のさまざまな保安官事務所から受け取った元の文書、移民の死に関する完全なデータベース、そして各監視塔がどこに位置し、いつ最初に建設され、その理論上の監視範囲のうち実際に見通せる部分がどれだけあり、近くの地形に遮られていないかを示す記録が含まれる。移民の死に関するデータベースには、塔の近くで発見されなかった事例も含まれる。これらの記録は、請求があれば提供できる。</p>
+<p>税関・国境警備局（CBP）の複数の当局者によれば、政府は同種の分析を一度も行ったことがない。自らのカメラが見張る場所で何人が死んだのかを把握するため、あるいは仮想の壁システム全体に存在する大きな空白を特定するためだ。</p>
+<p>最近の追跡調査で、私たちは次の事実を明らかにした。これらの死の調査を担う地元の法執行機関は、カメラの映像を請求も確認もしない。人々がカメラの目の前ではっきりと見える場所で死んだ場合でも、そうだ。カリフォルニア州、テキサス州、ニューメキシコ州にまたがる12を超える機関の捜査担当者は、MITテクノロジーレビューとTimes of San Diegoにこう語った。そのような映像を確認したことは一度もない、と。他の死亡調査では確認するのが普通であるにもかかわらずだ。</p>
+<p>検視官や法執行当局者などの捜査担当者は今、MITテクノロジーレビューが公開した記録を使える。特定の死をどの監視システムが見ていた可能性があるのかを特定し、関連する映像やデータを政府に請求するためだ。</p>
+<p>記録にアクセスし、その手引きを見るには、私たちのGitHubを訪れてほしい。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-484.html"><img src="images/484.jpg" alt="" loading="lazy"><span><span class="rel-t">国境での死の真相を連邦監視映像は明らかにできるはずだった。しかし地元捜査官はそれを見ることがない</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-24</span></span></a><a class="rel" href="article-427.html"><img src="images/427.jpg" alt="" loading="lazy"><span><span class="rel-t">生物学者がAIとの「清算の時」の到来を予感する理由</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-22</span></span></a><a class="rel" href="article-313.html"><img src="images/313.jpg" alt="" loading="lazy"><span><span class="rel-t">ボットがインターネットを乗っ取った。データがそれを裏付けている</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-17</span></span></a><a class="rel" href="article-246.html"><img src="images/246.jpg" alt="" loading="lazy"><span><span class="rel-t">医師たちは自分のAIクローンを作り、時給500ドルを受け取っている</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-15</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/">https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
