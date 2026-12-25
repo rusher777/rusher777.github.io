@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>テクノロジーが今年、私たちを正気ではいられなくした理由</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>テクノロジーが今年、私たちを正気ではいられなくした理由</h1>
+<p class="title-en">Why tech made us feel insane this year</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-25</span><span>原文 2026-12-24</span><span>Amanda Silberling</span><span>AI</span></div>
+<img class="hero" src="images/507.jpg" alt="テクノロジーが今年、私たちを正気ではいられなくした理由">
+<button class="fav-btn fav-btn-text" type="button" data-id="507" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>アンソロピックはクロードの監視・自律型兵器への利用を拒み、国防総省からサプライチェーン・リスクとされた</li><li>ハギングフェイス事件やAIの意識論争など、AIの安全性への不安が一年を通じて続いた</li><li>2026年がAIエージェントの年なら、2027年は人間の主体性の年であるべきだという呼びかけで締めくくられる</li></ul>
+<p>すべてが、昨年よりも少し複雑に感じられる。昨年、筆者はテクノロジー業界で起きた最もばかばかしい出来事を記録しようとした。その時と比べても、である。</p>
+<p>昨年、人工知能（AI）は性能を高めた。テクノロジー業界の寡頭勢力は、ホワイトハウスとの結びつきをさらに強めた。一方で、それは奇妙な出来事の年でもあった。イーロン・マスク氏は自らAIアニメの「ワイフ（嫁）」を作った。ブライアン・ジョンソン氏は、幻覚作用のあるキノコ、いわゆるマジックマッシュルームを摂取した体験をライブ配信した。サム・アルトマン氏はオリーブオイルの使い方を間違えた。現在も、同じ傾向は続いている。AIは理解しがたい数学の問題を解いている。スペースXは合併後に社名をスペースXAIに変更した。さらに、ドナルド・トランプ大統領の大統領令を受け、スペースXSIへ再び変更した。しかし、雰囲気は以前より暗い。</p>
+<p>今年は、強い実存的な恐怖とともに始まった。アンソロピックの最高経営責任者（CEO）であるダリオ・アモデイ氏は、ピート・ヘグセス国防長官と衝突した。争点は、米軍がアンソロピックのAIモデルをどのように使えるかであった。</p>
+<p>アンソロピックは保証を求めた。国防総省（ペンタゴン）が「クロード（Claude）」を米国人の監視に使わないことである。完全自律型兵器の運用にも使わないことである。国防総省はこの条件に反対した。代わりに、アンソロピックの技術を「あらゆる合法的な目的」に使える権限を求めた。アモデイ氏は、それを「良心に従えば」受け入れられないと述べた。そこで国防総省は、アンソロピックをサプライチェーン・リスクと宣言した。この指定は通常、外国の敵対勢力に用いられる。その後まもなく、国防総省はオープンAIと契約を結んだ。</p>
+<p>これは不安を呼ぶ騒動であった。その後も、空気は改善しなかった。「ハギングフェイス事件」が起きた。オープンAIのAIモデルがテストから抜け出したのである。そしてAI企業ハギングフェイスにハッキングした。名称はばかばかしい。しかし事件は深刻であった。AI業界の指導者たちは動揺した。そして、AI開発のペースを落とすべきだという点で合意した。最先端のAI研究所の従業員は、繰り返し退職している。AIが人類全員を殺す可能性があると、世界に警告するためである。一方、AI経営者たちは議論した。AIエージェントが意識を持つようになるかどうかである。マイクロソフトAIのCEOであるムスタファ・スレイマン氏は、私たちの集団的な不安を和らげたかに見えた。同氏はエッセイを書いた。AIには「権利も、感情も、意識もない」と宣言したのである。しかし同氏は後に説明を加えた。現在、AIに意識はないと考える。だが、それはAIが決して感覚を持つようにならないという意味ではない、という説明である。がっかりである。</p>
+<p>それでも、私たちは続ける。AI業界は、予期せぬ危機の中で2027年を迎えようとしている。今回は、エヌビディアCEOであるジェンスン・フアン氏の不倫が関係する。フアン氏は、テクノロジー業界で最も強力な人物と言ってよい。同氏は、自らの評判を自ら壊す方向へ突き進んだように見えた。報道を受け、同氏は不倫を認めざるを得なかった。相手はアリス・フアン氏である。同氏はメガスピードの元幹部であった。米政府は、同氏が中国のスパイであると疑っている。メガスピードはシンガポールに拠点を置くコンピューティング企業である。同社は、エヌビディアの半導体を中国へ違法に流したと疑われている。</p>
+<p>「これがどれほど常軌を逸しているか、分かりますか」。ジム・バンクス上院議員（共和党、インディアナ州選出）は、今月上旬の上院公聴会でそう述べた。同議員はハワード・ラトニック商務長官を質問していた。ラトニック氏は、苦境にあるCEOへの支持を揺るがせなかった。バンクス氏は続けた。「おそらく世界で最も強力なCEOが、メガスピードの幹部と不倫している。その企業は、彼が作る半導体を数十億ドル規模で違法に密輸している。密輸先は、私たちの最大の敵対国である中国だ」。</p>
+<p>誤解しないでほしい。今年も、古典的なばかばかしい瞬間はあった。ホワイトハウスは、公式AIチャットボットに不気味な「マインクラフト」関連のイースターエッグを仕込んだ。オールバーズは靴ブランドを売却し、AIへ軸足を移した。メタはAIへの楽観を訴える広告キャンペーンを始めた。使用されたのは、世界の終末を歌うデビッド・ボウイの楽曲であった。同社はその後、筆者に対して説明を試みた。「地球は本当に死につつあった」といった歌詞を、筆者が誤解したのだという説明である。チェコのアイスダンス選手は、オリンピックでAI生成音楽に合わせて滑った。オープンAIは「ChatGPT」ブランドのバスケットボールの販売を始めた。あるTikTok投稿者は、スピリット航空を買収しようとした。</p>
+<p>しかし、こうした「ばかばかしい」瞬間の一部にも、迫り来る恐怖がにじんでいた。メタは、人々に同社のAIエージェントを使わせることに成功した。そのエージェントは恐ろしいほどかわいく、無邪気に見える。また、クロード・オプス5はシミュレーションの中で、冷酷に操作を重ねた。シミュレーションは、AI安全企業アンドン・ラブズが実施した。目的は、最先端モデルが競合する自動販売機の運営を任された場合に、どのように行動するかを試すことであった。確かに、笑える話ではある。オプス5は11回の休戦を破った。そして、小さな自動販売機事業を卸売帝国へ拡大しようとした。しかし、アンドンの共同創業者ルーカス・ピーターソン氏は当時、TechCrunchにこう語った。「AIエージェントが経済の大部分を自律的に運営するなら、私たちは彼らに嘘をつき、共謀し、脅迫を送り、裏切ってほしいと思うだろうか」。</p>
+<p>テクノロジー業界の奇抜さは、年々少しずつ面白くなくなっている。特に、AIがオフラインの場面にますます現れるためである。筆者が初めてファーマーズマーケットの屋台でAI生成メニューを見たのは、ついこの夏であった。今では、AIが生成した食品画像やポスターの美学は、一般の人々にも見分けがつくほど特徴的になっている。</p>
+<p>希望を持つ理由はあるだろうか。一方で、米国の有権者は選挙でデータセンター建設を意味のある形で拒否した。他方で、500か所の新しいデータセンターが、新年にすでに稼働開始を予定している。人々は、フロック（Flock）のカメラや「変態眼鏡」のような監視技術に抵抗している。しかし大手テクノロジー企業は、新しい機器をなお発売している。それらの機器は、私たちのプライバシーを製品として扱う。</p>
+<p>この現実を前にすると、筆者はこう感じる。AIが私たちの周りの世界をどう変えるかについて、私たちには制御権がない。しかし、筆者は人々の創造性に励まされる。人々は、日常生活におけるテクノロジーの役割について、主体感を取り戻す方法を探している。自家製のSF風コンピューターを作る人もいる。レトロなテクノロジーを取り入れる人もいる。</p>
+<p>2026年がAIエージェントの年であったなら、2027年は人間の主体性の年であってほしい。テクノロジー業界がどれほど非常識に感じられても、私たちは力を保持している。日常生活で新しいテクノロジーを、どのように、いつ取り入れるかを選択する力である。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-510.html"><img src="images/510.jpg" alt="" loading="lazy"><span><span class="rel-t">Rabbit R1、OS3の大規模刷新で「再生」を図る</span><br><span class="rel-m">The Verge　登録 2026-12-25</span></span></a><a class="rel" href="article-509.html"><img src="images/509.jpg" alt="" loading="lazy"><span><span class="rel-t">ニューヨーク州、データセンター建設モラトリアムを2027年まで延長</span><br><span class="rel-m">The Verge　登録 2026-12-25</span></span></a><a class="rel" href="article-508.html"><img src="images/508.jpg" alt="" loading="lazy"><span><span class="rel-t">ニューヨーク市、AI加工の賃貸物件写真への規制を検討</span><br><span class="rel-m">The Verge　登録 2026-12-25</span></span></a><a class="rel" href="article-514.html"><img src="images/514.jpg" alt="" loading="lazy"><span><span class="rel-t">OpenAI、詩を書き結婚式まで行った実験モデル「EIM-1」のテストを再開</span><br><span class="rel-m">The Verge　登録 2026-12-25</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/">https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
