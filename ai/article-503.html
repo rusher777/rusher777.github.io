@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIは人々に極端な「未来ショック」を与えている――技術の加速と社会の追いつきをめぐる書評</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIは人々に極端な「未来ショック」を与えている――技術の加速と社会の追いつきをめぐる書評</h1>
+<p class="title-en">AI is giving people an extreme case of future shock</p>
+<div class="meta"><span class="src" style="background:#a6192e">MIT Technology Review</span><span>登録 2026-12-25</span><span>原文 2026-12-24</span><span>Lee Vinsel</span><span>Artificial intelligence</span></div>
+<img class="hero" src="images/503.jpg" alt="AIは人々に極端な「未来ショック」を与えている――技術の加速と社会の追いつきをめぐる書評">
+<button class="fav-btn fav-btn-text" type="button" data-id="503" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>AIへの不安の核心は技術そのものだけでなく、誰が自律的に技術を使い、誰が機械の助手にされるかという仕事の自律性の格差にある。</li><li>技術の普及と社会的影響の顕在化には数十年かかり、規制も後から追いつくのが歴史的な常であり、AIもまだその第一段階にある。</li><li>データセンター建設の中止が2026年に米国で少なくとも2,600億ドル規模に達するなど、AIへの反発と規制を求める動きは異例な速さで広がっている。</li></ul>
+<p>今年8月、ジョンズ・ホプキンス大学の歴史学教授ルイス・ハイマンは、メリーランド州オーシャンシティの浜辺で息子と遊んでいた。ハイマンが休息し、充実した時間を楽しんでいる間、アンソロピック（Anthropic）の人工知能（AI）ソフトウェア「クロード（Claude）」は働き続けていた。クロードが組織していたのは、AIと歴史学をテーマとする会議である。参加者は最終的に1,600人を超えた。ハイマンの指示に従い、クロードのエージェントはプログラムを組み立て、登壇者候補を探し、電子メールの下書きを作成した。ハイマンは一つの点を明確にしている。AIツールがなければ、この会議は決して実現しなかったという点である。彼は何よりも息子を優先する。仕事が与えてくれる自律性が、それを可能にしている。クロードを使うことで、彼は余暇と家族の絆を守りながら、社会に価値を生み出すことができた。</p>
+<p>この話への対照例――おそらく可能な限り最も極端な対照例――が、わずか1か月後に見出しを飾った。AI研究者のジェイコブ・コクソンはアンソロピックを辞職し、X上で、主要なAI研究所は「自己改良する超知能へまっしぐらに突き進み、私たちの命を賭けている」と宣言した。驚いた人もいたが、アンソロピックの最高経営責任者（CEO）ダリオ・アモデイと、続いてオープンAI（OpenAI）のCEOサム・アルトマンが、公にコクソンに同意し、AI開発の減速を呼びかけた。</p>
+<p>一部の論者はこれを、都合のよい策略だと見た。金利上昇、データセンター建設の中止、AI企業の債務拡大への懸念によって、分野全体がどのみちブレーキをかけざるを得なくなるかもしれない。その減速の責任を外部に転嫁する策略だというのである。また別の人々は、業界による規制の呼びかけを、最終的に作られるルールを自ら支配するための戦略だと見た。たとえば、競合他社や新興企業に対する参入障壁を設けるためだというのである。</p>
+<p>しかし、社会のさまざまな場所で、人々がこの技術を非常に現実的な脅威だと信じていることは明らかである。今日の文化は、この技術が世界にもたらしている害についての恐ろしい話で満ちている。その一部はかなり差し迫った害である。教育を損なうこと。批判的思考を殺すこと。芸術とデザインの市場を破壊すること。環境破壊を悪化させること。誤情報とアルゴリズムによる差別を広げること。インフラをより脆弱にすること。サイバーセキュリティの脅威を増幅させること。リストはさらに続く。</p>
+<p>AIは、これまでのどの技術よりも速く私たちの生活を変えている。そのため制度も、法律も、規範も置き去りにされている。そう感じる人もいる。本当にそうなのか。異常に速い進歩の速度という認識は、世界が以前にも経験したものである。そして、AIの時代を、20世紀初頭から中頃のような過去の激動期と比べる客観的な単一の尺度は存在しない。その数十年間で、自動車、飛行機、広範な電化、プラスチック、強力な医薬品と肥料、ラジオ、テレビ、コンピューターなどがもたらされた。</p>
+<p><a href="https://us.macmillan.com/books/9780374621568/thereversecentaursguidetolifeafterai/"><em>The Reverse Centaur&#x27;s Guide to Life After AI: How to Think About Artificial Intelligence—Before It&#x27;s Too Late</em></a>（逆ケンタウロスのための、AI後の人生ガイド：人工知能について考える方法――手遅れになる前に）</p>
+<p>コリイ・ドクトロウ（Cory Doctorow）</p>
+<p>MCD、2026年</p>
+<p>今後数年がどう展開するかにかかわらず、AIがもたらす変化は、すでに対処しきれない速さで起きていると多くの人が感じている。この瞬間には、途方もない不確実性が漂っている。AIツールは、ルー・ハイマンの場合のように、新たな可能性を開き、新たな価値を生み出しながら、より多くの自由時間を与えてくれるかもしれない。しかし、多くの人にとって仕事を台無しにする可能性もある。仕事をより過酷に、ストレスの多いものに、精神を麻痺させるものに、あるいは希少なものにするかもしれない。あるいは、コクソンや他のAI研究者が警告するように、さらに悪い災害につながるかもしれない。コリイ・ドクトロウの <em>The Reverse Centaur&#x27;s Guide to Life After AI: How to Think About Artificial Intelligence—Before It&#x27;s Too Late</em> や、クリストファー・ケルティの <em>The Internet We Could Have Had</em>（私たちが手にできたはずのインターネット）のような最近の本は、これらの懸念が、社会が技術をどのように採用するかという、より深い問題を反映していることを明確にしている。恐怖に対する最良の解毒剤は、おそらく、技術的変化も政治的変化も繰り返すサイクルで訪れること、そして私たちがまだその第一段階にいるにすぎないことを理解することである。私たちのぎこちない政治制度と規制の枠組みは、しばしば後から追いついてくる。私たちが技術システムを観察し、試し、好き嫌いを表明し、改革を訴える中で、である。</p>
+<h2>衝撃の波</h2>
+<p>技術が、その作り手の制御さえ超えて、猛烈な勢いで進んでいるという感覚は、決して新しいものではない。1920年代、アメリカの社会学者ウィリアム・フィールディング・オグバーンは、「物質的条件が変化し、それに適応する文化の変化が後から続く」時期を表すために、「文化的遅滞（cultural lag）」という言葉を作った。その隔たりには、多くの損害が入り込む余地がある。1960年代、未来学者アルビン・トフラーは、この感覚を表す別の、より記憶に残る言葉を作った。それは彼の1970年のベストセラー『未来の衝撃（<em>Future Shock</em>）』のタイトルとなった。ある辞書の定義によれば、未来ショックとは「社会的・技術的変化の速さに対処できない人が被る、身体的・心理的苦痛」である。今、あなたはそれを感じているだろうか。多くの人が明らかに感じている。</p>
+<p>私たちが置かれているような瞬間には、高まった緊張状態がある。一つには、技術がまだ変化し続けているからである。それが最終的にどのような形になるかは分からない。世界中の企業があらゆる面で推進し、実験している。これらの実験が落ち着き、一貫した何かを生み出すまでには、数年、場合によっては数十年かかるだろう。</p>
+<p>おそらくさらに重要なのは、別の点である。人々が新しい技術を最終的にどう<em>使う</em>かは、決して明確ではない。政府のような組織についても同じである。政府は、人々が好むと好まざるとにかかわらず、制度を押し付けることができる。利用事例を見つけることは、それ自体が社会的に媒介された実験、発見、学習の過程である。ツールが真に有用で、生産性を高める場面がどこかを知るには時間がかかる。生成AIのように曖昧で、奇妙で、しばしば信頼できないものについては、なおさらそうかもしれない。経済学者ポール・デイビッドは、1990年の有名な論文「ダイナモとコンピューター（The Dynamo and the Computer）」で、ある技術の経済的・社会的影響が完全に現れるまでには数十年かかると論じた。</p>
+<p>おそらく、これらの問題が展開するのを私たちの大半が目にする主な場所は、職場である。技術の使用を義務付けられる場合も、自分でそうすることを選ぶ場合もある。（雇用主から、生活を悪化させる粗悪なツールやソフトウェアパッケージの使用を一度も義務付けられたことがない人は、本当に幸運である。）専門家は現在、職場における技術採用がどの程度ボトムアップで、どの程度トップダウンなのか、ほとんど見当がついていない。しかし、AIについては現在、両方のタイプの過程が起きていることは明らかである。</p>
+<p>技術が、その作り手の制御さえ超えて、猛烈な勢いで進んでいるという感覚は、決して新しいものではない。</p>
+<p>この緊張は、ドクトロウの本の冒頭ページで展開しているのを見ることができる。成功した作家であり活動家であるドクトロウは、ルイス・ハイマンとよく似ている。彼は自分で課題を設定できる。彼はAIを使って、自分の生活に利益をもたらし、豊かにしている。彼が挙げる一例は、オープンAIの「ウィスパー（Whisper）」を使ったことである。これは音声を文字起こしできるオープンソースモデルで、彼が聴いた30時間から40時間のポッドキャストの中から引用を探すために使った。ツールはドクトロウが求めた通りのことをした。引用を見つけ、彼はそれを執筆中の記事で使った。彼は書いている。「これは<em>素晴らしい</em>経験だった。素晴らしい<em>AI</em>体験だった。」</p>
+<p>しかしドクトロウは続けて、自分の経験をマルコ・ブスカリアの経験と比較する。ブスカリアはシカゴを拠点とするフリーランスライターで、2025年に短期間インターネットで有名になった。『シカゴ・サンタイムズ（<em>Chicago Sun-Times</em>）』が、存在しない10冊の本を含む、シンジケート配信の夏の読書ガイドを掲載したからである。その読書ガイドは、64ページの新聞別刷り「ベスト・オブ・サマー（Best of Summer）」に含まれた複数のリストの一つで、その大半はブスカリアが制作したものだった。ドクトロウ自身もかつて、『ワイアード（<em>Wired</em>）』誌のためにこのようなリストや製品レビューを書いていた。そして、そうした特集を一つ適切に行うには、編集者やファクトチェッカーとの多くのやり取りを含め、1か月の仕事がかかりうると指摘する。</p>
+<p>「率直に言って、ブスカリアがあれらすべてのリストと夏のガイドを書けたはずは<em>決してない</em>」とドクトロウは結論付ける。あれほどの量の仕事を依頼する編集者は、「暗黙にせよ明示的にせよ」ライターにチャットボットの使用を誘っているのだ、と示唆するのである。そして、従業員にAIツールの使用を<em>義務付けている</em>企業についての話も数多くある。</p>
+<p>こうした展開が、ドクトロウの「逆ケンタウロス（reverse centaur）」という概念を生む。「ケンタウロス」とは、彼が定義するように、物事を成し遂げるために技術を使う人である。しかし逆ケンタウロスとは、ドクトロウが書くように、「機械の助手として働くよう徴用された人間」である。誰が最終的に逆ケンタウロスの立場に置かれるかを問うには、人々がどのような仕事を持っているかを調べる必要がある。特に、自分でペースを設定し、適切と考える方法で仕事を行う自律性を、どの程度持っているかである。</p>
+<p>自律性を持っていると感じる人でさえ、影響を受けることがある。2025年にプレプリントサーバーarXivに投稿された<a href="https://arxiv.org/abs/2512.19189">論文</a>で、フランスを拠点とする社会学とデザインの専門家ガブリエル・アルカラスとドナート・リッチは、大規模言語モデル（LLM）を使用している専門家を調査した。そして、ツールが有用だと考えていた人でさえ、自分の仕事が、研究者らが「彩度を失った（desaturated）」と呼ぶもの――より平坦で、劣化し、より退屈なもの――になったと感じていたことを発見した。</p>
+<p>そして、これらの技術はラチェット効果を持つ傾向がある。歴史家ルース・コーワンは、1983年の著書『モア・ワーク・フォー・マザー（<em>More Work for Mother</em>）』で、洗濯機や掃除機のような20世紀初頭の家庭用清掃技術が、清潔さの基準の上昇をもたらし、女性の仕事は決して終わらないという感覚を強めた、と有名な議論を展開した。AIツールに出力増加への期待が伴うなら、私たちは皆、最終的にこの立場に置かれるのだろうか。私が教えるバージニア工科大学でAIについて議論を主導した際、同僚の一人が、当然の懸念として、AIツールによる生産性向上は過労の文化にさらに寄与するだけではないかと心配した。</p>
+<h2>変化を飼いならす</h2>
+<p>新しい技術は、しばしば、労働者を含む利用者だけでなく、利用しない人々にも害を与える結果をもたらす。初期の蒸気ボイラー、列車、自動車、飛行機、電気システム、その他多くの技術は、人を殺し、傷つけ、汚染するなど、有害な影響を与えた。さらに、技術の使用や生産で主導権を握ることで、企業は独占的な力を得ることができる。その力を使って価格をつり上げ、製品の品質を低下させることができる。</p>
+<p>経済学者カール・ポランニーは、経済変化の時期における「二重の運動（double movement）」を印象的に記述した。第一段階では、資本家は伝統的な束縛や規範から解き放たれる革新を導入する。これらの革新は損害も引き起こしうる。その後になって初めて、それへの反応として、第二の運動が出現する。活動家や影響力のあるエリートが変化を飼いならし、自分たちの価値観により沿うものにするのである。言い換えれば、規制には通常、時間がかかる。これはおそらく、アメリカ合衆国では特に当てはまる。米国の立法制度は、保守的で、遅く、合意に基づいて構築されるよう設計されている。何が問題かについての合意と、それをどう解決できるかについての合意の両方である。たとえば、フォード・モデルTの導入後、連邦自動車基準を確立するまでに議会は58年を要した。そして、意味のある自動車排ガス規制には、さらに長い時間がかかった。</p>
+<p>この希望の欠如、すなわち産業エリートが思い通りにするだろうという信念は、おそらくAIの出現における最も暗く、最も憂慮すべき側面である。</p>
+<p>もし何かに感心すべきだとすれば、データセンター建設に対して人々がどれほど速く動員され、どれほど多くの人がAIの即時規制を求めているかについてである。AIに対する速く広範な反発の一部は、間違いなく、技術が経済的・社会的権力に影響を与える方法についての現在の理解に由来する。</p>
+<p>ビッグテックに対する世論の反発と、このテーマに関する影響力のある著作は、すでに10年ほど続いている。<em>The Internet We Could Have Had</em> は、その最新の著作の一つである。情報学の研究者クリストファー・ケルティは、インターネットについての初期の考え方を取り巻いていた価値観を読者に思い出させる。「それは開かれ、参加型で、分散型で、柔軟で、修正可能で、拡張可能で、複雑で、創発的で、自発的だった。無限の可能性の空間だった」と彼は書く。代わりに私たちが得たものは、ケルティが論じるように、グーグル、アマゾン、メタのような巨大企業だった。囲い込まれた庭（ウォールド・ガーデン）、中央集権的で独占的なプラットフォーム、あらゆるクリックを追跡する監視資本主義、そして参加型というより伝統的な放送メディアにはるかに似た「ソーシャルメディア」だった。</p>
+<p><a href="https://www.politybooks.com/bookdetail?book_slug=the-internet-we-could-have-had--9781509574506"><em>The Internet We Could Have Had</em></a>（私たちが手にできたはずのインターネット）</p>
+<p>クリストファー・M・ケルティ（Christopher M. Kelty）</p>
+<p>POLITY、2026年</p>
+<p>AIにおける寡占的な「フロンティア研究所」の現在の支配は、他の人々に、この技術がどのように構築されうるかについての代替的なビジョンを想像し、提唱するよう促してきた。ドクトロウのような活動家は、オープンソースAIシステムへのさらなる注力を求めてきた。マイクロソフトやエヌビディアのような強力な企業を含む270を超える企業と組織が、繁栄する経済を達成する上でオープンウェイトAIモデルの重要性を主張する公開書簡に署名した。そして、欧州連合（EU）、カナダ、インドを含む多種多様な政府が、いわゆる「ソブリンAI（sovereign AI）」を求めてきた。これは、アメリカのテクノロジー企業からの国家の独立性を高める、国産システムである。</p>
+<p><strong>2,600億ドル</strong>：2026年に中止された米国のデータセンター契約の価値についての、10月の推計</p>
+<p>現在の「テクノロジー寡占者」の支配が一時的なものだと信じる理由はたくさんある。業界で先行者であることは、生き残る保証にはならない。10年後もオープンAIとアンソロピックが集団の先頭に残ると仮定するには、これらの企業のモデルが引き続き必須のサービスであり続けると前提しなければならない。もし利用者が、オープンウェイトやオープンソースのモデル、あるいはより安価な中国版で十分に使えると感じるようになれば、山のような債務を抱えたこれらのフロンティア企業は、歴史の灰の山に終わるかもしれない。</p>
+<p>AIエリートは、不安定な政治的未来にも直面している。地域の反乱により、2026年に米国で少なくとも2,600億ドル相当のデータセンタープロジェクトが中止された。これは、<a href="https://heatmap.news/daily/260-billion-data-center-opposition">ヒートマップ（<em>Heatmap</em>）</a>による10月の推計による。さらに、反ビッグテックのレトリックを大量に振りまく民主党の政治家は、米国の中間選挙で非常に好調だった。</p>
+<p>2026年7月18日、カリフォルニア州インペリアルで、AIデータセンター拡張に対する全国的な抗議行動の最中にプラカードを掲げるデモ参加者たち。</p>
+<p>SANDY HUFFAKER / AFP VIA GETTY IMAGES</p>
+<p>一部の思想家は、社会が技術を形作るには、規制という遅く反応的な道よりも直接的な方法があると論じてきた。バイデン政権で科学技術政策局（Office of Science and Technology Policy）に勤務した、高等研究所（Institute for Advanced Study）の社会科学教授アロンドラ・ネルソンのような人物は、連邦の研究支出や政府政策に関する決定を行う、より参加型の方法を構想している。また別の人々は、公的な形態のベンチャーキャピタルのような、民主的に管理された投資メカニズムにより、社会は、監視資本主義や中毒性のあるアルゴリズムのような有害な現象を生み出す、利益追求の企業論理から自由な、有益な技術を開発できると論じる。私はこれらの考えの多くを魅力的だと感じる。しかし、その多くは少なくとも60年前から存在してきた。一部はもっと長い。有権者は、徹底した形でそれらを受け入れたことは、ほとんど、あるいは決してなかった。</p>
+<p>フォードが1908年にモデルTを導入したとき、連邦自動車基準は存在しなかった。最初の基準が登場するまで58年を要した。</p>
+<p>GETTY IMAGES</p>
+<p>仕事の劣化から労働者を守る新しい労働法のような、より控えめな目標でさえ、最近では手が届かないように思えることがある。理論的には、もし生成AIが生産性を大幅に高めることが判明すれば、たとえば自由時間と余暇を拡大することで、大半の人々の生活を改善できるはずである。しかし、それが起こると想像する人はほとんどいないようだ。おそらくそれは、人々が学者たちが示してきたことを直感的に知っているからである。電子メールのような単純なものを含むデジタルツールの主要な影響の一つは、仕事を私たちの生活のあらゆる側面と瞬間に拡大してきたことである。そして現在まで、少なくとも米国では、法的あるいは規制的な反発は起きていない。</p>
+<p>この希望の欠如、すなわち産業エリートが思い通りにするだろうという信念は、おそらくAIの出現における最も暗く、最も憂慮すべき側面である。しかし、私たちの技術的過去は、規制と改革の繰り返す波によって特徴付けられている。もう一つの波が、すぐ地平線の向こうにあるかもしれない。</p>
+<p>リー・ビンセル（Lee Vinsel）は、バージニア工科大学の科学技術社会論の准教授であり、技術研究ポッドキャスト <em>Peoples &amp; Things</em> と <em>How to Think About Technology</em> のホストである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-484.html"><img src="images/484.jpg" alt="" loading="lazy"><span><span class="rel-t">国境での死の真相を連邦監視映像は明らかにできるはずだった。しかし地元捜査官はそれを見ることがない</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-24</span></span></a><a class="rel" href="article-483.html"><img src="images/483.jpg" alt="" loading="lazy"><span><span class="rel-t">国境での死をめぐる調査の裏側にあるデータを見る</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-24</span></span></a><a class="rel" href="article-427.html"><img src="images/427.jpg" alt="" loading="lazy"><span><span class="rel-t">生物学者がAIとの「清算の時」の到来を予感する理由</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-22</span></span></a><a class="rel" href="article-313.html"><img src="images/313.jpg" alt="" loading="lazy"><span><span class="rel-t">ボットがインターネットを乗っ取った。データがそれを裏付けている</span><br><span class="rel-m">MIT Technology Review　登録 2026-12-17</span></span></a></div>
+<p class="orig">原文：<a href="https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/">https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
