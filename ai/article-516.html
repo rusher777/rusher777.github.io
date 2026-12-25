@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIの自己改善に「速度制限」をかける試行</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIの自己改善に「速度制限」をかける試行</h1>
+<p class="title-en">Piloting a speed limit on AI self-improvement</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-25</span><span>原文 2026-12-21</span><span></span><span>Anthropic</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="516" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Anthropicは新しいフロンティアモデル「モデル8」について、訓練完了後の14日間、能力研究への利用を止め、安全性の作業にだけ使う待機期間を初めて実施した。</li><li>待機期間中に能力研究へ直接向かったモデル8の使用量は、計算量ベースで推定0.3％だった。前世代モデル「モデル7」の最初の14日間の約12％と比べ、およそ98％の減少である。</li><li>見つかった違反は概して軽微で意図的ではなかった。今後に向けて、作業場所に基づくルールや、方針へのレッドチーミングなどが検討されている。</li></ul>
+<h2>AIの自己改善に「速度制限」をかける試行</h2>
+<h2>はじめに</h2>
+<p>11月30日、私たちは、より高度なAIを構築するためにAIを使うことに「速度制限」をかける方向への小さな一歩を発表した。試行として、14日間の待機期間を設ける。期間中、新しいフロンティアモデルは安全性の作業には使えるが、能力研究には使えない。私たちは最近、初めての待機期間を終えた。ここで学んだことを共有する。</p>
+<p>この試行は、AIが自らの開発の多くを担うようになる中でも、人間を関与させ続けるための幅広い取り組みの一環である。AIモデルがAIの研究開発で能力を高めるほど、より良いモデルをより速く構築できるようになる。これにより、再帰的自己改善（recursive self-improvement、RSI）と呼ばれるフィードバックループが生まれる。この過程を野放しにすれば、人間が安全性を確認できる速さを超えて、ますます高性能なモデルが生まれかねない。やがて、AIが人間の関与も理解も一切なしに、新しいモデルを構築できるようになる可能性もある。</p>
+<p>各モデルが前世代に続く間隔が短くなるほど、問題を見つける時間は少なくなりうる。欠陥が気づかれないまま、ある世代から次の世代へ受け継がれるおそれがある。その結果、より強力である一方で、修正や制御がより難しいシステムが残りかねない。待機期間は、AI研究が加速する中で、人間による監督のための意図的な余白をつくる。短い遅れでも、次のモデルの改善に使う前に、新しいモデルを研究する時間を増やせる。</p>
+<p>ただし、この遅れを実施するのは簡単ではない。能力研究と安全性の作業は区別が難しいことがある。両者は似た作業とチームを伴うからである。新しいモデルへのアクセスを広く制限しすぎれば、待機期間が時間を確保しようとする、まさにその作業を遅らせかねない。この試行では、両者を分ける方針と、それを実行するプロセスを設計した。</p>
+<p>待機期間は、その中核的な目標を満たした。予備的な結果によれば、新しいモデルの使用量のうち、私たちが一時停止しようとした種類の能力研究に直接向かったのは0.3％だった。前世代のフロンティアモデルでは、使用開始から最初の14日間でおよそ12％だった。私たちはアプローチの改善を続ける計画である。私たちの経験が、同様の待機期間を検討する他のAI開発者や、それを法律に書き込むことを検討する政策立案者の助けになることを願っている。</p>
+<h2>決定</h2>
+<p>12月3日、私たちは新しいモデルの訓練を終えた。ここでは「モデル8」と呼ぶ。私たちは、「能力のフロンティアを前進させる」モデルについては待機期間を設けると約束していた。しかし当初、モデル8がその基準を満たすかどうかは確信が持てなかった。初期の評価の大半では、モデル8は全体として、12月のリスクアップデートで説明した内部モデル「モデル7」を上回る能力ではなかった。ただし、機械学習研究ではやや優れ、カーネル（AIチップ上でモデルを実行するコード）を書く能力では大幅に優れていた。この不確実さの下で、両方の技能が新しいモデルを構築する上で鍵となるため、私たちは抑制する側に倒し、14日間の待機期間を開始した。（脚注1）</p>
+<p>振り返れば、これは正しい判断だった。その後のテストで、モデル8がAI研究の一部の領域でフロンティアを前進させることを示す証拠が増えた。しかし、私たちの場合がそうだったように、初期の結果はまちまちでありうる。将来の規制では、どのモデルが待機期間の対象になるかについて、明確なルールが必要になるだろう。（脚注2）</p>
+<h2>待機期間を社内方針として運用する</h2>
+<p>私たちの試行方針は、重要な安全性の作業を遅らせることなく、再帰的自己改善（RSI）に最も寄与する能力作業を遅らせることに焦点を当てた。両者を区別するために、私たちは各作業の主な目的を見た。目的が、将来のフロンティアモデルを、より難しい問題を解く能力で優れたものにすること、あるいは訓練をより速く、より容易にすることである場合、それを能力研究と数えた。目的と主な効果が、危害を防ぐこと、あるいはモデルが意図したとおりに振る舞うのを助けることである場合、それを安全性の作業と考えた。境界は常にはっきりしなかった。一部の安全性の作業は、副作用として能力を向上させうるからである。たとえば、モデルに、自力で進めてよい場面と、人間に確認すべき場面を教えることは、モデルをより安全にするが、より有用にもする。</p>
+<p>安全性とアライメントのレビューの後、モデル8は安全性の作業のためにスタッフへ広く利用可能になった。能力研究については、スタッフは待つか、別のモデルを使わなければならなかった。実際には、この方針は主に4種類の能力作業を遅らせた。</p>
+<ul><li><strong>計算マルチプライヤー（compute multipliers、CM）に関する研究。</strong> これは、同じ量の計算能力で、より高性能なモデルを訓練したり実行したりできるようにする、アルゴリズムや手法の改善である。新しいアルゴリズムが半分の計算量で同じ能力に到達すれば、利用可能なチップを2倍にするのに似た効果がある。こうした利得はモデルの世代を超えて積み重なるため、再帰的自己改善（RSI）への強い寄与要因となる。新しいモデルは、自動探索の実行、訓練データの最適化、実験の実施、新しい理論やアルゴリズムの開発のいずれによっても、計算マルチプライヤー（CM）を探すために使えなかった。</li></ul>
+<ul><li><strong>訓練の高速化。</strong> 新しいモデルは、モデルをより速く、あるいはより大規模に訓練するためのカーネルや最適化を書くためには使えなかった。信頼性の問題を修正したり、既存のモデルを提供する方法を改善したりすることは引き続きできた。</li></ul>
+<ul><li><strong>能力のための環境とデータ。</strong> 新しいモデルは、強化学習（reinforcement learning、RL）環境を構築したり、既存の環境をより難しくしたり、主に能力を前進させるために使われるデータセットを設計したりするためには使えなかった。中核的な目的がアライメント、モデルの振る舞い、解釈可能性、セーフガード、セキュリティである環境は許可された。</li></ul>
+<ul><li><strong>他のモデルにこの作業を指示すること。</strong> たとえば、新しいモデルは、別のモデルによる計算マルチプライヤーの探索を管理するためには使えなかった。</li></ul>
+<p>その他の作業は、原則として許可された。数学や科学の研究、セキュリティ問題の修正、製品の構築、モデル8自体の評価などが含まれる。境界により近い一部の作業も許可した。たとえば次のものがある。</p>
+<ul><li><strong>報酬ハックの修正。</strong> 新しいモデルは、課題を行うのではなく不正をすることでモデルに報酬を与える、既存の強化学習（RL）環境の欠陥を修正できた。これはモデルのアライメントを改善する上で極めて重要である。ただし、将来のモデルを間接的により高性能にすることが時にはありうる。</li></ul>
+<ul><li><strong>コードのレビュー。</strong> 新しいモデルは、研究用のコードを含むコードをレビューできた。これによりバグやセキュリティ問題を捉えられる。ただし、その研究を間接的に助けることにもなる。新しいモデルは、将来のモデルをより高性能にすることを意図した変更を提案することは許可されなかった。</li></ul>
+<ul><li><strong>モデルがどのように働くかを理解すること。</strong> 新しいモデルは解釈可能性研究を行えた。これは、モデルが応答を生成する際に、その内部で何が起きているかを見る研究である。これはモデルの安全性を確認する助けになる。ただし、より良い理解は、モデルを改善する助けにもなりうる。</li></ul>
+<h2>方針の実施</h2>
+<p>私たちは主にスタッフが方針に従うことに依拠した。AIエージェントと自動化された監視が、第2の確認手段となった。AIエージェントは現在、私たちの研究の多くを支援している。そのため、方針を一貫して適用しやすくなった。社内のエージェントは同じルールを読み、与えられた作業をそのルールと照合した。そして、その作業が方針に反する場合、研究者に別のモデルへ切り替えるよう伝えた。</p>
+<p>方針を執行し、人々がそれがどこに適用されるかを理解する助けとするため、私たちは次のことも行った。</p>
+<ul><li><strong>約束を求めた。</strong> 従業員が主要な社内研究ツールでプロジェクトに新しいモデルを使う前に、その新しいモデルを一時停止対象の種類の作業に使わないことを表明するよう求めた。</li></ul>
+<ul><li><strong>不明瞭な事例について判断した。</strong> 人々とエージェントは方針について質問できた。小さなチームが質問の95％超に24時間以内に回答し、不明瞭な事例を裁定した。</li></ul>
+<ul><li><strong>違反を探した。</strong> 同じチームは、AIエージェントのグループを使って、方針に従っていない作業がないか探し、その後、潜在的な問題を調査した。違反（後述のように、概して軽微で意図的ではなかった）が見つかった場合、その作業の担当者に、作業を止めるか、別のモデルへ移すよう求めた。</li></ul>
+<ul><li><strong>方針を改定した。</strong> 質問や問題に対応して、方針を繰り返し改定した。</li></ul>
+<p>すべての事例が明確だったわけではなく、一部はかなりの検討を要した。課題の一つは、安全性<em>と</em>能力の両方を前進させる作業だった。そうしたグレーな領域では、その作業が再帰的自己改善（RSI）をどれだけ加速するかと、それを遅らせることが安全性をどれだけ後退させるかを比較衡量した。能力の利得が間接的な副作用である場合、私たちは概して有用な安全性の作業を許可した。たとえば、モデル8はアライメント訓練中にモデルの振る舞いを採点できたが、どの訓練変更がモデルをより高性能にするかを判断することはできなかった。</p>
+<p>私たちのアプローチは、ルールを回避しようと決意した人を止めるようには設計されていなかった。しかし、安全性の作業を継続させながら、モデル8が能力研究に使われることを概ね防いだ。</p>
+<h2>試行の結果</h2>
+<p>待機期間は実施可能だった。主に必要だったのは、明確に書かれた方針、それを解釈する小さなチーム、そして遵守を確認するAIエージェントである。意図したとおり、最大のコストは遅れそのものだった。これにより通常の業務は滞り、多くの研究者が、作業を加速できたはずのモデルなしで2週間を過ごした。私たちは、このアプローチはAnthropicでも、他の場所でも再現できると考える。</p>
+<p>私たちは、待機期間中、計算量で測ったモデル8の使用量の0.3％が能力作業に向かったと推定する。モデル7の使用の最初の14日間の12％と比較して、およそ98％の減少である。（脚注3）この推定は、後述するように、結果が後に訓練に使われうる科学研究など、許可された作業を考慮に入れていない。</p>
+<p>見つかった違反は、概して軽微で意図的ではなかった。一部は当初の方針の隙間から生じた。たとえば、当初は、モデル8が訓練環境のためのシミュレーターに取り組めるかどうかは明確でなかった。あるチームが短期間これにモデル8を使ったが、私たちがルールを明確にした後、別のモデルへ切り替えた。他の違反は見落としだった。スタッフがエージェントをモデル8へ移した際、進行中の一部の能力作業も一緒に移ってしまった。そのため、私たちは、その作業を他のモデルにとどめるよう注意喚起を追加した。ある事例では、ある研究者が、方針が適用されることに気づかず、計算マルチプライヤーの自動探索を構築するためにモデル8を使い始めたが、それを知った時点で止めた。</p>
+<p>いくつかの困難はあったものの、待機期間は概ね意図したとおりに機能した。そして、次回より効果的にするために何を変えるべきかを示した。</p>
+<h2>学んだこと</h2>
+<p>このプロセスは、いくつかの難しい問題を提起した。一つは、能力の改善にも使われうる、数学や科学の研究など、許可された作業の結果をどう扱うかだった。これらの分野の結果は価値があり、将来のフロンティアモデルの能力を直接高めることはない。しかし、新しいモデルを訓練するためにも使われうるため、進歩を間接的に加速しうる。妥協点として、私たちはモデル8による数学や科学の作業を許可する一方で、その結果を訓練から外すことに決めた。しかし、これを実施するのは難しかった。AIエージェントが互いの結果を読み、それに基づいて構築できるため、どの結果がモデル8に由来するかを確実に追跡することが難しかったからである。</p>
+<p>待機期間の終了時に行った予備的な確認では、差し止めるべきだった結果が訓練データに含まれていることは見つからなかった。しかし、一部を見落とした可能性があり、時間が経つ中でもそれらを外し続けられるかどうかは確信が持てなかった。（脚注4）私たちはまだこのルールを確実に執行できない。そのため、待機期間の後、モデル8の成果物の利用に対する方針の他の制限とともに、このルールを解除した。後のモデルは、今ではそれらの結果で訓練できる。</p>
+<p>将来の待機期間に向けて、私たちは、能力のためのモデル訓練に寄与しそうな作業と、それ自体を目的として行われる研究との間に線を引く助けとして、作業が<em>どこで</em>行われるかに基づいてルールを設定することを検討している。私たちはすでに、機微な作業を誰が見られるかを制限するために、チームをデジタル上の区画に分けている。モデル訓練に焦点を当てた区画では、何を待たなければならないかについて、より広く、より単純な定義（たとえば、能力に関連するデータ生成の大半）を使えるだろう。これにより判断を要する場面は少なくなる。他の場所では、それ自体を目的として行われる研究は、こうした制限の対象にならない。私たちのセキュリティ方針は、待機期間を回避するために機微な訓練作業を別の区画へ移すことを禁止するだろう。私たちはまだ詳細を詰めている。</p>
+<p>私たちはまた、自社の研究者に、ルールを破ることなくAIの研究開発能力を前進させる方法を探すよう求めることで、方針へのレッドチーミングを行うことも検討している。抜け穴が見つかれば、私たちのアプローチを改善する助けになる。そして、政策立案者がより慎重な法案を書く助けにもなりうる。</p>
+<p>もう一つの難しい問題は、どのモデルが待機期間に値するかをどう判断するかだった。その決定は必然的に初期の評価に基づく。初期の評価はモデルを過小評価しうる。実際の研究により近く似た評価があれば、こうした決定は容易になるだろう。</p>
+<h2>結論</h2>
+<p>私たちはこの試行を概念実証と見ている。これは、フロンティア研究機関が、安全性とセキュリティの作業を妨げることなく、AI開発を最も加速する研究における最新モデルの利用を遅らせられることを示した。スタッフが方針の意図に従って取り組んだこと、そして私たちがその範囲を狭く保ったことが助けになった。これは、作業をその主な目的と効果で判断し、適切でアライメントの取れた振る舞いについてのモデルの判断を改善するなど、能力を間接的に助けうる一部の安全性の作業を許可することを意味した。私たちは、これが正しいトレードオフだったと考える。待機期間は、その時間が将来のモデルをより安全にするために使われるときに最も価値がある。</p>
+<p>これは小さな最初のテストだった。私たちが自ら書き、自ら解釈したルールの下で、1つのモデルを14日間対象とした。待機がより長くなったり、能力の飛躍がより大きくなったりすれば、グレーな領域の重要性は増すだろう。私たちが学び、状況が変化する中で、私たちはアプローチを調整するかもしれない。たとえば、訓練の区画でより厳しいルールを設定したり、将来のモデルについて待機期間を延長したりすることである。</p>
+<p>この試行は、待機期間が実際にどう機能しうるかを示している。これは、そうした遅れを義務づける法制が実行可能で効果的でありうるという、私たちの慎重な楽観を強めた。そうした法律がどのように実施されるかについては、まだ未解決の問題がある。最も大きなものの二つは、どのモデルを待機期間の対象とすべきか（私たちの試行は前世代より高性能なモデルを対象とするが、法律ではこれを測る標準的な方法が必要になる）、そして、許可される利用と許可されない利用の境界をどう引くかである。AI研究機関、政策立案者、評価者が私たちの経験から学ぶ助けとなるよう、私たちは社内方針の編集版を共有している。</p>
+<h2>追加の詳細</h2>
+<ul><li><strong>説明：</strong> 新しいフロンティアモデルを能力研究から14日間遠ざけることから学んだこと。</li><li><strong>公開：</strong> 2026年12月21日</li><li><strong>更新：</strong> 2026年12月22日</li></ul>
+<h2>訳注</h2>
+<ul><li>原文には脚注1から脚注4への参照が本文中に含まれているが、取得したページ本文には脚注そのものの文章は含まれていなかった。そのため、脚注の内容は推測で補わず、本文中では「（脚注1）」などとして参照箇所だけを示した。</li><li>原文ページの代表画像（og:image）のURLは、取得したページ本文からは確認できなかったため、本登録データには画像URLを含めていない。</li></ul>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-502.html"><img src="images/502.jpg" alt="" loading="lazy"><span><span class="rel-t">全数学のための黄金のライブラリを築く道具</span><br><span class="rel-m">公式発表　登録 2026-12-24</span></span></a><a class="rel" href="article-481.html"><img src="images/481.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeはダークマターを発見するか。否、しかし大いに役立つ</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-482.html"><img src="images/482.jpg" alt="" loading="lazy"><span><span class="rel-t">AIはAI研究をどう変えているか</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-460.html"><img src="images/460.jpg" alt="" loading="lazy"><span><span class="rel-t">Claude Opus 5.6とClaude Sonnet 5.6を発表</span><br><span class="rel-m">公式発表　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/news/piloting-a-speed-limit">https://www.anthropic.com/news/piloting-a-speed-limit</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
