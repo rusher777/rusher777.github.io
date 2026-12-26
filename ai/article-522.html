@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>OSS Scanner：初期の結果とアップデート</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>OSS Scanner：初期の結果とアップデート</h1>
+<p class="title-en">OSS Scanner: Early results and updates</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-26</span><span>原文 2026-12-22</span><span>Milad Nasr、Sam Barani、Punit Shah、Nicholas Carlini</span><span>Anthropic</span></div>
+<img class="hero" src="images/522.jpg" alt="OSS Scanner：初期の結果とアップデート">
+<button class="fav-btn fav-btn-text" type="button" data-id="522" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>12月15日時点で85,077件の報告を594プロジェクトに送付し、メンテナーは25％（高・緊急では36％）にパッチを適用した</li><li>外部専門家の検証では、高・緊急の深刻度の発見の99％がCVDの基準を満たし、深刻度評価は78％が専門家の評価と一致した</li><li>Claudeが書いたパッチは差し戻し率が低く（変更なしでマージされたものは0.2％）、新たな問題を持ち込む割合もメンテナーのパッチの約4分の1だった</li><li>2か月間のAPI利用料は推定870万ドル（報告1件あたり平均79ドル）で、コスト最適化は今後の課題である</li><li>新機能として、GitHub Security Advisoriesを通じた報告、依存関係のリスク通知、カスタム指針、深刻度の下限、発見なしの通知が導入された</li></ul>
+<h2>OSS Scanner：初期の結果とアップデート</h2>
+<p>ミラド・ナスル、サム・バラニ、プニット・シャー、ニコラス・カルリーニ</p>
+<p>10月、私たちはOSS Scannerを公開した。オープンソースプロジェクトの脆弱性を見つけ、修正案を提示するために最も高性能なモデルを使う、無料でオプトイン方式のツールである。それ以来、594のプロジェクトが登録し、それらのメンテナーは、スキャナーから報告された21,337件の問題にパッチを適用した。</p>
+<p>Claude Mythos Previewは、モデルが複雑な脆弱性の連鎖を見つけ出し、悪用できるようになったことを示した。その後、モデルは高品質なパッチを書く能力も向上している。Cyber Verification ProgramやOSS Scannerのようなプロジェクトを通じて、私たちは防御側にこうした能力へのアクセスを提供する。攻撃者が欠陥を悪用する前に、防御側が欠陥にパッチを当てられるようにするためである。</p>
+<p>本稿では、OSS Scannerの初期の結果を共有する。パッチ適用率、私たちの発見の正確さ、パッチの品質である。あわせて今後の展望を紹介し、GitHub Security Advisoriesを通じた報告や、依存関係におけるリスクの警告といった新機能も紹介する。</p>
+<h2>パッチ適用率</h2>
+<p>Claude Mythos Previewの公開に伴い、私たちは4月に、オープンソースソフトウェアの脆弱性を見つけて開示する取り組みを拡大した（注1）。5月下旬までに、潜在的なセキュリティ上の欠陥を数万件見つけていた。しかし、発見が開示を上回るペースで進んだ。</p>
+<p>検証が報告のボトルネックになった。私たちのCoordinated Vulnerability Disclosure（CVD、協調的脆弱性開示）プログラムの一環として、私たちは複数の調査会社と契約し、開示の前に発見を手作業で検証し、報告が高品質で実行可能なものになるよう努めた。4月から10月初めまでの間に、私たちは手作業で検証した1,338件の脆弱性を共有した。その大半は、深刻度を高（high）または緊急（critical）と評価したものであり、メンテナーは少なくとも496件（約37％）にパッチを適用した（注2）。</p>
+<p>その6か月の間に、私たちのスキャンのワークフローは深刻な脆弱性を見つける能力を高め、Claudeは明確で実行可能な報告を書く能力を高めた。一部のメンテナーは、検証が終わる前に私たちの発見を受け取り、より早く対応したいと求めるようになった。10月初めまでに、私たちは未検証の報告を3,214件送っていた。私たちは学んだことを活かし、OSS Scannerを構築した。脆弱性報告をまとめてオープンソースのメンテナーに送る、セルフサービスでオプトイン方式のツールである。</p>
+<p>スキャナーの最初の報告が10月15日に出てから2週間以内に、メンテナーたちは、手作業による報告を行っていた直前の6か月間と同数の、高および緊急の深刻度の脆弱性にパッチを適用した。12月15日時点で、OSS Scannerは85,077件の報告を送っていた。メンテナーは、報告された全問題の25％にパッチを適用した。私たちが深刻度を高または緊急と評価した12,253件（14％）については、4,378件（36％）にパッチが適用された。</p>
+<p>OSS ScannerとCVDを合わせると、高および緊急の深刻度の脆弱性についての累積のパッチ適用率は変動してきた。OSS Scanner以前は、Anthropicの研究者がメンテナーと直接連携し、報告を手作業で検証していた。手作業の審査により、私たちが報告する問題は少なくなり、最も深刻なものが優先された。パッチ適用率は28％から35％の範囲だった。OSS Scannerの開始後、新しい報告の流入により適用率は一時的に下がった。その後、報告量が増える中でも回復し、改善した。現在は35％であり、開始前と同程度の水準だが、はるかに多くの報告を対象とした数字である。ただし、パッチ適用率の上昇は自己選択を反映している可能性がある。報告を受け取ることを選択したメンテナーは、対応する可能性が高いためである。</p>
+<p>OSS Scannerを開始する前、私たちは深刻度の高い発見の報告を優先した。リスクの低いものを精査する余力のあるメンテナーは少なかったためである。自動化された報告と提案されるパッチにより、メンテナーは深刻度の低いものや中程度のものにも対応しやすくなった。</p>
+<p>メンテナーが報告のペースについていけるかどうかを追跡するため、私たちは修正までの時間も測定する。これまでの全パッチを通じて、修正までの時間の中央値は全体で6.6日、高および緊急の深刻度の発見については4.7日だった。報告量が増えても、両方とも安定している。しかし速度はプロジェクトによって大きく異なる。一部のメンテナーは数時間以内に一貫して脆弱性を修正する。一方、数週間かかるメンテナーもいる。ペースにかかわらず、メンテナーは緊急の脆弱性を優先している。これは修正をマージする順序から測定できる。</p>
+<h2>スキャンの徹底度</h2>
+<p>私たちは開始以来OSS Scannerを更新してきた。現在では、同じコードベース群でテストすると、脆弱性を見つける数がほぼ2倍になっている。当初のバージョンは369件の発見を返した。その数は11月のバージョンで584件に増え（58％増）、12月のバージョンでさらに734件になった（さらに26％増）。同じバージョンを同じコードに対して実行しても、結果は約11％変動しうる。私たちはスキャンの一貫性を高めるよう取り組んでいる。発見数の増加は、より新しく高性能なモデルと、メンテナーからのフィードバックを踏まえたプロンプトの改善によるものと考えている。</p>
+<h2>誤検知と深刻度評価の正確さ</h2>
+<p>優先順位付けを助けるため、OSS Scannerは各発見の深刻度を評価する。その際、プロジェクトが登録時に提供する脅威モデルを使う。脅威モデルがあっても、深刻度の評価は判断を伴うものであり、スキャナーは発見を過大評価したり過小評価したりすることがある。トリアージの過程で、メンテナーは、私たちが本物の脆弱性を指摘したかどうかを確認し、独自の深刻度評価を割り当てる。</p>
+<p>報告の正確さを確認するため、私たちは、CVDの発見を精査する外部の専門家に、OSS Scannerのサンプルをレビューしてもらった。開始前のレビューでは、スキャナーが見つけた緊急および高の深刻度の脆弱性97件のうち、88％が私たちのCVDプロセスの基準を満たした（注3）。12月初めには、より最近の発見をレビューしてもらった。今回は、緊急および高の深刻度の発見100件のうち99件が私たちのCVDの基準を満たすと判断された。基準を満たさなかった1件は本物の脆弱性だったが、すでに公開報告されていたため対象にならなかった。彼らは深刻度の低い発見も分析した。中（medium）と評価された49件のうち46件（94％）、低（low）と評価された51件のうち39件（76％）がCVDの基準を満たした。残りの発見は、大半が通常のバグ、堅牢化の提案、あるいはセキュリティへの影響が小さすぎて脆弱性とは数えられない問題だった。</p>
+<p>OSS Scannerの深刻度評価を評価するため、私たちはそれを、同じ外部レビュアーが割り当てた評価と比較した。確認された発見186件のうち、78％で評価が一致した。評価が異なった場合、スキャナーが過大評価した頻度と過小評価した頻度は同じ程度であり、ほぼすべてのケース（40件中38件）で評価は1段階ずれていた。レビュアーはスキャナーの評価を見ることができたため、それが自らの評価に影響した可能性がある。また、メンテナーがレビュアーの評価に同意しないこともあった。この比較は正確さのおおまかな尺度を提供する。深刻度評価は、メンテナーからのフィードバックで一貫して取り上げられるテーマである。私たちは、その割り当て方法と評価方法の改善を続けている。</p>
+<p>私たちはまた、特定の脆弱性の種類について、私たちの評価が妥当かどうかも分析した。メンテナーは一般に深刻度を判断するのに最も適した立場にある。だが、高度な能力を持つモデルは、より巧妙な悪用方法を考案できるため、メンテナーが過小評価しがちなリスクをより適切に評価できる場合がある。たとえば、言語モデルは、競合状態（レースコンディション）のように、手間のかかる悪用方法を開発する際に、人間よりも粘り強いことが分かっている。</p>
+<p>私たちがOpenBSDの `fork` における競合状態を報告した際、専門の脆弱性研究者の多くが、それは悪用不可能だと考えていると私たちに伝えた。競合のウィンドウは通常の条件では開かないため、それは妥当な見方だった。しかし、48時間の作業の後、Claude Mythos Previewはその脆弱性を、動作する権限昇格のエクスプロイトに変えた。デフォルトのインストール環境でrootアクセスを獲得するものである。競合ウィンドウの中で `fork` をスリープさせることで、そのエクスプロイトは5回に1回の試行で成功した。競合状態に基づくエクスプロイトについては、私たちは現在、OSS Scannerに対し、より良い証拠と、エクスプロイトの信頼性についての明確な説明を生成するよう促している。メンテナーが深刻度を評価する助けとするためである。</p>
+<p>スキャナーの高および緊急の深刻度の発見の99％が私たちのCVDの基準に一致し、人間のレビュアーがスキャナーの評価の大半に同意したことを踏まえると、モデルがまもなくトリアージを担えるようになる可能性があると私たちは考えている。</p>
+<h2>パッチの品質</h2>
+<p>各発見について、私たちはClaudeに複数の修正を書くよう促す。第2のエージェントが、それぞれが問題に対処し、機能を維持しているかどうかを精査し、私たちは合格したものを最大3つまでメンテナーに送る。第2のエージェントがすべてを却下した場合、私たちはその試みを出発点として共有し、却下された理由を説明する。</p>
+<p>これまでに送られた85,077件のOSS Scannerの報告のうち、71,199件（84％）には、Claudeが精査したパッチが少なくとも1つ含まれていた。別の12,213件（14％）には却下されたパッチのみが含まれ、1,665件（2％）にはパッチがなかった。Claudeが多大な努力をしてもパッチを生成できなかったためである。送られた報告全体で見ると、パッチを含む問題は、同じパケットの中でパッチのない問題に比べて、2週間以内に修正される可能性が約40％高かった。ただし、これはパッチを当てやすい脆弱性に偏っている可能性がある。</p>
+<p>パッチの品質を評価するため、私たちは、メンテナーが私たちのパッチを受け入れたかどうか、パッチが根本の問題に対処したかどうかを示す、いくつかの指標を追跡する。</p>
+<p>第一に、メンテナーが私たちの修正をどの程度変更するかを追跡する。これまでにマージされたものの中で、メンテナーがパッチをそのまま使ったのは17％だった。49％のケースでは、軽微な変更を加えた（例：ドキュメントの更新や変数名の変更）。残りの34％では、私たちのパッチを全面的に作り直すか、独自のパッチを書いた。全体として、メンテナーからは、たとえ使わなくても、根本原因を特定する助けになるため、パッチを受け取ることを好むと聞いている。</p>
+<p>第二に、私たちのパッチが差し戻される（リバートされる）かどうかを追跡する。私たちはClaudeに、登録されたリポジトリを監視し、コードの変更を分析し、提供したパッチと比較するよう求めている。その結果、Claudeが書いたパッチは差し戻される可能性が低いことが分かった。変更されずにマージされたもののうち、14日以内にロールバックされたり修正されたりしたのは0.2％だけだった。これに対し、メンテナーが書いたパッチでは2.3％、変更されたパッチでは3.2％だった。ただし、メンテナーが書いたパッチは一般に複雑であり、追加行数の中央値は45行である。これに対し、Claudeが書いたものは27行である。パッチの大きさと複雑さを統制しても、Claudeが書いたパッチの差し戻し率（0.5％）は、メンテナーが書いたもの（2.3％）よりも統計的に有意に低いことが依然として確認できる。</p>
+<p>最後に、パッチが脆弱性に完全に対処しているか、新たな問題を持ち込んでいないかを追跡する。その結果、Claudeが書いたパッチの85％は、新たな問題を持ち込むことなく問題に対処していた。これに対し、メンテナーが書いたものは62％だった。また、Claudeが書いたコードもメンテナーが書いたコードも誤りを含みうるが、メンテナーのパッチはClaudeのものに比べて、新たな問題を持ち込む可能性が約4倍（22％対5％）高く、不完全である可能性が2倍（22％対10％）高かった。一部の修正は、バグを持ち込むと同時に不完全でもあった。これは、メンテナーが書いたパッチがより複雑な問題に対処した結果のように見えるかもしれない。しかし、メンテナーが書いたパッチで持ち込まれたバグの82％と、不完全な修正の64％は、編集されていないClaudeのパッチを使えば回避できたことが分かった。</p>
+<p>パッチ品質についての私たちの分析には、交絡因子が存在する可能性がある。たとえば、メンテナーは扱いにくいバグについては自ら修正を書く可能性が高く、それは作成者にかかわらず誤りを含みやすいだろう。</p>
+<p>Claudeはまだパッチ適用を完全に自動化できない。しかし、メンテナーに有用な出発点を提供する。</p>
+<h2>コスト</h2>
+<p>過去2か月間に、私たちはOSS Scannerを通じて827パケットの報告を送った。平均すると、各パケットには103件のバグが含まれ、アプリケーション・プログラミング・インターフェース（API）の利用料は推定8,200ドルかかった。95％のパケットは、2件から308件のバグを含み、費用は190ドルから22,000ドルの範囲だった。合計すると、OSS Scannerには推定870万ドルのAPI利用料がかかったと私たちは見積もっている。これは私たちがDefender Advantage Fundを通じて負担したものであり、さらに数万ドルのサーバー費用がかかっている（注4）。85,077件の報告全体で平均すると、1件の報告あたり79ドルとなり、高または緊急の深刻度の発見だけを数えると550ドルになる。</p>
+<p>OSS Scannerは、まだコスト面で最適化されていない。各脆弱性は、発見の検証、パッチの生成と検証、報告の書き直し、重複の除去、深刻度評価の標準化など、十数段階以上の工程を経る。私たちは発見のコストを下げ、それによって、より多くのプロジェクトをスキャンし、より頻繁で包括的なスキャンを実行するために資源を振り向け直せるようになると期待している。私たちはその取り組みについて報告し、メンテナーが私たちの結果を土台として、自らのプロジェクトをより経済的にスキャンし、パッチを当てられるようにする。</p>
+<h2>メンテナーからのフィードバック</h2>
+<p>開始以来、私たちはメールやGitHubで多くのメンテナーから意見を聞いてきた。76のプロジェクトにおける約1,600件のアドバイザリへのコメント全体で、メンテナーからは、発見の3.5％はバグではなかったと報告された。コメントが寄せられた報告のうち、苦情を引き起こしたのは5％未満だった。私たちが受け取ったフィードバックの一部を紹介する。</p>
+<ul><li>「およそ120件の報告を通じて、幻覚による脆弱性は1件も見つからなかった。大半は本物のセキュリティ上の懸念であり、約10％は私たちのCVEの基準を満たした。残りはプロジェクトの範囲の問題であり、品質の問題ではなかった」——ウリセス・ガスコン、Express TCおよびLodash TSCメンバー</li><li>「それ以来、私は数十件の発見を受け取ってきた。それらはすべて、示されたほど深刻ではなかったり、必ずしも脆弱性ではなかったりしたが、100％妥当な発見だった。どんな大規模言語モデル（LLM）にとっても、最も先進的なものであっても、衝撃的に高い水準である」——ジョーダン・ハーバンド、nvm</li><li>「最新のOSS Scannerの報告を取り込むと、私たちに報告される他のセキュリティ問題の大半は、OSS Scannerがすでに見つけたものの重複になってしまう」——ステファン・グレイバー、Incus</li><li>「提出物に概念実証（POC）と提案された修正が含まれていたことは、走り出しとして非常に役立った」——アンドレアス・ディルガー、Lustre</li></ul>
+<p>すべてのスレッドを通じて、最も一般的な苦情は、一部の深刻度評価が、そのプロジェクトの脅威モデルが裏付ける水準よりも高かったというものだった。一部のメンテナーは、私たちの報告が長すぎると感じたり、最初のバッチが小規模なボランティアチームには大きすぎると感じたりした。</p>
+<h2>OSS Scannerの新機能</h2>
+<p>メンテナーからのフィードバックと私たち自身の分析に基づき、私たちはいくつかの機能を導入する。</p>
+<ul><li><strong>GitHub Security Advisoriesを通じた報告：</strong> GitHub上のプロジェクトは、発見を個別の非公開のセキュリティアドバイザリとして受け取ることを選択できるようになった。これらの報告には、コメントとして、完全な解説、再現手順（リプロデューサー）、提案されたパッチが含まれる。多くのメンテナーは、特に開発の初期段階では、この方法でセキュリティ報告を扱うことを好む。</li><li><strong>依存関係のリスク通知：</strong> 私たちは、登録プロジェクトに対し、その依存関係における重大なセキュリティ問題について通知を始める。たとえば、私たちは最近、ある重大なCVEについてプロジェクトに通知し、修正を提案した。こうした通知は現在は場当たり的（アドホック）なものだが、私たちはそれを広げ、正式なものにしていくことを目指している。</li><li><strong>カスタムの報告・パッチ指針：</strong> メンテナーは、2つの任意ファイルを指定できるようになった。報告の指針（例：レイアウト、長さ、トーン）と、パッチの指針（例：修正をどの程度狭くすべきか、どのテストを追加すべきか）である。たとえば、チームは今や、メンテナー向けの短く読みやすい報告と、コーディングエージェント向けの詳細なバージョンを要求できる。深刻度の評価方法のようなセキュリティ指針は、任意の脅威モデルの項目に引き続き文書化すべきである。</li><li><strong>深刻度の下限：</strong> プロジェクトは、報告の最低深刻度を設定できるようになった。深刻度の低い発見をノイズと感じるプロジェクトの助けになる。本稿で共有した分析の通り、私たちが低と評価する発見は、通常のバグや堅牢化の提案である可能性が高い。</li><li><strong>発見なしの通知：</strong> 私たちは、スキャンで発見がなかった場合にもメンテナーに通知するようになった。これは、そのプロジェクトに脆弱性がないことを意味しない。後のスキャンや、より新しいモデルが何かを見つける可能性は依然としてある。</li></ul>
+<p>GitHub Security Advisoryによる報告、深刻度の下限、報告・パッチの指針を有効にするには、私たちの公開リポジトリへのプルリクエストを通じて、プロジェクトの `project.yaml` ファイルを更新してほしい。これらの機能については、OSS Scannerのウェブサイトでさらに詳しく知ることができる。</p>
+<p>報告の量を管理可能な水準に保つため、私たちは、送った問題の大半が対処されるまで、そのプロジェクトのスキャンを一時停止する場合がある。私たちは、一時停止の前にプロジェクトに通知する。メンテナーは、準備ができたときにいつでもスキャンの再開を求めることができる。</p>
+<h2>結論</h2>
+<p>サイバー防御を自動化し、言語モデルを活用することは、ますます巧妙な検出・悪用ツールを使う攻撃者に対して、防御側が先手を取る助けになる。モデルは露出の期間を短くできる。しかし、それは、モデルが書いた報告が実行可能であり、正しくマージ可能なパッチを生み、メンテナーに信頼される場合に限る。オプトインしたプロジェクトにとって、私たちの目標は、OSS Scannerが有用でセキュリティに焦点を当てた貢献者となり、オープンソースプロジェクトとその利用者を守る助けとなることである。</p>
+<p>私たちは、発見と修正のループを自動化する道のりの半ばにいる。OSS Scannerは検出とトリアージの大半を担える。私たちは深刻度評価を今も改良している。パッチ適用は、特に人間が読み、保守し、改善するために設計されたオープンソースのコードベースについては、定期的に人間の介入を必要とする。それでも、このスキャナーは、CVDプログラムが数か月かけたよりも多くの脆弱性に、数日でメンテナーがパッチを当てる助けとなった。</p>
+<p>私たちは、メンテナーがオープンソースソフトウェアをすべての人にとって安全に保つことを支援するために、OSS Scannerを構築した。オープンソースプロジェクトを保守している方は、ぜひ登録し、フィードバックを共有してほしい。</p>
+<p><strong>2026年12月22日に訂正：</strong> 本稿の以前のバージョンは、脆弱性を修正するまでの時間の全体の中央値を誤って記載していた。正しい数値は6.4日ではなく6.6日である。</p>
+<p>（訳注：原文には脚注1〜4が付されているが、取得したページ本文からは脚注本文を確認できなかったため、脚注本文は訳出していない。本文中の数値や記述はすべて原文のまま訳出した。）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-516.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">AIの自己改善に「速度制限」をかける試行</span><br><span class="rel-m">公式発表　登録 2026-12-25</span></span></a><a class="rel" href="article-502.html"><img src="images/502.jpg" alt="" loading="lazy"><span><span class="rel-t">全数学のための黄金のライブラリを築く道具</span><br><span class="rel-m">公式発表　登録 2026-12-24</span></span></a><a class="rel" href="article-481.html"><img src="images/481.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeはダークマターを発見するか。否、しかし大いに役立つ</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-482.html"><img src="images/482.jpg" alt="" loading="lazy"><span><span class="rel-t">AIはAI研究をどう変えているか</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a></div>
+<p class="orig">原文：<a href="https://www.anthropic.com/research/oss-scanner-dec-2026">https://www.anthropic.com/research/oss-scanner-dec-2026</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
