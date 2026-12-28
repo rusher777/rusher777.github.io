@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>平和の最後の息吹――1914年のクリスマス休戦と現代の軍人という職業</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>平和の最後の息吹――1914年のクリスマス休戦と現代の軍人という職業</h1>
+<p class="title-en">The Last Gasp of Peace: The Christmas Truce of 1914 and the Modern Profession of Arms</p>
+<div class="meta"><span class="src" style="background:#5b4a8a">War on the Rocks</span><span>登録 2026-12-28</span><span>原文 2026-12-25</span><span>Joseph D. Eanett</span><span>Commentary</span></div>
+<img class="hero" src="images/423.jpg" alt="平和の最後の息吹――1914年のクリスマス休戦と現代の軍人という職業">
+<button class="fav-btn fav-btn-text" type="button" data-id="423" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>1914年のクリスマス休戦は上級指揮官の禁止にもかかわらず前線で自発的に広がり、歌や贈り物交換、共同埋葬、サッカーなどが行われたが、処罰の警告と砲撃再開の命令によって終わり、二度と繰り返されなかった</li><li>著者は休戦の最も重要な教訓は宗教や平和ではなく、敵もまた人間であることの認識にあり、敵の人間性を認めながら殺す義務を果たすことが軍人の道徳的重荷を大きくすると説く</li><li>敵の目を見ずに戦闘を行う現代の軍種の隊員にもこの教訓は当てはまり、義務と人間性の危うい均衡を保つことが軍人という職業に携わる者の責務だと結論づける</li></ul>
+<h2>平和の最後の息吹――1914年のクリスマス休戦と現代の軍人という職業</h2>
+<p>著者：ジョセフ・D・イーネット</p>
+<p>掲載日：2026-12-25T03:30:44</p>
+<p>出典：<a href="https://warontherocks.com/the-last-gasp-of-peace-the-christmas-truce-of-1914-and-the-modern-profession-of-arms-6/">War on the Rocks</a></p>
+<p>_編集者注：この記事は<a href="https://warontherocks.com/2019/12/the-last-gasp-of-peace-the-message-of-the-christmas-truce-of-1914-to-the-modern-profession-of-arms/">2019年に初めて掲載された</a>。_</p>
+<p><a href="https://www.amazon.com/Silent-Night-Story-World-Christmas/dp/0452283671">1914年のクリスマス休戦</a>は、とりわけ歴史に関心を持つ人々の間では「語り尽くされた」話とみなされることが多い。しかし、これは心を打つ物語であり、最も大きな意味と影響を持つのは、まだこの話を聞いたことのない若い軍人たちに対してである。西部戦線の惨禍を受け止めることは、多くの人にとって難しい。それほど多くの死が広がる中で、兵士たちが互いの違いを脇に置こうとしたことを理解するのも、同じくらい難しい。クリスマス休戦で兵士たちが示した行動は、ピケットの突撃の英雄性や、杖を使ってユタ・ビーチへの上陸を指揮したセオドア・ルーズベルト・ジュニアの大胆さ、サマール沖海戦で日本艦隊に突撃した米駆逐艦ジョンストンの勇敢さとは、性質が異なる。私は過去12年間、毎年この物語に立ち返ってきた。かつて指揮した空軍兵たちに教訓を伝えるため、そして今は米海軍兵学校で教える士官候補生たちに教訓を伝えるためである。彼らに自分たちの仕事がいかに重大であるかを思い起こさせるうえで、この物語は貴重な枠組みとなってきた。第一次世界大戦の塹壕戦を最も身近に感じにくい空軍と海軍の隊員に、この話を教えるのは奇妙に思えるかもしれない。しかし、だからこそいっそう重要なのだと私は考える。これらの軍種の隊員の多くは、敵の目を見つめることなく戦闘を遂行するという、特有の重荷を負っている。だが、休戦の教訓はすべての軍種にとって重要である。軍人という職業に携わる者は、クリスマス休戦が実際に何であったかを、そのすべてゆえに記憶すべきであり、また、それが何でなかったかを、そのすべてゆえに学ぶべきである。</p>
+<p>第一次世界大戦が始まって最初の4カ月が終わる頃までに、欧州の各軍は、史上最大級ともいえる軍事的な殺戮を経験していた。1914年8月から12月にかけて、<a href="https://www.amazon.com/Catastrophe-1914-Europe-Goes-War/dp/0307597059/">ドイツ兵11万6,000人、オーストリア＝ハンガリー兵18万9,000人が戦死した</a>。それを上回ったのが、同じ4カ月に戦死した英遠征軍の兵士1万6,200人とベルギー兵3万人、そして心を打ち砕くような数にのぼる<a href="https://www.amazon.com/First-World-War-John-Keegan/dp/0375700455/">フランス兵30万人</a>である。東部戦線では、<a href="https://www.amazon.com/First-World-War-John-Keegan/dp/0375700455/">ロシア側の死傷者が200万人に迫った</a>。</p>
+<p>第一次世界大戦の最初の4カ月における軍人の死者数は、大半の歴史家を動揺させるものではない。結局のところ、それは戦争全体の犠牲者数のほんの一部にすぎないからだ。しかし、今日の軍に加わったばかりの者にとっては、現代の状況と照らし合わせることで、痛烈な現実を突きつけられる。2001年10月から2018年11月までの「テロとの世界戦争」で死亡した軍関係者――米軍と有志連合軍の要員に加え、現地の軍人や国家警察要員――の総数は、<a href="https://watson.brown.edu/costsofwar/files/cow/imce/papers/2018/Human%20Costs%2C%20Nov%208%202018%20CoW.pdf">12万5,000人をわずかに上回る程度</a>であり、敵対勢力側の死者はそれを少し下回った。塹壕の片側だけで4カ月に戦死した兵士の数は、19年目に入ろうとしていたこの戦争全体を通じて戦闘で死亡した者の数よりも多い。人命の損失という点から見ても、軍事戦略や政治的資本への損失という点から見ても、その規模はまさに計り知れない。</p>
+<p>両陣営でそれほどの死者が出る中、敵同士が友好的に過ごす平和なひとときが自発的に生まれるという考えは、現代人にはほとんど意味をなさず、思い描くことさえ難しい。しかし、実際にそれは起きた。休戦が始まった特定の場所や部隊があったわけではない。それはアテナのように、第一次世界大戦の戦場に完全な姿で突如現れたのではなかった。多くの場所で同時に、ゆっくりと、散発的に広がっていったのである。休戦を始めるための統一的な計画も、謀議もなかった。ただし、上級指揮官たちは休戦が起こり得ると予想していた。ドイツ参謀総長エーリッヒ・フォン・ファルケンハイン大将は<a href="https://www.amazon.com/Silent-Night-Story-World-Christmas/dp/0452283671">そうした行為を明確に禁じ</a>、休戦を取り決めようとする者を処罰すると警告した。しかし、指揮系統の頂点からの脅しでさえ、塹壕にいる兵士たちのクリスマス気分にはかなわなかった。</p>
+<p>1914年のクリスマスイブ、休戦への働きかけが始まった。一般にゲルマン文化や伝統と結び付けられるクリスマスへの愛着を考えれば、平和の動きの多くをドイツ軍やオーストリア軍が主導したことは驚くにあたらない。その日一日、ドイツ軍部隊は下級の兵士を後方の補給所に派遣し、特別な食料や郵便物、ろうそくと飾りを付けた手に持てるほどの小さなクリスマスツリーを確保させた。ランゲマルク近郊に駐屯する第17バイエルン連隊の二等兵<a href="https://www.amazon.com/Silent-Night-Story-World-Christmas/dp/0452283671">カール・ミューレッグ</a>は、往復18マイルを歩き、隊長にツリーを届けた。その将校は厳かにろうそくに火を灯し、兵士たちとドイツ、そして世界に平和が訪れるよう願った。ミューレッグは後にこう記している。「戦争の狂気を、これほど痛切に意識したことはなかった」</p>
+<p>西部戦線の孤立した各所では、クリスマスイブに銃声がほぼ止み、その沈黙は一日を通じて広がっていった。フランスで日が暮れる頃には、暴力のほうがむしろ例外となっていた。平和の申し出の大半は、ごくささやかな形で始まった。砲声や銃声の響かない夕べの静けさの中、兵士たちは塹壕越しに声を掛け合って「ハッピー・クリスマス」と祝う一方、軍人同士らしい皮肉や挑発的な悪口も交わした。横断幕や黒板を使って挨拶を伝えることもあったが、主役は歌だった。ドイツ軍の連隊歌に英軍が流行歌で応じ、塹壕の間で歌のやり取りが続いた。日が暮れると、西部戦線は一変した。フランスとベルギーの国境近くにあるシャペル・ダルマンティエール付近では、ろうそくを灯したクリスマスツリーがドイツ軍塹壕の胸壁に並び、ある英兵の言葉を借りれば「劇場のフットライトのよう」だった。その光景を背景に、ドイツ軍が歌う「_Stille Nacht_」（きよしこの夜）が塹壕線の向こうへ静かに漂った。英軍兵士たちは息をのんで耳を傾けた。歌が終わると、いくつかの英軍部隊は、自分たち自身も驚きながら、<a href="https://www.amazon.com/gp/product/0452283671">拍手を送ったり照明弾を撃ち上げたりして</a>賛意を示した。英軍兵士たちはアンコールを求め、西部戦線のあちこちで即興のクリスマス・キャロル合戦が始まった。</p>
+<p>歌のやり取りから、無人地帯を渡る最初の働きかけが生まれた。「戦闘中止」を求め、互いにメリー・クリスマスを祝う看板は、やがて話をしようという呼びかけに変わった。フランス軍の戦線では、ドイツ軍将校が<a href="https://www.amazon.com/Catastrophe-1914-Reprint-Hastings-Paperback/dp/B011MDZXNC">白旗を振りながら</a>「_Kamarades, Kamarades! Rendezvous!_（戦友よ、戦友よ！会おう！）」と呼びかけた。クリスマスの朝が明ける頃、ロシア軍とセルビア軍が接敵していた地域と、フランス外人部隊が<a href="https://www.amazon.com/First-World-War-Complete-History/dp/0805076174">アルザスに展開していた</a>地域を除き、銃声は沈黙したままだった。友好を示す行為は、地域や両軍の部隊の性格、戦場の地形によってさまざまだった。最も一般的だったのは、小さな品物の交換である。兵士たちはボタンや帽章、記章、たばこを交換したが、<a href="https://www.amazon.com/gp/product/0330390651">最も珍重された品</a>は、プリンセス・メアリーの兵士・水兵クリスマス基金から英遠征軍の隊員に贈られた菓子とたばこの小さな缶、そして「_Gott mit uns_」（神はわれらと共にあり）という標語が刻まれたドイツ軍のベルトバックルだった。</p>
+<p>もっと珍しい行為もあった。兵士たちは、遺体がまだ収容されていない両軍の戦死者を埋葬するため、無人地帯で葬送の儀式を行った。両軍の兵士が参列し、<a href="https://www.amazon.com/First-World-War-Complete-History/dp/0805076174">それぞれの塹壕から来た従軍牧師が</a>、英語とドイツ語を交互に用いて葬送の祈りをささげた。食料や飲み物を分け合い、物語や手紙を交換し、戦後に文通できるよう住所を教え合った。第2ロイヤル・ウェルシュ・フュージリアーズ連隊はドイツ軍とビールを2樽分け合ったが、フランスのビールを飲む気にはどちらの軍もなれなかった。<a href="https://www.amazon.com/Silent-Night-Story-World-Christmas/dp/0452283671">両陣営とも</a>、できる限り好意的に評しても「腐っている」と言ったのである。</p>
+<p>何より有名なのは、サッカーの試合である（われわれアメリカの「異教徒」が言うところのサッカーだ）。無人地帯が砲弾穴だらけの荒れ地となっていない地域では、兵士たちは休戦を利用して、塹壕の外の開けた場所を自由に走り回った。試合の大半は、友好的な即席試合か、部隊内・部隊間の対抗戦だった。しかし、フランドル戦線では、塹壕を越えて両軍が対戦した例もいくつかあった。試合の勝者を名乗る際に、物々交換をめぐる交渉が盛り上がることもあった。たとえば、キルト姿のサザーランド・ハイランダーズが、<a href="https://www.amazon.com/Silent-Night-Story-World-Christmas/dp/0452283671">シュナップス1瓶を懸けて</a>第133ザクセン連隊に試合を挑んだ例がある。この1914年の「ワールド［ウォー］カップ」では、誰が勝者だったかについて共通の見解はなく、双方が何度も勝利を収めた。</p>
+<p>平和は長くは続かなかった。休戦中の出来事が各指揮系統を伝って上層部に報告されると、その反応は歓迎とはほど遠いものだった。英遠征軍総司令官ジョン・フレンチ陸軍元帥は、そうした行為を避けるよう命じた以前の命令に違反したことに憤り、「そのような行為が繰り返されないよう、直ちに命令を出した」と回想し、敵兵と親交を結んだことが判明した者への<a href="https://www.amazon.com/First-World-War-Complete-History/dp/0805076174">処罰を命じた</a>。フランス、ベルギー、ドイツ、オーストリア＝ハンガリー各軍の司令部も、これに劣らず厳しい反応を示した。処罰の警告と、砲撃を再開する命令が相次いだのである。自発的に生まれた平和は、新聞報道や写真によって大きな反響を呼んだ。しかし、1914年の休戦が成功し、兵士たちに深い意味を持ったにもかかわらず、再び起こることはなかった。</p>
+<p>クリスマス当日に塹壕を越えた兵士たちは、戦争を終わらせる運動を起こしていたわけではない。誰も、停戦がその日を越えて続くとは思っていなかった。ある<a href="https://www.amazon.com/First-World-War-Complete-History/dp/0805076174">英兵はこう回想している</a>。「その日、どちらの側にも憎しみのかけらもなかった。それでも、われわれの側では、戦争を続ける意志も、彼らを打ち負かす意志も、一瞬たりとも緩むことはなかった」平和な一日が終わると、兵士たちは、友好的に接することはできても友人にはなれないと理解したうえで別れた。あるドイツ兵は<a href="https://www.amazon.com/Silent-Night-Story-World-Christmas/dp/0452283671">相手にこう別れを告げた</a>。「今日は平和だ。明日は君が自分の国のために戦い、私は私の国のために戦う。幸運を祈る」1915年にも再び休戦を試みる動きはあったが、規模も期間も大幅に限られていた。戦争の激化が兵士たちの意識を覆い尽くしていったのである。<a href="https://www.amazon.com/Higher-Form-Killing-Forever-Changed/dp/1620402122">1915年の春</a>には、ルシタニア号が沈没し、無制限潜水艦作戦が始まった。ロンドンへの初のツェッペリン爆撃が行われ、イーペルでは初めて毒ガスが使用された。1916年のクリスマスまでには、兵士たちの連帯感は、戦争の長期化や凄惨さ、その遂行のあり方に対する敵意に取って代わられ、クリスマス休戦の頃の感情が戻ることは二度となかった。</p>
+<p>私はクリスマス休戦の出来事に、きわめて深い意味を見いだしている。それは、これほどの破壊の中にあっても、どれほどの憎しみや恨みも、彼らに共通する人間性を覆い隠すことはできなかったからだ。この事実に促され、私は毎年12月、空軍兵たちに、そして近年は士官候補生たちにも、この物語を語ってきた。これまでの軍歴で共に働いたおよそ2,000人の隊員のうち、この話を辛抱強く読んだり聞いたりした人々には、長く心に残るものがあった。そのたびに、休戦の詳細と西部戦線の惨禍を語りながら、私は次の教訓を伝えようとしている。義務と人間性は、軍人という職業に携わるすべての者を結び付ける美徳である。しかし、両者は緊張関係にあり、危うい均衡を保たなければならない。</p>
+<p>第一次世界大戦の兵士たちは、共通の人間性をたたえることに1日を費やし、それを破壊することにさらに1,567日を費やした。その後、戦争はさらに<a href="https://www.amazon.com/First-World-War-Hew-Strachan/dp/0143035185">700万人の兵士</a>の命を奪うことになる。これは短く、二度と繰り返されることのない出来事だった。1914年の塹壕にいた誰にも戦争を終わらせる権限はなく、兵士としての規律と名誉に従えば、戦闘に戻るほかなかった。それ以外の行動は、反乱か脱走にあたっただろう。戦争は国家間で戦われ、兵士は政治的対立の道具にすぎない。また、クリスマス休戦の教訓を、宗教的なものとしてのみ受け取るべきでもない。1968年、米軍はベトナムの旧正月を祝うために北ベトナム側が呼びかけた7日間の停戦を尊重することを決めたが、3日後、<a href="https://www.amazon.com/Nineteen-Sixty-Eight-Vietnam-Experience-Stephen/dp/0939526069">テト休戦はテト攻勢へと転じた</a>。1973年には、ラマダンの聖なる月にも重なったヨム・キプルの日に、エジプト主導の連合軍がイスラエルを攻撃した。</p>
+<p>クリスマス休戦の最も重要な教訓は、宗教にも、祝日にも、平和にも関係がない。私は、敵を殺すことや、敵の戦争遂行能力を破壊することをやめるよう主張しているのではない。むしろ逆である。無人地帯で兵士たちが握手を交わす姿は、敵もまた人間であると、ただそのことを思い起こさせるためのものだ。互いに戦う兵士の間にも、人間としての共通性に根差す、断ち切りがたい絆がある。隣の塹壕にいる敵を見張る場合でも、無人機のカメラ越しに数千マイル離れた敵を追跡する場合でも、命を奪うことに伴う重荷を認識することは、軍人という職業に携わるすべての者の責務である。われわれは「軍事年齢にある男性」といった表現を使う。それによって攻撃の判断が容易になるからだ。しかし、標的もまた誰かの息子であり、兄弟であり、父親であり、自分なりの人生の目標や願いを持つ人間なのだということを、われわれは意識しなくなる。クリスマス休戦は、すべての軍人に、自分たちの役割がいかに重大であるかを思い起こさせるべきである。</p>
+<p>それは困難な仕事である。軍人として、われわれは他者のために暴力を行使する備えをしている。人を傷つけ、物を壊すことが、われわれの存在理由である。この責任を軽く考えてはならず、冗談めかして扱ってもならない。われわれは他者を守るために立つ。反乱勢力の生死を左右する権限を持つ陸軍兵士や海兵隊員としてであれ、命令があれば直ちに数千発もの核兵器を発射する用意のある空軍兵や水兵としてであれ、そうである。国家に対して、仲間に対して、そして人類に対して負うこの責任は計り知れない。それは、世界の市民からわれわれに寄せられた信頼の大きさを物語っている。</p>
+<p>戦闘は兵士の領分であり、武力によって敵を打ち破り、戦場を奪取して保持するための、冷静さを要する技である。戦闘に怒りや憎しみがあってはならない。両陣営の兵士は、それぞれの任務を果たしているのだ。それでも、敵対する勢力の間で敬意が示される事例は、第二次世界大戦以降、大幅に減ったように思われる。レイテ湾海戦で英雄的な最後の抵抗を見せた米駆逐艦ジョンストンの乗組員に、日本海軍の水兵が<a href="https://www.amazon.com/World-War-II-Sea-History/dp/0190243678">敬意を表して敬礼した行為</a>や、航行不能で無防備となったB-17を、対空砲火の届かない範囲までドイツ軍戦闘機が<a href="https://www.airforcemag.com/article/valor-when-an-enemy-was-a-friend/">護衛した行為</a>は、冷戦期や冷戦後の世界でははるかに見つけにくい。敵の人間性を認めながら、それでも殺す義務を果たすことは、戦争の真の道徳的代償を引き受ける兵士たちの重荷を大きく増す。後の世代も、これほど高い道徳的基準を保って戦争を遂行できるよう努めることが重要である。</p>
+<p>私は毎年、同じ形で締めくくる。1963年のアメリカン大学卒業式での<a href="https://www.jfklibrary.org/archives/other-resources/john-f-kennedy-speeches/american-university-19630610">演説</a>で、ケネディ大統領が語ったことを学生たちに思い起こさせるのだ。彼はこう述べている。「突き詰めれば、私たちを最も根本的に結び付けるものは、皆がこの小さな惑星に暮らしているという事実である。皆、同じ空気を吸っている。皆、子どもたちの未来を大切に思っている。そして皆、死すべき存在である」最後に、空軍兵や士官候補生、そして今は世界中の人々に向けて、問いを投げかける。塹壕から一歩踏み出す覚悟さえあれば、手放せる怒りは何か。どんな憎しみを赦し、どんな確執を終わらせられるだろうか。古い憎しみをすべて、たった一日でも捨て去り、敵とパンを分かち合い、誰もが皆等しく人間なのだと痛切に悟ったなら、一人の人間に何ができるだろうか。そして、人類全体には何ができるだろうか。</p>
+<p>_ジョー・イーネットは、米空軍将校として過去19年間、警備および情報分野の職種で現役勤務を続けてきた。現在は米空軍士官学校で歴史学の助教授を務める。2007年にバージニア軍事学院を卒業し、ノーウィッチ大学で軍事史の修士号を取得、テンプル大学で歴史学の博士号を取得した。第1機甲師団第4旅団とともにイラクの自由作戦を支援するため展開したほか、不朽の自由作戦を支援した。また、トモダチ作戦の一環として、2011年の東日本大震災後の復旧活動を支援した。_</p>
+<p>_表明された意見は著者個人のものであり、米空軍、米海軍、米国防総省、または米政府のいかなる組織の見解も反映するものではない。_</p>
+<p><strong>注記：ハウススタイルにより、_War on the Rocks_ は、米議会が法律によって米国防総省の名称を変更しない限り、同省に別の名称を用いない。</strong></p>
+<p>画像：Brian Deegan、<a href="https://commons.wikimedia.org/wiki/File:Geograph-7378095-All_Together_Now.jpg">Wikimedia Commons</a>経由</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-419.html"><img src="images/419.jpg" alt="" loading="lazy"><span><span class="rel-t">「NUTS!」――マコーリフの1944年のクリスマス書簡</span><br><span class="rel-m">War on the Rocks　登録 2026-12-25</span></span></a><a class="rel" href="article-410.html"><img src="images/410.jpg" alt="" loading="lazy"><span><span class="rel-t">15の対話で振り返る2026年：スタッフが選んだ会員限定エピソードとニュースレター</span><br><span class="rel-m">War on the Rocks　登録 2026-12-24</span></span></a><a class="rel" href="article-409.html"><img src="images/409.jpg" alt="" loading="lazy"><span><span class="rel-t">大陸軍初のクリスマス：ワシントンとヘッセン兵</span><br><span class="rel-m">War on the Rocks　登録 2026-12-24</span></span></a><a class="rel" href="article-383.html"><img src="images/383.jpg" alt="" loading="lazy"><span><span class="rel-t">米陸軍の新たな戦い方の青写真を評価する</span><br><span class="rel-m">War on the Rocks　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://warontherocks.com/the-last-gasp-of-peace-the-christmas-truce-of-1914-and-the-modern-profession-of-arms-6/">https://warontherocks.com/the-last-gasp-of-peace-the-christmas-truce-of-1914-and-the-modern-profession-of-arms-6/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
