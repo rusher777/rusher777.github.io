@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米国によるキューバ攻撃をめぐり、分かっていることのすべて</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米国によるキューバ攻撃をめぐり、分かっていることのすべて</h1>
+<p class="title-en">Everything We Know About The U.S. Strikes On Cuba</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-29</span><span>原文 2026-12-28</span><span>Howard Altman</span><span>news-features</span></div>
+<img class="hero" src="images/435.jpg" alt="米国によるキューバ攻撃をめぐり、分かっていることのすべて">
+<button class="fav-btn fav-btn-text" type="button" data-id="435" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>トランプ大統領は、交渉が望むとおりに進まなければ米国は再びキューバを攻撃する可能性があり、政権交代も選択肢の一つだと述べた</li><li>キューバは攻撃を受けて米国の外交官に島から退去するよう命じ、攻撃対象となった兵器に関する米側の主張を否定した</li><li>トランプ大統領はキューバが空中ドローン、ミサイル、無人水中攻撃システムを含む兵器計画を秘密裏に構築してきたと主張した</li></ul>
+<h2>米国によるキューバ攻撃をめぐり、分かっていることのすべて</h2>
+<p>著者：ハワード・アルトマン</p>
+<p>掲載日：2026-12-28T15:22:39</p>
+<p>出典：https://www.twz.com/news-features/everything-we-know-about-the-u-s-strikes-on-cuba</p>
+<p>トランプ大統領と政権高官は月曜日、交渉が大統領の望むとおりに進まなければ、米国は再びキューバを攻撃する可能性があると述べた。ハバナにあるドローン・ミサイル関連兵器施設と米側が説明する施設を、F-35Aライトニング戦闘機が<a href="https://www.twz.com/news-features/u-s-executes-unprecedented-strikes-on-cuba">爆撃してから数時間後</a>のことだ。トランプ大統領によれば、政権交代も引き続き選択肢の一つである。一方、キューバは攻撃を受けて<a href="https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1?taid=6b32720d2716c60001df1240&amp;utm_campaign=TrueAnthem&amp;utm_medium=AP&amp;utm_source=Twitter">米国の外交官に島から退去するよう命じ</a>、攻撃対象となった兵器に関する主張を否定した。</p>
+<p>「……現代戦の変化に伴い、新たな致命的脅威が生じた。米国はそれを放置できず、甘受することもない」と、トランプ大統領は月曜日の朝、フロリダ州パームビーチにある自身の邸宅マー・ア・ラーゴで述べた。「キューバは、空中ドローン、脅威となるミサイル、無人水中攻撃システムを含む兵器計画を秘密裏に構築し、開発・試験してきた。その中には、信じられないほど高度なシステムもあった。魚雷の存在を知って驚いた。彼らは高度な魚雷を保有していた。それをどこから入手したのか、我々が突き止める」</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-weapons-1.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>ドナルド・トランプ大統領が言及したキューバの魚雷の一つを写した写真。（ホワイトハウス）</p>
+<p>「ウクライナで、ドローン戦がいかに致命的で危険かを見てきた。敵対的な政権がこうした兵器を開発し、米国本土を直ちに攻撃できる距離に配備することは、まったく容認できない。おそらく、我々の艦船や航路、地域における重要な利益に対しても使おうとするだろう」とトランプ大統領は付け加えた。「……大統領として、国民や都市、本土が危険にさらされたり、そのような形で利用されたりすることを許すつもりはない。だからこそ昨夜、南方軍（SOUTHCOM）と米軍が実施する作戦で、こうした脅威となる兵器を破壊するよう命じた。世界でも最先端の連携と計画、精緻な情報、先進的な能力を用いた作戦である」</p>
+<h3>攻撃はどのように展開したか</h3>
+<p>「我々の軍事目標は、キューバの無人兵器能力を破壊し、グアンタナモ海軍基地を防衛し、米国大使館から人員を避難させる準備を整えるとともに、その後に起こり得るあらゆる軍事的事態に備えることだった」と、統合参謀本部議長のダン・ケイン空軍大将は説明した。</p>
+<p>「昨夜の精密攻撃は、民間人へのリスクを最小限に抑えるため、週末の悪天候下、夜間の最も暗い時間帯に実行された」とケイン大将は続けた。「統合部隊は、標的を設定し、無人兵器を製造する施設の役割を明確に把握するため、さまざまな情報収集手段を用いた。これには航空情報収集アセットのほか、機密指定のためここでは明らかにできない、別のプラットフォームも含まれていた」</p>
+<p>こうした手段を用いて、米軍は「時間をかけて標的の状況変化を追跡し、攻撃までの数日間にわたって作戦状況の把握を更新し続けた。慎重な計画、厳格な訓練、規律ある情報管理によって、統合部隊は命令を受けた際に行動できた」。</p>
+<p>&gt; 統合参謀本部議長のダン・ケイン大将が、米国の沿岸からわずか90マイルの地点にある脅威から、米国の国家安全保障上の利益を守るために米軍が行った驚くべき作戦について説明する。 <a href="https://t.co/cLfOByoz3v">pic.twitter.com/cLfOByoz3v</a>&gt;&gt; — <a href="https://x.com/RapidResponse47/status/2137569340107141389?ref_src=twsrc%5Etfw">Rapid Response 47（@RapidResponse47）、2026年12月28日</a></p>
+<p>作戦の準備は日曜日の午後に始まり、統合部隊が「戦域の準備に着手した」とケイン大将は指摘した。「大統領の命令が下る前に、艦船、航空機、兵器、人員は態勢を整え、出動の準備を始めた。最初に発進したのは情報収集機と給油機で、<a href="https://www.twz.com/category/kc-135">KC-135</a>、<a href="https://www.twz.com/category/kc-46">KC-46給油機</a>のほか、さまざまな能力やプラットフォームが含まれていた。これらは標的に関する最終情報を収集し、SOUTHCOMの攻撃が計画どおり実行できるよう支援した」</p>
+<p>東部標準時午前1時25分、「大統領はSOUTHCOM司令官の[フランシス・L・]ドノバン大将に作戦の実行を指示した」と、ケイン大将は記者団に語った。</p>
+<p>「4機の<a href="https://www.twz.com/category/f-35a">F-35Aライトニング戦闘機</a>が<a href="https://www.twz.com/category/small-diameter-bomb">小直径爆弾</a>を投下し、兵器施設を攻撃した」のは、東部標準時午前1時57分（現地時間午前2時57分）だったとケイン大将は述べた。「着弾時刻は民間人へのリスクを最小限に抑えるよう設定された。兵器は敵の脅威圏外から投下された。攻撃後、すべての航空機は発進した基地に帰投し、米軍機や艦船に対する発砲はなかった」</p>
+<p>スタンフォード大学国際安全保障協力センターのウィリアム・J・ペリー講師であり、外交政策研究所の特別フェローでもあるジェフリー・ルイス博士は、攻撃地点の一部を地理的に特定した。以下のXの投稿で確認できる。</p>
+<p>&gt; さて、ハバナで確認された情報や被害箇所の位置をいくつか特定した。これが破壊された建物の一つだ。 <a href="https://t.co/3CejE3yQUV">pic.twitter.com/3CejE3yQUV</a>&gt;&gt; — <a href="https://x.com/ArmsControlWonk/status/2137575740589891801?ref_src=twsrc%5Etfw">ジェフリー・ルイス博士（@ArmsControlWonk）、2026年12月28日</a></p>
+<p>&gt; あの奇妙な階段、建物群、窓の配置を踏まえると……UUVはこの建物（C）にあったのではないかと思う。ただ、建物をもっと鮮明に写した画像が欲しい。 <a href="https://t.co/HJvU3QZHgX">pic.twitter.com/HJvU3QZHgX</a>&gt;&gt; — <a href="https://x.com/ArmsControlWonk/status/2137578249589039360?ref_src=twsrc%5Etfw">ジェフリー・ルイス博士（@ArmsControlWonk）、2026年12月28日</a></p>
+<p><a href="https://www.twz.com/news-features/u-s-executes-unprecedented-strikes-on-cuba">今回の攻撃について最初に報じた記事で指摘したとおり</a>、作戦に関与した航空機の多くは、攻撃に先立ちフロリダの基地から発進する様子がオンライン上で追跡されていた。また、暗号化されていない航空管制用チャンネルで通信する様子も聞かれている。戦闘作戦に関わる航空機としては、極めて異例のことだった。</p>
+<p>&gt; 更新：米国は「キューバへの警告射撃」を準備しているのか？ <a href="https://x.com/hashtag/Cuba?src=hash&amp;ref_src=twsrc%5Etfw">#Cuba</a> <a href="https://x.com/hashtag/CubaLibre?src=hash&amp;ref_src=twsrc%5Etfw">#CubaLibre</a>&gt;&gt; 2026年12月27日21時00分（ズールー時間）時点で、マクディル（KMCF）に給油機34機、セシル空港（KVQQ）に10機、チャールストン（KCHS）に1機を確認した。さらに、「WINK」のコールサインを持つ複数機がマクガイア（KWRI）へ移動していた…… &lt;https://t.co/jANK2g6vCt&gt; <a href="https://t.co/IOUAEM5BTL">pic.twitter.com/IOUAEM5BTL</a>&gt;&gt; — <a href="https://x.com/DefenceGeek/status/2137297369829974395?ref_src=twsrc%5Etfw">DefenceGeek 🇬🇧、2026年12月27日</a></p>
+<p>ケイン大将は、少なくとも1機の<a href="https://www.twz.com/air/angry-kitten-electronic-warfere-pod-spotted-flying-on-hc-130j-combat-rescue-plane">HC-130Jコンバット・キングII</a>救難機や、作戦を支援したとみられるE-3セントリー空中警戒管制機（AWACS）など、我々が報じた他の戦力には言及しなかった。</p>
+<p>&gt; マイアミ・センターが0545Z頃、SENTRY 03（ADS-Bでは確認できないE-3 AWACS）を管制し、SIEGE 11を探しているようだ。おそらく爆撃機のコールサインだろう。😎&gt;&gt; 音声は<a href="https://x.com/liveatc?ref_src=twsrc%5Etfw">@liveatc</a>、追跡情報は<a href="https://x.com/flightradar24?ref_src=twsrc%5Etfw">@flightradar24</a>より。 <a href="https://t.co/jhHhFd9KNK">pic.twitter.com/jhHhFd9KNK</a>&gt;&gt; — <a href="https://x.com/thenewarea51/status/2137432211423113455?ref_src=twsrc%5Etfw">Thenewarea51、2026年12月28日</a></p>
+<p>また同大将は、米陸軍の精鋭部隊である<a href="https://www.twz.com/category/160th-soar-nightstalkers">第160特殊作戦航空連隊</a>（SOAR）所属のMH-60Mヘリコプターを飛行甲板に載せ、キューバ近海を航行する様子が目撃されていた米海軍の<a href="https://www.twz.com/5829/americas-huge-afloat-forward-staging-base-in-action">遠征海上基地艦（ESB）</a>、USS <em>ハーシェル・“ウッディ”・ウィリアムズ</em>にも触れなかった。米海兵隊のUH-1Yヴェノムも艦上で目撃されていた。ESBと搭載航空機は、必要に応じて救出作戦、とりわけ大使館からの退避に参加できるよう配置されていた可能性が高い。米海兵隊のUH-1Yは、この任務を担う<a href="https://www.twz.com/16714/us-military-goes-on-alert-ahead-of-trumps-plan-to-move-us-embassy-into-jerusalem">海兵隊FAST部隊</a>の展開にも重要な役割を果たし得る。</p>
+<h3>キューバにおける米国人員・装備の防護強化</h3>
+<p>「任務を通じて、統合部隊の航空機と艦船は作戦を支援し、その後に生じ得る脅威に対応できるよう待機していた。現時点で、そうした脅威は現れていない」とケイン大将はさらに指摘した。「しかし統合部隊は、キューバによるさらなる敵対行為に備えた態勢を維持している。米国民、グアンタナモ湾にいる米国の人員、そして米国大使館の防護が最優先であり、現時点ではこれが米南方軍の主たる任務である」</p>
+<p>「今日この時点でも、<a href="https://www.twz.com/category/a-10">A-10ウォートホッグ</a>や<a href="https://www.twz.com/category/f-15">F-15Eストライクイーグル</a>などの戦力が上空に展開し、必要があれば対応できる態勢にある」と、統合参謀本部議長は強調した。</p>
+<p>&gt; 米空軍の給油機が交代で、今日午後もキューバ沖の米軍戦闘機を支援している。&gt;&gt; ケイン統合参謀本部議長は今朝、米軍のF-15EとA-10が現在キューバ近海を哨戒しており、キューバが緊張を高めた場合に米国が行動できる態勢にあると確認した。 <a href="https://t.co/feGA7UL87H">pic.twitter.com/feGA7UL87H</a>&gt;&gt; — <a href="https://x.com/Osinttechnical/status/2137621088054210577?ref_src=twsrc%5Etfw">OSINTtechnical、2026年12月28日</a></p>
+<p>「グアンタナモ湾では、攻撃に先立ち、国防長官の命令を受けて米軍が基地に追加の防衛部隊を展開した。そこには、米海兵隊の少将が率いる西半球統合任務部隊の指揮統制要員も含まれていた」とケイン大将は述べた。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/Gitmo-Map.jpg?strip=all&amp;quality=85&amp;w=1024" alt="グアンタナモ湾の衛星画像" loading="lazy"></p>
+<p>キューバ、グアンタナモ湾。（Google Earth）</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/GettyImages-2301522736.jpg?strip=all&amp;quality=85&amp;amp%3Bw=1024" alt="グアンタナモ湾の衛星画像" loading="lazy"></p>
+<p>キューバ、グアンタナモ湾—2月7日：キューバ南東部のグアンタナモ湾を写した衛星画像。米軍施設とキューバ領土を隔てる17マイルの外周フェンスが見える。この戦略的な港湾は、米南方軍にとって重要な兵站・作戦拠点であり、カリブ海沿岸のグアンタナモ湾海軍基地（ギトモ）は堅固な防護線で囲まれている。（写真：Gallo Images/Orbital Horizon/Copernicus Sentinel Data 2026）Gallo Images</p>
+<p>「この任務部隊が現地に展開していることは、基地と我々の作戦能力を支える決意を示している」と、空軍大将は述べた。</p>
+<p>グアンタナモ湾における米国の権益は、キューバが報復する場合、最も攻撃しやすい標的となるだろう。基地が狭い範囲に集約されているため、大きな損害を与えるのに侵攻する必要はない。キューバ軍の砲兵は、施設の重要区画を短時間で壊滅させることができる。したがって、近接航空支援を担う航空戦力を近くに待機させておくのは、きわめて理にかなった不測事態への備えだ。</p>
+<h3>キューバの脅威はどれほど現実的だったのか</h3>
+<p>記者会見でトランプ大統領は、攻撃で破壊したと主張する無人システムやミサイルがもたらす危険について質問された。<em>TWZ</em>は、爆撃による損害評価を独自に確認できていない。</p>
+<p>「我々には、皆さんが手にすることのない写真がたくさんあり、そこから高度さが分かる」とトランプ大統領は答えた。「兵器の一部がそこに持ち込まれたことも分かっている。それらはキューバ製ではなかった。キューバ製の兵器は、実際にはそれほど高度ではなかったが、彼らは大きな損害をもたらすような高度な兵器もいくつか保有していた。ちなみに、キューバ製のものはあまり高度ではなかったが、非常に強力だった。威力は大きかった」</p>
+<p>「一部の専門家は、昨夜あなたが公開した写真はそれほど高度なものには見えないと指摘している」と記者が尋ねた。「しかし、これが差し迫った脅威だったこと、そしてこうした脅威や兵器が高度なものだったことを示す証拠は何か」</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/1abff4520e9b788d.jpg?strip=all&amp;quality=85&amp;w=1024" alt="トランプ大統領はキューバの兵器を示すと主張する写真を公開した。" loading="lazy"></p>
+<p>トランプ大統領は、自身のトゥルース・ソーシャルにキューバの兵器の衛星画像を公開した。（Trump Truth Social）</p>
+<p>「数か月前からその話を聞いていた。おそらく2か月前に証拠をつかみ、ミサイルの写真を見始めた」とトランプ大統領は付け加えた。「皆さんはミサイルを見たが、あのようなものは多数あり、強力だ。大きな弾頭を搭載できる。我々は、非常に驚くようなものも目にするようになった」</p>
+<p>「キューバ側の能力の高さには衝撃を受けた」とトランプ大統領は説明した。「兵器の集積規模も驚くべきものだった。大規模で、実に大規模だった。兵器も高度なものだった。つまり、さまざまなことが進んでいたのだ」</p>
+<p><em>TWZ</em>は、そうした主張を裏付ける証拠を確認していない。</p>
+<p>5月、<a href="https://www.axios.com/2026/05/17/us-military-drones-cuba?googsrc=ai-uk"><em>アクシオス</em>は同メディアに共有された機密情報を引用し</a>、「キューバは軍用ドローンを300機以上入手し、それらを使ってグアンタナモ湾の米軍基地や米軍艦船、さらにはハバナの北90マイルにあるフロリダ州キーウェストを攻撃する計画について協議し始めた」と報じた。</p>
+<p>無人水中航走体を除けば、トランプ大統領とホワイトハウスが公開した写真に写る兵器が米国を攻撃できるという見方は、きわめて疑わしいと言わざるを得ない。</p>
+<p>それ以上に、キューバによる攻撃が差し迫っていることを示す決定的な証拠はなかったと、トランプ大統領は月曜日に認めた。</p>
+<p>「彼らが攻撃するという発言を、どこかで見つけたのか」と、米国の指導者は修辞的に問いかけた。「いや、しかし、あの種の兵器を持っている。ドローンにも触れたが、ミサイルもある。魚雷もある。キューバは非常に高度な魚雷を保有していた。そして……それを使って航路を航行する艦船を撃破する。これは非常に重要なことだ。実際、世界でも我々にとって最も重要な航路の一つである。だから、事実に基づいて、いずれ何かが起きるという非常に強い兆候があった。もう何も起きない。すべて破壊された。攻撃は完全に成功した。すべて破壊された」</p>
+<p>&gt; トランプ大統領は、キューバが米国を攻撃する兆候はまったくなかったと認める。&gt;&gt; 「いずれ何かが起きていただろう」 <a href="https://t.co/NPRDNM2GuM">pic.twitter.com/NPRDNM2GuM</a>&gt;&gt; — <a href="https://x.com/HQNewsNow/status/2137595496902410366?ref_src=twsrc%5Etfw">Headquarters、2026年12月28日</a></p>
+<p>大統領は、どの国がキューバに武器を供給したのか、詳しい説明を避けた。</p>
+<p>「それについての情報はあるが、すべてがキューバ製というわけではなかった」とトランプ大統領は述べた。「キューバも兵器を一部製造していた。製造を始めていたのだ。新聞を読んで、『よし、製造しよう』と言うようなものだ。兵器の製造を始めていたが、その情報を明かすつもりはない」</p>
+<p>別の記者が、なぜ詳細を明かさないのかと大統領に尋ねた。</p>
+<p>「あなた方の知ったことではないからだ」と、同大統領は言い放った。</p>
+<p>&gt; 記者：キューバに兵器を供給した国を、なぜ明らかにしないのか。&gt;&gt; トランプ大統領：あなた方の知ったことではないからだ。 &lt;https://t.co/EmIc97eR7G&gt; <a href="https://t.co/rpZoesqDLa">pic.twitter.com/rpZoesqDLa</a>&gt;&gt; — <a href="https://x.com/nexta_tv/status/2137581167201190362?ref_src=twsrc%5Etfw">NEXTA、2026年12月28日</a></p>
+<p>キューバ側は、兵器に関するトランプ政権の主張を否定した。</p>
+<p>「キューバ領土内にも、これらの施設内にも、米国領土への攻撃を目的とした攻撃用の軍事物資は存在しなかった」と、<a href="https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1?taid=6b32720d2716c60001df1240&amp;utm_campaign=TrueAnthem&amp;utm_medium=AP&amp;utm_source=Twitter">キューバのブルーノ・ロドリゲス・パリージャ外相は主張した</a>。</p>
+<p><em>TWZ</em>は、トランプ大統領が示した兵器について、別の記事でさらに詳しく検証する。</p>
+<h3>将来の攻撃も排除されず</h3>
+<p>「キューバが、米国や米国民を脅かし得る、こうした性質の兵器を保有することは容認できない。大統領にはそれに対処する権限があるだけでなく、義務もある。昨夜、実際に対処した。脅威がキューバから生じようと、我々の半球の別の場所から生じようと、今後も対処すると明言している」と、ルビオ国務長官は記者団に語った。「この半球で、我々の沿岸から90マイルの地点に、米国の国益や国家安全保障を脅かし得る兵器を保有する者がいることは、到底容認できない」</p>
+<p>&gt; <a href="https://x.com/SecRubio?ref_src=twsrc%5Etfw">@SecRubio</a>：「昨夜の出来事は米国のためのものだった。米国とその国益を、我々の半球に存在すべきでない兵器から守るためであり、とりわけ敵対的な政権がそうした兵器を保有することを防ぐためだった」 <a href="https://t.co/wy2svXAA9m">pic.twitter.com/wy2svXAA9m</a>&gt;&gt; — <a href="https://x.com/RapidResponse47/status/2137571172581556359?ref_src=twsrc%5Etfw">Rapid Response 47、2026年12月28日</a></p>
+<p>「この大統領には、我々が始めたことをやり遂げる意思があると、世界は見てきた」と、ヘグセスは警告した。「大統領はどの国にも話し合う機会を与える。交渉の席で解決する道はある。だが、そうならなければ、我々が始めたことをやり遂げる」</p>
+<p>ケイン大将もキューバに警告を発した。</p>
+<p>「キューバ軍に対し、これ以上緊張を高めないよう強く求める。米南方軍司令官は、キューバ側のカウンターパートと緊密に連絡を取っている」と同大将は述べた。「命令があれば、断固として明確な目的を持って行動する用意がある。我々の敵対勢力は、キューバも含め、慎重に行動すべきだ。我々は本土と国益を脅かす同種の標的を引き続き監視していることを認識すべきである」</p>
+<p>トランプ大統領は、<a href="https://www.twz.com/news-features/u-s-executes-unprecedented-strikes-on-cuba">報復しないようキューバに警告した</a>ことを繰り返した。</p>
+<p>&gt; <a href="https://x.com/POTUS?ref_src=twsrc%5Etfw">@POTUS</a>：「キューバ政権にはっきり言っておきたい。彼らができる最も愚かなことは報復を試みることだ。報復すれば、これまで見たこともないような力で迎え撃たれる」 <a href="https://t.co/Oin1SykNjF">pic.twitter.com/Oin1SykNjF</a>&gt;&gt; — <a href="https://x.com/RapidResponse47/status/2137565035895341403?ref_src=twsrc%5Etfw">Rapid Response 47、2026年12月28日</a></p>
+<p>強硬な発言が続くなか、連邦航空局（FAA）は、キューバ上空を飛行する米国の航空会社と米国籍の登録航空機に対する空域制限をさらに1日延長したと、<a href="https://www.politico.com/live-updates/2026/12/28/congress/faa-extends-flight-restrictions-over-cuba-until-tuesday-01228454"><em>ポリティコ</em>が伝えた</a>。</p>
+<p>当初、制限は月曜日の午後に失効する予定だった。FAAは延長の理由として「進行中の軍事活動に伴う飛行安全上のリスク」を挙げた。同メディアによれば、制限は火曜日午前9時（東部時間）に失効する予定だ。FAAは、さらに延長するかどうかについて明らかにしていない。</p>
+<p>米国はキューバのミゲル・ディアス＝カネル大統領や軍幹部と交渉を続けている一方、トランプ大統領は政権交代を目指すことも選択肢に残っていると述べた。</p>
+<p>「最後まで進むかもしれない。分かるだろう、最後まで進むかもしれない」と大統領は語った。ディアス＝カネル大統領とその政権を権力の座から退かせることについての発言だ。「戦略上、そこまでやる必要はなかった。どうなるか見てみよう。政権は崩壊寸前だ。どうなるか見てみよう。崩壊するかもしれない。我々がそうする必要はないが、先へ進む用意はある。キューバは自由になる」</p>
+<p>この攻撃は、1月3日から上下両院を掌握することになる民主党議員の怒りを招いた。</p>
+<p>「またしても、トランプ大統領は議会に相談も承認の要請もせず、他国に対する軍事攻撃を開始した」と、次期下院軍事委員長のアダム・スミス下院議員（民主党、ワシントン州）は述べた。「大統領は計画も目標も議会に示していない。最新の主張を裏付ける証拠も、自らの行動がもたらす明白なリスクにどう対処するのかという説明も、我々はまだ目にしていない」</p>
+<p>「この『力こそ正義』というやり方は、きわめて危険であるだけでなく、民主共和制国家としての我々のあり方に真っ向から反する」とスミス議員は付け加えた。「グラウンドホッグ・デーが早くも来たようだ。またしても、承認を得ない武力行使である。トランプ大統領は、イランでの、議会の承認を得ていない悲惨な選択戦争を続けるなか、世界における米国の立場を弱めている。その戦争は、前例のない派遣によって部隊に過度の負担をかけ、弾薬備蓄を減らし、即応態勢関連予算や軍事建設予算を食いつぶし、基本的な国家安全保障目標を達成する能力を損なっている」</p>
+<p>「大統領職は、気まぐれに戦争を始める免許ではない」と、<a href="https://abcnews.com/US/wireStory/democrats-vow-quickly-restrain-trump-cuba-power-congress-139218879">次期上院多数党院内総務のチャック・シューマー上院議員（民主党、ニューヨーク州）は述べた</a>。「1月3日から、ドナルド・トランプはこれまでとはまったく異なる米国上院に直面することになる」</p>
+<p>「トランプ政権の戦争遂行体制には信頼性がない」と、下院民主党院内総務のハキーム・ジェフリーズ下院議員（民主党、ニューヨーク州）は述べた。「キューバへの軍事攻撃を正当化する証拠は、議会にも米国民にも示されていない。米国が新たな戦争を始める必要はない」</p>
+<p>要するに、ドローンの脅威をめぐる説明は、提示された証拠から読み取れる内容と必ずしも一致していない。トランプ大統領が示唆したように、外国勢力が提供した、より高度な能力を裏付ける未公表の証拠が別に存在する可能性はある。一方、攻撃に至る時期をめぐっても疑問が呈されている。とりわけ、エプスタイン関連文書の追加公開をめぐる政治的圧力が高まり、民主党主導の新議会が発足する時期と重なっている点だ。今回のエスカレーションは、比較的低性能なドローン戦力を排除することよりも、キューバに<a href="https://www.nbcnews.com/world/cuba/diaz-canel-invasion-trump-nbc-news-interview-rcna273638">トランプ大統領の要求をのませる</a>ことを主眼としていた可能性も十分にある。キューバ政府が強硬姿勢を崩さなければ、同国の指導部を標的とする軍事作戦の拡大につながる可能性もある。</p>
+<p><em>著者への連絡先：howard@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-437.html"><img src="images/437.jpg" alt="" loading="lazy"><span><span class="rel-t">米国、前例のない対キューバ攻撃を実施（更新）</span><br><span class="rel-m">The War Zone　登録 2026-12-29</span></span></a><a class="rel" href="article-436.html"><img src="images/436.jpg" alt="" loading="lazy"><span><span class="rel-t">キューバのドローンは本当に脅威だったのか</span><br><span class="rel-m">The War Zone　登録 2026-12-29</span></span></a><a class="rel" href="article-395.html"><img src="images/395.jpg" alt="" loading="lazy"><span><span class="rel-t">X-BAT垂直離着陸ステルス無人機のエンジン試験、重要な設計上の特徴が明らかに</span><br><span class="rel-m">The War Zone　登録 2026-12-23</span></span></a><a class="rel" href="article-374.html"><img src="images/374.jpg" alt="" loading="lazy"><span><span class="rel-t">ウクライナ、ケルチ橋の切断に特化した弾頭を搭載する自爆型ドローンを保有</span><br><span class="rel-m">The War Zone　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/news-features/everything-we-know-about-the-u-s-strikes-on-cuba">https://www.twz.com/news-features/everything-we-know-about-the-u-s-strikes-on-cuba</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
