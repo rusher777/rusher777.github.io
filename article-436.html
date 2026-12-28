@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>キューバのドローンは本当に脅威だったのか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>キューバのドローンは本当に脅威だったのか</h1>
+<p class="title-en">Were Cuba’s Drones Really A Threat?</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-29</span><span>原文 2026-12-28</span><span>Joseph Trevithick</span><span>news-features</span></div>
+<img class="hero" src="images/436.jpg" alt="キューバのドローンは本当に脅威だったのか">
+<button class="fav-btn fav-btn-text" type="button" data-id="436" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>米当局が公開したキューバの無人システムの写真を検証し、キューバのドローン計画をめぐる米国の主張を吟味している</li><li>トランプ大統領は差し迫った脅威があったとは述べず、能力の開発の進展度と総合的な規模が懸念水準に達したと主張した</li><li>爆薬を積んだ無人艇などが現実的な脅威となり得ることはイランやフーシ派、ウクライナ戦争の事例が示している</li></ul>
+<h2>キューバのドローンは本当に脅威だったのか</h2>
+<p>著者：ジョセフ・トレヴィシック</p>
+<p>掲載日：2026-12-28T16:59:29</p>
+<p>出典：https://www.twz.com/news-features/were-cubas-drones-really-a-threat</p>
+<p>ドナルド・トランプ米大統領と他の米政府高官は、今朝早くに行われたキューバへの攻撃について、すでに<a href="https://www.twz.com/news-features/everything-we-know-about-the-u-s-strikes-on-cuba">国民に説明している</a>。キューバのドローン（およびミサイル）戦力の規模や実態については、多くの疑問が残されている。その戦力の拡大が今回の作戦の引き金になったとされる。<em>TWZ</em>は今回、米当局がこれまでに公開したキューバの無人システムの写真を詳しく調べ、キューバのドローン計画をめぐる米国の主張も検証した。</p>
+<p>まずは、キューバへの攻撃の全体像について、<a href="https://www.twz.com/news-features/everything-we-know-about-the-u-s-strikes-on-cuba">先行報道</a>で確認できる。</p>
+<p>「私の指示により昨夜、米軍と南方軍は、数多く存在し強力な攻撃用ドローンを排除するため、キューバの共産主義政権に対して精密攻撃を実施した」と、トランプ大統領は今朝、フロリダ州パームビーチのマー・ア・ラーゴ邸で開いた記者会見の冒頭で述べた。「キューバは、航空ドローン、脅威となるミサイル、無人水中攻撃システムを含む兵器計画を秘密裏に構築し、開発し、試験してきた。我々が知って驚いたことに、その中には信じられないほど高度なシステムもあった」</p>
+<p>&gt; トランプ大統領、キューバについて：&gt;&gt; キューバ側は信じられないほど高度な魚雷を保有していた。<a href="https://t.co/tgUQDeDGL6">pic.twitter.com/tgUQDeDGL6</a>&gt;&gt; — Clash Report (@clashreport) <a href="https://x.com/clashreport/status/2137563056943075461?ref_src=twsrc%5Etfw">2026年12月28日</a></p>
+<p>トランプ大統領は、キューバから差し迫った脅威が迫っている兆候があったとは述べなかった。一方で、同国の能力は、開発の進展度と総合的な規模の両面で懸念すべき水準に達していると主張した。</p>
+<p>「数か月前からその話を聞いていた。そして、おそらく2か月前に証拠をつかんだ」と、同大統領はその後の質疑応答で、前述の脅威について米国がより確かな証拠を得た時期を問われて付け加えた。「我々は、非常に驚くようなものを目にし始めた」</p>
+<p>前述のとおり、トランプ大統領と他の米政府関係者は、攻撃直後にソーシャルメディアを通じてキューバの無人システムの写真をすでにいくつか公開していた。そのうち数枚は記者会見でも再び示された。画像がいつ、どこで撮影されたのか、米当局がどうやって入手したのかは、依然として明らかではない。</p>
+<h2>無人航空システム</h2>
+<p>米政府は、異なる種類の無人航空システムを2種類、写真で公開した。</p>
+<p><a href="https://www.suasnews.com/2026/12/us-strikes-havana-harbour-over-offensive-drone-programme-rubio-shows-decade-old-skywalker-x8/"><em>sUAS News</em></a>は、これらのドローンの一つを中国製のスカイウォーカーX8と特定している。X8は小型の無尾翼機で、後方に推進式プロペラを備え、主に発泡ポリオレフィン（EPO）フォームで作られている。電動モーターで駆動するこの機体は愛好家の間でよく知られており、少なくとも10年前から市販されている。小売価格は型式や機能によって異なるが、おおむね<a href="https://x.com/Matt_VanDyke/status/2137579453005881414">約300ドル</a>から<a href="https://x.com/yarotrof/status/2137487069861785980">500ドル</a>の範囲だ。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-Skywalker-X8.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p><em>米政府</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/skywalker-x8-stock.jpg?strip=all&amp;quality=85&amp;w=1000" alt="" loading="lazy"></p>
+<p>メーカー、スカイウォーカーのウェブサイトに掲載されたX8の写真。<em>スカイウォーカー</em></p>
+<p><a href="http://skywalkermodel.com/en/76.html#inspire-1-pro-overview-s3">メーカーのウェブサイト</a>によると、X8は胴体の長さが約2.6フィート、翼幅が約7フィートで、手投げまたは小型カタパルトで発進できる。胴体着陸するか、小型パラシュートで降下させれば回収して再利用できる。最大航続距離と滞空時間はすぐには分からず、さまざまな要因に左右される。</p>
+<p><a href="https://www.suasnews.com/2026/12/us-strikes-havana-harbour-over-offensive-drone-programme-rubio-shows-decade-old-skywalker-x8/"><em>sUAS News</em></a>によれば、X8のペイロード搭載能力は2.2～4.4ポンド（1～2キログラム）で、巡航速度は時速約40～43マイル（時速65～70キロメートル）だ。キューバの機体の写真について、同メディアは「機首に取り付けられているのはu-blox NEO-7M GPSモジュール、またはその類似品とみられ、そのすぐ後ろにはフライトコントローラーが収められている」と付け加えた。これにより指定座標への航行が可能になる一方、電波妨害などの干渉には非常に弱い。</p>
+<p>この構成のX8に、オペレーターが何らかの形で操縦・制御に介在できる仕組みがあるかどうかは分からない。現時点で公開されている画像から、この機体が兵器化されていると断定できる証拠はない。ただし、その搭載能力を考えれば、ごく小型の爆薬を積むことは可能だろう。</p>
+<p>もう一つのキューバ製ドローンも、X8と大きさや全体的な構成はおおむね似ているようだ。一方で、はっきりとした違いがあり、兵器化されていることも明らかだが、中国製品を基にした可能性もある。写真には、6.834キログラム（約15ポンド）を示す秤に載せられた機体が一つ写っている。別の機体は、小型の手回し式カタパルトに載せられ、発進を待つ状態だ。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-weaponized-drones.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>作業場のテーブルに置かれた兵器化ドローン3機。<em>米政府</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-weaponized-drone-scale.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>秤に載せられた兵器化ドローンの一つ。<em>米政府</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-weaponized-drone-catapult.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>発進準備が整い、手回し式カタパルトに載せられた別の兵器化ドローン。<em>米政府</em></p>
+<p>独立系のミサイル・ドローン専門家ファビアン・ヒンツは、この設計には二つの派生型があることを示す特徴が確認できると指摘した。一つには、X8に搭載されているものに似たGPSモジュールがある。もう一つは、機体中央部の上に小型カメラを備えており、機体前方を映すよう固定されている。ヒンツは、後者について、人間が制御に介在する方式とみられることから、より徘徊攻撃に適した型だと評価している。</p>
+<p>&gt; 2つ目の派生型は、ビデオ映像を見ながらオペレーターが標的へ誘導できる徘徊型のようだ。安価な市販のFPV用カメラ（赤）を使っているとみられ、そのすぐ後ろにはVTXアンテナの可能性がある部品（青）が見える。4/9 <a href="https://t.co/vLtmxTMAgE">pic.twitter.com/vLtmxTMAgE</a>&gt;&gt; — Fabian Hinz (@fab\_hinz) <a href="https://x.com/fab_hinz/status/2137508096004272352?ref_src=twsrc%5Etfw">2026年12月28日</a></p>
+<p>ヒンツと、シンクタンクの<a href="https://isis-online.org/">科学・国際安全保障研究所</a>に所属するスペンサー・ファラガッソは、これらのドローンの弾頭は<a href="https://cat-uxo.com/explosive-hazards/rockets/57mm-s-5-rocket">ソ連時代の57ミリS-5無誘導ロケット</a>を転用したものだとも評価している。S-5は、固定翼機や攻撃ヘリコプターに搭載したポッドから発射するよう設計されており、キューバは冷戦期にこれを取得した。S-5の基本型は、約2.4ポンド（1.1キログラム）の高性能炸薬弾頭を搭載する。破片効果を高めた弾頭のほか、成形炸薬による徹甲弾頭や、フレシェットと呼ばれる金属製の矢状弾片を搭載する派生型も開発された。</p>
+<p>&gt; トランプ大統領、マルコ・ルビオ、ピート・ヘグセスが投稿した画像に写っているキューバの片道攻撃型ドローン。その機首部の弾頭は、古いソ連製S-5Kロケットを改造し、ドローンシステムに取り付けて運用しているように見える。&gt;&gt; 以下に類似点を示す図を作成した……<a href="https://t.co/EAsXsEGP4u">pic.twitter.com/EAsXsEGP4u</a>&gt;&gt; — Spencer Faragasso (@SFnuclear) <a href="https://x.com/SFnuclear/status/2137593849585250814?ref_src=twsrc%5Etfw">2026年12月28日</a></p>
+<p>&gt; どちらの派生型も非常に軽量で、電動推進を採用しているため、航続距離と滞空時間には限界がある。徘徊型では通信リンクが実効航続距離をさらに制約する。6/9 <a href="https://t.co/ur7hzhvx7U">pic.twitter.com/ur7hzhvx7U</a>&gt;&gt; — Fabian Hinz (@fab\_hinz) <a href="https://x.com/fab_hinz/status/2137508100772913441?ref_src=twsrc%5Etfw">2026年12月28日</a></p>
+<p>キューバの無人航空システムについて、これまでに公開されたものから分かるのは、市販の既製品部品を多用した極めて低水準の能力だ。ペイロードを搭載した場合、これらの機体の最大航続距離は100マイルを大きく下回る可能性が高い。搭載可能な弾頭で与えられる損害は、非常に脆弱な目標を除けば、せいぜい限定的なものに見える。それでも、駐機中の航空機、軽車両、人員の集団などにとって脅威にならないわけではない。燃料貯蔵施設や、おそらくLNG運搬船など、爆発の危険が大きい目標にも現実的な脅威となり得る。</p>
+<p>これらのドローンは、世界各地で配備が広がる長距離片道攻撃型ドローン、たとえば<a href="https://www.twz.com/news-features/what-does-a-shahed-136-really-cost">イラン製シャヘド136</a>の派生型や派生機とは、まったく異なるカテゴリーに属する。ここに示された情報からは、こうした開発を支援する外国勢力の関与を明確に示すものもない。</p>
+<p>一方で、これらのドローンは、キューバ島のグアンタナモ湾にある米海軍基地に駐留する米軍人員や、キューバ沿岸に近い海域を航行する艦船にとって、依然として現実的な脅威となり得る。ドローン攻撃の脅威があるだけでも、この地域の商業海運に大きな影響が及び、船舶が遠回りで所要時間の長い航路を選ぶようになり、保険料やその他の運航コストが上昇する可能性がある。一方、キューバ軍が実際に攻撃を仕掛ければ、とりわけ米本土に打撃を与え得る大規模な抑止戦力を持たない以上、米国の大規模な反撃を招くのは明らかだ。</p>
+<h2>無人水中航走体</h2>
+<p>米当局はこれまでに、無人水中航走体（UUV）の設計を一種類、鮮明な写真で公開している。トランプ大統領はこれを繰り返し「魚雷」と呼んできた。魚雷に似た形状で、既存の魚雷を大まかな基礎として設計されたか、その部品を利用している可能性はある。しかし、かなり大型で、胴体上部から二本の明確なマストが伸びている。これはUUVであることを示している。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-uuv-side.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>UUVを側面から見たところ。<em>米政府</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-uuv-rear.jpg?strip=all&amp;quality=85&amp;w=435" alt="" loading="lazy"></p>
+<p>後方から前方を見たUUV。<em>米政府</em></p>
+<p>前方のマストの頂部にはアンテナか何らかのセンサーがあるように見える。航法を支援するために設置されている可能性が高い。UUVが指定座標に向かって航行するよう設計されているのか、人間が遠隔操作するのか、あるいは状況に応じてどちらの方式でも運用できるのかは分からない。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/forward-mast.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>前方のマストに取り付けられた部品を、側面と後方から拡大したところ。<em>米政府</em></p>
+<p>後方のマストには小型の箱があり、そこから配線が胴体内へ伸びている。前端にはアクセスハッチがある。どちらの目的も、すぐには分からない。マストの一つは、ディーゼルエンジンのような空気吸入式推進システムを支えるシュノーケルとして機能する可能性がある。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/box-hatch.jpg?strip=all&amp;quality=85&amp;w=892" alt="" loading="lazy"></p>
+<p>左は後方のマストにある箱、右は前方寄りにあるハッチを拡大したところ。<em>米政府</em></p>
+<p>UUVの前部周辺には接触信管が並んでいるように見え、胴体側面にも追加の信管がある。いずれにも赤いカバーが取り付けられている。これは兵器化された設計であることを示している。側面の信管があれば、目標に側面から接触する攻撃も、正面衝突も可能になる。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/contact-fuzes.jpg?strip=all&amp;quality=85&amp;w=778" alt="" loading="lazy"></p>
+<p>左は先端周辺の信管、右は後方から見た胴体側面の信管の一つを拡大したところ。<em>米政府</em></p>
+<p>米政府は、ハバナのキューバ海軍基地で、トラックに牽引されるトレーラーに載ったUUVを示す日付不明の衛星画像も公開した。これが上の写真に写っているものと同じUUVかどうかは分からない。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/uuv-satellite-imagery-cuba.jpg?strip=all&amp;quality=85&amp;w=911" alt="" loading="lazy"></p>
+<p><em>米政府</em></p>
+<p>実用に足るキューバの片道攻撃型UUVは、これまでに示された中で最も懸念される動きかもしれない。こうした無人システムは米国沿岸まで、あるいはカリブ海のさらに遠方まで到達する可能性がある。重魚雷ほどの大きさのプラットフォームなら、大型商船や軍艦に現実的な脅威を与えるだけの大きさの弾頭も搭載できる。</p>
+<p>外洋での攻撃に加え、長距離UUVは港に忍び込み、係留中の船舶を攻撃したり、岸壁など水辺の重要施設に損害を与えたりする可能性もある。兵器化された無人航空システムと同様、UUVの存在そのものが、米軍や商業海運会社を含む関係者に新たな安全保障上の課題をもたらし得る。</p>
+<p>キューバのUUVは探知が難しく、遠回りの経路をより長い距離にわたって進むことで、発見をいっそう困難にする可能性がある。比較的容易に追跡できるとしても、日常的に監視するには多大な資源が必要になるだろう。</p>
+<p>一方、このUUVの能力や、実際にどの程度まで開発が進んでいるのか、キューバが何隻保有しているのかについては、依然としてほとんど分かっていない。水中戦の専門家である<a href="https://www.hisutton.com/Cuban-Underwater-Drone.html">H・I・サットンは</a>、現状の設計は「おそらく比較的低速で航行し、航続距離も短い」との見方を示している。</p>
+<h2>無人水上艇</h2>
+<p>キューバの無人水上艇（USV）能力を示すとされる画像については、最も不確かな点が多い。</p>
+<p>以下の3枚の写真には、倉庫に置かれた多数の双胴船体が写っている。最初の写真では右側の地面に人が座っており、船体の小ささが分かる。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-drone-boats-1.jpg?strip=all&amp;quality=85&amp;w=944" alt="" loading="lazy"></p>
+<p>キューバへの攻撃を受けて米当局が本日公開した、倉庫内の小型双胴船体を写す3枚の写真の一つ。大きさの目安として、右側に座っている人に注目。<em>米政府</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-drone-boats-2.jpg?strip=all&amp;quality=85&amp;w=956" alt="" loading="lazy"></p>
+<p><em>米政府</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cuba-drone-boat-3.jpg?strip=all&amp;quality=85&amp;w=956" alt="" loading="lazy"></p>
+<p><em>米政府</em></p>
+<p>観察者からは、これらはオンラインで容易に購入できるラジコン式の模型双胴レーシングボートに酷似しているとの指摘がある。中国や<a href="https://www.arrowshark.com/2020/goods.php?id=150">米国</a>の業者からも購入できる製品だ。兵器搭載の可能性を含め、軍事利用に適したものにするためにどのような改修が施されたのかは分からない。</p>
+<p>&gt; アリエクで普通に売ってるじゃん。これの何処がアメリカへの脅威なんだよ。<a href="https://t.co/kwCUs9vPqj">pic.twitter.com/kwCUs9vPqj</a>&gt;&gt; — JSF (@rockfish31) <a href="https://x.com/rockfish31/status/2137596986690097250?ref_src=twsrc%5Etfw">2026年12月28日</a></p>
+<p>&gt; Alano 980mm ファイバーハル カタマラン RCボート ブラシレス電動スピードボート 真空式リモコン付き &lt;https://t.co/ctEGowm228&gt;&gt;&gt; キューバが買ったのこれだろうなぁ・・・&gt;&gt; — JSF (@rockfish31) <a href="https://x.com/rockfish31/status/2137596715658252358?ref_src=twsrc%5Etfw">2026年12月28日</a></p>
+<p>このような模型ボートに小型弾頭を搭載することは可能だろう。ただし、行動可能範囲や沖合で運用できる距離は、かなり限られる可能性が高い。</p>
+<p>米当局は、ハバナのキューバ海軍基地に大型USVがあるとされる衛星画像も公開した（下）。しかし、画像の解像度が大幅に落とされているため、その構成や能力を有用な形で分析することはできない。一般的なサイズのスピードボートを、たとえ粗雑な方法であっても自爆型USVに改造すれば、キューバ沖の海運に深刻な問題をもたらし得る。こうした艇は将来、米本土に到達できる性能に発展する可能性もある。しかし、高度な通信技術を利用する機会が限られているキューバにとって、長距離での指揮統制が可能かどうかは疑問だ。ただし、現時点で確認できるのは玩具のような市販ボートの船体だけであり、キューバがそれ以外の艇で実際に自爆型USVの開発を進めている明確な証拠はない。しかも、その市販艇についても、兵器を搭載した状態は画像に写っていない。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/usv-satellite-imagery-cuba.jpg?strip=all&amp;quality=85&amp;w=913" alt="" loading="lazy"></p>
+<p><em>米政府</em></p>
+<p>一般に、イランと<a href="https://www.twz.com/news-features/houthi-drone-boat-strikes-ship-for-first-time-since-red-sea-crisis-erupted">その代理勢力であるイエメンのフーシ派</a>は、爆薬を積んだ自爆型無人艇が、<a href="https://www.twz.com/7769/attack-on-saudi-frigate-off-yemen-was-made-by-drone-boat">軍艦を含む</a>船舶に現実的な脅威となり得ることを<a href="https://www.twz.com/news-features/houthi-drone-boat-strikes-ship-for-first-time-since-red-sea-crisis-erupted">何年も前に示した</a>。ウクライナとロシアの間で続く戦争も、現代の海軍作戦におけるUSVの価値を<a href="https://www.twz.com/news-features/downed-drones-not-sea-mines-now-black-seas-most-common-unexploded-ordnance-threat">改めて浮き彫りにしている</a>。片道攻撃型としての運用や、<a href="https://www.twz.com/news-features/ukrainian-drone-boats-now-armed-with-adapted-air-to-air-missiles">その他の構成</a>に加え、<a href="https://www.twz.com/sea/ukraines-newest-usv-is-a-super-sized-mothership-packed-with-anti-drone-interceptors">兵器化した無人航空システムの発射母艦</a>として使う例もある。<a href="https://www.twz.com/news-features/explosive-packed-ukrainian-drone-boat-found-900-miles-away-in-turkey">爆薬を積んだウクライナの無人艇がトルコで発見された事例</a>も、その一つだ。</p>
+<h2>キューバのミサイル計画、ほかにも何か隠されているのか</h2>
+<p>トランプ大統領は本日、キューバの「ミサイル計画」を破壊したと主張したが、それを裏付ける画像はまだ公開されていない。また、今日の記者会見では兵器化ドローンの一つをミサイルと呼んだようにも見えた。UUVを俗に魚雷と呼んだのと同様、用語に混乱があった可能性もある。</p>
+<p>ドローンの写真の一つには、実際にミサイルかもしれない物体が片隅に写っている。しかし、それが何らかの運用可能な兵器なのかどうかは分からない。キューバでドローンの作業に使われている作業場は、同国が長年保有してきた地対空ミサイルなどの整備にも使われている可能性がある。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/possible-cuban-missile.jpg?strip=all&amp;quality=85&amp;w=800" alt="" loading="lazy"></p>
+<p>米当局が本日公開したキューバの兵器化ドローンの写真の一つに、背景に写っているミサイルらしき物体。<em>米政府</em></p>
+<p>「あなた方が手にすることのない写真を我々はたくさん持っており、兵器の高度さも分かっている。一部の兵器がそこに運び込まれたことも分かっている。それらはキューバ製ではなかった」と、トランプ大統領は本日の記者会見で述べた。「キューバ製のものは実際にはそれほど高度ではなかったが、彼らは大きな被害をもたらすような高度な兵器もいくつか保有していた」</p>
+<p>「ちなみに、キューバ製のものはそれほど高度ではなかったが、非常に強力だった」と同大統領は付け加えた。「かなりの破壊力があった」</p>
+<p>繰り返すが、これを裏付ける確かな証拠はまだ公開されていない。</p>
+<p>トランプ大統領は別の場面で、キューバがこれらの能力の一部を他国から調達したかどうかについて、やや食い違う発言をしている。</p>
+<p>「どこから入手したのかは、これから突き止める」と、同大統領はマー・ア・ラーゴでの冒頭発言で述べた。</p>
+<p>その後、同大統領はこう述べた。「その点については情報を持っているが、これらはキューバだけで作られた兵器ではなかった。キューバも一部の兵器を製造した。製造を始めていた。新聞を読んで、『よし、製造しよう』という具合にだ。彼らは兵器の製造を始めていたが、その情報は明かさない」</p>
+<p>理由を問われると、同大統領は「あなた方の知ったことではないからだ」と付け加えた。</p>
+<p>&gt; Q：どの国がこれらの兵器をキューバに提供したのか？ イランか？ ロシアか？&gt;&gt; TRUMP：言いたくない&gt;&gt; Q：なぜか？&gt;&gt; TRUMP：あなた方の知ったことではないからだ <a href="https://t.co/mvJ3uYkSLi">pic.twitter.com/mvJ3uYkSLi</a>&gt;&gt; — Aaron Rupar (@atrupar) <a href="https://x.com/atrupar/status/2137575956420141082?ref_src=twsrc%5Etfw">2026年12月28日</a></p>
+<p>キューバが今も懸念される能力を保持している可能性について尋ねられると、トランプ大統領はこうも述べた。「その点は断言できない。別の建物にドローンが残っているのかもしれない。だが、我々は大物を押さえた。間違いなく」</p>
+<p><a href="https://www.axios.com/2026/05/17/us-military-drones-cuba"><em>Axios</em>は5月、注目すべき報道として</a>、ハバナの政権が詳細不明の「軍用ドローン」を300機以上入手していたと伝えた。同メディアに共有された「機密情報」を根拠とした報道だ。記事はさらに、キューバ政府が「2023年以来、ロシアとイランから『さまざまな能力を持つ』攻撃用ドローンを入手してきた」とも伝えていた。当時、差し迫った脅威はないとされていた。<a href="https://www.washingtonpost.com/national-security/2026/12/25/trump-has-spent-two-years-weakening-cubas-government-now-what/"><em>ワシントン・ポスト</em>も12月25日に同様の内容を改めて報じ</a>、キューバのドローンが米国にもたらす危険性に疑問を呈する匿名の情報源の話も引用した。</p>
+<p>いずれにせよ、攻撃に関する最初の報道でも触れたとおり、<a href="https://www.twz.com/news-features/drone-warfares-terrifying-ai-enabled-next-step-is-imminent"><em>TWZ</em>は長年にわたり、ドローンがもたらす脅威について繰り返し警鐘を鳴らしてきた</a>。その中には、沖合の敵対勢力による<a href="https://www.twz.com/news-features/drone-attacks-on-u-s-from-the-sea-are-a-known-possibility">米本土沿岸への脅威</a>も含まれる。一般に、無人システムを使った攻撃を実行するための参入障壁は低い。<a href="https://www.twz.com/news-features/drone-warfares-terrifying-ai-enabled-next-step-is-imminent">機械学習や人工知能の進歩に後押しされ</a>、より高度な標的捕捉などの能力も、ますます広がっている。</p>
+<p>さまざまな水準の自爆型ドローンが、世界各地の大小さまざまな軍隊で、標準装備の一部になりつつあるのが実情だ。この傾向は非国家主体にも当てはまる。そもそも、一部の非国家主体はこうした能力の普及に<a href="https://www.twz.com/7155/isis-drone-dropping-bomblet-on-abrams-tank-is-a-sign-of-whats-to-come">重要な役割を果たした</a>。最近では、イラク政府による<a href="https://www.iranintl.com/en/202612178860">イラン支援民兵からの大規模な片道攻撃型ドローンの押収</a>が、その動向を示している。</p>
+<p>&gt; 🚨速報：&gt; イラクで大規模な武器摘発！&gt; イラクのCTSは、バグダッドと複数の県にあるカタイブ・ヒズボラの拠点を急襲し、ドローン181機、ミサイル、航空機エンジンを押収した。&gt; ザイディ首相の取り締まりが強まるなか、CTS部隊がグリーンゾーンの出入口を警備している。<a href="https://x.com/hashtag/baghdad?src=hash&amp;ref_src=twsrc%5Etfw">#baghdad</a> <a href="https://x.com/hashtag/Iraq?src=hash&amp;ref_src=twsrc%5Etfw">#Iraq</a> <a href="https://x.com/hashtag/Hezbollah?src=hash&amp;ref_src=twsrc%5Etfw">#Hezbollah</a> <a href="https://x.com/hashtag/AlZaidi?src=hash&amp;ref_src=twsrc%5Etfw">#AlZaidi</a> &lt;https://t.co/AT4XObyqdl&gt; <a href="https://t.co/ocfJY62EwA">pic.twitter.com/ocfJY62EwA</a>&gt;&gt; — Almuhaqiq (@almuhaqiq777) <a href="https://x.com/almuhaqiq777/status/2133816130170954129?ref_src=twsrc%5Etfw">2026年12月18日</a></p>
+<p>さらに、片道攻撃型システムは、かつては大規模な国家の軍隊しか保有できなかった長距離精密打撃能力を、着実に民主化している。その結果、キューバのような小国にも、新たな抑止手段が生まれつつある。ハバナの政権が無人の航空・海上プラットフォームの開発を追求しないとすれば、ほとんど怠慢と言えるだろう。冷戦終結以降、従来型の航空・海上戦力を投射する能力が衰えていることを考えれば、なおさらだ。ここで確認できるキューバの実験段階の能力は、非国家主体の水準と比べても、まだかなり粗雑に見える。</p>
+<p>「我々は本土から90マイルの地点で、地上での活動を確認した。その活動には、世界各地からの調達が関わっていた」と、国家情報長官のジェイ・クレイトンは、本日マー・ア・ラーゴで開かれた記者会見で述べた。「過去12～24か月、世界各地で何が起きているか。ドローン技術が致死的な攻撃を実行する能力は、飛躍的に高まった。これは脅威の様相を変えるものだ」</p>
+<p>こうした点を踏まえると、本日のキューバ攻撃について米政府が示した理由は、何が差し迫った脅威、あるいは存亡に関わる脅威に当たるのかという、より大きな問いを提起する。このケースで米当局は、ソ連が島に核兵器を配備した1962年の<a href="https://history.state.gov/milestones/1961-1968/cuban-missile-crisis">キューバ危機</a>の際に必要とされた水準より、はるかに低い敷居で行動に踏み切った。とりわけ、長距離片道攻撃型ドローンがますます広く普及すれば、世界各国が同じ論理を相手国への先制攻撃に適用することも理論上は可能になる。</p>
+<p>一方、画像に写っていたこれらの低性能な航空ドローンでさえ、米国の利益、とくにグアンタナモ湾の米軍施設や、キューバ近海の海運に脅威を与え得る。同じドローンを、米国沿岸に近い海域で活動する<a href="https://www.twz.com/news-features/drone-attacks-on-u-s-from-the-sea-are-a-known-possibility">船舶から発進させる</a>ことも可能だ。つまり、航続距離に限界があるからといって、米本土を脅かす手段がないわけではない。より大きなリスクは、キューバが時間をかけて能力を向上させること、あるいは米国に敵対する勢力を通じて外部の支援を得ることだ。そうなれば、キューバの無人戦力の能力が飛躍的に高まる可能性がある。それは、将来の米国による軍事行動に対する一定の抑止力となるだろう。90マイル先から飛来するシャヘド136型の脅威から米国を防衛するのは、極めて困難で、多大な資源を要する。それでも、キューバが実際に使用すれば、米国との戦争に突入することになる。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/iran-kamikaze-drone-ship.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>演習で艦船から発進するイランの自爆型ドローン。<em>イラン陸軍</em></p>
+<p>結局、最大の疑問は「なぜ今なのか」だ。トランプ政権が単に行動を起こす時期として適切だと判断した、という説明以外にもさまざまな説がある。民主党主導の議会が間もなく発足するため、政権が外交政策の目標を実行する上で大きな障害となる可能性がある。エプスタイン文書をめぐる騒動から目をそらすための、また別の動きだという見方もある。キューバ政権に対する強硬派の筆頭格であるマルコ・ルビオが、近く国務長官の職を離れる可能性があるとの報道もある。今回の攻撃は、彼の優先課題の最上位に違いない。</p>
+<p>この疑問に対する答えは分からない。言えるのは、画像に写る装備は、非常に限られた状況下では一定の脅威となる可能性があるものの、実際に機能すると仮定しても、米国沿岸の広い範囲を脅かすような高度な兵器とは程遠いということだ。実際、一部の非国家主体の能力と比べても、画像で確認できる兵器群は旧式に見える。</p>
+<p>トランプ政権が今回の攻撃の根拠をさらに裏付けるため、今後どのような視覚的証拠やその他の証拠を示すのかは、時間がたてば分かるだろう。</p>
+<p><em>著者への連絡先：joe@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-437.html"><img src="images/437.jpg" alt="" loading="lazy"><span><span class="rel-t">米国、前例のない対キューバ攻撃を実施（更新）</span><br><span class="rel-m">The War Zone　登録 2026-12-29</span></span></a><a class="rel" href="article-435.html"><img src="images/435.jpg" alt="" loading="lazy"><span><span class="rel-t">米国によるキューバ攻撃をめぐり、分かっていることのすべて</span><br><span class="rel-m">The War Zone　登録 2026-12-29</span></span></a><a class="rel" href="article-395.html"><img src="images/395.jpg" alt="" loading="lazy"><span><span class="rel-t">X-BAT垂直離着陸ステルス無人機のエンジン試験、重要な設計上の特徴が明らかに</span><br><span class="rel-m">The War Zone　登録 2026-12-23</span></span></a><a class="rel" href="article-374.html"><img src="images/374.jpg" alt="" loading="lazy"><span><span class="rel-t">ウクライナ、ケルチ橋の切断に特化した弾頭を搭載する自爆型ドローンを保有</span><br><span class="rel-m">The War Zone　登録 2026-12-22</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/news-features/were-cubas-drones-really-a-threat">https://www.twz.com/news-features/were-cubas-drones-really-a-threat</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
