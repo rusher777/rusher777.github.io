@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>グローバルAI競争はいかにミドル・コリドーを再編しているか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>グローバルAI競争はいかにミドル・コリドーを再編しているか</h1>
+<p class="title-en">How the Global AI Race Is Reshaping the Middle Corridor</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-29</span><span>原文 2026-12-28</span><span>Yasir Atalan and Benjamin Jensen</span><span>Futures Lab</span></div>
+<img class="hero" src="images/427.jpg" alt="グローバルAI競争はいかにミドル・コリドーを再編しているか">
+<button class="fav-btn fav-btn-text" type="button" data-id="427" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>G20サミットで米国とコリドー関係5カ国がTRIPP支持宣言に署名し、アルメニア南部を通る全長27マイルのルート開発が進む</li><li>米国は中国との競争の一環として、米国のAIスタックを軸にミドル・コリドー全域で安定した地域関係を育もうとしている</li><li>地域の中堅国はAIが生み出す経済価値のより大きな分け前を得ようとしており、インフラ投資が地政学的な連結性を生んでいる</li></ul>
+<h2>グローバルAI競争はいかにミドル・コリドーを再編しているか</h2>
+<p>コメンタリーヤシル・アタラン、ベンジャミン・ジェンセン掲載日：2026年12月28日フューチャーズ・ラボ</p>
+<p><em>グローバルなAI競争は、インフラ投資、データ規制、サプライチェーンへの圧力を通じて地域秩序を再編しつつある。本シリーズでは、CSISフューチャーズ・ラボが、各国政府がAI競争の中でどのような立場を取ろうとしているのか、そしてその選択が地域の力学をどう変え得るのかを探る。</em></p>
+<p>マイアミで開かれたG20サミットで、米国のドナルド・トランプ大統領と、アルメニア、アゼルバイジャン、カザフスタン、トルコ、ウズベキスタンの各首脳は、「国際的な平和と繁栄のためのトランプ・ルート（TRIPP）」を支持する宣言に署名した。わずか数年前なら、これらの首脳が、トルコ経由で中央アジアと欧州を結ぶミドル・コリドーの拡大に向けた米国の構想を支持するという、意外な外交的展開は想像しにくかっただろう。わずか6年前、アルメニアとアゼルバイジャンの停戦を仲介したのはロシアのウラジーミル・プーチン大統領であった。いまや米国は、アルメニア南部を通る全長27マイルのルートの開発を支える連合にカザフスタン、ウズベキスタン、トルコを加え、支持を広げている。それは新たな地域秩序にも影響を及ぼす。インフラは、地政学を変える連結性を生み出し得るのである。</p>
+<p>この展開には、アルメニアとアゼルバイジャンの数十年にわたる紛争の終結や、ロシアがウクライナ戦争にかかりきりであることなど、多くの要因が寄与している。しかし、和平プロセスから生まれつつある南コーカサスの新たな地域秩序を形作る、より大きな潮流がある。AIの地政学である。AIをめぐる世界的な競争は、大国が中堅国とどう関わるかにますます影響を及ぼしている。この流れを受け、ワシントンは、中国との競争の一環として、米国のAIスタックを軸にミドル・コリドー全域で安定した地域関係を育むことに、いっそう関心を寄せている。一方、この地域の中堅国は、AIが生み出す経済価値のより大きな分け前を得ようとしている。計算能力、電力、海外市場へのアクセスへの依存が深まるほど、地域協力の魅力も高まる。こうした依存関係は、南コーカサスに永続的な平和をもたらす手段として各国がTRIPPを支持する理由の一端を説明する。より広い意味では、インフラが地政学で重要な役割を担うことも示している。</p>
+<p>新たに生まれつつある地域秩序は、カスピ海の両岸ですでに目に見える形となっている。TRIPPを推進する中で、ワシントンは自らの技術的優位を生かし、この地域で戦略的利益を追求してきた。実際、ワシントンがAIチップの提供を約束したことは、アルメニアをアゼルバイジャンとの交渉に臨ませる一助となった。マイアミ・サミットでは、ワシントンはカザフスタンで57億ドル規模のAIインフラ事業を推進することにも合意した。この事業を支援するのは、8月にアルメニア初の大規模AI施設を開設した米企業ファイアバードである。ミドル・コリドー沿いの国々にとって、これらの投資は経済協力の新たな機会を生み出している。こうした初期の外交的成果を持続的な優位につなげるには、トランプ政権と議会の連携を深めるとともに、21世紀に不可欠な重要インフラとAIスタックの構築を支える追加的な経済・外交手段を政権が動員する必要がある。</p>
+<h4>大チェス盤上のトークン・ポリティクス</h4>
+<p>21世紀の大国間競争を特徴づけるのは、トークン・ポリティクスとなるだろう。これは、他国がAIトークンを生成するために頼るチップ、データセンター、モデルを供給し、地政学的影響力を得る戦略である。したがってトランプ政権の戦略は、北京に対する優位を保つため、中堅国に米国のAIスタックを導入するよう働きかけることに、ますます重点を置いている。エネルギーが豊富で規制が少ない安定地域が、AIインフラの構築に適した候補地となるのはそのためだ。南コーカサスと中央アジアは、豊富なエネルギー資源、重要鉱物の相当量の埋蔵量、そして増加する技術人材を備え、こうした利点の多くを持つ。しかし、この地域の経済統合を長年妨げてきたのが、アルメニアとアゼルバイジャンの長期にわたる紛争である。そのため、永続的な平和が実現する見通しは、ワシントンが米国の技術インフラを軸に地域のAI経済を築く好機となる。</p>
+<p>この戦略は、中央アジアにおけるロシアの影響力を弱め、ミドル・コリドー沿いの国々に、地域の連結性に関する北京の構想に代わる選択肢を提供することで、ワシントンのより広い地政学的利益にも資する。ほぼ30年前、ズビグニュー・ブレジンスキーは『大チェス盤』で、アゼルバイジャンとトルコを結ぶパイプラインは、中央アジア諸国にモスクワの支配が及ばない世界市場へのアクセスをもたらし、同地域に対するロシアの政治的影響力を弱めると論じた。同じ論理の多くは、いまや光ファイバーケーブルやデータセンターにも当てはまる。南コーカサスとトルコを通るTRIPPの一環としてデジタル回廊を整備すれば、中央アジア諸国は米国のAI技術スタックを導入し、ロシアのインフラへの依存を減らしながら、欧州市場にAIサービスを輸出できる。この新たな秩序の中で、ロシアの影響力は弱まりつつある。ウクライナ戦争にかかりきりのモスクワには、AI経済を支える技術をこの地域に供給する力がほとんどない。実際、ロシアの技術人材の多くがアルメニアやカザフスタンに移っており、ワシントンがいま戦略的に育成する利点を見いだしている技術部門を強化している。</p>
+<p>TRIPPは、先端AIチップへのアクセスを左右する力を、ミドル・コリドー沿いで長期的な地政学的影響力に転化する機会をワシントンにもたらす。実際、ワシントンはすでに、TRIPPへの道を開いた外交交渉でこの力を行使してきた。米国の交渉担当者は、アゼルバイジャンとの予備的な和平合意の実現を後押しするため、アルメニア向けのエヌビディア製チップの追加輸出を承認すると約束した。その後、エヌビディアやアルメニア政府と協力する米国拠点のAIインフラ企業ファイアバードが、エヌビディアのブラックウェル・チップの輸出認可を得た。以来、ワシントンはカスピ海の向こう側にも技術面での影響力を広げている。ファイアバードは10月、カザフスタンのAIインフラ事業向けに、エヌビディア製チップ4万5000個の米国輸出認可を得たと発表した。この事業は最大100億ドルの投資を呼び込む可能性がある。TRIPP沿いにデジタル回廊を整備すれば、米国が支援するこうした投資の広がりを、中央アジアと南コーカサス全域にさらに拡大できる。</p>
+<p>しかし、中央アジアと南コーカサスにおけるワシントンの技術的影響力の拡大が、北京の挑戦を受けずに済む可能性は低い。中国は長らく中央アジアを自国のデジタル・シルクロードに不可欠な地域と見なし、欧州に至る新たな貿易ルートからも利益を得る立場にある。そのため北京は、この地域の国々とAI分野で協力する方策を探るだろう。昨年の中国・中央アジアサミットで、中国の習近平国家主席は中央アジア5カ国とのデジタル連結性やAIに関する協力を深める用意があると表明した。ロシアとは異なり、中国はAI分野でこの地域に提供できるものを多く持っている。例えば、カザフスタンの国営通信事業者と中国のヘントン・グループは、ファイアバードがAI施設を建設中の、まさにその「データセンター・バレー」の開発原則について合意した。地域の国々にとって、ワシントンと北京の競争が激しくなるほど、自国のAI産業を育てるために必要な投資や技術を確保する交渉力は高まる。</p>
+<h4>ミドル・コリドーの計算資源が生む利益</h4>
+<p>ワシントンと北京の競争のただ中で、ミドル・コリドー沿いの国々は、AIスタックの重要な層を自らの手で築く機会を見いだしている。中堅国にとって、AI競争でより重要な問いは、AIが生み出す経済活動のどれだけを国内で実現できるかである。中堅国だけで最先端のAIモデルを開発できなくても、インフラ、アプリケーション、エネルギーなど、AIスタックのさまざまな領域には参加できる。この戦略の一環として、アルメニアとカザフスタンはAIインフラに投資しており、アゼルバイジャンも最近、米国とAI分野の大型合意に署名した。これらの国々は国内に計算能力を整備してAIサービスの輸出を可能にし、地元の技術者がアプリケーションを開発し、いずれは自国のモデルを訓練するための基盤を提供することになる。</p>
+<p>これらの国々にとって、南コーカサスの和平と、TRIPPを含むより広範な枠組みは、協力に必要な安定をもたらす。永続的な平和が実現する見通しがあれば、TRIPPの下で構想される越境送電網や光ファイバー網への資金調達が容易になり、各国は新たなエネルギー供給源や、自国のAIサービスを売り込むより大きな市場にアクセスできる。例えばカザフスタンとアルメニアは、昨年、戦略的パートナーとなった際にAIを協力分野に位置づけた。カザフスタンにとって、TRIPPはトルコや欧州の顧客にアクセスする新たな経路となり得る。アルメニアにとっては、これまでほとんど自国を迂回してきた貿易回廊を通じて、AIサービスを輸出する機会となる。AIインフラの整備と安全確保にかかるコストが上がり続ける中、各国は資源を持ち寄り、インフラ開発の費用を分担する誘因を強めるだろう。こうした協力は、時がたつにつれて、ワシントンや北京との交渉における中堅国の交渉力を高める可能性もある。</p>
+<p>こうした投資は、長年の敵対国の間でも地域協力を形作る。アルメニアがデータセンターの拡張を計画する中、エレバンは電力をめぐってバクーとの協力を模索している。一方、トルコ政府はAIインフラへの投資に30億ドルを拠出すると約束した。これによりアンカラは、地域のエネルギー連結性やデータセンターへの共同投資に、ますます関心を持つようになる。アンカラがエレバンとの関係正常化を進める中、トルコ企業が計算能力を確実に利用できるようにする見返りとして、アルメニアのデータセンター拡張への資金提供を支援する可能性もある。トルコのAI導入が急速に進み、クラウドインフラが拡充し、欧州とのデジタル接続も広範にわたることを考えれば、トルコが参加しなければ、新たなAI回廊は商業的に成り立たない。時がたつにつれ、南コーカサスの和平が可能にした投資そのものが、3カ国すべてに和平を維持する持続的な経済的誘因をもたらし得る。</p>
+<h4>マイアミ宣言を長期的な競争戦略につなげる</h4>
+<p>しかし、より安定し経済的に統合された南コーカサスから利益を得る大国は、ワシントンだけではないだろう。中国はミドル・コリドーを通じて戦略的パートナーシップを強化する道を探り、AI競争における影響力も高める可能性が高い。例えばカザフスタンは、パックス・シリカに加わってから3週間後、中国が支援する世界人工知能協力機構の創設メンバーとなったばかりだ。ワシントンにとってマイアミ・サミット後の課題は、和平に向けた外交努力に見合う長期的な経済関与をこの地域に示すことである。そのためには、地域諸国から信頼できるパートナーと見なされるよう、政治・経済の両面でこの地域と関わる戦略を一段と強化すべきだ。次の3つの措置は、その取り組みの出発点となり、AIやインフラ投資を戦略と国家運営の新たな手段として活用するための青写真となる。</p>
+<ol><li><strong>トランプ政権は、AIを外交・国家戦略に活用する取り組みをめぐり、行政府と議会の超党派連携を築くべきである。</strong> これまで、外交手段としてのAIハードウェアの活用は、主に国務省と商務省が主導し、議会は関与してこなかった。1月に新たな議会多数派が発足するにあたり、国務省と商務省は、下院外交委員会、上院外交委員会、上院銀行委員会、両院の商務委員会を、TRIPPデジタル回廊の共通枠組みに主体的に加えるべきである。カザフスタンにおけるファイアバードの4万5000個のチップをめぐる事業のような大規模な輸出認可を、最終用途の透明性の高い監視や議会の監督と組み合わせれば、複数年にわたるインフラ投資への取り組みを超党派で持続させる基盤となる。</li></ol>
+<ol><li><strong>ワシントンは、TRIPPの物理的基幹インフラへの民間投資のリスクを軽減するため、連邦政府の資金供給制度と商務省の輸出認可を連動させなければならない。</strong> 民間投資家はすでにこの地域のエネルギー資源や技術人材に着目しているが、国境を越える事業に伴う政治リスク、送電網の信頼性、5カ国間の規制の分断は、依然として大きな阻害要因である。いまや政権は、こうした障壁を埋めるために拡充された手段を手にしている。議会は米国国際開発金融公社（DFC）の投資上限を3倍の2050億ドルに引き上げ、2031年まで適用することとした。さらに、50億ドルの循環型株式投資基金を設け、エネルギー、重要鉱物、通信インフラ分野に適用除外措置を追加した。同時に、議会は2026年12月、輸出入銀行（EXIM）の5年間の再授権法案を大統領に送付した。DFCによる出資と政治リスク保険を越境送電網や光ファイバーケーブルに活用し、EXIM融資で米国製データセンター機器を支援すれば、米企業に一体的な資金調達パッケージを提供できる。こうした調整されたパッケージは、最近設立された2億100万ドルのトランス・カスピ海企業基金を補完し、この地域のAIインフラに向けた民間資本をさらに呼び込む可能性がある。アルメニア、アゼルバイジャン、カザフスタン、ウズベキスタン、トルコにわたる各国のソブリンリスクに関するデータ、送電網容量の指標、許認可に要する期間を集約する官民共同のTRIPPインフラ・クリアリングハウスを設ければ、投資家はインフラ事業の実現可能性やリスクを評価しやすくなる。</li></ol>
+<ol><li><strong>米国は、外交プレゼンスを強化し、国務省内の体制を一元化することで、苦労して実現した地域の和平をロシアや中国による妨害から守る必要がある。</strong> 現地の機運を保つには高官級の代表を置く必要があるが、アルメニアの米国公館は現在、臨時代理大使が率いており、上院の承認を得た大使が不在である。エレバンとバクーの両大使を指名して承認を得るとともに、経済・デジタル政策担当官を大幅に増員すれば、回廊の要となる全長27マイルの区間で、米国が長期にわたり関与する意思を示すことになる。さらにホワイトハウスは、米国の影響力を生かしてアルメニアとアゼルバイジャンの和平条約を締結に導くべきである。同じく重要なのは、国務省内の組織上の縦割りを解消することだ。TRIPPは欧州・ユーラシア局と南・中央アジア局の管轄地域にまたがる一方、技術外交はサイバー空間・デジタル政策局が担っている。これらの局を横断する専任のミドル・コリドー／TRIPP調整官を置けば、カスピ海を越えるエネルギー・通信事業を、商業競争に後れを取らない速度で進められる。</li></ol>
+<p><em>ヤシル・アタランは、ワシントンD.C.にある戦略国際問題研究所（CSIS）フューチャーズ・ラボの副所長兼データ・フェローである。ベンジャミン・ジェンセンはフューチャーズ・ラボ所長であり、CSIS防衛・安全保障部門の上級フェローである。</em></p>
+<p>概要：AIインフラが中央アジアのミドル・コリドーを再編しつつある。米国はAIチップでの優位を外交的成果に結びつけてきたが、中国との競争の中でその成果を維持するには、長期的な経済・外交面の関与が欠かせない。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-318.html"><img src="images/318.jpg" alt="" loading="lazy"><span><span class="rel-t">17隻の船舶――ロシアの北極圏LNG貿易のチョークポイント</span><br><span class="rel-m">CSIS　登録 2026-12-18</span></span></a><a class="rel" href="article-44.html"><div class="rel-ph" style="background:#1f5fa8">CSIS</div><span><span class="rel-t">核意思決定におけるAI ― ベンチマーキングの必要性</span><br><span class="rel-m">CSIS　登録 2026-12-04</span></span></a><a class="rel" href="article-431.html"><img src="images/431.jpg" alt="" loading="lazy"><span><span class="rel-t">米国がキューバを攻撃――次に何が起きるのか</span><br><span class="rel-m">CSIS　登録 2026-12-29</span></span></a><a class="rel" href="article-398.html"><img src="images/398.jpg" alt="" loading="lazy"><span><span class="rel-t">死地にあって――サイバー攻撃の包囲下で州政府を持ちこたえさせる</span><br><span class="rel-m">CSIS　登録 2026-12-23</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/how-global-ai-race-reshaping-middle-corridor">https://www.csis.org/analysis/how-global-ai-race-reshaping-middle-corridor</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
