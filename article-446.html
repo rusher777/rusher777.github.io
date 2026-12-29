@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>小直径爆弾32発の攻撃前後を捉えたキューバの造船所</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>小直径爆弾32発の攻撃前後を捉えたキューバの造船所</h1>
+<p class="title-en">Cuban Shipyard Before And After 32 Small Diameter Bombs Hit It</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-30</span><span>原文 2026-12-29</span><span>Tyler Rogoway</span><span>news-features</span></div>
+<img class="hero" src="images/446.jpg" alt="小直径爆弾32発の攻撃前後を捉えたキューバの造船所">
+<button class="fav-btn fav-btn-text" type="button" data-id="446" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>衛星画像では、攻撃で長い建物1棟が完全に破壊され、大型倉庫など複数の建物に損傷が確認された一方、全体の被害は特定の建物に限られている</li><li>SDB 32発を低被探知性を保つ兵装構成（1機あたり8発）で発射するには、少なくともF-35 4機が必要だったとみられる</li><li>F-35とSDBの組み合わせは、数十マイル離れた位置から攻撃でき、キューバの旧式防空網や民間人への巻き添え被害のリスクを抑えられる選択肢だった</li></ul>
+<h2>小直径爆弾32発の攻撃前後を捉えたキューバの造船所</h2>
+<p>著者：タイラー・ロゴウェイ</p>
+<p>掲載日：2026-12-29T16:38:59</p>
+<p>出典：https://www.twz.com/news-features/cuban-shipyard-before-and-after-32-small-diameter-bombs-hit-it</p>
+<p>米国が<a href="https://www.twz.com/news-features/everything-we-know-about-the-u-s-strikes-on-cuba">キューバに対する前例のない攻撃を実施</a>した翌日を迎えた。ホワイトハウスによれば、この攻撃は<a href="https://www.twz.com/news-features/were-cubas-drones-really-a-threat">同国の兵器化されたドローン能力の排除</a>を目的としていた。実際に何が標的となり、標的にどのような損害が生じたのかが明らかになりつつある。衛星画像はヴァンターの提供によるもので、本日早く、一部に雲がかかるなかで撮影された。</p>
+<p>F-35は、標的から最大約50マイル離れた位置から小直径爆弾（SDB）32発を発射し、施設を攻撃した。標的となったのは、グランマ軍事工業会社である。同社は港を隔てて旧ハバナの対岸にある、カサブランカ地区に位置する。トランプ政権が高度なドローン能力の証拠として提示した画像も、おそらくこの施設で撮影されたものだ。同施設はキューバ海軍を支える役割を担い、一部の開発業務も行っている。</p>
+<p>確認された損傷は、<a href="https://www.twz.com/category/small-diameter-bomb">GBU-39/B小直径爆弾</a>が与える被害の特徴と一致している。この兵器の約20年に及ぶ運用実績のなかで、同様の損傷は繰り返し確認されてきた。爆弾には展開式の翼があり、GPS/INS自動操縦で標的まで滑空する。250ポンド級の兵器だが、実際の重量は300ポンドに近い。比較的小型の弾頭ながら、その大きさからは想像しにくい威力を発揮する。強化された地上構造物さえ貫通できるうえ、ピンポイントの精度と巻き添え被害の少なさも実証済みだ。効果は局所的ながら強力である。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/09d28zuypol01-ezgif.com-video-to-gif-converter.gif?strip=all&amp;quality=85" alt="" loading="lazy"></p>
+<p>強化型航空機掩体に対するSDBの国防総省試験映像。</p>
+<p>以下は、攻撃の重点となった施設の一部を撮影した、攻撃前後の画像である。画像の右側に横向きに延びる長い建物は完全に破壊され、すぐ隣の建物も大きな損傷を受けている。画面下部で縦方向に延びる別の建物も屋根に明確な穴が開いており、ここにも爆弾が命中した可能性が高い。そのすぐ上の建物にも命中している。</p>
+<p>左上にある倉庫のような大型の建物には、複数のSDBが命中している。爆弾が屋根を複数箇所で貫通して内部で爆発し、建物の周囲に破片が飛び散った様子が見て取れる。建物の構造自体は残っているものの、内部は焼失しているか、甚大な損傷を受けている可能性が高い。SDBは小型の標的に使われることが多いが、兵器運用担当者は複数発を組み合わせ、大型の構造物にも大きな効果を与えることができる。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/05_pre-strike_closer-view-of-warehouse-buildings_havana-cuba_06nov2026_wvl.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/06_post-strike_closer-view-of-damaged-warehouse-buildings_havana-cuba_29dec2026_wvl.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>上の画像の右下隅のさらに外側にも、攻撃を受けた建物がある。以下に攻撃前後の様子を示す。SDBの精度が高く、爆風の影響範囲が限定され得ることを示す好例だ。そのすぐ下の建物にも損傷があり、さらにその下の建物にも爆弾が命中した可能性がある。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/03_pre-strike_closer-view-of-warehouse-buildings_havana-cuba_06nov2026_wvl.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p><em>ヴァンター</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/04_post-strike_closer-view-of-salvage-operations-on-destroyed-warehouse_havana-cuba_29dec2026_wvl.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p><em>ヴァンター</em></p>
+<p>以下は造船所の攻撃前後の様子である。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/01_pre-strike_overview-of-la-habana-naval-shipyard_havana-cuba_06nov2026_wvl.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/02_post-strike_overview-of-la-habana-naval-shipyard_havana-cuba_29dec2026_wvl.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>全体として被害は限定的で、複雑な施設内の特定の建物にのみ大きな損傷が生じている。</p>
+<p>低被探知性を維持できる兵装構成（1機あたりSDB 8発）で運用するなら、32発の発射には少なくとも4機のF-35が必要だったはずだ。この少数の標的に対して投入された兵器の数なら、一部が目標に到達しなかったとしても破壊を確実にし、追加攻撃が必要となる可能性を低下させただろう。</p>
+<p>F-35とSDBの使用は、リスクの低い選択肢だったことを考えれば理にかなっている。生存性の高いステルス戦闘機であるF-35は、奇襲攻撃を仕掛けられる。特にキューバの旧式の防空システムに対しては、その利点が大きい。SDBを使って数十マイル離れた位置から攻撃すれば、キューバの防空網に攻撃されるリスクや、キューバ領空で何らかの理由により航空機を失うリスクをほぼゼロに抑えられる。また、不測事態への対応計画や戦闘捜索救難の計画も簡素化できる。さらに、SDBの前述の特性により、誤ってキューバの民間人を殺害したり、重要インフラを破壊したりするリスクも低くなる。そうした事態が招く報復やエスカレーション、政治的な余波の可能性も抑えられる。またSDBは発射後は「撃ち放し」であり、天候を問わず同じ精度で目標に命中できる。</p>
+<p>優れたセンサー群を駆使し、遠距離から<a href="https://x.com/hashtag/precision?src=hash&amp;ref_src=twsrc%5Etfw">#精密攻撃</a>を行える<a href="https://x.com/hashtag/F35?src=hash&amp;ref_src=twsrc%5Etfw">#F35</a>の能力には、いつも感心する。いつでも。どんな天候でも。どんな標的でも。<a href="https://x.com/hashtag/makingitlookeasy?src=hash&amp;ref_src=twsrc%5Etfw">#難なくこなす</a> <a href="https://x.com/hashtag/secondtonone?src=hash&amp;ref_src=twsrc%5Etfw">#比類なし</a> <a href="https://x.com/hashtag/5thgen?src=hash&amp;ref_src=twsrc%5Etfw">#第5世代</a> <a href="https://x.com/hashtag/allweather?src=hash&amp;ref_src=twsrc%5Etfw">#全天候</a> <a href="https://x.com/Kon_Luchtmacht?ref_src=twsrc%5Etfw">@Kon_Luchtmacht</a> <a href="https://t.co/vROO3oTd75">pic.twitter.com/vROO3oTd75</a>— イアン・ナイト（@IanKnight35）<a href="https://x.com/IanKnight35/status/1297235916474417154?ref_src=twsrc%5Etfw">2020年8月22日</a></p>
+<p>キューバ政権にメッセージを送り、圧力を新たな段階に引き上げるため、実力行使の一線を越えたこと以外に、米国がここで何を成し遂げたのかは不明瞭だ。確かに、この攻撃が無人兵器の今後の開発を抑止した可能性はある。しかし、ホワイトハウスが示した能力を踏まえても、本当に攻撃が必要だったのかどうかについては、政界や報道機関、ソーシャルメディアで激しい議論が続いている。</p>
+<p>また、この施設がキューバ全土でドローン技術の兵器化に取り組んでいた唯一の場所だったのかどうかも分からない。画像に写っていたシステムがかなり初歩的なものだったことを考えても、ここだけだったとは考えにくい。もし同様の施設がほかにもあったのなら、メッセージを送ることや、米国に有利な条件で交渉するよう政権に圧力をかけること以上に、この攻撃がどのような意味を持ったのかは極めて疑わしい。</p>
+<p>攻撃対象となった兵器と、それらが米国にとって脅威なのか否か、そしてこの件がより大きな地政学的情勢のなかでどのように位置づけられるのかについては、<a href="https://www.twz.com/news-features/were-cubas-drones-really-a-threat">昨日掲載した特集記事</a>で詳しく分析している。</p>
+<p><em>著者への連絡先：Tyler@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-437.html"><img src="images/437.jpg" alt="" loading="lazy"><span><span class="rel-t">米国、前例のない対キューバ攻撃を実施（更新）</span><br><span class="rel-m">The War Zone　登録 2026-12-29</span></span></a><a class="rel" href="article-436.html"><img src="images/436.jpg" alt="" loading="lazy"><span><span class="rel-t">キューバのドローンは本当に脅威だったのか</span><br><span class="rel-m">The War Zone　登録 2026-12-29</span></span></a><a class="rel" href="article-435.html"><img src="images/435.jpg" alt="" loading="lazy"><span><span class="rel-t">米国によるキューバ攻撃をめぐり、分かっていることのすべて</span><br><span class="rel-m">The War Zone　登録 2026-12-29</span></span></a><a class="rel" href="article-395.html"><img src="images/395.jpg" alt="" loading="lazy"><span><span class="rel-t">X-BAT垂直離着陸ステルス無人機のエンジン試験、重要な設計上の特徴が明らかに</span><br><span class="rel-m">The War Zone　登録 2026-12-23</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/news-features/cuban-shipyard-before-and-after-32-small-diameter-bombs-hit-it">https://www.twz.com/news-features/cuban-shipyard-before-and-after-32-small-diameter-bombs-hit-it</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
