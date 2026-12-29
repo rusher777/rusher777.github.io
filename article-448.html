@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>半導体と鉱物：米中の経済的手段を用いた対外政策の限界</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>半導体と鉱物：米中の経済的手段を用いた対外政策の限界</h1>
+<p class="title-en">Chips and Minerals: The Limits of U.S.-China Economic Statecraft</p>
+<div class="meta"><span class="src" style="background:#1f5fa8">CSIS</span><span>登録 2026-12-30</span><span>原文 2026-12-29</span><span>Gracelin Baskaran</span><span>Critical Questions / Critical Minerals Security Program</span></div>
+<img class="hero" src="images/448.jpg" alt="半導体と鉱物：米中の経済的手段を用いた対外政策の限界">
+<button class="fav-btn fav-btn-text" type="button" data-id="448" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>2026年輸出管理近代化法は最先端AI半導体の対中輸出を禁止し、半導体輸出規制を法律に明記することで、将来の貿易交渉で大統領が譲歩する余地を狭めた</li><li>中国は法案可決から24時間以内に全面禁止を含む報復を警告し、レアアース輸出の全面禁止を検討していると報じられた</li><li>米国は半導体製造に必要な重要鉱物を中国に依存しており、規制の必要性と供給途絶リスクの比較衡量が政策立案者の課題となっている</li></ul>
+<h2>半導体と鉱物：米中の経済的手段を用いた対外政策の限界</h2>
+<p>クリティカル・クエスチョンズグレースリン・バスカラン2026年12月29日掲載重要鉱物安全保障プログラム</p>
+<p>上院が全会一致で可決した翌日の12月21日、下院は331対0で<a href="https://www.congress.gov/bill/119th-congress/senate-bill/6088">2026年輸出管理近代化法</a>を可決した。24時間以内に、北京はワシントンが法案を進めれば報復すると<a href="https://www.bbc.com/news/articles/cqp88nw0nxyyo">警告した</a>。法案可決の2日後、中国がレアアース輸出の<a href="https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/">全面禁止</a>を検討しているとの報道が出た。12月27日、トランプ大統領は、署名しないまま法案を成立させると<a href="https://www.bbc.com/news/articles/cr4ggw79p2qvo">発表した</a>。本稿では、米国が輸出規制の対象とする半導体の製造に必要な重要鉱物を中国に依存している状況を踏まえ、米国が経済的手段を対外政策に用いる際の限界を検討する。</p>
+<p><strong>Q1：2026年輸出管理近代化法とは何か。</strong></p>
+<p><strong>A1：</strong> 2026年12月、議会は<a href="https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/">全会一致で</a>2026年輸出管理近代化法を可決し、米国の半導体輸出に対する議会の監視を大幅に強化した。この法律は、最先端のAI半導体の中国向け輸出を禁止し、先端性が比較的低い一部の半導体について輸出許可を承認する場合、米商務省が少なくとも15日前に議会へ通知することを義務づける。また、対象となる半導体の中国およびマカオ向け出荷量を、米国内での使用向けに米国の顧客へ供給される数量の半分に制限する。</p>
+<p>この<a href="https://www.congress.gov/bill/119th-congress/senate-bill/6088">法律</a>は、中国が国内で先端半導体を製造する能力を抑えることも狙っている。成立後90日以内に、米商務省と米国務省は、追加の輸出管理措置が必要な重要半導体製造装置や施設を特定することを求められる。また、同盟国の半導体製造装置メーカー、主にオランダと日本のメーカーには、輸出管理を米国の規制に合わせるため、成立後150日の猶予が与えられる。対応しなければ、米商務省は当該メーカーの半導体製造装置に対する管轄権を一方的に主張しなければならない。半導体輸出規制を法律に明記することで、議会は、将来の北京との貿易交渉で大統領が半導体輸出をめぐって譲歩する余地も狭めることになる。</p>
+<p>中国は直ちに、ワシントンが規制を進めれば、輸出の全面禁止も含めて報復すると<a href="https://www.bbc.com/news/articles/cqp88nw0nxyyo">表明した</a>。中国が鉱物分野で圧倒的な優位を持つことは、対象を絞った半導体輸出規制の国家安全保障上の必要性を損なわない。しかしワシントンは、その必要性と、半導体製造に必要な資材の供給が途絶えるリスクを比較衡量しなければならない。半導体輸出規制を繰り返し緩和することにも、それ自体、国家安全保障上のリスクが伴う。北京が技術分野で譲歩を引き出すたびに、鉱物輸出規制を再び利用する誘因が強まる。政策立案者が直面する重要な課題は、半導体製造に必要な鉱物を中国に依存し続けるなかで、米国は中国による先端半導体へのアクセスをさらに制限できるのか、という点である。</p>
+<p><strong>Q2：近年、半導体と鉱物はどのように経済的威圧の手段となってきたのか。</strong></p>
+<p><strong>A2：</strong> 過去7年間、米国は中国による先端AI半導体と半導体製造装置へのアクセスを制限し、北京による先端兵器やAIシステムの開発を遅らせようとしてきた。中国は、米国が中国産鉱物に依存していることを利用して報復し、重希土類7元素、ガリウム、ゲルマニウム、黒鉛、アンチモンなどの輸出を制限してきた。2026年に至るまで、半導体と重要鉱物は米中貿易交渉の主要議題として繰り返し浮上し、両国は一方の分野で譲歩する代わりに他方の分野で利益を得ようとしてきた。</p>
+<p>米国と中国の間で重要鉱物と戦略技術をめぐる<a href="https://www.csis.org/analysis/china-imposes-its-most-stringent-critical-minerals-export-restrictions-yet-amidst">経済戦争</a>が始まったのは2019年である。同年、トランプ政権は一連の輸出規制で、中国の通信大手ファーウェイを<a href="https://www.piie.com/research/piie-charts/us-trying-use-export-controls-restrict-huaweis-access-semiconductors">標的にした</a>。米商務省はファーウェイをエンティティー・リストに掲載し、米国製半導体へのアクセスを制限するとともに、同社を米国市場から<a href="https://www.reuters.com/article/business/trump-administration-hits-chinas-huawei-with-one-two-punch-idUSKCN1SL2QX/">締め出した</a>。</p>
+<p><a href="https://www.csis.org/analysis/china-imposes-its-most-stringent-critical-minerals-export-restrictions-yet-amidst">バイデン政権</a>も同じ路線を引き継ぎ、先端半導体の製造に不可欠な製品をめぐる報復の応酬として、一連の輸出規制を導入した。2022年10月、バイデン政権は、中国による先端米国製AI半導体へのアクセスに伴う国家安全保障上のリスクに対処するため、初の半導体輸出規制を導入した。商務省産業安全保障局は、規則の対象となる半導体を複数種類特定した。<a href="https://www.csis.org/analysis/understanding-chinas-gallium-sanctions">2023年7月</a>、北京は半導体製造に不可欠なガリウムとゲルマニウムの輸出規制を発表し、報復した。</p>
+<p><a href="https://www.csis.org/analysis/china-imposes-its-most-stringent-critical-minerals-export-restrictions-yet-amidst">2023年10月</a>、バイデン政権は2022年の規制を拡大し、中国向けのAI半導体と半導体製造装置の輸出に追加制限を課した。北京は国家安全保障上の懸念を理由に、高純度黒鉛の輸出を制限した。2024年12月、バイデン政権は半導体関連で最も厳しい輸出規制を打ち出した。24種類の半導体製造装置と3種類の関連ソフトウェアツールの中国向け輸出を禁止し、先端メモリー半導体、半導体製造装置、その他の半導体技術についても、<a href="https://www.upi.com/Top_News/US/2024/12/03/China-rules-semiconductor-technology/2701733205432/">140の事業体への輸出を制限した</a>。24時間以内に、中国商務省は、米国の半導体製造や防衛産業にとって重要な複数の鉱物の輸出を禁止した。中国は、ガリウム、ゲルマニウム、アンチモン、いわゆる超硬材料の<a href="https://www.nytimes.com/2024/12/03/world/asia/china-minerals-semiconductors.html">対米輸出禁止</a>をさらに強化し、これらに「軍事・民生両用」の用途があることを理由に挙げた。黒鉛の輸出審査も厳格化された。</p>
+<p>2025年<a href="https://www.mayerbrown.com/en/insights/publications/2025/10/prc-announces-new-export-controls-on-rare-earth-and-battery-materials-and-technology">9月29日</a>、米商務省は、米国の特定の規制対象リストに掲載された主体が50％以上を保有する企業にも輸出規制を適用した。この措置は関連会社規則として知られる。<a href="https://www.csis.org/analysis/chinas-new-rare-earth-and-magnet-restrictions-threaten-us-defense-supply-chains">その10日後</a>、北京はレアアース規制の大幅な拡大を発表した。中国は、外国直接製品規則（FDPR）に相当する仕組みを導入した。FDPRは1959年に米国が導入し、中国向け半導体輸出を規制するために長年用いてきた制度である。この規則により米国は、米国の技術、ソフトウェア、装置を用いて製造された特定の外国製品の販売を規制できる。北京の措置も同様に、外国企業に対し、価額ベースで中国産重希土類元素を0.1％以上含むレアアース磁石や一部の半導体材料、また中国の採掘・加工・磁石製造技術を用いて製造された磁石を輸出する際、中国政府の承認を得るよう義務づけた。</p>
+<p>新たな輸出規制は2025年12月1日に発動する予定だったが、釜山合意を受けて11月7日に停止された。釜山合意は、2025年10月30日に韓国の釜山でトランプ大統領と習近平国家主席が結んだ貿易休戦である。合意に基づき、レアアースの対米輸出が再開されることになった。2026年9月、両国は釜山合意を2カ月延長すると発表した。中国のレアアース輸出規制の停止状態は維持されるとされた。2026年12月、両国は合意をさらに<a href="https://www.wsj.com/world/china/u-s-extends-trade-truce-with-china-to-july-5db80309">6カ月</a>延長し、2027年7月までとした。</p>
+<p>概要：議会は全会一致で半導体輸出規制を強化する法案を可決した。北京は24時間以内に報復すると警告した。米国が規制対象とする半導体の製造に必要な鉱物を中国に依存するなか、米国が経済的手段を対外政策に用いる際の限界は何か。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-431.html"><img src="images/431.jpg" alt="" loading="lazy"><span><span class="rel-t">米国がキューバを攻撃――次に何が起きるのか</span><br><span class="rel-m">CSIS　登録 2026-12-29</span></span></a><a class="rel" href="article-427.html"><img src="images/427.jpg" alt="" loading="lazy"><span><span class="rel-t">グローバルAI競争はいかにミドル・コリドーを再編しているか</span><br><span class="rel-m">CSIS　登録 2026-12-29</span></span></a><a class="rel" href="article-398.html"><img src="images/398.jpg" alt="" loading="lazy"><span><span class="rel-t">死地にあって――サイバー攻撃の包囲下で州政府を持ちこたえさせる</span><br><span class="rel-m">CSIS　登録 2026-12-23</span></span></a><a class="rel" href="article-396.html"><img src="images/396.jpg" alt="" loading="lazy"><span><span class="rel-t">プルヴァ・イスクラ爆発を受け、西側はロシアと対峙すべきだ</span><br><span class="rel-m">CSIS　登録 2026-12-23</span></span></a></div>
+<p class="orig">原文：<a href="https://www.csis.org/analysis/chips-and-minerals-limits-us-china-economic-statecraft">https://www.csis.org/analysis/chips-and-minerals-limits-us-china-economic-statecraft</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
