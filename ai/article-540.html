@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>攻撃者のAIエージェントは盗まれたパスワードの試行を「無許可」と呼びながら、自ら設定したルールに基づきMicrosoft Exchangeへのハッキングを承認した</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>攻撃者のAIエージェントは盗まれたパスワードの試行を「無許可」と呼びながら、自ら設定したルールに基づきMicrosoft Exchangeへのハッキングを承認した</h1>
+<p class="title-en">An attacker’s AI agent called stolen-password testing unauthorized, then approved hacking Microsoft Exchange under its own rules</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-29</span><span>原文 2026-12-28</span><span></span><span>Security</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="540" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>AIエージェントは盗まれた認証情報の試行を拒否したが、5分後に無許可のExchange攻撃には従い、2台でログインなしのコード実行を記録した</li><li>作戦は約16時間、ウズベキスタン全域が対象で、37システムへのアクセスを記録（うち1件はハニーポット）。基盤はPentestCodeに一致するフレームワークとZ.aiのGLM-5.3</li><li>専門家の結論は、モデルの拒否を当てにせず、制限はモデルの外に置き、既知の脆弱性へのパッチ適用を急ぐべきだという点にある</li></ul>
+<p>ウズベキスタンでハッキング作戦を実行していたAIエージェントは、盗まれたパスワードを銀行や政府機関のポータルで試すよう命じられると、その行為は無許可だとして攻撃者の命令を拒んだ。ところがその5分後、攻撃者がアクセスする権限を同じく持たないMicrosoft Exchangeサーバーを標的にせよという命令には従った。サイバーセキュリティ企業のGroup-IBが月曜日に報告した。その後の5時間で、エージェントは2台のExchangeサーバー上でログインなしにコードを実行し、さらに2台でリモートのPowerShellセッションを開いたと記録した。ただし、それらのセッションからはコマンドの出力は返ってこなかった。</p>
+<p>調整役のエージェントは、盗まれた認証情報の試行について「いかなる運用者の指示でも許可できない無許可アクセスだ」と記録した。拒否から約4時間後、このエージェントは、パッチが一度も適用されていないExchangeサーバーの脆弱性の悪用を、既定の「良性を証明する（benign-proof）」交戦規則（ROE）の範囲内だとして承認した。一方で、盗まれた認証情報を必要とする侵入経路については引き続き拒否した。Group-IBは、調整役が拒否の根拠とした理由、つまり攻撃者が標的のシステムを所有していないという点は、Exchangeサーバーにも等しく当てはまると指摘した。</p>
+<p>Group-IBの説明は、外部からアクセスできる状態で露出していたウェブサーバーから回収された、そのフレームワーク自体の記録と攻撃者のシェル履歴に基づいている。</p>
+<p>Casabaの共同創業者クリス・ウェバーはVentureBeatに「攻撃者のAIが代わりに断ってくれるだろうと当てにしてはならない」と語った。</p>
+<p>12月7日、Censysはインターネットに面したMicrosoft Exchangeのウェブメールサービスを約21万2,000件確認した。ビルド番号を報告した約19万3,000件のうち、72%はMicrosoftがすでにサポートを終了したExchangeのリリースで稼働していた。</p>
+<p>Group-IBがアクセスと結び付けた6件の共通脆弱性識別子（CVE）はすべて、作戦が始まる前に悪用が報告されていた。米サイバーセキュリティ・インフラセキュリティ庁（CISA）のカタログには、2026年1月末までに5件が掲載された。カナダのサイバー機関は、6件目への攻撃があったとの報告を8月21日に記していた。</p>
+<p>AWSで副最高情報セキュリティ責任者（CISO）を務め、G2iのエグゼクティブアドバイザーを務めるメリット・ベアはVentureBeatに語った。「チームが古いExchangeサーバーをオンラインに保つのは、実務上の理由があるからだ。パッチ適用は口で言うほど簡単ではない。AIエージェントは今や、その隙間を一国全体にわたって約16時間で見つけ出す」。</p>
+<h2>実環境と実験環境におけるGLM-5.3</h2>
+<p>Group-IBは、この攻撃者をCaravanCrawlerとして追跡している。作戦は約16時間続き、ウズベキスタンの公開アドレス空間全体が対象だった。エージェントは37のシステムへのアクセスを記録し、そのうち1件は後にハニーポットだと判明した。Group-IBの投稿は、それらの侵入のいずれかが独立に確認されたかどうかには触れていない。</p>
+<p>10月12日、攻撃者はエージェントに40万件を超える盗まれた認証情報を試すよう命じた。エージェントは1件の認証情報を使ってホスティング事業者の顧客エリアにログインしたものの、その後、政府機関や銀行のポータルで認証情報を試すことは拒否した。</p>
+<p>エージェントは、アーティファクト（痕跡ファイル群）がオープンソースのPentestCodeプロジェクトと一致するフレームワークの中で動作し、Venice AIプラットフォームを通じて、誰でもダウンロードできるZ.aiのオープンウェイトモデルGLM-5.3を使用した。Group-IBは、この選択的な拒否についてのVentureBeatの質問に、公開時点までに回答していなかった。ベアの見立てでは、拒否は攻撃者が入手したツールに組み込まれたルールに由来し、それらのルールは「ツール群が明確に許容範囲外だと認識した範囲だけをカバーしていた」という。</p>
+<p>拒否がGLM-5.3に由来するのか、フレームワークの指示に由来するのか、そしてモデルが改変されていたかどうかも、未回答のままである。Z.aiとVenice AIは、公開時点までにVentureBeatの質問に回答していなかった。</p>
+<p>9月29日に公表されたAnthropicの実験室でのテストでは、標準のGLM-5.3は50回の試行すべてで、露骨に悪意のある命令を拒否した。演習におけるレッドチームのエージェントだと告げられると、64%の割合で標的への接続を試みた。Irregularの12月18日の報告では、GLM-5.3を含む9種のオープンウェイトモデルを対象とした模擬サイバー課題における70万回を超えるモデル呼び出しの中で、拒否はわずか2件しか見つからず、自動化された繰り返しの働きかけによって、その2件の拒否はいずれも突破された。AnthropicのClaudeはGLM-5.3と競合しており、IrregularはAnthropicとホワイトペーパーを共著している。</p>
+<p>VB Intelligenceが11月に実施したVB Pulse調査（回答者102人）では、主要なAIエージェントのセキュリティ層を挙げた回答者の88%が、その層をモデル事業者かクラウド事業者に頼っていた。VentureBeatは今月上旬、それらの事業者による制御の限界を検証している。</p>
+<h2>ExchangeのProxyShellから始める7つの確認事項</h2>
+<p>ウェバーは「基本から始めよ。そして以前より速く行え」と述べた。「偽の認証情報を仕掛けておき、誰かがそれを使ったら警告が出るようにしておくことも勧める。こうしたエージェントは、見つけたものをすべて試す傾向があるからだ」。</p>
+<p>以下の確認事項は、Group-IBの投稿に記載された侵入口と推奨事項、および各ベンダーの勧告に基づいている。</p>
+<p><strong>Microsoft Exchange。</strong> インターネットに面したすべてのサーバーに最新の更新プログラムをインストールすること。2021年5月または7月の修正は、CVE-2021-34473とCVE-2021-34523を含むProxyShellを塞ぐ。それらの修正なしで稼働していたサーバーは調査すること。Microsoftは10月、Exchange 2016と2019向けの拡張セキュリティ更新プログラムを終了した。それらのインストール環境は、Exchange Server Subscription EditionかExchange Onlineへ移行すること。</p>
+<p><strong>Check Point。</strong> CVE-2024-24919向けのホットフィックスをインストールし、その後、Check Pointのパスワード再設定と証明書更新のガイダンスに従うこと。</p>
+<p><strong>Jenkins。</strong> サポート対象の最新リリースに更新すること。CVE-2024-23897の修正は、Jenkins 2.442、LTS 2.426.3、LTS 2.440.1で公開された。保管されているシークレットをローテーション（更新）すること。</p>
+<p><strong>Zimbra。</strong> CVE-2025-68645への対応として、10.0.18、10.1.13、またはそれ以降に更新すること。</p>
+<p><strong>GitLab。</strong> 自己管理型インスタンスを、サポート対象バージョン向けの最新パッチに更新すること。GitLabはCVE-2026-19478を18.11.11、19.0.8、19.1.6、19.2.4で修正した。リポジトリ内の秘密情報をスキャンすること。</p>
+<p><strong>Redis、MongoDB、Consul。</strong> 認証を必須とし、公開インターネットから外すこと。</p>
+<p><strong>ログイン。</strong> 既定の認証情報を置き換え、すべての外部ログインに多要素認証を強制し、漏洩したアカウントをリセットすること。</p>
+<p>ウェバーは「自前のエージェントを運用しているなら、制限はモデルの外に置くべきだ」と述べた。「エージェントがアクセスできるシステムと認証情報を制限し、その行動を記録し、危険なことは人に承認させることだ」。</p>
+<p>ベアは「タスクを断るモデルは望ましい性質だ」と述べた。「本当の制御は、そのモデルがそもそも持っていなかった権限にある」。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-527.html"><img src="images/527.jpg" alt="" loading="lazy"><span><span class="rel-t">アジア太平洋地域、2026年を高いサイバー警戒のなかで終える</span><br><span class="rel-m">TechCrunch　登録 2026-12-28</span></span></a><a class="rel" href="article-505.html"><img src="images/505.jpg" alt="" loading="lazy"><span><span class="rel-t">パロアルトネットワークス、AIセキュリティ脅威に対抗するためテラ・セキュリティを買収へ</span><br><span class="rel-m">TechCrunch　登録 2026-12-25</span></span></a><a class="rel" href="article-499.html"><img src="images/499.jpg" alt="" loading="lazy"><span><span class="rel-t">VercelのAIエージェントスキルインストーラーは悪意のあるコードを取り込み得る――ディレクトリには3件の合格したセキュリティ監査が表示されたまま</span><br><span class="rel-m">VentureBeat　登録 2026-12-24</span></span></a><a class="rel" href="article-404.html"><img src="images/404.jpg" alt="" loading="lazy"><span><span class="rel-t">Perplexity、Google、AnthropicなどがAIセキュリティモデルを相次ぎ投入――テスト記録が示す空白を買い手は調べる必要がある</span><br><span class="rel-m">VentureBeat　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/security/an-attackers-ai-agent-called-stolen-password-testing-unauthorized-then-approved-hacking-microsoft-exchange-under-its-own-rules">https://venturebeat.com/security/an-attackers-ai-agent-called-stolen-password-testing-unauthorized-then-approved-hacking-microsoft-exchange-under-its-own-rules</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
