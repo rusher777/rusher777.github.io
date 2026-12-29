@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>南シナ海情勢は沸騰寸前</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>南シナ海情勢は沸騰寸前</h1>
+<p class="title-en">The South China Sea cauldron threatens to boil over</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-30</span><span>原文 2026-12-29</span><span>Lyle Goldstein</span><span>opinion</span></div>
+<img class="hero" src="images/444.jpg" alt="南シナ海情勢は沸騰寸前">
+<button class="fav-btn fav-btn-text" type="button" data-id="444" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>中国の胡波教授は、米沿岸警備隊のカッター戦隊の南シナ海展開は対イラン作戦で不在の米海軍の穴埋めが狙いであり、軍事的脅威ではないと評価している</li><li>著者は、南シナ海問題と台湾問題が連動して情勢を不安定化させる危険性を指摘し、フィリピン支援が台湾を焦点とするエスカレーションの連鎖に巻き込まれてはならないとする</li><li>著者は、グレーゾーン対立で中国に懸かる利害が米国よりはるかに具体的だとし、米沿岸警備隊の戦力と資源は米国沿岸に集中させるべきだと主張する</li></ul>
+<h2>南シナ海情勢は沸騰寸前</h2>
+<p>ライル・ゴールドスタイン</p>
+<p>掲載日：2026-12-29T09:08:08</p>
+<p>出典：<a href="https://www.defensenews.com/opinion/2026/12/29/the-south-china-sea-cauldron-threatens-to-boil-over/">Defense News</a></p>
+<p>2026年に前例のない4回の首脳会談を経て実現した脆弱な米中デタントのさなかにも、米中関係には危険な亀裂が残っている。その亀裂は、半導体取引の問題にとどまらない。</p>
+<p>北京はマニラへの圧力を強めている。たとえば、中国の空母「遼寧」を中心とする空母打撃群は、フィリピンを一周する<a href="https://www.reuters.com/world/china/chinas-liaoning-aircraft-carrier-sets-record-with-over-two-months-far-sea-2026-12-17/">航行</a>を終えたばかりだ。ワシントンも軍事プレゼンスを強化している。</p>
+<p>一連の首脳会談で融和的な言葉が交わされているにもかかわらず、紛争が起こる条件は整いつつある。</p>
+<p>それでも、この地域における米国の戦略的利害を現実的に見れば、慎重な対応が依然として最善である。2026年7月、中国とフィリピンの海上での対峙でフィリピン人水兵1人が負傷したと報じられた。この危険な接触が、係争中の海洋権益をめぐって北京に不利な裁定を下したハーグ仲裁裁判所の判断から10周年に当たる日に起きたのは、偶然ではない可能性が高い。</p>
+<p>中国はこの海域に、記録的な数の船舶を継続的に展開している。たとえば、海上民兵を大規模な<a href="https://amti.csis.org/occupational-risk-chinese-presence-surges-at-scarborough-shoal/">海警部隊</a>や海軍・空軍部隊が支えている。ワシントンは米海兵隊のF-35B戦闘機を初めてフィリピンに派遣したほか、新型の<a href="https://www.defensenews.com/global/asia-pacific/2026/05/05/us-army-fires-tomahawk-missile-from-new-typhon-launcher-during-philippines-drill/">地上配備型ミサイル発射機</a>も配備した。2026年半ばには、米沿岸警備隊（USCG）の「遠征カッター戦隊」の展開先をペルシャ湾から南シナ海へ移した。</p>
+<p>センチネル級カッター6隻で構成される同戦隊には、中国が非軍事船舶を使って海洋権益を主張する、いわゆる「グレーゾーン」作戦に対抗する役割が期待されている。中国の戦略家たちは状況を注意深く見守っている。著名な海洋戦略家である胡波教授は、2026年秋、中国語の有力な<a href="http://www.shipnet.com.cn/">海軍専門誌</a>に分析を発表した。</p>
+<p>胡教授は、地域に新たに展開する米部隊をほとんど評価しておらず、「カッター部隊の実際的な意義は、言及するにも値しないほど小さい」と指摘する。同氏は、配備の公表された目的として、海上の安全確保、台風への備えの強化、違法漁業の取り締まりなどを挙げる。しかし、実際の狙いは「大国間競争」の文脈で外交政策に影響を及ぼすことだと主張する。胡教授は、ワシントンが「地域の沿岸警備当局間の協力を強化し、地域諸国に中国への対抗を促すことで、グレーゾーンをめぐる競争での影響力を高めようとしている」と断言する。</p>
+<p>この分析からは、中国側が、東南アジアへの新たなカッター展開と中東における米国の戦略的ジレンマとの密接な結び付きを十分に理解していることが分かる。胡氏によれば、この取り組みは「不在となっている米海軍部隊の穴を埋める」ことを目指している。西太平洋を通常哨戒する米海軍の主要艦艇の3分の2が現在、対イラン作戦に従事していると指摘する一方、胡氏はUSCGではこの穴を「到底埋められない」と結論づける。同氏はこう説明する。「もちろん、米海軍も（南シナ海の哨戒という）任務を担うには不十分であり、USCGはなおさらである」。理論上、カッターの展開は水上戦闘艦艇の展開より安上がりに見えるかもしれないが、胡氏は、兵站支援を含め、USCGの能力と資源はきわめて限られていると主張する。</p>
+<p>この中国人教授の発言に米国にとって救いがあるとすれば、胡氏が、USCGのカッターは「中国側にさらなる政治・外交努力を迫るかもしれないが、軍事的脅威ではない」と結論づけている点だ。ただし、政治的な意味合いは小さくない。胡氏が分析の冒頭で、2026年夏に初めて実施された米台合同の沿岸警備訓練を取り上げている点は重要である。同氏はさらに、日本とフィリピンがこの夏、東シナ海をめぐる海洋協議を行った際にも、中国は中国海警局の哨戒を強化して「対応せざるを得なかった」と述べている。</p>
+<p>海上法執行（MLE）をめぐる問題は、しばしば抽象的でやや難解だが、破滅的な大国間戦争を引き起こす原因となっては断じてならない。その観点から、南シナ海問題と台湾をめぐる極めて機微な問題とが連動し、情勢を不安定化させる可能性について、胡教授が示唆した危険性を強調しておきたい。</p>
+<p>条約上の同盟国フィリピンを適切に支援するにあたり、ワシントンは、フィリピンが台湾に近いからといって、台湾を焦点とするエスカレーションの連鎖に巻き込まれてはならない。意図せぬ、正当化できないエスカレーションを防ぐため、米国の指導者は明確な一線を引く必要がある。南シナ海における「グレーゾーン」問題全般については、米国のこの地域における軍事態勢には本来的な限界があることを認識すべきだ。</p>
+<p>米国が投入できる資源には制約がある。北京がグレーゾーンで優位に立ち、今後も優位を保つ可能性が高い根本的な理由は、こうした対立で中国に懸かっている利害が、米国よりはるかに具体的だからだ。</p>
+<p>真に重大な利害が懸かっている国なら、国内で国民的な合意を形成し、必要な資源を投じ、必要とあればそれに伴うリスクを引き受けることができる。ワシントンの南シナ海政策には、こうした条件は一つも当てはまらない。米沿岸警備隊は、ほぼ毎日のように米国民の命を救う優れた組織である。近年の米国の災害で、極めて困難な任務のいくつかを担ってきたことを、国民は十分に認識していないかもしれない。</p>
+<p>米国の国益を第一に据えるという、新たに示された歓迎すべき姿勢に沿って、USCGの戦力と資源は米国沿岸に集中させるべきだ。</p>
+<p>ライル・ゴールドスタインは、ブラウン大学ワトソン・スクールの中国イニシアチブのディレクターであり、シンクタンク「ディフェンス・プライオリティーズ」のアジア・プログラムのディレクターも務める。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-445.html"><img src="images/445.jpg" alt="" loading="lazy"><span><span class="rel-t">トランプ氏、キューバの無人機には「かなりの威力があった」と発言　専門家の見解は分かれる</span><br><span class="rel-m">Defense News　登録 2026-12-30</span></span></a><a class="rel" href="article-442.html"><img src="images/442.jpg" alt="" loading="lazy"><span><span class="rel-t">バングラデシュ、空軍近代化に向け中国製戦闘機を調達</span><br><span class="rel-m">Defense News　登録 2026-12-30</span></span></a><a class="rel" href="article-441.html"><img src="images/441.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、核爆弾探知用のX線ドローン群を求める</span><br><span class="rel-m">Defense News　登録 2026-12-30</span></span></a><a class="rel" href="article-443.html"><img src="images/443.jpg" alt="" loading="lazy"><span><span class="rel-t">米国はキューバの報復に備えていたが、実際には起きなかった</span><br><span class="rel-m">Defense News　登録 2026-12-30</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/opinion/2026/12/29/the-south-china-sea-cauldron-threatens-to-boil-over/">https://www.defensenews.com/opinion/2026/12/29/the-south-china-sea-cauldron-threatens-to-boil-over/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
