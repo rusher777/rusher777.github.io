@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>米国はキューバの報復に備えていたが、実際には起きなかった</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>米国はキューバの報復に備えていたが、実際には起きなかった</h1>
+<p class="title-en">US prepared for retaliation by Cuba that never came</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-30</span><span>原文 2026-12-28</span><span>Phil Stewart, Reuters</span><span>pentagon</span></div>
+<img class="hero" src="images/443.jpg" alt="米国はキューバの報復に備えていたが、実際には起きなかった">
+<button class="fav-btn fav-btn-text" type="button" data-id="443" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>米軍は空爆に先立ち、キューバの報復への対応、グアンタナモ湾基地の防衛増強、ハバナの米大使館からの要員退避に備えていたが、キューバは反撃しなかった</li><li>F-35A 4機が小直径爆弾で倉庫4棟を攻撃し、衛星画像などではハバナ港近くの少なくとも6棟の建物に被害が確認された</li><li>ケイン統合参謀本部議長は、A-10やF-15Eが引き続き上空に展開しているとし、キューバに事態をエスカレートさせないよう求めた</li></ul>
+<h2>米国はキューバの報復に備えていたが、実際には起きなかった</h2>
+<p>フィル・スチュワート（ロイター）</p>
+<p>掲載日：2026-12-28T20:11:29</p>
+<p>出典：https://www.defensenews.com/pentagon/2026/12/28/us-prepared-for-retaliation-by-cuba-that-never-came/</p>
+<p>米軍によると、国防総省は、共産党政権下のキューバにある軍事施設への<a href="https://www.defensenews.com/global/the-americas/2026/12/28/trump-says-us-hit-military-targets-in-cuba/?_gl=1<em>ftc7gw</em>_ga<em>NDk4NTIwMzI1LjE3NDA3NTkzODY.</em>_ga_Q4JHRC4HMG<em>czE3OTg1MDY0Mzkkbzg0JGcxJHQxNzk4NTA2NDUxJGo0OCRsMCRoMA..</em>_ga_4T1PF6SQLK*czE3OTg1MDY0Mzkkbzg0JGcxJHQxNzk4NTA2NDQ2JGo1MyRsMCRoNjgwODQyMzIz">月曜日の奇襲空爆</a>を実施する前に、キューバによる報復の可能性と、ハバナから米外交官を退避させる危険を伴う事態に備えていた。</p>
+<p>しかし、<a href="https://www.militarytimes.com/news/pentagon-congress/2026/12/28/polymarket-bets-placed-before-us-strikes-on-cuba-report-says/">キューバ</a>は反撃しなかった。</p>
+<p>統合参謀本部議長のダン・ケインは、作戦は日曜日の午後に始まったと述べた。ドナルド・トランプ大統領が月曜日午前1時25分（東部時間）にキューバ爆撃の最終命令を下す数時間前のことだった。</p>
+<p>ケインは月曜日、記者団に対し、米軍の<a href="https://www.militarytimes.com/news/your-military/2026/12/28/us-used-refueling-intelligence-fighter-aircraft-in-cuba-strikes/">艦艇、航空機、兵器、要員</a>が配置につき始め、まず給油機と情報収集機を発進させて「標的に関する最終情報」を収集したと説明した。</p>
+<p>「統合部隊は多様な情報手段と手法を用いて標的の選定・分析を進めるとともに、当該施設が無人兵器の生産で果たす役割を常に明確に把握していた」とケインは述べた。</p>
+<p>キューバが無人機や魚雷を含む高度な兵器計画を持つと非難してきたトランプは、<a href="https://www.defensenews.com/industry/techwatch/2026/12/28/pentagon-offers-300k-prize-for-interceptors-to-destroy-jet-powered-drones/">無人機施設</a>を爆撃する命令を、中南米地域の米軍を指揮するフランシス・ドノバン海兵隊大将に伝えた。キューバは、米国を攻撃するための兵器を保有しているとの主張を否定している。</p>
+<p>作戦に先立ち、海兵隊の少将も、キューバ南東部沿岸にある<a href="https://www.militarytimes.com/news/your-military/2026/12/28/pentagon-reinforced-guantanamo-bay-ahead-of-us-strikes-on-cuba/">グアンタナモ湾海軍基地</a>に指揮チームを置いた。同基地には防衛部隊も追加配置された。</p>
+<p>ケインは、米軍の目的はキューバの無人兵器関連能力を破壊することだけではなかったと述べた。</p>
+<p>米軍はまた、キューバのグアンタナモ湾にある米軍基地の防衛、必要に応じたハバナの米大使館からの要員の退避、さらに今後起こり得る「軍事上の不測の事態」への対応にも備えていた。</p>
+<h3>夜明け前の攻撃</h3>
+<p>単座型F-35Aライトニング戦闘機4機が非公表の地点から離陸し、小直径爆弾を投下した。爆弾は東部時間午前1時57分（ハバナ時間午前2時57分）に、標的だった倉庫4棟に命中した。</p>
+<p>匿名を条件に取材に応じた米当局者は、爆弾が標的に到達するまで9分かかったと確認した。</p>
+<p>「攻撃目標への着弾時刻は、民間人へのリスクを最小限に抑えるよう最適化した」とケインは述べた。また、軍は「週末の夜間でも最も暗い時間帯に、悪天候の中で」作戦を実施し、民間人へのリスクを最小限に抑えたと語った。</p>
+<p>キューバのミゲル・ディアス＝カネル大統領は、爆発で1人が負傷したと述べた。</p>
+<p>この攻撃は、トランプ政権が数か月にわたって威嚇を続け、キューバへのエネルギー供給を断つことなどを含む経済圧力を加えてきた後に行われた。数十年にわたって厳しい米国の経済制裁に耐えてきたキューバは、攻撃を違法な「侵略」だと非難した。この立場は、ロシア、中国、イランに加え、フランスのエマニュエル・マクロン大統領と国連のアントニオ・グテーレス事務総長も支持した。</p>
+<p>衛星画像、ロイターの映像、ロイターが検証した動画によると、ハバナ港近くの少なくとも6棟の建物が、程度の差はあれ被害を受けた。</p>
+<p>衛星画像では、最も深刻な被害を受けた建物は瓦礫の山と化していた。現場で撮影されたロイターの映像には、柱だけが残っている様子が映っていた。</p>
+<p>衛星画像では、別の建物の屋根にも損傷が確認された。ロイターの映像では、青と白の外壁が大きく剥がれ、建物内部の部屋がむき出しになっていた。</p>
+<p>ロイターが検証したソーシャルメディアの動画には、近くにある別の建物の屋根に3つの穴が開いている様子が映っていた。この建物は衛星画像では雲に隠れていた。</p>
+<p>ロイターは、プラネット・ラブズPBCが提供した月曜日の衛星画像を12月7日の画像と比較し、被害が最近生じたものだと確認した。</p>
+<p>攻撃に参加した航空機は、米国内の出撃元の基地に戻ったと、米当局者はロイターに語った。</p>
+<p>一方、ケインによると、他の米軍機は必要に応じて行動できるよう、引き続き上空に展開している。</p>
+<p>「いまこの時点でも、A-10ウォートホッグやF-15Eストライク・イーグルなどの戦力が上空に展開しており、必要であれば対処できる態勢にある」とケインは述べた。</p>
+<p>ケインは、ドノバンがキューバ軍の対応する指揮官と緊密に連絡を取っていると述べた。</p>
+<p>「キューバ軍には、事態をこれ以上エスカレートさせないよう求める」とケインは述べた。</p>
+<p>今回の限定的な攻撃は、この1年にイランとの戦争を開始し、ベネズエラのニコラス・マドゥロ大統領を失脚させたトランプが、外交政策上の目標を追求するために軍事力を行使する意思を持つことを浮き彫りにした。</p>
+<p>ケインは、米軍はキューバで今後生じ得る脅威に対処する準備を整えていたが、「現時点で、そうした脅威は発生していない」と述べた。一方で、ハバナに判断を誤らないよう警告した。</p>
+<p>「彼らも、われわれの敵対勢力すべてと同じく、慎重に行動し、われわれの本土と国益を脅かす同様の標的を、われわれが引き続き監視していることを認識すべきだ」と述べた。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-433.html"><img src="images/433.jpg" alt="" loading="lazy"><span><span class="rel-t">キューバへの米軍攻撃前にポリマーケットで賭け、報告書が指摘</span><br><span class="rel-m">Defense News　登録 2026-12-29</span></span></a><a class="rel" href="article-416.html"><img src="images/416.jpg" alt="" loading="lazy"><span><span class="rel-t">ヘグセス氏、ICEの強制送還向け軍用便の追加を承認</span><br><span class="rel-m">Defense News　登録 2026-12-25</span></span></a><a class="rel" href="article-377.html"><img src="images/377.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、生成AIを積極活用も成果はなお不透明――年次総括が指摘</span><br><span class="rel-m">Defense News　登録 2026-12-22</span></span></a><a class="rel" href="article-345.html"><img src="images/345.jpg" alt="" loading="lazy"><span><span class="rel-t">米軍航空機、77％超の機種が任務遂行可能率の目標を達成できず　GAO報告</span><br><span class="rel-m">Defense News　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/pentagon/2026/12/28/us-prepared-for-retaliation-by-cuba-that-never-came/">https://www.defensenews.com/pentagon/2026/12/28/us-prepared-for-retaliation-by-cuba-that-never-came/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
