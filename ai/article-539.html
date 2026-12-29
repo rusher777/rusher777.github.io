@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AI競争は、どこへ向かう競争なのか</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AI競争は、どこへ向かう競争なのか</h1>
+<p class="title-en">The AI race to where?</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2026-12-29</span><span>原文 2026-12-28</span><span>Robert Hart</span><span>AI</span></div>
+<img class="hero" src="images/539.jpg" alt="AI競争は、どこへ向かう競争なのか">
+<button class="fav-btn fav-btn-text" type="button" data-id="539" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>「AI競争」は単一ではなく、目標も勝敗の定義も異なる複数の競争の集合である</li><li>AGIや再帰的自己改善をめぐる競争と、安全のために減速を求める競争が同時に進んでいる</li><li>米中競争を含む多くの競争は、目標そのものより「後れを取ることへの恐怖」に駆動されている</li></ul>
+<p>AIで何を達成しようとしているにせよ、私たちはそれを十分に速く進められていないように感じる。</p>
+<p>偉大なAI競争については、たくさん耳にする。それは、計算資源に途方もない金額を費やすことから、スロップの奔流を解き放つこと、安全基準を緩めること、そしてその創造者自身が人類を滅ぼす可能性が無視できないほどあると信じている技術の開発を加速することまで、あらゆることの素晴らしく万能な言い訳である。AI企業も、投資家も、政治家も、皆あなたに理解してほしいのだ。これは緊急事態だ、と。</p>
+<p>しかし、正確には、どこへ向かう競争なのか。AIで起きることの多くを説明するために引き合いに出される概念そのものが、これほど定義が曖昧だというのは、ほとんど滑稽である。そして、勝利とは一体どういうことなのか。</p>
+<p>2026年を通じて私にますます明らかになったのは、その問いに答える難しさの一部は、実際にはAI競争など存在しないことに起因するということだ。私自身もその言葉を使ってきたことに罪悪感がある。そして読者が頻繁に思い出させてくれるように、それは苛立つほど不正確である。明らかに急ぐ動きはある。しかし、私たちがAI競争と呼ぶものは、実際には、重なり合い、時に競合する複数の競争の集合である。それぞれ参加者が異なり、目標が異なり、勝利の意味についての考えが大きく異なる。</p>
+<p>これらの競争の中で最も認識しやすいのは、おそらく私が最も多くの時間を割いて書いてきたものでもあり、より高性能なAIモデルを構築する競争である。モデル発表の着実な鼓動は、今年、熱狂的なものになった。AnthropicとOpenAIは、それぞれMythosとAstraという、まったく新しいクラスのモデルを発表した。Googleは周期表をたどるように進み、Metaによる、AIで重要なプレーヤーになるための高額な取り組みは、そのMuseモデルによって実を結びつつあるように見える。各発表には、ますます不可解な数字や図表、ベンチマークの数々が伴う。業界の内部関係者でさえ、それらがもはやあまり意味を持たないことを認めている。</p>
+<p>企業が、はるかに性能の低いモデルについてさえ顧客や用途を見つけようとしていることを考えれば、この特定の競争の目的が、AIに対する既存の需要を満たすこと以外の何かであることは明らかである。表向きの目標は、汎用人工知能（AGI）である。これは曖昧なマイルストーンであり、その時点でAIは人間の一般的な知的能力に匹敵するか、それを超えるはずだとされる。AGIへの進捗を測るために使われる数字やベンチマークが見かけ上は精密であるにもかかわらず、私たちがそれを達成したときにどうやって分かるのかは、完全には明らかではない。そして業界の重鎮の何人かは、私たちはすでに達成しているかもしれないと示唆している。何度も主張を繰り返すNVIDIAの最高経営責任者（CEO）、ジェンスン・フアン氏は、自社がAGIを達成したと繰り返し主張してきた。一方、OpenAIの共同創業者であり社長のグレッグ・ブロックマン氏は、後知恵をもってすれば、人類はGPT-6 Astraを「AGIが創造された」時点として指し示すかもしれないと述べた。CEOのサム・アルトマン氏は同意しなかったが、この夏、OpenAIは年末までにAGIを達成するだろうと述べた。</p>
+<p>知能そのものについて、人間のものであれそうでなかれ、私たちに確立された定義がないことも助けにはならない。そして、この競争を走る人々が、同じものを表現するために、自分たち自身の苛立つほど曖昧な語彙を使うことにますます固執していることも助けにはならない。その曖昧さは一層苛立たしい。なぜなら、AGIに向けて競争する人々の多くは、AGIが、AIが人間の監視と制御を逃れる能力を持つようになる時点を示すのではないかと恐れているからである。その閾値は、慎重に近づきたいと思うはずのものだ。</p>
+<p>ますます賢いAIを構築する競争における最大の賞品の一つは、ますます賢いAIの生産を加速する能力である。主要企業はすでに自らのモデルを使って、自らの研究開発のかなりの部分を行うようになっている。ただし、そのプロセスはまだ自動化されていない。その論理的な極致は、再帰的自己改善（RSI）として知られるものである。AIの能力の向上が、自己強化的な回路の中でさらなる向上を促す。そうなればAI競争は事実上自動化されることになり、これは長い間、AI安全の研究者たちの不安の源だった。</p>
+<p>RSIが差し迫っているかもしれない、もしかするとわずか数カ月先かもしれないという恐怖は、AI開発における別の、一見矛盾する競争に緊急性を加えた。物事を減速させるための競争である。その競争は、ますますAIの研究室の外で戦われている。安全への懸念を声にする幹部や、スタッフの退職には事欠かないが、抗議活動やハンガーストライキ、そして業界自身が（繰り返し求めているにもかかわらず）行使できないように見える自制を法律に明記しようとする取り組みによって戦われている。</p>
+<p>Anthropicの立場は、この特定の競争におけるねじれた論理を例示している。高度なAIシステムの安全性に対する同社の深い恐怖は、それらをますます速く開発する根拠の一部になっている。たとえそれが、自らの安全への取り組みの一部を緩めることを意味するとしても、である。同社は今、これを「頂点への競争」と表現している。Anthropicの政策責任者であるサラ・ヘック氏が9月に述べたように、「2位の位置から安全は実現できない」。Anthropicが誰に2位になることを心配しているのかは完全には明らかではない。彼らはこの種のことをよく言う。しかし、その含意は、Anthropic以外の誰かが1位になれば、世界はより悪くなるということである。</p>
+<p>同じ論理は、別の、より広範なAI競争の基盤になっている。今回は地政学的な規模で展開されているものである。米国において、AI企業を抑制する意味のある規制が乏しいことは、AIが助長するサイバー攻撃の報告が急増し、AIエージェントが暴走する月が何カ月も続く中でも、その大部分は中国に後れを取ることへの恐怖にたどることができる。中国は、アメリカのAI業界にとって究極の脅威の象徴であり、現実的には、その唯一の信頼できる挑戦者である。そして、AIを核兵器に匹敵する戦略的重要性を持つ技術として枠付けることで、AI競争――それが何であれ――に、マンハッタン計画に似た緊急性が吹き込まれた。</p>
+<p>面白いのは、中国が同じものに向けて競争しているようには見えないことだ。AI開発のあるマイルストーンで打ち負かされることへのアメリカのあらゆる不安にもかかわらず、中国は、自国のオープンウェイトモデルの普及を通じて影響力を行使すること、そして、ロボティクスを通じてとりわけ、経済と社会全体にAIを統合することに、より関心があるように見える。それらの尺度で見れば、中国はうまくやっているように見える。勝利さえしている。中国のロボットは世界で最も洗練されたものの一つであり、日常生活にますます入り込んでいる。そして中国のAIモデルは、最も先進的なアメリカの製品に遅れを取っているにもかかわらず、世界中で非常に人気がある。最先端の領域においてさえ、業界における全体的な感覚は、中国は米国から数カ月遅れているにすぎない、というもののようだ。</p>
+<p>この競争の一つのバージョンは、米国内の企業間でも展開されている。何らかのリーダーボードの頂点にモデルが座る栄誉は、かなり頻繁に手が変わる。通常はOpenAIとAnthropicの間だが、他の企業が脚光を浴びることも時々ある。そして、その差はしばしば紙一重である。誰が最も賢いモデルを持っているかを示そうとするOpenAIとAnthropicの取り組みの中で、両社は数学や、物理学やコンピューターサイエンスといった関連分野の未解決問題の蓄えを漁り、こうした真に驚くべき数学的ブレークスルーの多くを、新しいオフィスの駐車場の開設に期待されるような、よそよそしい儀式をもって発表してきた。最も重要なのは、何が発見されたかではなく、彼らがそこに最初に到達したことだ、という感覚を受ける。</p>
+<p>人々が実際に使うAIを構築する競争も別にある。そして、AIエージェントを構築する熱狂的な競争は、必ずしも最も賢いモデルを持たなくても、競うべきものがまだたくさんあることを示している。コスト、信頼性、そして実世界での有用性はすべて重要な要素である。そして企業が自らのモデルの周囲に構築するエコシステムは、モデルそのものと同じくらい重要であり得る。ここでは、GoogleやMetaのような既存の巨大企業が、AIの新興企業に対してかなりの優位を持っている。そして、それは彼らが活用しようと決意している優位である。私たち全員がペーパークリップに変えられてしまう前に、という条件付きだが、競うべきものはまだ非常にたくさんある。</p>
+<p>他にもたくさんの競争がある。法務、医療、軍事のAIといった収益性の高い市場を押さえる競争。AIレコーダー、動画生成、音声アシスタントといった製品を構築する競争。そして上場する競争（Anthropicがその競争に勝った）や、バブルが崩壊する前に単に大金を稼ぐ競争である。</p>
+<p>これらの競争の違いにもかかわらず、今年それらについて取材して私が最も印象を受けたのは、企業や人々が、時に無謀な速度で動いていることを正当化する際に、自分たちが実際に達成しようとしているものに言及することが、どれほどまれかということだ。ほとんどの場合、それは他の誰かが何をしているか、あるいはより正確には、他の誰かが何をするのではないかと彼らが恐れていることに帰着する。自らの技術に対する制御を失う可能性にこれほど没頭している業界にとって、その開発と展開の多くが、この集団的な、後れを取ることへの恐怖によって駆動されているように見えることは注目に値する。たとえ、後れを取ることがどういう意味なのかさえ明らかでないとしても、である。どういうわけか、私たちはAIの開発を、実存的な重要性を持つゼロサムゲームに変えてしまった。勝利が何を意味するのかはもちろん、私たちが実際に勝ちたいのかどうかについても、あまり考えずに。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-537.html"><img src="images/537.jpg" alt="" loading="lazy"><span><span class="rel-t">受信トレイはAIに任せたい</span><br><span class="rel-m">The Verge　登録 2026-12-29</span></span></a><a class="rel" href="article-536.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">デビッド・フィンチャーの新作映画でAI使用が疑われたショット、Netflix向けに編集される</span><br><span class="rel-m">The Verge　登録 2026-12-29</span></span></a><a class="rel" href="article-535.html"><img src="images/535.jpg" alt="" loading="lazy"><span><span class="rel-t">トランプ大統領、AI輸出規制強化法案への署名を拒否――ただし成立は容認</span><br><span class="rel-m">The Verge　登録 2026-12-29</span></span></a><a class="rel" href="article-533.html"><div class="rel-ph" style="background:#149414">TechCrunch</div><span><span class="rel-t">単語当てゲームでAIを制御下に置けるか</span><br><span class="rel-m">TechCrunch　登録 2026-12-29</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win">https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
