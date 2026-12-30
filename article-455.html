@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>SOCOMと海兵隊、シャヘドを撃墜できる自律型ドローン迎撃機を取得</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>SOCOMと海兵隊、シャヘドを撃墜できる自律型ドローン迎撃機を取得</h1>
+<p class="title-en">SOCOM, Marines get autonomous drone killer that can take out Shaheds</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2026-12-31</span><span>原文 2026-12-30</span><span>Hope Hodge Seck</span><span>industry</span></div>
+<img class="hero" src="images/455.jpg" alt="SOCOMと海兵隊、シャヘドを撃墜できる自律型ドローン迎撃機を取得">
+<button class="fav-btn fav-btn-text" type="button" data-id="455" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>ネロスの自律型迎撃ドローン「バンディット」がSOCOMと海兵隊、ウクライナの戦闘部隊へ出荷されている</li><li>最高速度は時速約186マイル、交戦可能距離15キロメートルで、シャヘド級ドローンへの対処を目指す</li><li>固定拠点防衛と機動部隊の携行運用の2用途があり、費用対効果と任務転用性をめぐる議論が続いている</li></ul>
+<h2>SOCOMと海兵隊、シャヘドを撃墜できる自律型ドローン迎撃機を取得</h2>
+<p>ホープ・ホッジ・セック</p>
+<p>掲載日：2026-12-30T14:36:07</p>
+<p>出典：<a href="https://www.defensenews.com/industry/techwatch/2026/12/30/socom-marines-get-autonomous-drone-killer-that-can-take-out-shaheds/">Defense News</a></p>
+<p>国防総省の自律型兵器群に、新たな装備が加わった。時速約200マイルに迫る速度で飛行する、ドローン迎撃用ドローンだ。</p>
+<p>今週、米軍で広く使われている低価格ドローン「アーチャー」で知られるロボット防衛企業ネロスは、新型迎撃ドローン「バンディット」の出荷を開始したと発表した。</p>
+<p>「バンディットは現在、ウクライナの戦闘部隊に加え、米特殊作戦軍（SOCOM）と米海兵隊にも出荷されている」と、ネロスはソーシャルメディアへの投稿で発表した。「2つ目の製品をゼロから開発し、9カ月足らずでエンドユーザーに届けた。今後は、米国と同盟国の主権を支えるために生産を拡大する」</p>
+<p>ネロスは、SOCOMと海兵隊に何機のバンディットを出荷しているのか、また購入にどのような契約上の権限が用いられたのかを明らかにしなかった。同社の広報担当者は、コメントの求めに直ちには応じなかった。</p>
+<p>ネロスの幹部は以前、バンディットの最高速度は時速300キロメートル、約186マイルに達すると述べていた。これは、ロシアがウクライナに対して使用してきたほか、対イラン作戦「エピック・フューリー」では米国の標的にも用いられた、標準型のイラン製シャヘド片道攻撃ドローンを撃墜するのに十分な速さだ。同社によると、交戦可能距離は15キロメートル、約9マイルである。</p>
+<p>「ジェット推進のシャヘドを迎撃するには、時速400キロ近くまで速度を上げる必要がある。それが最終的な理想目標だ」と、ネロスの最高経営責任者（CEO）ソーレン・モンロー・アンダーソンは今年初め、<a href="https://x.com/MollySOShea/status/2137225997703626836">ジャーナリストのモリー・オシェイに語った</a>。</p>
+<p>敵のドローンに追いついて衝突し、撃墜するよう設計されたバンディットは、グループ3まで、すなわち重量が最大1,300ポンドの無人航空システムに対処できることを目指している。</p>
+<p>同社が挙げるバンディットの用途は2つある。基地や前哨基地を攻撃する脅威に対処する固定拠点の防衛と、地上部隊が携行し、敵のドローンが攻撃してきた際に必要に応じてパックから取り出して運用する、機動部隊向けの用途だ。</p>
+<p>米軍部隊に納入されるバンディットは、12月初めに公開された動画でモンロー・アンダーソンが述べたところによると、「P1」と呼ばれる第3次設計型だ。ユーザーの意見を受けて追加された設計上の特徴として、迎撃機のカメラの位置を調整して飛行時の空気抵抗を抑える機構、夜間作戦用のサーマルカメラ、航続距離と飛行効率を高めるための小型・軽量化があるという。</p>
+<p>9月のインタビューで、ネロスの飛行性能エンジニア、クリス・バークは、バンディットが同社の創業者であるモンロー・アンダーソンとオラフ・ヒチワが共同で取り組んだ最初期のプロジェクトの一つだったと述べた。</p>
+<p>「他のドローンを撃墜する必要性は、ドローンが戦場で実際に非常に有効だと分かったその時から、ずっとあった。以来、『どう対抗するか』をめぐる競争が続いている」とバークは語った。「民間・軍事インフラに甚大な被害を与える安価なドローンの使用が急増している。だから最近、このプロジェクトを完成させようという動きが大きく強まった」</p>
+<p>ネロスは以前、バンディットを2026年末までに実戦投入すると発表していた。</p>
+<p>ネロスのエンジニアによると、バンディットはアーチャーより高速で空力特性にも優れる一方、アーチャーの設計構成の多くを共有し、価格も同程度に抑えられる。アーチャーの単価は1機あたり約2,000ドルとされる。</p>
+<p><a href="https://lnkd.in/p/eV38NQje">12月に公開された動画</a>で、モンロー・アンダーソンはバンディットの開発過程をさらに説明し、米国向けの迎撃機の一部がどこに配備されるかをうかがわせる手掛かりも示している。</p>
+<p>3分間の動画は、海兵隊の退役軍人が、ノースカロライナ州キャンプ・ルジューンで過去に参加した訓練パトロールについて語る場面から始まる。その際、敵役のグループ1およびグループ2の無人航空システム（UAS）が、彼の部隊に模擬弾を投下したという。</p>
+<p>「当時、我々にはその脅威への対抗手段がなかった」と彼は語った。</p>
+<p>バンディットの開発終盤、ネロスのスタッフは、軍関係者と接する機会をできるだけ多く設けるため、迎撃機を海兵隊の対ドローンチームや空軍に持ち込んだという。</p>
+<p>実弾を用いる撃墜兵器から電子戦システムまで、さまざまな対ドローン技術が配備されているにもかかわらず、米国には敵のドローンに対する有効な解決策がなかったと、モンロー・アンダーソンは述べた。</p>
+<p>「バンディットがその問題を解決する」と同氏は語った。</p>
+<p>それでも、敵のドローンに対抗する最も効果的な方法をめぐる議論は続いている。今年初め、当局者は、陸軍が作戦「エピック・フューリー」の開始後に、ペレニアル・オートノミー製のMEROPS迎撃ドローンを<a href="https://www.defensedaily.com/army-bought-13000-merops-interceptors-after-iran-operations-began-driscoll-says/army/">約1万3,000機購入した</a>と明らかにした。1機あたり15,000ドルのMEROPSは、シャヘドも撃墜でき、費用対効果の高い迎撃機とみなされている。</p>
+<p>しかし今月、専門誌<a href="https://warontherocks.com/cogs-of-war/all-i-want-for-christmas-is-fungible-counter-drone-systems/">War on the Rocks</a>に掲載された論考は、電子戦や情報収集・監視・偵察（ISR）など、別の任務にすぐ切り替えられない使い捨ての低価格迎撃機を問題視している。</p>
+<p>「運用上の任務転用性が高ければ、10万ドルの多用途システムのほうが、1万ドルのシステムより費用対効果に優れることもある」と、陸軍予備役将校で戦略国際問題研究所（CSIS）の上級研究員であるベンジャミン・ジェンセンは記した。</p>
+<p>この問題を検証する部隊の一つが、海兵隊の対ドローンチームだ。同チームは7月、海兵隊ロボティクス統合グループとともに発足した。ネロスは最近の動画で、バンディットに関連してこのチームに言及している。</p>
+<p>海兵隊の攻撃ドローンチームと対ドローンチームの双方がバンディットを受領していると、対ドローンチームを率い、海兵隊の兵器・訓練大隊を指揮するチャールズ・アンクラム大佐がMilitary Timesに確認した。</p>
+<p>アンクラムは<a href="https://www.nationaldefensemagazine.org/articles/2026/7/16/just-in-marines-new-drone-teams-aimed-at-improving-implementation">7月に記者団に</a>、新設チームは連携して新技術を評価し、それが部隊編成にどの程度有効に組み込めるかを判断すると述べていた。</p>
+<p>「支援する側と支援を受ける側が連携し、部隊全体として相乗効果を発揮できる」とアンクラムは語った。National Defense Magazineの報道によると、同氏はさらにこう述べた。「能力上の不足や部隊間の連携の隙間がどこにあるのかを特定し、産業界のパートナーと協力して埋めていくためだ」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-454.html"><img src="images/454.jpg" alt="" loading="lazy"><span><span class="rel-t">米陸軍、初のM1E3エイブラムス試作車両を受領</span><br><span class="rel-m">Defense News　登録 2026-12-31</span></span></a><a class="rel" href="article-445.html"><img src="images/445.jpg" alt="" loading="lazy"><span><span class="rel-t">トランプ氏、キューバの無人機には「かなりの威力があった」と発言　専門家の見解は分かれる</span><br><span class="rel-m">Defense News　登録 2026-12-30</span></span></a><a class="rel" href="article-441.html"><img src="images/441.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、核爆弾探知用のX線ドローン群を求める</span><br><span class="rel-m">Defense News　登録 2026-12-30</span></span></a><a class="rel" href="article-434.html"><img src="images/434.jpg" alt="" loading="lazy"><span><span class="rel-t">国防総省、ジェット推進無人機を撃墜する迎撃兵器に最大30万ドルの賞金</span><br><span class="rel-m">Defense News　登録 2026-12-29</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/industry/techwatch/2026/12/30/socom-marines-get-autonomous-drone-killer-that-can-take-out-shaheds/">https://www.defensenews.com/industry/techwatch/2026/12/30/socom-marines-get-autonomous-drone-killer-that-can-take-out-shaheds/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
