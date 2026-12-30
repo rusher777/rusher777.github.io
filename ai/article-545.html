@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIは2027年、使うコストは安く、作るコストは高くなる</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIは2027年、使うコストは安く、作るコストは高くなる</h1>
+<p class="title-en">AI will get cheaper to use, and pricier to build, in 2027</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-30</span><span>原文 2026-12-29</span><span>Rebecca Bellan</span><span>AI</span></div>
+<img class="hero" src="images/545.jpg" alt="AIは2027年、使うコストは安く、作るコストは高くなる">
+<button class="fav-btn fav-btn-text" type="button" data-id="545" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>トークン消費量は夏以降89％増えたが支出は横ばいで、安く効率的になったAIが必ずしも収益増につながらない構図が浮かぶ</li><li>企業では生産性向上を報告した上級意思決定者が58％、コスト削減が42％、収益増が21％にとどまり、高価なフロンティアモデルから安いオープンウェイトモデルへの移行が予測される</li><li>GPU価格、供給不足、金利上昇で構築コストは高止まりし、他の収益を持たない債務依存のネオクラウドは2027年に淘汰・集約化の審判を迎える</li><li>知能がコモディティ化する中、次の競争軸は推論などの効率最適化と、顧客関係・独自データ・流通の掌握へ移り、中国は低価格帯、米国フロンティア勢はアプリケーション層を狙う</li></ul>
+<p>フロンティアモデルを開発する研究機関やインフラ事業者は、将来の人工知能（AI）需要に賭けて巨額の資本を投じている。しかし、能力を高めるオープンウェイトモデルや、より効率的な推論によって、知能そのものはますます安くなる可能性がある。</p>
+<p>2027年の問いは、AI企業が、そもそも自社の投資を正当化してきた経済性を損なうことなく、利用を伸ばし続けられるかどうかだ。</p>
+<p>AIブーム全体を支えてきたジェボンズのパラドックスには、すでに陰りが見える。ある資源（例えばAI）が安く、より効率的に使えるようになると、消費の増加を促すという考え方だ。その利用の増加が、それに見合う収益の増加につながらなくなっているためだ。夏以降、トークンの消費量は89％急増した。しかし、トークンへの支出総額は横ばいにとどまっている。投資家がトークンへの支出を急増させると考えた、まさにその手頃な価格と効率性が大きな理由だ。</p>
+<p>同時に、AIの構築は高くつくようになっている。グラフィックス処理装置（GPU）の価格上昇、供給不足、そして融資先を選別する姿勢を強める銀行による金利上昇が背景にある。巨額の設備投資を賄う他の収益を持たない多くのネオクラウドにとって、これは問題になりかねない。</p>
+<p>こうした2026年の状況を背景に、2027年に何が起きるかを見ていく。</p>
+<h2>企業向けAI：コストに見合うか</h2>
+<p>最近の報告書で、JPモルガンのアナリストは次のように書いた。「ほとんどの企業で生産性向上の効果が確認されているにもかかわらず、現時点では、顧客との対話において、そのリターンを定量化する議論は依然として捉えどころがない」。アナリストは複数の調査を挙げる。例えば、HFSとラックスペース（Rackspace）が11月に発表した報告書では、生産性の向上を報告した上級意思決定者は58％にとどまり、コスト削減を報告したのは42％で、収益の増加を報告したのはわずか21％だった。</p>
+<p>企業は疑問を持ち始めている。AIの導入で得られるわずかな性能向上が、最も高価なモデルに支払う対価に見合うのかという点だ。</p>
+<p>GPUインフラ企業フルーム・ファブリック（Flume Fabric）の最高経営責任者（CEO）で共同創業者のプラシャンス・ビジェイ氏は、クローズドなフロンティアモデルへの支出が冷え込むと予測する。企業が、より安いオープンウェイトの代替モデルを安心して使うようになるためだ。その多くは「すでにほとんどのニーズを満たすのに十分な水準にある」という。</p>
+<p>「AIはK字型の経済になった」とビジェイ氏は言う。「上側では、クロード（Claude）のようなクローズドソースのフロンティアモデルへの支出が、性能を追い求めて増え続けている。下側では、急成長するオープンウェイトモデルの層がある。来年は、Kの上側が燃え尽き始め、AIはさらに民主化するだろう」。</p>
+<p>ストックホルムに本拠を置くフィンテック企業フロート（Float）のCEOで共同創業者のセドリック・ノッツ氏は、そうしたAIのコモディティ化が、クローズドソースAIに対する米国の投資論理を脅かすと考える。</p>
+<p>「［AIがコモディティ化すれば］米国は深刻な危機に陥り、巨大なバブル崩壊を目撃するかもしれない」とノッツ氏は言う。「当社もオープンソースを検討している。小さな会社だ。もし私が、AIに数万ドル、あるいは数十万ドルを費やす大企業のCEOなら、自社でできるのに、なぜ民間企業に支払う必要があるのかと問うだろう」。</p>
+<h2>コンピュートの不確かな経済性</h2>
+<p>効率化と研究機関同士の競争は知能を安くする。一方で、その需要の伸びを支えるのに必要なインフラは、依然として高価だ。</p>
+<p>ディープテック向けベンチャーファンド、ディープ33（Deep33）のマネージングパートナーで共同創業者のリオール・プロソール氏は、3つのことが同時に起きると予測する。AIクラウドの集約化、根強いAIチップ不足、そしてGPUのレンタル価格が高いにもかかわらず、トークン当たりのコストが下がることだ。</p>
+<p>TechCrunchが取材した投資家の多くは、GPUのレンタル価格が上がると考えている。セオリー・ベンチャーズ（Theory Ventures）の創業者でゼネラルパートナー（GP）のトマシュ・トゥングス氏は、フロンティアモデルの学習と継続的な推論が需要を押し上げ、GPUのレンタル価格は2027年に2倍になると予測する。</p>
+<p>ビジェイ氏は同意しない。同氏は、中国から振り向けられるGPUが供給制約を和らげると見込む。エヌビディア（Nvidia）とそのCEOであるジェンスン・フアン（Jensen Huang）氏を巡る国家安全保障上のスキャンダルの後、同社への監視が強まったためだ。</p>
+<p>いずれにせよ、GPUが安くなってもインフラの課題は解決しない。電力、建設、ネットワーク、資金調達は依然として大きなコストだ。これらのコストはネオクラウドを最も直撃する。そしてGPUのレンタル価格が下がれば、債務で資金を調達したネオクラウドの利益率は圧迫される可能性がある。</p>
+<p>投資会社プレムジ・インベスト（Premji Invest）のディールリードを務めるアクシャイ・キニ氏は、「投資家は、AIに対する並外れた需要と、そのインフラに資金を投じる経済性とを、ますます区別するようになっている」と言う。「中間選挙後の政治的な不確実性、電力の制約、サプライチェーンのボトルネックは、データセンターの建設を遅らせるかもしれない。しかし、根底にある需要は依然として非常に強い。そのため、インフラ事業者の間で財務規律が高まり、集約化が進むだろう。これは最終的に、エコシステム全体にとって健全だ」。</p>
+<h2>ネオクラウドの審判</h2>
+<p>TechCrunchが取材した投資家の何人かは、2027年にネオクラウドの集約化が進むと考える。各社が債務、利益率、資金調達を巡る審判に直面するためだ。</p>
+<p>2026年の米連邦準備制度（Fed）による利上げを踏まえ、プレムジ（Premji）のパートナーであるベダント・アグラワル氏は、来年ネオクラウドの淘汰が進み、「弱い事業者は売却されるか、追い出されるだろう」と見通す。</p>
+<p>「自社のキャッシュフローで設備投資（capex）を賄う企業は建設を続け、さらに先を行く。AIを持つ者と持たざる者の格差は広がるだろう」とアグラワル氏は言う。</p>
+<p>その結果、ハイパースケーラーやAI研究機関が大きな優位を得る可能性がある。これらの企業は、コンピュートの提供以外にも収益を持つ。2027年に、さらなるインフラ構築に必要な債務を確保する場面で有利になる。</p>
+<p>投資家が期待してきた規模で構築が続くかどうかすら分からない。トゥングス氏は、政治的な反発を受け、米国の新たなデータセンターの許可は2027年にゼロに落ち込むと考える。</p>
+<p>「地方自治体による一時停止措置と、ちらつく関税の脅しが、AI研究機関が新たなデータセンターを建設するのに適した場所を探すことを難しくしている」とトゥングス氏は言う。</p>
+<h2>効率への投資</h2>
+<p>どのような構築ブームでも、つるはしとシャベルを提供する企業が勝つ傾向にある。投資家は、推論、メモリー、ネットワーク、電力供給を最適化するスタートアップへの投資をますます求めるようになるだろう。</p>
+<p>キニ氏は、AIインフラの焦点が、より高速なチップの開発から、AIコンピューティングシステム全体の最適化へ移るためだと考える。</p>
+<p>「ますます高度化する推論モデル、より長いコンテキストウィンドウ、自律型エージェントは、メモリー、ネットワーク、電力供給により大きな負荷をかけるだろう」とキニ氏は言う。「AIラックがメガワット級へ拡大するにつれ、光インターコネクト、オープンなネットワーク標準、800ボルト直流（800V DC）の電力アーキテクチャが広がるだろう。勝者になるのは、単に最も高速な個別のチップを届ける企業ではない。1ドル当たり、1メガワット当たりに得られる有用なコンピュートを最大化する企業だ」。</p>
+<h2>流通が次の主戦場になる</h2>
+<p>知能のコモディティ化が進むにつれ、AI企業の優位性は、顧客との関係、独自データ、AIの展開方法に対する支配力に見いだされるようになる。これは2027年に、さまざまな形で表れる可能性が高い。</p>
+<p>企業レベルでは、トゥングス氏は、企業によるAI主権が、その年で最も熱い企業向けトレンドになると見込む。</p>
+<p>「知的財産（IP）の漏洩に対する広範で現実のものとなった懸念が、企業に、自社の境界の内側で、重み、プロンプト、コンテキストを自ら保有するよう迫っている」とトゥングス氏は言う。「不信感は今や、クローズドモデルのベンダーがうたうデータ保持ゼロの約束にまで及んでいる。そのため、最も機密性の高い業務では、ローカルで暗号化された推論が標準になる」。</p>
+<p>GPUの供給過剰を予測する投資家が正しければ、企業が自社のオンプレミス展開を運用することは容易になるだろう。</p>
+<p>一方、世界規模では、アグラワル氏は、米国がフロンティアのAI開発で引き続きリードするが、中国は流通層の掌握を目指して積極的に競うと考える。同氏は、中国の主要な研究機関が、フロンティアにわずかに後れを取るモデルを生み出していると指摘した。ムーンショット（Moonshot）、ディープシーク（DeepSeek）、ミニマックス（MiniMax）、Z.aiがその例だ。中国は、華為技術（ファーウェイ、Huawei）のチップへの依存も強めている。また、電力は米国よりはるかに安い。</p>
+<p>「それにより、中国は世界のAI市場の低価格帯を取るための完全なパッケージを手にする。アジア、アフリカ、ラテンアメリカ、中東の開発者、政府、企業だ。彼らが必要とするのは、低価格で十分に使えるAIだ」とアグラワル氏は言う。「米国はフロンティアを維持し、中国はそれ以外のすべてを取りに行くだろう」。</p>
+<p>中国の研究機関が、より安く広く利用できるモデルを通じて流通を追求する一方で、米国のフロンティア研究機関は、アプリケーションと顧客関係を自ら保有することで流通を追求するかもしれない。</p>
+<p>ベンハモウ・グローバル・ベンチャーズ（Benhamou Global Ventures）のゼネラルパートナーであるアニク・ボース氏は、TechCrunchにこう語った。「モデルとトークンがコモディティになり始めれば、スタックの上位へ移らなければならない」。</p>
+<p>同氏は、アンソロピック（Anthropic）とオープンAI（OpenAI）の戦略が、生のモデル能力を売ることから、アプリケーションやワークフローへ進化すると予測する。同氏は例として、アンソロピックがコーディングツールを拡充してエンジニアリングのワークフロー全体を包み込むことや、金融サービス向けのマネージドエージェントを導入したことを挙げた。これらは、フロンティア研究機関が、最も強力なモデルに割増料金を支払いたい企業が減る事態に備えている例だという。</p>
+<p>法規制も考慮しなければならない。例えば、カリフォルニア州のSB 27は、企業に研究開発（R&amp;D）や次世代モデルの開発で使うコンピュートを減らすよう強制することで、フロンティアAI開発のペースを調整するよう設計されている。こうした法案が成立すれば、AI研究機関はアプリケーションと流通に注力せざるを得なくなる。</p>
+<p>しかしボース氏は、それが「致命的な状況」だと警告する。</p>
+<p>「スタックの上位へ移れば、今度は、出資してくれ、データセンターを建設し、市場へ連れて行ってくれるエコシステムのプレーヤーと競うことになる」とボース氏は言う。「そして、［AI研究機関は］特定の分野で成功するか。成功するだろう。あらゆる場所で成功するか。絶対にない」。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-548.html"><img src="images/548.jpg" alt="" loading="lazy"><span><span class="rel-t">AI企業幹部、2月9日に米議会で証言へ</span><br><span class="rel-m">The Verge　登録 2026-12-30</span></span></a><a class="rel" href="article-546.html"><img src="images/546.jpg" alt="" loading="lazy"><span><span class="rel-t">MetaのAI責任者、人間を「愚か」と呼び、AI後の社会では人間は働かなくなると予測</span><br><span class="rel-m">The Verge　登録 2026-12-30</span></span></a><a class="rel" href="article-553.html"><img src="images/553.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropic、利用者のデバイスをひそかにスキャンしていたClaudeの機能を削除</span><br><span class="rel-m">The Verge　登録 2026-12-30</span></span></a><a class="rel" href="article-551.html"><img src="images/551.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeのオフィススイートは、職場の「slop化」への論理的な一歩である</span><br><span class="rel-m">The Verge　登録 2026-12-30</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/">https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
