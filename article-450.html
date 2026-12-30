@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>編集部が選ぶ2026年の注目記事：「データセンターを北へ」</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>編集部が選ぶ2026年の注目記事：「データセンターを北へ」</h1>
+<p class="title-en">Editors’ picks for 2026: ‘Send the data centres north’</p>
+<div class="meta"><span class="src" style="background:#0e7a6d">ASPI</span><span>登録 2026-12-30</span><span>原文 2026-12-29</span><span>Raelene Lockhorst</span><span>General</span></div>
+<img class="hero" src="images/450.jpg" alt="編集部が選ぶ2026年の注目記事：「データセンターを北へ」">
+<button class="fav-btn fav-btn-text" type="button" data-id="450" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>オーストラリアのデータセンター約290施設はシドニーとメルボルンに集中し、自然災害や電力障害、サイバー事案に対する地理的集中リスクを生んでいる</li><li>北部はエネルギー資源、広大な土地、再生可能エネルギーの潜在力、インド太平洋への近さと防衛上の重要性を備え、分散立地の適地である</li><li>欠けているのは強靱性・エネルギー・戦略上の要請を踏まえた国としての立地戦略であり、計算処理能力は主権と戦略的優位を高める場所に整備すべきである</li></ul>
+<h2>編集部が選ぶ2026年の注目記事：「データセンターを北へ」</h2>
+<p>著者：レイリーン・ロックホースト掲載日：2026年12月29日原文：<a href="https://www.aspistrategist.org.au/editors-picks-for-2026-send-the-data-centres-north/">リンク</a></p>
+<p><img src="https://www.aspistrategist.org.au/wp-content/uploads/2026/07/GettyImages-2260712167.jpg" alt="" loading="lazy"></p>
+<p><em>初出：2026年7月23日。</em></p>
+<p>オーストラリアは、AIデータセンターを北部にもっと建設すべきだ。AIを支える物理インフラは、単なる商業資産の集まりではない。オーストラリアの将来を見据えたエネルギー、インフラ、国家安全保障の計画に欠かせない要素であり、いまや戦略的な国家安全保障上の課題となっている。そのインフラをどこに立地させるかは、もはや企業の商業判断にとどまらず、国家として判断すべき問題だ。シドニーとメルボルンへの集中は、リスクをますます高めている。</p>
+<p>エネルギー資源や豊富な土地、インド太平洋市場への近さ、そして高まる戦略的重要性を備えたオーストラリア北部に、データセンターの相当部分を立地させるべきだ。それを実現するために、オーストラリアに欠けているのは国としての立地戦略である。</p>
+<p>この問題は、いままさに政策課題として浮上している。ここ数週間、データセンターは政府、産業界、メディアでますます注目を集めており、将来の施設をどこに立地させるべきか、その影響をどう管理すべきかをめぐる議論も活発化している。先週、アンソニー・アルバニージー首相は、オーストラリアがAI分野で主権的能力を確立する構想を示すとともに、大規模データセンターを対象とする国家基準の策定計画を発表した。<a href="https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P">上院の調査</a>では、エネルギーシステムや水資源への影響も含め、AIとデータセンターが及ぼす影響を検証している。ニューサウスウェールズ州では、州議会の<a href="https://www.parliament.nsw.gov.au/parliamentary-business/committees/inquiry-details?committeeInquiryId=3169">調査</a>が、データセンターの急速な拡大と、電力網、計画制度、都市インフラにかかる負荷を調べている。同時に、<a href="https://www.homeaffairs.gov.au/help-and-support/how-to-engage-us/consultations/consultation-ministerial-directions-powers-and-draft-of-amended-cirmp-rules">内務省</a>は、データセンター、エネルギー網、水供給施設などのリスクの高い重要インフラに対し、より具体的な規制要件を導入している。</p>
+<p>こうした動きは、AIを支えるデータセンターが国家的に重要なインフラになりつつあるとの認識を示している。しかし、用地の制約、開発許認可、電力需要、環境への影響に注目が集まる一方、より根本的な問題への関心は薄い。経済的繁栄、主権的能力、国家の強靱性を支えるデジタルインフラを、どこに建設すべきかという問題である。</p>
+<p>オーストラリアは、政治的安定、アジアとの緊密な結びつき、充実した海底ケーブル網、用地の確保しやすさ、再生可能エネルギーの潜在力を背景に、<a href="https://www.theaustralian.com.au/business/companies/australias-new-mining-boom-ai-sparks-historic-data-centre-spending/news-story/12f011bbb5bc3eda6e9d6ffb6422cd81">世界のデータセンター市場</a>で重要な位置を占めている。しかし、国内に<a href="https://www.datacentermap.com/australia/">約290施設</a>あるデータセンターは、依然としてシドニーとメルボルンに大きく集中している。これは戦略的な判断ではなく、従来の地域ごとの商業上の事情を反映したものだ。</p>
+<p>その結果、地理的な集中リスクが生じている。ニューサウスウェールズ州議会の調査は、すでに余力の乏しい都市部でデータセンターが集中し、今後さらに増えることの影響を浮き彫りにしている。しかし、問題は二大都市でさらに用地を確保できるかどうかだけではない。政府サービス、金融、産業、研究、防衛を支える重要インフラを、限られた数の場所に集中させたままでよいのかという問題である。</p>
+<p>強靱性の観点から、分散は重要だ。地理的に分散したデータセンター網は、自然災害、大規模な電力供給障害、サイバー事案に耐えるオーストラリアの能力を高める可能性がある。オーストラリアはすでに、燃料安全保障、重要鉱物、サプライチェーンなどの分野で、分散化の重要性を認識している。AIを支えるインフラにも同じ論理が当てはまる。</p>
+<p>その分散化を始めるべき場所は、オーストラリア北部である。7月17日に開かれたノーザンテリトリー投資サミットでは、<a href="https://www.afr.com/companies/energy/remote-and-off-the-grid-nt-spruiks-its-data-centre-ambitions-20260715-p60fhk">ビータルー盆地</a>のガスが将来のエネルギー需要を支えうる可能性が強調された。同地域には豊富なガス埋蔵量があり、利用できる土地も広く、地下水資源にもアクセスできる。こうした条件を踏まえ、新たな産業開発を可能にするうえで同地域が果たす役割が、改めて議論されている。これは、オーストラリア北部のエネルギー資源が国家的に重要な産業を支えうることを示す一例だ。</p>
+<p>ノーザンテリトリーには、再生可能エネルギーの大きな潜在力、広大な土地、インド太平洋市場への近さがあり、戦略的重要性も高まっている。また、オーストラリアの防衛態勢の中核をなし、重要鉱物の加工、宇宙活動、海底通信、産業開発の拠点にもなりつつある。これらの投資はそれぞれ目的こそ異なるが、全体として戦略産業と国家安全保障を支えるエコシステムを形づくる。データセンターはそのエコシステムを強化するとともに、そこからも支えを得ることになる。</p>
+<p>データセンターを北部に立地させることは、エネルギー集約型産業をエネルギーの生産地に近づけることでもある。アルミニウム製錬、液化天然ガスの処理、鉱物精錬は、エネルギー輸送のコストを抑えるため、歴史的に安定したエネルギー源の近くで行われてきた。ガス、再生可能エネルギー、あるいはその両方で稼働させるにせよ、計算処理能力は、長期にわたってエネルギーを確保できる見込みが最も高い場所に整備すべきだ。すでに逼迫している大都市圏の電力網に、さらなる負荷をかけるべきではない。</p>
+<p>AIデータセンターをめぐるオーストラリアの議論は、重要な局面に達した。連邦・州レベルの調査、政府のAI政策、エネルギー需要への関心の高まりは、いずれもデータセンターの重要性を示している。欠けているのは、強靱性、エネルギー面、戦略上の要請を踏まえて立地を定める戦略的枠組みである。これらの観点はいずれも北部を指し示している。</p>
+<p>オーストラリア北部は、しばしばオーストラリアの<a href="https://www.aspistrategist.org.au/australias-northern-front-in-global-resource-war/">資源開発のフロンティア</a>と見なされてきた。今後は、オーストラリアのエネルギー、デジタル、防衛、経済上の国益が交わる地域としても捉えるべきだ。AIが世界経済を変容させるなか、オーストラリアには、その経済を支える物理的基盤をどこに築くかについて、従来とは異なる発想を採る機会がある。優先すべきは、計算処理能力を単に増やすことではない。オーストラリアの強靱性、主権、戦略的優位を高める場所に、それを整備することだ。つまり、北部に目を向けることである。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-451.html"><img src="images/451.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年の編集部おすすめ：「オーストラリアにいても、中国はあなたを追ってくる。新法は国外での行為を犯罪とする」</span><br><span class="rel-m">ASPI　登録 2026-12-30</span></span></a><a class="rel" href="article-440.html"><img src="images/440.jpg" alt="" loading="lazy"><span><span class="rel-t">編集部が選ぶ2026年の記事：「オーストラリアはまもなく米国の原潜部隊を受け入れる。戦争計画について議論する必要がある」</span><br><span class="rel-m">ASPI　登録 2026-12-29</span></span></a><a class="rel" href="article-439.html"><img src="images/439.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年編集部おすすめ記事：「インドネシアの海峡に、何者かが水中から強い関心を寄せている」</span><br><span class="rel-m">ASPI　登録 2026-12-29</span></span></a><a class="rel" href="article-424.html"><img src="images/424.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年の編集部おすすめ記事：「米国の新型空対空ミサイルがついに中国の射程優位を覆す」</span><br><span class="rel-m">ASPI　登録 2026-12-28</span></span></a></div>
+<p class="orig">原文：<a href="https://www.aspistrategist.org.au/editors-picks-for-2026-send-the-data-centres-north/">https://www.aspistrategist.org.au/editors-picks-for-2026-send-the-data-centres-north/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
