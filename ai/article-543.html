@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2023年以降のエヌビディアの最大のスタートアップ投資：AI研究所からロボットまで</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2023年以降のエヌビディアの最大のスタートアップ投資：AI研究所からロボットまで</h1>
+<p class="title-en">Nvidia&#x27;s biggest startup bets since 2023, from AI labs to robots</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2026-12-30</span><span>原文 2026-12-29</span><span></span><span>AI</span></div>
+<img class="hero" src="images/543.jpg" alt="2023年以降のエヌビディアの最大のスタートアップ投資：AI研究所からロボットまで">
+<button class="fav-btn fav-btn-text" type="button" data-id="543" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>エヌビディアは2026年に139件の投資案件に参加し、OpenAIへの300億ドルやAnthropicへの最大100億ドルの拠出など、10億ドル級ラウンドへの関与が際立つ。</li><li>投資先はAI研究所や大規模言語モデル企業にとどまらず、データセンター、ロボティクス、自動運転、核融合、音声AIなどAI全体に広がっている。</li><li>創業直後の研究所が10億ドル級のシード調達を行う「ココナッツラウンド」が常態化し、River AIやAMI Labsなどにもエヌビディアが参加した。</li><li>1億ドル超の案件だけでもKore.aiからNoeriまで多数に上り、エヌビディアの投資網の広さがリスト全体から浮かび上がる。</li></ul>
+<p>人工知能（AI）革命から、エヌビディアほど劇的に恩恵を受けた企業はない。同社の売上、収益性、現金準備は、ChatGPTが登場してから4年余りの間に急増した。その後に登場した多くの競合する生成AIサービスも、その流れを後押しした。</p>
+<p>そのため、2026年末にエヌビディアが危機に巻き込まれたとき、その波紋は同社をはるかに超えて広がった。エヌビディアの高性能なグラフィックス処理装置（GPU）は、世界で最も影響力のあるテクノロジー企業を支えている。だが、同社の膨らむ富は、業界の勢いを加速させる多額の投資をAIスタートアップにも供給してきた。</p>
+<p>最高経営責任者（CEO）のジェンスン・フアン氏が、米政府が中国のスパイとみる女性と不倫関係にあったというニュースが報じられた後、一見無敵だったエヌビディアの株価は急落した。10月の高値から2026年末までに約40％下落した。しかし、フアン氏が今月、米国の国家安全保障を危険にさらした可能性について議会で証言したときでさえ、エヌビディアの時価総額は依然として約3兆4000億ドルある。</p>
+<p>エヌビディアは、AI業界で最も活発な投資家の一つである。PitchBookのデータによると、エヌビディアは2026年に139件の投資案件、2025年に67件のベンチャーキャピタル案件、2024年に54件の案件に参加した。なお、これらの投資には、同社の正式なコーポレートベンチャーキャピタルファンドであるNVenturesによる投資は含まれない。NVenturesも投資ペースを大幅に高めている。PitchBookによると、NVenturesは2025年に30件の案件に関与した。2022年にはわずか1件だった。</p>
+<p>エヌビディアが今まさに直面している混乱を考えると、2027年に同社の投資戦略がどう変わるかは分からない。エヌビディアは2026年に投資家としてあまりに活発だったため、それを上回る姿を想像するのは難しい。したがって、同社が少なくとも少しはペースを落とす可能性の方が高い。</p>
+<p>コレット・クレス氏がエヌビディアのCEOを短期間務めた間、同氏は四半期決算説明会で、エヌビディアは「将来の投資、コミットメント、保証を厳格に評価している」と述べた。過去に同社は、コーポレート投資の目的は、同社が「ゲームチェンジャーであり、マーケットメーカーである」と考えるスタートアップを支援することで、AIエコシステムを拡大することだと述べていた。</p>
+<p>以下は、2023年以降に1億ドルを超える資金調達ラウンドを実施し、エヌビディアが名前のある参加者として名を連ねたスタートアップのリストである。このリストは、製品を供給するだけでなく、エヌビディアがテクノロジー業界にどれほど広く触手を伸ばしてきたかを示している。なお、このリストは2025年初めに初めて公開されて以来、劇的に増えた。更新のたびに広がり、百科事典のようになってきた。それは、AI全体にわたってエヌビディアがどれほど遍在しているかを表している。</p>
+<h2>10億ドル級ラウンドのクラブ</h2>
+<p><strong>OpenAI：</strong> エヌビディアは2024年10月に初めてChatGPTの開発元を支援した。伝えられるところでは、同社を1570億ドルと評価した巨大な66億ドルのラウンドの一環として、1億ドルの小切手を切った。半導体メーカーであるエヌビディアの投資は、OpenAIの他の支援者に比べると小さく見えた。とりわけThriveは、ニューヨーク・タイムズ紙によると13億ドルを投資した。PitchBookのデータは、エヌビディアが2025年3月に完了したOpenAIの400億ドルの資金調達ラウンドに参加しなかったことを示している。一方、同社は2025年9月、大規模なAIインフラを展開するための戦略的パートナーシップとして構成し、時間をかけてOpenAIに最大1000億ドルを投資すると発表した。2026年3月、エヌビディアはOpenAIの巨大な1220億ドルの資金調達ラウンドに300億ドルを投資した。</p>
+<p><strong>Anthropic：</strong> 2025年11月、エヌビディアはこのAI研究所に初めて直接投資した。マイクロソフトからの50億ドルの小切手を含む戦略的ラウンドの一環として、最大100億ドルを拠出することを約束した。「循環的」な支出の合意の中で、AnthropicはマイクロソフトのAzureのコンピューティング能力に300億ドルを支出することに加え、エヌビディアの将来のGrace BlackwellおよびVera Rubinシステムを購入することを約束した。2026年2月、Anthropicは、エヌビディアが以前発表した資金を含む300億ドルのラウンドを発表した。同社は最終的に2026年11月に上場した。その時期、株式市場はエヌビディアを巡る論争のために不確実性に直面していた。</p>
+<p><strong>Hugging Face：</strong> 買収も数に入るだろうか。エヌビディアが2026年9月にこのAI開発者プラットフォームを129億3000万ドルで買収したことに触れなければ、片手落ちだろう。エヌビディアは以前、2023年8月にHugging Faceの2億3500万ドルのシリーズDラウンドに参加していた。そのラウンドでは、同社は当時45億ドルと評価されていた。</p>
+<p><strong>Groq：</strong> Groqはエヌビディアの優位に挑もうとしていた。2025年9月には7億5000万ドルの見事なラウンドを調達した。代わりに、エヌビディアは同社により劇的な形で関与することになった。2025年の最後の週に、Groqとの間で200億ドル相当の非独占的ライセンス契約を結んだ。これは完全なアクハイア（人材獲得を主目的とする買収）ではなかった。ただしエヌビディアは、この取引の一環として、Groqの創業者ジョナサン・ロス氏、社長のサニー・マドラ氏らを採用した。この取引は、エヌビディアにとって過去最大となった。</p>
+<p><strong>Cursor：</strong> 2025年11月、エヌビディアはAIを活用したコードアシスタントに初めて戦略的投資を行った。AccelとCoatueが共同で主導した大規模な23億ドルのシリーズDラウンドに参加した。エヌビディアは長くエンタープライズ顧客だったが、このラウンドで同社はグーグルと並び、正式に株主として加わった。この取引ではCursorは293億ドルと評価された。2025年初めからほぼ15倍の増加である。しかし、Cursorの価値は上がり続けるだけだった。エヌビディアは、Cursorが2026年4月に新たに20億ドルの資金確保を目指す動きに関与していると噂された。しかし、その取引は実現しなかった。最終的にSpaceXAIが2026年8月に同社を600億ドルで買収した。</p>
+<p><strong>SpaceXAI：</strong> 2024年、OpenAIは投資家に対し、競合企業のいずれにも投資しないよう説得しようとした。しかしエヌビディアは、2024年12月にイーロン・マスク氏のxAIの60億ドルのラウンドに、それでも参加した。その後、2026年1月にはxAIの200億ドルのラウンドにも再び拠出した。2026年2月までに、xAIはマスク氏のSpaceXと合併した。そして6月、合併後の会社は上場した。</p>
+<p><strong>Mistral AI：</strong> エヌビディアは、フランスを拠点とする大規模言語モデル（LLM）開発企業Mistralに繰り返し投資してきた。直近では、2026年9月の同社の30億ユーロ（約35億8000万ドル）のシリーズDラウンドに参加した。</p>
+<p><strong>Reflection AI：</strong> 2025年10月、エヌビディアはReflection AIの最も重要な投資家の一つだった。創業1年の同スタートアップを80億ドルと評価した20億ドルの資金調達ラウンドに貢献した。Reflection AIは、中国のDeepSeekに対する米国拠点の競合企業として自らを位置付けている。DeepSeekのオープンソースLLMは、OpenAIやAnthropicなどの企業のクローズドソースモデルに比べ、より安価な代替手段を提供する。</p>
+<p><strong>Thinking Machines Lab：</strong> エヌビディアは、Thinking Machines Labを支援した長い投資家リストの一員だった。同社は、OpenAIの元最高技術責任者（CTO）ミラ・ムラティ氏が共同創業した企業である。20億ドルのシードラウンドの一環だった。この資金調達は2025年7月に正式に発表され、新しいAIスタートアップを120億ドルと評価した。</p>
+<p><strong>Inflection：</strong> エヌビディアの初期の重要なAI投資の一つは、より異例な（しかし、ますます一般的になっている）結末の一つも迎えた。2023年6月、エヌビディアはInflectionの13億ドルのラウンドにおける複数の主導投資家の一つだった。同社は、DeepMindの著名な創業者であるムスタファ・スレイマン氏が共同創業した。1年も経たないうちに、マイクロソフトはInflectionの創業者らを採用した。非独占的な技術ライセンスに対して6億2000万ドルを支払い、同社には大幅に縮小した従業員と、より不明確な将来が残された。</p>
+<p><strong>Crusoe：</strong> 2026年9月、エヌビディアはCrusoeの39億ドルのシリーズFラウンドの投資家の一員だった。このラウンドで、データセンター開発企業の評価額は309億ドルに押し上げられた。エヌビディアは2024年後半のシリーズDで初めて同社を支援した。その後、2025年10月にも14億ドルのシリーズEの一環として再び支援した。Crusoeは「Stargate（スターゲート）」プロジェクトの主要なインフラパートナーである。テキサス州とワイオミング州に大規模なデータセンターキャンパスを建設し、特にOpenAIのワークロードを動かすためにオラクルにリースする。</p>
+<p><strong>Nscale：</strong> エヌビディアはしばしば、データセンター資金調達案件の支え役を務めてきた。しかし、データセンター開発企業Nscaleは深刻な障害に直面している。2026年12月、Nscaleはウェストバージニア州にある8ギガワットのデータセンターを一時停止した。以前、エヌビディアは2025年9月のNscaleの11億ドルのラウンドに参加していた。その1か月後の4億3300万ドルのSAFE（将来株式取得略式契約）による資金調達にも参加した。Nscaleは、オーストラリアの暗号資産マイニング企業Arkon Energyからスピンアウトして2023年に設立された。OpenAIのStargateプロジェクトのために、英国とノルウェーでもデータセンターに取り組んでいた。そのプロジェクトも2026年4月に停止した。</p>
+<p><strong>Wayve：</strong> 2024年5月、エヌビディアは英国拠点のスタートアップの10億5000万ドルのラウンドに参加した。同スタートアップは、自動運転のための自己学習システムを開発している。エヌビディアはWayveに追加で5億ドルを投資する見通しだったと、同スタートアップは2025年9月にTechCrunchに語った。2026年2月までに、Wayveは12億ドルのシリーズDラウンドを完了した。</p>
+<p><strong>Figure AI：</strong> エヌビディアは2025年9月、Figure AIの10億ドルを超えるシリーズC資金調達ラウンドに参加した。このラウンドでは、ヒューマノイドロボティクスのスタートアップは390億ドルと評価された。半導体メーカーであるエヌビディアは、2024年2月に初めてFigureに投資した。そのとき同社は、26億ドルの評価額で6億7500万ドルのシリーズBラウンドを調達した。</p>
+<p><strong>Scale AI：</strong> 2024年5月、エヌビディアはAccelや、他のテクノロジー大手であるアマゾン、メタとともに、Scale AIに10億ドルを投資した。Scale AIは、AIモデルの訓練のために、企業にデータラベリングサービスを提供する。このラウンドでは、サンフランシスコ拠点の同社は140億ドル近くで評価された。2025年6月、メタはScaleの49％の株式に対して143億ドルを投資した。そして、同社の共同創業者でCEOのアレクサンドル・ワン氏と、他の複数の主要なScale従業員を引き抜いた。</p>
+<p><strong>Cognition：</strong> コーディングエージェントDevinの背後にあるAIコーディングスタートアップは、2026年12月に30億ドルの資金調達ラウンドを実施した。これにより同社は780億ドルと評価される。エヌビディアはこのラウンドに参加した。両社は緊密なパートナーである。エヌビディアはCognitionのDevinを使い、Cognitionは自社製品を動かすためにエヌビディアのGPUを使う。</p>
+<p><strong>Safe Superintelligence：</strong> OpenAIの共同創業者イリヤ・サツケバー氏が設立したAI研究所は、2026年7月にエヌビディアとの長期パートナーシップを発表した。伝えられるところでは50億ドル相当の取引の一環である。これにより、Safe SuperintelligenceはエヌビディアのVera Rubin GPUプラットフォームへのアクセスを得る。同プラットフォームは、同スタートアップのコンピューティング資源を「1桁増やす」ことが期待されている。</p>
+<p><strong>Neura Robotics：</strong> ドイツのヒューマノイドロボットメーカーは、アマゾン、クアルコム、エヌビディアなどの投資家から、最大14億ドル相当のラウンドを調達した。物理的なロボットにAIを実装する可能性がより明らかになるにつれ、ロボティクス企業は小切手を取り込むようになっている。</p>
+<p><strong>Fireworks AI：</strong> AIインテリジェンスプラットフォームは、2026年7月に175億ドルの評価額で15億1000万ドルのシリーズDラウンドを調達した。既存投資家であるエヌビディアが参加した。同社は2022年にメタの元エンジニアらによって設立された。</p>
+<p><strong>Skild AI：</strong> ロボット向けの基盤モデルを作る企業であるSkild AIは、2026年1月に14億ドルのシリーズCラウンドを調達した。7か月の間に評価額は3倍以上になった。このラウンドはソフトバンクが主導し、エヌビディア、マッコーリー・グループ、1789 Capitalなどが参加した。</p>
+<p><strong>Fal.ai：</strong> AIの動画、画像、音声モデルをホストし、実行するサンフランシスコ拠点のスタートアップであるFalは、2026年11月の資金調達ラウンドで13億ドルを調達した。Bessemer Venture Partnersが主導し、エヌビディア、Sound Ventures、T. Rowe Priceが参加した。ブルームバーグが報じたところでは、この取引ではFalは160億ドルと評価される。4月の80億ドルの評価額の2倍である。</p>
+<h2>ココナッツの殿堂</h2>
+<p>スタートアップはいま、10億ドルを超えるシードラウンドをあまりに頻繁に調達するようになった。そのため、新しい用語が必要になった。「ココナッツラウンド」である。私たちは「ココナッツ」という呼び名を少し柔軟に使っている。創業1年未満のシリーズA企業もこの集団に含める。また、数億ドル規模のシードラウンドも含める。</p>
+<p><strong>River AI：</strong> River AIは2026年8月に11億ドルのシード／シリーズAラウンドを確保した。エヌビディアを投資家の一員に数える。xAIの共同創業者イゴール・バブシュキン氏が率いる同社は、AIモデルの訓練方法を再構成しようとしている。個人的に訓練可能なアシスタントのために、この技術をより効果的にするためである。</p>
+<p><strong>AMI Labs：</strong> メタを離れた後、チューリング賞受賞者のヤン・ルカン氏はAMI Labsを共同創業した。言語からだけでなく現実から学ぶAIである、ワールドモデルに取り組むためである。エヌビディアは、2026年3月のAMI Labsの10億ドルをわずかに超える資金調達に参加した。</p>
+<p><strong>Ineffable Intelligence：</strong> AMI Labsと同様、Ineffable Intelligenceも、長く確立されたAI人材から生まれた真新しい研究所である。元DeepMind研究者のデビッド・シルバー氏が率いる英国のAI研究所は、エヌビディアの参加を含め、11億ドルを調達した。</p>
+<p><strong>Flapping Airplanes：</strong> より少ないデータで大規模モデルを訓練しようとするAIスタートアップであるFlapping Airplanesは、2026年10月に10億ドルのシリーズAラウンドを調達した。設立から1年も経っていなかった。このラウンドはIndexとLuxが共同で主導した。伝えられるところでは60億ドルの評価額だった。初期の支援者であるSequoia、GV、Kleiner Perkinsに加え、エヌビディアも含まれた。</p>
+<p><strong>Walden Robotics：</strong> フルスタックの物理AI企業は、2026年7月に3億ドルの資金を得て立ち上がった。立ち上げ直後から10億ドルを超える評価を受けた。エヌビディアは、このラウンドの多くの参加者の一つだった。このラウンドはトヨタとDeviation Capitalが共同で主導した。</p>
+<p><strong>Mirendil：</strong> Anthropicとグーグルの元エンジニアらが設立したMirendilは、2026年6月に、a16z、Kleiner Perkins、エヌビディアなどの投資家から2億ドルを調達した。その後、同社は、自己改善するAI研究のためにコンピューティング能力を調達する、1億ドルのグーグルクラウドパートナーシップを結んだ。</p>
+<p><strong>Humans&amp;：</strong> Anthropic、xAI、グーグルの出身者らが設立したAIスタートアップは、2026年1月にシード資金として4億8000万ドルを調達した。その時点で創業からわずか3か月だった。</p>
+<h2>数億ドル規模のクラブ</h2>
+<p><strong>Commonwealth Fusion：</strong> 半導体メーカーであるエヌビディアは、2025年8月に核融合エネルギースタートアップの8億6300万ドルの資金調達ラウンドに参加した。グーグルやBreakthrough Energy Venturesなどの投資家も含むこの取引では、同社は30億ドルと評価された。</p>
+<p><strong>Cohere：</strong> 半導体メーカーであるエヌビディアは、エンタープライズ向けLLMプロバイダーであるCohereに、複数の資金調達ラウンドにわたって投資してきた。2025年8月に完了し、Cohereを68億ドルと評価した5億ドルのシリーズDも含まれる。エヌビディアは2023年に、トロント拠点の同スタートアップを初めて支援した。</p>
+<p><strong>Perplexity：</strong> エヌビディアは2023年11月に初めてPerplexityに投資した。その後、AI検索エンジンスタートアップの後続の資金調達ラウンドのほとんどに参加してきた。2024年12月に完了した5億ドルのラウンドも含まれる。半導体メーカーであるエヌビディアは、同社の2025年7月の資金調達ラウンドに参加した。そのラウンドではPerplexityは180億ドルと評価された。しかし、PitchBookのデータによると、エヌビディアは同スタートアップの2025年9月のその後の2億ドルの資金調達には参加しなかった。その調達で同社の評価額は200億ドルに高まった。</p>
+<p><strong>Poolside：</strong> 2024年10月、AIコーディングアシスタントのスタートアップであるPoolsideは、Bain Capital Venturesが主導して5億ドルを調達したと発表した。エヌビディアはこのラウンドに参加した。このラウンドでは、このAIスタートアップは30億ドルと評価された。</p>
+<p><strong>Lambda：</strong> モデル訓練のためのサービスを提供するAIクラウドプロバイダーであるLambdaは、2025年2月に、伝えられるところでは25億ドルの評価額で4億8000万ドルのシリーズDを調達した。このラウンドはSGWとAndra CapitalとLambdaが共同で主導し、エヌビディア、ARK Investなどが加わった。Lambdaの事業の重要な部分は、エヌビディアのGPUを搭載したサーバーのレンタルである。</p>
+<p><strong>Black Forest Labs：</strong> エヌビディアは2025年12月、画像生成モデル「Flux」の背後にあるドイツのスタートアップの3億ドルのシリーズBに参加した。Salesforce Venturesと、AMPのアンジェニー・ミダ氏が共同で主導したこのラウンドでは、同社は32億5000万ドルと評価された。</p>
+<p><strong>Ayar Labs：</strong> エヌビディアは、Ayar Labsに繰り返し投資してきた。同社は、AIのコンピューティングと電力効率を改善するための光相互接続を開発している。直近では、エヌビディアは同社の5億ドルのシリーズE資金調達ラウンドに拠出した。</p>
+<p><strong>CoreWeave：</strong> CoreWeaveはもはやスタートアップではなく上場企業である。しかしエヌビディアは、同社がまだスタートアップだった2023年4月に、このGPUクラウドプロバイダーに投資した。そのときCoreWeaveは2億2100万ドルの資金を調達した。エヌビディアは依然として重要な株主である。2026年1月には、クラスA株式の購入を通じて、CoreWeaveにさらに20億ドルを投資した。</p>
+<p><strong>Together AI：</strong> 2025年2月、エヌビディアは、AIモデルを構築するためのクラウドベースのインフラを提供するこの企業の3億500万ドルのシリーズBに参加した。このラウンドではTogether AIは33億ドルと評価された。サウジアラビアのベンチャー企業であるProsperity7と、General Catalystが共同で主導した。エヌビディアは2023年に初めて同社を支援した。</p>
+<p><strong>Firmus Technologies：</strong> シンガポール拠点のデータセンター企業は、2026年4月に5億500万ドルを調達した。Coatueが主導し、エヌビディアが参加したラウンドだった。前年、Firmus Technologiesは、エヌビディアを含む投資家から、18億5000万豪ドル（12億ドル）の評価額で3億3000万豪ドル（約2億1500万ドル）の資金を受けていた。Firmusは、オーストラリアの島州であるタスマニアに、エネルギー効率の高い「AIファクトリー」を開発している。同スタートアップはもともと、ビットコインマイニング向けの冷却技術を提供していた。</p>
+<p><strong>Uniphore：</strong> 2025年10月、エヌビディアは、同じテクノロジー大手であるAMD、Snowflake、Databricksとともに、このビジネスAI企業への2億6000万ドルのシリーズFラウンドを主導した。Uniphoreのマルチモーダルプラットフォームは、企業が複雑なワークフローを自動化し、カスタマーサービス、営業、マーケティングにわたって「AIエージェント」を展開するのを助ける。</p>
+<p><strong>Sakana AI：</strong> 2024年9月、エヌビディアは日本拠点のスタートアップに投資した。同社は、小さなデータセットを使って低コストの生成AIモデルを訓練する。同スタートアップは、15億ドルの評価額で約2億1400万ドルの大規模なシリーズAラウンドを調達した。Sakanaは2025年11月に、26億5000万ドルの評価額でさらに1億3500万ドルを調達した。しかしエヌビディアはそのラウンドには参加しなかった。</p>
+<p><strong>Nuro：</strong> 8月、エヌビディアは自動運転配送スタートアップの2億300万ドルの資金調達ラウンドに参加した。この取引ではNuroは60億ドルと評価された。2021年の86億ドルというピーク時の評価額から、30％という大幅な下落である。</p>
+<p><strong>Imbue：</strong> 推論し、コードを書くことができるAIシステムを開発していると主張するAI研究所は、2023年9月に、エヌビディア、Astera Institute、元Cruise CEOのカイル・ボークト氏などの投資家から2億ドルのラウンドを調達した。</p>
+<p><strong>Waabi：</strong> 2024年6月、自動運転トラックのスタートアップは、既存投資家であるUberとKhosla Venturesが共同で主導した2億ドルのシリーズBラウンドを調達した。他の投資家には、エヌビディア、Volvo Group Venture Capital、Porsche Automobil Holding SEが含まれた。エヌビディアのベンチャー部門であるNVenturesは、2026年1月の10億ドルのラウンドに貢献した。</p>
+<p><strong>Baseten：</strong> AI推論スタートアップは2026年1月に3億ドルを調達した。エヌビディアからの1億5000万ドルという多額の拠出も含まれる。</p>
+<p><strong>ElevenLabs：</strong> 音声AI企業は、2026年2月にSequoia Capitalが主導した資金調達ラウンドで5億ドルを調達した。エヌビディアは、2025年9月にElevenLabsとコンピューティングパートナーシップを結んだ後、そのラウンドに貢献した。</p>
+<p><strong>Generalist：</strong> DeepMindとBoston Dynamicsの出身者によるロボティクススタートアップは、2026年8月に、4億ドルのシリーズBに対する2億ドルの延長を調達した。エヌビディアは、2025年3月に同社がステルス状態から姿を現して以来、複数回にわたって同社を支援してきた。</p>
+<p><strong>Higgsfield：</strong> クリエイターや企業向けのAIツールを作るHiggsfieldは、この分野で最も急成長している企業の一つである。元Snap幹部のアレックス・マシュラボフ氏が2023年に設立したHiggsfieldは、2026年8月に4億ドルを調達した。エヌビディアを投資家の一員に数える。</p>
+<p><strong>Hark：</strong> パーソナルアシスタント向けのモデルとハードウェアを構築するAI研究所であるHarkは、2026年5月にParkway Venture Capitalが主導した7億ドルのシリーズAラウンドを調達した。エヌビディアなどが参加した。</p>
+<p><strong>Recursive Superintelligence：</strong> その名が示すとおり、自己改善するAIシステムに取り組む企業であるRecursive Superintelligenceは、2026年5月に6億5000万ドルの資金を得てステルス状態から姿を現した。エヌビディアはその投資家の一員だった。同社はその数か月後、AWSとの間で4億1000万ドルのコンピューティング契約を結んだ。</p>
+<p><strong>Starcloud：</strong> 宇宙にデータセンターを構築しようとするY Combinator出身企業であるStarcloudは、2026年8月に2億5000万ドルのシリーズA延長を完了した。</p>
+<p><strong>Kumo AI：</strong> 買収も含めるなら、エヌビディアによるKumo AIの買収に触れるべきである。同スタートアップは、正確なビジネス予測を行うために設計された基盤モデルを構築している。2026年6月のこの取引の条件は開示されていない。ただし、一部の報道は、この取引が4億ドルを超える価値だった可能性があると示唆している。</p>
+<h2>1億ドルを超える取引</h2>
+<p><strong>Kore.ai：</strong> エンタープライズ向けAIチャットボットを開発するスタートアップは、2023年12月に1億5000万ドルを調達した。エヌビディアに加え、この資金調達に参加した投資家には、FTV Capital、Vistara Growth、Sweetwater Private Equityが含まれた。</p>
+<p><strong>Sandbox AQ：</strong> 2025年4月、エヌビディアは、グーグル、BNPパリバなどとともに、Sandbox AQに1億5000万ドルを投資した。同スタートアップは、複雑な数値解析と統計計算を扱うための大規模定量モデル（LQM）を開発している。この投資により、Sandbox AQのシリーズEラウンドは4億5000万ドルに増え、同社の評価額は57億5000万ドルになった。</p>
+<p><strong>Hippocratic AI：</strong> ヘルスケア向けの大規模言語モデルを開発するこのスタートアップは、2025年1月、Kleiner Perkinsが主導し、16億4000万ドルの評価額で1億4100万ドルのシリーズBを調達したと発表した。エヌビディアは、Andreessen Horowitz、General Catalystなどの既存投資家とともに、このラウンドに参加した。同社は、自社のAIソリューションが、手術前の手続き、遠隔患者モニタリング、予約の準備など、診断を伴わない患者対応業務を処理できると主張する。Hippocraticは2025年11月に、35億ドルの評価額でさらに1億2600万ドルを調達した。しかしエヌビディアはそのラウンドには参加しなかった。</p>
+<p><strong>Weka：</strong> 2024年5月、エヌビディアはAIネイティブなデータ管理プラットフォームであるWekaの1億4000万ドルのラウンドに投資した。このラウンドでは、このシリコンバレー企業は16億ドルと評価された。</p>
+<p><strong>Runway：</strong> 2025年4月、エヌビディアはRunwayの3億800万ドルのラウンドに参加した。General Atlanticが主導し、PitchBookのデータによると、メディア制作向けの生成AIモデルを開発する同スタートアップを35億5000万ドルと評価した。半導体メーカーであるエヌビディアは、2023年からRunwayの投資家である。</p>
+<p><strong>Bright Machines：</strong> 2024年6月、エヌビディアは、スマートロボティクスとAI駆動ソフトウェアのスタートアップであるBright Machinesの1億2600万ドルのシリーズCに参加した。</p>
+<p><strong>Enfabrica：</strong> 2023年9月、エヌビディアはネットワーキングチップ設計企業Enfabricaの1億2500万ドルのシリーズBに投資した。同スタートアップは2024年11月にさらに1億1500万ドルを調達した。しかしエヌビディアはそのラウンドには参加しなかった。2025年9月、エヌビディアは、EnfabricaのCEOとスタッフを採用し、その技術をライセンスするために、伝えられるところでは9億ドルを超えて支出した。「アクハイア」として構成された取引だった。</p>
+<p><strong>Reka AI：</strong> 2025年7月、AI研究所Rekaは、Snowflakeとエヌビディアを含むラウンドで1億1000万ドルを調達した。ブルームバーグによると、この取引で同スタートアップの評価額は3倍になり、10億ドルを超えた。</p>
+<p><strong>Noeri：</strong> スタンフォード大学の教授らが設立したAI研究所であるNoeriは、2026年11月に1億1000万ドルの資金を得て立ち上がった。自己改善するAIを構築することを目標とする。このラウンドはMenlo Venturesが主導した。</p>
+<p>本記事は2025年1月に初めて公開された。その後、2026年1月と2026年12月に、更新された情報を含めるために編集された。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-548.html"><img src="images/548.jpg" alt="" loading="lazy"><span><span class="rel-t">AI企業幹部、2月9日に米議会で証言へ</span><br><span class="rel-m">The Verge　登録 2026-12-30</span></span></a><a class="rel" href="article-546.html"><img src="images/546.jpg" alt="" loading="lazy"><span><span class="rel-t">MetaのAI責任者、人間を「愚か」と呼び、AI後の社会では人間は働かなくなると予測</span><br><span class="rel-m">The Verge　登録 2026-12-30</span></span></a><a class="rel" href="article-553.html"><img src="images/553.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropic、利用者のデバイスをひそかにスキャンしていたClaudeの機能を削除</span><br><span class="rel-m">The Verge　登録 2026-12-30</span></span></a><a class="rel" href="article-551.html"><img src="images/551.jpg" alt="" loading="lazy"><span><span class="rel-t">Claudeのオフィススイートは、職場の「slop化」への論理的な一歩である</span><br><span class="rel-m">The Verge　登録 2026-12-30</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/">https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
