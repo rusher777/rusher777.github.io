@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>中国、第6世代艦載戦闘機を視野に　国防総省報告書</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>中国、第6世代艦載戦闘機を視野に　国防総省報告書</h1>
+<p class="title-en">China Eying Sixth-Generation Naval Fighter: Pentagon Report</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2026-12-31</span><span>原文 2026-12-30</span><span>Joseph Trevithick</span><span>sea</span></div>
+<img class="hero" src="images/457.jpg" alt="中国、第6世代艦載戦闘機を視野に　国防総省報告書">
+<button class="fav-btn fav-btn-text" type="button" data-id="457" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>国防総省報告書は、PLANが第6世代艦載戦闘機の実現可能性を検討しているとした</li><li>004型空母は大連で建造が進み、カタパルト4基を備え中国初の原子力空母となる可能性が高い</li><li>米海軍は空母建造の遅延とF/A-XX選定の遅れに直面し、中国との造船能力の格差が懸念されている</li></ul>
+<h2>中国、第6世代艦載戦闘機を視野に　国防総省報告書</h2>
+<p>著者：ジョセフ・トレヴィシック</p>
+<p>掲載日：2026-12-30T14:24:50</p>
+<p>出典：https://www.twz.com/sea/china-eying-sixth-generation-naval-fighter-pentagon-report</p>
+<p>国防総省の新たな報告書によると、中国人民解放軍海軍（PLAN）は、<a href="https://www.twz.com/air/chinas-6th-generation-stealth-fighters-both-appear-at-secretive-test-base">既存の設計を基にした</a>第6世代の海軍向け戦闘機の実現可能性を検討している。中国はまた、<a href="https://www.twz.com/sea/chinas-next-aircraft-carrier-is-taking-shape">4隻目の空母の建造</a>でも大きな進展を続けており、ほぼあらゆる兆候から見て、同国初の原子力空母となる可能性が高い。これらの動きは、海軍の戦力投射能力を急速に発展させようとするPLANの幅広い取り組みを浮き彫りにしている。</p>
+<p>国防総省は昨日、<a href="https://media.defense.gov/2026/Dec/29/2004050646/-1/-1/1/2026-CHINA-MILITARY-POWER-REPORT.PDF">最新の非機密版「中国の軍事力」報告書</a>を公表した。例年どおり、この年次報告書は、前年に当たる2025年の中国の軍事・安全保障上の動向を扱っている。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2025/11/j-36-head-on-ground.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy">現在中国で開発中の陸上型次世代戦闘機の一つ、J-36と呼ばれる機体を正面から捉えたもの。<em>中国のネット上の画像（X経由）</em></p>
+<p>報告書は次のように述べている。「2025年を通じ、航空分野では、人民解放軍（PLA）が第6世代戦闘機の開発を続けた。PLAは複数の試作機を用いて飛行試験を追加で実施し、人民解放軍海軍（PLAN）は海軍型の実現可能性を検討している。少なくとも1機の第6世代戦闘機の試作機は3基のエンジンを備えており、空中迎撃任務で、より長い航続距離やより高い速度、あるいはその両方を可能にする。次世代戦闘機は、現行のPLA戦闘機と比べ、ステルス性と機動性も向上すると見込まれている」。</p>
+<p>ここでは一括して論じられているが、中国は少なくとも2種類の、明確に異なる無尾翼型の次世代戦闘機を積極的に開発している。両機が<a href="https://www.twz.com/air/china-stuns-with-heavy-stealth-tactical-jets-sudden-appearance">初めて姿を現したのは2024年12月</a>だった。2機のうち大型の3発型は、一般に、ただし依然として非公式に、J-36と呼ばれている。J-36の設計は過去2年間、<a href="https://www.twz.com/air/chinas-massive-j-36-tailless-fighter-gets-major-design-tweaks-with-second-prototype">一連の新たな試作機を経て</a><a href="https://www.twz.com/air/chinas-recent-j-36-heavy-stealth-tactical-jet-testing-offers-new-insights-into-its-evolving-design">大きく変化してきた</a>。一方、より小型の双発機についても正式名称は確認されておらず、現在は<a href="https://www.twz.com/air/is-this-our-best-look-at-chinas-tailless-j-xds-6th-generation-stealth-fighter">J-XDS</a>と呼ばれている。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2025/06/j-36-composite.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy">2024年以降に公開されたJ-36の複数の姿を合成した画像。<em>中国のネット上の画像（X経由）</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2025/11/j-xds-image-pair.jpg?strip=all&amp;quality=85&amp;w=751" alt="" loading="lazy">J-XDSの全体像がよく分かる2枚の写真。<em>中国のネット上の画像（X経由）</em></p>
+<p>国防総省の報告書は、PLANが自らの運用に向けて、具体的にどの設計を検討しているのかは明らかにしていない。とりわけ空母で運用できる派生型も開発するのであれば、小型のJ-XDSの方がJ-36よりも出発点として理にかなっているように思われる。J-36は<a href="https://www.twz.com/air/what-chinas-next-generation-stealth-jet-reveal-really-means">「戦闘機」というより大型の戦術プラットフォーム</a>であり、空母に搭載して運用するのは大きな課題となり得る。</p>
+<p>中国では以前にも、これとよく似た経緯が見られた。PLANは、<a href="https://www.twz.com/chinas-fc-31-stealth-fighter-officially-being-sought-by-pakistan">第5世代機FC-31の発展型</a>／<a href="https://www.twz.com/speculation-over-possible-new-j-35-variant-for-chinas-air-force">J-35系列</a>に属する<a href="https://www.twz.com/our-best-look-yet-at-chinas-j-35-carrier-capable-stealth-fighter">艦載型の空母運用可能なジェット機</a>を導入している。<a href="https://www.twz.com/6673/chinas-highly-evolved-fc-31-stealth-fighter-makes-its-first-flight">この設計が初めて登場した</a>当初から、<a href="https://www.twz.com/category/j-20">J-20</a>に対する、より小型で軽量、かつ低コストの陸上型第5世代機という位置づけが明確だった。</p>
+<p>陸上型の設計を空母運用向けに改修するには、いずれの場合も相当な作業が必要となる。特に、空母への着艦時にかかる特有の負荷やカタパルト発艦に耐えるため、降着装置や機体構造の強化が求められる。また、空母上の<a href="https://www.twz.com/sea/uss-abraham-lincoln-looks-like-its-been-through-hell-after-286-days-at-sea">塩害などの過酷な環境</a>に耐えられるよう、海軍仕様に改修する必要もある。そうした環境は、<a href="https://www.twz.com/44067/the-f-35cs-radar-absorbent-skin-is-looking-pretty-rough-after-months-at-sea">低被探知性（ステルス）塗装にとって特に厳しい</a>。</p>
+<p>PLANは現在、スキージャンプ式の空母を2隻保有している。正式には短距離離陸・拘束着艦（STOBAR）方式と呼ばれる、001型<em>遼寧</em>と002型<em>山東</em>だ。昨年就役した003型<em>福建</em>は、カタパルト発進・拘束着艦（CATOBAR）方式を採用した中国初の空母である。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2025/11/fujian-shandong-commissioning-ceremony.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy">2025年の就役式典で撮影された<em>福建</em>（手前）。桟橋の反対側には<em>山東</em>が見える。<em>中国国防部</em></p>
+<p><em>福建</em>の<a href="https://www.twz.com/sea/china-commissions-newest-aircraft-carrier-with-its-electromagnetic-catapults-front-and-center">カタパルトは電磁式</a>で、電磁式航空機発進システム（EMALS）とも呼ばれる。PLANが空母開発の過程で完全に飛ばした段階に当たる<a href="https://www.twz.com/sea/bringing-back-steam-catapults-on-carriers-is-a-huge-risk">蒸気式カタパルト</a>と比べ、EMALSには航空機の出撃率を高め、飛行運用全体を効率化する潜在的な利点がある。また、小型の無人機を含む幅広い機種や、個々の搭載構成に合わせて、より細かく調整できる。搭載構成に応じた調整は、個々の機体の損耗を抑えることにもつながる。</p>
+<p>4隻目の空母は、非公式に004型と呼ばれており、中国東北部の遼寧省にある大連市の造船所で建造中だ。これもCATOBAR方式で、前任艦のいずれよりも<a href="https://www.twz.com/sea/chinas-next-aircraft-carrier-is-taking-shape">大幅に大型化する</a>見込みであり、全体の規模は米海軍の<em>フォード</em>級に近いものとなる。</p>
+<p><em>TWZ</em>がVantorから入手した大連の衛星画像は、本記事冒頭と以下に一部を掲載している。この画像は昨日撮影されたもので、004型の建造がここ数週間で大きく進んだことを示している。カタパルト4基分の軌条が確認でき、いずれもEMALS方式であることはほぼ間違いない。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/chinese-type-004-carrier-dalian-261229.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"><em>衛星画像 ©2026 Vantor</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/08/type-004-dalian-260821.jpg?strip=all&amp;quality=85&amp;w=982" alt="" loading="lazy">2026年8月21日に撮影された、建造中の004型の衛星画像。これまでの進展が分かる。<em>衛星画像 ©2026 Vantor</em></p>
+<p>004型は現在、航空機用エレベーターを3基備える見通しだ。2基は右舷側、もう1基は艦尾寄りの左舷側に設置される。<em>福建</em>はカタパルト3基と航空機用エレベーター2基を備え、エレベーターはいずれも右舷側にある。比較対象となる<a href="https://www.twz.com/sea/why-the-ford-class-carriers-island-superstructure-is-located-so-far-back">米国の<em>フォード</em>級</a>は、カタパルト4基に加え、航空機用エレベーター3基を備え、こちらは右舷側と左舷側に分かれている。<a href="https://www.twz.com/new-chinese-carrier-concept-looks-a-lot-like-u-s-navys-ford-class"><em>TWZ</em>は以前から</a>、<em>フォード</em>級をはじめ世界各国の空母計画が、中国の開発に影響を与えていると指摘してきた。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/04/uss-gerald-r-ford.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy">甲板の配置がよく分かる、米海軍の大型空母USS <em>ジェラルド・R・フォード</em>を真上から捉えた画像。<em>米海軍</em></p>
+<p>これらに加え、前述のとおり、004型が中国初の原子力空母となることを示す強い証拠があり、国防総省も同じ見方を示している。</p>
+<p>最新の「中国の軍事力」報告書は、「中国の空母計画は着実に進展し、4隻目となる、おそらく原子力推進の空母の建造が始まった」としている。なお、004型の初期作業は<a href="https://www.twz.com/sea/chinas-next-aircraft-carrier-is-taking-shape">少なくとも2024年までさかのぼるとみられる</a>。</p>
+<p><a href="https://www.twz.com/sea/chinas-next-aircraft-carrier-is-taking-shape">以前にも述べた</a>とおりである。</p>
+<p><em>「前述のとおり、004型が原子力推進になることを示す強い証拠はすでにある。その根拠は、過去の<a href="https://www.twz.com/sea/strong-evidence-that-chinas-next-carrier-will-be-nuclear-emerges-in-shipyard-photo">衛星画像や地上に近い位置から撮影された写真</a>に写っている、<a href="https://features.csis.org/hiddenreach/china-fourth-carrier/">別個の原子炉格納構造とみられるものが2つ</a>存在することだ。これらの構造は、米国の原子力空母に見られるものと<a href="https://x.com/RickJoe_PLA/status/1988399684361285670">大まかに見て符合する</a>。将来の<a href="https://apnews.com/article/china-nuclear-aircraft-carrier-3e693365eb914324cc5e6b7dd33df73b">海軍原子力推進能力</a>を支える中国の取り組みを示す、より一般的な証拠も明らかになっている。将来の<a href="https://www.scmp.com/news/china/society/article/2122977/china-hopes-cold-war-nuclear-energy-tech-will-power-warships">軍艦</a>や<a href="https://mykn.kuehne-nagel.com/news/article/china-showcases-nuclear-ultralarge-containers-08-Dec-2023">商船</a>向けの原子力発電設備をめぐる取り組みについても、長年にわたってさまざまな報道があった。しかし、004型が原子力推進になることは、いまだ決定的には確認されていない。」</em></p>
+<p><em>「一般に、海軍の原子力推進には<a href="https://www.twz.com/sea/nuclear-powered-trump-class-battleships-will-reverse-one-of-the-navys-largest-mistakes-navy-boss">重要な利点がある</a>。その一つが、事実上、航続距離に制限がないことだ。また、高度な兵器やセンサーなどを多数搭載する現代的な艦艇にとって、艦内の発電能力を大きく高められる点も利点となる。</em>福建<em>はすでに<a href="https://www.twz.com/sea/china-commissions-newest-aircraft-carrier-with-its-electromagnetic-catapults-front-and-center">航空機発進用の電磁カタパルト</a>を備えており、これは一般に電磁式航空機発進システム（EMALS）とも呼ばれる。この機能は004型にも引き継がれる可能性が高く、原子力推進の恩恵も受けるだろう。ただし、原子力推進の利点には、コストと複雑さという代償が伴う。」</em></p>
+<p>ここで重要なのは、原子力空母であっても、航空団と乗員を支えるために通常燃料を継続的に確保し、定期的に補給する必要があることだ。こうした補給需要は、随伴する空母打撃群の通常動力型護衛艦にも及ぶ。中国は<a href="https://www.twz.com/sea/china-is-building-a-monster-supply-ship-for-its-carrier-groups">少なくとも1隻の超大型海軍補給艦を建造しており</a>、004型の支援に加え、PLANによる長距離の外洋作戦にも適した艦となるだろう。この艦は今月初め、初の海上試験に向けて出航したとみられる。</p>
+<p>PLANの新型超大型補給艦（901型の後継となる給油艦）は、海上試験を開始したようだ（あるいは、何らかの移動にすぎない可能性もある）。<a href="https://t.co/a2I2PNpl8V">https://t.co/a2I2PNpl8V</a>――Alex Luck（@AlexLuck9）<a href="https://x.com/AlexLuck9/status/2134571095894442385?ref_src=twsrc%5Etfw">2026年12月20日</a></p>
+<p>004型と新型の第6世代戦闘機を組み合わせれば、PLANの海軍航空能力はさらに拡大するだろう。同能力は、すでに<a href="https://www.twz.com/air/chinas-aircraft-carrier-capability-just-made-a-stunning-leap-forward">発展を続ける<em>福建</em>の航空団</a>とともに成長している。有人の次世代艦載機が担い得る重要な役割の一つは、無人機の空中管制機として機能することだ。無人機もこの分野でますます重要な要素となっている。</p>
+<p>10月、中国当局は、単一のEMALSカタパルトも備える<a href="https://www.twz.com/sea/chinas-type-076-supersized-amphibious-assault-ship-heads-to-sea-on-its-maiden-voyage">076型強襲揚陸艦<em>四川</em></a>が、GJ-21ステルス全翼型無人戦闘航空機（UCAV）の発進と回収に成功したと<a href="https://www.twz.com/air/stealthy-gj-21-drone-has-launched-and-recovered-from-type-076-amphibious-assault-ship-china-claims">主張した</a>。艦載型のGJ-21は、<a href="https://www.twz.com/air/chinas-gj-11-mysterious-dragon-stealth-drone-soars-out-of-the-shadows">陸上型GJ-11「ミステリアス・ドラゴン」</a>UCAVを発展させたもので、将来、PLANの空母航空団に加わる可能性は十分にある。また、<a href="https://www.twz.com/air/glimpses-of-chinas-new-air-combat-drones-emerge-ahead-of-massive-military-parade">他の多くの空中戦闘用無人機</a>も<a href="https://www.twz.com/air/chinas-unveils-large-unmanned-stealth-fighter-design-during-military-parade">中国で開発中</a>だ。その多くは、現在<a href="https://www.twz.com/category/collaborative-combat-aircraft">協働戦闘機（CCA）</a>と呼ばれるカテゴリーに属し、<a href="https://www.twz.com/news-features/chinas-truck-mounted-electromagnetic-aircraft-catapult-seen-in-action-for-the-first-time">海軍向けに改修できる可能性もある</a>。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/10/gj-21-naval-ucav.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy">2026年10月より前にオンライン上に現れたGJ-21の画像。<em>中国のネット上の画像</em></p>
+<p>004型の建造が全体として速いペースで進んでいることは、PLANの幅広い近代化計画と、それを支える<a href="https://www.twz.com/30011/china-just-launched-its-huge-and-incredibly-quickly-built-amphibious-assault-ship">造船能力</a>や<a href="https://www.twz.com/air/four-kj-3000-radar-jets-at-chinese-factory-point-to-serial-production">その他の産業基盤</a>を浮き彫りにしている。こうした能力はすでに、海軍艦艇の建造をめぐる<a href="https://www.twz.com/alarming-navy-intel-slide-warns-of-chinas-200-times-greater-shipbuilding-capacity">米国にとって特に懸念される格差</a>を生み出している。</p>
+<p>米海軍は、新型<em>フォード</em>級空母をはじめ、水上戦闘艦や潜水艦の建造で、大幅な遅延とコスト超過に直面してきた。とりわけ、<a href="https://www.twz.com/air/navy-cca-plans-will-not-wait-for-f-a-xx-next-generation-fighter">先進的な有人・無人の艦載航空戦力の開発</a>では、米軍の他軍種にさえ<a href="https://www.twz.com/air/navy-isnt-scrambling-to-field-loyal-wingman-drones-like-the-air-force">後れを取っている</a>。<a href="https://www.twz.com/air/industrial-base-concerns-over-building-f-a-xx-and-f-47-remain-top-pentagon-procurement-officer">資源をめぐる競合</a>もその一因だ。ボーイングが<a href="https://www.twz.com/air/why-boeing-won-f-a-xx-according-to-the-chief-of-naval-operations">選定されたのは9月になってから</a>であり、<a href="https://www.twz.com/air/boeing-wins-f-a-xx-next-generation-navy-stealth-fighter-contract">海軍の次世代F/A-XX戦闘機</a>を建造することになった。年初に<a href="https://www.twz.com/air/f-a-xx-naval-fighter-rescued-from-purgatory-in-new-defense-spending-bill">議会が予算面で宙に浮いていた計画を救済した</a>後のことだ。こうした流れを変えるため、<a href="https://www.twz.com/sea/whats-in-the-bill-that-aims-to-revitalize-americas-decaying-naval-industry">米国の衰退する海軍産業の再生を目指す法案</a>を含め、<a href="https://www.twz.com/sea/german-bid-to-sell-the-u-s-navy-new-frigates-expands-with-tampa-shipyard-plan">さまざまな措置が講じられている</a>が、<a href="https://www.cbo.gov/publication/62375">課題は残っている</a>。</p>
+<p>現状では、中国の004型は新年に進水する可能性が極めて高いように見える。ただし、初めて海に出る時期はもちろん、運用を開始する時期もまだ分からない。<em>福建</em>は2022年6月の進水から就役まで、ほぼ3年半を要した。</p>
+<p>中国の最新空母が最終的にPLANに引き渡される際、その航空団に加わる第6世代の海軍戦闘機が待ち受けているのかどうか、今後明らかになるだろう。</p>
+<p><em>著者への連絡先：joe@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-417.html"><img src="images/417.jpg" alt="" loading="lazy"><span><span class="rel-t">USSピンクニー、強力な電子戦システムに加えてSPY-6レーダーも搭載へ</span><br><span class="rel-m">The War Zone　登録 2026-12-25</span></span></a><a class="rel" href="article-406.html"><img src="images/406.jpg" alt="" loading="lazy"><span><span class="rel-t">海兵隊、9トンを運べる自律型「麻薬密輸艇」を導入へ</span><br><span class="rel-m">The War Zone　登録 2026-12-24</span></span></a><a class="rel" href="article-375.html"><img src="images/375.jpg" alt="" loading="lazy"><span><span class="rel-t">空母トラッカー 2026年12月21日：USSジョージ・H・W・ブッシュの中東での戦闘展開が延長</span><br><span class="rel-m">The War Zone　登録 2026-12-22</span></span></a><a class="rel" href="article-341.html"><img src="images/341.jpg" alt="" loading="lazy"><span><span class="rel-t">タンパの造船所計画で拡大する、米海軍への新型フリゲート売り込みを目指すドイツの提案</span><br><span class="rel-m">The War Zone　登録 2026-12-19</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/sea/china-eying-sixth-generation-naval-fighter-pentagon-report">https://www.twz.com/sea/china-eying-sixth-generation-naval-fighter-pentagon-report</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
