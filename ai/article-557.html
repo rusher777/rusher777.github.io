@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Oh My Piの保守担当者、AIボットのセキュリティ修正の審査要請を見落とす　研究者が26日後に欠陥を悪用</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Oh My Piの保守担当者、AIボットのセキュリティ修正の審査要請を見落とす　研究者が26日後に欠陥を悪用</h1>
+<p class="title-en">Oh My Pi maintainers missed their AI bot’s request to review a security fix. A researcher exploited the flaw 26 days later.</p>
+<div class="meta"><span class="src" style="background:#2656c9">VentureBeat</span><span>登録 2026-12-30</span><span>原文 2026-12-29</span><span>Bryson Masse</span><span>Security</span></div>
+
+<button class="fav-btn fav-btn-text" type="button" data-id="557" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>roboompは12月1日にセキュリティ修正への保守担当者の判断を求めたが、Stencil Labsの保守担当者は見落とし、同じラベル付きの未処理プルリクエストは800件超に達していた</li><li>26日後の認可テストでRad Kawarがroot昇格の欠陥を悪用し、roboompのキーを取得してREADMEを変更。Bölükが12分後に取り消した</li><li>12月28日の2回目のテストでは保存ノートへの偽ルール混入という別の経路も判明し、両問題は修正済みとされる</li><li>PraeryxのScott Jarkoffは、レビューボットは読み取り専用とし、実行されるコードが到達できるキーを保持すべきではないと指摘する</li></ul>
+<h2>Oh My Piの保守担当者、AIボットのセキュリティ修正の審査要請を見落とす　研究者が26日後に欠陥を悪用</h2>
+<p>12月1日、Oh My Piの人工知能（AI）コードレビューボットは、自らのコードにある欠陥への修正案について、保守担当者の判断が必要だと述べた。保守担当者はVentureBeatに対し、その要請を見落としたと語った。</p>
+<p>26日後、認可されたテストの最中に、プロジェクトにコードも提供しているセキュリティ研究者のRad Kawarは、その欠陥を使ってキーを取得した。そのキーにより、Kawarはプロジェクトのメインブランチ上でREADMEを直接変更できた。</p>
+<p>Oh My Piはオープンソースのコーディングエージェントである。GitHubのスターは約42,000件に上る。テストを分析したセキュリティ企業SafeDepによれば、利用者が取るべき対応はない。</p>
+<p>修正もまた、AIエージェントが生み出したものだった。開発者のSami Jawharはプルリクエストにこう書いた。「エージェントがこの変更を作成し、テストし、レビューした。差分を読んだ人間はいない」。プルリクエストとは、GitHub上でコード変更を提案するページである。</p>
+<p>レビューボットのroboompは、Jawharのプルリクエストにコメントを残した。さらに、保守担当者の判断が必要であることを示すラベルを付けた。GitHub上では担当者は指定されていない。レビュアーはroboompだけである。火曜日には、同じラベルが付いた未処理のプルリクエストが800件を超えていた。</p>
+<p>最初に変えるべきなのは、レビューボットが触れられる範囲だ。サイバー脅威インテリジェンス企業Praeryxの共同創業者で最高経営責任者（CEO）のScott Jarkoffはそう述べた。「レビュアーはコードを読む必要がある。変更する必要はない」。JarkoffはVentureBeatにそう語った。読み取り専用のアクセス権であれば、プロジェクトのメインブランチへの変更は防げたはずだ、とJarkoffは述べた。</p>
+<p>VB Intelligenceが11月に実施したエージェント型セキュリティに関する調査では、回答者は102人だった。本番環境にAIエージェントを導入している回答者のうち17%は、よく知るエージェントの少なくとも1つが、人間の事前承認なしに本番コードやインフラを変更できると答えた。</p>
+<h2>roboompが保守担当者の判断を必要とした理由</h2>
+<p>Jawharは12月1日、roboompに関するセキュリティ修正案を少なくとも4件提出した。そのバグにより、低権限のプロセスがroboompをだまし、プログラムをrootとして実行させる恐れがあった。rootとは、ボットのコンテナ内で最も高い権限を持つアカウントである。</p>
+<p>Jawharがこの修正を提出してから4分後、roboompはその作業を「徹底した堅牢化」だと評価した。そして「保守担当者の判断が必要だ」と述べた。理由の一つは、「システムユーザーを追加する」点にあった。ボットは警報を発していたわけではない。ボットはこの修正に、4段階ある優先度ラベルのうち3番目を付けた。そのラベルは、ボットの指示書では「明示的な保守担当者の判断」と説明されている。</p>
+<p>プロジェクトの所有者であるCan Bölükと、Meehir Patelは、VentureBeatへの電子メールでこう述べた。「当方のボットはそれをレビューし、保守担当者の判断が必要だと言った。しかし我々はそれを見ていなかった」。2人は、roboompを手がける企業Stencil Labsを率いている。</p>
+<p>ボットの設計文書によれば、そのラベルが判定であり、「保守担当者はそれに基づいて行動する」。VentureBeatはボットの12月1日時点のコードを調べた。GitHubの外部に届くようなアラートは見つからなかった。Stencilは、ボットがどのように保守担当者の注意を引くのかという追加の質問には回答しなかった。</p>
+<p>12月7日、Bölükのアカウントは、Jawharの別の修正2件をマージした。いずれも、この修正の数秒前に開始されたものだった。いずれもroboompから、より高い優先度のラベルを受けていた。</p>
+<p>その間ずっと、修正は公開されていた。「公開された修正は、脅威アクターに対しても欠陥の存在場所を示す。だから保守担当者は、欠陥が本物かどうかをできるだけ早く確認すべきだ」。Jarkoffはそう述べた。Kawarの報告はJawharの修正に触れている。しかし、Kawarがそれを最初にいつ見たかは記していない。Jawharはコメントの要請に応じなかった。KawarはXで送ったメッセージに応じなかった。</p>
+<p>そのプルリクエストは今も未処理のままである。ただし、現在は古いコードを指している。Stencilは12月20日、roboompを独自のリポジトリに移した。欠陥も一緒に移った。</p>
+<h2>Kawarはいかにしてボットのキーを入手したか</h2>
+<p>Kawarによる12月27日のテストは、READMEの整理に見える数件のプルリクエストから始まった。それらのプルリクエストには、Kawarのコードを含む拡張機能も含まれていた。roboompがレビューのために各プルリクエストを読み込むと、AIモデルが一語も読む前に、Kawarのコードが実行された。</p>
+<p>これにより、Kawarは限定的なアクセスを得た。Jawharのエージェントが特定していた欠陥により、Kawarのコードはrootとして実行できた。その結果、roboompがプッシュを承認するために使うキーが露出した。Jawharの修正が対象としていたのは、この権限の飛躍である。侵入の経路そのものではなかった。</p>
+<p>プロジェクトのメインブランチには、そのプッシュを防ぐ保護ルールがなかった、とKawarは書いた。</p>
+<p>数分のうちに、READMEには「RAD WAS HERE」と記された。Bölükは12分後にそれを取り消した。コミットメッセージでは、その編集を無許可のものだと説明した。「我々は適切なペネトレーションテスト（ペンテスト）を望んだ。だから恣意的な制限は設けなかった」。BölükとPatelはVentureBeatにそう語った。SafeDepは当初、その変更を攻撃として報じた。その後、投稿を訂正した。そして、保守担当者がそのテストを認可されたものだと述べたと記した。</p>
+<p>Stencilは同日、新しいリポジトリでrootへの権限の飛躍を修正した。12月28日の2回目のテストで、Kawarは別の侵入経路を見つけた。そして、roboompがプロジェクトについて保持するノートに、偽のルールを追加した。4分後、roboompは自らのプルリクエストでそのルールに従った。そして、プロジェクトの継続的インテグレーション（CI）ワークフローに1つのステップを追加した。GitHub Actionsは追加されたステップを実行した。そのステップは無害なテストメッセージを表示した。その後、保守担当者がそのプルリクエストをマージせずに閉じた。</p>
+<p>BölükとPatelによれば、2回のテストで判明した問題はいずれも現在は修正済みである。</p>
+<h2>誰かが応答しなければならない</h2>
+<p>読み取り専用のアクセス権でも、他人のコードの実行は止められない、とJarkoffは述べた。だから、レビューシステムは、そのコードが到達できるキーを保持すべきではない。保存されたノートも確認が必要である。「ノートを保存するエージェントでは、閉じられたプルリクエストが命令を与え続ける可能性がある」。</p>
+<p>「AIにより、欠陥を見つけ、修正を書くコストは安くなった。しかし、修正を待つ間に何が起きるかを決めるのは、プロジェクトを保守する人間でなければならない」。Jarkoffはそう述べた。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-556.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">本番環境でAIエージェントを使う回答者の78％、少なくとも1つは人間の承認なしに機微な操作が可能と回答</span><br><span class="rel-m">VentureBeat　登録 2026-12-30</span></span></a><a class="rel" href="article-555.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">攻撃者がGoogleのテスト環境からGemini 4のコードを複製――自社の環境で実施すべき3つのセキュリティ点検</span><br><span class="rel-m">VentureBeat　登録 2026-12-30</span></span></a><a class="rel" href="article-540.html"><div class="rel-ph" style="background:#2656c9">VentureBeat</div><span><span class="rel-t">攻撃者のAIエージェントは盗まれたパスワードの試行を「無許可」と呼びながら、自ら設定したルールに基づきMicrosoft Exchangeへのハッキングを承認した</span><br><span class="rel-m">VentureBeat　登録 2026-12-29</span></span></a><a class="rel" href="article-527.html"><img src="images/527.jpg" alt="" loading="lazy"><span><span class="rel-t">アジア太平洋地域、2026年を高いサイバー警戒のなかで終える</span><br><span class="rel-m">TechCrunch　登録 2026-12-28</span></span></a></div>
+<p class="orig">原文：<a href="https://venturebeat.com/security/oh-my-pi-maintainers-missed-their-ai-bots-request-to-review-a-security-fix-a-researcher-exploited-the-flaw-26-days-later">https://venturebeat.com/security/oh-my-pi-maintainers-missed-their-ai-bots-request-to-review-a-security-fix-a-researcher-exploited-the-flaw-26-days-later</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
