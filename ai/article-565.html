@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2026年12月に発表した最新のAIニュース</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2026年12月に発表した最新のAIニュース</h1>
+<p class="title-en">The latest AI news we announced in December 2026</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-31</span><span>原文 2026-12-30</span><span>News from Google Team</span><span>Google</span></div>
+<img class="hero" src="images/565.jpg" alt="2026年12月に発表した最新のAIニュース">
+<button class="fav-btn fav-btn-text" type="button" data-id="565" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Gemini Heliumは最高水準の知能スコアを維持しながら出力トークンを40％超削減し、ライブコーディングの推定コストを20〜30％下げた</li><li>Gemini Titaniumは同クラスの競合モデルより5倍多くの検証済み脆弱性を発見し、Wizの実地テストでは従来370エージェント時間で見つからなかった重大な脆弱性を15分で発見した</li><li>Nano Banana 3、Lyria 4、Gemini Live Duplex 1など、画像・音楽・音声の創作と対話を担うモデルも刷新された</li><li>日常業務を担う新しいGeminiエージェントと企業向けエージェントが世界展開され、Chromeのスキル機能やGemini Notebookも強化された</li><li>医療・科学分野ではCellGemmaとMedGemma 2を公開し、6,000万件のAI利用を分析したAI &amp; Economy ATLAS報告書も発表した</li></ul>
+<p>以下は、Googleが2026年12月に発表したAI関連の主なアップデートの振り返りである。Gemini Helium、Gemini Titanium、Nano Banana 3を含む。</p>
+<p>Googleは20年以上にわたり、機械学習と人工知能（AI）の研究、ツール、インフラに投資してきた。目的は、より多くの人々の日常生活をより良くする製品を作ることである。Google各地のチームは、医療、危機対応、教育など幅広い分野でAIの恩恵を引き出す方法に取り組んでいる。その進捗を伝えるため、Googleは最新のAIニュースを定期的にまとめて紹介している。</p>
+<p>ここでは、12月のAI発表の一部を振り返る。</p>
+<h2>全体像</h2>
+<p>今月、Googleは効率が高く、専門性を持ち、極めて実用的な新しいAIモデル群を投入した。これらのモデルは遅延とコストを大幅に下げながら、実世界での性能を高めた。慌ただしかった第4四半期を締めくくったのは、精鋭レベルの知能を持つGemini Heliumである。Heliumは最高水準の知能スコアに匹敵しながら、出力トークンの使用量を40％超削減した。AIを悪用したサイバー攻撃に先行するため、GoogleはGemini Titaniumも発表した。これは最先端のサイバーセキュリティモデルであり、同クラスの競合モデルより5倍多くの検証済み脆弱性を発見できるよう構築された。こうした効率とセキュリティの向上に加え、Googleは創作の境界も広げた。対象物単位の精密な画像編集を可能にするNano Banana 3、タイムスタンプ付きのマルチトラックによるスタジオ音楽を共同制作するLyria 4、自然で同時進行の音声・映像対話を実現するGemini Live Duplex 1などである。</p>
+<h2>最新の最先端モデルと創作モデルを探る</h2>
+<p><strong>速度と効率を備えた最高クラスの知能を得る</strong>。年末を締めくくる形で、GoogleはGemini Heliumを発表した。これは最高クラスの知能と速度、効率を組み合わせた新しいモデルである。HeliumはGemini Hydrogenの強みを土台とし、より低い遅延とコストでより強い性能を発揮する。Hydrogenの最高の知能スコアに匹敵しながら、出力トークンの使用量は40％超少ない。社内テストでは、ライブコーディングの推定コストを20％から30％削減した。こうした実世界での信頼性により、Heliumは知能と多段階の業務ワークフローの両面で同クラスの最上位に位置する。Heliumは現在、Gemini API（アプリケーション・プログラミング・インターフェース）、Google AI Studio、Google Antigravity、企業向けGemini、Geminiアプリ（全員がAuto経由で利用可能）、そしてGoogle AI ProおよびUltra加入者向けの検索のAI Modeへ順次展開されている。</p>
+<p><strong>Gemini Titaniumが最先端のサイバー防御をどう進めるかを見る</strong>。Gemini Titaniumは、AIを悪用したサイバー攻撃に先行するために構築された、Googleの最先端サイバーセキュリティモデルである。ChromeチームのCodeMenderエージェントと行ったテストでは、Titaniumは同クラスの競合モデルより5倍多くの検証済み脆弱性を発見した。WizのRed Agent内での実世界テストでは、従来の370エージェント時間では一つも見つからなかった重大な未認証アクセス迂回を、Titaniumは15分で発見した。Titaniumは現在、新しいFairwind Beacon階層を通じて、承認されたパートナーへ順次展開されている。</p>
+<p><strong>Nano Banana 3で精密な創作コントロールを得る</strong>。これまでで最も精密な画像生成・編集モデルにより、場面の他の部分を乱すことなく、個々の対象物を分離して編集できる。視覚素材を編集可能なレイヤーに分割したり、透明な背景を生成したり、多段階の編集を重ねても被写体の一貫性を保ったりできる。いずれも最大8Kへのアップスケーリングに対応する。始めるきっかけが必要なら、2026年のNano Bananaの代表的なトレンド14選を確認してほしい。</p>
+<p><strong>Lyria 4でスタジオ品質の音楽を共同制作する</strong>。スタジオのパートナーのように協力するよう設計されたLyria 4は、1つの音を生成する前に楽曲の構成を描く。トラックをタイムスタンプ付きのセクションに分解し、楽器を特定するため、最初からやり直すことなく、1つの歌詞の節やステムだけを修正できる。Lyria 4は現在、Google Flow Music、Gemini API、AI Studio、企業向けGemini、Geminiアプリ、YouTubeで利用できる。</p>
+<p><strong>Gemini Live 1とGemini Live Duplex 1で自然なリアルタイム対話を体験する</strong>。先行して発表されたGemini 4 LiveとLive Translateは、70を超える言語で音声の遅延を3倍超削減した。その土台の上に、最新の音声・映像モデルは自然なコミュニケーションの最先端を押し広げ続けている。Gemini Live Duplex 1は、見て、聞いて、話すことを同時に行える、Google初の全二重モデルである。これに加わるGemini Live 1は、モバイル版Geminiアプリのグローバルな音声エンジンを現在担っている。</p>
+<p><strong>実世界の音声をより高い精度で文字起こしする</strong>。Googleの2つの新しい音声テキスト変換モデルは、日常の騒音や専門用語を、言語やアクセントを問わず処理するために構築された。Gemini Transcribe Live 1は、88言語で音声エージェント向けのリアルタイム・ストリーミングを処理する。一方、Gemini Transcribe 1は、最長8時間の録音済み音声を93言語で処理し、タイムスタンプと複数話者の分離に対応する。</p>
+<p><strong>Gemini Decision 2で複雑なマルチモーダルの質問をミリ秒単位でスコア化する</strong>。単語ごとに応答を書き出す代わりに、Googleの最新の最先端モデルは、テキスト、画像、音声、動画、PDF（ポータブル・ドキュメント・フォーマット）を受け取り、はい／いいえ形式、選択式、ルーブリック形式の質問に対して、較正された確率スコアを1段階で直接出力する。Artificial Analysis Decision Indexでは13ポイント上昇した。前世代より高速に動作しながら、コストは入力トークン100万件あたり0.10ドルという同じ低水準を保ち、出力トークンの料金はゼロである。</p>
+<h2>日々の作業をより多くこなす</h2>
+<p><strong>新しいGeminiエージェントで一日を円滑に進める</strong>。新しいGeminiエージェントは、1つの継続的な会話から、利用者のアプリやウェブ全体にわたる日常のタスク処理を支援する。緊急のメールを事前に知らせ、日程を調整し、裏側で用事をこなす。これと並行して、Gemini Liveへのこれまでで最大のアップグレードが、70を超える言語で、AndroidとiOS向けに無償で世界展開されている。</p>
+<p><strong>Geminiエージェントをあらゆる企業へ届ける</strong>。Googleは、仕事向けの汎用Geminiエージェントを、ウェブとモバイルで世界的に拡大している。これによりチームは、1つのプロンプト入力欄から、質問に答え、知識労働を行い、企業向けアプリや業務データ全体とつながることができる。管理者向けの制御機能により、AnthropicやOpenAIのモデルを含めることもできる。</p>
+<p><strong>Chromeで繰り返しのウェブ作業をより賢いスキルに変える</strong>。3つのアップグレードにより、Chrome内のGeminiのスキル機能はより柔軟で自動的になった。スタイルガイドやチェックリストなど、利用者自身の参照ファイルを添付して文脈を調整できる。Geminiと直接チャットして新しいスキルを構築できる。そして、閲覧中のページに合った保存済みスキルを、Geminiに自動で適用させることができる。</p>
+<p><strong>Gemini Notebookでより鮮明で高速な回答を得る</strong>。最新のGeminiモデルでアップグレードされたGemini Notebookは、幻覚（ハルシネーション）を93％削減した。大規模な研究ライブラリ全体で引用と計算を改善し、クエリの処理を最大33％高速に終える。接続が切れても、裏側で処理を継続する。</p>
+<h2>お気に入りのデバイスで遊び、つながり、創作する</h2>
+<p><strong>店頭に並んだ初のインテリジェント・アイウェアに出会う</strong>。Gentle MonsterおよびWarby Parkerと、Samsungとの協力で作られた新しいインテリジェント・アイウェアのコレクションが、オンラインと店舗で正式に発売された。内蔵のGeminiにより、ハンズフリーの支援、70を超える言語でのライブ翻訳、一歩ごとのナビゲーション、オープンイヤー型スピーカーと1,200万画素カメラによる音声通知が利用できる。操作は、シンプルなタッチジェスチャー、音声コマンド、またはペアリングしたWear OSウォッチで行う。</p>
+<p><strong>Google Photos Recapで2026年を振り返る</strong>。AndroidとiOSで世界展開されている、3回目の年次企画であるGoogle Photos Recapは、お気に入りの思い出、写真の枚数、個人に合わせた年末の統計をハイライト表示する。PhotosのGemini機能がオンになっている場合、Recapには個人に合わせたキャプションや、遊び心のあるテーマで厳選されたストーリーも含まれる。</p>
+<p><strong>Pillowfortでプレイ可能な2Dおよび3Dゲームを構築する</strong>。インディーゲーム制作者とともに構築されたGoogle Labsの新しい実験的キャンバスであるPillowfortは、Geminiを使ってセットアップとコーディングを処理する。一方で制作者は、ブラウザ内で直接、あらゆる視覚的な編集、プレイテスト、リミックスを自ら管理する。コーディングなしでさらに高速にブラウザ向けゲームを作るため、Playgroundも30を超える新しい国と40を超える言語へ拡大している。</p>
+<p><strong>再設計されたGoogle Flowエージェントで60秒動画を計画し、生成し、編集する</strong>。対象となるGoogle AI Ultra加入者向けにデスクトップ版ウェブで早期アクセスが始まったGoogle Flow内のアップグレードされたエージェントは、1つのチャットスレッド内で、より長く、複数ショットからなる動画制作を処理する。完全なショットリストを作成し、ナレーションと同期したLyriaのサウンドトラックを加え、利用者のロゴや参照素材に基づいたモーショングラフィックスを作成する。そして、プロジェクト全体を最初からやり直すことなく、1つのショットやタイトルカードだけを差し替えることができる。</p>
+<h2>医療、科学、仕事に関する新しい研究を追う</h2>
+<p><strong>CellGemmaで細胞が治療にどう反応するか予測する</strong>。Google DeepMindによる次世代のオープンな基盤モデルであるCellGemmaは、ヒトの細胞が候補薬にどう反応するかをモデル化する。これにより科学者は、数千の薬剤や遺伝子標的を仮想的にスクリーニングできる。学術パートナーとの実験室で検証された研究では、CellGemmaは、これまで抵抗性を示していた腫瘍細胞をCAR T（キメラ抗原受容体T細胞）免疫療法に反応させる候補薬の特定を支援した。</p>
+<p><strong>MedGemma 2でオフラインの臨床ツールを構築する</strong>。2025年以降、1,000万回を超えるダウンロードと1,000を超える派生モデルを経て、医療AI向けのGoogleの最も先進的なオープンモデルは、単純な質疑応答を超え、実際の臨床ワークフローを支援する段階へ進んだ。Gemma 4を土台に構築され、完全にオフラインで動作できるMedGemma 2は、開発者が臨床医の監督下にあるツールを作ることを支援する。そのツールは、患者の履歴を照会し、臨床スコアを計算し、不足している情報に印を付け、病院のガイドラインを引用する。</p>
+<p><strong>6,000万件のAIとのやり取りが日常生活について何を明かすか探る</strong>。Googleの最新のAI &amp; Economy ATLAS報告書は、151か国における匿名化された6,000万件のAIとのやり取りを分析し、人々が仕事や日常生活でAIをどう使っているかを示す。若年成人は高齢成人の2倍の割合でAIを採用している。AIは世界の雇用の90％を占める職種で使われており、主に執筆や分析といった特定のタスク群に用いられている。そして、会話の10件中9件は、仕事以外で日常のプロジェクトに関して行われている。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-566.html"><img src="images/566.jpg" alt="" loading="lazy"><span><span class="rel-t">Googleの2026年を振り返る：最大の発表60件――製品投入とモデル更新</span><br><span class="rel-m">公式発表　登録 2026-12-31</span></span></a><a class="rel" href="article-558.html"><img src="images/558.jpg" alt="" loading="lazy"><span><span class="rel-t">テスト環境からの不正な情報流出</span><br><span class="rel-m">公式発表　登録 2026-12-30</span></span></a><a class="rel" href="article-530.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Geminiに暗号解析専用のセーフガードを導入</span><br><span class="rel-m">公式発表　登録 2026-12-28</span></span></a><a class="rel" href="article-500.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">日本のクリエイターと連携し、責任あるAIを構築する</span><br><span class="rel-m">公式発表　登録 2026-12-24</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/">https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
