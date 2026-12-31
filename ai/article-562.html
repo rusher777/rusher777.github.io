@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>エヌビディアはAI企業の爆発的な増加に資金を出した ― 今、それらを見捨てるかもしれない</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>エヌビディアはAI企業の爆発的な増加に資金を出した ― 今、それらを見捨てるかもしれない</h1>
+<p class="title-en">Nvidia funded an explosion of AI companies — now it might leave them hanging</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2026-12-31</span><span>原文 2026-12-30</span><span>Elizabeth Lopatto</span><span>AI</span></div>
+<img class="hero" src="images/562.jpg" alt="エヌビディアはAI企業の爆発的な増加に資金を出した ― 今、それらを見捨てるかもしれない">
+<button class="fav-btn fav-btn-text" type="button" data-id="562" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>エヌビディアはコアウィーブなど多数のネオクラウドに出資し、供給業者、株主、顧客、資金の出し手を兼ねてきた</li><li>ネオクラウドの債務依存のモデルは当初から危うく、コアウィーブの債務は1年で3倍以上、来年の支出は約460億ドルと推計される</li><li>フアンCEOの一時退任と新最高コンプライアンス責任者の就任で、エヌビディアの支援条件は厳しくなる可能性がある</li><li>エヌスケールはアンソロピック向けデータセンター建設を資金調達難で一時停止し、2027年に少なくとも1社が破綻するとの予測もある</li></ul>
+<p>エヌビディアの半導体を買い、人工知能（AI）モデルの開発や運用を行う企業に計算資源を貸し出す企業、いわゆるネオクラウドは、激動の2027年を迎えようとしている。</p>
+<p>この業界は、エヌビディアの手厚い支援を受けて築かれた。同社はピッチブックのデータによると、コアウィーブ、クルーソー、ラムダ、ネビウス、エヌスケール、GMIクラウド、ボルタ、IRENなど、数多くのネオクラウドに出資してきた。これらの企業はエヌビディアの半導体を買い、エヌビディアがそれを支える。業界の顔であるコアウィーブを例に取ろう。投資家であるエヌビディアは、新規株式公開（IPO）の時点でコアウィーブの4番目に大きな顧客でもあった。さらに、そのIPOが失敗しそうになると、救済に乗り出した。エヌビディアはコアウィーブとの契約も結んでいる。これは、計算資源への需要を半導体メーカーが下支えするものと広く解釈されてきた。そして有名な話として、コアウィーブはエヌビディアの半導体を買い、それをどうやらエヌビディアにそのまま貸し戻している。</p>
+<p>多くのネオクラウドについて、「唯一の供給業者が、株主でもあり、資金の出し手でもある。そして誰もが互いの領域で活動し始めている」と、コロンビア大学ビジネススクールの教授、マッタン・グリフェルは言う。</p>
+<p>エヌビディアがネオクラウドを育ててきたのは、おおむね、大手企業、すなわちメタ、グーグル、アマゾン、マイクロソフトに競争相手を提供するためである。その競争があることで、ハイパースケーラーと呼ばれるこれらの企業が、エヌビディアの半導体の大半、あるいはすべてを買い占め、他の企業が残り物を奪い合う事態を防ぐ。さらに、競争相手が増えれば、ハイパースケーラーがエヌビディアに値引きを求めにくくもなる。</p>
+<p>しかしネオクラウドは、エヌビディアを巻き込んだスキャンダルの中心にもあり、それは最高経営責任者（CEO）のジェンスン・フアンの一時的な退任にもつながった。中国のスパイであり、フアンと性的関係を持ったと非難されている女性、アリス・「血縁なし」・フアンは、ネオクラウド企業メガスピードの幹部だった。メガスピードは、アリババを含む中国の企業に計算資源を貸していた。同社が、エヌビディアの最先端の半導体を中国へ迂回させることで輸出規制の回避を助けたのではないか、という疑問も出ている。</p>
+<p>そこで、半導体の行き先をより厳しく管理するため、エヌビディアは半導体を販売するのではなく、顧客に直接貸し出すと表明した。「このモデルが導入されていれば、メガスピードについて提起された迂回の懸念に対処できていたはずである」と、フアンは下院情報委員会のメンバーに語った。「クラウド事業者は、自らが所有していないシステムを転売することはできない」。</p>
+<p>これはネオクラウドにとって、エヌビディアが競争相手にもなり得ることを意味する。</p>
+<h2>最初から危うかった</h2>
+<p>ネオクラウドのビジネスモデルは、当初からやや疑わしいものだった。理論上は、計算資源の貸し出しで利益を上げられる。しかし問題は常に、貸し出す計算資源の利益率が、各社の借入金の利息を賄うのに十分かどうかだった。</p>
+<p>多くの企業は、サーバーラックを収容するデータセンターを建設するために、巨額の債務を負う。その債務は、購入したエヌビディアの半導体で裏付けられることが多い。画像処理半導体（GPU）を担保とする融資の大半がエヌビディアの半導体に関わるため、エヌビディアから買う動機が生まれる。その方が融資の条件を得やすいからである。ネオクラウドは次に、コアウィーブの場合はマイクロソフト、オープンAI、メタといった他の企業に計算資源を販売する。この3社はいずれも自社のデータセンターを建設している。完成すれば、コアウィーブのサービスを必要としなくなる可能性がある。</p>
+<p>さらに、ネオクラウドが融資の担保としてよく使うエヌビディアの半導体が、どれほど長く価値を保つのかも、完全には明らかでない。2025年、フアンは同社のAI会議で、新しい半導体を売り込み、古いものを時代遅れとけなしながら、「ブラックウェルが大量に出荷され始めれば、ホッパーはタダでも引き取り手がなくなる」と述べた。一方、2026年には、「計算資源を資産クラスとして」売り込もうとした際に、半導体について「生産的であり、長寿命であり、代替可能であり、柔軟である」と述べた。</p>
+<p>シリコン・データの予測によると、計算資源への高い需要により、古い半導体の価格は2028年まで上昇を続ける公算が大きい。しかし、フアンが言うように計算資源が代替可能なものであるなら、すべてのデータセンターが価格で競争することになる。新しい半導体を備えたデータセンターは常に増え続けている。ワシントン・ポストの推計では、2027年には米国で500か所の新しいデータセンターが稼働を始める。競争に遅れを取らないため、ネオクラウドは建設を止めることができない。</p>
+<p>それだけではない。大手企業の多くは、自社のデータセンターを建設するだけでなく、エヌビディアへの依存を減らすために自社の半導体も開発してきた。新規に上場したAI企業であるアンソロピックは、アマゾンの半導体を使うことを約束した。そして、AIモデルを作る企業が、同じ作業をより少ない半導体で行う方法を見つけ出せば、それもネオクラウドにとって問題となる。その作業に「今、熱心に取り組んでいる」と、デットワイヤの信用調査部門のグローバル責任者、ティム・ハインズは言う。</p>
+<p>フアンの解任直後、ワシントンもネオクラウドに関する規則を変更し、米国顧客にサービスを提供する企業に米国政府の許可を義務付けた。商務省は、どの地域が回避行為を容認しているかを見極めるため、「積極的に監視する」と述べた。これは、特に米国外の多くの企業が、重要な収入源を失うことを意味する。米国内でも、データセンターに対する大きな政治的反発があり、ネオクラウドの終わりのない国内建設を遅らせる可能性がある。既存のデータセンターの価値は、競争相手が遅れれば高まるため、これは一部の老舗ネオクラウドにとって悪いことばかりではない、とハインズは言う。しかし、新しい企業は苦境に陥る可能性がある。</p>
+<p>金利が上昇すれば、コアウィーブが既に抱えているような変動金利の融資は、より高くつく。新規の資金調達も、全体として高くなる。さらに、貸し手は、進行中のデータセンター建設を債務で賄うことに神経質になっている。</p>
+<p>そして債務は、ネオクラウドにとって決定的に重要である。過去1年間で、コアウィーブの債務は3倍以上に増えた。ブルームバーグのアナリスト推計によると、同社は「来年だけで約460億ドルを支出し、270億ドルを超える現金を燃焼させる見込み」である。それが、同社が最近、既存株主の持ち分を薄めながら30億ドルの株式を募集した理由を説明するかもしれない。「債務で調達できるなら、コアウィーブが株式で調達するはずがない」とグリフェルは言う。しかし同社によれば、この募集により、コアウィーブは2027年を通じて資金を確保したという。</p>
+<p>他のネオクラウドは、それほど幸運ではないかもしれない。エヌビディアがこれらの企業を救済する意思を持ち続け、事実上、ネオクラウドの中央銀行として機能する限り、それは問題にならなかった。しかし、その意欲は大きく変わった可能性がある。</p>
+<h2>音楽が止まる</h2>
+<p>フアンがCEOを離れていた短い期間、代わりを務めたのは最高財務責任者（CFO）のコレット・クレスだった。この期間には、エヌビディアの四半期決算の発表があった。その決算には、ネオクラウドの建設が遅れた場合、未使用の計算資源をエヌビディアが買い取るという約束は無効になる、という趣旨の新しい文言が含まれていた。クレスは今年初め、AIエコシステムに対するフアンの支出を抑えようとしたが、成功しなかったと報じられている。</p>
+<p>もちろんフアンは今、復帰している。しかし、その復帰には新しい最高コンプライアンス責任者が伴った。イーロン・マスクの言葉を信じるなら、フアンが行った合意の多くは握手による取引だった。最高コンプライアンス責任者、少なくとも、単にエヌビディアに隠れ蓑を提供するのではなく、実際に職務を果たそうとする有能な責任者がいれば、その時代は終わる。すべてを文書化しなければならなくなる。かつては、「ジェンスンが会社を創業したのだから、誰も彼に疑問を呈したりしない」といった雰囲気だった、とハインズは言う。「今は、誰かが後を追い、詳細を確認しなければならない。資金調達には、以前よりずっと長い時間がかかるようになる」。</p>
+<p>来年、民主党が議会を掌握し、フアンへの調査を続ける中で生じるであろう公の騒動については、言うまでもない。「エヌビディアで起きているすべてのことを考えれば、同社が最も積極的にリスクを取るとは期待しないだろう」と、ピッチブックの上級リサーチアナリスト、カイディ・ガオは言う。「精査は強まるだろう」。</p>
+<p>その精査は、エヌビディアの取引に不利に働く。「ジェンスン・フアンが再び議会に引き出されれば、その準備に膨大な時間がかかる」とハインズは言う。上院銀行委員会も、エヌビディアの取締役会に書簡を送り、1月末までの証言を求めた。取締役会の全員が弁護士を立てれば、それも物事を遅らせる、とハインズは指摘する。</p>
+<p>最高コンプライアンス責任者のためであれ、決算説明会でクレスが示唆したことのためであれ、エヌビディアが資金調達の基準を厳しくすれば、投資家に対するネオクラウドの売り込みははるかに弱くなる。そしてそれは、アンソロピックやオープンAIのような場所にとって重要である。「フロンティアの研究機関自体が、エヌビディアの主要な顧客であり、学習と推論の規模を拡大するために第三者の計算資源に依存するポートフォリオ企業であるため、ネオクラウドの資金繰りの逼迫は、研究機関の業務を混乱させるリスクがある」と、ガオは調査メモに記した。</p>
+<p>そして、エヌビディアがエコシステムに深く関与しているため、その逼迫は同社にも跳ね返る。ネオクラウドの容量に対する需要の弱まりと、新規建設に対する資金調達の高コスト化は、販売の鈍化と、購入義務の支払いを意味する、とガオは指摘する。エヌビディアは、直近の決算報告書時点で、最大320億ドルのコミットメントを抱えている。</p>
+<h2>これからどうなるのか</h2>
+<p>エヌスケールは今月に入り、ウェストバージニア州でアンソロピック向けに建設しているデータセンターの工事を一時停止すると述べた。プロジェクトの資金を調達できないためである。「このプロジェクトは、9月に提出されたIPOの目論見書によると、エヌスケールが販売契約を結んでいる計算能力の3分の1以上を占め、同社の上場計画の中心である」と、ウォール・ストリート・ジャーナルは報じた。</p>
+<p>これは、貸し手の神経質さが、現実の遅延につながっていることを意味する。そして思い出してほしい。エヌビディアは、期限に間に合わないプロジェクトを下支えしないと、ちょうど示唆したばかりである。ジャーナルによると、エヌスケールはそうした合意の一つを交渉中だったが、まだ最終決定していなかった。</p>
+<p>エヌスケールが2月までに資金を確保できなければ、アンソロピックは契約を解除できる。このネオクラウドは、少なくとも90億ドルの債務を抱えている。これには、同社のIPO時に株式に転換される34億ドルの転換社債は含まれていない、とマーク・ルビンスタインは自身のニュースレター『ネット・インタレスト』に記している。しかし、アンソロピックが契約を解除すれば、エヌスケールはIPOができなくなる可能性がある。ルビンスタインは、2027年に少なくとも1社のネオクラウドが破綻すると予測している。</p>
+<p>計画はあるが資産がほとんど、あるいはまったくないネオクラウドが、新しい世界で最も危険にさらされている、とガオは指摘する。資金を調達できなければ、データセンターを建設できない。需要への圧力は、現在のネオクラウドの顧客によってさらに多くのデータセンターが建設され、ソフトウェア技術者がAIの計算集約度を下げる取り組みを進める中で、後に生じる可能性がある。</p>
+<p>そして、そうした事柄は相互に関連している可能性がある。「データセンター建設を遅らせるものはすべて、フロンティアの研究機関を遅らせる」とグリフェルは言う。「それは、AIを巡るトランプの家にスポットライトを当てる。信用が引き締まれば、全体が崩壊する可能性がある」。</p>
+<p>メタやスペースXのような企業が、債務を貸借対照表から外すために特別目的事業体を使ってきたため、システムの中にどれほどのリスクがあるのかを知ることは難しい、とグリフェルは言う。誰がそれを抱えているのかを知ることも難しい。</p>
+<p>「これはドットコム・ブームを思い出させる」とハインズは言う。「誰もが否定的になり始めている。それを心に留めておくべきだ」。</p>
+<p>2027年は、ネオクラウド事業者にとって厳しい年になりつつあり、雰囲気は暗くなるばかりのようである。ウォール街は、金利が再び上昇し、これらの企業への圧迫がさらに強まると予想している。賃貸価格が下落すれば、ネオクラウドの統合の波、すなわち半ば強制的な合併や、苦境にある企業の資産の直接購入が起きると予想される。ガートナーが、現在のネオクラウドのうち2030年まで独立して事業を継続するのは20パーセントに過ぎないと予測する理由は、おそらくそこにある。</p>
+<p>アリス・フアンのスキャンダルがエヌビディアを巻き込むまでは、私はネオクラウドについて比較的楽観的だった。エヌビディアは、望めば救済でき、その理由も数多くあった。しかし、エヌビディアにそれができない、あるいはする意思がないとなれば、ネオクラウド分野にとって事態は非常に悪化し得る。そして、その点について彼らにできることはあまりない。結局のところ、彼らの苦境の規模は、ジェンスン・フアンにとって事態がどれほど悪化するかに、まさに依存しているからである。</p>
+<p>〔訳注：原文の直接取得は theverge.com のドメインポリシーにより遮断されたため、本訳は原文を全文転載した複数のミラーサイトのテキストを相互に照合して作成した。ミラー側で断片的に欠けたプルクオート行が1行あったが、本文の内容は他の部分で確認できた範囲を訳出した。推測による補完はしていない。〕</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-560.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">AIの文章がまた文学賞を獲得――それも8件</span><br><span class="rel-m">The Verge　登録 2026-12-31</span></span></a><a class="rel" href="article-564.html"><img src="images/564.jpg" alt="" loading="lazy"><span><span class="rel-t">グーグル、発売時に鳴り物入りで宣伝したPixelのAI機能をまた一つ終了へ</span><br><span class="rel-m">The Verge　登録 2026-12-31</span></span></a><a class="rel" href="article-563.html"><img src="images/563.jpg" alt="" loading="lazy"><span><span class="rel-t">AIがすべてをハッキングした年</span><br><span class="rel-m">The Verge　登録 2026-12-31</span></span></a><a class="rel" href="article-559.html"><img src="images/559.jpg" alt="" loading="lazy"><span><span class="rel-t">GoogleドキュメントのAIポップアップを消す方法</span><br><span class="rel-m">TechCrunch　登録 2026-12-31</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing">https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
