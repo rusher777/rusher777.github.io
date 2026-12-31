@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>SpaceXによる速度制限、ロシアによる妨害――ウクライナと同盟国はStarlinkに代わる衛星通信網を早急に必要としている</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>SpaceXによる速度制限、ロシアによる妨害――ウクライナと同盟国はStarlinkに代わる衛星通信網を早急に必要としている</h1>
+<p class="title-en">Slowed by SpaceX, jammed by Russia: Ukraine and allies need a Starlink satellite substitute fast</p>
+<div class="meta"><span class="src" style="background:#b02a2a">Defense News</span><span>登録 2027-01-01</span><span>原文 2026-12-31</span><span>Katie Livingstone</span><span>global</span></div>
+<img class="hero" src="images/463.jpg" alt="SpaceXによる速度制限、ロシアによる妨害――ウクライナと同盟国はStarlinkに代わる衛星通信網を早急に必要としている">
+<button class="fav-btn fav-btn-text" type="button" data-id="463" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>ロシアの新型電子戦システムがStarshield通信を不安定化させ、SpaceXもウクライナでのStarlink接続に時速80マイルの速度上限を認めた</li><li>欧州の代替候補OneWebは650基で容量はウクライナ向けに販売済み、EUのIRIS²は348基計画だが初打ち上げは2029年まで予定されていない</li><li>ロシアの軍事衛星がICEYEの衛星に約3分の1マイルまで接近して追尾し、商用衛星が軍事目標となりうるリスクが示された</li></ul>
+<h2>SpaceXによる速度制限、ロシアによる妨害――ウクライナと同盟国はStarlinkに代わる衛星通信網を早急に必要としている</h2>
+<p>著者：Katie Livingstone</p>
+<p>掲載日：2026-12-31T12:45:10</p>
+<p>出典：<a href="https://www.defensenews.com/global/europe/2026/12/31/slowed-by-spacex-jammed-by-russia-ukraine-and-allies-need-a-starlink-satellite-substitute-fast/">Defense News</a></p>
+<p>ウクライナ・キーウ発――ロシアが、ウクライナの無人機が頼る衛星通信を遮断する新型の電子戦システムを使い始めたと、ウクライナ当局者が今週明らかにした。これにより、キーウと欧州のパートナーが、億万長者イーロン・マスク氏のStarlinkに代わる選択肢の開発を急ぐ理由がまた一つ増えた。両者は数カ月にわたり、Starlinkの信頼性に疑問を呈してきた。</p>
+<p>Starlinkの軍事版であるStarshieldの通信が、ウクライナ南東部の前線で2日間に2度目の不安定化に見舞われた。第7空中強襲軍団は月曜日、新型のロシア電子戦システムが原因だと<a href="https://t.me/corps7DSHV/2032">投稿した</a>。</p>
+<p>「通信が途絶え、無人機を失う。敵はそれにつけ込むことができる」と、同軍団は述べた。</p>
+<p>大統領顧問のセルヒー・「フラッシュ」・ベスクレストノフ氏は同日、兵士が個人で携行するタイプも含め、衛星端末を妨害する目的で開発されたロシアのシステムをおよそ5種類確認したと<a href="https://t.me/serhii_flash/7965">述べた</a>。</p>
+<p>Starshieldが初めて大きく注目を集めたのは数カ月前のことだ。ロシアのエネルギーインフラへの攻撃をめぐってドナルド・トランプ大統領とウクライナのウォロディミル・ゼレンスキー大統領の緊張が高まってから数日後、通信速度が突然<a href="https://www.defensenews.com/global/2026/10/15/ukrainian-officials-blame-pentagon-for-withholding-life-saving-intel-from-kyiv/">制限された</a>。それ以来、速度制限を誰が命じたのかについて、<a href="https://www.militarytimes.com/news/pentagon-congress/2026/10/16/order-to-limit-starshield-for-ukraine-came-from-inside-white-house-sources-say/">ホワイトハウスとマスク氏は食い違う説明をしている</a>。</p>
+<p>シンクタンクRANDのエンジニア、マイケル・ボーナート氏はDefense Newsに、「この問題を掘り下げれば掘り下げるほど、状況を本当に把握している人は誰もいないのではないかという思いが強まる」と語った。</p>
+<p>ロシアによる妨害や宇宙での軍拡競争も加わって一段と複雑化したこの一連の混乱は、米国の資金提供や監督に依存しない、実効性のあるStarlink代替手段をつくるための欧州の投資、研究、連携を急ぐ必要性を高めている。</p>
+<p>ウクライナ軍総司令官ミハイロ・ドラパティ氏は今月、速度制限のため「標的1つ当たり、2倍、時には3倍の数の無人機が必要だ」と記者団に<a href="https://www.ukrinform.ua/rubric-ato/4192389-golovkom-zsu-prokomentuvav-obmezenna-v-roboti-starlink.html">語った</a>。ただし、その影響は深刻ではないとも述べた。</p>
+<p>SpaceXは先週、無許可の無人機使用を理由に、ウクライナでStarlink接続を利用する端末の移動速度に時速80マイル（約129キロ）の上限を設けたと<a href="https://www.defensenews.com/industry/techwatch/2026/12/23/spacex-says-it-slowed-starlink-in-ukraine-claims-unauthorized-drone-use/">認めた</a>。この制限はロシア支配地域でも引き続き適用されるという。</p>
+<p>キーウはこの主張に反論している。ウクライナ大使館の理解では、低速の無人機も米空軍とSpaceXの既存契約の対象だと、ワシントン駐在のウクライナ外交団トップ、デニス・シエニク氏は<a href="https://rferl.org/a/33926764.html">RFE/RL</a>に語った。</p>
+<p>SpaceXによると、ウクライナには米空軍との契約に基づくStarshield回線が約3,500本あり、このサービスは1万1,000基を超える衛星からなるStarlinkの衛星網を利用している。</p>
+<p>「再び停止されるのではないかと強く懸念している……。明らかに、以前と同じようには機能していない」とボーナート氏は述べた。</p>
+<p>欧州の低軌道衛星通信網の有力な選択肢であるフランス企業EutelsatのOneWebは、650基の衛星を運用しており、通信容量はすでにすべてウクライナに販売済みだ。Eutelsatは2030年までに衛星数を倍増させる計画だというが、実現してもStarlinkの規模には遠く及ばないと<a href="https://www.reuters.com/business/media-telecom/eus-starlink-rival-offer-alternative-starshield-eutelsat-ceo-says-2026-12-16/">ロイター</a>は伝えている。</p>
+<p>「地球全体をカバーするには、実際に多くの衛星が必要だ」とボーナート氏は述べた。特定の地域を安定してカバーするだけでも、「最初からそれを前提に設計しなければならない」という。</p>
+<p>商用衛星への西側の依存が浮き彫りになったのは10月のことだ。<a href="https://www.defensenews.com/space/2026/10/23/the-west-cant-stop-me-space-wars-heat-up-as-russia-tails-a-ukraine-linked-us-satellite/">ウクライナ軍に衛星画像を提供するICEYEの米国法人が運用する衛星を、ロシアの軍事衛星が追尾し</a>、最接近時には約3分の1マイル（約500メートル）まで近づいた。</p>
+<p>米国のトーマス・G・ディナンノ国務次官は、この挙動は「軌道上での兵器運用と整合する」と述べた。</p>
+<p>ボーナート氏は、この追尾は「明らかな脅威だった」と語り、モスクワのメッセージをこう表現した。「フィンランド、この衛星に大金を投じたのは分かっている。君たちは企業としても国としても比較的小さい。こちらは大悪党で、いつでも君たちを潰せるんだぞ」</p>
+<p>ロシアが衛星の視界を遮り、監視の空白をつくれることも示されたと同氏は述べた。その空白は「ミサイルを発射したり、部隊を移動させたりする機会」を生むという。</p>
+<p>こうした懸念に対処するため、ポーランド独自の軍事通信網からEU全域の衛星網まで、欧州では複数の取り組みが進んでいる。ただし、その大半は意向表明書の段階か、交渉中にとどまっている。</p>
+<p>9月、ポーランドのドナルド・トゥスク首相は、国営防衛大手PGZとICEYEとの契約により、「<a href="https://www.defensenews.com/global/europe/2026/09/11/polish-prime-minister-poland-to-develop-its-own-starlink/">ポーランド版Starlink</a>」が実現すると述べた。ICEYEは、数週間後にロシアの軍事衛星に追尾された衛星を運用するフィンランド企業だ。</p>
+<p>ICEYEとNokiaはその後10月、ウクライナ側が管理するシステムの可能性を探るため、ウクライナ国防省と<a href="https://www.iceye.com/newsroom/press-releases/iceye-and-nokia-partner-with-the-ministry-of-defence-of-ukraine-to-develop-sovereign-satcom-capability">意向表明書</a>を交わした。両社は2028年から、年間最大50基の衛星打ち上げを目指していると、<a href="https://www.defenseone.com/technology/2026/12/ukraine-starlink-allies-workaround/417490/">Defense One</a>は伝えている。</p>
+<p>欧州委員会は、EUが計画するStarlink対抗網IRIS²向けに、ロケット打ち上げ22回分を手配している。IRIS²は348基の衛星で構成される計画だが、契約はなお交渉中で、初打ち上げは2029年まで予定されていないと、<a href="https://europeanspaceflight.com/eu-preparing-to-award-arianespace-22-launch-contract-for-iris2/">European Spaceflight</a>は報じている。</p>
+<p>それまでの間、ウクライナは来年初めにも、EU諸国の既存の衛星通信容量を共同利用する枠組みGOVSATCOMに参加できる可能性があると、EUの防衛・宇宙担当委員アンドリウス・クビリウス氏は12月17日に述べた。ただし、信号品質や容量の点でIRIS²には及ばないとも述べたと、<a href="https://www.eurointegration.com.ua/news/2026/12/17/7252346/">European Pravda</a>は報じている。</p>
+<p>ロシアが10月にICEYEの衛星へこれほど接近した理由は依然として不明だ。しかしモスクワは、ロシアによる全面侵攻が始まった初年度から、ウクライナを支援する商用衛星は正当な軍事目標になり得ると警告してきた。</p>
+<p>クレムリン高官らは夏の終わりに、その警告をマスク氏本人に伝えた。ウクライナがロシア軍を攻撃するためにマスク氏の衛星を使い続ければ、それらは「正当な標的」になり得ると述べたという。元ロシア当局者2人が、火曜日に公開された記事で<a href="https://www.wsj.com/world/elon-musk-superpower-ukraine-3e9fbe8a">ウォール・ストリート・ジャーナル</a>に語った。</p>
+<p>クレムリンのドミトリー・ペスコフ報道官は、ロシアがマスク氏に圧力をかけたことを否定した。</p>
+<p>米軍当局者が中国による軌道上での兵器実験を確認し、ドイツメディアが、ロシアは2024年に同種兵器の開発を否定したものの、NATO情報機関はロシアが今年、核兵器搭載衛星の打ち上げを意図しているとみていると報じてから数週間後に、この記事は公開されたと<a href="https://www.cbsnews.com/news/china-test-space-weapon-trump-beijing-us-russia-race-militarize-space/">CBS News</a>は伝えている。</p>
+<p>政治的混乱によるサービスの中断や、宇宙での敵対勢力による攻撃がなくても、衛星の安全を保つには微妙なバランスが求められると、ボーナート氏は述べた。</p>
+<p>衛星運用者は使える燃料にほとんど余裕がなく、「時速1万マイル（約1万6,000キロ）で飛ぶ塗装片を常に警戒している」。そのうえ、他の衛星の正確な位置を把握することもできない。</p>
+<p>「ここが本当に危険なところだ。『よし、相手はこの辺りにいると思う。自分もこの辺りにいると思う。離れなければ』という状況になる」と同氏は述べた。「どれだけ移動するべきか考えなければならないが、燃料を使いすぎたくはない。動きすぎれば、別の誰かの邪魔になる」</p>
+<p>宇宙空間にも慣行はあるが、誰もがそれに従うわけではないと同氏は述べた。</p>
+<p>「完全な無法地帯というわけではないが、かといって秩序が行き届いているわけでもない」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-461.html"><img src="images/461.jpg" alt="" loading="lazy"><span><span class="rel-t">中国、「警報即発射」の核態勢を追求　国防総省の新報告書が指摘</span><br><span class="rel-m">Defense News　登録 2027-01-01</span></span></a><a class="rel" href="article-460.html"><img src="images/460.jpg" alt="" loading="lazy"><span><span class="rel-t">米国のキューバ攻撃、ロシアにウクライナ戦争の正当化材料を与える――元米大使が指摘</span><br><span class="rel-m">Defense News　登録 2027-01-01</span></span></a><a class="rel" href="article-453.html"><img src="images/453.jpg" alt="" loading="lazy"><span><span class="rel-t">欧州防衛産業の2026年、勝者はBAE、サーブ、ICEYE――FCASは崩壊</span><br><span class="rel-m">Defense News　登録 2026-12-31</span></span></a><a class="rel" href="article-452.html"><img src="images/452.jpg" alt="" loading="lazy"><span><span class="rel-t">トルコ、F-35をめぐる対立の核心だったロシア製防空システムの国外搬出を確認</span><br><span class="rel-m">Defense News　登録 2026-12-31</span></span></a></div>
+<p class="orig">原文：<a href="https://www.defensenews.com/global/europe/2026/12/31/slowed-by-spacex-jammed-by-russia-ukraine-and-allies-need-a-starlink-satellite-substitute-fast/">https://www.defensenews.com/global/europe/2026/12/31/slowed-by-spacex-jammed-by-russia-ukraine-and-allies-need-a-starlink-satellite-substitute-fast/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
