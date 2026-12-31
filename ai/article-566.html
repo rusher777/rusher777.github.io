@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>Googleの2026年を振り返る：最大の発表60件――製品投入とモデル更新</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>Googleの2026年を振り返る：最大の発表60件――製品投入とモデル更新</h1>
+<p class="title-en">60 of our biggest announcements in 2026</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2026-12-31</span><span>原文 2026-12-30</span><span>News from Google Team</span><span>Google</span></div>
+<img class="hero" src="images/566.jpg" alt="Googleの2026年を振り返る：最大の発表60件――製品投入とモデル更新">
+<button class="fav-btn fav-btn-text" type="button" data-id="566" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>2026年はGeminiモデルの更新が年間を通じて中心であり、Gemini 3.1 ProからGemini 3.8ファミリー、さらにGemini 4シリーズのArgonまでが登場した</li><li>5月のGoogle I/O 2026ではGemini Omni、Gemini 3.5、Gemini Sparkと、Gemini Intelligence向けに設計したノートパソコンGooglebookを発表した</li><li>画像・動画・音楽の生成ではNano Banana 2、同3、Flow、Lyria 3などが拡充し、9月には宇宙でAIチップを試験するProject Suncatcherも紹介した</li><li>ハードウェアでは第8世代TPU、Pixel 11シリーズ、Google Fitbit Edgeなどを投入した</li><li>12月はNano Banana 3、Gemini Titanium、Gemini Helium、CellGemmaで年を締めくくった</li></ul>
+<p>2026年のハイライトを月ごとに振り返る。</p>
+<p>2026年1月は、Gmailに新しいGemini機能をもたらした。2026年12月は、TitaniumとHeliumという2つの新しいGeminiモデルで締めくくられた。その間の月々もペースは落ちなかった。新しいモデルやハードウェア、そして各製品にわたる便利な更新が詰まっていた。Googleにおける2026年を振り返るため、最大の発表60件を月ごとにまとめた。（2026年に共有した優れたヒント70件もあわせて紹介する。）</p>
+<p>最初から見ていこう。</p>
+<h3>2026年1月：GmailとChromeのGemini、Personal Intelligence、Project Genieなど</h3>
+<p>2026年の始まりは、幅広い分野をカバーした。GmailとChromeに新しいGemini機能が加わり、Personal IntelligenceはGeminiアプリを人々のGoogleアプリとつないだ。Project Genieは人々を実験的な対話型の世界へ招き、小売業者にはオンラインショッピングの新しい波に備える体制を整えた。2026年1月の主なニュースは次のとおりである。</p>
+<ol><li>GmailはGeminiの時代に入る</li><li>ブラウジングの新時代：ChromeでGeminiを働かせる</li><li>GeminiがPersonal Intelligenceを導入する</li><li>Project Genie：無限の対話型世界を実験する</li><li>エージェント型ショッピングの時代に小売業者が成功するための新しい技術とツール</li></ol>
+<h3>2026年2月：Gemini 3.1 Pro、Nano Banana 2、Lyria 3など</h3>
+<p>この月は、難しい思考や創作プロジェクトを助ける新しいツールが目立った。Gemini 3.1 ProとGemini 3 Deep Thinkは、科学、工学、日常の仕事におけるより難しい問いに取り組んだ。一方、Nano Banana 2、Flow、GeminiのLyria 3は、画像、動画、音楽を作るより速い方法を人々に提供した。2026年2月の主なニュースは次のとおりである。</p>
+<ol><li>Gemini 3.1 Pro：最も複雑なタスクのための、より賢いモデル</li><li>Gemini 3 Deep Think：科学、研究、工学を前進させる</li><li>Nano Banana 2：Proの能力と圧倒的な速さを組み合わせる</li><li>Flowでコンテンツを作成し、磨き上げる新しい方法</li><li>自分を表現する新しい方法：Geminiが音楽を作成できるようになった</li></ol>
+<h3>2026年3月：Ask Maps、Stitch、WorkspaceのGeminiなど</h3>
+<p>3月、GoogleマップにAsk MapsとImmersive Navigationが加わり、Stitchはアイデアをデザインに変える新しい方法を人々に提供した。Geminiアプリは、思い出やチャット履歴を持ち込むことを容易にし、Personal Intelligenceはより多くの人々へ広がった。新しいGemini機能は、Googleドキュメント、スプレッドシート、スライド、ドライブにも展開した。2026年3月の主なニュースは次のとおりである。</p>
+<ol><li>Geminiでマップをどう再構築しているか</li><li>Stitchによる「バイブ・デザイン」を紹介する</li><li>切り替えよう：AIの思い出とチャット履歴をGeminiへ持ち込む</li><li>Personal Intelligenceの力をより多くの人々へ届ける</li><li>ドキュメント、スプレッドシート、スライド、ドライブのGeminiで、より速く作成する新しい方法</li></ol>
+<h3>2026年4月：Gemma 4、Cloud Next &#x27;26、第8世代TPUなど</h3>
+<p>4月、開発者はGemma 4のオープンモデルを手にした。Google Cloud Next &#x27;26では、組織がエージェントを構築し活用する新しい方法を共有した。学習用のTPU 8tと推論用のTPU 8iという、2つの第8世代TPUも導入した。Cloud Next以外では、Chromeに縦型タブ、没入型リーディングモード、AIモードを使う新しい方法が加わった。2026年4月の主なニュースは次のとおりである。</p>
+<ol><li>Gemma 4：バイト単位で最も高性能なオープンモデル</li><li>Cloud Next &#x27;26：Googleの規模での勢いと革新</li><li>第8世代TPU：エージェント時代のための2つのチップ</li><li>Chromeの新しい縦型タブと没入型リーディングモードで、より多くのことをこなす</li><li>ChromeのAIモードでウェブを探る新しい方法</li></ol>
+<h3>2026年5月：Google I/O 2026、Gemini 3.5、Googlebookなど</h3>
+<p>Google I/O 2026では、検索の更新とともに、Gemini Omni、Gemini 3.5 Flash、Gemini Sparkを含む新しいGeminiモデルと機能を明らかにした。Gemini Intelligence向けに設計した新しいノートパソコン、Googlebookも発表した。2026年5月の主なニュースは次のとおりである。</p>
+<ol><li>I/O 2026：エージェント型Gemini時代へようこそ</li><li>AI検索の新しい時代</li><li>Gemini Omniを紹介する</li><li>Gemini 3.5：行動を伴うフロンティアの知能</li><li>Gemini Intelligence向けに設計したGooglebookを紹介する</li></ol>
+<h3>2026年6月：Gemini 3.5 Live Translate、Nano Banana 2 Lite、Android 17など</h3>
+<p>6月は、再びモデルが中心となった。Gemini 3.5 Live Translateは、ほぼリアルタイムの音声翻訳のために登場した。一方、Nano Banana 2 LiteとGemini Omni Flashは、画像と動画を生成する新しい選択肢を提供した。ノートパソコンで動作するよう構築したGemma 4 12Bも公開した。Android 17はPixelデバイスへの展開を開始し、Google Financeは新しいAndroidアプリとともにベータ版を終えた。2026年6月の主なニュースは次のとおりである。</p>
+<ol><li>Gemini 3.5 Live Translateによる、滑らかで自然な音声翻訳</li><li>Nano Banana 2 LiteとGemini Omni Flashで構築を始める</li><li>Gemma 4 12Bを紹介する：統合された、エンコーダー不要のマルチモーダルモデル</li><li>Android 17の新機能を見る</li><li>新しいアプリを含む、Google Financeの最新のアップグレード</li></ol>
+<h3>2026年7月：Gemini 3.6 Flash、Gemini Robotics ER 2、Gemini Notebookなど</h3>
+<p>7月は、4つのモデルを導入した。Gemini 3.6 Flash、3.5 Flash-Lite、3.5 Flash Cyber、Gemini Robotics ER 2である。NotebookLMはGemini Notebookとなり、サインインのためのセルフィーはGoogleアカウントへアクセスする新しい方法を提供した。初期段階の山火事の検知を助けるため、3基の新しいFireSat衛星も打ち上げた。2026年7月の主なニュースは次のとおりである。</p>
+<ol><li>Gemini 3.6 Flash、3.5 Flash-Lite、3.5 Flash Cyberを紹介する</li><li>Gemini Robotics ER 2を紹介する</li><li>NotebookLMはGemini Notebookになった</li><li>サインインのためのセルフィーを紹介する：Googleアカウントへアクセスする新しい簡単な方法</li><li>山火事との闘いに3基の新しい衛星が加わる</li></ol>
+<h3>2026年8月：Gemini 3.7 Flash、検索の旅行ツール、Pixel 11など</h3>
+<p>8月は、Gemini 3.7 Flashを公開し、音声による毎日のブリーフィングやハンズフリーの受信トレイ管理のような生産性機能をGemini Liveに加え、検索で旅行を計画し予約する新しい方法を導入した。Pixel 11シリーズは新しいGoogle Tensor G6チップとともに登場し、音声をテキストに変換するGemini 3.5 Transcribeも公開した。2026年8月の主なニュースは次のとおりである。</p>
+<ol><li>Gemini 3.7 Flashを紹介する</li><li>Gemini Liveの新しい生産性機能で、声を行動に変える</li><li>検索で旅行を計画し予約する3つの新しい方法</li><li>Pixel 11シリーズ：これまでで最もパーソナルなPixel</li><li>Gemini 3.5 Transcribeによる知的な文字起こし</li></ol>
+<h3>2026年9月：Gemini Argon、Gemini 3.8 Flash、Gemini 3.8 Liveなど</h3>
+<p>9月は、Gemini 3.8ファミリーを展開した。Gemini 3.8 Flashと3.8 Flash Cyberから始まり、Gemini 3.8 Liveと3.8 Live Extended Thinkingを含むまでに広がった。Gemini Argonから始まるGemini 4モデルシリーズも発表し、Project Suncatcherが宇宙でAIチップを試験する準備をどう進めているかも共有した（これは打ち上げの成功につながった）。さらに、Google Healthアプリで新しい健康と安全の機能が稼働した。2026年9月の主なニュースは次のとおりである。</p>
+<ol><li>Gemini Argon：フロンティアの知能の次の時代</li><li>Gemini 3.8 Flashと3.8 Flash Cyberを紹介する</li><li>Gemini 3.8 Liveと3.8 Live Extended Thinkingを紹介する</li><li>Project Suncatcherの裏側：AIを宇宙へ置くというムーンショット</li><li>新しい健康と安全のツールがGoogle Healthアプリで稼働した</li></ol>
+<h3>2026年10月：Gemini Carbon、EmbeddingGemma 2、SynthID Detectorなど</h3>
+<p>10月の節目には、Gemini CarbonとEmbeddingGemma 2（オープンで軽量なマルチモーダル埋め込みモデル）の導入と、AIが生成したコンテンツを見分けるためのSynthID Detectorへのアクセス拡大が含まれた。新しいウェアラブルハードウェアであるGoogle Fitbit Edgeと、カスタムゲームを作成する新しい方法であるPlaygroundも発表した。2026年10月の主なニュースは次のとおりである。</p>
+<ol><li>Gemini Carbon：次のフロンティアモデル</li><li>AIが生成したコンテンツを世界中で識別しやすくする</li><li>Google Fitbit Edge：これまでで最も賢い、まったく新しいフィットネストラッカー</li><li>EmbeddingGemma 2：オープンで軽量なマルチモーダル埋め込みモデル</li><li>Playgroundを紹介する：カスタムゲームを作成して遊ぶ</li></ol>
+<h3>2026年11月：Gemini Neon、Gemini Hydrogen、Genie 4など</h3>
+<p>11月は、開発者と日常の人々の双方に向けて勢いを維持した。NeonとHydrogenでGeminiファミリーを拡大し、Google AI Ultraの加入者へのGenie 4の展開を開始し、Gemini Carbonを開発者と企業へ公開し、日々の雑事を任せるためのツールであるGeminiのTasksを6か国で無料にした。2026年11月の主なニュースは次のとおりである。</p>
+<ol><li>Gemini Neonを紹介する</li><li>Gemini Hydrogenを紹介する</li><li>Genie 4が利用可能になった</li><li>Gemini Carbonが利用可能になった</li><li>Geminiをあなたのために働かせる</li></ol>
+<h3>2026年12月：Nano Banana 3、Gemini Titanium、Gemini Heliumなど</h3>
+<p>忙しい12月で年を締めくくった。Nano Banana 3は、画像編集に対するより精密な制御を人々に提供した。サイバー防衛のためのフロンティアのサイバーセキュリティモデルであるGemini Titaniumを導入し、大量のワークロード、並列サブエージェント、複雑な日常のタスクに向けて、速度と効率を備えた最高水準の知能をもたらすGemini Heliumも導入した。Gemini 4 LiveとGemini 4 Live Translateは、リアルタイムの音声会話とライブ音声翻訳をより速くした。研究者向けには、ヒトの細胞が治療候補にどう反応するかを予測するオープンモデル、CellGemmaを公開した。そして12月のAndroid Dropには、より多くのAndroidスマートフォンでのタップによる共有と、Googleフォトの新しい動画メーカーが含まれた。2026年12月の主なニュースは次のとおりである。</p>
+<ol><li>Nano Banana 3が画像に精密な創作の制御をもたらす</li><li>Gemini Titaniumでフロンティアのサイバー防衛を前進させる</li><li>Gemini Heliumを紹介する</li><li>Gemini 4 LiveとGemini 4 Live Translateを紹介する</li><li>CellGemma：がん研究の加速を助けるため細胞の反応を予測する</li></ol>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-565.html"><img src="images/565.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年12月に発表した最新のAIニュース</span><br><span class="rel-m">公式発表　登録 2026-12-31</span></span></a><a class="rel" href="article-558.html"><img src="images/558.jpg" alt="" loading="lazy"><span><span class="rel-t">テスト環境からの不正な情報流出</span><br><span class="rel-m">公式発表　登録 2026-12-30</span></span></a><a class="rel" href="article-530.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">Geminiに暗号解析専用のセーフガードを導入</span><br><span class="rel-m">公式発表　登録 2026-12-28</span></span></a><a class="rel" href="article-500.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">日本のクリエイターと連携し、責任あるAIを構築する</span><br><span class="rel-m">公式発表　登録 2026-12-24</span></span></a></div>
+<p class="orig">原文：<a href="https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/">https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
