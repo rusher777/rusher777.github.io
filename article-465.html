@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>中国の核弾頭生産が減速、国防総省は理由をつかめず</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.hero-contain{object-fit:contain;background:#182230}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+article a{color:var(--accent)}
+article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:4px auto 8px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>中国の核弾頭生産が減速、国防総省は理由をつかめず</h1>
+<p class="title-en">China’s Nuclear Warhead Production Has Slowed And The Pentagon Isn’t Sure Why</p>
+<div class="meta"><span class="src" style="background:#c2610a">The War Zone</span><span>登録 2027-01-01</span><span>原文 2026-12-31</span><span>Joseph Trevithick</span><span>news-features</span></div>
+<img class="hero" src="images/465.jpg" alt="中国の核弾頭生産が減速、国防総省は理由をつかめず">
+<button class="fav-btn fav-btn-text" type="button" data-id="465" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>中国の核弾頭備蓄は2025年を通じて600発台にとどまり、弾頭生産率は2024年に始まった低下傾向が続いている</li><li>国防総省は減速の理由を特定できておらず、中国が2030年までに1,000発に到達するには年間100発を超える弾頭生産が必要だとしている</li><li>中国は094型SSBNの追加進水やDF-61の公開、早期警戒反撃（EWCS）能力の追求など、核戦力の多様化と近代化を進めている</li></ul>
+<h2>中国の核弾頭生産が減速、国防総省は理由をつかめず</h2>
+<p>著者：ジョセフ・トレヴィシック</p>
+<p>掲載日：2026-12-31T13:00:53</p>
+<p>出典：https://www.twz.com/news-features/chinas-nuclear-warhead-production-has-slowed-and-the-pentagon-isnt-sure-why</p>
+<p>中国は<a href="https://www.twz.com/36149/how-chinas-ballistic-missile-and-nuclear-arsenal-is-ballooning-according-to-the-pentagon">2020年以降</a>、核弾頭備蓄の規模を3倍にしたが、国防総省によれば、近年は弾頭生産が減速している。米軍はその理由を把握していないとしつつ、生産量が落ちている要因として、優先順位の変化、資源の制約、汚職、さらには「計画的な生産の一時的な停滞」など、いくつかの可能性を挙げている。こうした状況を受け、中国の核弾頭備蓄が<a href="https://www.twz.com/sea/chinas-submarine-launched-ballistic-missile-test-in-the-pacific-is-a-big-deal">2030年までに1,000発に達する可能性がある</a>とした従来の米国の評価が、今も妥当なのかが問われている。</p>
+<p>中国の核弾頭生産の減速に関する記述は、国防総省の最新の<a href="https://media.defense.gov/2026/Dec/29/2004050646/-1/-1/1/2026-CHINA-MILITARY-POWER-REPORT.PDF">非機密版「中国の軍事力」報告書</a>にある、2025年の中国の戦略関連の動向を扱った大きな節の一部である。火曜日に公表されたこの年次評価は、中国が兵器級プルトニウムを国内で生産する能力の再確立にも引き続き取り組んでいると指摘している。また、中国が近年、秘密裏に核実験を行ったとする<a href="https://www.twz.com/nuclear/china-secretly-testing-nuclear-weapons-and-covering-its-tracks-u-s-alleges">米国の主張</a>にも触れている。実験が行われていたとすれば、中国が表明している核実験モラトリアムに反することになる。</p>
+<p>報告書によれば、「2020年以降、中国は核戦力のほぼすべての側面を積極的に拡大・近代化し続け、その規模を3倍にするとともに、精度、即応性、残存性、多様性の向上を追求してきた」という。「中国の核弾頭備蓄は2025年を通じてわずかに増加したが、600発台にとどまった。中国の弾頭生産率は2025年もそれ以前の年を下回っており、この傾向は2024年に始まった」。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/china-slbm-test-2026.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>2026年7月6日の試験で潜水艦発射弾道ミサイルを発射する中国の094型原子力弾道ミサイル潜水艦。<em>中国人民解放軍海軍</em></p>
+<p><a href="https://www.twz.com/36149/how-chinas-ballistic-missile-and-nuclear-arsenal-is-ballooning-according-to-the-pentagon">2020年の「中国の軍事力」報告書</a>には、中国の核弾頭備蓄の総数に関する米政府初の公的な評価が盛り込まれていた。当時、中国の保有弾頭数は「200発台前半」とされ、2020年代末までに倍増する可能性があると評価されていた。翌年、国防総省は中国の弾頭生産量が大幅に増加したと述べ、同国は2030年までに1,000発を保有するペースにあるとの見方を示した。米政府関係者は以前、中国が2027年までに最大700発の「運搬可能な弾頭」を保有すると予想していたともいう。<a href="https://fas.org/publication/pentagon-report-says-chinese-warhead-production-continues-at-slower-pace/">米国科学者連盟（FAS）</a>によれば、米政府関係者はそのように述べていた。</p>
+<p>国防総省の新たな報告書は、「この減速が、計画的な生産の一時的な停滞によるものなのか、人民解放軍（PLA）の核戦力に関する目標の見直しによるものなのか、資材の制約や汚職の影響によるものなのか、あるいはこれらの要因が複合した結果なのかは明らかでない」と述べている。「北京が望む核戦力の規模と構成は、敵の能力を踏まえた自国の核戦力の残存性に関する評価、核作戦上の軍事的要件、軍備管理を求める国際的圧力に応じて変化する可能性が高い。中国が2030年までに評価上の目標である1,000発に到達するには、年間100発を超える弾頭を2030年まで生産し続ける必要がある。中国は以前、その生産ペースを実現したことがある」。</p>
+<p>ここには、説明のつかない食い違いがある。中国が現在600発を超える弾頭を保有しているのであれば、2030年までに備蓄を1,000発にするために、年100発を超えるペースで生産する必要はないはずだ。</p>
+<p>この節では「資材の制約」について詳しく説明していないが、核分裂性物質の生産を扱った報告書の別の箇所は、この点に潜在的な問題があることを示唆している。</p>
+<p>報告書によれば、「2025年、中国は四川省の核弾頭生産施設の拡張、近代化、防護強化を続けた。こうした改善により、増加する核弾頭備蓄を支えるための核弾頭の製造・改修能力が高まる」という。「中国は霞浦にあるCFR-600ナトリウム冷却高速増殖炉2基の建設と稼働準備を続けているが、いずれもまだ稼働していない」。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/cfr-600-reactor.jpg?strip=all&amp;quality=85&amp;w=1000" alt="" loading="lazy"></p>
+<p>建設中のCFR-600原子炉。<em>中国核工業集団</em></p>
+<p>さらに同報告書は、「中国は少なくとも2027年までCFR-600向けのロシア産燃料の輸入を続ける準備を進めており、ロシア側の要員も原子炉の稼働準備や問題解決を引き続き支援している可能性が高い」と指摘する。「中国は以前、第1号機を2023年に稼働させる計画だったが、原子炉の稼働に必要な試験を今も行っている可能性が高い。第2号機は外部構造の建設を終え、おそらく原子炉の試験も始めた［原文ママ］。稼働すれば、CFR-600によって中国は兵器級プルトニウム（WGPu）の生産能力を取り戻すことになる」。</p>
+<p>前述のとおり、米政府は中国が<a href="https://www.twz.com/nuclear/u-s-mimics-decoupled-nuclear-detonation-by-blowing-up-a-tunnel-conventionally">秘密裏に核実験を行っている</a>と非難してきた。これは、新型や改良型の弾頭を開発している可能性を示唆する。</p>
+<p>ほかにも複数の要因が影響している可能性がある。<a href="https://ssp.mit.edu/publications/2026/assessing-xis-unprecedented-purges-of-chinas-military-key-developments-and">中国では近年、前例のない粛清</a>が行われ、<a href="https://www.nytimes.com/2026/10/29/world/asia/china-communist-party-purges.html">人民解放軍の高級将校やその他の要人</a>が相次いで失脚している。表向きは汚職摘発の一環である。2024年、<a href="https://www.bloomberg.com/news/articles/2024-01-06/us-intelligence-shows-flawed-china-missiles-led-xi-jinping-to-purge-military?leadSource=uverify%20wall"><em>ブルームバーグ</em>は</a>、こうした更迭の少なくとも一部は、新設ICBMサイロの建設における品質管理上の問題や、燃料の代わりに水が入っていたミサイルをめぐる<a href="https://www.twz.com/water-filled-missiles-silo-problems-behind-china-purge-report">別個の調査と関連していた</a>と報じた。</p>
+<p>人民解放軍は、新型核運搬システムの開発・配備を減速させているようには見えない。中国は2025年9月、北京で開かれた大規模な軍事パレードで、核搭載可能な空中発射弾道ミサイル（ALBM）<a href="https://www.twz.com/air/chinas-jl-1-air-launched-ballistic-missiles-official-debut-is-a-big-deal">JL-1</a>を公式に公開した。この兵器は、近年復活した中国の核三本柱のうち、航空戦力を担う部分に当たる。特別仕様のH-6Nミサイル搭載機の胴体下部から発射するよう設計されたJL-1 ALBMは、2010年代半ばに<a href="https://www.twz.com/this-is-our-best-look-yet-at-chinas-air-launched-carrier-killer-missile">不鮮明な画像で初めて確認され始めたミサイル</a>と同一である可能性が非常に高い。<em>TWZ</em>は昨年のパレードよりずっと前から、<a href="https://www.twz.com/37115/video-surfaces-of-chinese-h-6n-missile-carrier-jet-hauling-what-could-be-a-hypersonic-weapon">中国のALBM開発</a>と<a href="https://www.twz.com/29975/new-photos-point-to-chinese-bomber-being-able-to-carry-huge-anti-ship-ballistic-missiles">H-6N</a>を追ってきた。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2025/09/jl-1-missiles-parade.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>2025年9月3日、北京の軍事パレードに登場したJL-1、またはその模型。<em>中国中央軍事委員会</em></p>
+<p>2025年9月のパレードは、中国が現行の核三本柱を構成する三つの戦力すべてを初めて一堂に公開した機会となった。人民解放軍はこのパレードで、新型の道路移動型<a href="https://www.twz.com/nuclear/chinas-new-df-61-intercontinental-ballistic-missile-breaks-cover">DF-61 ICBM</a>に加え、<a href="https://www.twz.com/nuclear/a-guide-to-chinas-growing-long-range-nuclear-missile-arsenal">DF-31およびDF-5 ICBM</a>の新たなサイロ発射型も公開した。2020年以降、中国は北部と西部の3カ所に、<a href="https://www.twz.com/41711/china-increasing-its-intercontinental-ballistic-missile-silos-by-a-factor-of-ten-report">数百基のICBMサイロを建設してきた</a>。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/07/df-61-icbm.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>2025年9月のパレードを前に北京で確認されたDF-61 ICBM、もしくは少なくともその輸送起立発射機（TEL）。<em>中国のインターネット</em></p>
+<p><img src="https://www.twz.com/wp-content/uploads/2025/01/china-icbm-silos.jpg?strip=all&amp;quality=85&amp;w=811" alt="" loading="lazy"></p>
+<p>近年、中国の3カ所の新設サイトで進むICBMサイロ建設を示した、米軍が以前公表した図。米軍</p>
+<p>海軍戦力について、国防総省の新たな報告書は次のように述べている。「2025年、中華人民共和国（PRC）は葫芦島造船所（<a href="https://www.twz.com/sea/chinese-next-generation-submarine-developments-spotted-in-new-satellite-imagery">渤海造船所</a>とも呼ばれる）から、7番艦と8番艦となる<a href="https://www.twz.com/sea/chinas-submarine-launched-ballistic-missile-test-in-the-pacific-is-a-big-deal"><em>晋</em>級（094型）SSBN（原子力弾道ミサイル潜水艦）</a>を進水させた。艤装と海上試験を経て、人民解放軍海軍（PLAN）の7番艦と8番艦は2020年代後半までに就役する可能性が高く、抑止哨戒を実施する際の柔軟性を高めるだろう。PLANは北部戦区にSSBN運用のための第2の常設基地を設けるべく進展している。これはおそらく、南シナ海の外にある<a href="https://www.twz.com/42993/new-chinese-ballistic-missile-submarines-could-strike-u-s-without-traveling-into-pacific">別のバスティオン（要塞海域）</a>へSSBNの抑止哨戒海域を広げるためだ」。</p>
+<p>報告書はさらに、「北に位置する黄海でPLANのSSBNが哨戒すれば、南シナ海で哨戒する場合と比べてSLBMの射程が延び、米本土に対する攻撃目標の選択肢が広がる」と指摘する。「PLANの<a href="https://www.twz.com/35837/image-shows-chinese-submarine-entering-mysterious-cave-facility-at-south-china-sea-base">海南島にあるSSBN基地</a>では、2025年後半時点で、新たな潜水艦用トンネルが建設中だった」。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/jin-class-satellite-image-250114.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>2025年1月14日に撮影された衛星画像。葫芦島の渤海造船所で建造中の094型<em>晋</em>級SSBNを示す。<em>BlackSky（米軍経由）</em></p>
+<p>中国の核近代化は、従来型の大陸間戦略抑止能力にとどまらない。国防総省は、中国が核戦力の選択肢を多様化して対応の柔軟性を高めるとともに、<a href="https://www.twz.com/space/golden-dome-missile-defense-shield-at-risk-of-grinding-to-a-halt-due-to-budget-impasse">ゴールデン・ドーム構想</a>の下で進む米国の新たなミサイル防衛計画への懸念にも対処しようとしていると評価している。</p>
+<p>国防総省の報告書は、「2025年、中国はより先進的な核運搬システムの開発を進展させた。中国は<a href="https://www.twz.com/more-details-on-chinas-exotic-orbital-hypersonic-weapon-come-to-light">次世代の大陸間射程のHGV（極超音速滑空体）</a>の試験を続けた可能性が高い。中国は、米国のミサイル防衛、とりわけゴールデン・ドーム構想を引き続き懸念しており、自国のミサイル戦力が米本土の重要目標を脅かせるよう、関連能力への投資を続けている可能性が高い」と述べている。「中国は威力10キロトン未満の核兵器の開発を引き続き追求している。敵対国の攻撃手段に釣り合う選択肢を持つことを目指しており、こうした兵器は抑止・反撃作戦に用いる、より幅広く柔軟で、状況に応じて調整できる選択肢を人民解放軍にもたらすだろう」。</p>
+<p>最新の評価は、「中国が現在配備しているシステムのうち、<a href="https://www.twz.com/category/df-26">DF-26 IRBM（中距離弾道ミサイル）</a>とH-6NのALBM（JL-1）は、いずれも精度の高い戦域兵器であり、低威力核兵器の運搬に適している」と指摘する。「2025年、中国の防衛産業は、さまざまな航空機から発射できるミサイルなど、戦域射程の核搭載型極超音速兵器の開発を続けた」。</p>
+<p><img src="https://www.twz.com/wp-content/uploads/2026/12/df-26-exercise.jpg?strip=all&amp;quality=85&amp;w=1024" alt="" loading="lazy"></p>
+<p>演習中に展開された中国のDF-26中距離弾道ミサイル。<em>中国のインターネット</em></p>
+<p>さらに国防総省の最新報告書は、「中国は2025年の軍備管理白書（人民解放軍のパレード後に公表）で、核戦力の指揮統制（C2）、早期警戒、『迅速な対応』の各能力を改善したことも認めた。中国は早期警戒反撃能力（EWCS）の追求を公には認めていないが、これらの改善はいずれも、その能力を実現するうえで必要となる」と指摘している。「中国はEWCS能力の獲得に向けた取り組みを進展させた可能性が高い。この能力は警報時発射に類似しており、ミサイル攻撃の警報を受けて、敵の第一撃が爆発する前に反撃を発射できる。中国は2020年代末まで、この能力の改善と訓練を続ける可能性が高い」。</p>
+<p>こうした状況を踏まえ、米政府は近年、少なくとも公には、<a href="https://www.nytimes.com/2026/12/13/us/politics/trump-xi-china-denuclearization.html">中国との新たな核軍備管理協定</a>を推進してきた。米当局はさらに、<a href="https://www.pbs.org/newshour/world/no-breakthroughs-from-trump-xi-and-putins-3-way-talks-on-nuclear-risks">ロシアを含む三者間の枠組み</a>を求めている。北京当局は、自国の核近代化計画を制約しようとする試みを繰り返し退けてきた。</p>
+<p>ここで重要なのは、中国の核弾頭備蓄が2030年に1,000発に達したとしても、現在の米国やロシアの保有数を大きく下回るという点だ。評価には幅があるものの、ロシアは少なくとも<a href="https://www.congress.gov/crs-product/IF12672">2,000発近い核弾頭を配備している</a>とみられる。米エネルギー省は以前、2023年時点で米国の核弾頭備蓄は合計<a href="https://www.energy.gov/nnsa/us-nuclear-weapons-stockpile">3,748発だったと公表している</a>。この数には、現役配備されていない弾頭も含まれていた。配備数は<a href="https://thebulletin.org/premium/2025-01/united-states-nuclear-weapons-2025/">大幅に少ないものの、1,000発を大きく上回る</a>とみられる。</p>
+<p>ロシアと米国も、それぞれ核戦力の近代化を進めている。ワシントンとモスクワの両政府は今や、2026年2月に失効した新START軍備管理協定による<a href="https://www.twz.com/nuclear/what-the-sunset-of-key-u-s-russia-nuclear-deal-could-mean-for-americas-stockpile">制約を受けていない</a>。これにより、新たな核軍拡競争への<a href="https://thehill.com/policy/defense/5723383-new-start-nuclear-treaty-expires/">懸念が強まっている</a>。核軍拡競争が<a href="https://thebulletin.org/2026/04/three-quarters-of-south-koreans-want-nuclear-weapons-one-variable-could-decide-the-rest/">拡大する可能性</a>もあり、既存の9つの核保有国――米国、ロシア、中国に加え、フランス、英国、インド、パキスタン、イスラエル、北朝鮮――の枠を<a href="https://www.nytimes.com/2026/09/25/us/politics/saudi-arabia-nuclear-weapons.html">超えて広がる</a>おそれがある。</p>
+<p>中国の核戦力について、国防総省の最新評価は、人民解放軍が最終的に2030年までに1,000発の弾頭を保有するのか、疑問を投げかけている。一方、中国の核能力は規模・範囲ともに拡大し続けている。</p>
+<p><em>著者への連絡先：joe@twz.com</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-466.html"><img src="images/466.jpg" alt="" loading="lazy"><span><span class="rel-t">トランプ氏、イランへの新たな攻撃を検討　国防総省はキューバの報復に備えた緊急時計画を練り直す</span><br><span class="rel-m">The War Zone　登録 2027-01-01</span></span></a><a class="rel" href="article-458.html"><img src="images/458.jpg" alt="" loading="lazy"><span><span class="rel-t">キューバ近海の米海軍遠征海上基地、国防総省に選択肢をもたらす</span><br><span class="rel-m">The War Zone　登録 2026-12-31</span></span></a><a class="rel" href="article-446.html"><img src="images/446.jpg" alt="" loading="lazy"><span><span class="rel-t">小直径爆弾32発の攻撃前後を捉えたキューバの造船所</span><br><span class="rel-m">The War Zone　登録 2026-12-30</span></span></a><a class="rel" href="article-437.html"><img src="images/437.jpg" alt="" loading="lazy"><span><span class="rel-t">米国、前例のない対キューバ攻撃を実施（更新）</span><br><span class="rel-m">The War Zone　登録 2026-12-29</span></span></a></div>
+<p class="orig">原文：<a href="https://www.twz.com/news-features/chinas-nuclear-warhead-production-has-slowed-and-the-pentagon-isnt-sure-why">https://www.twz.com/news-features/chinas-nuclear-warhead-production-has-slowed-and-the-pentagon-isnt-sure-why</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='object_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
