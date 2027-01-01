@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AIの墓場：存続できなかったプロジェクトとスタートアップの継続リスト</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>AIの墓場：存続できなかったプロジェクトとスタートアップの継続リスト</h1>
+<p class="title-en">The AI graveyard: a running list of projects and startups that didn&#x27;t make it</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2027-01-01</span><span>原文 2026-12-31</span><span>Lauren Forristal</span><span>AI</span></div>
+<img class="hero" src="images/568.jpg" alt="AIの墓場：存続できなかったプロジェクトとスタートアップの継続リスト">
+<button class="fav-btn fav-btn-text" type="button" data-id="568" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>企業の42％がAIの取り組みの大半を実運用前に断念しており、資金不足、技術的課題、競争、規模拡大の難しさ、需要の弱さが理由に挙がる</li><li>Character.aiは2026年10月に破産を申請し、消費者向けプラットフォームは3,200万ドル超で売却されることになった</li><li>OpenAI、Google、Microsoftなど大手も、ChatGPT AtlasやOpal、Recallなど野心的なAI製品の終了や見直しを迫られた</li><li>Mem、Rocket、Anything、Sitchなど、資金調達に成功したスタートアップでも持続可能な事業を築けず終了する事例が相次いだ</li></ul>
+<p>一部の人工知能（AI）スタートアップにとって、厳しい1年だった。10月には、チャットボットプラットフォームのCharacter.aiが創業からわずか5年で破産を申請した。それ以降、OpenAIが支援するメモアプリのMemが1月に終了すると発表した。バイブコーディングのスタートアップRocketは12月31日にサービスを終了し、競合のAnythingはAIアプリビルダーを取りやめ、AIマッチングアプリのSitchは年末の終了を計画している。</p>
+<p>Google、Microsoft、OpenAIといった巨大テック企業でさえ、野心的なAIへの賭けの一部を断念したり、見直したりせざるを得なかった。S&amp;Pグローバル・マーケット・インテリジェンスの2025年の報告書によると、企業の42％はAIの取り組みの大半を、実運用に至る前に断念している。理由はさまざまだ。資金不足、技術的な課題、競争、規模拡大の難しさ、あるいは単に利用者の需要の弱さである。</p>
+<p>その結果、AIの墓場は広がり続けている。以下では、終了した、方向転換した、あるいは期待を大きく下回った、注目すべきAI製品、スタートアップ、発表、賭けの一部を紹介する。これは失敗作の成績表というよりも、こうした試みが業界の他の企業に何を教えてくれるか（そう願いたい）の記録として見てほしい。</p>
+<h2>Anything</h2>
+<p>バイブコーディングのスタートアップAnythingは2026年12月、AIを活用したアプリビルダーの提供を終了すると発表した。評価額1億ドルで1,100万ドルを調達してから、わずか1年余り後のことだった。同スタートアップは2025年、Anything.comのドメイン取得にも200万ドルを投じていた。</p>
+<p>同社はまた、2026年8月に発表したAIエージェント構築プラットフォーム「Skydive」の現行版も終了する。なお、これはOpenAIの新しいAIコンピューターインターフェースで、同じくSkydiveと呼ばれるものとは混同しないでほしい。Anythingの両サービスは2027年1月4日にオフラインになる予定である。Anythingは、この決定の理由も、今後の計画の詳細も明らかにしていない。</p>
+<h2>Rocket</h2>
+<p>LovableやReplitと競合していたインドのバイブコーディングのスタートアップRocketは2026年11月、2026年12月末でサービスを終了すると発表した。</p>
+<p>この決定は、共同創業者で最高経営責任者（CEO）のビシャル・ビラニ氏が深刻な健康状態に見舞われた後、投資家が予定していた資金調達ラウンドから撤退したことを受けたものだ。その時点で、同スタートアップに残された資金繰りの余裕は数カ月しかなかったと、広報担当者はTechCrunchに語った。</p>
+<h2>Mem</h2>
+<p>OpenAIスタートアップファンドの最初の4件の投資先の一つであるMemは、AIを活用したメモアプリだった。利用者がメモを整理し、すべてをフォルダーに分類しなくても情報を探せるよう支援した。同スタートアップは2022年までに2,900万ドルを調達し、その時点で評価額は1億1,000万ドルだった。</p>
+<p>製品や料金体系でさまざまな手法を試したものの、Memは持続可能な事業を築くことができなかった。同スタートアップは2026年11月、2027年1月15日にサービスを終了すると発表した。</p>
+<h2>Google Opal</h2>
+<p>Googleは2025年7月、OpalをGoogle Labsの実験的なバイブコーディングアプリとして発表した。利用者は自然言語とビジュアルエディターを使って、AIを活用したミニアプリを構築、共有、リミックスできた。</p>
+<p>Googleは2026年11月17日にOpalを終了した。実験から得た知見をGeminiのSkills機能に取り入れた後のことだった。利用者が作成したプロンプトはGoogleドライブのアカウントに残ったが、ミニアプリはこの日以降、動作しなくなった。</p>
+<h2>Sitch</h2>
+<p>2024年後半に登場したSitchは、AIがオンラインデーティングを改善できることに賭けていた。利用者がプロフィールを次々に眺めて選ぶ方式ではなく、このアプリはAIの仲介者を導入した。利用者の性格や好みを学習し、候補となる相手を提案する仕組みだ。</p>
+<p>同スタートアップは、アンドリーセン・ホロウィッツやM13などの投資家から900万ドルを調達したと報じられ、米国の5都市に展開し、利用者は3万5,000人を超えたと報告していた。しかし2026年12月、Sitchは利用者に対し、年末でサービスを終了すると知らせた。</p>
+<h2>OpenAIの度重なるつまずき</h2>
+<p>最大手の企業も無縁ではない。世界で最も価値の高い非上場企業の一つであるOpenAIにも、独自の犠牲や失敗があった。比較的最近の例の一つが、ChatGPTをより広範な「スーパーアプリ」に変えようとした試みだ。7月9日、OpenAIはアプリを更新し、「Chat」「Codex」「Work」という別々のモードを含む複数の体験を統合した。一方で、従来の慣れ親しんだ版は「ChatGPT Classic」と改名した。</p>
+<p>この再設計はすぐに、新しいインターフェースが分かりにくく煩雑だと感じた利用者から批判を集めた。OpenAIはその後まもなく変更を撤回し、慣れ親しんだChatGPTのインターフェースを復活させた。</p>
+<p>12月、OpenAIは再びインターフェースを変更した。ChatとWorkを一つの対話型の体験に統合し、Codexはデスクトップアプリで独立したままにした。同社はまた、2027年1月30日にChatGPT Classicを終了する計画である。</p>
+<p>これは、OpenAIがすべてを一つの屋根の下に集めようとした唯一の試みではなかった。同社は複数の独立したアプリも終了し、その機能をChatGPTに直接統合してきた。この戦略は、最初の再設計よりもうまくいっている。独立したAI搭載ウェブブラウザーであるChatGPT Atlasは、1年足らずで2026年8月9日に終了し、最も有用な機能はChatGPTに吸収された。</p>
+<p>同社は、利用者に代わってウェブを閲覧しタスクを完了できるAIエージェント「Operator」でも同じことをした。またOpenAIは、画像生成をChatGPTに直接組み込む動きを強め、公式のDALL-E GPTを2026年8月30日に終了した。同社はすでに5月、DALL-E 2とDALL-E 3へのアプリケーションプログラミングインターフェース（API）アクセスを終了していた。</p>
+<p>動画共有プラットフォームのSoraも忘れてはならない。高い運用コストと利用者定着の課題に苦しんだ。OpenAIは2026年3月にその終了を発表し、アプリとウェブサイトは4月26日に終了し、続いてAPIは9月24日に終了した。</p>
+<p>より最近では、OpenAIはAgent Builderも終了した。これは、2025年10月にAgentKitの一部として発表した、AIエージェントのワークフローを作成するためのビジュアルツールだ。Agent Builderと同社のEvals製品は2026年11月30日に終了した。OpenAIは開発者に対し、代わりにAgentsソフトウェア開発キット（SDK）とChatGPT Workspace Agentsを使うよう案内した。</p>
+<h2>AppleのSiri AI</h2>
+<p>Appleが2024年にApple Intelligenceを発表した際、改良されたSiriは目玉機能の一つだった。その売り文句は、文脈を理解し、アプリを横断して何が起きているかを把握し、タスクを効果的にこなせるSiriを約束するものだった。</p>
+<p>しかしAppleは、新しいSiriのリリースを繰り返し延期した。エンジニアリング上の問題やバグなど、さまざまな理由を挙げた。この遅れは最終的に、iPhone 16のAI機能に関するAppleの宣伝の仕方をめぐる主張についての、2億5,000万ドルの和解の一因となった。</p>
+<p>Siri AIはようやく昨年7月、iOS 27のベータ版に登場し、新しいAI搭載版は9月にまず英語圏の利用者向けに展開された。Appleは10月と12月に再び対応言語を拡大し、対応言語の総数は10になった。</p>
+<h2>Character.ai</h2>
+<p>元Googleの研究者であるノーム・シャジール氏とダニエル・デ・フレイタス氏によって2021年に設立されたCharacter.aiは、消費者向けAIアプリだった。有名人や架空のキャラクターをモデルにしたものも多い、カスタマイズ可能なボットと会話できた。2023年には評価額10億ドルで1億5,000万ドルを調達した。ところが翌年、Googleはその技術のライセンス供与を受け、創業者たちを自社の陣営に呼び戻すために、報じられるところでは27億ドルを支払い、スタートアップは創業者なしで存続することになった。</p>
+<p>Character.aiは長年にわたり、多くのトラブルに直面してきた。チャットボットが10代の自殺や自傷行為の一因になったと主張して家族が提訴し、ディズニーはキャラクターの無断使用をめぐって停止通告書を送った。Character.aiは昨年末、18歳未満の利用者による自由形式のチャットを禁止し、2026年初めにはGoogleとともに、複数の訴訟の和解に合意した。</p>
+<p>しかし、それだけでは不十分だった。同社は10月初めに破産を申請し、法務、規制、運営上の逆風を理由に挙げた。12月、Character.aiは裁判所の承認を得て、消費者向けプラットフォームをSmirks and Pangs Acquisition LLCに売却することになった。取引額は3,200万ドルを超える。また裁判所は、ディズニーとの別の2,000万ドルの取引も承認した。ディズニーは、Character.aiの知的財産の一部について非独占的で永続的なライセンスと、一定の法的請求権を受け取る。</p>
+<p>アプリは新しい所有者の下で運営を続けるが、18歳未満の利用者のアカウントとそれに関連するデータは買い手に移転しない。同社は、これらの取引が2026年12月31日ごろに完了すると見込んでいる。</p>
+<h2>Relay</h2>
+<p>Zapierの代替として構築された、AIを活用したワークフロー自動化ツールRelayは、2026年8月に無料利用者向けのサービスを終了し、続いて9月に有料顧客向けも終了した。創業者でCEOのジェイコブ・バンク氏を含む同社の一部の従業員は、GoogleのChromeチームに加わった。</p>
+<p>この製品は、利用者がAIエージェントを使ってメールやタスクのワークフローを自動化できるようにした。しかし、OpenAIやGoogle、その他の大規模プラットフォームが同様の自動化機能を自社ツールに直接組み込むようになると、創業5年のRelayは、独立した製品として存在する理由を維持するのに苦しんだ。</p>
+<h2>Ollie</h2>
+<p>Ollieは2026年6月、プライバシーコンプライアンス基準であるSOC 2を取得した、最初の主流のAIアシスタントの一つとして登場した。</p>
+<p>他の家族向けエージェントと同様に、Ollieの背景にある考え方は、家族はすでに必要な情報を持っているが、それが学校からの連絡、カレンダー、タスクリスト、グループチャットに散らばっている、というものだった。Ollieはそれらを一つにまとめ、同期し続けることを目指した。カレンダー、メール、リマインダー、タスク、その他の家庭の詳細を把握し、関連する情報をテキストで利用者に届けた。</p>
+<p>しかし、このアプリは非常によくある課題に直面した。MuseやInstinctといった大手についていくことだ。共同創業者でCEOのビル・レノン氏は、目立てなかったこと、成長できなかったこと、十分な資本を調達できなかったことなどの困難を挙げ、11月6日にアプリを終了すると明らかにした。</p>
+<h2>MicrosoftのRecall</h2>
+<p>2024年の開発者会議Buildで発表されたMicrosoftのRecall機能は、Windowsパソコン向けのAIを活用した「写真のような記憶」として売り出された。利用者が何をしていたかを定期的にスクリーンショットで記録し、後から自分のデジタル履歴を検索できるようにするものだ。</p>
+<p>予想通り、この発表はプライバシーとセキュリティをめぐる即座の反発を引き起こした。批判者は、Recallがパスワード、プライベートなメッセージ、財務情報、その他の活動を含む、極めて機微な情報の検索可能なアーカイブを作りかねないと主張した。Microsoftはこの機能をほぼ1年延期し、セキュリティとプライバシー保護を見直す時間を確保した。</p>
+<p>再設計の後も、論争は消えていない。2026年4月、あるサイバーセキュリティ研究者が、Recallが記録したデータを抽出して表示できるツールを構築し、Microsoftが根本的な問題を実際に修正したのかについて新たな疑問を投げかけた。Microsoftは、この問題をセキュリティの脆弱性とは見なしていないと述べた。</p>
+<h2>Notion Mail</h2>
+<p>Notion Mailは2025年4月に、利用者の受信箱の整理と自動化を支援するために設計された、AIに重点を置いたメール製品として登場した。しかし同社は、利用者が代わりに別々のAIエージェントを使ってメール受信箱を処理していることに気づいた。その結果、Notion Mailは2026年9月に終了した。</p>
+<h2>Humane AI Pin</h2>
+<p>Humane AI Pinは、おそらくAIハードウェアで最もよく知られた失敗の一つだ。従来のスマートフォンではなくウェアラブルデバイスを通じてAI機能を提供するよう設計され、Humaneは投資家から2億3,000万ドルを調達し、大きな注目を集めた。</p>
+<p>しかし製品は性能面で大いに苦戦し、Humaneがバッテリーの発火リスクの可能性があるとして充電ケースの使用中止を顧客に警告したことで、状況は悪化した。Humaneはその後、2025年2月にAI Pin事業を終了し、同社の資産の大半はHPに1億1,600万ドルで取得された。</p>
+<h2>Rabbit R1</h2>
+<p>Rabbit R1は、もう一つの大いに話題になったAIデバイスだった。2024年1月のCESで発表されたこのAIコンパニオンは、所有者に代わってタスクを実行するよう設計されていた。Rabbitは、発売直後に10万台を販売したと述べた。</p>
+<p>しかし、好調な初期販売は、それが優れた製品であることを意味しなかった。初期のレビューでは、このデバイスは未完成で、性能が不安定であり、便利な連携機能の数も限られていると評された。</p>
+<p>とはいえ、同社は諦めていない。R1の更新を続け、エージェント的なタスクを実行できるコンピューターコントローラーとして位置づけている。2026年1月には、バイブコーディングのために作られた携帯型デバイスの創造を目指す「Project Cyberdeck」と呼ばれる新しいハードウェアプロジェクトも発表した。</p>
+<h2>Huxe</h2>
+<p>Huxeは、GoogleのNotebookLMの元開発者たちが構築したAI音声アプリで、文章で書かれた情報を、会話形式のポッドキャストのような音声に変換した。</p>
+<p>大規模プラットフォームが既存の大きな聴衆に向けて同様の体験を提供し始めたため、同社は2026年5月に終了した。Huxeは終了の理由を明らかにしなかったが、この発表は、Spotifyが同様のAIを活用したポッドキャスト機能を発表した直後のことだった。</p>
+<h2>Yupp</h2>
+<p>Yuppは興味深いAI製品だった。何百ものAIモデルの応答を並べて比較できる無料のプレイグラウンドだ。利用者は応答に投票し、プラットフォームを通じて暗号資産を獲得することもできた。</p>
+<p>最盛期には、このプラットフォームではOpenAI、Google、Anthropicなどの企業のモデルを含め、800を超えるモデルをテストできた。しかし創業者たちによると、Yuppは存続できるほど強いプロダクトマーケットフィットを決して達成できなかった。このプラットフォームは2026年3月に終了した。</p>
+<h2>Figgs AI</h2>
+<p>Figgs AIは2023年から2025年初めまで運営され、利用者がロールプレイやストーリーテリングのためにカスタマイズ可能なAIキャラクターを作成し、交流できるようにした。このプラットフォームは100万人を超える利用者を集めたと報じられたが、開発者たちは、サービスを無料で維持することが持続できないほど高くつくようになったと述べ、終了した。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-569.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">SpaceX、Grok 5をベータ版で公開</span><br><span class="rel-m">The Verge　登録 2027-01-01</span></span></a><a class="rel" href="article-570.html"><img src="images/570.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年最大のパワー・プレイ（電力争奪）</span><br><span class="rel-m">The Verge　登録 2027-01-01</span></span></a><a class="rel" href="article-567.html"><img src="images/567.jpg" alt="" loading="lazy"><span><span class="rel-t">AIが生み出す数学は、専門家にも奇妙に映る</span><br><span class="rel-m">TechCrunch　登録 2027-01-01</span></span></a><a class="rel" href="article-560.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">AIの文章がまた文学賞を獲得――それも8件</span><br><span class="rel-m">The Verge　登録 2026-12-31</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/">https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
