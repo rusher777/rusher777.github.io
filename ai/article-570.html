@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2026年最大のパワー・プレイ（電力争奪）</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2026年最大のパワー・プレイ（電力争奪）</h1>
+<p class="title-en">2026’s biggest power play</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2027-01-01</span><span>原文 2026-12-31</span><span>Justine Calma</span><span>AI</span></div>
+<img class="hero" src="images/570.jpg" alt="2026年最大のパワー・プレイ（電力争奪）">
+<button class="fav-btn fav-btn-text" type="button" data-id="570" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Metaのルイジアナ州データセンター計画は270億ドルから500億ドルへ拡大し、Entergyのガス火力発電所計画は3基から10基に増えた。ピーク時の電力需要はニューオーリンズ市の4倍に上る</li><li>GoogleはIntersectを買収してエネルギー開発業者を自ら抱え、Constellation Energyと組んで6カ所11基の原子炉を近代化し、今後5年で890メガワットの原子力容量を追加する計画である</li><li>データセンター専用のメーター裏（behind-the-meter）ガス火力発電所の建設計画は11月時点で130件と、4月から76パーセント増えた</li><li>Metaは温暖化ガス排出が前年比45パーセント増えたと報告し、ネットゼロ達成時期を「再評価」していると述べた。Google、Microsoft、Amazonも排出増を報告している</li><li>コーネル大学の研究では、データセンターが引き起こしたインフラ費用のうち自ら負担したのは平均で約38パーセントにとどまり、家庭がデータセンター部門を補助する形になっている</li><li>中間選挙ではデータセンター開発を制限する住民投票が数十件可決され、超党派の許可改革法はデータセンターにより多くのインフラ費用負担を求めた</li></ul>
+<p>年初の時点では、ルイジアナ州の農村部にMetaが新設する人工知能（AI）データセンターは、ニューオーリンズ市が1年間に使う電力の3倍を消費すると見込まれていた。地元の電力会社Entergyは、この270億ドルのプロジェクトの電力需要に応えるため、新しいガス火力発電所を3基建設する計画だった。これらの計画だけでも、追加需要が電気料金を引き上げるのではないかという懸念を引き起こすには十分だった。何世代にもわたってその土地に暮らし、農地を耕してきた家族の静かな暮らしを、建設が乱すことへの懸念もあった。「とても不安です」。近隣の住民の一人は2月、The Vergeにそう語った。「これから来る変化が想像できません」。だが、その言葉は早計だった。それ以来、このプロジェクトは膨れ上がった。データセンターの計画規模が500億ドルへ拡大し、ニューオーリンズのピーク時の電力需要の4倍を必要とするようになったため、Entergyは今やガス火力発電所を10基新設する計画である。「これから来る変化が想像できません」。これは、生成AIが米国内で巨大データセンターの建設を推し進める中で、今年起きている変化を象徴している。テクノロジー企業はパワー・ブローカー（電力の仲介者・実力者）となり、供給先であるはずのデータセンターそのものよりも長持ちするかもしれない新しいエネルギーインフラの整備を促している。自社の気候目標とAIへの野心をどう両立させるかに苦心した末、これらの巨大テクノロジー企業は、確保できるあらゆる電源にお金を投じている。再エネプロジェクトの推進力となり、原子力エネルギーの復活を後押しする一方で、米国の化石燃料への依存を同時に深めている。一部のデータセンター開発業者は、敷地内で発電する手法に頼り、AIデータセンターに供給するためだけに作られた一種の「影の送電網（シャドー・グリッド）」を構築している。テクノロジー企業は本質的に、今やエネルギー企業である。ウッド・マッケンジーのグローバル統合エネルギー調査ディレクター、デビッド・ブラウンはそう言う。「もはや電力の買い手ではないのです」。テクノロジー企業は、電力の使用量が膨大であるため、以前からエネルギー情勢に影響力を及ぼしてきた。気候変動との闘いが2020年代の初め頃に注目を集めるようになって以来、Meta、Google、Amazon、Microsoftなどの企業は、排出量ネットゼロ、あるいはネットネガティブ（排出より除去が多い状態）に到達する公約を掲げてきた。そのために、これらの企業は再エネの企業購入者として最大級の存在となった。テクノロジー業界は近年、新しい原子力技術を開発する取り組みにも資金を出してきた。しかし、次世代の原子炉――より安く建設できるよう小型化・モジュール化を目指して設計されたもの――が商業的に成り立つようになるのは、おそらくまだ何年も先である。その間、テクノロジー企業は、閉鎖された原子炉を復活させたり、既存の原子炉を拡張したりしている。たとえばGoogleは2025年、嵐で損傷を受けて2020年に閉鎖された原子力発電所を復活させる計画を発表した。今年、同社は原子力発電所の運営会社Constellation Energyと協力し、イリノイ州、ペンシルベニア州、ニュージャージー州の6カ所にある11基の原子炉を近代化すると述べた。各拠点の改良により、今後5年間で合計890メガワットの原子力容量が追加される見込みである。両社によれば、これは新しい大型原子炉1基、あるいは小型モジュール炉3基が生産しうる電力とほぼ同じ量である。ブラウンは、データセンター向けのエネルギーインフラを開発する企業IntersectをGoogleが買収したことを、テクノロジー企業がエネルギー生産者になる上での大きな転換点として挙げる。GoogleとIntersectは2024年、米国各地に工業団地を開発するパートナーシップを初めて発表した。Intersectは、Googleのデータセンターと併設されるクリーンエネルギープロジェクトを開発し、所有し、運営することになっていた。買収によりGoogleは仲介者を排除し、エネルギーインフラを自ら所有し運営するようになる。「彼らは今、開発業者を所有しています……自社のポートフォリオの中に建設リスクを抱えています。燃料と技術のリスクも抱えています。つまり現時点では、エネルギー企業が直面するのと同じ（財務）リスクの多くに直面しているのです」とブラウンは言う。Intersectはデータセンター向けの電力を「メーターの裏側（behind the meter）」で発電する。つまり、電子をまず送電網に送るのではなく、施設に直接つなぐのである。これは米国で起きているもう一つの大きな変化である。データセンター開発業者は、自らのためだけに作られた新しいエネルギーインフラによる、正真正銘の影の送電網を構築している。敷地内で発電するのは、データセンターの電力需要ですでに逼迫している送電網に過大な負担をかけすぎないための戦略だと、業界は言う。業界団体Data Center Coalitionは最近、加盟企業に自らの電力を「建設するか、持ち込むか、購入するか（build, bring, or buy）」を求める基準を設けた。この業界団体には、Amazon Web Services、Google、Microsoft、Meta、Anthropic、OpenAI、CoreWeaveのほか、データセンターを建設したりスペースを借り受けたりする企業が含まれる。メーターの裏側で建設すれば、送電網への接続に何年もかかる待ち時間を回避することもできる。米国では、新しい発電プロジェクトを送電網に接続するのに最大で7年かかることがある。また、こうした施設の多くが集中するバージニア州では、データセンターを送電網に接続するのに最良でも4年以上かかる可能性がある。擁護団体Environmental Integrity Project（EIP）の最近の報告書は、11月の時点で、米国でデータセンター専用のメーター裏ガス火力発電所を建設する提案が合計130件あることを確認した。これは4月の時点で計画中だった件数より76パーセント多かった。EIPによれば、それら130基のガス火力発電所は、米国の全世帯に1年間供給できる量を上回る電力を発電する能力を持つことになる。メーター裏プロジェクトが、歴史的に米国のガス需要のごく一部を占めてきたにすぎないことを考えれば、大規模な整備である。稼働開始を急ぐあまり、一部のデータセンター開発業者は、より場当たり的な方法で送電網から離れている。SpaceXは、テネシー州メンフィスにAI訓練用スーパーコンピューター「Colossus」をわずか122日で建設したと自慢している。「24カ月かかると言われていました。私たちはプロジェクトを自分たちで進め、あらゆる要件に疑問を投げかけ、不要なものを取り除き、4カ月で終えました」。SpaceXはColossusのウェブページでそう述べている。同社は数十基のガスタービンを自ら設置した。これにより、適切な許可なくタービンを稼働させて大気浄化法に違反したとの申し立てを巡り、法的争いが引き起こされた。4月には、全米黒人地位向上協会（NAACP）が、Grokの訓練に使われる第2のColossusデータセンターについても、同様の申し立てで同社を訴えた。12月に発表されたマサチューセッツ工科大学（MIT）の研究者による研究では、Colossus 2に電力を供給するガスタービンが、衛星で検出できるほど大きな、スモッグの原因となる窒素酸化物（NOx）の噴煙を発生させていたことが分かった。科学者がデータセンターの排出を宇宙から観測したのは初めてである。排出は、素早く稼働を開始する手段として、データセンターがトレーラー搭載型タービン――その多くは汚染防止装置を備えていない――で運転を始めた後に急増した。NAACPは、それらのタービンを合わせると、この施設はメンフィス都市圏で最大級のNOx汚染の産業排出源の一つとなり、近くの住宅や学校に健康リスクをもたらしていると主張している。これは、米国の電力部門の多くが頼っているタイプのガス発電ではない。代わりに、AI企業は、電力消費の変動に合わせて素早く出力を上げ下げでき、より効率の高いタービンよりも確保しやすいタービンや、転用されたジェットエンジンさえ使っている。これは、グラフィックス処理装置（GPU）のエネルギー消費が、他の電源が追いつけるよりも速く急増・急落するAIモデルの訓練に役立つ。しかし、これは汚染の多いガス技術である。米国の大規模電力会社の発電所の多くが、廃熱を活用するためにガスタービンと蒸気タービンの両方を組み合わせているのと比べ、効率が低いためである。電力を大量に消費するチャットボットやAIエージェントのおかげで、多くの企業は気候目標を後退させている。Metaは11月、AIを優先する中で、排出量ネットゼロに到達する時期を「再評価」していると述べた。同社は、気候汚染が前年比で45パーセント増加したと報告した。Google、Microsoft、Amazonも、二酸化炭素排出量の増加を報告している。</p>
+<h2>AIがガスで動き続ければ、汚染は勢いよく戻ってくる</h2>
+<p>テクノロジー企業の二酸化炭素排出量にとどまらず、環境擁護者は、エネルギー企業がガスインフラをさらに整備するにつれて、再エネが何年も勢いを得てきた後に、化石燃料への依存がさらに固定化されることを懸念している。米国エネルギー情報局（EIA）のデータを用いた環境防衛基金（Environmental Defense Fund）の分析によれば、米国のエネルギープロジェクト計画の中で新しい化石燃料インフラが占める割合は、2024年には全ての新規容量のわずか5パーセントだったものが、2026年第2四半期には30パーセントへ上昇した。化石燃料は、2030年に稼働を開始する新しい電力容量の最大70パーセントを占める可能性がある。これは2010年代初頭以来なかったことである。国内最大のガス生産州であるテキサス州でさえ、データセンターの汚染は大きな問題になっている。同州は、米国で計画中の新しいデータセンター容量も最も多い。計画中のプロジェクトが全て送電網に接続されれば、今後わずか5年間で、20年分の大気質改善の成果を帳消しにするほどの汚染が生まれる可能性がある。ヒューストン先端研究センターが10月に発表した報告書はそう指摘する。AIがガスで動き続ければ、汚染は勢いよく戻ってくる。新しいエネルギーインフラを急いで建設することの、もう一つの痛みを伴う副作用として、電気料金の上昇がある。費用の配分方法に関する時代遅れの方針のため、電力会社は通常、主としてデータセンターへの供給に奔走している場合であっても、その新しいインフラを建設する費用を他の消費者全体に分散させている。データセンターは、米国の主要な4つの送電網全体で、自らが引き起こしたインフラ費用のうち平均で約38パーセントしか支払っていなかった。11月に学術誌Nature Energyに発表された研究で、コーネル大学の研究者らがそう明らかにした。つまり、データセンター業界は、2025年に自らの需要に応えるために必要だった82億5000万ドルのうち、約31億2000万ドルしか支払っていなかったのである。その結果、データセンターは卸売電力価格を引き上げ、農村部や低所得の住民に、割に合わないほど高い公共料金の請求を負わせたと、研究者らは明らかにした。「結局のところ、家庭がデータセンター部門を補助しているのです」。研究の著者の一人で、コーネル大学ダッフィールド工学部のエネルギーシステム工学教授であるフェンチー・ヨウ（Fengqi You）はThe Vergeにそう語る。「私たちは、より良い、より公平な費用配分の仕組みを必要としています。データセンターに、自らが責任を負うエネルギーインフラの費用を支払わせる必要があります。現時点では、彼らはそうしていないからです」。来年には、それが変わり始めるかもしれない。</p>
+<h2>家庭がデータセンター部門を補助している</h2>
+<p>請求額の上昇に直面し――さらには汚染や騒音、その他の迷惑にも直面し――有権者は中間選挙でデータセンターへの反対に結束した。データセンター開発を制限する住民投票は、数十件が可決された。中間選挙の後、超党派の議員らは、データセンターにインフラ費用をより多く支払うことを義務付ける許可改革法案を可決することにも成功した（もっとも、同法案は開発業者がそもそもこうした施設を建設することを容易にもしている）。データセンターにエネルギー使用に関するより多くの情報の共有を求めるカリフォルニア州の新しい法律も、2027年に施行される。データセンターに対する大きな変化はテキサス州で起きた。同州では、民主党の次期知事ジーナ・ヒノホサが、データセンターの一時停止（モラトリアム）を掲げて選挙戦を行った。消費者擁護団体Public Citizenは、約1年前からテキサス州でデータセンターを懸念するグループとの会合を始めた。「こうしたコミュニティの数、会合に現れる人々の数、そして彼らが闘っている施設の数――それはまさに前例のないもので、私たちがこれまで見たことのないものでした」。同団体のテキサス州ディレクター、エイドリアン・シェリーはThe Vergeにそう語る。「兆しは明らかでした」。確実に共和党支持（レッド）であるテキサス州の農村部では、データセンターを巡る闘いは、何世代にもわたって土地を耕してきた農民が暮らすコミュニティにとって、生き方を守るための闘いとなった。「彼らには本物のコミュニティがあります……そして今、データセンターが進出する中で、それを失いつつあるのです」。テキサス・データセンター反対連合を共同設立したミリアム・コブは、選挙日前にThe Vergeにそう語った。データセンタープロジェクトは、データセンター以上のものであることを、連合のメンバーはすぐに知った。それは、所有地を横切る新しい送電線、煤（すす）を吐き出すうるさいガスタービン、あるいは農村の景色の中で目障りだと一部の人が見る風力タービンや太陽光パネルを伴う。AIの物理的な足跡は、一つひとつのデータセンターを通じて、米国の姿を作り替えつつある。</p>
+<p>（訳注：原題の「power play」は、電力（power）を巡る駆け引きと、権力闘争（power play）の両義を掛けたものである。）</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-569.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">SpaceX、Grok 5をベータ版で公開</span><br><span class="rel-m">The Verge　登録 2027-01-01</span></span></a><a class="rel" href="article-568.html"><img src="images/568.jpg" alt="" loading="lazy"><span><span class="rel-t">AIの墓場：存続できなかったプロジェクトとスタートアップの継続リスト</span><br><span class="rel-m">TechCrunch　登録 2027-01-01</span></span></a><a class="rel" href="article-567.html"><img src="images/567.jpg" alt="" loading="lazy"><span><span class="rel-t">AIが生み出す数学は、専門家にも奇妙に映る</span><br><span class="rel-m">TechCrunch　登録 2027-01-01</span></span></a><a class="rel" href="article-560.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">AIの文章がまた文学賞を獲得――それも8件</span><br><span class="rel-m">The Verge　登録 2026-12-31</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids">https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
