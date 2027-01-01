@@ -69,6 +69,24 @@ article p img{display:block;max-width:100%;height:auto;border-radius:8px;margin:
 .orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
 footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
 @media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}header.site h1{font-size:40px}main{padding:18px 12px 40px}h2.date{margin:22px 0 10px}a.card{flex-direction:row;gap:12px;padding:12px 40px 12px 12px;margin:0 0 10px}a.card .card-body{flex:1}.card-media{width:108px;aspect-ratio:4/3;border-radius:6px}.card-media .card-ph{min-height:0;font-size:10px;padding:6px;letter-spacing:.08em}a.card h3{font-size:16px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}a.card .meta{font-size:12px;margin-bottom:6px;gap:6px}a.card p{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-btn{top:8px;right:8px;font-size:19px}a.rel img,a.rel .rel-ph{width:84px;height:56px}}
+.layout{display:flex;gap:26px;align-items:flex-start}
+.sidebar{flex:none;width:224px;position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+.sidebar h2{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:2px 6px 10px}
+.topic-list{display:flex;flex-direction:column;gap:2px}
+.topic-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:none;border:none;border-radius:8px;padding:8px 10px;font-size:14.5px;line-height:1.5;color:var(--ink);cursor:pointer;text-align:left;font-family:inherit}
+.topic-btn:hover{background:#eef3f9}
+.topic-btn.on{background:var(--accent);color:#fff;font-weight:700}
+.topic-btn .cnt{font-size:12px;color:var(--muted);background:#eef1f5;border-radius:999px;padding:1px 8px;flex:none}
+.topic-btn.on .cnt{background:rgba(255,255,255,.25);color:#fff}
+.content{flex:1;min-width:0}
+#result-count{font-size:13.5px;color:var(--muted);margin:26px 0 10px;text-align:center}
+.pager{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+.pager button{background:var(--card);border:1px solid var(--line);border-radius:8px;min-width:40px;padding:8px 12px;font-size:14.5px;line-height:1.4;cursor:pointer;color:var(--ink);font-family:inherit}
+.pager button:hover{border-color:var(--accent);color:var(--accent)}
+.pager button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .ellipsis{color:var(--muted);padding:0 2px}
+@media (max-width:900px){.layout{flex-direction:column;gap:14px}.sidebar{position:static;width:auto;align-self:stretch;padding:10px}.sidebar h2{margin:0 4px 8px}.topic-list{flex-direction:row;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.topic-btn{width:auto;flex:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}.topic-btn.on{border-color:var(--accent)}}
 </style>
 </head>
 <body>
@@ -114,6 +132,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <script>
 (function(){
   var KEY='object_favorites_v1';
+  var PAGE_SIZE=24;
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
   function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
   function paint(){
@@ -129,13 +148,63 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
     document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
   }
   var filterOn=false;
-  function applyFilter(){
-    var favs=load();
+  var topicFilter=null;
+  var currentPage=1;
+  function matchesTopic(card){
+    if(topicFilter===null){return true;}
+    return card.getAttribute('data-topic-primary')===topicFilter||card.getAttribute('data-topic-secondary')===topicFilter;
+  }
+  function visibleCards(){
+    var favs=load(),list=[];
     document.querySelectorAll('a.card').forEach(function(card){
       var btn=card.querySelector('.fav-btn');
-      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
-      card.style.display=show?'':'none';
+      var favOk=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      if(favOk&&matchesTopic(card)){list.push(card);}
     });
+    return list;
+  }
+  function scrollToList(){
+    var t=document.getElementById('list-top');
+    if(t){t.scrollIntoView();}
+  }
+  function renderPager(pages){
+    var nav=document.getElementById('pager');
+    if(!nav){return;}
+    nav.innerHTML='';
+    if(pages<=1){return;}
+    function addBtn(label,target,cls,disabled){
+      var b=document.createElement('button');
+      b.type='button';b.textContent=label;
+      if(cls){b.className=cls;}
+      if(disabled){b.disabled=true;}
+      else{b.addEventListener('click',function(){currentPage=target;applyFilter();scrollToList();});}
+      nav.appendChild(b);
+    }
+    function addEllipsis(){
+      var s=document.createElement('span');
+      s.className='ellipsis';s.textContent='…';
+      nav.appendChild(s);
+    }
+    addBtn('← 前へ',currentPage-1,'',currentPage<=1);
+    var nums=[],i;
+    for(i=1;i<=pages;i++){
+      if(i===1||i===pages||Math.abs(i-currentPage)<=2){nums.push(i);}
+    }
+    var prev=0;
+    nums.forEach(function(n){
+      if(prev&&n-prev>1){addEllipsis();}
+      addBtn(String(n),n,n===currentPage?'on':'',false);
+      prev=n;
+    });
+    addBtn('次へ →',currentPage+1,'',currentPage>=pages);
+  }
+  function applyFilter(){
+    var list=visibleCards();
+    var pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
+    if(currentPage>pages){currentPage=pages;}
+    var start=(currentPage-1)*PAGE_SIZE,end=Math.min(start+PAGE_SIZE,list.length),i;
+    document.querySelectorAll('a.card').forEach(function(card){card.style.display='none';});
+    for(i=start;i<end;i++){list[i].style.display='';}
     document.querySelectorAll('h2.date').forEach(function(h){
       var el=h.nextElementSibling,any=false;
       while(el&&!el.classList.contains('date')){
@@ -145,7 +214,10 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
       h.style.display=any?'':'none';
     });
     var empty=document.getElementById('fav-empty');
-    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+    if(empty){empty.style.display=(filterOn&&load().length===0)?'':'none';}
+    var info=document.getElementById('result-count');
+    if(info){info.textContent=list.length?('全'+list.length+'件中 '+(start+1)+'〜'+end+'件を表示（'+currentPage+' / '+pages+' ページ）'):'';}
+    renderPager(pages);
   }
   document.querySelectorAll('.fav-btn').forEach(function(b){
     b.addEventListener('click',function(e){
@@ -156,8 +228,17 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
     });
   });
   var fb=document.getElementById('fav-filter');
-  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);currentPage=1;applyFilter();});}
+  document.querySelectorAll('.topic-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-topic');
+      topicFilter=(v==='all')?null:v;
+      document.querySelectorAll('.topic-btn').forEach(function(x){x.classList.toggle('on',x===b);});
+      currentPage=1;applyFilter();scrollToList();
+    });
+  });
   paint();
+  applyFilter();
 })();
 </script>
 </body>
