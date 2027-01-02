@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>ゲーム開発の次世代</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>ゲーム開発の次世代</h1>
+<p class="title-en">The next generation of game development</p>
+<div class="meta"><span class="src" style="background:#555f6e">公式発表</span><span>登録 2027-01-02</span><span>原文 2026-12-21</span><span>OpenAI</span><span>OpenAI</span></div>
+<img class="hero" src="images/577.jpg" alt="ゲーム開発の次世代">
+<button class="fav-btn fav-btn-text" type="button" data-id="577" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>GPT-AdaはVoyagerプログラムで最初に提供されるモデルで、現実感のある完全に編集可能な3D世界を作り、アーティストに精密な制御を委ねる</li><li>『CRITTERZ』のゲーム化では、映画の映像とコンセプトアートから主人公Skyeと島を再現し、約2週間でプロトタイプを制作した</li><li>『Bite Size Town』では、木製のアヒルの破壊素材を通常1週間規模の作業から4時間で作成し、同水準の細部を約600個の物体に展開した</li><li>UnityのFelix Thé氏、Epic GamesのDaniel Vogel氏ら外部の専門家・製作者が、空間推論の飛躍や試せるアイデアの拡大を評価している</li></ul>
+<p>ゲームを作るのにかかる時間とコストは、どのアイデアを試し、どの機能を開発するかをしばしば決める。最新のAIモデルがあれば、ゲーム開発者はより短い時間でより多くのアイデアを試し、より野心的なプロジェクトに取り組み、ゲームを面白くする要素の磨き込みにより多くの時間を割ける。</p>
+<p>OpenAIは「OpenAI Voyager」を通じて、一部の企業と研究機関に最も先進的なAI能力への早期アクセスを提供している。同プログラムで最初に提供するモデル「GPT-Ada」は、ますます現実感のある、完全に編集可能な3次元（3D）世界を作ることができる。そうした世界を作る技術的な作業の多くを引き受ける一方で、キャラクターの動き方から部屋に光が落ちる様子まで、あらゆる点についてアーティストに精密な制御を委ねる。</p>
+<p>これらの能力がゲーム開発者やアニメーションスタジオにとって何を意味するかを探るため、OpenAIはGPT-Adaを使って2本のゲームを作った。</p>
+<p>Native ForeignとAmersiaの映画製作者たちとともに、制作中のアニメーション映画『CRITTERZ』の世界を、遊べるゲームに変えた。制作中の映像とコンセプトアートを使い、GPT-Adaは映画のキャラクターと環境を再現し、新しい場面でアニメーションさせた。</p>
+<p>OpenAIの小規模なチームは、Epic Gamesの専門家の知見を生かし、Unreal Engineでオリジナルのゲームをゼロから作った。GPT-Adaを使い、チームは数十件のプロトタイプを試し、プレイヤーが個別にモデル化された数百個の物体を壊せる世界を作った。</p>
+<p>ゲームスタジオにとって、プロトタイピングが速くなれば、開発者はアイデアを並行して探る創作の自由をより大きく得られる。映画製作者にとっては、物語が進化するにつれて互いに影響し合う形で、映画と並行してゲームを開発することが現実的に可能になるかもしれない。</p>
+<p>2週間で2本のゲームを作るなかで学んだことを紹介する。</p>
+<h2>アニメーションに命を吹き込み、ゲームにする</h2>
+<p>（注：『CRITTERZ』のゲームは研究プレビューである。性能は環境によって異なり、すべての端末で動作するとは限らない。ファイルサイズは約1.8ギガバイトである。原記事の案内文は「Mac版をダウンロード」「Windows版をダウンロード」である。）</p>
+<p>アニメーション短編『CRITTERZ』を手がけたスタジオNative Foreignは現在、Amersiaと長編アニメーションを開発している。映画製作者たちとの協力のもと、OpenAIの小規模なチームは、制作中の映像とコンセプトアートを使い、GPT-Adaで映画の島をUnreal Engine内に再現した。</p>
+<p>アニメーション映画をゲーム化するには、プレイヤーがあらゆる角度から探索できる世界と、映画製作者がアニメーション化したことのない場面にも反応できるキャラクターを作る必要がある。動画理解、3Dモデリング、アニメーションにおけるGPT-Adaの進歩が、原作映画の視覚様式と個性を保ちながらこれを可能にした。</p>
+<h3>Skyeと島</h3>
+<p>プレイヤーが、映画の主人公Skyeを最初の一歩からすぐにそれと分かるようにしたかった。</p>
+<p>映画のクリップと2次元（2D）のコンセプトアートを与えられると、GPT-AdaはSkyeの動きのタイミングと身ぶりの微妙なニュアンスを特定した。その理解を使い、外見と動きを決める形状、テクスチャ、素材、アニメーションを生成して、操作可能な3Dキャラクターを作った。</p>
+<p>GPT-Adaはその動きをもとに、映画に登場したことのない場面でもSkyeをアニメーションできた。たとえばSkyeが池から上がるとき、画面上の動きと合った仕方で体をブルブルと震わせ、水を振り払う。</p>
+<p>アーティストがSkyeの表情をより細かく制御できるようにするため、Codexを使って「Character Studio」という専用ツールを作った。アーティストはSkyeの眉、まぶた、口を個別に調整し、同じ表情の異なる版を試すことができた。</p>
+<p>GPT-Adaは島の地形と、プレイヤーがそれと関わる仕組みも構築した。</p>
+<p>山の尾根を彫り、曲がりくねった木の根を形作り、小道沿いにシダを散らした。地形のメッシュとテクスチャ、Skyeが通ると草がなびくシェーダー、湖面で波紋のように揺れる反射を作った。速度によって風と重力が飛行にどう影響するかも考慮し、Skyeのグライダーの物理挙動を決める演算も実装した。</p>
+<p>GPT-Adaがこれらの異なる分野を並行してこなせるため、チームは島が形になる途中でもゲームプレイを試すことができた。地形を磨きながら、Skyeがその中をどう動き、環境がSkyeにどう反応するかも試せた。</p>
+<h3>島をゲームに変える</h3>
+<p>キャラクターと世界がそろうと、物語に取りかかった。メインミッションを通じて、Skyeは滝の裏の壊れた足場を進み、クモの洞窟を抜け、根の壁をよじ登らなければならない。</p>
+<p>Codex内のGPT-Adaを使い、もう一つの専用ツールを作った。このツールでは、Skyeの冒険を3Dマップ上に描ける。キャラクターを配置し、台詞を書き、ある挑戦から次の挑戦への経路を示すこともできる。モデルはそれらの指示を、遊べるミッションに変えた。マップと付随する詳細を与えてから1時間後には、そのクエストを実際にプレイしていた。</p>
+<p>OpenAIの小規模なチームは、映画製作者たちと協力し、約2週間でゲームのプロトタイプを作った。映画スタジオにとって、これは新しい可能性を示唆する。映画が完成した後に初めてゲーム化するのではなく、映画と並行してゲームを開発し、キャラクター、物語、世界が進化するにつれて両プロジェクトが互いに影響し合う形である。</p>
+<h2>Unreal Engineでオリジナルゲームを作る</h2>
+<p>2番目のプロジェクトでは、Epic Gamesが開発したリアルタイム3Dソフトウェア「Unreal Engine 5.9」で、小規模なチームがゼロからゲームを作る作業を、GPT-Adaがどこまで進められるかを見たかった。</p>
+<p>大作ゲームを指すAAAゲーム開発の技術的・創作的な課題をよりよく理解するため、Epicのチームに協力を求めた。アート、テクニカルデザイン、ゲームプレイ、ライティング、物理演算、レンダリングの各分野の専門家が、それらの課題への取り組み方と、すでに仕事のどのような場面でAIを使っているかを共有した。学んだことは、ゲーム開発におけるモデルの能力向上に役立った。</p>
+<h3>ゲームの着想</h3>
+<p>始めた時点では、物語もキャラクターも、ジャンルさえ頭になかった。最初の1週間をゲームジャム（短期間でゲームを作るイベント）として扱い、アイデアをスケッチし、「ChatGPT Images 2.6」で初期のコンセプトアートを作った。</p>
+<p>以前なら、ブレインストーミングで有望なアイデアが2つ出た場合、面白く遊べるかどうかが分かるまでに、片方のプロトタイプ作りに数週間を費やすこともあった。Codex内のGPT-Adaがあれば、両方の初期版を1日の午後のうちにプレイできた。</p>
+<p>数十件のプロトタイプを試した末にたどり着いたのが、『Bite Size Town』というゲームである。プレイヤーはホチキスとして始める。木製のリンゴに一口かじりつけるほど小さい体から、探索してきた家が顎の間に収まるほど大きく成長していく。</p>
+<p>（注：『Bite Size Town』は研究プレビューである。性能は環境によって異なり、すべての端末で動作するとは限らない。Windows 11およびmacOS 14以降での動作が見込まれる。原記事の案内文は「Mac版をダウンロード」「Windows版をダウンロード」である。）</p>
+<h3>素材の作成、スケーリング、物理演算</h3>
+<p>『Bite Size Town』の中核的な課題は、プレイヤーが成長するにつれて、一口ごとの噛みつきを説得力のあるものにすることだった。そのためには、木片への小さな一口から家全体が真っ二つに割れるまで、異なる規模で壊れる数百個の物体が必要だった。</p>
+<p>下の例のヘルメットと木製のアヒルを取り上げる。この水準の細部を持つ物体を作るには、通常はアーティストが数日を要する。Codex内のGPT-Adaと作業し、4時間で作成とアニメーションを終えた。</p>
+<p>木製の物体がどう壊れるかをシミュレーションするため、GPT-Adaはその内部構造について推論しなければならなかった。各破片は、物体が壊れるまで見えない表面も含め、正しい形状、テクスチャ、素材特性を持つ必要がある。</p>
+<p>デザインの参考資料を与えられると、GPT-Adaはアヒルの3Dモデルと、より大きな塊16個、より小さな破片37個を作った。各部品のメッシュとテクスチャを生成し、それらを基礎となるジオメトリにどう適用するかを決め、自身の作業を点検して不整合を直した。</p>
+<p>GPT-Adaは、個別にモデル化された数十個の部品全体で木目が連続するよう配置し、ある破片で途切れた模様が次の破片で続くようにした。同じ破片の2つの表面で光の反射がどう異なるかも考慮した。部品が分かれていく様子を見ると、破片が同じ木の塊から生まれたように見えることが分かる。</p>
+<p>GPT-Adaは部品を「Geometry Collection」に組み立て、小さな破片を大きな塊にまとめ、Unreal Engineの「Chaos Physics」システムが物体の壊れ方をシミュレーションできるようにした。部品同士が現実らしく相互作用できるよう、効率的な衝突形状も作り、アヒルが噛みつく動きもアニメーションした。</p>
+<p>この水準の細部を持つ単一の素材を作るには、通常はアーティストが丸1週間を要することもある。Codex内のGPT-Adaにデザインの参考資料を与え、破壊パターンを磨くために一緒に作業した。4時間で、形状とテクスチャを作成し、Chaos Physics向けに入れ子構造のGeometry Collectionを設定し、アヒルをアニメーションした。その後、この水準の細部を、ゲーム内のそれぞれ独自の破壊パターンを持つ約600個の別の物体にももたらした。</p>
+<p>破壊は多くのゲームの中核要素だが、世界のあらゆる物体に細かな破壊パターンを作る作業には、従来は相当の時間と労力が必要だった。GPT-Adaにより、プレイヤーが周囲の世界のより多くの部分と関わり、それを作り変えられる環境を、開発者がより現実的に構築できるようになる。</p>
+<p>「シーンの構築は、ゲーム開発におけるAIの最大の課題の一つであり続けてきた。OpenAIの最新モデルは空間推論における大きな飛躍である。手続き的な3D生成やシーン配置から、細部を調整する編集まで、Unityにおけるゲーム開発に大きな進歩をもたらす。3Dシーンを中間コードとして表現することで、品質と一貫性を反復的に高めながら、世界を思い描いた通りの姿に形作ることが容易になる。クリエイターはUnityの空白のシーンから、都市規模に至るまで、一貫した3D空間をゼロから構築できる。アイデアを持つ誰もが、楽しい部分――ゲームをプレイし、何が機能するかを見て、それを自分のものにすること――に早くたどり着ける。」――Felix Thé、Unity、上級副社長（SVP）兼最高AI責任者（Chief AI Officer）、プロダクト＆テクノロジー担当</p>
+<p>「ゲーム開発は二度と同じものにはならない。この世代のモデルと作業することは、私たちにとって『徐々に、そしていきなり一斉に』という瞬間の一つだった。最も刺激的なのは、今や試せるアイデアの多さかもしれない。GPT-Adaにより、ゲーム開発の取り組みの幅を、これまで現実的でなかった形で広げられる。一人の開発者が、ゲームプレイの仕組みの複数の実装を並行して探ることができる。チーム全体が、大きく異なる創作の方向性を同時に探り、互いの実験から学び、最良のアイデアの上に積み上げることができる。そして翌日、すべてをもう一度繰り返せる。もはや突飛なアイデアなどない、という地点に近づいている。あるのは、まだ試していないアイデアだけである」――Daniel Vogel、Epic Games、最高執行責任者（COO）</p>
+<p>「『CRITTERZ』の世界を作るなかで、映画とゲームを同時に開発することは手の届かないことのように思えた。しかしOpenAIとこれらの最新モデルと作業することで、私たちはより大きなことを想像するようになった。映画とゲームが並んで進化し、それぞれが相手を深めるアイデアを刺激し合い、新しい素材を作るコストを単に2倍にすることなく、世界を広げていくことである」――James Richardson、Amersia最高経営責任者（CEO）、『CRITTERZ』プロデューサー</p>
+<p>「『CRITTERZ』のゲームが形になるのを見る思いがけない喜びの一つは、それが映画製作者としての私自身にどれほど刺激を与えたかである。キャラクターたちが新しい場面にいるのを見て、プレイヤーの視点から世界を探索することは、映画そのものに還元されるアイデアを生んできた。私たちが作った世界について新しいことを発見している。それは信じられないほど報いのある創作体験である」――Nik Kleverov、Native Foreign共同創設者、『CRITTERZ』監督</p>
+<h2>コンセプトアートからアニメーションするキャラクターへ</h2>
+<p>ゲーム開発は反復のプロセスである。最新のモデルがあれば、アーティストと開発者はキャラクターをコンセプトアートから3Dモデルへ進め、その動きを試し、アニメーションと視覚効果を磨くことができる。これらの工程を速く進められれば、クリエイターは創作のビジョンを実現する実験により多くの余地を得られる。</p>
+<p>以下では、GPT-Adaの推論に割く計算量（reasoning effort）を上げるにつれて、ゲーム素材の品質がどう向上するかを示す。自分でも試せるようプロンプトを掲載し、Unityコマンドラインインターフェース（Unity CLI）を使うUnity、Unreal Engine、Blenderで作られた例も含めた。</p>
+<h3>3Dキャラクター</h3>
+<p>3Dキャラクターを作るため、最新のモデルは参考資料と、2Dの参考資料を3Dモデルに変える指示を受け取る。（原記事では「フェレットの宇宙飛行士」「鍵を持つキツネ」「泡のコロニー」「空の守護者」の例が示されている。）</p>
+<h3>アニメーション</h3>
+<p>アニメーションについては、12時間のPersistent（長時間）実行で得られたGLB（glTFバイナリ）形式のファイルと、求めるアニメーションの簡単な説明を提供する。（例は「フェレットの宇宙飛行士」「鍵を持つキツネ」「泡のコロニー」「空の守護者」である。）</p>
+<h3>視覚効果</h3>
+<p>視覚効果のタスクには、アニメーション済みのGLBファイルと、作りたい効果の簡単な説明が与えられる。（例は「フェレットの宇宙飛行士」「鍵を持つキツネ」「泡のコロニー」「空の守護者」である。）</p>
+<p>最新のモデルは、ゲーム開発者と映画製作者が、以前なら費用や時間がかかりすぎて追求できなかった、より野心的なプロジェクトに取り組む助けになれる。</p>
+<p>スタジオでこれらのモデルをCodexで試したい場合は、OpenAI Voyagerへの関心登録をしてほしい。</p>
+<p>（訳注：原記事の対話型表示に含まれるプロンプト例のうち、テキストとして取得できた「フェレットの宇宙飛行士」の例を以下に付す。他のキャラクターのプロンプト例は原記事の対話型表示内にあり、テキストとして取得できなかった。）</p>
+<h3>付録：プロンプト例（フェレットの宇宙飛行士）</h3>
+<p>3Dキャラクター作成のプロンプト（実行時間12:00:04の例）：「参照キャラクターの3Dモデルを作成すること。素材と編集可能なリグを含む。／参考事項：特徴的な解剖学的構造と顔を保つこと。複数の角度から、参照の同一性、輪郭、解剖学的構造、比率、色、特徴的な細部に一致させること。3Dモデルは参照と見分けがつかないものにすること。／形状とメッシュの構築：連続した解剖学的構造には、つながった、きれいで、変形に適した表面を使うこと。別個の硬い部品には一貫した取り付けを行うこと。プリミティブの交差する山にしないこと。形状は輪郭と変形に資するものとし、過剰な目、隠れた形状、繰り返しの細部を避けること。髪・毛皮・羽毛は意図的に見え、書き出し後も保たれるものとし、恣意的な三角形のとげにしないこと。／UV、テクスチャ、素材：目立たない継ぎ目、一貫した密度と余白を持つきれいなUVを作ること。動く関節をまたぐ、強調表示された継ぎ目の境界、チェッカー模様の歪み、テクスチャのある継ぎ目を点検すること。編集可能なソースと書き出し可能な物理ベースレンダリング（PBR）／埋め込みテクスチャで、参照の素材に一致させること。制作素材における外見を保つこと。単に作成画面での見た目だけにしないこと。／批評、改善、回帰確認：参照と前後の書き出しを比較し、最大の視覚的欠陥を直すこと。実際の制作素材を複数の角度から、また動きの中で点検すること。GLBと、アニメーションしていない作成キャラクターの10秒間の周回動画を返すこと」</p>
+<p>アニメーション作成のプロンプト（実行時間12:00:19の例）：「参照された3Dキャラクターから始め、宇宙の微小重力の影響を受けた、待機（Idle）、歩行（Walk）、ジャンプ（Jump）、着地（Landing）のアニメーションを作成すること。その形状と比率に基づき、キャラクターに特徴的な重さと動きの感覚を与えること。プレイヤーが速度と方向を変えるにつれて、動作同士を自然につなぐこと。元のフェレットの宇宙飛行士（ferret_acrobat.glbとferret-coat.glb）、その素材、編集可能なリグ、名前の付いた別個のIdle、Walk、Jump、Landingのクリップを含むanimated.glbを返すこと。速度、方向、ジャンプの操作を持つ自己完結型でオフラインで遊べるデモ（demo.html）と、動作と遷移を示す20秒間のMP4（preview.mp4）を返すこと」</p>
+<p>視覚効果作成のプロンプト（実行時間12:00:08の例）：「提供されたアニメーション済みキャラクターに磁気ブーツの効果を加えること。／待機時：ブーツの溝に、かすかな青緑色の輝きを保つこと。／歩行時：接地した各足の下のデッキで、溝のパターンを短く光らせること。ブーツが持ち上がるにつれ、細い光の筋が数本、靴底とデッキの間に伸び、やがて切れて離れること。／ジャンプ時：両ブーツを順に解放すること。発光する小さな粒が数個、跳躍地点から漂い去り、フェレットが方向を変えても漂い続けること。ジャンプの中盤は静かにし、浮遊する姿勢と尾が動きを担うようにすること。／着地時：最初のブーツがデッキ全体に細い光の輪を送ること。2番目はより小さいパルスで接地し、スーツの青緑色の襟の光が待機状態に戻ること。各接地に、柔らかい磁気のクリック音を同期させること。@Soundを使って、各視覚効果を高める効果音を生成すること。音を聞き返し、効果に合うことを確認し、必要に応じて改善すること。音声付きで効果全体の動作を示すGLBとpreview.mp4を返すこと」</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-517.html"><img src="images/517.jpg" alt="" loading="lazy"><span><span class="rel-t">別の機械に捧げるソネット</span><br><span class="rel-m">公式発表　登録 2026-12-25</span></span></a><a class="rel" href="article-501.html"><img src="images/501.jpg" alt="" loading="lazy"><span><span class="rel-t">世界をアニメーション化する</span><br><span class="rel-m">公式発表　登録 2026-12-24</span></span></a><a class="rel" href="article-480.html"><div class="rel-ph" style="background:#555f6e">公式発表</div><span><span class="rel-t">OpenAIのセーフティケースへのアプローチに関する最新情報</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a><a class="rel" href="article-477.html"><img src="images/477.jpg" alt="" loading="lazy"><span><span class="rel-t">金融サービス向けの新しいChatGPT、GPT-6.3 Astraでさらに賢く</span><br><span class="rel-m">公式発表　登録 2026-12-23</span></span></a></div>
+<p class="orig">原文：<a href="https://openai.com/index/next-generation-game-development">https://openai.com/index/next-generation-game-development</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
