@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>2027年の新しいテクノロジー法を紹介する</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>2027年の新しいテクノロジー法を紹介する</h1>
+<p class="title-en">Meet the new tech laws of 2027</p>
+<div class="meta"><span class="src" style="background:#6c2bd9">The Verge</span><span>登録 2027-01-02</span><span>原文 2027-01-01</span><span>Lauren Feiner and Hayden Field</span><span>Tech policy / AI law</span></div>
+<img class="hero" src="images/576.jpg" alt="2027年の新しいテクノロジー法を紹介する">
+<button class="fav-btn fav-btn-text" type="button" data-id="576" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>カリフォルニア州ではAI透明化法の改正により、開示のないAIコンテンツをプラットフォームが掲載すること自体が禁止されるほか、データセンター関連7法案とDigital Age Assurance Actが施行された</li><li>ニューヨーク州のRAISE法はフロンティアAI開発者に安全枠組みの公表と重大事案の報告を求めるが、2026年3月の改正で対象が絞られ、罰金も引き下げられた</li><li>コロラド州のAI法改正、バージニア州の大口需要家向け料金区分、複数州の未成年向けAIチャットボット制限も施行された</li></ul>
+<p>カリフォルニアからニューヨークまで、新しいテクノロジー規則が施行されている。</p>
+<p>本日時点で、多くの州のAIとソーシャルメディアの利用者は、オンラインにおけるメンタルヘルス上の危険、エネルギー費用の上昇、開示されないAIディープフェイクなどを抑えることを目的とした新しい規則の下で生活している。法律には、子ども向けのアルゴリズム型ソーシャルメディアフィードの禁止、フロンティアAIモデル企業への透明性の要求、子どもと対話するAIチャットボットの方法への制限が含まれる。ニューヨーク州のアルゴリズム型フィードに関する新しいソーシャルメディア規則は1月25日に始まるが、このリストのその他の規則は1月1日に施行された。これらの規則は、一部の州でインターネットの仕組みを変える。そして全国的には、その効果を評価するためのデータポイントを提供することになる。</p>
+<h2>カリフォルニア州</h2>
+<h3>AB 2713とAB 853</h3>
+<p>この2つの法案はいずれも、カリフォルニア州AI透明化法を改正するものである。同法は現在、同州で事業を行う大規模なオンラインプラットフォームと生成AI企業に対し、AIで生成または改変された画像、動画、音声を検出するツールを提供するよう義務付けている。今回、その他の小さな変更に加えて、開示を含まないAIコンテンツをそれらのプラットフォームが掲載すること自体も禁止される（例えば、Facebookにディープフェイクへのラベル付けを行わせることになる）。</p>
+<h3>データセンターパッケージ</h3>
+<p>ギャビン・ニューサム知事は、主にデータセンターの影響に対処することを目的とした7つの法案のパッケージに署名した。これらの法律は総体として、データセンターのエネルギーと水の使用についてより高い透明性を求め、電力インフラの改修費用をデータセンター側に負担させ、司法手続きの迅速化（judicial streamlining）が認められる前に環境基準を満たすことを求める。</p>
+<h3>Digital Age Assurance Act</h3>
+<p>カリフォルニア州はインターネットに年齢制限を設けるが、その方法はいくつかの他の州とは異なる。Googleが支持したDigital Age Assurance Act（DAAA）は、AppleやGoogleのような基本ソフト（OS）提供者に対し、利用者にアカウントへの年齢入力を求め、利用者の年齢層についての信号をアプリに送り、年齢に適した機能として何を提供できるかを判断できるようにすることを求める。顔スキャンや政府発行の身分証明書のような、より厳格な年齢確認方法は求めない。この法律の実施は、10代向けにソーシャルメディアやその他のアプリへ年齢制限を設ける方法について、連邦レベルでの議論に影響を与える可能性がある。</p>
+<h2>ニューヨーク州</h2>
+<h3>Responsible AI Safety and Education Act</h3>
+<p>ニューヨーク州のResponsible AI Safety and Education Act（RAISE法）は、1年以上をかけて作られてきた画期的な法律である。多く議論されてきたこの法律は、フロンティアAIモデル開発者（OpenAI、Anthropic、Google、Metaなどを想定する）に対し、安全枠組みを策定・公表し、重大な安全事案を司法長官に報告するための透明性規則を策定・公表するよう求める。</p>
+<p>ただし、この法律は、2025年6月にニューヨーク州上院と州下院を通過したものから大幅に骨抜きにされている。数十人の保護者の抗議にもかかわらず、テクノロジー企業や大学の支持を受けて、キャシー・ホークル知事はAI業界にとって大幅に有利な版に署名した。2026年3月には法案がさらに改正され、「フロンティアモデル」の定義が狭められ、年間総収入が5億ドル以下のモデル開発者が免除された。また、ニューヨーク州司法長官が求めることができる民事制裁金も、初回の違反については100万ドル（当初の1,000万ドルから）、その後の違反については300万ドル（当初の3,000万ドルから）に引き下げられた。これは、カリフォルニア州のフロンティア人工知能透明化法（Transparency in Frontier Artificial Intelligence Act、TFAIA、旧称SB 53）の範囲に近づいている。</p>
+<h3>SAFE for Kids Act</h3>
+<p>18歳未満の利用者向けの「中毒性のあるフィード」を禁止するこの法律は、州司法長官室がその施行規則を作成したことを受け、1月25日に施行される。InstagramやTikTokのようなソーシャルメディアプラットフォームは、成人にアルゴリズムによる推薦や深夜の通知を提供するために、利用者の年齢を確認しなければならない。それは政府発行の身分証明書を求めることを意味する可能性があるが、プラットフォームは依然として、一定の精度基準を満たす少なくとも1つの代替手段を提供する必要がある。規則はまた、保護者が、子どもが18歳になる前に年齢制限のある機能を使うことについて同意を提供する方法を定め、プラットフォームが子ども自身によるコンテンツ検索を妨げることはできないことを明確にしている。</p>
+<h2>コロラド州AI法</h2>
+<p>コロラド州の新しい規則は、同州の画期的な2024年のAI法を書き換えたものである。同法は米国で初めての同種の法律であった。その法律は、医療、保険、融資、雇用などの分野で「重大な決定」を行うために使われる「高リスク人工知能システム」におけるアルゴリズムによる差別を防ぐことを目的とした措置を実施した。新しい法律SB 26-189は、その法律の範囲をいくつかの点で狭める一方、企業が違反した場合に消費者により多くの選択肢を提供する。義務的なリスク管理の取り組みと年次影響評価の要件を削減し、現在は、個人データを使って「重大な決定に実質的な影響を与える」「自動意思決定技術」に具体的に適用される。ただし、そのような決定によって悪影響を受けた場合、企業はその決定から30日以内に、その状況についての「平易な言葉による説明」を提供しなければならない。消費者はまた、個人データを要求し、そのデータが事実として誤っている場合に訂正を要求する権利や、悪影響を受けた場合に「意味のある人間による審査と再検討を求める」権利も持つ。</p>
+<h2>バージニア州の大口需要家向け料金区分</h2>
+<p>バージニア州には、米国でデータセンターが最も集中している郡があり、今後、ハイパースケールデータセンターのような大口エネルギー需要家は、独自のエネルギー料金の対象となる。州法人委員会（State Corporation Commission）は、この新しい仕組みにより「それらの顧客に電力サービスを提供する固有の費用を回収し、他の顧客層への費用転嫁を最小限に抑えるべきだ」と述べている。大口需要家は、実際にどれだけの電力を使ったかにかかわらず、毎月、自らにサービスを提供するために発生した送配電費用の「少なくとも85％」を支払う必要がある。</p>
+<h2>未成年向けチャットボット制限</h2>
+<p>いくつかの州が、コンパニオンとして機能し、子どもとコミュニケーションできるAIチャットボットに新しい規則を実施している。ニューヨーク州の法律は、AIチャットボットを提供する企業に対し、利用者が成人であることを確認しない限り、人間の感情を主張したり、恋愛関係を装ったり、秘密の保持を促したりする機能を禁止するよう求める。同様に、コロラド州の法律の要件は、会話型AIチャットボットの運営者に対し、利用者の年齢を推定し、チャットボットが未成年に対して露骨な性的行為や「感情的依存を模倣する発言」を提供することを防ぐよう求める。オレゴン州の新しい法律は、AIチャットボットの運営者に対し、自殺念慮を防ぐ手順を持ち、チャットボットが人間であるかのように見せる発言をさせないよう求める。</p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-575.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">「Apple Silicon MacにeGPUを接続できないなんて誰が言った？」</span><br><span class="rel-m">The Verge　登録 2027-01-02</span></span></a><a class="rel" href="article-574.html"><img src="images/574.jpg" alt="" loading="lazy"><span><span class="rel-t">Plaud、ハッカーがあなたの私的な録音や会話にアクセスした可能性があると発表</span><br><span class="rel-m">The Verge　登録 2027-01-02</span></span></a><a class="rel" href="article-573.html"><img src="images/573.jpg" alt="" loading="lazy"><span><span class="rel-t">Anthropic、チャットと位置情報データを第三者に「意図せず」送信していたと発表</span><br><span class="rel-m">The Verge　登録 2027-01-02</span></span></a><a class="rel" href="article-572.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">中国、AIがもたらす「極端なリスク」に対応する規則案を公表</span><br><span class="rel-m">The Verge　登録 2027-01-02</span></span></a></div>
+<p class="orig">原文：<a href="https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027">https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
