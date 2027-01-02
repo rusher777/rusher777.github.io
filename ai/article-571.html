@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>SNSを使い続けるなら、フィードの主導権を取り戻す方法</title>
+<style>
+:root{--ink:#182230;--muted:#5d6b7d;--line:#d8dee7;--bg:#eceff3;--card:#fff;--accent:#1f5fa8;--soft:#3d4a5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}
+header.site{background:linear-gradient(120deg,#0a1a2e 0%,#10355e 55%,#1f5fa8 100%);color:#fff;padding:0 16px;border-bottom:3px solid #c8102e;position:relative;overflow:hidden}
+header.site::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+header.site .inner{max-width:1060px;margin:0 auto;padding:30px 4px 20px;position:relative}
+header.site .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:"Archivo Black","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:58px;font-weight:400;letter-spacing:.14em;line-height:1}
+header.site h1 .dot{color:#ff4b33}
+header.site .mast-rule{border-top:3px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.35);height:5px;margin:16px 0 12px}
+header.site .mast-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:13.5px;color:#cfe0f2}
+header.site .mast-meta .counts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site .mast-meta .cdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+header.site .mast-meta strong{color:#fff}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+h2.date{font-size:17px;font-weight:700;color:var(--ink);border-left:5px solid var(--accent);border-bottom:1px solid var(--line);padding:0 0 8px 10px;margin:32px 0 14px}
+a.card{display:flex;gap:18px;position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 52px 18px 18px;margin:0 0 14px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(16,35,58,.07);transition:box-shadow .15s ease,transform .15s ease}
+.card-media{flex:none;width:230px;position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#edf1f5}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-media .card-ph{height:100%;min-height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px;text-align:center}
+.card-body{min-width:0}
+.fav-btn{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#b6c0cd;padding:4px;z-index:2}
+.fav-btn.on{color:#f2b01e}
+.fav-btn-text{position:static;display:inline-block;margin:0 0 18px;font-size:14px;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fav-btn-text.on{color:#8a6100;background:#fdf3d7;border-color:#e3b93c}
+.fav-filter{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.fav-filter.on{background:#f2b01e;color:#182230;border-color:#f2b01e;font-weight:700}
+#fav-empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);font-size:15px}
+.hero{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:2px 0 18px}
+.rel-list{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+a.rel{display:flex;gap:14px;align-items:center;background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 10px;text-decoration:none;color:inherit;transition:box-shadow .15s ease}
+a.rel:hover{box-shadow:0 4px 12px rgba(16,35,58,.12)}
+a.rel img{width:104px;height:68px;object-fit:cover;border-radius:6px;flex:none}
+a.rel .rel-ph{width:104px;height:68px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;padding:4px}
+a.rel .rel-t{font-size:15.5px;font-weight:700;line-height:1.55}
+a.rel .rel-m{font-size:12.5px;color:var(--muted)}
+a.card:hover{box-shadow:0 6px 18px rgba(16,35,58,.13);transform:translateY(-1px)}
+a.card h3{margin:0 0 8px;font-size:20px;line-height:1.5}
+a.card .meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.src{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 10px;border-radius:999px}
+a.card p{margin:0;font-size:15px;line-height:1.85;color:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 36px;box-shadow:0 1px 3px rgba(16,35,58,.07)}
+article h1{font-size:27px;line-height:1.5;margin:0 0 8px}
+article .title-en{color:var(--muted);font-size:15px;margin:0 0 14px}
+article .meta{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+article h2{font-size:20px;margin:30px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+article h3{font-size:17px;margin:24px 0 8px}
+article h4{font-size:16px;margin:20px 0 6px}
+article p{margin:0 0 15px;font-size:16px;line-height:1.9}
+article ul,article ol{margin:0 0 15px;padding-left:22px;font-size:16px;line-height:1.9}
+article li{margin-bottom:6px}
+.summary{background:#e9f0f9;border:1px solid #cfdff2;border-radius:8px;padding:16px 18px;margin-bottom:8px}
+.summary p{margin:0;font-size:15.5px;line-height:1.85}
+.keypoints li{font-size:15.5px}
+.back{display:inline-block;margin:0 0 16px;font-size:14.5px;color:var(--accent);text-decoration:none}
+.orig{font-size:13px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+@media (max-width:640px){article{padding:22px 18px}article h1{font-size:23px}a.card{flex-direction:column;padding:16px 44px 16px 16px}a.card h3{font-size:18px}.card-media{width:100%;aspect-ratio:16/9}header.site h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<main><article>
+<h1>SNSを使い続けるなら、フィードの主導権を取り戻す方法</h1>
+<p class="title-en">How to regain control of your feed if you’re sticking with social media</p>
+<div class="meta"><span class="src" style="background:#149414">TechCrunch</span><span>登録 2027-01-02</span><span>原文 2027-01-01</span><span>Aisha Malik</span><span>AI</span></div>
+<img class="hero" src="images/571.jpg" alt="SNSを使い続けるなら、フィードの主導権を取り戻す方法">
+<button class="fav-btn fav-btn-text" type="button" data-id="571" data-label="1">☆ お気に入りに追加</button>
+<h2>ポイント</h2>
+<ul class="keypoints"><li>Threadsは「Dear Algo」に続き、公開投稿なしに希望を伝えられる「Your Algo」を2026年6月に導入。希望の有効期間は1日・3日・7日から選べる</li><li>Instagramの「Your Algorithm」は、推薦を形作るトピックを表示し、関心の強弱を調整できる。2025年12月のリール向けからフィード全体へ拡大した</li><li>TikTokの「Manage Topics」はスライダーでトピック表示量を調整でき、2025年には類義語まで自動で制限するAI搭載のスマートキーワードフィルターが加わった</li><li>Blueskyは独立開発者が作ったフィードを選べるカスタムフィードと「興味・関心」タブで、利用者に選択肢を委ねてきた先駆けである</li></ul>
+<p>SNSをやめるのは、言うほど簡単ではない。しかし、フィードにうんざりしていても、SNSそのものを完全に手放す心構えがまだないなら、お気に入りのプラットフォーム全体で自分のフィードを取り戻すための手立てを講じることはできる。</p>
+<p>長年にわたり、SNSの巨大企業は、利用者がフィードで何を見るかを支配してきた。アカウントをフォローしたり、投稿に「いいね」をしたり、好ましくないと感じたコンテンツを非表示にしたりはできたものの、実際に何が表示されるかを決めていたのは推薦アルゴリズムだった。今、ソーシャルプラットフォームは、その力の一部を利用者に手渡しつつある。AIの助けを借りて、利用者が自分のアルゴリズムをパーソナライズできるようにしているのである。</p>
+<p>従来の「興味なし」ボタンにとどまらず、Threads、Instagram、Bluesky、TikTokといったアプリは、利用者が自分自身のアルゴリズムを学習させ、フィードに何が現れるかに影響を与えられるツールを導入した。</p>
+<p>この変化は、推薦システムのあり方の進化を映している。SNSのフィードは、誰にでも同じものを流すテレビチャンネルのようなものから、ストリーミングサービスに近いものへ移りつつある。利用者が自分の関心に合わせて推薦を調整し、自分が何を見るかについて、より大きな主導権を持てる仕組みである。</p>
+<p>利用者にとって、カスタマイズ可能なアルゴリズムは、自分の関心をよりよく反映したフィードを意味する。SNS企業にとっては、人々が消費しそうなコンテンツをより多く見せることで、エンゲージメントを高めるもう一つの手段となる。</p>
+<p>以下では、ソーシャルプラットフォームが推薦アルゴリズムについて利用者の発言権をどのように広げているか、そしてそれらのツールを使って自分のフィードをどう取り戻せるかを見ていく。</p>
+<h2>Threads</h2>
+<p>（画像クレジット：Meta）</p>
+<p>Threadsは2026年6月、新しい<a href="https://techcrunch.com/2026/06/16/threads-adds-new-personalization-and-community-features-as-it-reaches-500m-monthly-users/">「Your Algo」機能</a>を導入した。これは、同プラットフォームの<a href="https://techcrunch.com/2026/02/11/threads-new-dear-algo-ai-feature-lets-you-personalize-your-feed/">「Dear Algo」ツール</a>を土台にしたものである。Dear Algoは2026年2月に登場した。Dear Algoツールでは、「Dear Algo、ポッドキャストについての投稿をもっと見せて」といった公開投稿をすることで、フィードで多く見たい、あるいは少なく見たいコンテンツの種類を示し、フィードに影響を与えられる。新しいYour Algo機能では、公開投稿をしなくても、そうした希望を非公開で伝えられる。</p>
+<p>Threadsでは、特定のトピックを多く見たいか少なく見たいかを伝えることができ、希望が続く期間を1日、3日、7日から選べる。たとえば、野球のコンテンツを増やし、ストレスを感じるニュース記事を減らすよう頼むことができる。</p>
+<h2>Instagram</h2>
+<p>（画像クレジット：Instagram）</p>
+<p>Instagramは2026年6月、フィード全体で自分のアルゴリズムを見て制御できる新しいツールを導入した。「Your Algorithm」と呼ばれるこのツールでは、推薦を形作っているトピックを確認し、自分の関心により合うようカスタマイズできる。このツールは<a href="https://techcrunch.com/2025/12/10/instagrams-new-your-algorithm-tool-gives-you-more-control-over-the-reels-you-see/">2025年12月</a>にリールフィード向けに始まったが、現在はフィード、発見タブ、リール全体で利用できる。</p>
+<p>設定からこのツールにアクセスすると、Instagramが、自分が最も関心を持っていると考えているトピックが表示される。そこで、関心があることと、多く見たいもの・少なく見たいものをアプリに伝えることができ、推薦はそれに応じて適応していく。</p>
+<h2>TikTok</h2>
+<p>（画像クレジット：TikTok）</p>
+<p>TikTokには<a href="https://techcrunch.com/2024/08/30/tiktoks-new-manage-topics-tool-gives-you-more-control-over-your-for-you-feed-heres-how-to-use-it/">「Manage Topics」ツール</a>があり、「おすすめ（For You）」フィードで何を見るかについて、より大きな主導権が得られる。2024年に導入されたこの機能には設定からアクセスでき、スポーツ、旅行、ユーモア、時事問題、ダンス、食べ物といったさまざまなトピックについて、希望をカスタマイズできる。スライダーを動かして、その種のコンテンツをフィードでどれだけ見たいか、あるいは見たくないかを調整する仕組みである。</p>
+<p>あるカテゴリにどのような動画が含まれるか分からない場合は、トピックの横にある「情報」ボタンを押すことができる。たとえばTikTokによれば、「クリエイティブアート」トピックには「絵画、描画、グラフィックデザイン、アート関連のチュートリアル」が含まれるという。</p>
+<p>2025年、TikTokはManage Topicsツールを拡張し、<a href="https://techcrunch.com/2025/06/03/tiktok-rolls-out-ai-powered-smart-keyword-filters-to-limit-content-you-dont-want-to-see/">AIを搭載したスマートキーワードフィルター</a>を導入した。類義語など、関連するキーワードを含むコンテンツを自動的に制限するものである。たとえば、Manage Topicsツールで「remodeling（リフォーム）」を除外すると、TikTokは「renovation」や「renovations」も除外する。</p>
+<h2>Bluesky</h2>
+<p>（画像クレジット：Bluesky）</p>
+<p>Blueskyは、おそらく利用者にフィードの主導権を与えた最初のプラットフォームの一つだった。Xの競合である同サービスは、カスタムフィード機能を通じて、全く異なるアルゴリズムを自ら選ぶ選択肢を利用者に与えている。</p>
+<p>独立した開発者が構築したフィードのオープンなマーケットプレイスを閲覧し、自分の関心に合うものを選ぶことができる。たとえば、野球、科学、猫、あるいはフォローしている人々の投稿に特化したフィードを選ぶことができる。</p>
+<p>さらに、設定の「興味・関心」タブを訪れれば、動物、自然、アートなど、もっと見たいトピックを選ぶこともできる。</p>
+<p><em>当社の記事内のリンクを通じて購入された場合、当社は少額の手数料を受け取ることがある。これは当社の編集上の独立性に影響を与えるものではない。</em></p>
+<h2>関連記事</h2><div class="rel-list"><a class="rel" href="article-569.html"><div class="rel-ph" style="background:#6c2bd9">The Verge</div><span><span class="rel-t">SpaceX、Grok 5をベータ版で公開</span><br><span class="rel-m">The Verge　登録 2027-01-01</span></span></a><a class="rel" href="article-570.html"><img src="images/570.jpg" alt="" loading="lazy"><span><span class="rel-t">2026年最大のパワー・プレイ（電力争奪）</span><br><span class="rel-m">The Verge　登録 2027-01-01</span></span></a><a class="rel" href="article-568.html"><img src="images/568.jpg" alt="" loading="lazy"><span><span class="rel-t">AIの墓場：存続できなかったプロジェクトとスタートアップの継続リスト</span><br><span class="rel-m">TechCrunch　登録 2027-01-01</span></span></a><a class="rel" href="article-567.html"><img src="images/567.jpg" alt="" loading="lazy"><span><span class="rel-t">AIが生み出す数学は、専門家にも奇妙に映る</span><br><span class="rel-m">TechCrunch　登録 2027-01-01</span></span></a></div>
+<p class="orig">原文：<a href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/">https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/</a></p>
+</article></main>
+
+<script>
+(function(){
+  var KEY='ai_favorites_v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function paint(){
+    var favs=load();
+    document.querySelectorAll('.fav-btn').forEach(function(b){
+      var on=favs.indexOf(+b.getAttribute('data-id'))>=0;
+      b.classList.toggle('on',on);
+      if(b.hasAttribute('data-label')){b.textContent=on?'★ お気に入り済み':'☆ お気に入りに追加';}
+      else{b.textContent=on?'★':'☆';}
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var c=document.getElementById('fav-count'); if(c){c.textContent=favs.length;}
+    document.querySelectorAll('.fav-count-num').forEach(function(el){el.textContent=favs.length;});
+  }
+  var filterOn=false;
+  function applyFilter(){
+    var favs=load();
+    document.querySelectorAll('a.card').forEach(function(card){
+      var btn=card.querySelector('.fav-btn');
+      var show=!filterOn||(btn&&favs.indexOf(+btn.getAttribute('data-id'))>=0);
+      card.style.display=show?'':'none';
+    });
+    document.querySelectorAll('h2.date').forEach(function(h){
+      var el=h.nextElementSibling,any=false;
+      while(el&&!el.classList.contains('date')){
+        if(el.tagName==='A'&&el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    var empty=document.getElementById('fav-empty');
+    if(empty){empty.style.display=(filterOn&&favs.length===0)?'':'none';}
+  }
+  document.querySelectorAll('.fav-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var id=+b.getAttribute('data-id'),favs=load(),i=favs.indexOf(id);
+      if(i>=0){favs.splice(i,1);}else{favs.push(id);}
+      save(favs);paint();applyFilter();
+    });
+  });
+  var fb=document.getElementById('fav-filter');
+  if(fb){fb.addEventListener('click',function(){filterOn=!filterOn;fb.classList.toggle('on',filterOn);applyFilter();});}
+  paint();
+})();
+</script>
+</body>
+</html>
